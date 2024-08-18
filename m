@@ -1,27 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npmFixupHook: extract from npmInstallHook
-Date: Sun, 18 Aug 2024 05:27:47 +0000
-Message-ID: <335504.rc1720896899@nixpkgs.nixlore.dev>
-In-Reply-To: <335504.patch.1863d764fb0f@nixpkgs.nixlore.dev>
-References: <335504@nixpkgs.nixlore.dev> <335504.patch.1863d764fb0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.lib4sbom: 0.7.2 -> 0.7.3
+Date: Sun, 18 Aug 2024 05:28:22 +0000
+Message-ID: <335496.r2244215608@nixpkgs.nixlore.dev>
+In-Reply-To: <335496@nixpkgs.nixlore.dev>
+References: <335496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335504#discussion_r1720896899
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335496#pullrequestreview-2244215608
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-> @@ -43,21 +43,6 @@ npmInstallHook() {
-> [...]
-> -
-> -              exit 1
-> -            fi
-> -        fi
-> -
-> -        find node_modules -maxdepth 1 -type d -empty -delete
-> -
->          cp -r node_modules "$nodeModulesPath"
+Approved.
 
-Hmm this is a bit worrying - The `installPhase` will run before the `fixupPhase`, and will copy this directory before the fixup happened.. Then, if you won't run `npm prune`, you will always get all of the development dependencies in the `$packageOut/node_modules`... That's probably the reason why the author of this hook saw this part as an nondetachable part of the installation phase.
+Generating SBOM reports with cve-bin-tool works with the new version.
+
+Result of `nixpkgs-review pr 335496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- python311Packages.lib4sbom
+- python311Packages.lib4sbom.dist
+- python312Packages.lib4sbom
+- python312Packages.lib4sbom.dist
+
+Reviewed-by: teatwig <teatwig@users.noreply.github.com>

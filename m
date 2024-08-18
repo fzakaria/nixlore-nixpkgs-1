@@ -1,170 +1,203 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] nixos/services.postgresqlBackup: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:23 +0000
-Message-ID: <335631.patch.5c0e7f70a513@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] nixos/services.postgresqlWalReceiver: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:24 +0000
+Message-ID: <335631.patch.dee892a44602@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/5c0e7f70a5133f63d571eed31b4d59c8cf3e8927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/dee892a4460265e9d7ced474f6012d65c7858ebc
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/backup/postgresql-backup.nix     | 51 +++++++++----------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+ .../backup/postgresql-wal-receiver.nix        | 77 +++++++++----------
+ 1 file changed, 37 insertions(+), 40 deletions(-)
 
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index 5dd9e075862d..3302375c7889 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/backup/postgresql-wal-receiver.nix b/nixos/modules/services/backup/postgresql-wal-receiver.nix
+index a8f2cf514d54..b355637ff5a0 100644
+--- a/nixos/modules/services/backup/postgresql-wal-receiver.nix
++++ b/nixos/modules/services/backup/postgresql-wal-receiver.nix
+@@ -1,24 +1,21 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
- 
-   cfg = config.services.postgresqlBackup;
-@@ -13,9 +10,9 @@ let
-         "gzip" = ".gz";
-         "zstd" = ".zstd";
-       };
--      compressSuffix = getAttr cfg.compression compressSuffixes;
-+      compressSuffix = lib.getAttr cfg.compression compressSuffixes;
- 
--      compressCmd = getAttr cfg.compression {
-+      compressCmd = lib.getAttr cfg.compression {
-         "none" = "cat";
-         "gzip" = "${pkgs.gzip}/bin/gzip -c -${toString cfg.compressionLevel} --rsyncable";
-         "zstd" = "${pkgs.zstd}/bin/zstd -c -${toString cfg.compressionLevel} --rsyncable";
-@@ -24,7 +21,7 @@ let
-       mkSqlPath = prefix: suffix: "${cfg.location}/${db}${prefix}.sql${suffix}";
-       curFile = mkSqlPath "" compressSuffix;
-       prevFile = mkSqlPath ".prev" compressSuffix;
--      prevFiles = map (mkSqlPath ".prev") (attrValues compressSuffixes);
-+      prevFiles = map (mkSqlPath ".prev") (lib.attrValues compressSuffixes);
-       inProgressFile = mkSqlPath ".in-progress" compressSuffix;
-     in {
-       enable = true;
-@@ -63,7 +60,7 @@ let
- in {
- 
-   imports = [
--    (mkRemovedOptionModule [ "services" "postgresqlBackup" "period" ] ''
-+    (lib.mkRemovedOptionModule [ "services" "postgresqlBackup" "period" ] ''
-        A systemd timer is now used instead of cron.
-        The starting time can be configured via <literal>services.postgresqlBackup.startAt</literal>.
-     '')
-@@ -71,11 +68,11 @@ in {
- 
-   options = {
-     services.postgresqlBackup = {
--      enable = mkEnableOption "PostgreSQL dumps";
-+      enable = lib.mkEnableOption "PostgreSQL dumps";
- 
--      startAt = mkOption {
-+      startAt = lib.mkOption {
-         default = "*-*-* 01:15:00";
--        type = with types; either (listOf str) str;
-+        type = with lib.types; either (listOf str) str;
-         description = ''
-           This option defines (see `systemd.time` for format) when the
-           databases should be dumped.
-@@ -83,9 +80,9 @@ in {
-         '';
+   receiverSubmodule = {
+     options = {
+-      postgresqlPackage = mkPackageOption pkgs "postgresql" {
++      postgresqlPackage = lib.mkPackageOption pkgs "postgresql" {
+         example = "postgresql_15";
        };
  
--      backupAll = mkOption {
-+      backupAll = lib.mkOption {
-         default = cfg.databases == [];
--        defaultText = literalExpression "services.postgresqlBackup.databases == []";
-+        defaultText = lib.literalExpression "services.postgresqlBackup.databases == []";
-         type = lib.types.bool;
-         description = ''
-           Backup all databases using pg_dumpall.
-@@ -96,24 +93,24 @@ in {
-         '';
-       };
- 
--      databases = mkOption {
-+      databases = lib.mkOption {
-         default = [];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           List of database names to dump.
-         '';
-       };
- 
--      location = mkOption {
-+      location = lib.mkOption {
-         default = "/var/backup/postgresql";
+-      directory = mkOption {
 -        type = types.path;
+-        example = literalExpression "/mnt/pg_wal/main/";
++      directory = lib.mkOption {
 +        type = lib.types.path;
++        example = lib.literalExpression "/mnt/pg_wal/main/";
          description = ''
-           Path of directory where the PostgreSQL database dumps will be placed.
+           Directory to write the output to.
          '';
        };
  
--      pgdumpOptions = mkOption {
--        type = types.separatedString " ";
-+      pgdumpOptions = lib.mkOption {
-+        type = lib.types.separatedString " ";
-         default = "-C";
+-      statusInterval = mkOption {
+-        type = types.int;
++      statusInterval = lib.mkOption {
++        type = lib.types.int;
+         default = 10;
          description = ''
-           Command line options for pg_dump. This options is not used
-@@ -123,16 +120,16 @@ in {
+           Specifies the number of seconds between status packets sent back to the server.
+@@ -28,8 +25,8 @@ let
          '';
        };
  
--      compression = mkOption {
--        type = types.enum ["none" "gzip" "zstd"];
-+      compression = lib.mkOption {
-+        type = lib.types.enum ["none" "gzip" "zstd"];
-         default = "gzip";
+-      slot = mkOption {
+-        type = types.str;
++      slot = lib.mkOption {
++        type = lib.types.str;
+         default = "";
+         example = "some_slot_name";
          description = ''
-           The type of compression to use on the generated database dump.
+@@ -45,8 +42,8 @@ let
          '';
        };
  
--      compressionLevel = mkOption {
--        type = types.ints.between 1 19;
-+      compressionLevel = lib.mkOption {
-+        type = lib.types.ints.between 1 19;
-         default = 6;
+-      synchronous = mkOption {
+-        type = types.bool;
++      synchronous = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
          description = ''
-           The compression level used when compression is enabled.
-@@ -143,7 +140,7 @@ in {
+           Flush the WAL data to disk immediately after it has been received.
+@@ -57,8 +54,8 @@ let
+         '';
+       };
  
+-      compress = mkOption {
+-        type = types.ints.between 0 9;
++      compress = lib.mkOption {
++        type = lib.types.ints.between 0 9;
+         default = 0;
+         description = ''
+           Enables gzip compression of write-ahead logs, and specifies the compression level
+@@ -69,8 +66,8 @@ let
+         '';
+       };
+ 
+-      connection = mkOption {
+-        type = types.str;
++      connection = lib.mkOption {
++        type = lib.types.str;
+         example = "postgresql://user@somehost";
+         description = ''
+           Specifies parameters used to connect to the server, as a connection string.
+@@ -81,10 +78,10 @@ let
+         '';
+       };
+ 
+-      extraArgs = mkOption {
+-        type = with types; listOf str;
++      extraArgs = lib.mkOption {
++        type = with lib.types; listOf str;
+         default = [ ];
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           [
+             "--no-sync"
+           ]
+@@ -94,10 +91,10 @@ let
+         '';
+       };
+ 
+-      environment = mkOption {
+-        type = with types; attrsOf str;
++      environment = lib.mkOption {
++        type = with lib.types; attrsOf str;
+         default = { };
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             PGPASSFILE = "/private/passfile";
+             PGSSLMODE = "require";
+@@ -114,10 +111,10 @@ let
+ in {
+   options = {
+     services.postgresqlWalReceiver = {
+-      receivers = mkOption {
+-        type = with types; attrsOf (submodule receiverSubmodule);
++      receivers = lib.mkOption {
++        type = with lib.types; attrsOf (submodule receiverSubmodule);
+         default = { };
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             main = {
+               postgresqlPackage = pkgs.postgresql_15;
+@@ -138,7 +135,7 @@ in {
+ 
+   config = let
+     receivers = config.services.postgresqlWalReceiver.receivers;
+-  in mkIf (receivers != { }) {
++  in lib.mkIf (receivers != { }) {
+     users = {
+       users.postgres = {
+         uid = config.ids.uids.postgres;
+@@ -151,18 +148,18 @@ in {
+       };
+     };
+ 
+-    assertions = concatLists (attrsets.mapAttrsToList (name: config: [
++    assertions = lib.concatLists (lib.attrsets.mapAttrsToList (name: config: [
+       {
+-        assertion = config.compress > 0 -> versionAtLeast config.postgresqlPackage.version "10";
++        assertion = config.compress > 0 -> lib.versionAtLeast config.postgresqlPackage.version "10";
+         message = "Invalid configuration for WAL receiver \"${name}\": compress requires PostgreSQL version >= 10.";
+       }
+     ]) receivers);
+ 
+-    systemd.tmpfiles.rules = mapAttrsToList (name: config: ''
+-      d ${escapeShellArg config.directory} 0750 postgres postgres - -
++    systemd.tmpfiles.rules = lib.mapAttrsToList (name: config: ''
++      d ${lib.escapeShellArg config.directory} 0750 postgres postgres - -
+     '') receivers;
+ 
+-    systemd.services = with attrsets; mapAttrs' (name: config: nameValuePair "postgresql-wal-receiver-${name}" {
++    systemd.services = lib.mapAttrs' (name: config: lib.nameValuePair "postgresql-wal-receiver-${name}" {
+       description = "PostgreSQL WAL receiver (${name})";
+       wantedBy = [ "multi-user.target" ];
+       startLimitIntervalSec = 0; # retry forever, useful in case of network disruption
+@@ -179,22 +176,22 @@ in {
+ 
+       script = let
+         receiverCommand = postgresqlPackage:
+-         if (versionAtLeast postgresqlPackage.version "10")
++         if (lib.versionAtLeast postgresqlPackage.version "10")
+            then "${postgresqlPackage}/bin/pg_receivewal"
+            else "${postgresqlPackage}/bin/pg_receivexlog";
+       in ''
+         ${receiverCommand config.postgresqlPackage} \
+           --no-password \
+-          --directory=${escapeShellArg config.directory} \
++          --directory=${lib.escapeShellArg config.directory} \
+           --status-interval=${toString config.statusInterval} \
+-          --dbname=${escapeShellArg config.connection} \
+-          ${optionalString (config.compress > 0) "--compress=${toString config.compress}"} \
+-          ${optionalString (config.slot != "") "--slot=${escapeShellArg config.slot}"} \
+-          ${optionalString config.synchronous "--synchronous"} \
+-          ${concatStringsSep " " config.extraArgs}
++          --dbname=${lib.escapeShellArg config.connection} \
++          ${lib.optionalString (config.compress > 0) "--compress=${toString config.compress}"} \
++          ${lib.optionalString (config.slot != "") "--slot=${lib.escapeShellArg config.slot}"} \
++          ${lib.optionalString config.synchronous "--synchronous"} \
++          ${lib.concatStringsSep " " config.extraArgs}
+       '';
+     }) receivers;
    };
  
--  config = mkMerge [
-+  config = lib.mkMerge [
-     {
-       assertions = [
-         {
-@@ -158,17 +155,17 @@ in {
-         }
-       ];
-     }
--    (mkIf cfg.enable {
-+    (lib.mkIf cfg.enable {
-       systemd.tmpfiles.rules = [
-         "d '${cfg.location}' 0700 postgres - - -"
-       ];
-     })
--    (mkIf (cfg.enable && cfg.backupAll) {
-+    (lib.mkIf (cfg.enable && cfg.backupAll) {
-       systemd.services.postgresqlBackup =
-         postgresqlBackupService "all" "pg_dumpall";
-     })
--    (mkIf (cfg.enable && !cfg.backupAll) {
--      systemd.services = listToAttrs (map (db:
-+    (lib.mkIf (cfg.enable && !cfg.backupAll) {
-+      systemd.services = lib.listToAttrs (map (db:
-         let
-           cmd = "pg_dump ${cfg.pgdumpOptions} ${db}";
-         in {
+-  meta.maintainers = with maintainers; [ pacien ];
++  meta.maintainers = with lib.maintainers; [ pacien ];
+ }

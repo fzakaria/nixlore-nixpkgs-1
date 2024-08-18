@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwfv: move to pkgs/by-name
-Date: Sun, 18 Aug 2024 13:03:04 +0000
-Message-ID: <335435.merged.1723986184@nixpkgs.nixlore.dev>
-In-Reply-To: <335435@nixpkgs.nixlore.dev>
-References: <335435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta: warn about misinterpreted *Array variables
+Date: Sun, 18 Aug 2024 13:04:13 +0000
+Message-ID: <335110.c2295255707@nixpkgs.nixlore.dev>
+In-Reply-To: <335110@nixpkgs.nixlore.dev>
+References: <335110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335435
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335110#issuecomment-2295255707
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2709d9aa0a93d30ac59e8f20c13307bfabd9bcb.
+Given https://github.com/NixOS/nixpkgs/pull/335110#pullrequestreview-2244179509, it seems like we can special‐case `pytestFlagsArray` and `unittestFlagsArray` here and the release channel should be fine given the `sudo` fix?

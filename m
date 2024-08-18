@@ -1,41 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.lib4sbom: 0.7.2 -> 0.7.3
-Date: Sun, 18 Aug 2024 18:09:24 +0000
-Message-ID: <335654.patch.653d110f68f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.lib4sbom: add changelog to meta
+Date: Sun, 18 Aug 2024 18:09:25 +0000
+Message-ID: <335654.patch.952e12f3801c@nixpkgs.nixlore.dev>
 In-Reply-To: <335654@nixpkgs.nixlore.dev>
 References: <335654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335654/commits/653d110f68f1113383afba8797a24dddb156dcf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335654/commits/952e12f3801ced9c586954b81bd0c05d71cb41c7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 912fce04942ccfb1057a1d19e1d26245031e6295)
+(cherry picked from commit 3753d69d824628fc5742e5dbd61e96ef3219487c)
 ---
- pkgs/development/python-modules/lib4sbom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/lib4sbom/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/lib4sbom/default.nix b/pkgs/development/python-modules/lib4sbom/default.nix
-index 6cdbefeb65da..8960c7a54fd9 100644
+index 8960c7a54fd9..8f414dce9914 100644
 --- a/pkgs/development/python-modules/lib4sbom/default.nix
 +++ b/pkgs/development/python-modules/lib4sbom/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "lib4sbom";
--  version = "0.7.2";
-+  version = "0.7.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "anthonyharrison";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-sjfOCG1E5Of+HPcfRsBwEKmGkhUOIkAARWja81FL2PY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-RuIvhlLnWf/ayU6tjpHYKvBFqU8ojPwJK/pDIdLrD2s=";
+@@ -54,6 +54,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library to ingest and generate SBOMs";
+     homepage = "https://github.com/anthonyharrison/lib4sbom";
++    changelog = "https://github.com/anthonyharrison/lib4sbom/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ teatwig ];
    };
- 
-   dependencies = [

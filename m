@@ -1,19 +1,26 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ceph 18.2.4 still broken with cryptsetup/dmcrypt
-Date: Sun, 18 Aug 2024 21:40:16 +0000
-Message-ID: <334975.c2295403784@nixpkgs.nixlore.dev>
-In-Reply-To: <334975@nixpkgs.nixlore.dev>
-References: <334975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.glyphslib: 6.7.2 -> 6.8.2
+Date: Sun, 18 Aug 2024 21:42:35 +0000
+Message-ID: <334577.c2295404759@nixpkgs.nixlore.dev>
+In-Reply-To: <334577@nixpkgs.nixlore.dev>
+References: <334577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334975#issuecomment-2295403784
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334577#issuecomment-2295404759
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benaryorg 
+This appears to break the `fontmake` tests
 
-Is there any chance you could add a NixOS VM test that exercises cryptsetup/dmcrypt?
+```
+        attributes = (
+>           data.names.get(glyph_name)
+            or data.alternative_names.get(glyph_name)
+            or data.production_names.get(glyph_name)
+            or {}
+        )
+E       AttributeError: 'list' object has no attribute 'names'
 
-Then your setup would be guarded by that for any future NixOS changes.
+```

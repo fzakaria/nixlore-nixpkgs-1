@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: 0.38.3 -> 0.40.2
-Date: Sun, 18 Aug 2024 07:59:01 +0000
-Message-ID: <335537.patch.ebc848be1833@nixpkgs.nixlore.dev>
-In-Reply-To: <335537@nixpkgs.nixlore.dev>
-References: <335537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.uv: 0.2.27 -> 0.2.37
+Date: Sun, 18 Aug 2024 08:03:49 +0000
+Message-ID: <335526.c2295168292@nixpkgs.nixlore.dev>
+In-Reply-To: <335526@nixpkgs.nixlore.dev>
+References: <335526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335537/commits/ebc848be1833ae5199abd65a634a2088d19bbe90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335526#issuecomment-2295168292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 335526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index d108ed652b10..8b94e30b9cb0 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "proto";
--  version = "0.38.3";
-+  version = "0.40.2";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "proto";
-     rev = "v${version}";
--    hash = "sha256-o/du9XmiS7U5ypm6osQtVTjrJY60iLCkJ4DWCYOeIoY=";
-+    hash = "sha256-GpTNU/kaxo9BgMh5FdeJghpENIuC7Tdy+K1uXcPIQuY=";
-   };
- 
--  cargoHash = "sha256-Z0XPouvv6eR9eKLQurI/UGSiRZyGUo/x1c/XbcJlO5A=";
-+  cargoHash = "sha256-CjdIjJ6Nvckihp3mo86lzmqJD1aXSwKoyrLWMhOVy8w=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

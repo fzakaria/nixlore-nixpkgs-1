@@ -1,61 +1,55 @@
-From: "adtyars" <adtyars@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GDM provides a fingerprint login even if it's disabled via security.pam.services.login.fprintAuth
-Date: Sun, 18 Aug 2024 21:30:20 +0000
-Message-ID: <335681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
+Date: Sun, 18 Aug 2024 21:34:54 +0000
+Message-ID: <335682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335681
-X-GitHub-Login: adtyars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Previously fingerprint auth could be disabled only for login via `security.pam.services.login.fprintAuth`. But currently even if it is set to false, gdm still allows for logging in with fingerprint.
+This PR extracts the default CMake flags pretending code into its own Bash function `genCmakeDefaultFlags()`. Instead of pretending the flags to `cmakeFlags`, it collects them into a global Bash array `cmakeDefaultFlags`.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use GDM as the displaymanager
-2. Enable fingerprint with `services.fprintd.enable = true` (along with the necessary drivers)
-3. Disable fingerprint for login with `security.pam.services.login.fprintAuth = false`
+Original discussions:
+https://github.com/NixOS/nixpkgs/pull/318614#issuecomment-2214801613
+https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2295022373
 
-### Expected behavior
+Cc: @AndersonTorres @jtojnar @wolfgangwalther
 
-GDM should only allow for login via password and not allow to login with fingerprint
+## Things done
 
-### Screenshots
+- Built on platform(s)
+  - [X] x86_64-linux (built `cmakeMinimal`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-N/A
-
-### Additional context
-
-I think this affects other display managers also, I tried `ly` and two different greeters with `greetd` but they could be disabled independently by setting `security.pam.services.<dm_name>.fprintAuth = false`. But with gdm this doesn't work.
-
-### Notify maintainers
-
-@eclairevoyant , @jtojnar , @bobby285271
-Unsure who is the right maintainer for this, but tagging last couple of committers. Please tag the right person, if these are not the right maintainers.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.5, NixOS, 24.11 (Vicuna), 24.11pre668102.a0d6390cb3e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos, nixpkgs-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335681
+GitHub: https://github.com/NixOS/nixpkgs/pull/335682
+base-commit: 6fa945bccb4e4f00b7c4778d86c171dba184c756

@@ -1,203 +1,129 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] nixos/services.postgresqlWalReceiver: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:24 +0000
-Message-ID: <335631.patch.dee892a44602@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nixos/services.restic.server: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:25 +0000
+Message-ID: <335631.patch.9ad186643465@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/dee892a4460265e9d7ced474f6012d65c7858ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/9ad1866434650215dba774cb963dec1362634f5f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backup/postgresql-wal-receiver.nix        | 77 +++++++++----------
- 1 file changed, 37 insertions(+), 40 deletions(-)
+ .../services/backup/restic-rest-server.nix    | 45 +++++++++----------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/services/backup/postgresql-wal-receiver.nix b/nixos/modules/services/backup/postgresql-wal-receiver.nix
-index a8f2cf514d54..b355637ff5a0 100644
---- a/nixos/modules/services/backup/postgresql-wal-receiver.nix
-+++ b/nixos/modules/services/backup/postgresql-wal-receiver.nix
-@@ -1,24 +1,21 @@
+diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
+index eb7b57800333..333609444da2 100644
+--- a/nixos/modules/services/backup/restic-rest-server.nix
++++ b/nixos/modules/services/backup/restic-rest-server.nix
+@@ -1,32 +1,29 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   receiverSubmodule = {
-     options = {
--      postgresqlPackage = mkPackageOption pkgs "postgresql" {
-+      postgresqlPackage = lib.mkPackageOption pkgs "postgresql" {
-         example = "postgresql_15";
-       };
+   cfg = config.services.restic.server;
+ in
+ {
+-  meta.maintainers = [ maintainers.bachp ];
++  meta.maintainers = [ lib.maintainers.bachp ];
  
--      directory = mkOption {
--        type = types.path;
--        example = literalExpression "/mnt/pg_wal/main/";
-+      directory = lib.mkOption {
-+        type = lib.types.path;
-+        example = lib.literalExpression "/mnt/pg_wal/main/";
-         description = ''
-           Directory to write the output to.
-         '';
-       };
+   options.services.restic.server = {
+-    enable = mkEnableOption "Restic REST Server";
++    enable = lib.mkEnableOption "Restic REST Server";
  
--      statusInterval = mkOption {
--        type = types.int;
-+      statusInterval = lib.mkOption {
-+        type = lib.types.int;
-         default = 10;
-         description = ''
-           Specifies the number of seconds between status packets sent back to the server.
-@@ -28,8 +25,8 @@ let
-         '';
-       };
- 
--      slot = mkOption {
--        type = types.str;
-+      slot = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         example = "some_slot_name";
-         description = ''
-@@ -45,8 +42,8 @@ let
-         '';
-       };
- 
--      synchronous = mkOption {
--        type = types.bool;
-+      synchronous = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Flush the WAL data to disk immediately after it has been received.
-@@ -57,8 +54,8 @@ let
-         '';
-       };
- 
--      compress = mkOption {
--        type = types.ints.between 0 9;
-+      compress = lib.mkOption {
-+        type = lib.types.ints.between 0 9;
-         default = 0;
-         description = ''
-           Enables gzip compression of write-ahead logs, and specifies the compression level
-@@ -69,8 +66,8 @@ let
-         '';
-       };
- 
--      connection = mkOption {
--        type = types.str;
-+      connection = lib.mkOption {
-+        type = lib.types.str;
-         example = "postgresql://user@somehost";
-         description = ''
-           Specifies parameters used to connect to the server, as a connection string.
-@@ -81,10 +78,10 @@ let
-         '';
-       };
- 
--      extraArgs = mkOption {
--        type = with types; listOf str;
-+      extraArgs = lib.mkOption {
-+        type = with lib.types; listOf str;
-         default = [ ];
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           [
-             "--no-sync"
-           ]
-@@ -94,10 +91,10 @@ let
-         '';
-       };
- 
--      environment = mkOption {
--        type = with types; attrsOf str;
-+      environment = lib.mkOption {
-+        type = with lib.types; attrsOf str;
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             PGPASSFILE = "/private/passfile";
-             PGSSLMODE = "require";
-@@ -114,10 +111,10 @@ let
- in {
-   options = {
-     services.postgresqlWalReceiver = {
--      receivers = mkOption {
--        type = with types; attrsOf (submodule receiverSubmodule);
-+      receivers = lib.mkOption {
-+        type = with lib.types; attrsOf (submodule receiverSubmodule);
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             main = {
-               postgresqlPackage = pkgs.postgresql_15;
-@@ -138,7 +135,7 @@ in {
- 
-   config = let
-     receivers = config.services.postgresqlWalReceiver.receivers;
--  in mkIf (receivers != { }) {
-+  in lib.mkIf (receivers != { }) {
-     users = {
-       users.postgres = {
-         uid = config.ids.uids.postgres;
-@@ -151,18 +148,18 @@ in {
-       };
+-    listenAddress = mkOption {
++    listenAddress = lib.mkOption {
+       default = "8000";
+       example = "127.0.0.1:8080";
+-      type = types.str;
++      type = lib.types.str;
+       description = "Listen on a specific IP address and port or unix socket.";
      };
  
--    assertions = concatLists (attrsets.mapAttrsToList (name: config: [
-+    assertions = lib.concatLists (lib.attrsets.mapAttrsToList (name: config: [
-       {
--        assertion = config.compress > 0 -> versionAtLeast config.postgresqlPackage.version "10";
-+        assertion = config.compress > 0 -> lib.versionAtLeast config.postgresqlPackage.version "10";
-         message = "Invalid configuration for WAL receiver \"${name}\": compress requires PostgreSQL version >= 10.";
-       }
-     ]) receivers);
+-    dataDir = mkOption {
++    dataDir = lib.mkOption {
+       default = "/var/lib/restic";
+-      type = types.path;
++      type = lib.types.path;
+       description = "The directory for storing the restic repository.";
+     };
  
--    systemd.tmpfiles.rules = mapAttrsToList (name: config: ''
--      d ${escapeShellArg config.directory} 0750 postgres postgres - -
-+    systemd.tmpfiles.rules = lib.mapAttrsToList (name: config: ''
-+      d ${lib.escapeShellArg config.directory} 0750 postgres postgres - -
-     '') receivers;
- 
--    systemd.services = with attrsets; mapAttrs' (name: config: nameValuePair "postgresql-wal-receiver-${name}" {
-+    systemd.services = lib.mapAttrs' (name: config: lib.nameValuePair "postgresql-wal-receiver-${name}" {
-       description = "PostgreSQL WAL receiver (${name})";
-       wantedBy = [ "multi-user.target" ];
-       startLimitIntervalSec = 0; # retry forever, useful in case of network disruption
-@@ -179,22 +176,22 @@ in {
- 
-       script = let
-         receiverCommand = postgresqlPackage:
--         if (versionAtLeast postgresqlPackage.version "10")
-+         if (lib.versionAtLeast postgresqlPackage.version "10")
-            then "${postgresqlPackage}/bin/pg_receivewal"
-            else "${postgresqlPackage}/bin/pg_receivexlog";
-       in ''
-         ${receiverCommand config.postgresqlPackage} \
-           --no-password \
--          --directory=${escapeShellArg config.directory} \
-+          --directory=${lib.escapeShellArg config.directory} \
-           --status-interval=${toString config.statusInterval} \
--          --dbname=${escapeShellArg config.connection} \
--          ${optionalString (config.compress > 0) "--compress=${toString config.compress}"} \
--          ${optionalString (config.slot != "") "--slot=${escapeShellArg config.slot}"} \
--          ${optionalString config.synchronous "--synchronous"} \
--          ${concatStringsSep " " config.extraArgs}
-+          --dbname=${lib.escapeShellArg config.connection} \
-+          ${lib.optionalString (config.compress > 0) "--compress=${toString config.compress}"} \
-+          ${lib.optionalString (config.slot != "") "--slot=${lib.escapeShellArg config.slot}"} \
-+          ${lib.optionalString config.synchronous "--synchronous"} \
-+          ${lib.concatStringsSep " " config.extraArgs}
+-    appendOnly = mkOption {
++    appendOnly = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = ''
+         Enable append only mode.
+         This mode allows creation of new backups but prevents deletion and modification of existing backups.
+@@ -34,33 +31,33 @@ in
        '';
-     }) receivers;
+     };
+ 
+-    privateRepos = mkOption {
++    privateRepos = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = ''
+         Enable private repos.
+         Grants access only when a subdirectory with the same name as the user is specified in the repository URL.
+       '';
+     };
+ 
+-    prometheus = mkOption {
++    prometheus = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = "Enable Prometheus metrics at /metrics.";
+     };
+ 
+-    extraFlags = mkOption {
+-      type = types.listOf types.str;
++    extraFlags = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       description = ''
+         Extra commandline options to pass to Restic REST server.
+       '';
+     };
+ 
+-    package = mkPackageOption pkgs "restic-rest-server" { };
++    package = lib.mkPackageOption pkgs "restic-rest-server" { };
    };
  
--  meta.maintainers = with maintainers; [ pacien ];
-+  meta.maintainers = with lib.maintainers; [ pacien ];
- }
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     assertions = [{
+       assertion = lib.substring 0 1 cfg.listenAddress != ":";
+       message = "The restic-rest-server now uses systemd socket activation, which expects only the Port number: services.restic.server.listenAddress = \"${lib.substring 1 6 cfg.listenAddress}\";";
+@@ -75,10 +72,10 @@ in
+         ExecStart = ''
+           ${cfg.package}/bin/rest-server \
+           --path ${cfg.dataDir} \
+-          ${optionalString cfg.appendOnly "--append-only"} \
+-          ${optionalString cfg.privateRepos "--private-repos"} \
+-          ${optionalString cfg.prometheus "--prometheus"} \
+-          ${escapeShellArgs cfg.extraFlags} \
++          ${lib.optionalString cfg.appendOnly "--append-only"} \
++          ${lib.optionalString cfg.privateRepos "--private-repos"} \
++          ${lib.optionalString cfg.prometheus "--prometheus"} \
++          ${lib.escapeShellArgs cfg.extraFlags} \
+         '';
+         Type = "simple";
+         User = "restic";
+@@ -119,7 +116,7 @@ in
+       wantedBy = [ "sockets.target" ];
+     };
+ 
+-    systemd.tmpfiles.rules = mkIf cfg.privateRepos [
++    systemd.tmpfiles.rules = lib.mkIf cfg.privateRepos [
+         "f ${cfg.dataDir}/.htpasswd 0700 restic restic -"
+     ];
+ 

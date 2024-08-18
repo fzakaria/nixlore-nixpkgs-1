@@ -1,19 +1,23 @@
 From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnumake: do not use MAKE_CXX
-Date: Sat, 17 Aug 2024 18:20:51 +0000
-Message-ID: <314716.c2294934222@nixpkgs.nixlore.dev>
-In-Reply-To: <314716@nixpkgs.nixlore.dev>
-References: <314716@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2024 05:43:46 +0000
+Message-ID: <314716.rc1720898549@nixpkgs.nixlore.dev>
+In-Reply-To: <314716.rc1720778248@nixpkgs.nixlore.dev>
+References: <314716@nixpkgs.nixlore.dev> <314716.rc1720778248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314716#issuecomment-2294934222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314716#discussion_r1720898549
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't updateAutotoolsGnuConfigScriptsHook a subset of autoreconfHook, so you only need the latter?
+> diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
+> @@ -24,6 +25,8 @@ stdenv.mkDerivation rec {
+>  
+>    # to update apply these patches with `git am *.patch` to https://git.savannah.gnu.org/git/make.git
+>    patches = [
+> +    # See patch message.
+> +    ./make-cxx.patch
 
-Uh, I’m not that familiar with Autotools and related build infrastructure in Nixpkgs. I guess this is true if autoreconfHook regenerates the files that updateAutotoolsGnuConfigScriptsHook updates 😅
-
-I’ll remove it today when I get home if I don’t fall asleep, otherwise in the morning.
+Updated the patch set as suggested in the comment above `patches`, cleaned up that a bit to use separate patches directory with improved docs.

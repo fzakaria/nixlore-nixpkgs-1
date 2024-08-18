@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python312Packages.rapidocr-onnxruntime: 1.3.22 -> 1.3.24
-Date: Sun, 18 Aug 2024 17:17:54 +0000
-Message-ID: <335646.patch.48125073f341@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.shapely: 2.0.4 -> 2.0.5
+Date: Sun, 18 Aug 2024 17:17:55 +0000
+Message-ID: <335646.patch.57a26f96b40b@nixpkgs.nixlore.dev>
 In-Reply-To: <335646@nixpkgs.nixlore.dev>
 References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/48125073f341678f1ff367f7f904a09cf60f138f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/57a26f96b40be01fb8a1a9fdb7ff908ee237152a
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a97767f5a3a1c9c2e9add725a049c4f1aab1a53b)
----
- .../python-modules/rapidocr-onnxruntime/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit 83d8cf69460c589022e3f8ca18643d45ac79f307)
 
-diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
-index 48209fc9efca..7e3090ca9e3d 100644
---- a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
-+++ b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
-@@ -20,13 +20,13 @@
-   onnxruntime,
- }:
- let
--  version = "1.3.22";
-+  version = "1.3.24";
+Reason: rapidocr_onnxruntime doesn't work with 2.0.4
+---
+ pkgs/development/python-modules/shapely/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+index 9819cf04b54d..408697153b18 100644
+--- a/pkgs/development/python-modules/shapely/default.nix
++++ b/pkgs/development/python-modules/shapely/default.nix
+@@ -16,14 +16,14 @@
  
-   src = fetchFromGitHub {
-     owner = "RapidAI";
-     repo = "RapidOCR";
--    rev = "v${version}";
--    hash = "sha256-8h4DFhnI9imr+bYQZdlrl8UKUdpwnGK+SGxLXSMmcag=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-+iY+/IdOgsn+LPZQ4Kdzxuh31csQ7dyh5Zf552ne3N0=";
+ buildPythonPackage rec {
+   pname = "shapely";
+-  version = "2.0.4";
++  version = "2.0.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Xcc2En+scACbjTCaDut08+CJeeUwz3AX8vUH72Lmz7g=";
++    hash = "sha256-v/I2a8eGv6bLNT1rR9BEPFcMMndmEuUn7ke232P8/jI=";
    };
  
-   models = fetchzip {
+   nativeBuildInputs = [

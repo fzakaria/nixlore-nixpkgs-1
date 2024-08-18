@@ -1,124 +1,114 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos/services.babeld: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:21 +0000
-Message-ID: <335631.patch.7da36d70ff30@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixos/services.bee: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:22 +0000
+Message-ID: <335631.patch.6bf37cd2010d@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/7da36d70ff30788e9cda4e8200290367c0a99129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/6bf37cd2010d68f2b09e396a78438ca31261de97
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/babeld.nix | 33 +++++++++-----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ nixos/modules/services/networking/bee.nix | 30 +++++++++++------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/networking/babeld.nix b/nixos/modules/services/networking/babeld.nix
-index 5a3e92d9c813..538654f90ae4 100644
---- a/nixos/modules/services/networking/babeld.nix
-+++ b/nixos/modules/services/networking/babeld.nix
-@@ -1,20 +1,17 @@
+diff --git a/nixos/modules/services/networking/bee.nix b/nixos/modules/services/networking/bee.nix
+index 83ce522ba62a..6f3f7af607fb 100644
+--- a/nixos/modules/services/networking/bee.nix
++++ b/nixos/modules/services/networking/bee.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
+   cfg = config.services.bee;
+   format = pkgs.formats.yaml {};
+@@ -15,13 +13,13 @@ in {
  
-   cfg = config.services.babeld;
+   options = {
+     services.bee = {
+-      enable = mkEnableOption "Ethereum Swarm Bee";
++      enable = lib.mkEnableOption "Ethereum Swarm Bee";
  
--  conditionalBoolToString = value: if (isBool value) then (boolToString value) else (toString value);
-+  conditionalBoolToString = value: if (lib.isBool value) then (lib.boolToString value) else (toString value);
- 
-   paramsString = params:
--    concatMapStringsSep " " (name: "${name} ${conditionalBoolToString (getAttr name params)}")
--                   (attrNames params);
-+    lib.concatMapStringsSep " " (name: "${name} ${conditionalBoolToString (lib.getAttr name params)}")
-+                   (lib.attrNames params);
- 
-   interfaceConfig = name:
-     let
--      interface = getAttr name cfg.interfaces;
-+      interface = lib.getAttr name cfg.interfaces;
-     in
-     "interface ${name} ${paramsString interface}\n";
- 
-@@ -22,17 +19,17 @@ let
-     ''
-       skip-kernel-setup true
-     ''
--    + (optionalString (cfg.interfaceDefaults != null) ''
-+    + (lib.optionalString (cfg.interfaceDefaults != null) ''
-       default ${paramsString cfg.interfaceDefaults}
-     '')
--    + (concatMapStrings interfaceConfig (attrNames cfg.interfaces))
-+    + (lib.concatMapStrings interfaceConfig (lib.attrNames cfg.interfaces))
-     + extraConfig);
- 
- in
- 
- {
- 
--  meta.maintainers = with maintainers; [ hexa ];
-+  meta.maintainers = with lib.maintainers; [ hexa ];
- 
-   ###### interface
- 
-@@ -40,15 +37,15 @@ in
- 
-     services.babeld = {
- 
--      enable = mkEnableOption "the babeld network routing daemon";
-+      enable = lib.mkEnableOption "the babeld network routing daemon";
- 
--      interfaceDefaults = mkOption {
-+      interfaceDefaults = lib.mkOption {
-         default = null;
-         description = ''
-           A set describing default parameters for babeld interfaces.
-           See {manpage}`babeld(8)` for options.
-         '';
--        type = types.nullOr (types.attrsOf types.unspecified);
-+        type = lib.types.nullOr (lib.types.attrsOf lib.types.unspecified);
-         example =
-           {
-             type = "tunnel";
-@@ -56,13 +53,13 @@ in
-           };
+-      package = mkPackageOption pkgs "bee" {
++      package = lib.mkPackageOption pkgs "bee" {
+         example = "bee-unstable";
        };
  
--      interfaces = mkOption {
-+      interfaces = lib.mkOption {
-         default = {};
+-      settings = mkOption {
++      settings = lib.mkOption {
+         type = format.type;
          description = ''
-           A set describing babeld interfaces.
-           See {manpage}`babeld(8)` for options.
+           Ethereum Swarm Bee configuration. Refer to
+@@ -30,8 +28,8 @@ in {
          '';
--        type = types.attrsOf (types.attrsOf types.unspecified);
-+        type = lib.types.attrsOf (lib.types.attrsOf lib.types.unspecified);
-         example =
-           { enp0s2 =
-             { type = "wired";
-@@ -72,9 +69,9 @@ in
-           };
        };
  
--      extraConfig = mkOption {
-+      extraConfig = lib.mkOption {
-         default = "";
--        type = types.lines;
-+        type = lib.types.lines;
+-      daemonNiceLevel = mkOption {
+-        type = types.int;
++      daemonNiceLevel = lib.mkOption {
++        type = lib.types.int;
+         default = 0;
          description = ''
-           Options that will be copied to babeld.conf.
-           See {manpage}`babeld(8)` for details.
-@@ -87,7 +84,7 @@ in
+           Daemon process priority for bee.
+@@ -39,16 +37,16 @@ in {
+         '';
+       };
  
-   ###### implementation
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "bee";
+         description = ''
+           User the bee binary should execute under.
+         '';
+       };
  
--  config = mkIf config.services.babeld.enable {
-+  config = lib.mkIf config.services.babeld.enable {
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "bee";
+         description = ''
+           Group the bee binary should execute under.
+@@ -59,14 +57,14 @@ in {
  
-     boot.kernel.sysctl = {
-       "net.ipv6.conf.all.forwarding" = 1;
+   ### implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     assertions = [
+-      { assertion = (hasAttr "password" cfg.settings) != true;
++      { assertion = (lib.hasAttr "password" cfg.settings) != true;
+         message = ''
+           `services.bee.settings.password` is insecure. Use `services.bee.settings.password-file` or `systemd.services.bee.serviceConfig.EnvironmentFile` instead.
+         '';
+       }
+-      { assertion = (hasAttr "swap-endpoint" cfg.settings) || (cfg.settings.swap-enable or true == false);
++      { assertion = (lib.hasAttr "swap-endpoint" cfg.settings) || (cfg.settings.swap-enable or true == false);
+         message = ''
+           In a swap-enabled network a working Ethereum blockchain node is required. You must specify one using `services.bee.settings.swap-endpoint`, or disable `services.bee.settings.swap-enable` = false.
+         '';
+@@ -119,7 +117,7 @@ After you finish configuration run 'sudo bee-get-addr'."
+       '';
+     };
+ 
+-    users.users = optionalAttrs (cfg.user == "bee") {
++    users.users = lib.optionalAttrs (cfg.user == "bee") {
+       bee = {
+         group = cfg.group;
+         home = cfg.settings.data-dir;
+@@ -128,7 +126,7 @@ After you finish configuration run 'sudo bee-get-addr'."
+       };
+     };
+ 
+-    users.groups = optionalAttrs (cfg.group == "bee") {
++    users.groups = lib.optionalAttrs (cfg.group == "bee") {
+       bee = {};
+     };
+   };

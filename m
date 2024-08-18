@@ -1,17 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: init at 2.5.1-unstable-2024-08-18
-Date: Sun, 18 Aug 2024 16:21:46 +0000
-Message-ID: <335412.c2295316414@nixpkgs.nixlore.dev>
-In-Reply-To: <335412@nixpkgs.nixlore.dev>
-References: <335412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spade: enable build on darwin
+Date: Sun, 18 Aug 2024 16:27:11 +0000
+Message-ID: <335520.c2295317725@nixpkgs.nixlore.dev>
+In-Reply-To: <335520@nixpkgs.nixlore.dev>
+References: <335520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335412#issuecomment-2295316414
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335520#issuecomment-2295317725
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the `pkg-config` is needed due to `tbb` being a bit old. If we use [tbb_2021_11](https://search.nixos.org/packages?channel=24.05&show=tbb_2021_11&from=0&size=50&sort=relevance&type=packages&query=tbb) we can probably skip `pkg-config`.
+Thank you and welcome to nixpkgs! 
 
-Thanks, indeed, the newer tbb actually works natively with cmake. Updated PR.
+We usually follow a commit title schema in the form of `package: did a thing` which allows CI to build the packages affected. I can squash-merge-rename this PR, so it's fine, but please be aware of this in the future.
+
+@ofborg build spade

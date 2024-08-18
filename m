@@ -1,50 +1,57 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.compiler-rt: Use FreeBSD headers during noLibc build
-Date: Sun, 18 Aug 2024 23:37:45 +0000
-Message-ID: <335703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.compiler-rt: Use FreeBSD headers during noLibc build
+Date: Sun, 18 Aug 2024 23:37:46 +0000
+Message-ID: <335703.patch.d45b39bb89c0@nixpkgs.nixlore.dev>
+In-Reply-To: <335703@nixpkgs.nixlore.dev>
+References: <335703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335703/commits/d45b39bb89c0f67b9ef9e4d335fc3bd1b2a33f1c
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a generalization of the previous hack, which replaced `#include <assert.h>` with defining the `assert` macro. We found that it also needed the `static_assert`, but instead of continuing to add hacks forever, we decided it would be prudent to just give it the headers straight up, since they are already a single derivation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/compiler-rt/default.nix   | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335703
-base-commit: eeb2588a59c938042b74183ce1da7052a6ef7e59
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 8417563cc95f..c549c9eb6f21 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -14,6 +14,7 @@
+ , libllvm
+ , libcxx
+ , linuxHeaders
++, freebsd
+ , libxcrypt
+ 
+ # Some platforms have switched to using compiler-rt, but still want a
+@@ -67,7 +68,8 @@ stdenv.mkDerivation ({
+     ++ [ python3 libllvm.dev ]
+     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
+   buildInputs =
+-    lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders;
++    lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
++    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
+ 
+   env.NIX_CFLAGS_COMPILE = toString ([
+     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
+@@ -152,12 +154,11 @@ stdenv.mkDerivation ({
+   '') + ''
+     substituteInPlace lib/builtins/int_util.c \
+       --replace "#include <stdlib.h>" ""
+-  '' + (if stdenv.hostPlatform.isFreeBSD then
+-    # As per above, but in FreeBSD assert is a macro and simply allowing it to be implicitly declared causes Issues!!!!!
++  '' + (lib.optionalString (!stdenv.hostPlatform.isFreeBSD)
++    # On FreeBSD, assert/static_assert are macros and allowing them to be implicitly declared causes link errors.
++    # see description above for why we're nuking assert.h normally but that doesn't work here.
++    # instead, we add the freebsd.include dependency explicitly
+     ''
+-    substituteInPlace lib/builtins/clear_cache.c lib/builtins/cpu_model${lib.optionalString (lib.versionAtLeast version "18") "/x86"}.c \
+-      --replace "#include <assert.h>" "#define assert(e) ((e)?(void)0:__assert(__FUNCTION__,__FILE__,__LINE__,#e))"
+-    '' else ''
+     substituteInPlace lib/builtins/clear_cache.c \
+       --replace "#include <assert.h>" ""
+     substituteInPlace lib/builtins/cpu_model${lib.optionalString (lib.versionAtLeast version "18") "/x86"}.c \

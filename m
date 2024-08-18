@@ -1,50 +1,92 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos/services.mail: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:00 +0000
-Message-ID: <335618.patch.b75b87803a65@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] nixos/services.mailhog: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:01 +0000
+Message-ID: <335618.patch.0d8ce0d47c98@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/b75b87803a65f1ba33e36c5299198fdb140edea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/0d8ce0d47c98672a5783fb5cf5dc2c716147db8c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/mail.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/modules/services/mail/mailhog.nix | 29 +++++++++++--------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/mail/mail.nix b/nixos/modules/services/mail/mail.nix
-index fcc7ff6db91b..afa5b242b298 100644
---- a/nixos/modules/services/mail/mail.nix
-+++ b/nixos/modules/services/mail/mail.nix
+diff --git a/nixos/modules/services/mail/mailhog.nix b/nixos/modules/services/mail/mailhog.nix
+index 455e5095495e..93400167a209 100644
+--- a/nixos/modules/services/mail/mailhog.nix
++++ b/nixos/modules/services/mail/mailhog.nix
 @@ -1,7 +1,4 @@
- { config, options, lib, ... }:
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
- {
+ let
+   cfg = config.services.mailhog;
  
+@@ -21,40 +18,40 @@ in
    ###### interface
-@@ -10,8 +7,8 @@ with lib;
  
-     services.mail = {
+   imports = [
+-    (mkRemovedOptionModule [ "services" "mailhog" "user" ] "")
++    (lib.mkRemovedOptionModule [ "services" "mailhog" "user" ] "")
+   ];
  
--      sendmailSetuidWrapper = mkOption {
--        type = types.nullOr options.security.wrappers.type.nestedTypes.elemType;
-+      sendmailSetuidWrapper = lib.mkOption {
-+        type = lib.types.nullOr options.security.wrappers.type.nestedTypes.elemType;
-         default = null;
-         internal = true;
-         description = ''
-@@ -25,7 +22,7 @@ with lib;
+   options = {
+ 
+     services.mailhog = {
+-      enable = mkEnableOption "MailHog, web and API based SMTP testing";
++      enable = lib.mkEnableOption "MailHog, web and API based SMTP testing";
+ 
+-      storage = mkOption {
+-        type = types.enum [ "maildir" "memory" ];
++      storage = lib.mkOption {
++        type = lib.types.enum [ "maildir" "memory" ];
+         default = "memory";
+         description = "Store mails on disk or in memory.";
+       };
+ 
+-      apiPort = mkOption {
+-        type = types.port;
++      apiPort = lib.mkOption {
++        type = lib.types.port;
+         default = 8025;
+         description = "Port on which the API endpoint will listen.";
+       };
+ 
+-      smtpPort = mkOption {
+-        type = types.port;
++      smtpPort = lib.mkOption {
++        type = lib.types.port;
+         default = 1025;
+         description = "Port on which the SMTP endpoint will listen.";
+       };
+ 
+-      uiPort = mkOption {
+-        type = types.port;
++      uiPort = lib.mkOption {
++        type = lib.types.port;
+         default = 8025;
+         description = "Port on which the HTTP UI will listen.";
+       };
+ 
+-      extraArgs = mkOption {
+-        type = types.listOf types.str;
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [];
+         description = "List of additional arguments to pass to the MailHog process.";
+       };
+@@ -64,7 +61,7 @@ in
  
    ###### implementation
  
--  config = mkIf (config.services.mail.sendmailSetuidWrapper != null) {
-+  config = lib.mkIf (config.services.mail.sendmailSetuidWrapper != null) {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     security.wrappers.sendmail = config.services.mail.sendmailSetuidWrapper;
- 
+     systemd.services.mailhog = {
+       description = "MailHog - Web and API based SMTP testing";

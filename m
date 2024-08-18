@@ -1,47 +1,82 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos/services.tzupdate: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:57 +0000
-Message-ID: <335623.patch.b04e01279b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixos/services.uhub: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:58 +0000
+Message-ID: <335623.patch.43e70943dab8@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/b04e01279b06da3dc1ed493c128a7d3620371a2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/43e70943dab80fcbbd8041c8d976a471180f4c2e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/tzupdate.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/modules/services/misc/uhub.nix | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/misc/tzupdate.nix b/nixos/modules/services/misc/tzupdate.nix
-index 9e979bb47675..17868e1c1171 100644
---- a/nixos/modules/services/misc/tzupdate.nix
-+++ b/nixos/modules/services/misc/tzupdate.nix
-@@ -1,13 +1,10 @@
+diff --git a/nixos/modules/services/misc/uhub.nix b/nixos/modules/services/misc/uhub.nix
+index 99774fbb920a..58bf6a2c2ed7 100644
+--- a/nixos/modules/services/misc/uhub.nix
++++ b/nixos/modules/services/misc/uhub.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.tzupdate;
+   settingsFormat = {
+     type = with lib.types; attrsOf (oneOf [ bool int str ]);
+@@ -13,21 +10,21 @@ let
  in {
-   options.services.tzupdate = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Enable the tzupdate timezone updating service. This provides
-@@ -17,7 +14,7 @@ in {
-     };
-   };
+   options = {
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     # We need to have imperative time zone management for this to work.
-     # This will give users an error if they have set an explicit time
-     # zone, which is better than silently overriding it.
+-    services.uhub = mkOption {
++    services.uhub = lib.mkOption {
+       default = { };
+       description = "Uhub ADC hub instances";
+-      type = types.attrsOf (types.submodule {
++      type = lib.types.attrsOf (lib.types.submodule {
+         options = {
+ 
+-          enable = mkEnableOption "hub instance" // { default = true; };
++          enable = lib.mkEnableOption "hub instance" // { default = true; };
+ 
+-          enableTLS = mkOption {
+-            type = types.bool;
++          enableTLS = lib.mkOption {
++            type = lib.types.bool;
+             default = false;
+             description = "Whether to enable TLS support.";
+           };
+ 
+-          settings = mkOption {
++          settings = lib.mkOption {
+             inherit (settingsFormat) type;
+             description = ''
+               Configuration of uhub.
+@@ -43,18 +40,18 @@ in {
+             };
+           };
+ 
+-          plugins = mkOption {
++          plugins = lib.mkOption {
+             description = "Uhub plugin configuration.";
+-            type = with types;
++            type = with lib.types;
+               listOf (submodule {
+                 options = {
+-                  plugin = mkOption {
++                  plugin = lib.mkOption {
+                     type = path;
+-                    example = literalExpression
++                    example = lib.literalExpression
+                       "$${pkgs.uhub}/plugins/mod_auth_sqlite.so";
+                     description = "Path to plugin file.";
+                   };
+-                  settings = mkOption {
++                  settings = lib.mkOption {
+                     description = "Settings specific to this plugin.";
+                     type = with types; attrsOf str;
+                     example = { file = "/etc/uhub/users.db"; };

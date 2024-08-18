@@ -1,60 +1,52 @@
-From: "Ming-Chuan" <ming@culpring.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/streamcontroller: init
-Date: Sun, 18 Aug 2024 08:35:53 +0000
-Message-ID: <335545.patch.fc8e88205b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <335545@nixpkgs.nixlore.dev>
-References: <335545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wapiti: 3.1.8 -> 3.2.0
+Date: Sun, 18 Aug 2024 08:36:52 +0000
+Message-ID: <335543.c2295178730@nixpkgs.nixlore.dev>
+In-Reply-To: <335543@nixpkgs.nixlore.dev>
+References: <335543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545/commits/fc8e88205b7a0ac3e2f409ccf35ca61a0e5ac9d6
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335543#issuecomment-2295178730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/programs/streamcontroller.nix | 22 +++++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 nixos/modules/programs/streamcontroller.nix
+Result of `nixpkgs-review pr 335543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1c3e47f0bdd9..9eef7dc234a4 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -286,6 +286,7 @@
-   ./programs/ssh.nix
-   ./programs/starship.nix
-   ./programs/steam.nix
-+  ./programs/streamcontroller.nix
-   ./programs/streamdeck-ui.nix
-   ./programs/sysdig.nix
-   ./programs/system-config-printer.nix
-diff --git a/nixos/modules/programs/streamcontroller.nix b/nixos/modules/programs/streamcontroller.nix
-new file mode 100644
-index 000000000000..2f85d37625c8
---- /dev/null
-+++ b/nixos/modules/programs/streamcontroller.nix
-@@ -0,0 +1,22 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.programs.streamcontroller;
-+in
-+{
-+  options.programs.streamcontroller = {
-+    enable = lib.mkEnableOption "StreamController";
-+    package = lib.mkPackageOption pkgs "streamcontroller" { default = [ "streamcontroller" ]; };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+    services.udev.packages = [ cfg.package ];
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ sifmelcara ];
-+}
+  4 packages marked as broken and skipped:
+
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python312Packages.flask-appbuilder
+- python312Packages.flask-appbuilder.dist
+
+  27 packages built:
+
+- localstack (python312Packages.localstack)
+- localstack.dist (python312Packages.localstack.dist)
+- python311Packages.aiohttp-apispec
+- python311Packages.aiohttp-apispec.dist
+- python311Packages.apispec
+- python311Packages.apispec-webframeworks
+- python311Packages.apispec-webframeworks.dist
+- python311Packages.apispec.dist
+- python311Packages.localstack
+- python311Packages.localstack.dist
+- python311Packages.prance
+- python311Packages.prance.dist
+- python311Packages.pyipv8
+- python311Packages.pyipv8.dist
+- python312Packages.aiohttp-apispec
+- python312Packages.aiohttp-apispec.dist
+- python312Packages.apispec
+- python312Packages.apispec-webframeworks
+- python312Packages.apispec-webframeworks.dist
+- python312Packages.apispec.dist
+- python312Packages.prance
+- python312Packages.prance.dist
+- python312Packages.pyipv8
+- python312Packages.pyipv8.dist
+- tribler
+- wapiti
+- wapiti.dist

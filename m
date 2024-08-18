@@ -1,83 +1,83 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nixos/hardware.opentabletdriver: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:33 +0000
-Message-ID: <335618.patch.76c3bcd9e3c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixos/hardware.pcmcia: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:34 +0000
+Message-ID: <335618.patch.ea6befd73fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/76c3bcd9e3c5f206498f98b1f6473c7d94bb661c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/ea6befd73fa5a59ad533a812a0e90884f1d12f31
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/opentabletdriver.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ nixos/modules/hardware/pcmcia.nix | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
-index d8958ed4f68d..993d51d87986 100644
---- a/nixos/modules/hardware/opentabletdriver.nix
-+++ b/nixos/modules/hardware/opentabletdriver.nix
-@@ -1,6 +1,4 @@
+diff --git a/nixos/modules/hardware/pcmcia.nix b/nixos/modules/hardware/pcmcia.nix
+index aef35a28e54d..557925018d68 100644
+--- a/nixos/modules/hardware/pcmcia.nix
++++ b/nixos/modules/hardware/pcmcia.nix
+@@ -1,53 +1,45 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
+-
  let
-   cfg = config.hardware.opentabletdriver;
+-
+   pcmciaUtils = pkgs.pcmciaUtils.passthru.function {
+     inherit (config.hardware.pcmcia) firmware config;
+   };
+-
  in
-@@ -9,29 +7,29 @@ in
  
+-
+ {
+   ###### interface
+-
    options = {
-     hardware.opentabletdriver = {
+ 
+     hardware.pcmcia = {
 -      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
 -        type = types.bool;
++      enable = lib.mkOption {
 +        type = lib.types.bool;
+         default = false;
          description = ''
-           Enable OpenTabletDriver udev rules, user service and blacklist kernel
-           modules known to conflict with OpenTabletDriver.
+           Enable this option to support PCMCIA card.
          '';
        };
  
--      blacklistedKernelModules = mkOption {
--        type = types.listOf types.str;
-+      blacklistedKernelModules = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         default = [ "hid-uclogic" "wacom" ];
+-      firmware = mkOption {
+-        type = types.listOf types.path;
++      firmware = lib.mkOption {
++        type = lib.types.listOf lib.types.path;
+         default = [];
          description = ''
-           Blacklist of kernel modules known to conflict with OpenTabletDriver.
+           List of firmware used to handle specific PCMCIA card.
          '';
        };
  
--      package = mkPackageOption pkgs "opentabletdriver" { };
-+      package = lib.mkPackageOption pkgs "opentabletdriver" { };
- 
-       daemon = {
--        enable = mkOption {
-+        enable = lib.mkOption {
-           default = true;
--          type = types.bool;
-+          type = lib.types.bool;
-           description = ''
-             Whether to start OpenTabletDriver daemon as a systemd user service.
-           '';
-@@ -40,14 +38,14 @@ in
+-      config = mkOption {
++      config = lib.mkOption {
+         default = null;
+-        type = types.nullOr types.path;
++        type = lib.types.nullOr lib.types.path;
+         description = ''
+           Path to the configuration file which maps the memory, IRQs
+           and ports used by the PCMCIA hardware.
+         '';
+       };
      };
+-
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
+   ###### implementation
  
-     services.udev.packages = [ cfg.package ];
+-  config = mkIf config.hardware.pcmcia.enable {
++  config = lib.mkIf config.hardware.pcmcia.enable {
  
-     boot.blacklistedKernelModules = cfg.blacklistedKernelModules;
+     boot.kernelModules = [ "pcmcia" ];
  
--    systemd.user.services.opentabletdriver = with pkgs; mkIf cfg.daemon.enable {
-+    systemd.user.services.opentabletdriver = with pkgs; lib.mkIf cfg.daemon.enable {
-       description = "Open source, cross-platform, user-mode tablet driver";
-       wantedBy = [ "graphical-session.target" ];
-       partOf = [ "graphical-session.target" ];

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2024.2.1.1 -> 2024.2.1.3
-Date: Sun, 18 Aug 2024 07:09:27 +0000
-Message-ID: <335503.merged.1723964967@nixpkgs.nixlore.dev>
-In-Reply-To: <335503@nixpkgs.nixlore.dev>
-References: <335503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: 0.22.2 -> 0.23.0
+Date: Sun, 18 Aug 2024 07:10:32 +0000
+Message-ID: <335325.c2295155487@nixpkgs.nixlore.dev>
+In-Reply-To: <335325@nixpkgs.nixlore.dev>
+References: <335325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335503
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335325#issuecomment-2295155487
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3057d16848e6b333e0e3c5ba5e2d3ed8b85810c.
+Interesting. I could swear I did add --build to nix-update. But looks like I didn't.

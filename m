@@ -1,70 +1,114 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nixos/services.fusionInventory: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:43:13 +0000
-Message-ID: <335623.patch.69dd091d5150@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] nixos/services.grafana-agent: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:43:14 +0000
+Message-ID: <335623.patch.e86917ad3001@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/69dd091d5150303ca3fbbc76dbbf512832c92d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/e86917ad30012fa0a0998e1b86797263c90cccdc
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/monitoring/fusion-inventory.nix    | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .../services/monitoring/grafana-agent.nix     | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/fusion-inventory.nix b/nixos/modules/services/monitoring/fusion-inventory.nix
-index 9b65c76ce02e..cb6c8a827390 100644
---- a/nixos/modules/services/monitoring/fusion-inventory.nix
-+++ b/nixos/modules/services/monitoring/fusion-inventory.nix
-@@ -1,13 +1,10 @@
- # Fusion Inventory daemon.
- { config, lib, pkgs, ... }:
--
+diff --git a/nixos/modules/services/monitoring/grafana-agent.nix b/nixos/modules/services/monitoring/grafana-agent.nix
+index 655ec8ded1e0..f82675c8c6cb 100644
+--- a/nixos/modules/services/monitoring/grafana-agent.nix
++++ b/nixos/modules/services/monitoring/grafana-agent.nix
+@@ -1,5 +1,4 @@
+ { lib, pkgs, config, generators, ... }:
 -with lib;
--
  let
-   cfg = config.services.fusionInventory;
+   cfg = config.services.grafana-agent;
+   settingsFormat = pkgs.formats.yaml { };
+@@ -7,19 +6,19 @@ let
+ in
+ {
+   meta = {
+-    maintainers = with maintainers; [ flokli zimbatm ];
++    maintainers = with lib.maintainers; [ flokli zimbatm ];
+   };
  
-   configFile = pkgs.writeText "fusion_inventory.conf" ''
--    server = ${concatStringsSep ", " cfg.servers}
-+    server = ${lib.concatStringsSep ", " cfg.servers}
+   options.services.grafana-agent = {
+-    enable = mkEnableOption "grafana-agent";
++    enable = lib.mkEnableOption "grafana-agent";
  
-     logger = stderr
+-    package = mkPackageOption pkgs "grafana-agent" { };
++    package = lib.mkPackageOption pkgs "grafana-agent" { };
  
-@@ -22,18 +19,18 @@ in {
+-    credentials = mkOption {
++    credentials = lib.mkOption {
+       description = ''
+         Credentials to load at service startup. Keys that are UPPER_SNAKE will be loaded as env vars. Values are absolute paths to the credentials.
+       '';
+-      type = types.attrsOf types.str;
++      type = lib.types.attrsOf lib.types.str;
+       default = { };
  
-     services.fusionInventory = {
+       example = {
+@@ -32,8 +31,8 @@ in
+       };
+     };
  
--      enable = mkEnableOption "Fusion Inventory Agent";
-+      enable = lib.mkEnableOption "Fusion Inventory Agent";
+-    extraFlags = mkOption {
+-      type = with types; listOf str;
++    extraFlags = lib.mkOption {
++      type = with lib.types; listOf str;
+       default = [ ];
+       example = [ "-enable-features=integrations-next" "-disable-reporting" ];
+       description = ''
+@@ -43,14 +42,14 @@ in
+       '';
+     };
  
--      servers = mkOption {
--        type = types.listOf types.str;
-+      servers = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           The urls of the OCS/GLPI servers to connect to.
-         '';
+-    settings = mkOption {
++    settings = lib.mkOption {
+       description = ''
+         Configuration for {command}`grafana-agent`.
+ 
+         See <https://grafana.com/docs/agent/latest/configuration/>
+       '';
+ 
+-      type = types.submodule {
++      type = lib.types.submodule {
+         freeformType = settingsFormat.type;
        };
  
--      extraConfig = mkOption {
-+      extraConfig = lib.mkOption {
-         default = "";
--        type = types.lines;
-+        type = lib.types.lines;
-         description = ''
-           Configuration that is injected verbatim into the configuration file.
-         '';
-@@ -44,7 +41,7 @@ in {
- 
-   ###### implementation
+@@ -110,17 +109,17 @@ in
+     };
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     services.grafana-agent.settings = {
+       # keep this in sync with config.services.grafana-agent.settings.defaultText.
+       metrics = {
+-        wal_directory = mkDefault "\${STATE_DIRECTORY}";
+-        global.scrape_interval = mkDefault "5s";
++        wal_directory = lib.mkDefault "\${STATE_DIRECTORY}";
++        global.scrape_interval = lib.mkDefault "5s";
+       };
+       integrations = {
+-        agent.enabled = mkDefault true;
+-        agent.scrape_integration = mkDefault true;
+-        node_exporter.enabled = mkDefault true;
++        agent.enabled = lib.mkDefault true;
++        agent.scrape_integration = lib.mkDefault true;
++        node_exporter.enabled = lib.mkDefault true;
+       };
+     };
  
-     users.users.fusion-inventory = {
-       description = "FusionInventory user";
+@@ -144,7 +143,7 @@ in
+         # We can't use Environment=HOSTNAME=%H, as it doesn't include the domain part.
+         export HOSTNAME=$(< /proc/sys/kernel/hostname)
+ 
+-        exec ${lib.getExe cfg.package} -config.expand-env -config.file ${configFile} ${escapeShellArgs cfg.extraFlags}
++        exec ${lib.getExe cfg.package} -config.expand-env -config.file ${configFile} ${lib.escapeShellArgs cfg.extraFlags}
+       '';
+       serviceConfig = {
+         Restart = "always";

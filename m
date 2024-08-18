@@ -1,15 +1,15 @@
-From: "albertov" <albertov@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Sun, 18 Aug 2024 14:14:17 +0000
-Message-ID: <334374.c2295278590@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Systemd initrd fully merge sbin
+Date: Sun, 18 Aug 2024 15:19:10 +0000
+Message-ID: <334288.c2295298249@nixpkgs.nixlore.dev>
+In-Reply-To: <334288@nixpkgs.nixlore.dev>
+References: <334288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2295278590
-X-GitHub-Login: albertov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334288#issuecomment-2295298249
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.
+I can confirm this PR fixes this issue: https://github.com/NixOS/nixpkgs/pull/327506#issuecomment-2272424957

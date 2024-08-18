@@ -1,114 +1,162 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/services.grafana-agent: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:43:14 +0000
-Message-ID: <335623.patch.e86917ad3001@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] nixos/services.grafana-image-renderer: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:43:15 +0000
+Message-ID: <335623.patch.f1019c7adb84@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/e86917ad30012fa0a0998e1b86797263c90cccdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/f1019c7adb84acdbe54e9175763873c35711a28f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/monitoring/grafana-agent.nix     | 33 +++++++++----------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+ .../monitoring/grafana-image-renderer.nix     | 55 +++++++++----------
+ 1 file changed, 26 insertions(+), 29 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/grafana-agent.nix b/nixos/modules/services/monitoring/grafana-agent.nix
-index 655ec8ded1e0..f82675c8c6cb 100644
---- a/nixos/modules/services/monitoring/grafana-agent.nix
-+++ b/nixos/modules/services/monitoring/grafana-agent.nix
-@@ -1,5 +1,4 @@
- { lib, pkgs, config, generators, ... }:
+diff --git a/nixos/modules/services/monitoring/grafana-image-renderer.nix b/nixos/modules/services/monitoring/grafana-image-renderer.nix
+index e06720b15302..e477f73adaa1 100644
+--- a/nixos/modules/services/monitoring/grafana-image-renderer.nix
++++ b/nixos/modules/services/monitoring/grafana-image-renderer.nix
+@@ -1,7 +1,4 @@
+ { lib, pkgs, config, ... }:
+-
 -with lib;
+-
  let
-   cfg = config.services.grafana-agent;
-   settingsFormat = pkgs.formats.yaml { };
-@@ -7,19 +6,19 @@ let
- in
- {
-   meta = {
--    maintainers = with maintainers; [ flokli zimbatm ];
-+    maintainers = with lib.maintainers; [ flokli zimbatm ];
-   };
+   cfg = config.services.grafana-image-renderer;
  
-   options.services.grafana-agent = {
--    enable = mkEnableOption "grafana-agent";
-+    enable = lib.mkEnableOption "grafana-agent";
+@@ -10,34 +7,34 @@ let
+   configFile = format.generate "grafana-image-renderer-config.json" cfg.settings;
+ in {
+   options.services.grafana-image-renderer = {
+-    enable = mkEnableOption "grafana-image-renderer";
++    enable = lib.mkEnableOption "grafana-image-renderer";
  
--    package = mkPackageOption pkgs "grafana-agent" { };
-+    package = lib.mkPackageOption pkgs "grafana-agent" { };
- 
--    credentials = mkOption {
-+    credentials = lib.mkOption {
+-    chromium = mkOption {
+-      type = types.package;
++    chromium = lib.mkOption {
++      type = lib.types.package;
        description = ''
-         Credentials to load at service startup. Keys that are UPPER_SNAKE will be loaded as env vars. Values are absolute paths to the credentials.
-       '';
--      type = types.attrsOf types.str;
-+      type = lib.types.attrsOf lib.types.str;
-       default = { };
- 
-       example = {
-@@ -32,8 +31,8 @@ in
-       };
-     };
- 
--    extraFlags = mkOption {
--      type = with types; listOf str;
-+    extraFlags = lib.mkOption {
-+      type = with lib.types; listOf str;
-       default = [ ];
-       example = [ "-enable-features=integrations-next" "-disable-reporting" ];
-       description = ''
-@@ -43,14 +42,14 @@ in
+         The chromium to use for image rendering.
        '';
      };
+ 
+-    verbose = mkEnableOption "verbosity for the service";
++    verbose = lib.mkEnableOption "verbosity for the service";
+ 
+-    provisionGrafana = mkEnableOption "Grafana configuration for grafana-image-renderer";
++    provisionGrafana = lib.mkEnableOption "Grafana configuration for grafana-image-renderer";
  
 -    settings = mkOption {
-+    settings = lib.mkOption {
-       description = ''
-         Configuration for {command}`grafana-agent`.
- 
-         See <https://grafana.com/docs/agent/latest/configuration/>
-       '';
- 
 -      type = types.submodule {
++    settings = lib.mkOption {
 +      type = lib.types.submodule {
-         freeformType = settingsFormat.type;
-       };
+         freeformType = format.type;
  
-@@ -110,17 +109,17 @@ in
+         options = {
+           service = {
+-            port = mkOption {
+-              type = types.port;
++            port = lib.mkOption {
++              type = lib.types.port;
+               default = 8081;
+               description = ''
+                 The TCP port to use for the rendering server.
+               '';
+             };
+-            logging.level = mkOption {
+-              type = types.enum [ "error" "warning" "info" "debug" ];
++            logging.level = lib.mkOption {
++              type = lib.types.enum [ "error" "warning" "info" "debug" ];
+               default = "info";
+               description = ''
+                 The log-level of the {file}`grafana-image-renderer.service`-unit.
+@@ -45,23 +42,23 @@ in {
+             };
+           };
+           rendering = {
+-            width = mkOption {
++            width = lib.mkOption {
+               default = 1000;
+-              type = types.ints.positive;
++              type = lib.types.ints.positive;
+               description = ''
+                 Width of the PNG used to display the alerting graph.
+               '';
+             };
+-            height = mkOption {
++            height = lib.mkOption {
+               default = 500;
+-              type = types.ints.positive;
++              type = lib.types.ints.positive;
+               description = ''
+                 Height of the PNG used to display the alerting graph.
+               '';
+             };
+-            mode = mkOption {
++            mode = lib.mkOption {
+               default = "default";
+-              type = types.enum [ "default" "reusable" "clustered" ];
++              type = lib.types.enum [ "default" "reusable" "clustered" ];
+               description = ''
+                 Rendering mode of `grafana-image-renderer`:
+ 
+@@ -74,8 +71,8 @@ in {
+                   for that mode can be declared in `rendering.clustering`.
+               '';
+             };
+-            args = mkOption {
+-              type = types.listOf types.str;
++            args = lib.mkOption {
++              type = lib.types.listOf lib.types.str;
+               default = [ "--no-sandbox" ];
+               description = ''
+                 List of CLI flags passed to `chromium`.
+@@ -96,7 +93,7 @@ in {
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     services.grafana-agent.settings = {
-       # keep this in sync with config.services.grafana-agent.settings.defaultText.
-       metrics = {
--        wal_directory = mkDefault "\${STATE_DIRECTORY}";
--        global.scrape_interval = mkDefault "5s";
-+        wal_directory = lib.mkDefault "\${STATE_DIRECTORY}";
-+        global.scrape_interval = lib.mkDefault "5s";
+     assertions = [
+       { assertion = cfg.provisionGrafana -> config.services.grafana.enable;
+         message = ''
+@@ -106,23 +103,23 @@ in {
+       }
+     ];
+ 
+-    services.grafana.settings.rendering = mkIf cfg.provisionGrafana {
++    services.grafana.settings.rendering = lib.mkIf cfg.provisionGrafana {
+       server_url = "http://localhost:${toString cfg.settings.service.port}/render";
+       callback_url = "http://${config.services.grafana.settings.server.http_addr}:${toString config.services.grafana.settings.server.http_port}";
+     };
+ 
+-    services.grafana-image-renderer.chromium = mkDefault pkgs.chromium;
++    services.grafana-image-renderer.chromium = lib.mkDefault pkgs.chromium;
+ 
+     services.grafana-image-renderer.settings = {
+-      rendering = mapAttrs (const mkDefault) {
++      rendering = lib.mapAttrs (lib.const lib.mkDefault) {
+         chromeBin = "${cfg.chromium}/bin/chromium";
+         verboseLogging = cfg.verbose;
+         timezone = config.time.timeZone;
        };
-       integrations = {
--        agent.enabled = mkDefault true;
--        agent.scrape_integration = mkDefault true;
--        node_exporter.enabled = mkDefault true;
-+        agent.enabled = lib.mkDefault true;
-+        agent.scrape_integration = lib.mkDefault true;
-+        node_exporter.enabled = lib.mkDefault true;
+ 
+       service = {
+-        logging.level = mkIf cfg.verbose (mkDefault "debug");
+-        metrics.enabled = mkDefault false;
++        logging.level = lib.mkIf cfg.verbose (lib.mkDefault "debug");
++        metrics.enabled = lib.mkDefault false;
        };
      };
  
-@@ -144,7 +143,7 @@ in
-         # We can't use Environment=HOSTNAME=%H, as it doesn't include the domain part.
-         export HOSTNAME=$(< /proc/sys/kernel/hostname)
+@@ -144,5 +141,5 @@ in {
+     };
+   };
  
--        exec ${lib.getExe cfg.package} -config.expand-env -config.file ${configFile} ${escapeShellArgs cfg.extraFlags}
-+        exec ${lib.getExe cfg.package} -config.expand-env -config.file ${configFile} ${lib.escapeShellArgs cfg.extraFlags}
-       '';
-       serviceConfig = {
-         Restart = "always";
+-  meta.maintainers = with maintainers; [ ma27 ];
++  meta.maintainers = with lib.maintainers; [ ma27 ];
+ }

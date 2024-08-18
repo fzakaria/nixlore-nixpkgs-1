@@ -1,46 +1,92 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] open-webui: 0.3.10 -> 0.3.11
-Date: Sun, 18 Aug 2024 17:17:45 +0000
-Message-ID: <335646.patch.13aba761f13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python311Packages.langchain-chroma: init at 0.1.1
+Date: Sun, 18 Aug 2024 17:17:46 +0000
+Message-ID: <335646.patch.8410c4f51d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <335646@nixpkgs.nixlore.dev>
 References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/13aba761f13ee8a4ba6b700b4576faab25903d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/8410c4f51d5e390ae34af373445c26286404c12f
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15e9842154f1ba27645eb86f92dafaeb2a41c3af)
+(cherry picked from commit 527e89135f73f17a94559e24141eb94bc342c458)
 ---
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../langchain-chroma/default.nix              | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langchain-chroma/default.nix
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index ba1a5572deaf..1b17480972a7 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -7,19 +7,19 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.3.10";
-+  version = "0.3.11";
+diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+new file mode 100644
+index 000000000000..fb11a1abeed4
+--- /dev/null
++++ b/pkgs/development/python-modules/langchain-chroma/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  chromadb,
++  langchain-core,
++  numpy,
++  poetry-core,
++  pytestCheckHook,
++  nix-update-script,
++}:
++
++buildPythonPackage rec {
++  pname = "langchain-chroma";
++  version = "0.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "langchain-ai";
++    repo = "langchain";
++    rev = "refs/tags/langchain-chroma==${version}";
++    hash = "sha256-PW4vfZVccuYnaR0jtOfHVaXXYoUyQbCfB8NwM+mXFGc=";
++  };
++
++  sourceRoot = "${src.name}/libs/partners/chroma";
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    langchain-core
++    chromadb
++    numpy
++  ];
++
++  pythonImportsCheck = [ "langchain_chroma" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "langchain-chroma==(.*)"
++    ];
++  };
++
++  meta = {
++    description = "Build context-aware reasoning applications";
++    homepage = "https://github.com/langchain-ai/langchain";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a9f3da921c55..156c8b43790f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6481,6 +6481,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     rev = "v${version}";
--    hash = "sha256-Q8ZUc3fNfWeijPLUtgwkU2rv7SWSfi7Q1QOlt14O3nE=                 ";
-+    hash = "sha256-z/BtMe+CRS9l8WTG6CUjuDNCerYO41KKPUSESNz69SY=";
-   };
+   langchain = callPackage ../development/python-modules/langchain { };
  
-   frontend = buildNpmPackage {
-     inherit pname version src;
++  langchain-chroma = callPackage ../development/python-modules/langchain-chroma { };
++
+   langchain-community = callPackage ../development/python-modules/langchain-community { };
  
--    npmDepsHash = "sha256-nkJksj1FAOMqEDQS1k++E2izv9TT3PkoZLxzHIcHzvA=";
-+    npmDepsHash = "sha256-ODt5OIcSQNW6LGG6uE3d1Itn2oyXhzg45jjXxILE0vM=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
+   langchain-core = callPackage ../development/python-modules/langchain-core { };

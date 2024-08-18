@@ -1,39 +1,44 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.duckduckgo-search: fix dependencies
-Date: Sun, 18 Aug 2024 17:07:50 +0000
-Message-ID: <335642.patch.3c98b1d629e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.duckduckgo-search: v5.3.1 -> 6.1.7
+Date: Sun, 18 Aug 2024 17:07:51 +0000
+Message-ID: <335642.patch.adc7787c1da6@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/3c98b1d629e8c1000520dcd742fce5decc56180f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/adc7787c1da6c9b56e5502ffcdb97798b472369f
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61f63be6d860ee3bba291830270118522a240661)
+https://github.com/deedy5/duckduckgo_search/releases/tag/6.1.7
+(cherry picked from commit 6aa82395e0e46903aed83219f131ae5b7d1dc583)
 ---
- pkgs/development/python-modules/duckduckgo-search/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/duckduckgo-search/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-index c97b3fc9c551..f39a99ed5f30 100644
+index f39a99ed5f30..db9e071dadfc 100644
 --- a/pkgs/development/python-modules/duckduckgo-search/default.nix
 +++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
-@@ -6,6 +6,7 @@
-   pythonOlder,
-   setuptools,
-   orjson,
-+  pyreqwest-impersonate,
-   curl-cffi,
+@@ -15,7 +15,7 @@
  
-   # Optional dependencies
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-     click
-     curl-cffi
-     orjson
-+    pyreqwest-impersonate
-   ];
+ buildPythonPackage rec {
+   pname = "duckduckgo-search";
+-  version = "v5.3.1";
++  version = "6.1.7";
+   pyproject = true;
  
-   passthru.optional-dependencies = {
+   disabled = pythonOlder "3.8";
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "deedy5";
+     repo = "duckduckgo_search";
+-    rev = version;
+-    hash = "sha256-T7rlB3dU7y+HbHr1Ss9KkejlXFORhnv9Va7cFTRtfQU=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-CKZgrUm1kRuD/wqDjE8psDjOJ1nA1nnt3ZutU8LMaoI=";
+   };
+ 
+   build-system = [ setuptools ];

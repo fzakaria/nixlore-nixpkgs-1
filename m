@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiovlc: 0.4.0 -> 0.4.1
-Date: Sun, 18 Aug 2024 07:54:42 +0000
-Message-ID: <335521.merged.1723967682@nixpkgs.nixlore.dev>
-In-Reply-To: <335521@nixpkgs.nixlore.dev>
-References: <335521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.funsor: fix on both linux and darwin
+Date: Sun, 18 Aug 2024 07:58:54 +0000
+Message-ID: <335471.rc1720918242@nixpkgs.nixlore.dev>
+In-Reply-To: <335471.rc1720867147@nixpkgs.nixlore.dev>
+References: <335471@nixpkgs.nixlore.dev> <335471.rc1720867147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335471#discussion_r1720918242
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 681956ff5fe3c2a3e5568e660ff97262c2886d48.
+> diff --git a/pkgs/development/python-modules/funsor/default.nix b/pkgs/development/python-modules/funsor/default.nix
+> @@ -23,7 +28,7 @@
+>  buildPythonPackage rec {
+>    pname = "funsor";
+>    version = "0.4.6";
+> -  format = "setuptools";
+> +  pyproject = true;
+
+It doesn't seem to require it. Should I add it nonetheless ?

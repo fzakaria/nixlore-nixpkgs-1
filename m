@@ -1,93 +1,39 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/44] nixos/security.pki: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:17:56 +0000
-Message-ID: <335647.patch.8d0fd7394626@nixpkgs.nixlore.dev>
-In-Reply-To: <335647@nixpkgs.nixlore.dev>
-References: <335647@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.duckduckgo-search: fix dependencies
+Date: Sun, 18 Aug 2024 17:17:57 +0000
+Message-ID: <335646.patch.3c98b1d629e8@nixpkgs.nixlore.dev>
+In-Reply-To: <335646@nixpkgs.nixlore.dev>
+References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/8d0fd739462685a1e9a1081c1c9778bd6b17e55c
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/3c98b1d629e8c1000520dcd742fce5decc56180f
+X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 61f63be6d860ee3bba291830270118522a240661)
 ---
- nixos/modules/security/ca.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/duckduckgo-search/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
-index 76c1010f4199..9e5ad9fcf3a8 100644
---- a/nixos/modules/security/ca.nix
-+++ b/nixos/modules/security/ca.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
- let
+diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+index c97b3fc9c551..f39a99ed5f30 100644
+--- a/pkgs/development/python-modules/duckduckgo-search/default.nix
++++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
+@@ -6,6 +6,7 @@
+   pythonOlder,
+   setuptools,
+   orjson,
++  pyreqwest-impersonate,
+   curl-cffi,
  
-   cfg = config.security.pki;
-@@ -19,12 +16,12 @@ in
- {
+   # Optional dependencies
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+     click
+     curl-cffi
+     orjson
++    pyreqwest-impersonate
+   ];
  
-   options = {
--    security.pki.installCACerts = mkEnableOption "installing CA certificates to the system" // {
-+    security.pki.installCACerts = lib.mkEnableOption "installing CA certificates to the system" // {
-       default = true;
-       internal = true;
-     };
- 
--    security.pki.useCompatibleBundle = mkEnableOption ''
-+    security.pki.useCompatibleBundle = lib.mkEnableOption ''
-       usage of a compatibility bundle.
- 
-       Such a bundle consists exclusively of `BEGIN CERTIFICATE` and no `BEGIN TRUSTED CERTIFICATE`,
-@@ -36,10 +33,10 @@ in
-       certificates themselves. This can have security consequences depending on your usecases
-     '';
- 
--    security.pki.certificateFiles = mkOption {
--      type = types.listOf types.path;
-+    security.pki.certificateFiles = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-       default = [];
--      example = literalExpression ''[ "''${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" ]'';
-+      example = lib.literalExpression ''[ "''${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" ]'';
-       description = ''
-         A list of files containing trusted root certificates in PEM
-         format. These are concatenated to form
-@@ -49,10 +46,10 @@ in
-       '';
-     };
- 
--    security.pki.certificates = mkOption {
--      type = types.listOf types.str;
-+    security.pki.certificates = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [];
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         [ '''
-             NixOS.org
-             =========
-@@ -69,8 +66,8 @@ in
-       '';
-     };
- 
--    security.pki.caCertificateBlacklist = mkOption {
--      type = types.listOf types.str;
-+    security.pki.caCertificateBlacklist = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [];
-       example = [
-         "WoSign" "WoSign China"
-@@ -87,7 +84,7 @@ in
- 
-   };
- 
--  config = mkIf cfg.installCACerts {
-+  config = lib.mkIf cfg.installCACerts {
- 
-     # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
-     environment.etc."ssl/certs/ca-certificates.crt".source = caBundle;
+   passthru.optional-dependencies = {

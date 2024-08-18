@@ -1,92 +1,41 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python311Packages.langchain-chroma: init at 0.1.1
-Date: Sun, 18 Aug 2024 17:07:39 +0000
-Message-ID: <335642.patch.8410c4f51d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.langchain-chroma: 0.1.1 -> 0.2.9
+Date: Sun, 18 Aug 2024 17:07:40 +0000
+Message-ID: <335642.patch.b6de5d28535f@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/8410c4f51d5e390ae34af373445c26286404c12f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/b6de5d28535f3973ca0c96fd10b4f5e7d1c4dfaa
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 527e89135f73f17a94559e24141eb94bc342c458)
+(cherry picked from commit 13f08ccd518e99bdc6767c10e1f9df56dec5cd64)
 ---
- .../langchain-chroma/default.nix              | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/langchain-chroma/default.nix
+ .../development/python-modules/langchain-chroma/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
-new file mode 100644
-index 000000000000..fb11a1abeed4
---- /dev/null
+index fb11a1abeed4..8afb70b1a467 100644
+--- a/pkgs/development/python-modules/langchain-chroma/default.nix
 +++ b/pkgs/development/python-modules/langchain-chroma/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  chromadb,
-+  langchain-core,
-+  numpy,
-+  poetry-core,
-+  pytestCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "langchain-chroma";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "langchain-ai";
-+    repo = "langchain";
-+    rev = "refs/tags/langchain-chroma==${version}";
-+    hash = "sha256-PW4vfZVccuYnaR0jtOfHVaXXYoUyQbCfB8NwM+mXFGc=";
-+  };
-+
-+  sourceRoot = "${src.name}/libs/partners/chroma";
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    langchain-core
-+    chromadb
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [ "langchain_chroma" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "langchain-chroma==(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Build context-aware reasoning applications";
-+    homepage = "https://github.com/langchain-ai/langchain";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9f3da921c55..156c8b43790f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6481,6 +6481,8 @@ self: super: with self; {
+@@ -12,14 +12,14 @@
  
-   langchain = callPackage ../development/python-modules/langchain { };
+ buildPythonPackage rec {
+   pname = "langchain-chroma";
+-  version = "0.1.1";
++  version = "0.2.9";
+   pyproject = true;
  
-+  langchain-chroma = callPackage ../development/python-modules/langchain-chroma { };
-+
-   langchain-community = callPackage ../development/python-modules/langchain-community { };
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+-    rev = "refs/tags/langchain-chroma==${version}";
+-    hash = "sha256-PW4vfZVccuYnaR0jtOfHVaXXYoUyQbCfB8NwM+mXFGc=";
++    rev = "refs/tags/langchain-core==${version}";
++    hash = "sha256-/BUn/NxaE9l3VY6dPshr1JJaHTGzn9NMQhSQ2De65Jg=";
+   };
  
-   langchain-core = callPackage ../development/python-modules/langchain-core { };
+   sourceRoot = "${src.name}/libs/partners/chroma";

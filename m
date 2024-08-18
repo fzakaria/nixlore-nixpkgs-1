@@ -1,48 +1,36 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Shivaraj B H" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] open-webui: 0.3.9 -> 0.3.10
-Date: Sun, 18 Aug 2024 17:07:35 +0000
-Message-ID: <335642.patch.11345736b209@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] open-webui: Follow contribution guidelines for `meta.description`
+Date: Sun, 18 Aug 2024 17:07:36 +0000
+Message-ID: <335642.patch.758417559dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/11345736b209e9e6b03581796e5460419108cff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/758417559dc698615b09089509ba661268884555
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/open-webui/open-webui/compare/v0.3.9..v0.3.10
-changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.10
-(cherry picked from commit cb69fb4ee87999aad2a196cc2e02fd10285c958f)
+You can find the guidelines for `meta.description` at
+https://github.com/NixOS/nixpkgs/blob/9f918d616c5321ad374ae6cb5ea89c9e04bf3e58/pkgs/README.md?plain=1#L375-L383
+
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+(cherry picked from commit aa951ab1231ce90bf403eb50c5239bc48261085b)
 ---
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 71d93e988d6a..11a695e01399 100644
+index 11a695e01399..ee98dae91048 100644
 --- a/pkgs/by-name/op/open-webui/package.nix
 +++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -7,19 +7,19 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.3.9";
-+  version = "0.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     rev = "v${version}";
--    hash = "sha256-mDxKjJfyOwTfDQ2khZihT3S2J5qUpW/cNU00rK2tplA=";
-+    hash = "sha256-Q8ZUc3fNfWeijPLUtgwkU2rv7SWSfi7Q1QOlt14O3nE=                 ";
+@@ -136,7 +136,7 @@ python3.pkgs.buildPythonApplication rec {
    };
  
-   frontend = buildNpmPackage {
-     inherit pname version src;
- 
--    npmDepsHash = "sha256-+sZ8tknOvJ5odDupdxdFghhG924R9JFZ+m/rJZYyILc=";
-+    npmDepsHash = "sha256-nkJksj1FAOMqEDQS1k++E2izv9TT3PkoZLxzHIcHzvA=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
+   meta = {
+-    description = "Full-stack of open-webui. open-webui is a user-friendly WebUI for LLMs (Formerly Ollama WebUI)";
++    description = "Comprehensive suite for LLMs with a user-friendly WebUI";
+     homepage = "https://github.com/open-webui/open-webui";
+     changelog = "https://github.com/open-webui/open-webui/blob/${src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;

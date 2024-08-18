@@ -1,42 +1,45 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] nixos/services.irqbalance: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:52 +0000
-Message-ID: <335603.patch.d71be6eda5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/services.joycond: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:53 +0000
+Message-ID: <335603.patch.f5c96d88c1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/d71be6eda5e2a95d9ce93bbba8ee5f8c3c2b835e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/f5c96d88c1d87fa801c831abde2113a1217af993
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/irqbalance.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ nixos/modules/services/hardware/joycond.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/irqbalance.nix b/nixos/modules/services/hardware/irqbalance.nix
-index c79e0eb83ece..42878725cca3 100644
---- a/nixos/modules/services/hardware/irqbalance.nix
-+++ b/nixos/modules/services/hardware/irqbalance.nix
-@@ -1,17 +1,14 @@
- #
+diff --git a/nixos/modules/services/hardware/joycond.nix b/nixos/modules/services/hardware/joycond.nix
+index 106c19243c49..b6d2b8328af7 100644
+--- a/nixos/modules/services/hardware/joycond.nix
++++ b/nixos/modules/services/hardware/joycond.nix
+@@ -1,19 +1,15 @@
  { config, lib, pkgs, ... }:
+-
+ let
+   cfg = config.services.joycond;
+ in
 -
 -with lib;
 -
- let
- 
-   cfg = config.services.irqbalance;
- 
- in
  {
--  options.services.irqbalance.enable = mkEnableOption "irqbalance daemon";
-+  options.services.irqbalance.enable = lib.mkEnableOption "irqbalance daemon";
+   options.services.joycond = {
+-    enable = mkEnableOption "support for Nintendo Pro Controllers and Joycons";
++    enable = lib.mkEnableOption "support for Nintendo Pro Controllers and Joycons";
+ 
+-    package = mkPackageOption pkgs "joycond" { };
++    package = lib.mkPackageOption pkgs "joycond" { };
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ cfg.package ];
  
-     environment.systemPackages = [ pkgs.irqbalance ];
- 
+     services.udev.packages = [ cfg.package ];

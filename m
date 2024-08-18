@@ -1,27 +1,21 @@
-From: "ilaumjd" <ilaumjd@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.openstep-parser: init at 2.0.1
-Date: Sun, 18 Aug 2024 00:37:17 +0000
-Message-ID: <335100.rc1720865128@nixpkgs.nixlore.dev>
-In-Reply-To: <335100.rc1720759232@nixpkgs.nixlore.dev>
-References: <335100@nixpkgs.nixlore.dev> <335100.rc1720759232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manim-slides: add missing build dependency
+Date: Sun, 18 Aug 2024 00:37:38 +0000
+Message-ID: <335490.c2295043698@nixpkgs.nixlore.dev>
+In-Reply-To: <335490@nixpkgs.nixlore.dev>
+References: <335490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335100#discussion_r1720865128
-X-GitHub-Login: ilaumjd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335490#issuecomment-2295043698
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openstep-parser/default.nix b/pkgs/development/python-modules/openstep-parser/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "kronenthaler";
-> +    repo = "openstep-parser";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-xBxbSKiF6zVTwZGGjPADx1LkhQjX2VHZsct/xf3rkTs=";
+Result of `nixpkgs-review pr 335490` at 8b47eab3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I found test error on the original repo, is it because of that? Let me try to disable it now.
+  3 packages built successfully:
+
+- manim-slides
+- python311Packages.manim-slides
+- python312Packages.manim-slides

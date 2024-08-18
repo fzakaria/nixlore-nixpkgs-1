@@ -1,17 +1,17 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
-Date: Sun, 18 Aug 2024 16:58:32 +0000
-Message-ID: <335464.c2295325974@nixpkgs.nixlore.dev>
-In-Reply-To: <335464@nixpkgs.nixlore.dev>
-References: <335464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Sun, 18 Aug 2024 17:03:59 +0000
+Message-ID: <335342.rc1721021560@nixpkgs.nixlore.dev>
+In-Reply-To: <335342.rc1720858638@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev> <335342.rc1720858638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464#issuecomment-2295325974
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#discussion_r1721021560
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please also configure `nix-update-script` with the correct tag prefix (`yosys-`)
+> diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
 
-Done.
+Rebased.

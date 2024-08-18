@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepfilternet: fix compilation with Rust 1.80
-Date: Sun, 18 Aug 2024 11:59:47 +0000
-Message-ID: <334838.c2295235629@nixpkgs.nixlore.dev>
-In-Reply-To: <334838@nixpkgs.nixlore.dev>
-References: <334838@nixpkgs.nixlore.dev>
+Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
+Date: Sun, 18 Aug 2024 12:01:01 +0000
+Message-ID: <335016.c2295235988@nixpkgs.nixlore.dev>
+In-Reply-To: <335016@nixpkgs.nixlore.dev>
+References: <335016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334838#issuecomment-2295235629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2295235988
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It's commit c47a1e701df7f00352b8cf401fa79c0d2f5fcc59
+Pinging @LeSuisse in case he has an idea.
 
-https://discourse.nixos.org/t/rustc-explain-e0282-error-could-not-compile-time-lib/50765/4
+It looks like `install` on linux is fine with this idea, but macos is not:
+```
+install -m 0600 <(export) /tmp/foo.install
+install: /dev/fd/11: Inappropriate file type or format
+```
+(the file is never created, so if anything uses the env vars, it's very likely broken now)

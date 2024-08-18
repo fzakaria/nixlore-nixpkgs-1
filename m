@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yliceee" <yliceee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon: 1.27.5 -> 1.27.6
-Date: Sun, 18 Aug 2024 04:36:37 +0000
-Message-ID: <335507.patch.8db41acb41ff@nixpkgs.nixlore.dev>
-In-Reply-To: <335507@nixpkgs.nixlore.dev>
-References: <335507@nixpkgs.nixlore.dev>
+Subject: Documentation: `virtualisation.qemu.drives` is of type list, but has attributes
+Date: Sun, 18 Aug 2024 04:40:41 +0000
+Message-ID: <335508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335507/commits/8db41acb41ff81d431170111a05673a5c16cb2e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335508
+X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/moon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
+The option [`virtualisation.qemu.drives`](https://search.nixos.org/options?channel=24.05&show=virtualisation.qemu.drives&from=0&size=50&sort=relevance&type=packages&query=qemu.drives) is listed as having sub-options on search.nixos.org. However, both its listed type and [option declaration](https://github.com/NixOS/nixpkgs/blob/c3d4ac725177c030b1e289015989da2ad9d56af0/nixos/modules/virtualisation/qemu-vm.nix#L738) seem to agree that it is a list.
 
-diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
-index 87804dd7f720..849724b80148 100644
---- a/pkgs/development/tools/build-managers/moon/default.nix
-+++ b/pkgs/development/tools/build-managers/moon/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "moon";
--  version = "1.27.5";
-+  version = "1.27.6";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-FckWn8tHSuowhVSq1B/KqzXB4KlWMOWfmuVfKr/y7Hk=";
-+    hash = "sha256-oadbF1bXDaJPp6R7C6Ozm5NgFPmvPwgiPIDuRiNrWg8=";
-   };
- 
--  cargoHash = "sha256-rES9cHwOH/Zw0fYhYplQb8FJ/iOndFgskg5zRTMeMDI=";
-+  cargoHash = "sha256-p3CBjdWOutEWIQMWS5nAYAsE9BQf2MViyoLIOD1OE/s=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+## Proposal
+I don't have one. All of the `virtualisation.*` settings are frankly a headache to understand, and seem to not be documented thoroughly anywhere.
+Maybe these sub-options really do exist and someone more knowledgeable than me can explain how to set them.
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335508

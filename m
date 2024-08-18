@@ -1,30 +1,17 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] python312Packages.lib4sbom: 0.7.2 -> 0.7.3
-Date: Sun, 18 Aug 2024 20:27:31 +0000
-Message-ID: <335654.r2244390209@nixpkgs.nixlore.dev>
-In-Reply-To: <335654@nixpkgs.nixlore.dev>
-References: <335654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: init at 7.0.14
+Date: Sun, 18 Aug 2024 20:28:09 +0000
+Message-ID: <335665.c2295380761@nixpkgs.nixlore.dev>
+In-Reply-To: <335665@nixpkgs.nixlore.dev>
+References: <335665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335654#pullrequestreview-2244390209
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335665#issuecomment-2295380761
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Closes #333258
 
-cve-bin-tool works with new version of lib4sbom
-
-Result of `nixpkgs-review pr 335654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- cve-bin-tool
-- cve-bin-tool.dist
-- python311Packages.lib4sbom
-- python311Packages.lib4sbom.dist
-- python312Packages.lib4sbom
-- python312Packages.lib4sbom.dist
-
-Reviewed-by: teatwig <teatwig@users.noreply.github.com>
+Nice!!! How long it took you to build it? I've been trying many things in here: https://github.com/NixOS/nixpkgs/pull/333258

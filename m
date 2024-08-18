@@ -1,23 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.funsor: fix on both linux and darwin
-Date: Sun, 18 Aug 2024 01:01:53 +0000
-Message-ID: <335471.rc1720867147@nixpkgs.nixlore.dev>
-In-Reply-To: <335471.patch.f73ef29af83a@nixpkgs.nixlore.dev>
-References: <335471@nixpkgs.nixlore.dev> <335471.patch.f73ef29af83a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta: warn about misinterpreted *Array variables
+Date: Sun, 18 Aug 2024 01:04:59 +0000
+Message-ID: <335110.c2295049965@nixpkgs.nixlore.dev>
+In-Reply-To: <335110@nixpkgs.nixlore.dev>
+References: <335110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335471#discussion_r1720867147
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335110#issuecomment-2295049965
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/funsor/default.nix b/pkgs/development/python-modules/funsor/default.nix
-> @@ -23,7 +28,7 @@
->  buildPythonPackage rec {
->    pname = "funsor";
->    version = "0.4.6";
-> -  format = "setuptools";
-> +  pyproject = true;
+```bash
+    args+=" ${pytestFlagsArray[@]}"
+```
 
-Please don't forget to add `setuptools` to `build-system`.
+That’s not quite…
+
+Eh, whatever.

@@ -1,25 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
-Date: Sun, 18 Aug 2024 23:43:50 +0000
-Message-ID: <335666.rc1721089468@nixpkgs.nixlore.dev>
-In-Reply-To: <335666.patch.b42b649581b9@nixpkgs.nixlore.dev>
-References: <335666@nixpkgs.nixlore.dev> <335666.patch.b42b649581b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Sun, 18 Aug 2024 23:45:56 +0000
+Message-ID: <335593.rc1721089846@nixpkgs.nixlore.dev>
+In-Reply-To: <335593.patch.d00775c1d9a3@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev> <335593.patch.d00775c1d9a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#discussion_r1721089468
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#discussion_r1721089846
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-> @@ -1,3 +1,5 @@
-> +# shellcheck shell=bash disable=SC2034,SC2157
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1121,7 +1121,13 @@ substituteAllInPlace() {
+> [...]
+>  dumpVars() {
+>      if [ "${noDumpEnvVars:-0}" != 1 ]; then
+> -        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
+> +        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
+> +        # so first we create the file and then write to it
+> +        # See https://github.com/NixOS/nixpkgs/issues/335016
+> +        {
+> +            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" && \
 
-## [SC2034](https://www.shellcheck.net/wiki/SC2034) foo appears unused. Verify it or export it.
-
-What triggers this lint?
-
-## [SC2157](https://www.shellcheck.net/wiki/SC2157) Argument to implicit -n is always true due to literal strings.
-
-What triggers this lint?
+nit: `\` is unnecessary, `&&` should result in a line continuation

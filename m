@@ -1,53 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/44] nixos/services.deepin.dde-daemon: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:18:24 +0000
-Message-ID: <335647.patch.793ecf787783@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/44] nixos/services.espanso: remove `with lib;`
+Date: Sun, 18 Aug 2024 17:18:25 +0000
+Message-ID: <335647.patch.eeda33831185@nixpkgs.nixlore.dev>
 In-Reply-To: <335647@nixpkgs.nixlore.dev>
 References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/793ecf787783fc10a1ec89c2551691a7a62a482e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/eeda33831185a3a29e16959e5ab7e57aaa7f9892
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/deepin/dde-daemon.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/modules/services/desktops/espanso.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/deepin/dde-daemon.nix b/nixos/modules/services/desktops/deepin/dde-daemon.nix
-index ed4cd15bc271..2188276f4b22 100644
---- a/nixos/modules/services/desktops/deepin/dde-daemon.nix
-+++ b/nixos/modules/services/desktops/deepin/dde-daemon.nix
-@@ -1,11 +1,8 @@
- { config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+index a1f0b441e0d7..943c6fae86d9 100644
+--- a/nixos/modules/services/desktops/espanso.nix
++++ b/nixos/modules/services/desktops/espanso.nix
+@@ -1,20 +1,18 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
--
- {
+ let cfg = config.services.espanso;
+ in {
+   meta = { maintainers = with lib.maintainers; [ n8henrie numkem ]; };
  
-   meta = {
--    maintainers = teams.deepin.members;
-+    maintainers = lib.teams.deepin.members;
+   options = {
+     services.espanso = {
+-      enable = mkEnableOption "Espanso";
+-      package = mkPackageOption pkgs "espanso" {
++      enable = lib.mkEnableOption "Espanso";
++      package = lib.mkPackageOption pkgs "espanso" {
+         example = "pkgs.espanso-wayland";
+       };
+     };
    };
  
-   ###### interface
-@@ -14,7 +11,7 @@ with lib;
- 
-     services.deepin.dde-daemon = {
- 
--      enable = mkEnableOption "daemon for handling the deepin session settings";
-+      enable = lib.mkEnableOption "daemon for handling the deepin session settings";
- 
-     };
- 
-@@ -23,7 +20,7 @@ with lib;
- 
-   ###### implementation
- 
--  config = mkIf config.services.deepin.dde-daemon.enable {
-+  config = lib.mkIf config.services.deepin.dde-daemon.enable {
- 
-     environment.systemPackages = [ pkgs.deepin.dde-daemon ];
- 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.user.services.espanso = {
+       description = "Espanso daemon";
+       serviceConfig = {

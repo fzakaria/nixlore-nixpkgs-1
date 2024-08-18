@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Always use "nodev" for Grub to not fail on NVMe-powered AWS EC2 instances
-Date: Fri, 16 Aug 2024 14:09:50 +0000
-Message-ID: <311633.c2293583020@nixpkgs.nixlore.dev>
-In-Reply-To: <311633@nixpkgs.nixlore.dev>
-References: <311633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: add discord integration
+Date: Sun, 18 Aug 2024 07:45:26 +0000
+Message-ID: <311939.c2295163900@nixpkgs.nixlore.dev>
+In-Reply-To: <311939@nixpkgs.nixlore.dev>
+References: <311939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311633#issuecomment-2293583020
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311939#issuecomment-2295163900
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We actually dont support non-EFI anymore on AWS and can probably rip all this code out.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/atlauncher-executables-not-found/45450/44

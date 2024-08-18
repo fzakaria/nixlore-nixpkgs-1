@@ -1,19 +1,31 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
-Date: Sun, 18 Aug 2024 13:28:15 +0000
-Message-ID: <335016.c2295263016@nixpkgs.nixlore.dev>
-In-Reply-To: <335016@nixpkgs.nixlore.dev>
-References: <335016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: fix runtime dependencies
+Date: Sun, 18 Aug 2024 13:31:27 +0000
+Message-ID: <334633.r2244309876@nixpkgs.nixlore.dev>
+In-Reply-To: <334633@nixpkgs.nixlore.dev>
+References: <334633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2295263016
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334633#pullrequestreview-2244309876
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like `install` on linux is fine with this idea, but macos is not:
+Approved.
 
-https://debbugs.gnu.org/cgi/bugreport.cgi?bug=70411
+Nice find :+1: It looks like this makes hwinfo output quite a bit more information than before.
 
-Someone sent a feedback to Apple, but who knows if/when the underlying issue in XNU will be fixed.
+```console
+$ nix run .#hwinfo > a
+$ nix run nixpkgs#hwinfo > b
+$ wc -l a b
+  27043 a
+   6651 b
+```
+
+It would be nice if this could be accomplished without wrapping hwinfo, as seen in the suggestion. That said, this PR already solves a deficiency with hwinfo, so I'm already fine to see this merged :+1:
+
+This was also a reminder for me to look into moving this to `pkgs/by-name` and use `--replace-fail` in other parts of this package :+1: I'll look into that after this merge.
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>

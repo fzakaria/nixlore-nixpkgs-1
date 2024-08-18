@@ -1,141 +1,262 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] nixos/services.cntlm: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:36 +0000
-Message-ID: <335631.patch.543833269065@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos/services.consul: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:37 +0000
+Message-ID: <335631.patch.6c6b5e7f8067@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/543833269065e1971fe5214c090caebdc405b779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/6c6b5e7f8067725b2fab0326990b110d12a0dc1d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/cntlm.nix | 51 ++++++++++-----------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+ nixos/modules/services/networking/consul.nix | 92 ++++++++++----------
+ 1 file changed, 45 insertions(+), 47 deletions(-)
 
-diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
-index 16e9c3bb87b5..4615380c41eb 100644
---- a/nixos/modules/services/networking/cntlm.nix
-+++ b/nixos/modules/services/networking/cntlm.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+index 2d9b10514a72..855d3872aa62 100644
+--- a/nixos/modules/services/networking/consul.nix
++++ b/nixos/modules/services/networking/consul.nix
+@@ -1,6 +1,4 @@
+ { config, lib, pkgs, utils, ... }:
 -
 -with lib;
--
  let
  
-   cfg = config.services.cntlm;
-@@ -16,11 +13,11 @@ let
-       Username ${cfg.username}
-       Domain ${cfg.domain}
-       Password ${cfg.password}
--      ${optionalString (cfg.netbios_hostname != "") "Workstation ${cfg.netbios_hostname}"}
--      ${concatMapStrings (entry: "Proxy ${entry}\n") cfg.proxy}
--      ${optionalString (cfg.noproxy != []) "NoProxy ${concatStringsSep ", " cfg.noproxy}"}
-+      ${lib.optionalString (cfg.netbios_hostname != "") "Workstation ${cfg.netbios_hostname}"}
-+      ${lib.concatMapStrings (entry: "Proxy ${entry}\n") cfg.proxy}
-+      ${lib.optionalString (cfg.noproxy != []) "NoProxy ${lib.concatStringsSep ", " cfg.noproxy}"}
+   dataDir = "/var/lib/consul";
+@@ -16,8 +14,8 @@ let
+   configFiles = [ "/etc/consul.json" "/etc/consul-addrs.json" ]
+     ++ cfg.extraConfigFiles;
  
--      ${concatMapStrings (port: ''
-+      ${lib.concatMapStrings (port: ''
-         Listen ${toString port}
-       '') cfg.port}
+-  devices = attrValues (filterAttrs (_: i: i != null) cfg.interface);
+-  systemdDevices = forEach devices
++  devices = lib.attrValues (lib.filterAttrs (_: i: i != null) cfg.interface);
++  systemdDevices = lib.forEach devices
+     (i: "sys-subsystem-net-devices-${utils.escapeSystemdPath i}.device");
+ in
+ {
+@@ -25,26 +23,26 @@ in
  
-@@ -33,36 +30,36 @@ in
+     services.consul = {
  
-   options.services.cntlm = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Enables the consul daemon.
+         '';
+       };
  
--    enable = mkEnableOption "cntlm, which starts a local proxy";
-+    enable = lib.mkEnableOption "cntlm, which starts a local proxy";
+-      package = mkPackageOption pkgs "consul" { };
++      package = lib.mkPackageOption pkgs "consul" { };
  
--    username = mkOption {
--      type = types.str;
-+    username = lib.mkOption {
-+      type = lib.types.str;
-       description = ''
-         Proxy account name, without the possibility to include domain name ('at' sign is interpreted literally).
-       '';
-     };
+-      webUi = mkOption {
+-        type = types.bool;
++      webUi = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Enables the web interface on the consul http port.
+         '';
+       };
  
--    domain = mkOption {
--      type = types.str;
-+    domain = lib.mkOption {
-+      type = lib.types.str;
-       description = "Proxy account domain/workgroup name.";
-     };
+-      leaveOnStop = mkOption {
+-        type = types.bool;
++      leaveOnStop = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           If enabled, causes a leave action to be sent when closing consul.
+@@ -57,16 +55,16 @@ in
  
--    password = mkOption {
-+    password = lib.mkOption {
-       default = "/etc/cntlm.password";
--      type = types.str;
-+      type = lib.types.str;
-       description = "Proxy account password. Note: use chmod 0600 on /etc/cntlm.password for security.";
-     };
+       interface = {
  
--    netbios_hostname = mkOption {
--      type = types.str;
-+    netbios_hostname = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
-       description = ''
-         The hostname of your machine.
-       '';
-     };
+-        advertise = mkOption {
+-          type = types.nullOr types.str;
++        advertise = lib.mkOption {
++          type = lib.types.nullOr lib.types.str;
+           default = null;
+           description = ''
+             The name of the interface to pull the advertise_addr from.
+           '';
+         };
  
--    proxy = mkOption {
--      type = types.listOf types.str;
-+    proxy = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       description = ''
-         A list of NTLM/NTLMv2 authenticating HTTP proxies.
+-        bind = mkOption {
+-          type = types.nullOr types.str;
++        bind = lib.mkOption {
++          type = lib.types.nullOr lib.types.str;
+           default = null;
+           description = ''
+             The name of the interface to pull the bind_addr from.
+@@ -74,16 +72,16 @@ in
+         };
+       };
  
-@@ -73,29 +70,29 @@ in
-       example = [ "proxy.example.com:81" ];
-     };
+-      forceAddrFamily = mkOption {
+-        type = types.enum [ "any" "ipv4" "ipv6" ];
++      forceAddrFamily = lib.mkOption {
++        type = lib.types.enum [ "any" "ipv4" "ipv6" ];
+         default = "any";
+         description = ''
+           Whether to bind ipv4/ipv6 or both kind of addresses.
+         '';
+       };
  
--    noproxy = mkOption {
-+    noproxy = lib.mkOption {
-       description = ''
-         A list of domains where the proxy is skipped.
-       '';
-       default = [];
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       example = [ "*.example.com" "example.com" ];
-     };
+-      forceIpv4 = mkOption {
+-        type = types.nullOr types.bool;
++      forceIpv4 = lib.mkOption {
++        type = lib.types.nullOr lib.types.bool;
+         default = null;
+         description = ''
+           Deprecated: Use consul.forceAddrFamily instead.
+@@ -91,26 +89,26 @@ in
+         '';
+       };
  
--    port = mkOption {
-+    port = lib.mkOption {
-       default = [3128];
--      type = types.listOf types.port;
-+      type = lib.types.listOf lib.types.port;
-       description = "Specifies on which ports the cntlm daemon listens.";
-     };
+-      dropPrivileges = mkOption {
+-        type = types.bool;
++      dropPrivileges = lib.mkOption {
++        type = lib.types.bool;
+         default = true;
+         description = ''
+           Whether the consul agent should be run as a non-root consul user.
+         '';
+       };
  
--    extraConfig = mkOption {
--      type = types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.lines;
-       default = "";
-       description = "Additional config appended to the end of the generated {file}`cntlm.conf`.";
-     };
+-      extraConfig = mkOption {
++      extraConfig = lib.mkOption {
+         default = { };
+-        type = types.attrsOf types.anything;
++        type = lib.types.attrsOf lib.types.anything;
+         description = ''
+           Extra configuration options which are serialized to json and added
+           to the config.json file.
+         '';
+       };
  
--    configText = mkOption {
--       type = types.lines;
-+    configText = lib.mkOption {
-+       type = lib.types.lines;
-        default = "";
-        description = "Verbatim contents of {file}`cntlm.conf`.";
-     };
-@@ -104,7 +101,7 @@ in
+-      extraConfigFiles = mkOption {
++      extraConfigFiles = lib.mkOption {
+         default = [ ];
+-        type = types.listOf types.str;
++        type = lib.types.listOf lib.types.str;
+         description = ''
+           Additional configuration files to pass to consul
+           NOTE: These will not trigger the service to be restarted when altered.
+@@ -118,32 +116,32 @@ in
+       };
  
-   ###### implementation
+       alerts = {
+-        enable = mkEnableOption "consul-alerts";
++        enable = lib.mkEnableOption "consul-alerts";
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.cntlm = {
-       description = "CNTLM is an NTLM / NTLM Session Response / NTLMv2 authenticating HTTP proxy";
-       after = [ "network.target" ];
+-        package = mkPackageOption pkgs "consul-alerts" { };
++        package = lib.mkPackageOption pkgs "consul-alerts" { };
+ 
+-        listenAddr = mkOption {
++        listenAddr = lib.mkOption {
+           description = "Api listening address.";
+           default = "localhost:9000";
+-          type = types.str;
++          type = lib.types.str;
+         };
+ 
+-        consulAddr = mkOption {
++        consulAddr = lib.mkOption {
+           description = "Consul api listening address";
+           default = "localhost:8500";
+-          type = types.str;
++          type = lib.types.str;
+         };
+ 
+-        watchChecks = mkOption {
++        watchChecks = lib.mkOption {
+           description = "Whether to enable check watcher.";
+           default = true;
+-          type = types.bool;
++          type = lib.types.bool;
+         };
+ 
+-        watchEvents = mkOption {
++        watchEvents = lib.mkOption {
+           description = "Whether to enable event watcher.";
+           default = true;
+-          type = types.bool;
++          type = lib.types.bool;
+         };
+       };
+ 
+@@ -151,8 +149,8 @@ in
+ 
+   };
+ 
+-  config = mkIf cfg.enable (
+-    mkMerge [{
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [{
+ 
+       users.users.consul = {
+         description = "Consul agent daemon user";
+@@ -182,18 +180,18 @@ in
+         after = [ "network.target" ] ++ systemdDevices;
+         bindsTo = systemdDevices;
+         restartTriggers = [ config.environment.etc."consul.json".source ]
+-          ++ mapAttrsToList (_: d: d.source)
+-            (filterAttrs (n: _: hasPrefix "consul.d/" n) config.environment.etc);
++          ++ lib.mapAttrsToList (_: d: d.source)
++            (lib.filterAttrs (n: _: lib.hasPrefix "consul.d/" n) config.environment.etc);
+ 
+         serviceConfig = {
+           ExecStart = "@${lib.getExe cfg.package} consul agent -config-dir /etc/consul.d"
+-            + concatMapStrings (n: " -config-file ${n}") configFiles;
++            + lib.concatMapStrings (n: " -config-file ${n}") configFiles;
+           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+           PermissionsStartOnly = true;
+           User = if cfg.dropPrivileges then "consul" else null;
+           Restart = "on-failure";
+           TimeoutStartSec = "infinity";
+-        } // (optionalAttrs (cfg.leaveOnStop) {
++        } // (lib.optionalAttrs (cfg.leaveOnStop) {
+           ExecStop = "${lib.getExe cfg.package} leave";
+         });
+ 
+@@ -231,8 +229,8 @@ in
+           echo "{" > /etc/consul-addrs.json
+           delim=" "
+         ''
+-        + concatStrings (flip mapAttrsToList cfg.interface (name: i:
+-          optionalString (i != null) ''
++        + lib.concatStrings (lib.flip lib.mapAttrsToList cfg.interface (name: i:
++          lib.optionalString (i != null) ''
+             echo "$delim \"${name}_addr\": \"$(getAddr "${i}")\"" >> /etc/consul-addrs.json
+             delim=","
+           ''))
+@@ -243,11 +241,11 @@ in
+     }
+ 
+     # deprecated
+-    (mkIf (cfg.forceIpv4 != null && cfg.forceIpv4) {
++    (lib.mkIf (cfg.forceIpv4 != null && cfg.forceIpv4) {
+       services.consul.forceAddrFamily = "ipv4";
+     })
+ 
+-    (mkIf (cfg.alerts.enable) {
++    (lib.mkIf (cfg.alerts.enable) {
+       systemd.services.consul-alerts = {
+         wantedBy = [ "multi-user.target" ];
+         after = [ "consul.service" ];
+@@ -259,8 +257,8 @@ in
+             ${lib.getExe cfg.alerts.package} start \
+               --alert-addr=${cfg.alerts.listenAddr} \
+               --consul-addr=${cfg.alerts.consulAddr} \
+-              ${optionalString cfg.alerts.watchChecks "--watch-checks"} \
+-              ${optionalString cfg.alerts.watchEvents "--watch-events"}
++              ${lib.optionalString cfg.alerts.watchChecks "--watch-checks"} \
++              ${lib.optionalString cfg.alerts.watchEvents "--watch-events"}
+           '';
+           User = if cfg.dropPrivileges then "consul" else null;
+           Restart = "on-failure";

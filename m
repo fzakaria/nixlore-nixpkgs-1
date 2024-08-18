@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicrune" <panicrune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-supergrafx: unstable-2024-08-09 -> unstable-2024-08-16
-Date: Sun, 18 Aug 2024 09:29:28 +0000
-Message-ID: <335562.patch.12f2a32fdefb@nixpkgs.nixlore.dev>
-In-Reply-To: <335562@nixpkgs.nixlore.dev>
-References: <335562@nixpkgs.nixlore.dev>
+Subject: Update request: xdragon (description)
+Date: Sun, 18 Aug 2024 09:29:36 +0000
+Message-ID: <335563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335562/commits/12f2a32fdefb24c4000f4635222bbe76dc688969
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335563
+X-GitHub-Login: panicrune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: xdragon
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 0231400254ca..955f51cbdcde 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -115,10 +115,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "beetle-supergrafx-libretro",
--            "rev": "dfff1f9c032b9556a070ae6848d1e28df3023e4d",
--            "hash": "sha256-nMu+sXxTtMKA+OajEYa2/OMsLThRr7C3PEC5UwrtCzI="
-+            "rev": "2379eedc1d057e6b0ec465e4519e20c0fd66c5dc",
-+            "hash": "sha256-zeKs0NcdZo3AY3Zv11nK4iLSq2l6jBZcAI4gbUg3gjQ="
-         },
--        "version": "unstable-2024-08-09"
-+        "version": "unstable-2024-08-16"
-     },
-     "beetle-vb": {
-         "fetcher": "fetchFromGitHub",
+- Upstream description: `simple drag-and-drop source/sink for X or Wayland`
+- Nixpkgs description: `Simple drag-and-drop source/sink for X (called dragon in upstream)`
+
+It is not apparent anywhere in nixpkgs that this package also works natively on Wayland.
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+I have also found #162874 and (https://github.com/mwh/dragon/issues/17) where by now the "preferred" alt. name for the package seems to be "dragon-drop" (which was used for nixpkgs before). Maybe it is warranted to re-open a discussion about the package name.
+
+**Notify maintainers**
+
+@dasJ 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335563

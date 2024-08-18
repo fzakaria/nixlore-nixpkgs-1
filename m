@@ -1,119 +1,147 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nixos/services.zeyple: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:13 +0000
-Message-ID: <335618.patch.5b2cfbc9690b@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/services.matrix-appservice-discord: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:14 +0000
+Message-ID: <335618.patch.0db184a1321a@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/5b2cfbc9690b63cad900edbdac67b4c745823a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/0db184a1321a74fe289bc3d83e57fc43db726d5d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/zeyple.nix | 36 ++++++++++++--------------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ .../services/matrix/appservice-discord.nix    | 53 +++++++++----------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/modules/services/mail/zeyple.nix b/nixos/modules/services/mail/zeyple.nix
-index 6f6a1799bc0a..2f9164f700fe 100644
---- a/nixos/modules/services/mail/zeyple.nix
-+++ b/nixos/modules/services/mail/zeyple.nix
-@@ -1,6 +1,4 @@
- { config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/matrix/appservice-discord.nix b/nixos/modules/services/matrix/appservice-discord.nix
+index 7f3a1ed3e20a..cbe265d35944 100644
+--- a/nixos/modules/services/matrix/appservice-discord.nix
++++ b/nixos/modules/services/matrix/appservice-discord.nix
+@@ -1,7 +1,4 @@
+ { config, options, pkgs, lib, ... }:
 -
 -with lib;
+-
  let
-   cfg = config.services.zeyple;
-   ini = pkgs.formats.ini { };
-@@ -16,10 +14,10 @@ let
-   '';
+   dataDir = "/var/lib/matrix-appservice-discord";
+   registrationFile = "${dataDir}/discord-registration.yaml";
+@@ -13,14 +10,14 @@ let
  in {
-   options.services.zeyple = {
--    enable = mkEnableOption "Zeyple, an utility program to automatically encrypt outgoing emails with GPG";
-+    enable = lib.mkEnableOption "Zeyple, an utility program to automatically encrypt outgoing emails with GPG";
+   options = {
+     services.matrix-appservice-discord = {
+-      enable = mkEnableOption "a bridge between Matrix and Discord";
++      enable = lib.mkEnableOption "a bridge between Matrix and Discord";
  
--    user = mkOption {
--      type = types.str;
-+    user = lib.mkOption {
-+      type = lib.types.str;
-       default = "zeyple";
-       description = ''
-         User to run Zeyple as.
-@@ -32,8 +30,8 @@ in {
-       '';
-     };
+-      package = mkPackageOption pkgs "matrix-appservice-discord" { };
++      package = lib.mkPackageOption pkgs "matrix-appservice-discord" { };
  
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "zeyple";
-       description = ''
-         Group to use to run Zeyple.
-@@ -46,7 +44,7 @@ in {
-       '';
-     };
+-      settings = mkOption rec {
+-        # TODO: switch to types.config.json as prescribed by RFC42 once it's implemented
+-        type = types.attrs;
+-        apply = recursiveUpdate default;
++      settings = lib.mkOption rec {
++        # TODO: switch to lib.types.config.json as prescribed by RFC42 once it's implemented
++        type = lib.types.attrs;
++        apply = lib.recursiveUpdate default;
+         default = {
+           database = {
+             filename = "${dataDir}/discord.db";
+@@ -33,7 +30,7 @@ in {
+             botToken = "";
+           };
+         };
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             bridge = {
+               domain = "public-domain.tld";
+@@ -55,8 +52,8 @@ in {
+         '';
+       };
  
--    settings = mkOption {
-+    settings = lib.mkOption {
-       type = ini.type;
-       default = { };
-       description = ''
-@@ -56,21 +54,21 @@ in {
-       '';
-     };
+-      environmentFile = mkOption {
+-        type = types.nullOr types.path;
++      environmentFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
+         default = null;
+         description = ''
+           File containing environment variables to be passed to the matrix-appservice-discord service,
+@@ -66,36 +63,36 @@ in {
+         '';
+       };
  
--    keys = mkOption {
--      type = with types; listOf path;
-+    keys = lib.mkOption {
-+      type = with lib.types; listOf path;
-       description = "List of public key files that will be imported by gpg.";
-     };
+-      url = mkOption {
+-        type = types.str;
++      url = lib.mkOption {
++        type = lib.types.str;
+         default = "http://localhost:${toString cfg.port}";
+-        defaultText = literalExpression ''"http://localhost:''${toString config.${opt.port}}"'';
++        defaultText = lib.literalExpression ''"http://localhost:''${toString config.${opt.port}}"'';
+         description = ''
+           The URL where the application service is listening for HS requests.
+         '';
+       };
  
--    rotateLogs = mkOption {
--      type = types.bool;
-+    rotateLogs = lib.mkOption {
-+      type = lib.types.bool;
-       default = true;
-       description = "Whether to enable rotation of log files.";
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 9005; # from https://github.com/Half-Shot/matrix-appservice-discord/blob/master/package.json#L11
+         description = ''
+           Port number on which the bridge should listen for internal communication with the Matrix homeserver.
+         '';
+       };
+ 
+-      localpart = mkOption {
+-        type = with types; nullOr str;
++      localpart = lib.mkOption {
++        type = with lib.types; nullOr str;
+         default = null;
+         description = ''
+           The user_id localpart to assign to the AS.
+         '';
+       };
+ 
+-      serviceDependencies = mkOption {
+-        type = with types; listOf str;
+-        default = optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
+-        defaultText = literalExpression ''
+-          optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
++      serviceDependencies = lib.mkOption {
++        type = with lib.types; listOf str;
++        default = lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
++        defaultText = lib.literalExpression ''
++          lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
+         '';
+         description = ''
+           List of Systemd services to require and wait for when starting the application service,
+@@ -105,7 +102,7 @@ in {
      };
    };
  
 -  config = mkIf cfg.enable {
--    users.groups = optionalAttrs (cfg.group == "zeyple") { "${cfg.group}" = { }; };
--    users.users = optionalAttrs (cfg.user == "zeyple") {
 +  config = lib.mkIf cfg.enable {
-+    users.groups = lib.optionalAttrs (cfg.group == "zeyple") { "${cfg.group}" = { }; };
-+    users.users = lib.optionalAttrs (cfg.user == "zeyple") {
-       "${cfg.user}" = {
-         isSystemUser = true;
-         group = cfg.group;
-@@ -78,14 +76,14 @@ in {
+     systemd.services.matrix-appservice-discord = {
+       description = "A bridge between Matrix and Discord.";
+ 
+@@ -117,8 +114,8 @@ in {
+         if [ ! -f '${registrationFile}' ]; then
+           ${cfg.package}/bin/matrix-appservice-discord \
+             --generate-registration \
+-            --url=${escapeShellArg cfg.url} \
+-            ${optionalString (cfg.localpart != null) "--localpart=${escapeShellArg cfg.localpart}"} \
++            --url=${lib.escapeShellArg cfg.url} \
++            ${lib.optionalString (cfg.localpart != null) "--localpart=${lib.escapeShellArg cfg.localpart}"} \
+             --config='${settingsFile}' \
+             --file='${registrationFile}'
+         fi
+@@ -151,5 +148,5 @@ in {
      };
+   };
  
-     services.zeyple.settings = {
--      zeyple = mapAttrs (name: mkDefault) {
-+      zeyple = lib.mapAttrs (name: lib.mkDefault) {
-         log_file = "/var/log/zeyple/zeyple.log";
-         force_encrypt = true;
-       };
- 
--      gpg = mapAttrs (name: mkDefault) { home = "${gpgHome}"; };
-+      gpg = lib.mapAttrs (name: lib.mkDefault) { home = "${gpgHome}"; };
- 
--      relay = mapAttrs (name: mkDefault) {
-+      relay = lib.mapAttrs (name: lib.mkDefault) {
-         host = "localhost";
-         port = 10026;
-       };
-@@ -98,7 +96,7 @@ in {
-       mode = "0600";
-     };
- 
--    services.logrotate = mkIf cfg.rotateLogs {
-+    services.logrotate = lib.mkIf cfg.rotateLogs {
-       enable = true;
-       settings.zeyple = {
-         files = cfg.settings.zeyple.log_file;
+-  meta.maintainers = with maintainers; [ pacien ];
++  meta.maintainers = with lib.maintainers; [ pacien ];
+ }

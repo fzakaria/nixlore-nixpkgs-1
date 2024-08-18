@@ -1,57 +1,66 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] nixos/services.telepathy: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:23 +0000
-Message-ID: <335603.patch.506e98b3066d@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] nixos/services.tumbler: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:24 +0000
+Message-ID: <335603.patch.dee0a9173011@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/506e98b3066d0df23e36988567df78ba1f926219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/dee0a9173011dc3184a659653d03acd81175c84a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/telepathy.nix | 12 ++++--------
+ nixos/modules/services/desktops/tumbler.nix | 12 ++++--------
  1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/telepathy.nix b/nixos/modules/services/desktops/telepathy.nix
-index b5f6a5fcbcfd..8f8adf7f4f83 100644
---- a/nixos/modules/services/desktops/telepathy.nix
-+++ b/nixos/modules/services/desktops/telepathy.nix
-@@ -1,13 +1,9 @@
- # Telepathy daemon.
+diff --git a/nixos/modules/services/desktops/tumbler.nix b/nixos/modules/services/desktops/tumbler.nix
+index f5341df2f7a4..a52767301949 100644
+--- a/nixos/modules/services/desktops/tumbler.nix
++++ b/nixos/modules/services/desktops/tumbler.nix
+@@ -1,9 +1,5 @@
+ # Tumbler
 -
- { config, lib, pkgs, ... }:
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
+ let
+ 
+   cfg = config.services.tumbler;
+@@ -13,13 +9,13 @@ in
  {
  
-   meta = {
--    maintainers = teams.gnome.members;
-+    maintainers = lib.teams.gnome.members;
+   imports = [
+-    (mkRemovedOptionModule
++    (lib.mkRemovedOptionModule
+       [ "services" "tumbler" "package" ]
+       "")
+   ];
+ 
+   meta = with lib; {
+-    maintainers = with maintainers; [ ] ++ teams.pantheon.members;
++    maintainers = with lib.maintainers; [ ] ++ lib.teams.pantheon.members;
    };
  
    ###### interface
-@@ -16,8 +12,8 @@ with lib;
+@@ -28,7 +24,7 @@ in
  
-     services.telepathy = {
+     services.tumbler = {
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable Telepathy service, a communications framework
-@@ -32,7 +28,7 @@ with lib;
+-      enable = mkEnableOption "Tumbler, A D-Bus thumbnailer service";
++      enable = lib.mkEnableOption "Tumbler, A D-Bus thumbnailer service";
+ 
+     };
+ 
+@@ -37,7 +33,7 @@ in
  
    ###### implementation
  
--  config = mkIf config.services.telepathy.enable {
-+  config = lib.mkIf config.services.telepathy.enable {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     environment.systemPackages = [ pkgs.telepathy-mission-control ];
- 
+     environment.systemPackages = with pkgs.xfce; [
+       tumbler

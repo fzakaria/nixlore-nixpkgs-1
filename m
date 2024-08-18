@@ -1,84 +1,114 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] nixos/services.firebird: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:04 +0000
-Message-ID: <335603.patch.567aa06ba26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nixos/services.hbase-standalone: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:05 +0000
+Message-ID: <335603.patch.3db1445493cb@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/567aa06ba26a6127bf41f846b847d02cfa527e4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/3db1445493cb3a3f31b0af3ca5b1e103d46fd442
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/firebird.nix | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ .../services/databases/hbase-standalone.nix   | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
-index 17606218b633..4b2b34ae7b1d 100644
---- a/nixos/modules/services/databases/firebird.nix
-+++ b/nixos/modules/services/databases/firebird.nix
-@@ -18,9 +18,6 @@
- # however there are no strong reasons to prefer this or the other one AFAIK
- # Eg superserver is said to be most efficiently using resources according to
- # https://www.firebirdsql.org/manual/qsg25-classic-or-super.html
+diff --git a/nixos/modules/services/databases/hbase-standalone.nix b/nixos/modules/services/databases/hbase-standalone.nix
+index ac37e3932932..d3d2999eaeed 100644
+--- a/nixos/modules/services/databases/hbase-standalone.nix
++++ b/nixos/modules/services/databases/hbase-standalone.nix
+@@ -1,7 +1,4 @@
+ { config, options, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
+   cfg = config.services.hbase-standalone;
+   opt = options.services.hbase-standalone;
+@@ -33,7 +30,7 @@ let
+ in {
  
-   cfg = config.services.firebird;
-@@ -40,34 +37,34 @@ in
+   imports = [
+-    (mkRenamedOptionModule [ "services" "hbase" ] [ "services" "hbase-standalone" ])
++    (lib.mkRenamedOptionModule [ "services" "hbase" ] [ "services" "hbase-standalone" ])
+   ];
  
-     services.firebird = {
+   ###### interface
+@@ -41,31 +38,31 @@ in {
+   options = {
+     services.hbase-standalone = {
  
--      enable = mkEnableOption "the Firebird super server";
-+      enable = lib.mkEnableOption "the Firebird super server";
+-      enable = mkEnableOption ''
++      enable = lib.mkEnableOption ''
+         HBase master in standalone mode with embedded regionserver and zookeper.
+         Do not use this configuration for production nor for evaluating HBase performance
+       '';
  
--      package = mkPackageOption pkgs "firebird" {
-+      package = lib.mkPackageOption pkgs "firebird" {
-         example = "firebird_3";
-         extraDescription = ''
-           For SuperServer use override: `pkgs.firebird_3.override { superServer = true; };`
-         '';
-       };
- 
--      port = mkOption {
-+      port = lib.mkOption {
-         default = 3050;
--        type = types.port;
-+        type = lib.types.port;
-         description = ''
-           Port Firebird uses.
-         '';
-       };
+-      package = mkPackageOption pkgs "hbase" { };
++      package = lib.mkPackageOption pkgs "hbase" { };
  
 -      user = mkOption {
-+      user = lib.mkOption {
-         default = "firebird";
 -        type = types.str;
++      user = lib.mkOption {
 +        type = lib.types.str;
+         default = "hbase";
          description = ''
-           User account under which firebird runs.
+           User account under which HBase runs.
          '';
        };
  
--      baseDir = mkOption {
-+      baseDir = lib.mkOption {
-         default = "/var/lib/firebird";
+-      group = mkOption {
 -        type = types.str;
++      group = lib.mkOption {
 +        type = lib.types.str;
+         default = "hbase";
          description = ''
-           Location containing data/ and system/ directories.
-           data/ stores the databases, system/ stores the password database security2.fdb.
-@@ -81,7 +78,7 @@ in
+           Group account under which HBase runs.
+         '';
+       };
+ 
+-      dataDir = mkOption {
+-        type = types.path;
++      dataDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/hbase";
+         description = ''
+           Specifies location of HBase database files. This location should be
+@@ -74,21 +71,21 @@ in {
+         '';
+       };
+ 
+-      logDir = mkOption {
+-        type = types.path;
++      logDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/log/hbase";
+         description = ''
+           Specifies the location of HBase log files.
+         '';
+       };
+ 
+-      settings = mkOption {
++      settings = lib.mkOption {
+         type = with lib.types; attrsOf (oneOf [ str int bool ]);
+         default = {
+           "hbase.rootdir" = "file://${cfg.dataDir}/hbase";
+           "hbase.zookeeper.property.dataDir" = "${cfg.dataDir}/zookeeper";
+         };
+-        defaultText = literalExpression ''
++        defaultText = lib.literalExpression ''
+           {
+             "hbase.rootdir" = "file://''${config.${opt.dataDir}}/hbase";
+             "hbase.zookeeper.property.dataDir" = "''${config.${opt.dataDir}}/zookeeper";
+@@ -104,7 +101,7 @@ in {
  
    ###### implementation
  
--  config = mkIf config.services.firebird.enable {
-+  config = lib.mkIf config.services.firebird.enable {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     environment.systemPackages = [cfg.package];
- 
+     systemd.tmpfiles.rules = [
+       "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -"

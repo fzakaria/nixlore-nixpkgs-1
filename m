@@ -1,82 +1,67 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nixos/services.uhub: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:58 +0000
-Message-ID: <335623.patch.43e70943dab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] nixos/services.weechat: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:59 +0000
+Message-ID: <335623.patch.fe175fe57571@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/43e70943dab80fcbbd8041c8d976a471180f4c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/fe175fe57571d1cf9202e792286495803e0fb127
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/uhub.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/modules/services/misc/weechat.nix | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/services/misc/uhub.nix b/nixos/modules/services/misc/uhub.nix
-index 99774fbb920a..58bf6a2c2ed7 100644
---- a/nixos/modules/services/misc/uhub.nix
-+++ b/nixos/modules/services/misc/uhub.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
+index 6f6c78b1c9dc..45180e2bbd5f 100644
+--- a/nixos/modules/services/misc/weechat.nix
++++ b/nixos/modules/services/misc/weechat.nix
+@@ -1,34 +1,31 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   settingsFormat = {
-     type = with lib.types; attrsOf (oneOf [ bool int str ]);
-@@ -13,21 +10,21 @@ let
- in {
-   options = {
+   cfg = config.services.weechat;
+ in
  
--    services.uhub = mkOption {
-+    services.uhub = lib.mkOption {
-       default = { };
-       description = "Uhub ADC hub instances";
--      type = types.attrsOf (types.submodule {
-+      type = lib.types.attrsOf (lib.types.submodule {
-         options = {
+ {
+   options.services.weechat = {
+-    enable = mkEnableOption "weechat";
+-    root = mkOption {
++    enable = lib.mkEnableOption "weechat";
++    root = lib.mkOption {
+       description = "Weechat state directory.";
+-      type = types.str;
++      type = lib.types.str;
+       default = "/var/lib/weechat";
+     };
+-    sessionName = mkOption {
++    sessionName = lib.mkOption {
+       description = "Name of the `screen` session for weechat.";
+       default = "weechat-screen";
+-      type = types.str;
++      type = lib.types.str;
+     };
+-    binary = mkOption {
+-      type = types.path;
++    binary = lib.mkOption {
++      type = lib.types.path;
+       description = "Binary to execute.";
+       default = "${pkgs.weechat}/bin/weechat";
+-      defaultText = literalExpression ''"''${pkgs.weechat}/bin/weechat"'';
+-      example = literalExpression ''"''${pkgs.weechat}/bin/weechat-headless"'';
++      defaultText = lib.literalExpression ''"''${pkgs.weechat}/bin/weechat"'';
++      example = lib.literalExpression ''"''${pkgs.weechat}/bin/weechat-headless"'';
+     };
+   };
  
--          enable = mkEnableOption "hub instance" // { default = true; };
-+          enable = lib.mkEnableOption "hub instance" // { default = true; };
- 
--          enableTLS = mkOption {
--            type = types.bool;
-+          enableTLS = lib.mkOption {
-+            type = lib.types.bool;
-             default = false;
-             description = "Whether to enable TLS support.";
-           };
- 
--          settings = mkOption {
-+          settings = lib.mkOption {
-             inherit (settingsFormat) type;
-             description = ''
-               Configuration of uhub.
-@@ -43,18 +40,18 @@ in {
-             };
-           };
- 
--          plugins = mkOption {
-+          plugins = lib.mkOption {
-             description = "Uhub plugin configuration.";
--            type = with types;
-+            type = with lib.types;
-               listOf (submodule {
-                 options = {
--                  plugin = mkOption {
-+                  plugin = lib.mkOption {
-                     type = path;
--                    example = literalExpression
-+                    example = lib.literalExpression
-                       "$${pkgs.uhub}/plugins/mod_auth_sqlite.so";
-                     description = "Path to plugin file.";
-                   };
--                  settings = mkOption {
-+                  settings = lib.mkOption {
-                     description = "Settings specific to this plugin.";
-                     type = with types; attrsOf str;
-                     example = { file = "/etc/uhub/users.db"; };
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users = {
+       groups.weechat = {};
+       users.weechat = {

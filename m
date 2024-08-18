@@ -1,10 +1,12 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s_1_28: 1.28.11+k3s2 -> 1.28.12+k3s1
-Date: Sun, 18 Aug 2024 18:23:07 +0000
-Message-ID: <335656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s_1_28: 1.28.11+k3s2 -> 1.28.12+k3s1
+Date: Sun, 18 Aug 2024 18:23:08 +0000
+Message-ID: <335656.patch.dd69820dcb42@nixpkgs.nixlore.dev>
+In-Reply-To: <335656@nixpkgs.nixlore.dev>
+References: <335656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335656/commits/dd69820dcb425abd34aade5fcb61e4e861d9501d
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/k3s-io/k3s/releases/tag/v1.28.12%2Bk3s1
 
-(cherry picked from commit https://github.com/NixOS/nixpkgs/commit/4018f62f912bea43655fcc5a807feda93d0eb49a)
-
-Auto backport failed due to conflicts. Parent PR: https://github.com/NixOS/nixpkgs/pull/334630
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit
+https://github.com/NixOS/nixpkgs/commit/4018f62f912bea43655fcc5a807feda93d0eb49a)
 ---
+ .../networking/cluster/k3s/1_28/versions.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335656
-base-commit: 38fb99e12ff992a05641086dba26d1a5849929d1
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+index 50be2b0ce4b7..cd699dd50858 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+@@ -1,11 +1,11 @@
+ {
+-  k3sVersion = "1.28.11+k3s2";
+-  k3sCommit = "d076d9a78cb835279a04f12c816ff4404884862e";
+-  k3sRepoSha256 = "1k1k3qmxc7n2h2i0g52ad4gnpq0qrvxnl7p2y0g9dss1ancgqwsd";
+-  k3sVendorHash = "sha256-tzcMcsTmY8lG+9EyYkzYJm1YU/8tGpxpH7oZ4Jl/yNU=";
++  k3sVersion = "1.28.12+k3s1";
++  k3sCommit = "4717e2a58e04f0ba3d9f43d574a7eff01dea9146";
++  k3sRepoSha256 = "02wywlqqna0dj9cam6q3ykb3p5mi96f6lclrg5yhjky7jdvkffds";
++  k3sVendorHash = "sha256-RyUlaGQnfrCm4cB5FRs9IAeF+zn4LzAXmIViU3o30Z4=";
+   chartVersions = import ./chart-versions.nix;
+-  k3sRootVersion = "0.12.2";
+-  k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";
++  k3sRootVersion = "0.14.0";
++  k3sRootSha256 = "15cs9faw3jishsb5nhgmb5ldjc47hkwf7hz2126fp8ahf80m0fcl";
+   k3sCNIVersion = "1.4.0-k3s2";
+   k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
+   containerdVersion = "1.7.17-k3s1.28";

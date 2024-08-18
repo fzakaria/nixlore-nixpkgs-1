@@ -1,19 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: 2.8.2 -> 2.26.0
-Date: Sun, 18 Aug 2024 17:59:22 +0000
-Message-ID: <335627.rc1721030338@nixpkgs.nixlore.dev>
-In-Reply-To: <335627.patch.29014765300b@nixpkgs.nixlore.dev>
-References: <335627@nixpkgs.nixlore.dev> <335627.patch.29014765300b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 275 -> 276
+Date: Sun, 18 Aug 2024 18:00:04 +0000
+Message-ID: <335649.c2295342330@nixpkgs.nixlore.dev>
+In-Reply-To: <335649@nixpkgs.nixlore.dev>
+References: <335649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627#discussion_r1721030338
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335649#issuecomment-2295342330
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-> @@ -79,6 +96,6 @@ buildPythonApplication rec {
->      maintainers = [ ];
+Result of `nixpkgs-review pr 335649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Wanna add yourself?
+  6 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man

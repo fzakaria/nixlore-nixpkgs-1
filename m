@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx-rearmed: unstable-2024-07-24 -> unstable-2024-08-16
-Date: Sun, 18 Aug 2024 09:12:23 +0000
-Message-ID: <335555.patch.90bea0017c38@nixpkgs.nixlore.dev>
-In-Reply-To: <335555@nixpkgs.nixlore.dev>
-References: <335555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc11: update darwin support patch to 11.5.0
+Date: Sun, 18 Aug 2024 09:20:11 +0000
+Message-ID: <335554.c2295190926@nixpkgs.nixlore.dev>
+In-Reply-To: <335554@nixpkgs.nixlore.dev>
+References: <335554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335555/commits/90bea0017c38b4bf160acdb8d87922ddaa6b49d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335554#issuecomment-2295190926
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+re breakage
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 0231400254ca..268948271fc0 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -631,10 +631,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "pcsx_rearmed",
--            "rev": "19f1a7d2de3a136810a84341db77d4f5eb8f3361",
--            "hash": "sha256-RnR6KuZa5cxw/Z+ZIZ2RhNrPRWlZupR9TDUhc2puBqQ="
-+            "rev": "89a8e88a616301c0cec4cbfebf96301ce9d5244c",
-+            "hash": "sha256-Y+vR3a891qRsnY7A3UTF6LHle/3M/OAIU6N0VXinbkg="
-         },
--        "version": "unstable-2024-07-24"
-+        "version": "unstable-2024-08-16"
-     },
-     "picodrive": {
-         "fetcher": "fetchFromGitHub",
+on master x86_64-darwin builds for me 
+```
+uname -a
+Darwin admins-iMac-Pro.local 22.6.0 Darwin Kernel Version 22.6.0: Mon Apr 22 20:54:28 PDT 2024; root:xnu-8796.141.3.705.2~1/RELEASE_X86_64 x86_64
+admins-iMac-Pro:nixpkgs admin$ nix-build -A gcc11
+/nix/store/mwayysnr1af7lg8snb9q48z0vb2a0inx-gcc-wrapper-11.5.0
+
+```
+
+@gen740 can you provide more info re failure ? and if this PR fixes issue

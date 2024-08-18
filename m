@@ -1,48 +1,64 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lime3ds: 2116 -> 2117.1
-Date: Sun, 18 Aug 2024 21:46:38 +0000
-Message-ID: <335689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lime3ds: 2116 -> 2117.1
+Date: Sun, 18 Aug 2024 21:46:39 +0000
+Message-ID: <335689.patch.aa0e6bba5ea3@nixpkgs.nixlore.dev>
+In-Reply-To: <335689@nixpkgs.nixlore.dev>
+References: <335689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335689/commits/aa0e6bba5ea3238db1605b48e7038bf24e8e4b50
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The removal of some code is due to the upstream repository shipping its own compatibility list.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/lime3ds/package.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335689
-base-commit: e8c29c7885a96459492c6ba1e2cac35f8906a3df
+diff --git a/pkgs/by-name/li/lime3ds/package.nix b/pkgs/by-name/li/lime3ds/package.nix
+index 671b34b146dc..62c70f5b69f6 100644
+--- a/pkgs/by-name/li/lime3ds/package.nix
++++ b/pkgs/by-name/li/lime3ds/package.nix
+@@ -40,19 +40,13 @@
+ , useDiscordRichPresence ? false , rapidjson
+ }: let
+   inherit (lib) optional optionals cmakeBool optionalString getLib makeLibraryPath;
+-
+-  compat-list = fetchurl {
+-    name = "lime3ds-compat-list";
+-    url = "https://raw.githubusercontent.com/Lime3DS/compatibility-list/fa9d49d22e698df2f238e53f2b34acda08b947f6/compatibility_list.json";
+-    hash = "sha256-dNZuU8uFXJ5gw/rmtF6bAjtrvVBXP8aUNXVdBY1dT34=";
+-  };
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "lime3ds";
+-  version = "2116";
++  version = "2117.1";
+ 
+   src = fetchzip {
+     url = "https://github.com/Lime3DS/Lime3DS/releases/download/${finalAttrs.version}/lime3ds-unified-source-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ff4An+ZdxlY4H90Yep4lpKROOMEkDijb3dVFIgSPvWQ=";
++    hash = "sha256-v6AHzbuk5n55nTDO0UndtmdhovfY4kngC5TJaNIV5S4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -104,10 +98,6 @@ in stdenv.mkDerivation (finalAttrs: {
+     mkdir externals/dynarmic/src/dynarmic/ir/var
+     ln -s ../opt externals/dynarmic/src/dynarmic/ir/var/empty
+ 
+-    # Prep compatibilitylist
+-    rm ./dist/compatibility_list/compatibility_list.json
+-    ln -s ${compat-list} ./dist/compatibility_list/compatibility_list.json
+-
+     # We already know the submodules are present
+     substituteInPlace CMakeLists.txt \
+       --replace-fail "check_submodules_present()" ""
+@@ -140,8 +130,6 @@ in stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
+     (cmakeBool "DISABLE_SYSTEM_VMA" true)
+     (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
+-    (cmakeBool "CITRA_ENABLE_COMPATIBILITY_REPORTING" true)
+-    (cmakeBool "ENABLE_COMPATIBILITY_LIST_DOWNLOAD" false)
+     (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
+     (cmakeBool "ENABLE_CUBEB" enableCubeb)
+     (cmakeBool "USE_DISCORD_PRESENCE" useDiscordRichPresence)

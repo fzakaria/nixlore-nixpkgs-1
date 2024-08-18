@@ -1,17 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
-Date: Sun, 18 Aug 2024 08:46:50 +0000
-Message-ID: <335545.c2295181217@nixpkgs.nixlore.dev>
-In-Reply-To: <335545@nixpkgs.nixlore.dev>
-References: <335545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder: unstable-2024-07-05 -> 4.1.2
+Date: Sun, 18 Aug 2024 08:46:51 +0000
+Message-ID: <335546.c2295181221@nixpkgs.nixlore.dev>
+In-Reply-To: <335546@nixpkgs.nixlore.dev>
+References: <335546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#issuecomment-2295181217
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335546#issuecomment-2295181221
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ebdavison @coreyoconnor @ciferkey @ulrikstrid would you mind to help test this PR?
-
-To test this PR, please set `streamdeck-ui.enable = false;` (or remove it), and add `streamcontroller.enable = true;` instead. The program's name is `streamcontroller`, a `.desktop` entry is also available for launching from GUI.
+Just to note, we are also moving back to the major/minor/patch version format, since I found out that gpu-screen-recorder does have a version number in its meson file, which gets updated in lockstep with gpu-screen-recorder-gtk.

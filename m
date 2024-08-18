@@ -1,142 +1,198 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/services.jenkins.jobBuilder: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:59 +0000
-Message-ID: <335603.patch.5fb90466e878@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nixos/services.couchdb: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:00 +0000
+Message-ID: <335603.patch.75d565a3b057@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/5fb90466e8785cbaa006e309a472092eb11c71b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/75d565a3b05711f9c0609106b612fc47346925b9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jenkins/job-builder.nix                   | 41 +++++++++----------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+ nixos/modules/services/databases/couchdb.nix | 67 ++++++++++----------
+ 1 file changed, 32 insertions(+), 35 deletions(-)
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-index 6400da13d3a8..ccad25cb92a7 100644
---- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
+diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+index e007bfce77ab..22c9cfd91823 100644
+--- a/nixos/modules/services/databases/couchdb.nix
++++ b/nixos/modules/services/databases/couchdb.nix
 @@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+ { config, options, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   jenkinsCfg = config.services.jenkins;
-   cfg = config.services.jenkins.jobBuilder;
-@@ -9,7 +6,7 @@ let
- in {
-   options = {
-     services.jenkins.jobBuilder = {
--      enable = mkEnableOption ''
-+      enable = lib.mkEnableOption ''
-         the Jenkins Job Builder (JJB) service. It
-         allows defining jobs for Jenkins in a declarative manner.
+   cfg = config.services.couchdb;
+   opt = options.services.couchdb;
+@@ -11,7 +8,7 @@ let
+       database_dir = ${cfg.databaseDir}
+       uri_file = ${cfg.uriFile}
+       view_index_dir = ${cfg.viewIndexDir}
+-    '' + (optionalString (cfg.adminPass != null) ''
++    '' + (lib.optionalString (cfg.adminPass != null) ''
+       [admins]
+       ${cfg.adminUser} = ${cfg.adminPass}
+     '' + ''
+@@ -34,12 +31,12 @@ in {
  
-@@ -24,17 +21,17 @@ in {
-         <https://jenkins-job-builder.readthedocs.io/>
-       '';
+     services.couchdb = {
  
--      accessUser = mkOption {
-+      accessUser = lib.mkOption {
+-      enable = mkEnableOption "CouchDB Server";
++      enable = lib.mkEnableOption "CouchDB Server";
+ 
+-      package = mkPackageOption pkgs "couchdb3" { };
++      package = lib.mkPackageOption pkgs "couchdb3" { };
+ 
+-      adminUser = mkOption {
+-        type = types.str;
++      adminUser = lib.mkOption {
++        type = lib.types.str;
          default = "admin";
--        type = types.str;
-+        type = lib.types.str;
          description = ''
-           User id in Jenkins used to reload config.
+           Couchdb (i.e. fauxton) account with permission for all dbs and
+@@ -47,8 +44,8 @@ in {
          '';
        };
  
--      accessToken = mkOption {
-+      accessToken = lib.mkOption {
-         default = "";
--        type = types.str;
-+        type = lib.types.str;
+-      adminPass = mkOption {
+-        type = types.nullOr types.str;
++      adminPass = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
          description = ''
-           User token in Jenkins used to reload config.
-           WARNING: This token will be world readable in the Nix store. To keep
-@@ -42,10 +39,10 @@ in {
+           Couchdb (i.e. fauxton) account with permission for all dbs and
+@@ -56,16 +53,16 @@ in {
          '';
        };
  
--      accessTokenFile = mkOption {
-+      accessTokenFile = lib.mkOption {
-         default = "${config.services.jenkins.home}/secrets/initialAdminPassword";
--        defaultText = literalExpression ''"''${config.services.jenkins.home}/secrets/initialAdminPassword"'';
+-      user = mkOption {
 -        type = types.str;
-+        defaultText = lib.literalExpression ''"''${config.services.jenkins.home}/secrets/initialAdminPassword"'';
++      user = lib.mkOption {
 +        type = lib.types.str;
-         example = "/run/keys/jenkins-job-builder-access-token";
+         default = "couchdb";
          description = ''
-           File containing the API token for the {option}`accessUser`
-@@ -53,9 +50,9 @@ in {
+           User account under which couchdb runs.
          '';
        };
  
--      yamlJobs = mkOption {
-+      yamlJobs = lib.mkOption {
-         default = "";
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "couchdb";
+         description = ''
+           Group account under which couchdb runs.
+@@ -74,8 +71,8 @@ in {
+ 
+       # couchdb options: https://docs.couchdb.org/en/latest/config/index.html
+ 
+-      databaseDir = mkOption {
+-        type = types.path;
++      databaseDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/couchdb";
+         description = ''
+           Specifies location of CouchDB database files (*.couch named). This
+@@ -84,8 +81,8 @@ in {
+         '';
+       };
+ 
+-      uriFile = mkOption {
+-        type = types.path;
++      uriFile = lib.mkOption {
++        type = lib.types.path;
+         default = "/run/couchdb/couchdb.uri";
+         description = ''
+           This file contains the full URI that can be used to access this
+@@ -96,8 +93,8 @@ in {
+         '';
+       };
+ 
+-      viewIndexDir = mkOption {
+-        type = types.path;
++      viewIndexDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/couchdb";
+         description = ''
+           Specifies location of CouchDB view index files. This location should
+@@ -106,49 +103,49 @@ in {
+         '';
+       };
+ 
+-      bindAddress = mkOption {
+-        type = types.str;
++      bindAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "127.0.0.1";
+         description = ''
+           Defines the IP address by which CouchDB will be accessible.
+         '';
+       };
+ 
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 5984;
+         description = ''
+           Defined the port number to listen.
+         '';
+       };
+ 
+-      logFile = mkOption {
+-        type = types.path;
++      logFile = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/log/couchdb.log";
+         description = ''
+           Specifies the location of file for logging output.
+         '';
+       };
+ 
+-      extraConfig = mkOption {
 -        type = types.lines;
++      extraConfig = lib.mkOption {
 +        type = lib.types.lines;
-         example = ''
-           - job:
-               name: jenkins-job-test-1
-@@ -67,10 +64,10 @@ in {
+         default = "";
+         description = ''
+           Extra configuration. Overrides any other configuration.
          '';
        };
  
--      jsonJobs = mkOption {
-+      jsonJobs = lib.mkOption {
-         default = [ ];
--        type = types.listOf types.str;
--        example = literalExpression ''
-+        type = lib.types.listOf lib.types.str;
-+        example = lib.literalExpression ''
-           [
-             '''
-               [ { "job":
-@@ -87,10 +84,10 @@ in {
+-      argsFile = mkOption {
+-        type = types.path;
++      argsFile = lib.mkOption {
++        type = lib.types.path;
+         default = "${cfg.package}/etc/vm.args";
+-        defaultText = literalExpression ''"config.${opt.package}/etc/vm.args"'';
++        defaultText = lib.literalExpression ''"config.${opt.package}/etc/vm.args"'';
+         description = ''
+           vm.args configuration. Overrides Couchdb's Erlang VM parameters file.
          '';
        };
  
--      nixJobs = mkOption {
-+      nixJobs = lib.mkOption {
-         default = [ ];
--        type = types.listOf types.attrs;
--        example = literalExpression ''
-+        type = lib.types.listOf lib.types.attrs;
-+        example = lib.literalExpression ''
-           [ { job =
-               { name = "jenkins-job-test-3";
-                 builders = [
-@@ -110,7 +107,7 @@ in {
-     };
-   };
+-      configFile = mkOption {
+-        type = types.path;
++      configFile = lib.mkOption {
++        type = lib.types.path;
+         description = ''
+           Configuration file for persisting runtime changes. File
+           needs to be readable and writable from couchdb user/group.
+@@ -161,11 +158,11 @@ in {
  
--  config = mkIf (jenkinsCfg.enable && cfg.enable) {
-+  config = lib.mkIf (jenkinsCfg.enable && cfg.enable) {
-     assertions = [
-       { assertion =
-           if cfg.accessUser != ""
-@@ -213,7 +210,7 @@ in {
+   ###### implementation
  
-             # Create / update jobs
-             mkdir -p ${jobBuilderOutputDir}
--            for inputFile in ${yamlJobsFile} ${concatStringsSep " " jsonJobsFiles}; do
-+            for inputFile in ${yamlJobsFile} ${lib.concatStringsSep " " jsonJobsFiles}; do
-                 HOME="${jenkinsCfg.home}" "${pkgs.jenkins-job-builder}/bin/jenkins-jobs" --ignore-cache test --config-xml -o "${jobBuilderOutputDir}" "$inputFile"
-             done
+-  config = mkIf config.services.couchdb.enable {
++  config = lib.mkIf config.services.couchdb.enable {
  
-@@ -237,7 +234,7 @@ in {
-                 jobdir="${jenkinsCfg.home}/$jenkinsjobname"
-                 rm -rf "$jobdir"
-             done
--          '' + (optionalString (cfg.accessUser != "") reloadScript);
-+          '' + (lib.optionalString (cfg.accessUser != "") reloadScript);
-       serviceConfig = {
-         Type = "oneshot";
-         User = jenkinsCfg.user;
+     environment.systemPackages = [ cfg.package ];
+ 
+-    services.couchdb.configFile = mkDefault "/var/lib/couchdb/local.ini";
++    services.couchdb.configFile = lib.mkDefault "/var/lib/couchdb/local.ini";
+ 
+     systemd.tmpfiles.rules = [
+       "d '${dirOf cfg.uriFile}' - ${cfg.user} ${cfg.group} - -"

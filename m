@@ -1,27 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix: neovim treesitter grammar error
-Date: Sun, 18 Aug 2024 15:38:54 +0000
-Message-ID: <335422.rc1721005119@nixpkgs.nixlore.dev>
-In-Reply-To: <335422.rc1721004597@nixpkgs.nixlore.dev>
-References: <335422@nixpkgs.nixlore.dev> <335422.rc1721004597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.319.0 -> 2.319.1
+Date: Sun, 18 Aug 2024 15:40:28 +0000
+Message-ID: <335501.c2295304910@nixpkgs.nixlore.dev>
+In-Reply-To: <335501@nixpkgs.nixlore.dev>
+References: <335501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335422#discussion_r1721005119
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335501#issuecomment-2295304910
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -226,23 +226,6 @@ let
-> [...]
-> -
-> -        mkdir -p "$out/queries/${name}"
-> -        if [ -d "${grammar}/queries/${name}" ]; then
-> -          echo "moving queries from neovim queries dir"
-> -          for file in "${grammar}/queries/${name}"*; do
-> -            ln -s "$file" "$out/queries/${name}/$(basename "$file")"
-> -          done
-> -        else
+Result of `nixpkgs-review pr 335501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-More testing would be required. I would really like to know exactly how its being included, theres a lot of files you have to jump between to get the whole picture
+  1 package built:
+
+- github-runner

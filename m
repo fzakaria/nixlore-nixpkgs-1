@@ -1,56 +1,63 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixos/hardware.digitalbitbox: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:22 +0000
-Message-ID: <335618.patch.d485dfece4c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] nixos/hardware.ksm: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:23 +0000
+Message-ID: <335618.patch.55f4ce28c889@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/d485dfece4c03f590d4856261df2105f62591e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/55f4ce28c889bfb03673a792db151f1f48adebbc
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/digitalbitbox.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ nixos/modules/hardware/ksm.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/hardware/digitalbitbox.nix b/nixos/modules/hardware/digitalbitbox.nix
-index 7df15288ecfe..c5c8204e321a 100644
---- a/nixos/modules/hardware/digitalbitbox.nix
-+++ b/nixos/modules/hardware/digitalbitbox.nix
-@@ -1,29 +1,26 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/hardware/ksm.nix b/nixos/modules/hardware/ksm.nix
+index e0b5949ffb21..41d61e04697c 100644
+--- a/nixos/modules/hardware/ksm.nix
++++ b/nixos/modules/hardware/ksm.nix
+@@ -1,19 +1,16 @@
+ { config, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.hardware.digitalbitbox;
- in
+   cfg = config.hardware.ksm;
  
- {
-   options.hardware.digitalbitbox = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
+ in {
+   imports = [
+-    (mkRenamedOptionModule [ "hardware" "enableKSM" ] [ "hardware" "ksm" "enable" ])
++    (lib.mkRenamedOptionModule [ "hardware" "enableKSM" ] [ "hardware" "ksm" "enable" ])
+   ];
+ 
+   options.hardware.ksm = {
+-    enable = mkEnableOption "Linux kernel Same-Page Merging";
+-    sleep = mkOption {
+-      type = types.nullOr types.int;
++    enable = lib.mkEnableOption "Linux kernel Same-Page Merging";
++    sleep = lib.mkOption {
++      type = lib.types.nullOr lib.types.int;
+       default = null;
        description = ''
-         Enables udev rules for Digital Bitbox devices.
-       '';
-     };
- 
--    package = mkPackageOption pkgs "digitalbitbox" {
-+    package = lib.mkPackageOption pkgs "digitalbitbox" {
-       extraDescription = ''
-         This can be used to install a package with udev rules that differ from the defaults.
-       '';
+         How many milliseconds ksmd should sleep between scans.
+@@ -22,14 +19,14 @@ in {
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     services.udev.packages = [ cfg.package ];
-   };
- }
+     systemd.services.enable-ksm = {
+       description = "Enable Kernel Same-Page Merging";
+       wantedBy = [ "multi-user.target" ];
+       script =
+         ''
+           echo 1 > /sys/kernel/mm/ksm/run
+-        '' + optionalString (cfg.sleep != null)
++        '' + lib.optionalString (cfg.sleep != null)
+         ''
+           echo ${toString cfg.sleep} > /sys/kernel/mm/ksm/sleep_millisecs
+         '';

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.gunicorn: 22.0.0 -> 23.0.0
-Date: Sun, 18 Aug 2024 20:57:23 +0000
-Message-ID: <334522.c2295387691@nixpkgs.nixlore.dev>
-In-Reply-To: <334522@nixpkgs.nixlore.dev>
-References: <334522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build by fully vendoring old cryptography version nix files.
+Date: Sun, 18 Aug 2024 20:58:44 +0000
+Message-ID: <334286.c2295387972@nixpkgs.nixlore.dev>
+In-Reply-To: <334286@nixpkgs.nixlore.dev>
+References: <334286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334522#issuecomment-2295387691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#issuecomment-2295387972
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.pyarrow
+Oops, I forgot to check on the build and merge…
+
+Will do so after @dotlambda’s review comments are addressed and I double‐check the build.

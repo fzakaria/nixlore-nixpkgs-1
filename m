@@ -1,152 +1,114 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] nixos/services.opendkim: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:05 +0000
-Message-ID: <335618.patch.eb261c5c912b@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] nixos/services.opensmtpd: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:06 +0000
+Message-ID: <335618.patch.1fbae04bffe1@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/eb261c5c912befa78ef33ab0b2222b1591039af8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/1fbae04bffe1a2e6ac7d841da6df7e404a5694f6
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/opendkim.nix | 51 +++++++++++-------------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+ nixos/modules/services/mail/opensmtpd.nix | 33 +++++++++++------------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
-index 0460764ef094..dd29e5035089 100644
---- a/nixos/modules/services/mail/opendkim.nix
-+++ b/nixos/modules/services/mail/opendkim.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/mail/opensmtpd.nix b/nixos/modules/services/mail/opensmtpd.nix
+index 88e7bc0193b5..07cf189fb28e 100644
+--- a/nixos/modules/services/mail/opensmtpd.nix
++++ b/nixos/modules/services/mail/opensmtpd.nix
+@@ -1,12 +1,9 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
  
-   cfg = config.services.opendkim;
-@@ -15,11 +12,11 @@ let
-            "-d" cfg.domains
-            "-k" keyFile
-            "-s" cfg.selector
--         ] ++ optionals (cfg.configFile != null) [ "-x" cfg.configFile ];
-+         ] ++ lib.optionals (cfg.configFile != null) [ "-x" cfg.configFile ];
+   cfg = config.services.opensmtpd;
+   conf = pkgs.writeText "smtpd.conf" cfg.serverConfiguration;
+-  args = concatStringsSep " " cfg.extraServerArgs;
++  args = lib.concatStringsSep " " cfg.extraServerArgs;
  
- in {
+   sendmail = pkgs.runCommand "opensmtpd-sendmail" { preferLocalBuild = true; } ''
+     mkdir -p $out/bin
+@@ -18,29 +15,29 @@ in {
+   ###### interface
+ 
    imports = [
--    (mkRenamedOptionModule [ "services" "opendkim" "keyFile" ] [ "services" "opendkim" "keyPath" ])
-+    (lib.mkRenamedOptionModule [ "services" "opendkim" "keyFile" ] [ "services" "opendkim" "keyPath" ])
+-    (mkRenamedOptionModule [ "services" "opensmtpd" "addSendmailToSystemPath" ] [ "services" "opensmtpd" "setSendmail" ])
++    (lib.mkRenamedOptionModule [ "services" "opensmtpd" "addSendmailToSystemPath" ] [ "services" "opensmtpd" "setSendmail" ])
    ];
  
-   ###### interface
-@@ -28,34 +25,34 @@ in {
+   options = {
  
-     services.opendkim = {
+     services.opensmtpd = {
  
 -      enable = mkOption {
 -        type = types.bool;
 +      enable = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         description = "Whether to enable the OpenDKIM sender authentication system.";
+         description = "Whether to enable the OpenSMTPD server.";
        };
  
--      socket = mkOption {
--        type = types.str;
-+      socket = lib.mkOption {
-+        type = lib.types.str;
-         default = defaultSock;
-         description = "Socket which is used for communication with OpenDKIM.";
+-      package = mkPackageOption pkgs "opensmtpd" { };
++      package = lib.mkPackageOption pkgs "opensmtpd" { };
+ 
+-      setSendmail = mkOption {
+-        type = types.bool;
++      setSendmail = lib.mkOption {
++        type = lib.types.bool;
+         default = true;
+         description = "Whether to set the system sendmail to OpenSMTPD's.";
        };
  
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = "opendkim";
-         description = "User for the daemon.";
-       };
- 
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "opendkim";
-         description = "Group for the daemon.";
-       };
- 
--      domains = mkOption {
--        type = types.str;
-+      domains = lib.mkOption {
-+        type = lib.types.str;
-         default = "csl:${config.networking.hostName}";
--        defaultText = literalExpression ''"csl:''${config.networking.hostName}"'';
-+        defaultText = lib.literalExpression ''"csl:''${config.networking.hostName}"'';
-         example = "csl:example.com,mydomain.net";
+-      extraServerArgs = mkOption {
+-        type = types.listOf types.str;
++      extraServerArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [];
+         example = [ "-v" "-P mta" ];
          description = ''
-           Local domains set (see `opendkim(8)` for more information on datasets).
-@@ -63,8 +60,8 @@ in {
+@@ -49,8 +46,8 @@ in {
          '';
        };
  
--      keyPath = mkOption {
--        type = types.path;
-+      keyPath = lib.mkOption {
-+        type = lib.types.path;
+-      serverConfiguration = mkOption {
+-        type = types.lines;
++      serverConfiguration = lib.mkOption {
++        type = lib.types.lines;
+         example = ''
+           listen on lo
+           accept for any deliver to lmtp localhost:24
+@@ -61,8 +58,8 @@ in {
+         '';
+       };
+ 
+-      procPackages = mkOption {
+-        type = types.listOf types.package;
++      procPackages = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
+         default = [];
          description = ''
-           The path that opendkim should put its generated private keys into.
-           The DNS settings will be found in this directory with the name selector.txt.
-@@ -72,13 +69,13 @@ in {
-         default = "/var/lib/opendkim/keys";
-       };
- 
--      selector = mkOption {
--        type = types.str;
-+      selector = lib.mkOption {
-+        type = lib.types.str;
-         description = "Selector to use when signing.";
-       };
- 
--      configFile = mkOption {
--        type = types.nullOr types.path;
-+      configFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = "Additional opendkim configuration.";
-       };
-@@ -90,16 +87,16 @@ in {
+           Packages to search for filters, tables, queues, and schedulers.
+@@ -78,7 +75,7 @@ in {
  
    ###### implementation
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
- 
--    users.users = optionalAttrs (cfg.user == "opendkim") {
-+    users.users = lib.optionalAttrs (cfg.user == "opendkim") {
-       opendkim = {
-         group = cfg.group;
-         uid = config.ids.uids.opendkim;
-       };
+-  config = mkIf cfg.enable rec {
++  config = lib.mkIf cfg.enable rec {
+     users.groups = {
+       smtpd.gid = config.ids.gids.smtpd;
+       smtpq.gid = config.ids.gids.smtpq;
+@@ -105,7 +102,7 @@ in {
+       source = "${cfg.package}/bin/smtpctl";
      };
  
--    users.groups = optionalAttrs (cfg.group == "opendkim") {
-+    users.groups = lib.optionalAttrs (cfg.group == "opendkim") {
-       opendkim.gid = config.ids.gids.opendkim;
-     };
+-    services.mail.sendmailSetuidWrapper = mkIf cfg.setSendmail
++    services.mail.sendmailSetuidWrapper = lib.mkIf cfg.setSendmail
+       (security.wrappers.smtpctl // { program = "sendmail"; });
  
-@@ -126,10 +123,10 @@ in {
-       '';
- 
-       serviceConfig = {
--        ExecStart = "${pkgs.opendkim}/bin/opendkim ${escapeShellArgs args}";
-+        ExecStart = "${pkgs.opendkim}/bin/opendkim ${lib.escapeShellArgs args}";
-         User = cfg.user;
-         Group = cfg.group;
--        RuntimeDirectory = optional (cfg.socket == defaultSock) "opendkim";
-+        RuntimeDirectory = lib.optional (cfg.socket == defaultSock) "opendkim";
-         StateDirectory = "opendkim";
-         StateDirectoryMode = "0700";
-         ReadWritePaths = [ cfg.keyPath ];
+     systemd.tmpfiles.rules = [

@@ -1,15 +1,17 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.4.5 -> 0.5.0
-Date: Sun, 18 Aug 2024 12:10:40 +0000
-Message-ID: <335588.c2295239229@nixpkgs.nixlore.dev>
-In-Reply-To: <335588@nixpkgs.nixlore.dev>
-References: <335588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-dash: 4.5.2 -> 4.5.4
+Date: Sun, 18 Aug 2024 12:11:17 +0000
+Message-ID: <335591.r2244293571@nixpkgs.nixlore.dev>
+In-Reply-To: <335591@nixpkgs.nixlore.dev>
+References: <335591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335588#issuecomment-2295239229
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335591#pullrequestreview-2244293571
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got caught up in the time library, rust `consider giving items an explicit type, where the placeholders _ are specified`.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

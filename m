@@ -1,298 +1,361 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nixos/services.bind: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:24 +0000
-Message-ID: <335631.patch.9ce866bc9b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] nixos/services.bird-lg: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:25 +0000
+Message-ID: <335631.patch.c666e7b2dd9f@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/9ce866bc9b479d0a56e27f95b382f1cb1115edc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/c666e7b2dd9f69b118a503663e8b7a20f1d7072f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/bind.nix | 113 ++++++++++-----------
- 1 file changed, 55 insertions(+), 58 deletions(-)
+ nixos/modules/services/networking/bird-lg.nix | 153 +++++++++---------
+ 1 file changed, 75 insertions(+), 78 deletions(-)
 
-diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-index 6c5c59a88dec..225e330ad184 100644
---- a/nixos/modules/services/networking/bind.nix
-+++ b/nixos/modules/services/networking/bind.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/networking/bird-lg.nix b/nixos/modules/services/networking/bird-lg.nix
+index 0c69b72fec10..f73c0b796e6f 100644
+--- a/nixos/modules/services/networking/bird-lg.nix
++++ b/nixos/modules/services/networking/bird-lg.nix
+@@ -1,176 +1,173 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
+   cfg = config.services.bird-lg;
  
-   cfg = config.services.bind;
-@@ -14,30 +11,30 @@ let
+-  stringOrConcat = sep: v: if builtins.isString v then v else concatStringsSep sep v;
++  stringOrConcat = sep: v: if builtins.isString v then v else lib.concatStringsSep sep v;
  
-   bindZoneOptions = { name, config, ... }: {
-     options = {
--      name = mkOption {
--        type = types.str;
-+      name = lib.mkOption {
-+        type = lib.types.str;
-         default = name;
-         description = "Name of the zone.";
-       };
--      master = mkOption {
-+      master = lib.mkOption {
-         description = "Master=false means slave server";
--        type = types.bool;
-+        type = lib.types.bool;
-       };
--      file = mkOption {
--        type = types.either types.str types.path;
-+      file = lib.mkOption {
-+        type = lib.types.either lib.types.str lib.types.path;
-         description = "Zone file resource records contain columns of data, separated by whitespace, that define the record.";
-       };
--      masters = mkOption {
--        type = types.listOf types.str;
-+      masters = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         description = "List of servers for inclusion in stub and secondary zones.";
-       };
--      slaves = mkOption {
--        type = types.listOf types.str;
-+      slaves = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         description = "Addresses who may request zone transfers.";
-         default = [ ];
-       };
--      allowQuery = mkOption {
--        type = types.listOf types.str;
-+      allowQuery = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           List of address ranges allowed to query this zone. Instead of the address(es), this may instead
-           contain the single string "any".
-@@ -47,8 +44,8 @@ let
-         '';
-         default = [ "any" ];
-       };
--      extraConfig = mkOption {
--        type = types.str;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.str;
-         description = "Extra zone config to be appended at the end of the zone section.";
-         default = "";
-       };
-@@ -62,16 +59,16 @@ let
-         inet 127.0.0.1 allow {localhost;} keys {"rndc-key";};
-       };
+   frontend_args = let
+     fe = cfg.frontend;
+   in {
+-    "--servers" = concatStringsSep "," fe.servers;
++    "--servers" = lib.concatStringsSep "," fe.servers;
+     "--domain" = fe.domain;
+     "--listen" = fe.listenAddress;
+     "--proxy-port" = fe.proxyPort;
+     "--whois" = fe.whois;
+     "--dns-interface" = fe.dnsInterface;
+-    "--bgpmap-info" = concatStringsSep "," cfg.frontend.bgpMapInfo;
++    "--bgpmap-info" = lib.concatStringsSep "," cfg.frontend.bgpMapInfo;
+     "--title-brand" = fe.titleBrand;
+     "--navbar-brand" = fe.navbar.brand;
+     "--navbar-brand-url" = fe.navbar.brandURL;
+     "--navbar-all-servers" = fe.navbar.allServers;
+     "--navbar-all-url" = fe.navbar.allServersURL;
+     "--net-specific-mode" = fe.netSpecificMode;
+-    "--protocol-filter" = concatStringsSep "," cfg.frontend.protocolFilter;
++    "--protocol-filter" = lib.concatStringsSep "," cfg.frontend.protocolFilter;
+   };
  
--      acl cachenetworks { ${concatMapStrings (entry: " ${entry}; ") cfg.cacheNetworks} };
--      acl badnetworks { ${concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
-+      acl cachenetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.cacheNetworks} };
-+      acl badnetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
+   proxy_args = let
+     px = cfg.proxy;
+   in {
+-    "--allowed" = concatStringsSep "," px.allowedIPs;
++    "--allowed" = lib.concatStringsSep "," px.allowedIPs;
+     "--bird" = px.birdSocket;
+     "--listen" = px.listenAddress;
+     "--traceroute_bin" = px.traceroute.binary;
+-    "--traceroute_flags" = concatStringsSep " " px.traceroute.flags;
++    "--traceroute_flags" = lib.concatStringsSep " " px.traceroute.flags;
+     "--traceroute_raw" = px.traceroute.rawOutput;
+   };
  
-       options {
--        listen-on { ${concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
--        listen-on-v6 { ${concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
-+        listen-on { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
-+        listen-on-v6 { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
-         allow-query { cachenetworks; };
-         blackhole { badnetworks; };
-         forward ${cfg.forward};
--        forwarders { ${concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };
-+        forwarders { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };
-         directory "${cfg.directory}";
-         pid-file "/run/named/named.pid";
-         ${cfg.extraOptions}
-@@ -79,7 +76,7 @@ let
+   mkArgValue = value:
+-    if isString value
+-      then escapeShellArg value
+-      else if isBool value
+-        then boolToString value
++    if lib.isString value
++      then lib.escapeShellArg value
++      else if lib.isBool value
++        then lib.boolToString value
+         else toString value;
  
-       ${cfg.extraConfig}
+-  filterNull = filterAttrs (_: v: v != "" && v != null && v != []);
++  filterNull = lib.filterAttrs (_: v: v != "" && v != null && v != []);
  
--      ${ concatMapStrings
-+      ${ lib.concatMapStrings
-           ({ name, file, master ? true, slaves ? [], masters ? [], allowQuery ? [], extraConfig ? "" }:
-             ''
-               zone "${name}" {
-@@ -88,21 +85,21 @@ let
-                 ${ if master then
-                    ''
-                      allow-transfer {
--                       ${concatMapStrings (ip: "${ip};\n") slaves}
-+                       ${lib.concatMapStrings (ip: "${ip};\n") slaves}
-                      };
-                    ''
-                    else
-                    ''
-                      masters {
--                       ${concatMapStrings (ip: "${ip};\n") masters}
-+                       ${lib.concatMapStrings (ip: "${ip};\n") masters}
-                      };
-                    ''
-                 }
--                allow-query { ${concatMapStrings (ip: "${ip}; ") allowQuery}};
-+                allow-query { ${lib.concatMapStrings (ip: "${ip}; ") allowQuery}};
-                 ${extraConfig}
-               };
-             '')
--          (attrValues cfg.zones) }
-+          (lib.attrValues cfg.zones) }
-     '';
- 
+-  argsAttrToList = args: mapAttrsToList (name: value: "${name} " + mkArgValue value ) (filterNull args);
++  argsAttrToList = args: lib.mapAttrsToList (name: value: "${name} " + mkArgValue value ) (filterNull args);
  in
-@@ -115,14 +112,14 @@ in
+ {
+   options = {
+     services.bird-lg = {
+-      package = mkPackageOption pkgs "bird-lg" { };
++      package = lib.mkPackageOption pkgs "bird-lg" { };
  
-     services.bind = {
- 
--      enable = mkEnableOption "BIND domain name server";
-+      enable = lib.mkEnableOption "BIND domain name server";
- 
- 
--      package = mkPackageOption pkgs "bind" { };
-+      package = lib.mkPackageOption pkgs "bind" { };
- 
--      cacheNetworks = mkOption {
-+      cacheNetworks = lib.mkOption {
-         default = [ "127.0.0.0/24" "::1/128" ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           What networks are allowed to use us as a resolver.  Note
-           that this is for recursive queries -- all networks are
-@@ -134,64 +131,64 @@ in
-         '';
-       };
- 
--      blockedNetworks = mkOption {
-+      blockedNetworks = lib.mkOption {
-         default = [ ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           What networks are just blocked.
-         '';
-       };
- 
--      ipv4Only = mkOption {
-+      ipv4Only = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = ''
-           Only use ipv4, even if the host supports ipv6.
-         '';
-       };
- 
--      forwarders = mkOption {
-+      forwarders = lib.mkOption {
-         default = config.networking.nameservers;
--        defaultText = literalExpression "config.networking.nameservers";
--        type = types.listOf types.str;
-+        defaultText = lib.literalExpression "config.networking.nameservers";
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           List of servers we should forward requests to.
-         '';
-       };
- 
--      forward = mkOption {
-+      forward = lib.mkOption {
-         default = "first";
--        type = types.enum ["first" "only"];
-+        type = lib.types.enum ["first" "only"];
-         description = ''
-           Whether to forward 'first' (try forwarding but lookup directly if forwarding fails) or 'only'.
-         '';
-       };
- 
--      listenOn = mkOption {
-+      listenOn = lib.mkOption {
-         default = [ "any" ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           Interfaces to listen on.
-         '';
-       };
- 
--      listenOnIpv6 = mkOption {
-+      listenOnIpv6 = lib.mkOption {
-         default = [ "any" ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           Ipv6 interfaces to listen on.
-         '';
-       };
- 
--      directory = mkOption {
+-      user = mkOption {
 -        type = types.str;
-+      directory = lib.mkOption {
++      user = lib.mkOption {
 +        type = lib.types.str;
-         default = "/run/named";
-         description = "Working directory of BIND.";
+         default = "bird-lg";
+         description = "User to run the service.";
        };
  
--      zones = mkOption {
-+      zones = lib.mkOption {
-         default = [ ];
--        type = with types; coercedTo (listOf attrs) bindZoneCoerce (attrsOf (types.submodule bindZoneOptions));
-+        type = with lib.types; coercedTo (listOf attrs) bindZoneCoerce (attrsOf (lib.types.submodule bindZoneOptions));
-         description = ''
-           List of zones we claim authority over.
-         '';
-@@ -206,16 +203,16 @@ in
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "bird-lg";
+         description = "Group to run the service.";
+       };
+ 
+       frontend = {
+-        enable = mkEnableOption "Bird Looking Glass Frontend Webserver";
++        enable = lib.mkEnableOption "Bird Looking Glass Frontend Webserver";
+ 
+-        listenAddress = mkOption {
+-          type = types.str;
++        listenAddress = lib.mkOption {
++          type = lib.types.str;
+           default = "127.0.0.1:5000";
+           description = "Address to listen on.";
          };
+ 
+-        proxyPort = mkOption {
+-          type = types.port;
++        proxyPort = lib.mkOption {
++          type = lib.types.port;
+           default = 8000;
+           description = "Port bird-lg-proxy is running on.";
+         };
+ 
+-        domain = mkOption {
+-          type = types.str;
++        domain = lib.mkOption {
++          type = lib.types.str;
+           example = "dn42.lantian.pub";
+           description = "Server name domain suffixes.";
+         };
+ 
+-        servers = mkOption {
+-          type = types.listOf types.str;
++        servers = lib.mkOption {
++          type = lib.types.listOf lib.types.str;
+           example = [ "gigsgigscloud" "hostdare" ];
+           description = "Server name prefixes.";
+         };
+ 
+-        whois = mkOption {
+-          type = types.str;
++        whois = lib.mkOption {
++          type = lib.types.str;
+           default = "whois.verisign-grs.com";
+           description = "Whois server for queries.";
+         };
+ 
+-        dnsInterface = mkOption {
+-          type = types.str;
++        dnsInterface = lib.mkOption {
++          type = lib.types.str;
+           default = "asn.cymru.com";
+           description = "DNS zone to query ASN information.";
+         };
+ 
+-        bgpMapInfo = mkOption {
+-          type = types.listOf types.str;
++        bgpMapInfo = lib.mkOption {
++          type = lib.types.listOf lib.types.str;
+           default = [ "asn" "as-name" "ASName" "descr" ];
+           description = "Information displayed in bgpmap.";
+         };
+ 
+-        titleBrand = mkOption {
+-          type = types.str;
++        titleBrand = lib.mkOption {
++          type = lib.types.str;
+           default = "Bird-lg Go";
+           description = "Prefix of page titles in browser tabs.";
+         };
+ 
+-        netSpecificMode = mkOption {
+-          type = types.str;
++        netSpecificMode = lib.mkOption {
++          type = lib.types.str;
+           default = "";
+           example = "dn42";
+           description = "Apply network-specific changes for some networks.";
+         };
+ 
+-        protocolFilter = mkOption {
+-          type = types.listOf types.str;
++        protocolFilter = lib.mkOption {
++          type = lib.types.listOf lib.types.str;
+           default = [ ];
+           example = [ "ospf" ];
+           description = "Information displayed in bgpmap.";
+         };
+ 
+-        nameFilter = mkOption {
+-          type = types.str;
++        nameFilter = lib.mkOption {
++          type = lib.types.str;
+           default = "";
+           example = "^ospf";
+           description = "Protocol names to hide in summary tables (RE2 syntax),";
+         };
+ 
+-        timeout = mkOption {
+-          type = types.int;
++        timeout = lib.mkOption {
++          type = lib.types.int;
+           default = 120;
+           description = "Time before request timed out, in seconds.";
+         };
+ 
+         navbar = {
+-          brand = mkOption {
+-            type = types.str;
++          brand = lib.mkOption {
++            type = lib.types.str;
+             default = "Bird-lg Go";
+             description = "Brand to show in the navigation bar .";
+           };
+ 
+-          brandURL = mkOption {
+-            type = types.str;
++          brandURL = lib.mkOption {
++            type = lib.types.str;
+             default = "/";
+             description = "URL of the brand to show in the navigation bar.";
+           };
+ 
+-          allServers = mkOption {
+-            type = types.str;
++          allServers = lib.mkOption {
++            type = lib.types.str;
+             default = "ALL Servers";
+             description = "Text of 'All server' button in the navigation bar.";
+           };
+ 
+-          allServersURL = mkOption {
+-            type = types.str;
++          allServersURL = lib.mkOption {
++            type = lib.types.str;
+             default = "all";
+             description = "URL of 'All servers' button.";
+           };
+         };
+ 
+-        extraArgs = mkOption {
+-          type = with types; either lines (listOf str);
++        extraArgs = lib.mkOption {
++          type = with lib.types; either lines (listOf str);
+           default = [ ];
+           description = ''
+             Extra parameters documented [here](https://github.com/xddxdd/bird-lg-go#frontend).
+@@ -183,50 +180,50 @@ in
        };
  
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = ''
-           Extra lines to be added verbatim to the generated named configuration file.
+       proxy = {
+-        enable = mkEnableOption "Bird Looking Glass Proxy";
++        enable = lib.mkEnableOption "Bird Looking Glass Proxy";
+ 
+-        listenAddress = mkOption {
+-          type = types.str;
++        listenAddress = lib.mkOption {
++          type = lib.types.str;
+           default = "127.0.0.1:8000";
+           description = "Address to listen on.";
+         };
+ 
+-        allowedIPs = mkOption {
+-          type = types.listOf types.str;
++        allowedIPs = lib.mkOption {
++          type = lib.types.listOf lib.types.str;
+           default = [ ];
+           example = [ "192.168.25.52" "192.168.25.53" "192.168.0.0/24" ];
+           description = "List of IPs or networks to allow (default all allowed).";
+         };
+ 
+-        birdSocket = mkOption {
+-          type = types.str;
++        birdSocket = lib.mkOption {
++          type = lib.types.str;
+           default = "/var/run/bird/bird.ctl";
+           description = "Bird control socket path.";
+         };
+ 
+         traceroute = {
+-          binary = mkOption {
+-            type = types.str;
++          binary = lib.mkOption {
++            type = lib.types.str;
+             default = "${pkgs.traceroute}/bin/traceroute";
+-            defaultText = literalExpression ''"''${pkgs.traceroute}/bin/traceroute"'';
++            defaultText = lib.literalExpression ''"''${pkgs.traceroute}/bin/traceroute"'';
+             description = "Traceroute's binary path.";
+           };
+ 
+-          flags = mkOption {
+-            type = with types; listOf str;
++          flags = lib.mkOption {
++            type = with lib.types; listOf str;
+             default = [ ];
+             description = "Flags for traceroute process";
+           };
+ 
+-          rawOutput = mkOption {
+-            type = types.bool;
++          rawOutput = lib.mkOption {
++            type = lib.types.bool;
+             default = false;
+             description = "Display traceroute output in raw format.";
+           };
+         };
+ 
+-        extraArgs = mkOption {
+-          type = with types; either lines (listOf str);
++        extraArgs = lib.mkOption {
++          type = with lib.types; either lines (listOf str);
+           default = [ ];
+           description = ''
+             Extra parameters documented [here](https://github.com/xddxdd/bird-lg-go#proxy).
+@@ -254,7 +251,7 @@ in
+     ;
+ 
+     systemd.services = {
+-      bird-lg-frontend = mkIf cfg.frontend.enable {
++      bird-lg-frontend = lib.mkIf cfg.frontend.enable {
+         enable = true;
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+@@ -270,12 +267,12 @@ in
+         };
+         script = ''
+           ${cfg.package}/bin/frontend \
+-            ${concatStringsSep " \\\n  " (argsAttrToList frontend_args)} \
++            ${lib.concatStringsSep " \\\n  " (argsAttrToList frontend_args)} \
+             ${stringOrConcat " " cfg.frontend.extraArgs}
          '';
        };
  
--      extraOptions = mkOption {
--        type = types.lines;
-+      extraOptions = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = ''
-           Extra lines to be added verbatim to the options section of the
-@@ -223,10 +220,10 @@ in
+-      bird-lg-proxy = mkIf cfg.proxy.enable {
++      bird-lg-proxy = lib.mkIf cfg.proxy.enable {
+         enable = true;
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+@@ -291,14 +288,14 @@ in
+         };
+         script = ''
+           ${cfg.package}/bin/proxy \
+-            ${concatStringsSep " \\\n  " (argsAttrToList proxy_args)} \
++            ${lib.concatStringsSep " \\\n  " (argsAttrToList proxy_args)} \
+             ${stringOrConcat " " cfg.proxy.extraArgs}
          '';
        };
- 
--      configFile = mkOption {
--        type = types.path;
-+      configFile = lib.mkOption {
-+        type = lib.types.path;
-         default = confFile;
--        defaultText = literalExpression "confFile";
-+        defaultText = lib.literalExpression "confFile";
-         description = ''
-           Overridable config file to use for named. By default, that
-           generated by nixos.
-@@ -240,9 +237,9 @@ in
- 
-   ###### implementation
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
- 
--    networking.resolvconf.useLocalResolver = mkDefault true;
-+    networking.resolvconf.useLocalResolver = lib.mkDefault true;
- 
-     users.users.${bindUser} =
-       {
-@@ -272,7 +269,7 @@ in
- 
-       serviceConfig = {
-         Type = "forking"; # Set type to forking, see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=900788
--        ExecStart = "${bindPkg.out}/sbin/named -u ${bindUser} ${optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile}";
-+        ExecStart = "${bindPkg.out}/sbin/named -u ${bindUser} ${lib.optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile}";
-         ExecReload = "${bindPkg.out}/sbin/rndc -k '/etc/bind/rndc.key' reload";
-         ExecStop = "${bindPkg.out}/sbin/rndc -k '/etc/bind/rndc.key' stop";
-       };
+     };
+-    users = mkIf (cfg.frontend.enable || cfg.proxy.enable) {
+-      groups."bird-lg" = mkIf (cfg.group == "bird-lg") { };
+-      users."bird-lg" = mkIf (cfg.user == "bird-lg") {
++    users = lib.mkIf (cfg.frontend.enable || cfg.proxy.enable) {
++      groups."bird-lg" = lib.mkIf (cfg.group == "bird-lg") { };
++      users."bird-lg" = lib.mkIf (cfg.user == "bird-lg") {
+         description = "Bird Looking Glass user";
+         extraGroups = lib.optionals (config.services.bird2.enable) [ "bird2" ];
+         group = cfg.group;

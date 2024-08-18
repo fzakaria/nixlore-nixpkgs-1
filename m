@@ -1,19 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "aymanbagabas" <aymanbagabas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 1
+Subject: [PATCH 009/100] Merge #331031: staging-next-24.05 iteration 3
 Date: Sun, 18 Aug 2024 17:06:37 +0000
-Message-ID: <335603.c2295328132@nixpkgs.nixlore.dev>
-In-Reply-To: <335603@nixpkgs.nixlore.dev>
-References: <335603@nixpkgs.nixlore.dev>
+Message-ID: <335642.patch.883180e6550c@nixpkgs.nixlore.dev>
+In-Reply-To: <335642@nixpkgs.nixlore.dev>
+References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603#issuecomment-2295328132
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/883180e6550c1723395a3a342f830bfc5c371f6b
+X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron would you consider this "size" of MR ok to review?
-
-I am going to split up the individual services.
-
-(I have already written a shitty script to generate these changes, with a total of 1241 changed files. I will review all files by hand before I submit them via PR.)
+[nixlore: commit 883180e6550c1723395a3a342f830bfc5c371f6b is a merge and has no patch of its own.]

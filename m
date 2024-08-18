@@ -1,252 +1,303 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] nixos/services.geth: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:35 +0000
-Message-ID: <335631.patch.1674361601ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] nixos/services.lighthouse: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:36 +0000
+Message-ID: <335631.patch.1a519763fbfc@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/1674361601ee77fc6b1765b38a2c79a600259f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/1a519763fbfce0f4475c67558e7819db5e267cba
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/blockchain/ethereum/geth.nix     | 101 +++++++++---------
- 1 file changed, 49 insertions(+), 52 deletions(-)
+ .../blockchain/ethereum/lighthouse.nix        | 108 +++++++++---------
+ 1 file changed, 53 insertions(+), 55 deletions(-)
 
-diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
-index f2a7e080ada1..adf9fc1db32a 100644
---- a/nixos/modules/services/blockchain/ethereum/geth.nix
-+++ b/nixos/modules/services/blockchain/ethereum/geth.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/blockchain/ethereum/lighthouse.nix b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
+index a5ace1a9450f..66a762763cb8 100644
+--- a/nixos/modules/services/blockchain/ethereum/lighthouse.nix
++++ b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
-   eachGeth = config.services.geth;
  
-@@ -11,28 +8,28 @@ let
+   cfg = config.services.lighthouse;
+@@ -8,47 +6,47 @@ in {
  
-       enable = lib.mkEnableOption "Go Ethereum Node";
+   options = {
+     services.lighthouse = {
+-      beacon = mkOption {
++      beacon = lib.mkOption {
+         description = "Beacon node";
+         default = {};
+-        type = types.submodule {
++        type = lib.types.submodule {
+           options = {
+             enable = lib.mkEnableOption "Lightouse Beacon node";
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 30303;
-         description = "Port number Go Ethereum will be listening on, both TCP and UDP.";
+-            dataDir = mkOption {
+-              type = types.str;
++            dataDir = lib.mkOption {
++              type = lib.types.str;
+               default = "/var/lib/lighthouse-beacon";
+               description = ''
+                 Directory where data will be stored. Each chain will be stored under it's own specific subdirectory.
+               '';
+             };
+ 
+-            address = mkOption {
+-              type = types.str;
++            address = lib.mkOption {
++              type = lib.types.str;
+               default = "0.0.0.0";
+               description = ''
+                 Listen address of Beacon node.
+               '';
+             };
+ 
+-            port = mkOption {
+-              type = types.port;
++            port = lib.mkOption {
++              type = lib.types.port;
+               default = 9000;
+               description = ''
+                 Port number the Beacon node will be listening on.
+               '';
+             };
+ 
+-            openFirewall = mkOption {
+-              type = types.bool;
++            openFirewall = lib.mkOption {
++              type = lib.types.bool;
+               default = false;
+               description = ''
+                 Open the port in the firewall
+               '';
+             };
+ 
+-            disableDepositContractSync = mkOption {
+-              type = types.bool;
++            disableDepositContractSync = lib.mkOption {
++              type = lib.types.bool;
+               default = false;
+               description = ''
+                 Explicitly disables syncing of deposit logs from the execution node.
+@@ -58,24 +56,24 @@ in {
+             };
+ 
+             execution = {
+-              address = mkOption {
+-                type = types.str;
++              address = lib.mkOption {
++                type = lib.types.str;
+                 default = "127.0.0.1";
+                 description = ''
+                   Listen address for the execution layer.
+                 '';
+               };
+ 
+-              port = mkOption {
+-                type = types.port;
++              port = lib.mkOption {
++                type = lib.types.port;
+                 default = 8551;
+                 description = ''
+                   Port number the Beacon node will be listening on for the execution layer.
+                 '';
+               };
+ 
+-              jwtPath = mkOption {
+-                type = types.str;
++              jwtPath = lib.mkOption {
++                type = lib.types.str;
+                 default = "";
+                 description = ''
+                   Path for the jwt secret required to connect to the execution layer.
+@@ -85,16 +83,16 @@ in {
+ 
+             http = {
+               enable = lib.mkEnableOption "Beacon node http api";
+-              port = mkOption {
+-                type = types.port;
++              port = lib.mkOption {
++                type = lib.types.port;
+                 default = 5052;
+                 description = ''
+                   Port number of Beacon node RPC service.
+                 '';
+               };
+ 
+-              address = mkOption {
+-                type = types.str;
++              address = lib.mkOption {
++                type = lib.types.str;
+                 default = "127.0.0.1";
+                 description = ''
+                   Listen address of Beacon node RPC service.
+@@ -104,16 +102,16 @@ in {
+ 
+             metrics = {
+               enable = lib.mkEnableOption "Beacon node prometheus metrics";
+-              address = mkOption {
+-                type = types.str;
++              address = lib.mkOption {
++                type = lib.types.str;
+                 default = "127.0.0.1";
+                 description = ''
+                   Listen address of Beacon node metrics service.
+                 '';
+               };
+ 
+-              port = mkOption {
+-                type = types.port;
++              port = lib.mkOption {
++                type = lib.types.port;
+                 default = 5054;
+                 description = ''
+                   Port number of Beacon node metrics service.
+@@ -121,8 +119,8 @@ in {
+               };
+             };
+ 
+-            extraArgs = mkOption {
+-              type = types.str;
++            extraArgs = lib.mkOption {
++              type = lib.types.str;
+               description = ''
+                 Additional arguments passed to the lighthouse beacon command.
+               '';
+@@ -133,27 +131,27 @@ in {
+         };
        };
  
-       http = {
-         enable = lib.mkEnableOption "Go Ethereum HTTP API";
--        address = mkOption {
--          type = types.str;
-+        address = lib.mkOption {
-+          type = lib.types.str;
-           default = "127.0.0.1";
-           description = "Listen address of Go Ethereum HTTP API.";
-         };
+-      validator = mkOption {
++      validator = lib.mkOption {
+         description = "Validator node";
+         default = {};
+-        type = types.submodule {
++        type = lib.types.submodule {
+           options = {
+-            enable = mkOption {
+-              type = types.bool;
++            enable = lib.mkOption {
++              type = lib.types.bool;
+               default = false;
+               description = "Enable Lightouse Validator node.";
+             };
  
--        port = mkOption {
--          type = types.port;
-+        port = lib.mkOption {
-+          type = lib.types.port;
-           default = 8545;
-           description = "Port number of Go Ethereum HTTP API.";
-         };
+-            dataDir = mkOption {
+-              type = types.str;
++            dataDir = lib.mkOption {
++              type = lib.types.str;
+               default = "/var/lib/lighthouse-validator";
+               description = ''
+                 Directory where data will be stored. Each chain will be stored under it's own specific subdirectory.
+               '';
+             };
  
--        apis = mkOption {
--          type = types.nullOr (types.listOf types.str);
-+        apis = lib.mkOption {
-+          type = lib.types.nullOr (lib.types.listOf lib.types.str);
-           default = null;
-           description = "APIs to enable over WebSocket";
-           example = ["net" "eth"];
-@@ -41,20 +38,20 @@ let
+-            beaconNodes = mkOption {
+-              type = types.listOf types.str;
++            beaconNodes = lib.mkOption {
++              type = lib.types.listOf lib.types.str;
+               default = ["http://localhost:5052"];
+               description = ''
+                 Beacon nodes to connect to.
+@@ -162,16 +160,16 @@ in {
  
-       websocket = {
-         enable = lib.mkEnableOption "Go Ethereum WebSocket API";
--        address = mkOption {
--          type = types.str;
-+        address = lib.mkOption {
-+          type = lib.types.str;
-           default = "127.0.0.1";
-           description = "Listen address of Go Ethereum WebSocket API.";
-         };
+             metrics = {
+               enable = lib.mkEnableOption "Validator node prometheus metrics";
+-              address = mkOption {
+-                type = types.str;
++              address = lib.mkOption {
++                type = lib.types.str;
+                 default = "127.0.0.1";
+                 description = ''
+                   Listen address of Validator node metrics service.
+                 '';
+               };
  
--        port = mkOption {
--          type = types.port;
-+        port = lib.mkOption {
-+          type = lib.types.port;
-           default = 8546;
-           description = "Port number of Go Ethereum WebSocket API.";
-         };
+-              port = mkOption {
+-                type = types.port;
++              port = lib.mkOption {
++                type = lib.types.port;
+                 default = 5056;
+                 description = ''
+                   Port number of Validator node metrics service.
+@@ -179,8 +177,8 @@ in {
+               };
+             };
  
--        apis = mkOption {
--          type = types.nullOr (types.listOf types.str);
-+        apis = lib.mkOption {
-+          type = lib.types.nullOr (lib.types.listOf lib.types.str);
-           default = null;
-           description = "APIs to enable over WebSocket";
-           example = ["net" "eth"];
-@@ -63,27 +60,27 @@ let
- 
-       authrpc = {
-         enable = lib.mkEnableOption "Go Ethereum Auth RPC API";
--        address = mkOption {
--          type = types.str;
-+        address = lib.mkOption {
-+          type = lib.types.str;
-           default = "127.0.0.1";
-           description = "Listen address of Go Ethereum Auth RPC API.";
-         };
- 
--        port = mkOption {
--          type = types.port;
-+        port = lib.mkOption {
-+          type = lib.types.port;
-           default = 8551;
-           description = "Port number of Go Ethereum Auth RPC API.";
-         };
- 
--        vhosts = mkOption {
--          type = types.nullOr (types.listOf types.str);
-+        vhosts = lib.mkOption {
-+          type = lib.types.nullOr (lib.types.listOf lib.types.str);
-           default = ["localhost"];
-           description = "List of virtual hostnames from which to accept requests.";
-           example = ["localhost" "geth.example.org"];
-         };
- 
--        jwtsecret = mkOption {
--          type = types.str;
-+        jwtsecret = lib.mkOption {
-+          type = lib.types.str;
-           default = "";
-           description = "Path to a JWT secret for authenticated RPC endpoint.";
-           example = "/var/run/geth/jwtsecret";
-@@ -92,50 +89,50 @@ let
- 
-       metrics = {
-         enable = lib.mkEnableOption "Go Ethereum prometheus metrics";
--        address = mkOption {
--          type = types.str;
-+        address = lib.mkOption {
-+          type = lib.types.str;
-           default = "127.0.0.1";
-           description = "Listen address of Go Ethereum metrics service.";
-         };
- 
--        port = mkOption {
--          type = types.port;
-+        port = lib.mkOption {
-+          type = lib.types.port;
-           default = 6060;
-           description = "Port number of Go Ethereum metrics service.";
+-            extraArgs = mkOption {
+-              type = types.str;
++            extraArgs = lib.mkOption {
++              type = lib.types.str;
+               description = ''
+                 Additional arguments passed to the lighthouse validator command.
+               '';
+@@ -191,16 +189,16 @@ in {
          };
        };
  
 -      network = mkOption {
--        type = types.nullOr (types.enum [ "goerli" "rinkeby" "yolov2" "ropsten" ]);
+-        type = types.enum [ "mainnet" "gnosis" "chiado" "sepolia" "holesky" ];
 +      network = lib.mkOption {
-+        type = lib.types.nullOr (lib.types.enum [ "goerli" "rinkeby" "yolov2" "ropsten" ]);
-         default = null;
-         description = "The network to connect to. Mainnet (null) is the default ethereum network.";
-       };
- 
--      syncmode = mkOption {
--        type = types.enum [ "snap" "fast" "full" "light" ];
-+      syncmode = lib.mkOption {
-+        type = lib.types.enum [ "snap" "fast" "full" "light" ];
-         default = "snap";
-         description = "Blockchain sync mode.";
-       };
- 
--      gcmode = mkOption {
--        type = types.enum [ "full" "archive" ];
-+      gcmode = lib.mkOption {
-+        type = lib.types.enum [ "full" "archive" ];
-         default = "full";
-         description = "Blockchain garbage collection mode.";
-       };
- 
--      maxpeers = mkOption {
--        type = types.int;
-+      maxpeers = lib.mkOption {
-+        type = lib.types.int;
-         default = 50;
-         description = "Maximum peers to connect to.";
++        type = lib.types.enum [ "mainnet" "gnosis" "chiado" "sepolia" "holesky" ];
+         default = "mainnet";
+         description = ''
+           The network to connect to. Mainnet is the default ethereum network.
+         '';
        };
  
 -      extraArgs = mkOption {
--        type = types.listOf types.str;
+-        type = types.str;
 +      extraArgs = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         description = "Additional arguments passed to Go Ethereum.";
-         default = [];
-       };
- 
--      package = mkPackageOption pkgs [ "go-ethereum" "geth" ] { };
-+      package = lib.mkPackageOption pkgs [ "go-ethereum" "geth" ] { };
++        type = lib.types.str;
+         description = ''
+           Additional arguments passed to every lighthouse command.
+         '';
+@@ -210,17 +208,17 @@ in {
      };
    };
- in
-@@ -145,8 +142,8 @@ in
-   ###### interface
  
-   options = {
--    services.geth = mkOption {
--      type = types.attrsOf (types.submodule gethOpts);
-+    services.geth = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.submodule gethOpts);
-       default = {};
-       description = "Specification of one or more geth instances.";
+-  config = mkIf (cfg.beacon.enable || cfg.validator.enable) {
++  config = lib.mkIf (cfg.beacon.enable || cfg.validator.enable) {
+ 
+     environment.systemPackages = [ pkgs.lighthouse ] ;
+ 
+-    networking.firewall = mkIf cfg.beacon.enable {
+-      allowedTCPPorts = mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
+-      allowedUDPPorts = mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
++    networking.firewall = lib.mkIf cfg.beacon.enable {
++      allowedTCPPorts = lib.mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
++      allowedUDPPorts = lib.mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
      };
-@@ -154,17 +151,17 @@ in
  
-   ###### implementation
  
--  config = mkIf (eachGeth != {}) {
-+  config = lib.mkIf (eachGeth != {}) {
- 
--    environment.systemPackages = flatten (mapAttrsToList (gethName: cfg: [
-+    environment.systemPackages = lib.flatten (lib.mapAttrsToList (gethName: cfg: [
-       cfg.package
-     ]) eachGeth);
- 
--    systemd.services = mapAttrs' (gethName: cfg: let
-+    systemd.services = lib.mapAttrs' (gethName: cfg: let
-       stateDir = "goethereum/${gethName}/${if (cfg.network == null) then "mainnet" else cfg.network}";
-       dataDir = "/var/lib/${stateDir}";
-     in (
--      nameValuePair "geth-${gethName}" (mkIf cfg.enable {
-+      lib.nameValuePair "geth-${gethName}" (lib.mkIf cfg.enable {
-       description = "Go Ethereum node (${gethName})";
+-    systemd.services.lighthouse-beacon = mkIf cfg.beacon.enable {
++    systemd.services.lighthouse-beacon = lib.mkIf cfg.beacon.enable {
+       description = "Lighthouse beacon node (connect to P2P nodes and verify blocks)";
        wantedBy = [ "multi-user.target" ];
        after = [ "network.target" ];
-@@ -186,16 +183,16 @@ in
-         ${cfg.package}/bin/geth \
-           --nousb \
-           --ipcdisable \
--          ${optionalString (cfg.network != null) ''--${cfg.network}''} \
-+          ${lib.optionalString (cfg.network != null) ''--${cfg.network}''} \
-           --syncmode ${cfg.syncmode} \
-           --gcmode ${cfg.gcmode} \
-           --port ${toString cfg.port} \
-           --maxpeers ${toString cfg.maxpeers} \
--          ${optionalString cfg.http.enable ''--http --http.addr ${cfg.http.address} --http.port ${toString cfg.http.port}''} \
--          ${optionalString (cfg.http.apis != null) ''--http.api ${lib.concatStringsSep "," cfg.http.apis}''} \
--          ${optionalString cfg.websocket.enable ''--ws --ws.addr ${cfg.websocket.address} --ws.port ${toString cfg.websocket.port}''} \
--          ${optionalString (cfg.websocket.apis != null) ''--ws.api ${lib.concatStringsSep "," cfg.websocket.apis}''} \
--          ${optionalString cfg.metrics.enable ''--metrics --metrics.addr ${cfg.metrics.address} --metrics.port ${toString cfg.metrics.port}''} \
-+          ${lib.optionalString cfg.http.enable ''--http --http.addr ${cfg.http.address} --http.port ${toString cfg.http.port}''} \
-+          ${lib.optionalString (cfg.http.apis != null) ''--http.api ${lib.concatStringsSep "," cfg.http.apis}''} \
-+          ${lib.optionalString cfg.websocket.enable ''--ws --ws.addr ${cfg.websocket.address} --ws.port ${toString cfg.websocket.port}''} \
-+          ${lib.optionalString (cfg.websocket.apis != null) ''--ws.api ${lib.concatStringsSep "," cfg.websocket.apis}''} \
-+          ${lib.optionalString cfg.metrics.enable ''--metrics --metrics.addr ${cfg.metrics.address} --metrics.port ${toString cfg.metrics.port}''} \
-           --authrpc.addr ${cfg.authrpc.address} --authrpc.port ${toString cfg.authrpc.port} --authrpc.vhosts ${lib.concatStringsSep "," cfg.authrpc.vhosts} \
-           ${if (cfg.authrpc.jwtsecret != "") then ''--authrpc.jwtsecret ${cfg.authrpc.jwtsecret}'' else ''--authrpc.jwtsecret ${dataDir}/geth/jwtsecret''} \
-           ${lib.escapeShellArgs cfg.extraArgs} \
+@@ -268,7 +266,7 @@ in {
+       };
+     };
+ 
+-    systemd.services.lighthouse-validator = mkIf cfg.validator.enable {
++    systemd.services.lighthouse-validator = lib.mkIf cfg.validator.enable {
+       description = "Lighthouse validtor node (manages validators, using data obtained from the beacon node via a HTTP API)";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+@@ -281,7 +279,7 @@ in {
+           --network ${cfg.network} \
+           --beacon-nodes ${lib.concatStringsSep "," cfg.validator.beaconNodes} \
+           --datadir ${cfg.validator.dataDir}/${cfg.network} \
+-          ${optionalString cfg.validator.metrics.enable ''--metrics --metrics-address ${cfg.validator.metrics.address} --metrics-port ${toString cfg.validator.metrics.port}''} \
++          ${lib.optionalString cfg.validator.metrics.enable ''--metrics --metrics-address ${cfg.validator.metrics.address} --metrics-port ${toString cfg.validator.metrics.port}''} \
+           ${cfg.extraArgs} ${cfg.validator.extraArgs}
+       '';
+ 

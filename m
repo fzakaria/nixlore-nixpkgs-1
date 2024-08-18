@@ -1,149 +1,82 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nixos/services.activemq: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:03 +0000
-Message-ID: <335623.patch.82146f6a7105@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nixos/services.botamusique: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:04 +0000
+Message-ID: <335623.patch.c62a55f1b60b@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/82146f6a7105cc865f1730fc2c9d46d8f03bdf55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/c62a55f1b60b082a45b9bf3175d621e7d04f9941
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/amqp/activemq/default.nix        | 50 +++++++++----------
- 1 file changed, 23 insertions(+), 27 deletions(-)
+ nixos/modules/services/audio/botamusique.nix | 21 +++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/amqp/activemq/default.nix b/nixos/modules/services/amqp/activemq/default.nix
-index 5c886161e44c..53814d71a5ac 100644
---- a/nixos/modules/services/amqp/activemq/default.nix
-+++ b/nixos/modules/services/amqp/activemq/default.nix
-@@ -1,18 +1,14 @@
+diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
+index c764a79b1166..88ab232efae5 100644
+--- a/nixos/modules/services/audio/botamusique.nix
++++ b/nixos/modules/services/audio/botamusique.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
--with pkgs;
 -with lib;
 -
  let
+   cfg = config.services.botamusique;
  
-   cfg = config.services.activemq;
+@@ -12,34 +9,34 @@ in
+   meta.maintainers = with lib.maintainers; [ hexa ];
  
--  activemqBroker = runCommand "activemq-broker"
-+  activemqBroker = pkgs.runCommand "activemq-broker"
-     {
--      nativeBuildInputs = [ jdk ];
-+      nativeBuildInputs = [ pkgs.jdk ];
-     } ''
-     mkdir -p $out/lib
--    source ${activemq}/lib/classpath.env
-+    source ${pkgs.activemq}/lib/classpath.env
-     export CLASSPATH
-     ln -s "${./ActiveMQBroker.java}" ActiveMQBroker.java
-     javac -d $out/lib ActiveMQBroker.java
-@@ -23,25 +19,25 @@ in
+   options.services.botamusique = {
+-    enable = mkEnableOption "botamusique, a bot to play audio streams on mumble";
++    enable = lib.mkEnableOption "botamusique, a bot to play audio streams on mumble";
  
-   options = {
-     services.activemq = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Enable the Apache ActiveMQ message broker service.
-         '';
-       };
--      configurationDir = mkOption {
--        default = "${activemq}/conf";
--        defaultText = literalExpression ''"''${pkgs.activemq}/conf"'';
--        type = types.str;
-+      configurationDir = lib.mkOption {
-+        default = "${pkgs.activemq}/conf";
-+        defaultText = lib.literalExpression ''"''${pkgs.activemq}/conf"'';
-+        type = lib.types.str;
-         description = ''
-           The base directory for ActiveMQ's configuration.
-           By default, this directory is searched for a file named activemq.xml,
-           which should contain the configuration for the broker service.
-         '';
-       };
--      configurationURI = mkOption {
--        type = types.str;
-+      configurationURI = lib.mkOption {
-+        type = lib.types.str;
-         default = "xbean:activemq.xml";
-         description = ''
-           The URI that is passed along to the BrokerFactory to
-@@ -51,8 +47,8 @@ in
-           an activemq.xml configuration file in it.
-         '';
-       };
--      baseDir = mkOption {
--        type = types.str;
-+      baseDir = lib.mkOption {
-+        type = lib.types.str;
-         default = "/var/activemq";
-         description = ''
-           The base directory where ActiveMQ stores its persistent data and logs.
-@@ -61,10 +57,10 @@ in
-           this in activemq.xml.
-         '';
-       };
--      javaProperties = mkOption {
--        type = types.attrs;
-+      javaProperties = lib.mkOption {
-+        type = lib.types.attrs;
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             "java.net.preferIPv4Stack" = "true";
-           }
-@@ -73,7 +69,7 @@ in
-           "activemq.base" = "${cfg.baseDir}";
-           "activemq.data" = "${cfg.baseDir}/data";
-           "activemq.conf" = "${cfg.configurationDir}";
--          "activemq.home" = "${activemq}";
-+          "activemq.home" = "${pkgs.activemq}";
-         } // attrs;
-         description = ''
-           Specifies Java properties that are sent to the ActiveMQ
-@@ -83,8 +79,8 @@ in
-           given reasonable defaults.
-         '';
-       };
--      extraJavaOptions = mkOption {
--        type = types.separatedString " ";
-+      extraJavaOptions = lib.mkOption {
-+        type = lib.types.separatedString " ";
-         default = "";
-         example = "-Xmx2G -Xms2G -XX:MaxPermSize=512M";
-         description = ''
-@@ -95,7 +91,7 @@ in
+-    package = mkPackageOption pkgs "botamusique" { };
++    package = lib.mkPackageOption pkgs "botamusique" { };
+ 
+-    settings = mkOption {
+-      type = with types; submodule {
++    settings = lib.mkOption {
++      type = with lib.types; submodule {
+         freeformType = format.type;
+         options = {
+-          server.host = mkOption {
++          server.host = lib.mkOption {
+             type = types.str;
+             default = "localhost";
+             example = "mumble.example.com";
+             description = "Hostname of the mumble server to connect to.";
+           };
+ 
+-          server.port = mkOption {
++          server.port = lib.mkOption {
+             type = types.port;
+             default = 64738;
+             description = "Port of the mumble server to connect to.";
+           };
+ 
+-          bot.username = mkOption {
++          bot.username = lib.mkOption {
+             type = types.str;
+             default = "botamusique";
+             description = "Name the bot should appear with.";
+           };
+ 
+-          bot.comment = mkOption {
++          bot.comment = lib.mkOption {
+             type = types.str;
+             default = "Hi, I'm here to play radio, local music or youtube/soundcloud music. Have fun!";
+             description = "Comment displayed for the bot.";
+@@ -54,7 +51,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     users.users.activemq = {
-       description = "ActiveMQ server user";
-       group = "activemq";
-@@ -118,13 +114,13 @@ in
-     systemd.services.activemq = {
-       wantedBy = [ "multi-user.target" ];
+     systemd.services.botamusique = {
        after = [ "network.target" ];
--      path = [ jre ];
-+      path = [ pkgs.jre ];
-       serviceConfig.User = "activemq";
-       script = ''
--        source ${activemq}/lib/classpath.env
-+        source ${pkgs.activemq}/lib/classpath.env
-         export CLASSPATH=${activemqBroker}/lib:${cfg.configurationDir}:$CLASSPATH
-         exec java \
--          ${concatStringsSep " \\\n" (mapAttrsToList (name: value: "-D${name}=${value}") cfg.javaProperties)} \
-+          ${lib.concatStringsSep " \\\n" (lib.mapAttrsToList (name: value: "-D${name}=${value}") cfg.javaProperties)} \
-           ${cfg.extraJavaOptions} ActiveMQBroker "${cfg.configurationURI}"
-       '';
-     };
+       wantedBy = [ "multi-user.target" ];

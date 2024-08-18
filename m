@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: `meta.citation` field
-Date: Sun, 18 Aug 2024 13:35:45 +0000
-Message-ID: <334001.c2295265761@nixpkgs.nixlore.dev>
-In-Reply-To: <334001@nixpkgs.nixlore.dev>
-References: <334001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xgboost: 2.0.3 -> 2.1.1
+Date: Sun, 18 Aug 2024 16:15:11 +0000
+Message-ID: <334044.c2295314583@nixpkgs.nixlore.dev>
+In-Reply-To: <334044@nixpkgs.nixlore.dev>
+References: <334044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334001#issuecomment-2295265761
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334044#issuecomment-2295314583
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the right place to post this, or should this go in the RFCs repo?
+Previous versions of xgboost that had built successfully with cudaSupport are now failing on the same cudadevrt error. @jbedo, @b-rodrigues - any ideas on how to get around this?

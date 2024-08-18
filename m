@@ -1,61 +1,43 @@
-From: "shivaraj-bh" <sbh69840@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.duckduckgo-search: 5.3.1 -> 6.1.9
-Date: Sun, 18 Aug 2024 17:07:52 +0000
-Message-ID: <335642.patch.6778a2846bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python312Packages.duckduckgo-search: 6.1.9 -> 6.1.12
+Date: Sun, 18 Aug 2024 17:07:53 +0000
+Message-ID: <335642.patch.bc0e92202810@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/6778a2846bcc204cf586e19802ea05eb9481d029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/bc0e922028100c57fc89fc9767b3b0181e4d9eee
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 405a5023b8ec0cc90d83a54f375f2f403f459a9d)
+(cherry picked from commit 084550058fbcfc3619c79762100fe0e0153be00f)
 ---
- .../python-modules/duckduckgo-search/default.nix       | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../python-modules/duckduckgo-search/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-index db9e071dadfc..42ba286a55d0 100644
+index 42ba286a55d0..b98288969557 100644
 --- a/pkgs/development/python-modules/duckduckgo-search/default.nix
 +++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
-@@ -5,9 +5,7 @@
-   fetchFromGitHub,
-   pythonOlder,
-   setuptools,
--  orjson,
-   pyreqwest-impersonate,
--  curl-cffi,
- 
-   # Optional dependencies
-   lxml,
-@@ -15,7 +13,7 @@
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
    pname = "duckduckgo-search";
--  version = "6.1.7";
-+  version = "6.1.9";
+-  version = "6.1.9";
++  version = "6.1.12";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -23,16 +21,14 @@ buildPythonPackage rec {
+@@ -21,8 +21,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "deedy5";
      repo = "duckduckgo_search";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-CKZgrUm1kRuD/wqDjE8psDjOJ1nA1nnt3ZutU8LMaoI=";
-+    rev = "v${version}";
-+    hash = "sha256-hw6fe0SDywBQ8k6gpkTVxdJW5AQUk+GY2qoou0JzTlo=";
+-    rev = "v${version}";
+-    hash = "sha256-hw6fe0SDywBQ8k6gpkTVxdJW5AQUk+GY2qoou0JzTlo=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-HidBPd69Fihx6+fGifil0PSZ7lGfW+qStzma8Npfmes=";
    };
  
    build-system = [ setuptools ];
- 
-   dependencies = [
-     click
--    curl-cffi
--    orjson
-     pyreqwest-impersonate
-   ];
- 

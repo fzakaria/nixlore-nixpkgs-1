@@ -1,123 +1,70 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] nixos/services.gmediarender: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:05 +0000
-Message-ID: <335623.patch.cab8ab375c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] nixos/services.gonic: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:06 +0000
+Message-ID: <335623.patch.496d11787dd7@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/cab8ab375c5bc9c30b4ea3c8c18f5355cd0a5913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/496d11787dd7c89a5c35ea010d262908b249a340
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/gmediarender.nix | 45 +++++++++----------
- 1 file changed, 21 insertions(+), 24 deletions(-)
+ nixos/modules/services/audio/gonic.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/audio/gmediarender.nix b/nixos/modules/services/audio/gmediarender.nix
-index 3f031aeedb7b..ee16400d48d4 100644
---- a/nixos/modules/services/audio/gmediarender.nix
-+++ b/nixos/modules/services/audio/gmediarender.nix
-@@ -1,58 +1,55 @@
- { pkgs, lib, config, utils, ... }:
+diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
+index 15a35571acba..5f55f776bf8b 100644
+--- a/nixos/modules/services/audio/gonic.nix
++++ b/nixos/modules/services/audio/gonic.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.gmediarender;
- in
- {
-   options.services.gmediarender = {
--    enable = mkEnableOption "the gmediarender DLNA renderer";
-+    enable = lib.mkEnableOption "the gmediarender DLNA renderer";
+   cfg = config.services.gonic;
+   settingsFormat = pkgs.formats.keyValue {
+@@ -13,11 +10,11 @@ in
+   options = {
+     services.gonic = {
  
--    audioDevice = mkOption {
--      type = types.nullOr types.str;
-+    audioDevice = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         The audio device to use.
-       '';
-     };
+-      enable = mkEnableOption "Gonic music server";
++      enable = lib.mkEnableOption "Gonic music server";
  
--    audioSink = mkOption {
--      type = types.nullOr types.str;
-+    audioSink = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         The audio sink to use.
-       '';
-     };
- 
--    friendlyName = mkOption {
--      type = types.nullOr types.str;
-+    friendlyName = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         A "friendly name" for identifying the endpoint.
-       '';
-     };
- 
--    initialVolume = mkOption {
--      type = types.nullOr types.int;
-+    initialVolume = lib.mkOption {
-+      type = lib.types.nullOr lib.types.int;
-       default = 0;
-       description = ''
-         A default volume attenuation (in dB) for the endpoint.
-       '';
-     };
- 
--    package = mkPackageOption pkgs "gmediarender" {
-+    package = lib.mkPackageOption pkgs "gmediarender" {
-       default = "gmrender-resurrect";
-     };
- 
--    port = mkOption {
--      type = types.nullOr types.port;
-+    port = lib.mkOption {
-+      type = lib.types.nullOr lib.types.port;
-       default = null;
-       description = "Port that will be used to accept client connections.";
-     };
- 
--    uuid = mkOption {
--      type = types.nullOr types.str;
-+    uuid = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         A UUID for uniquely identifying the endpoint.  If you have
-@@ -61,7 +58,7 @@ in
+-      settings = mkOption rec {
++      settings = lib.mkOption rec {
+         type = settingsFormat.type;
+-        apply = recursiveUpdate default;
++        apply = lib.recursiveUpdate default;
+         default = {
+           listen-addr = "127.0.0.1:4747";
+           cache-path = "/var/cache/gonic";
+@@ -36,7 +33,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd = {
-       services.gmediarender = {
-         wants = [ "network-online.target" ];
-@@ -78,12 +75,12 @@ in
-           SupplementaryGroups = [ "audio" ];
-           ExecStart =
-             "${cfg.package}/bin/gmediarender " +
--            optionalString (cfg.audioDevice != null) ("--gstout-audiodevice=${utils.escapeSystemdExecArg cfg.audioDevice} ") +
--            optionalString (cfg.audioSink != null) ("--gstout-audiosink=${utils.escapeSystemdExecArg cfg.audioSink} ") +
--            optionalString (cfg.friendlyName != null) ("--friendly-name=${utils.escapeSystemdExecArg cfg.friendlyName} ") +
--            optionalString (cfg.initialVolume != 0) ("--initial-volume=${toString cfg.initialVolume} ") +
--            optionalString (cfg.port != null) ("--port=${toString cfg.port} ") +
--            optionalString (cfg.uuid != null) ("--uuid=${utils.escapeSystemdExecArg cfg.uuid} ");
-+            lib.optionalString (cfg.audioDevice != null) ("--gstout-audiodevice=${utils.escapeSystemdExecArg cfg.audioDevice} ") +
-+            lib.optionalString (cfg.audioSink != null) ("--gstout-audiosink=${utils.escapeSystemdExecArg cfg.audioSink} ") +
-+            lib.optionalString (cfg.friendlyName != null) ("--friendly-name=${utils.escapeSystemdExecArg cfg.friendlyName} ") +
-+            lib.optionalString (cfg.initialVolume != 0) ("--initial-volume=${toString cfg.initialVolume} ") +
-+            lib.optionalString (cfg.port != null) ("--port=${toString cfg.port} ") +
-+            lib.optionalString (cfg.uuid != null) ("--uuid=${utils.escapeSystemdExecArg cfg.uuid} ");
-           Restart = "always";
-           RuntimeDirectory = "gmediarender";
+     systemd.services.gonic = {
+       description = "Gonic Media Server";
+       after = [ "network.target" ];
+@@ -45,7 +42,7 @@ in
+         ExecStart =
+           let
+             # these values are null by default but should not appear in the final config
+-            filteredSettings = filterAttrs (n: v: !((n == "tls-cert" || n == "tls-key") && v == null)) cfg.settings;
++            filteredSettings = lib.filterAttrs (n: v: !((n == "tls-cert" || n == "tls-key") && v == null)) cfg.settings;
+           in
+           "${pkgs.gonic}/bin/gonic -config-path ${settingsFormat.generate "gonic" filteredSettings}";
+         DynamicUser = true;
+@@ -89,5 +86,5 @@ in
+     };
+   };
  
+-  meta.maintainers = [ maintainers.autrimpo ];
++  meta.maintainers = [ lib.maintainers.autrimpo ];
+ }

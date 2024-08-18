@@ -1,39 +1,51 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] containers.*.config.nixpkgs: use `host.pkgs.stdenv.hostPlatform`
-Date: Sun, 18 Aug 2024 21:44:09 +0000
-Message-ID: <335660.rc1721067990@nixpkgs.nixlore.dev>
-In-Reply-To: <335660.patch.79e5dbb26267@nixpkgs.nixlore.dev>
-References: <335660@nixpkgs.nixlore.dev> <335660.patch.79e5dbb26267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.opower: 0.6.0 -> 0.7.0
+Date: Sun, 18 Aug 2024 21:44:15 +0000
+Message-ID: <335686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335660#discussion_r1721067990
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335686
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -488,7 +488,9 @@ in
-> [...]
->                          _file = "module at ${__curPos.file}:${toString __curPos.line}";
->                          config = {
-> -                          nixpkgs = if options.nixpkgs?hostPlatform && host.options.nixpkgs.hostPlatform.isDefined
-> +                          nixpkgs = if options.nixpkgs?pkgs && host.options.nixpkgs.pkgs.isDefined
-> +                                    then { inherit (host.config.nixpkgs) pkgs; }
-> +                                    else if options.nixpkgs?hostPlatform && host.options.nixpkgs.hostPlatform.isDefined
->                                      then { inherit (host.config.nixpkgs) hostPlatform; }
->                                      else { inherit (host.config.nixpkgs) localSystem; }
+Diff: https://github.com/tronikos/opower/compare/refs/tags/v0.6.0...v0.7.0
 
-These lines were supposed to be a complete config (and a modern one if the host has `hostPlatform`).
-The error you're getting originates from the `nixpkgs.system` default, in the container by the looks of it.
-What if we did:
+Changelog: https://github.com/tronikos/opower/releases/tag/v0.7.0
 
-```suggestion
-                                    then { inherit (host.config.nixpkgs) hostPlatform; }
-                                    else { inherit (host.config.nixpkgs) localSystem;
-                                              inherit (host.config.nixpkgs.localSystem) system; }
-```
+## Description of changes
 
-Would that solve the problem?
+## Things done
 
-It doesn't solve the problem that `nixpkgs.system` is read by something, which could be considered a root cause. That something should probably use `pkgs.hostPlatform` or `pkgs.hostPlatform.system` instead, and the error message should describe that possibility.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335686
+base-commit: b42b780c8a73b6a4e9d4ffb590d2238cfa439809

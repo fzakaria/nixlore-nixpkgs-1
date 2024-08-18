@@ -1,94 +1,52 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] nixos/services.oxidized: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:01 +0000
-Message-ID: <335623.patch.503fd3014a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nixos/services.salt.minion: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:02 +0000
+Message-ID: <335623.patch.5a670b332ab7@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/503fd3014a4719adc16fe6709304e330eb276b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/5a670b332ab7653961d363a5ea6cfefe525398b7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/admin/oxidized.nix | 31 ++++++++++-------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ nixos/modules/services/admin/salt/minion.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
-index 49ea3ced76a4..e20994067448 100644
---- a/nixos/modules/services/admin/oxidized.nix
-+++ b/nixos/modules/services/admin/oxidized.nix
-@@ -1,39 +1,36 @@
+diff --git a/nixos/modules/services/admin/salt/minion.nix b/nixos/modules/services/admin/salt/minion.nix
+index 5d4efc6541c7..fde51a06769a 100644
+--- a/nixos/modules/services/admin/salt/minion.nix
++++ b/nixos/modules/services/admin/salt/minion.nix
+@@ -1,7 +1,4 @@
  { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.oxidized;
- in
+ 
+   cfg  = config.services.salt.minion;
+@@ -21,9 +18,9 @@ in
  {
-   options.services.oxidized = {
--    enable = mkEnableOption "the oxidized configuration backup service";
-+    enable = lib.mkEnableOption "the oxidized configuration backup service";
- 
--    user = mkOption {
--      type = types.str;
-+    user = lib.mkOption {
-+      type = lib.types.str;
-       default = "oxidized";
-       description = ''
-         User under which the oxidized service runs.
-       '';
-     };
- 
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "oxidized";
-       description = ''
-         Group under which the oxidized service runs.
-       '';
-     };
- 
--    dataDir = mkOption {
--      type = types.path;
-+    dataDir = lib.mkOption {
-+      type = lib.types.path;
-       default = "/var/lib/oxidized";
-       description = "State directory for the oxidized service.";
-     };
- 
--    configFile = mkOption {
--      type = types.path;
--      example = literalExpression ''
-+    configFile = lib.mkOption {
-+      type = lib.types.path;
-+      example = lib.literalExpression ''
-         pkgs.writeText "oxidized-config.yml" '''
-           ---
-           debug: true
-@@ -67,9 +64,9 @@ in
-       '';
-     };
- 
--    routerDB = mkOption {
--      type = types.path;
--      example = literalExpression ''
-+    routerDB = lib.mkOption {
-+      type = lib.types.path;
-+      example = lib.literalExpression ''
-         pkgs.writeText "oxidized-router.db" '''
-           hostname-sw1:powerconnect:username1:password2
-           hostname-sw2:procurve:username2:password2
-@@ -82,7 +79,7 @@ in
+   options = {
+     services.salt.minion = {
+-      enable = mkEnableOption "Salt configuration management system minion service";
+-      configuration = mkOption {
+-        type = types.attrs;
++      enable = lib.mkEnableOption "Salt configuration management system minion service";
++      configuration = lib.mkOption {
++        type = lib.types.attrs;
+         default = {};
+         description = ''
+           Salt minion configuration as Nix attribute set.
+@@ -34,7 +31,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     users.groups.${cfg.group} = { };
-     users.users.${cfg.user} = {
-       description = "Oxidized service user";
+     environment = {
+       # Set this up in /etc/salt/minion so `salt-call`, etc. work.
+       # The alternatives are

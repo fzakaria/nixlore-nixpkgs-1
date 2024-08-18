@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
-Date: Sun, 18 Aug 2024 09:32:18 +0000
-Message-ID: <331327.rc1720934654@nixpkgs.nixlore.dev>
-In-Reply-To: <331327.patch.b9cfdcdd0cae@nixpkgs.nixlore.dev>
-References: <331327@nixpkgs.nixlore.dev> <331327.patch.b9cfdcdd0cae@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2024 10:44:26 +0000
+Message-ID: <331327.rc1720947661@nixpkgs.nixlore.dev>
+In-Reply-To: <331327.rc1720934654@nixpkgs.nixlore.dev>
+References: <331327@nixpkgs.nixlore.dev> <331327.rc1720934654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#discussion_r1720934654
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#discussion_r1720947661
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs =
 > +    [ cacert ]
 
-Are these used at runtime by the package, or just for tests?  If just for tests, it should be in checkInputs.
+Done, store path did not change.

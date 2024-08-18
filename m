@@ -1,48 +1,71 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] open-webui: 0.3.3 -> 0.3.4
-Date: Sun, 18 Aug 2024 17:17:35 +0000
-Message-ID: <335646.patch.9f2ad53e4f1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] open-webui: Use `makeWrapperArgs`; Use env to disable hatch custom hook
+Date: Sun, 18 Aug 2024 17:17:36 +0000
+Message-ID: <335646.patch.a2d1dff9410a@nixpkgs.nixlore.dev>
 In-Reply-To: <335646@nixpkgs.nixlore.dev>
 References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/9f2ad53e4f1e92f97ef69fd444c512d05e22291a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/a2d1dff9410aaf9368a5813a3ff2a48782241182
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/open-webui/open-webui/compare/v0.3.3..v0.3.4
-changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.4
-(cherry picked from commit efede652296c9a20c1bd1a76f447f2abd208c584)
+For more info, see:
+- Disable hatch custom hook:
+https://github.com/NixOS/nixpkgs/pull/316248#discussion_r1636468561
+- why `makeWrapperArgs`?:
+https://github.com/NixOS/nixpkgs/pull/316248#discussion_r1636483491
+- `pythonRelaxDepsHook` is a nativeBuildInput:
+https://github.com/NixOS/nixpkgs/pull/316248#discussion_r1636477762
+
+(cherry picked from commit 75d7ee7d8c938fea4d36e99ef3149fad7fb80891)
 ---
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 4018cf888f4c..074c3ab90323 100644
+index 074c3ab90323..353984f5fbc2 100644
 --- a/pkgs/by-name/op/open-webui/package.nix
 +++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -7,19 +7,19 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.3.3";
-+  version = "0.3.4";
+@@ -44,14 +44,14 @@ python3.pkgs.buildPythonApplication rec {
+   inherit pname version src;
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     rev = "v${version}";
--    hash = "sha256-hEO00R96vOi4FlUY46ajBvw0PUc2hA7tAS+hldXNLzY=";
-+    hash = "sha256-HO7kvJB4GDdAtb0jq8XPU94sP8QbyYlxAmhpLAshMng=";
-   };
+-  # The custom hook tries to run `npm install` in `buildPhase`.
+-  # We don't have to worry, as node dependencies are managed by `frontend` drv.
++  # Not force-including the frontend build directory as frontend is managed by the `frontend` derivation above.
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail '[tool.hatch.build.hooks.custom]' "" \
+       --replace-fail ', build = "open_webui/frontend"' ""
+   '';
  
-   frontend = buildNpmPackage {
-     inherit pname version src;
++  env.HATCH_BUILD_NO_HOOKS = true;
++
+   pythonRelaxDeps = true;
  
--    npmDepsHash = "sha256-BeN9e74/D5jv+t214llmVhU/IJWfjRpUy5EFBAH+K4k=";
-+    npmDepsHash = "sha256-EZvFslntBjpxsjXYyfPGNa2SmYth56cjy8zg+fmiCGo=";
+   pythonRemoveDeps = [
+@@ -115,17 +115,13 @@ python3.pkgs.buildPythonApplication rec {
+     youtube-transcript-api
+   ];
  
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
+-  build-system = with python3.pkgs; [
+-    hatchling
+-    pythonRelaxDepsHook
+-  ];
++  build-system = with python3.pkgs; [ hatchling ];
++
++  nativeBuildInputs = [ python3.pkgs.pythonRelaxDepsHook ];
+ 
+   pythonImportsCheck = [ "open_webui" ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/open-webui \
+-      --set FRONTEND_BUILD_DIR "${frontend}/share/open-webui"
+-  '';
++  makeWrapperArgs = [ "--set FRONTEND_BUILD_DIR ${frontend}/share/open-webui" ];
+ 
+   passthru.tests = {
+     inherit (nixosTests) open-webui;

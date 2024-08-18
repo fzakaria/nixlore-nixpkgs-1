@@ -1,21 +1,23 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: fix shell completion
-Date: Sun, 18 Aug 2024 23:16:58 +0000
-Message-ID: <332696.c2295430095@nixpkgs.nixlore.dev>
-In-Reply-To: <332696@nixpkgs.nixlore.dev>
-References: <332696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] userborn: init at 0.1.0
+Date: Sun, 18 Aug 2024 23:29:23 +0000
+Message-ID: <332719.r2244433593@nixpkgs.nixlore.dev>
+In-Reply-To: <332719@nixpkgs.nixlore.dev>
+References: <332719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332696#issuecomment-2295430095
-X-GitHub-Login: Zebradil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332719#pullrequestreview-2244433593
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late follow up. I was struggling to get testing environment configured to test in all shells.
+Approved.
 
+thanks very much @nikstur!
 
+i took a look over the project and i am super excited about what you've made here
 
-> What about bash and fish? Do they have the same problem?
+i think this is a good way forward! 🚀
 
-@Aleksanaa yes, you were right, the same issue was in fish and bash. I have updated the PR accordingly.
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>

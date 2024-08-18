@@ -1,25 +1,25 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] nixos/services.mysqlBackup: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:22 +0000
-Message-ID: <335631.patch.02145eb69237@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] nixos/services.postgresqlBackup: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:23 +0000
+Message-ID: <335631.patch.5c0e7f70a513@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/02145eb69237f6a3239ef57b51a02c92f45ba160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/5c0e7f70a5133f63d571eed31b4d59c8cf3e8927
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/backup/mysql-backup.nix  | 41 +++++++++----------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+ .../services/backup/postgresql-backup.nix     | 51 +++++++++----------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/modules/services/backup/mysql-backup.nix b/nixos/modules/services/backup/mysql-backup.nix
-index e3fa7f45844f..8ad4f98dce8a 100644
---- a/nixos/modules/services/backup/mysql-backup.nix
-+++ b/nixos/modules/services/backup/mysql-backup.nix
+diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+index 5dd9e075862d..3302375c7889 100644
+--- a/nixos/modules/services/backup/postgresql-backup.nix
++++ b/nixos/modules/services/backup/postgresql-backup.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
@@ -27,49 +27,65 @@ index e3fa7f45844f..8ad4f98dce8a 100644
 -
  let
  
-   inherit (pkgs) mariadb gzip;
-@@ -12,7 +9,7 @@ let
-   backupScript = ''
-     set -o pipefail
-     failed=""
--    ${concatMapStringsSep "\n" backupDatabaseScript cfg.databases}
-+    ${lib.concatMapStringsSep "\n" backupDatabaseScript cfg.databases}
-     if [ -n "$failed" ]; then
-       echo "Backup of database(s) failed:$failed"
-       exit 1
-@@ -20,7 +17,7 @@ let
-   '';
-   backupDatabaseScript = db: ''
-     dest="${cfg.location}/${db}.gz"
--    if ${mariadb}/bin/mysqldump ${optionalString cfg.singleTransaction "--single-transaction"} ${db} | ${gzip}/bin/gzip -c ${cfg.gzipOptions} > $dest.tmp; then
-+    if ${mariadb}/bin/mysqldump ${lib.optionalString cfg.singleTransaction "--single-transaction"} ${db} | ${gzip}/bin/gzip -c ${cfg.gzipOptions} > $dest.tmp; then
-       mv $dest.tmp $dest
-       echo "Backed up to $dest"
-     else
-@@ -37,51 +34,51 @@ in
+   cfg = config.services.postgresqlBackup;
+@@ -13,9 +10,9 @@ let
+         "gzip" = ".gz";
+         "zstd" = ".zstd";
+       };
+-      compressSuffix = getAttr cfg.compression compressSuffixes;
++      compressSuffix = lib.getAttr cfg.compression compressSuffixes;
  
-     services.mysqlBackup = {
+-      compressCmd = getAttr cfg.compression {
++      compressCmd = lib.getAttr cfg.compression {
+         "none" = "cat";
+         "gzip" = "${pkgs.gzip}/bin/gzip -c -${toString cfg.compressionLevel} --rsyncable";
+         "zstd" = "${pkgs.zstd}/bin/zstd -c -${toString cfg.compressionLevel} --rsyncable";
+@@ -24,7 +21,7 @@ let
+       mkSqlPath = prefix: suffix: "${cfg.location}/${db}${prefix}.sql${suffix}";
+       curFile = mkSqlPath "" compressSuffix;
+       prevFile = mkSqlPath ".prev" compressSuffix;
+-      prevFiles = map (mkSqlPath ".prev") (attrValues compressSuffixes);
++      prevFiles = map (mkSqlPath ".prev") (lib.attrValues compressSuffixes);
+       inProgressFile = mkSqlPath ".in-progress" compressSuffix;
+     in {
+       enable = true;
+@@ -63,7 +60,7 @@ let
+ in {
  
--      enable = mkEnableOption "MySQL backups";
-+      enable = lib.mkEnableOption "MySQL backups";
+   imports = [
+-    (mkRemovedOptionModule [ "services" "postgresqlBackup" "period" ] ''
++    (lib.mkRemovedOptionModule [ "services" "postgresqlBackup" "period" ] ''
+        A systemd timer is now used instead of cron.
+        The starting time can be configured via <literal>services.postgresqlBackup.startAt</literal>.
+     '')
+@@ -71,11 +68,11 @@ in {
  
--      calendar = mkOption {
--        type = types.str;
-+      calendar = lib.mkOption {
-+        type = lib.types.str;
-         default = "01:15:00";
+   options = {
+     services.postgresqlBackup = {
+-      enable = mkEnableOption "PostgreSQL dumps";
++      enable = lib.mkEnableOption "PostgreSQL dumps";
+ 
+-      startAt = mkOption {
++      startAt = lib.mkOption {
+         default = "*-*-* 01:15:00";
+-        type = with types; either (listOf str) str;
++        type = with lib.types; either (listOf str) str;
          description = ''
-           Configured when to run the backup service systemd unit (DayOfWeek Year-Month-Day Hour:Minute:Second).
+           This option defines (see `systemd.time` for format) when the
+           databases should be dumped.
+@@ -83,9 +80,9 @@ in {
          '';
        };
  
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = defaultUser;
+-      backupAll = mkOption {
++      backupAll = lib.mkOption {
+         default = cfg.databases == [];
+-        defaultText = literalExpression "services.postgresqlBackup.databases == []";
++        defaultText = lib.literalExpression "services.postgresqlBackup.databases == []";
+         type = lib.types.bool;
          description = ''
-           User to be used to perform backup.
+           Backup all databases using pg_dumpall.
+@@ -96,24 +93,24 @@ in {
          '';
        };
  
@@ -84,53 +100,71 @@ index e3fa7f45844f..8ad4f98dce8a 100644
        };
  
 -      location = mkOption {
--        type = types.path;
 +      location = lib.mkOption {
+         default = "/var/backup/postgresql";
+-        type = types.path;
 +        type = lib.types.path;
-         default = "/var/backup/mysql";
          description = ''
-           Location to put the gzipped MySQL database dumps.
+           Path of directory where the PostgreSQL database dumps will be placed.
          '';
        };
  
--      singleTransaction = mkOption {
-+      singleTransaction = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
+-      pgdumpOptions = mkOption {
+-        type = types.separatedString " ";
++      pgdumpOptions = lib.mkOption {
++        type = lib.types.separatedString " ";
+         default = "-C";
          description = ''
-           Whether to create database dump in a single transaction
+           Command line options for pg_dump. This options is not used
+@@ -123,16 +120,16 @@ in {
          '';
        };
  
--      gzipOptions = mkOption {
-+      gzipOptions = lib.mkOption {
-         default = "--no-name --rsyncable";
--        type = types.str;
-+        type = lib.types.str;
+-      compression = mkOption {
+-        type = types.enum ["none" "gzip" "zstd"];
++      compression = lib.mkOption {
++        type = lib.types.enum ["none" "gzip" "zstd"];
+         default = "gzip";
          description = ''
-           Command line options to use when invoking `gzip`.
+           The type of compression to use on the generated database dump.
          '';
-@@ -90,8 +87,8 @@ in
+       };
+ 
+-      compressionLevel = mkOption {
+-        type = types.ints.between 1 19;
++      compressionLevel = lib.mkOption {
++        type = lib.types.ints.between 1 19;
+         default = 6;
+         description = ''
+           The compression level used when compression is enabled.
+@@ -143,7 +140,7 @@ in {
  
    };
  
--  config = mkIf cfg.enable {
--    users.users = optionalAttrs (cfg.user == defaultUser) {
-+  config = lib.mkIf cfg.enable {
-+    users.users = lib.optionalAttrs (cfg.user == defaultUser) {
-       ${defaultUser} = {
-         isSystemUser = true;
-         createHome = false;
-@@ -105,9 +102,9 @@ in
-       ensurePermissions = with lib;
+-  config = mkMerge [
++  config = lib.mkMerge [
+     {
+       assertions = [
+         {
+@@ -158,17 +155,17 @@ in {
+         }
+       ];
+     }
+-    (mkIf cfg.enable {
++    (lib.mkIf cfg.enable {
+       systemd.tmpfiles.rules = [
+         "d '${cfg.location}' 0700 postgres - - -"
+       ];
+     })
+-    (mkIf (cfg.enable && cfg.backupAll) {
++    (lib.mkIf (cfg.enable && cfg.backupAll) {
+       systemd.services.postgresqlBackup =
+         postgresqlBackupService "all" "pg_dumpall";
+     })
+-    (mkIf (cfg.enable && !cfg.backupAll) {
+-      systemd.services = listToAttrs (map (db:
++    (lib.mkIf (cfg.enable && !cfg.backupAll) {
++      systemd.services = lib.listToAttrs (map (db:
          let
-           privs = "SELECT, SHOW VIEW, TRIGGER, LOCK TABLES";
--          grant = db: nameValuePair "${db}.*" privs;
-+          grant = db: lib.nameValuePair "${db}.*" privs;
-         in
--          listToAttrs (map grant cfg.databases);
-+          lib.listToAttrs (map grant cfg.databases);
-     }];
- 
-     systemd = {
+           cmd = "pg_dump ${cfg.pgdumpOptions} ${db}";
+         in {

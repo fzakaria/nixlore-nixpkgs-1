@@ -1,184 +1,123 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] nixos/services.cockroachdb: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:18:19 +0000
-Message-ID: <335647.patch.3aa36dd18149@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] nixos/services.memcached: remove `with lib;`
+Date: Sun, 18 Aug 2024 17:18:20 +0000
+Message-ID: <335647.patch.261e4890fbfe@nixpkgs.nixlore.dev>
 In-Reply-To: <335647@nixpkgs.nixlore.dev>
 References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/3aa36dd1814903220fbc9ed21101f62272441fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/261e4890fbfeb9f544fb9e7fcfa6b9bd8dd7d043
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/databases/cockroachdb.nix        | 61 +++++++++----------
- 1 file changed, 29 insertions(+), 32 deletions(-)
+ .../modules/services/databases/memcached.nix  | 41 +++++++++----------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
-index 34e4e8760742..e46a8dd600b3 100644
---- a/nixos/modules/services/databases/cockroachdb.nix
-+++ b/nixos/modules/services/databases/cockroachdb.nix
+diff --git a/nixos/modules/services/databases/memcached.nix b/nixos/modules/services/databases/memcached.nix
+index 7a3afc5efafc..29da763e5751 100644
+--- a/nixos/modules/services/databases/memcached.nix
++++ b/nixos/modules/services/databases/memcached.nix
 @@ -1,7 +1,4 @@
- { config, lib, pkgs, utils, ... }:
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.cockroachdb;
-   crdb = cfg.package;
-@@ -32,14 +29,14 @@ let
-     ++ cfg.extraArgs);
  
-   addressOption = descr: defaultPort: {
--    address = mkOption {
--      type = types.str;
-+    address = lib.mkOption {
-+      type = lib.types.str;
-       default = "localhost";
-       description = "Address to bind to for ${descr}";
-     };
- 
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = defaultPort;
-       description = "Port to bind to for ${descr}";
-     };
-@@ -49,14 +46,14 @@ in
- {
+   cfg = config.services.memcached;
+@@ -17,42 +14,42 @@ in
    options = {
-     services.cockroachdb = {
--      enable = mkEnableOption "CockroachDB Server";
-+      enable = lib.mkEnableOption "CockroachDB Server";
  
-       listen = addressOption "intra-cluster communication" 26257;
- 
-       http = addressOption "http-based Admin UI" 8080;
- 
--      locality = mkOption {
--        type = types.nullOr types.str;
-+      locality = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
-           An ordered, comma-separated list of key-value pairs that describe the
-@@ -77,44 +74,44 @@ in
-         '';
-       };
- 
--      join = mkOption {
--        type = types.nullOr types.str;
-+      join = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = "The addresses for connecting the node to a cluster.";
-       };
- 
--      insecure = mkOption {
--        type = types.bool;
-+      insecure = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Run in insecure mode.";
-       };
- 
--      certsDir = mkOption {
--        type = types.nullOr types.path;
-+      certsDir = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = "The path to the certificate directory.";
-       };
+     services.memcached = {
+-      enable = mkEnableOption "Memcached";
++      enable = lib.mkEnableOption "Memcached";
  
 -      user = mkOption {
 -        type = types.str;
 +      user = lib.mkOption {
 +        type = lib.types.str;
-         default = "cockroachdb";
-         description = "User account under which CockroachDB runs";
+         default = "memcached";
+         description = "The user to run Memcached as";
        };
  
--      group = mkOption {
+-      listen = mkOption {
 -        type = types.str;
-+      group = lib.mkOption {
++      listen = lib.mkOption {
 +        type = lib.types.str;
-         default = "cockroachdb";
-         description = "User account under which CockroachDB runs";
+         default = "127.0.0.1";
+         description = "The IP address to bind to.";
        };
  
--      openPorts = mkOption {
--        type = types.bool;
-+      openPorts = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Open firewall ports for cluster communication by default";
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 11211;
+         description = "The port to bind to.";
        };
  
--      cache = mkOption {
--        type = types.str;
-+      cache = lib.mkOption {
-+        type = lib.types.str;
-         default = "25%";
-         description = ''
-           The total size for caches.
-@@ -129,8 +126,8 @@ in
-         '';
+-      enableUnixSocket = mkEnableOption "Unix Domain Socket at /run/memcached/memcached.sock instead of listening on an IP address and port. The `listen` and `port` options are ignored";
++      enableUnixSocket = lib.mkEnableOption "Unix Domain Socket at /run/memcached/memcached.sock instead of listening on an IP address and port. The `listen` and `port` options are ignored";
+ 
+-      maxMemory = mkOption {
+-        type = types.ints.unsigned;
++      maxMemory = lib.mkOption {
++        type = lib.types.ints.unsigned;
+         default = 64;
+         description = "The maximum amount of memory to use for storage, in megabytes.";
        };
  
--      maxSqlMemory = mkOption {
--        type = types.str;
-+      maxSqlMemory = lib.mkOption {
-+        type = lib.types.str;
-         default = "25%";
-         description = ''
-           The maximum in-memory storage capacity available to store temporary
-@@ -145,7 +142,7 @@ in
-         '';
+-      maxConnections = mkOption {
+-        type = types.ints.unsigned;
++      maxConnections = lib.mkOption {
++        type = lib.types.ints.unsigned;
+         default = 1024;
+         description = "The maximum number of simultaneous connections.";
        };
  
--      package = mkPackageOption pkgs "cockroachdb" {
-+      package = lib.mkPackageOption pkgs "cockroachdb" {
-         extraDescription = ''
-           This would primarily be useful to enable Enterprise Edition features
-           in your own custom CockroachDB build (Nixpkgs CockroachDB binaries
-@@ -153,8 +150,8 @@ in
-         '';
-       };
- 
--      extraArgs = mkOption {
+-      extraOptions = mkOption {
 -        type = types.listOf types.str;
-+      extraArgs = lib.mkOption {
++      extraOptions = lib.mkOption {
 +        type = lib.types.listOf lib.types.str;
          default = [];
-         example = [ "--advertise-addr" "[fe80::f6f2:::]" ];
-         description = ''
-@@ -165,7 +162,7 @@ in
+         description = "A list of extra options that will be added as a suffix when running memcached.";
+       };
+@@ -62,14 +59,14 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.memcached.enable {
++  config = lib.mkIf config.services.memcached.enable {
+ 
+-    users.users = optionalAttrs (cfg.user == "memcached") {
++    users.users = lib.optionalAttrs (cfg.user == "memcached") {
+       memcached.description = "Memcached server user";
+       memcached.isSystemUser = true;
+       memcached.group = "memcached";
+     };
+-    users.groups = optionalAttrs (cfg.user == "memcached") { memcached = {}; };
++    users.groups = lib.optionalAttrs (cfg.user == "memcached") { memcached = {}; };
+ 
+     environment.systemPackages = [ memcached ];
+ 
+@@ -85,7 +82,7 @@ in
+           networking = if cfg.enableUnixSocket
+           then "-s /run/memcached/memcached.sock"
+           else "-l ${cfg.listen} -p ${toString cfg.port}";
+-        in "${memcached}/bin/memcached ${networking} -m ${toString cfg.maxMemory} -c ${toString cfg.maxConnections} ${concatStringsSep " " cfg.extraOptions}";
++        in "${memcached}/bin/memcached ${networking} -m ${toString cfg.maxMemory} -c ${toString cfg.maxConnections} ${lib.concatStringsSep " " cfg.extraOptions}";
+ 
+         User = cfg.user;
+ 
+@@ -110,7 +107,7 @@ in
      };
    };
- 
--  config = mkIf config.services.cockroachdb.enable {
-+  config = lib.mkIf config.services.cockroachdb.enable {
-     assertions = [
-       { assertion = !cfg.insecure -> cfg.certsDir != null;
-         message = "CockroachDB must have a set of SSL certificates (.certsDir), or run in Insecure Mode (.insecure = true)";
-@@ -174,7 +171,7 @@ in
- 
-     environment.systemPackages = [ crdb ];
- 
--    users.users = optionalAttrs (cfg.user == "cockroachdb") {
-+    users.users = lib.optionalAttrs (cfg.user == "cockroachdb") {
-       cockroachdb = {
-         description = "CockroachDB Server User";
-         uid         = config.ids.uids.cockroachdb;
-@@ -182,7 +179,7 @@ in
-       };
-     };
- 
--    users.groups = optionalAttrs (cfg.group == "cockroachdb") {
-+    users.groups = lib.optionalAttrs (cfg.group == "cockroachdb") {
-       cockroachdb.gid = config.ids.gids.cockroachdb;
-     };
- 
+   imports = [
+-    (mkRemovedOptionModule ["services" "memcached" "socket"] ''
++    (lib.mkRemovedOptionModule ["services" "memcached" "socket"] ''
+       This option was replaced by a fixed unix socket path at /run/memcached/memcached.sock enabled using services.memcached.enableUnixSocket.
+     '')
+   ];

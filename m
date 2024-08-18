@@ -1,51 +1,71 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] nixos/services.bamf: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:51 +0000
-Message-ID: <335631.patch.9faf71229844@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] nixos/services.rspamd-trainer: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:52 +0000
+Message-ID: <335631.patch.4b4b2cca1b2f@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/9faf71229844adea6b24613b27489d5ee1e1b68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/4b4b2cca1b2fff884949e66dd7ec76032b0e89d3
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/bamf.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ nixos/modules/services/mail/rspamd-trainer.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/bamf.nix b/nixos/modules/services/desktops/bamf.nix
-index 13de3a44328f..d9c46e94d9e0 100644
---- a/nixos/modules/services/desktops/bamf.nix
-+++ b/nixos/modules/services/desktops/bamf.nix
-@@ -1,25 +1,21 @@
- # Bamf
--
+diff --git a/nixos/modules/services/mail/rspamd-trainer.nix b/nixos/modules/services/mail/rspamd-trainer.nix
+index 81a0c460f0c3..11c4363cc1d5 100644
+--- a/nixos/modules/services/mail/rspamd-trainer.nix
++++ b/nixos/modules/services/mail/rspamd-trainer.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
- {
-   meta = with lib; {
--    maintainers = with maintainers; [ ] ++ teams.pantheon.members;
-+    maintainers = with lib.maintainers; [ ] ++ lib.teams.pantheon.members;
-   };
+ let
  
-   ###### interface
+   cfg = config.services.rspamd-trainer;
+@@ -10,18 +7,18 @@ let
+ in {
+   options.services.rspamd-trainer = {
  
-   options = {
-     services.bamf = {
--      enable = mkEnableOption "bamf";
-+      enable = lib.mkEnableOption "bamf";
+-    enable = mkEnableOption "Spam/ham trainer for rspamd";
++    enable = lib.mkEnableOption "Spam/ham trainer for rspamd";
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       default = { };
+       description = ''
+         IMAP authentication configuration for rspamd-trainer. For supplying
+         the IMAP password, use the `secrets` option.
+       '';
+-      type = types.submodule {
++      type = lib.types.submodule {
+         freeformType = format.type;
+       };
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           HOST = "localhost";
+           USERNAME = "spam@example.com";
+@@ -31,7 +28,7 @@ in {
      };
+ 
+     secrets = lib.mkOption {
+-      type = with types; listOf path;
++      type = with lib.types; listOf path;
+       description = ''
+         A list of files containing the various secrets. Should be in the
+         format expected by systemd's `EnvironmentFile` directory. For the
+@@ -42,7 +39,7 @@ in {
+ 
    };
  
-   ###### implementation
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
--  config = mkIf config.services.bamf.enable {
-+  config = lib.mkIf config.services.bamf.enable {
-     services.dbus.packages = [ pkgs.bamf ];
- 
-     systemd.packages = [ pkgs.bamf ];
+     systemd = {
+       services.rspamd-trainer = {

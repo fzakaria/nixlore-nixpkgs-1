@@ -1,45 +1,25 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] htop: finalAttrs design pattern
-Date: Sun, 18 Aug 2024 03:13:59 +0000
-Message-ID: <335500.patch.4aa0440f8c56@nixpkgs.nixlore.dev>
-In-Reply-To: <335500@nixpkgs.nixlore.dev>
-References: <335500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.0.0-rc.2 -> 1.7.1-unstable-2024-08-16
+Date: Sun, 18 Aug 2024 03:14:12 +0000
+Message-ID: <335334.c2295093759@nixpkgs.nixlore.dev>
+In-Reply-To: <335334@nixpkgs.nixlore.dev>
+References: <335334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335500/commits/4aa0440f8c56bc73504e82e5a0e8eac774c9ae08
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335334#issuecomment-2295093759
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+thank you for this change, so that's why my tauri build fails on master lol
 
-diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
-index 1dc8d212db71..30609007b225 100644
---- a/pkgs/by-name/ht/htop/package.nix
-+++ b/pkgs/by-name/ht/htop/package.nix
-@@ -18,14 +18,14 @@ let
-   inherit (darwin) IOKit;
- in
- assert systemdSupport -> stdenv.isLinux;
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "htop";
-   version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = "htop";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-qDhQkzY2zj2yxbgFUXwE0MGEgAFOsAhnapUuetO9WTw=";
-   };
- 
-@@ -74,4 +74,4 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/htop-dev/htop/blob/main/ChangeLog";
-     mainProgram = "htop";
-   };
--}
-+})
+```bash
+    @nix { "action": "setPhase", "phase": "buildPhase" }
+    warning: `/build/.cargo/config` is deprecated in favor of `config.toml`
+    note: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
+    warning: `/build/.cargo/config` is deprecated in favor of `config.toml`
+    note: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
+        Error `tauri.conf.json` error on `build`: Additional properties are not allowed ('devPath', 'distDir', 'withGlobalTauri' were unexpected)
+        Error `tauri.conf.json` error: Additional properties are not allowed ('package', 'tauri' were unexpected)
+```

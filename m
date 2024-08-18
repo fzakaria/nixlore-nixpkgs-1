@@ -1,227 +1,141 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] nixos/services.k3s: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:37 +0000
-Message-ID: <335631.patch.6ebec4f09751@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] nixos/services.kubernetes.addons.dns: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:38 +0000
+Message-ID: <335631.patch.980a655feba3@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/6ebec4f097510f2b3de5d1b8569701d9b03265e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/980a655feba3f919be03224ee6085b5fcc30f473
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/cluster/k3s/default.nix  | 80 +++++++++----------
- 1 file changed, 39 insertions(+), 41 deletions(-)
+ .../cluster/kubernetes/addons/dns.nix         | 43 +++++++++----------
+ 1 file changed, 20 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-index 83dfe2067147..2925745c9e09 100644
---- a/nixos/modules/services/cluster/k3s/default.nix
-+++ b/nixos/modules/services/cluster/k3s/default.nix
-@@ -4,8 +4,6 @@
-   pkgs,
-   ...
- }:
+diff --git a/nixos/modules/services/cluster/kubernetes/addons/dns.nix b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
+index a03aa7329a32..485c6f8e2b5f 100644
+--- a/nixos/modules/services/cluster/kubernetes/addons/dns.nix
++++ b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
+@@ -1,7 +1,4 @@
+ { config, options, pkgs, lib, ... }:
 -
 -with lib;
+-
  let
-   cfg = config.services.k3s;
-   removeOption =
-@@ -98,7 +96,7 @@ let
-       }
-     );
+   version = "1.10.1";
+   cfg = config.services.kubernetes.addons.dns;
+@@ -12,37 +9,37 @@ let
+   };
+ in {
+   options.services.kubernetes.addons.dns = {
+-    enable = mkEnableOption "kubernetes dns addon";
++    enable = lib.mkEnableOption "kubernetes dns addon";
  
--  enabledManifests = with builtins; filter (m: m.enable) (attrValues cfg.manifests);
-+  enabledManifests = lib.filter (m: m.enable) (lib.attrValues cfg.manifests);
-   linkManifestEntry = m: "${pkgs.coreutils-full}/bin/ln -sfn ${m.source} ${manifestDir}/${m.target}";
-   linkImageEntry = image: "${pkgs.coreutils-full}/bin/ln -sfn ${image} ${imageDir}/${image.name}";
-   linkChartEntry =
-@@ -132,11 +130,11 @@ in
+-    clusterIp = mkOption {
++    clusterIp = lib.mkOption {
+       description = "Dns addon clusterIP";
  
-   # interface
-   options.services.k3s = {
--    enable = mkEnableOption "k3s";
-+    enable = lib.mkEnableOption "k3s";
- 
--    package = mkPackageOption pkgs "k3s" { };
-+    package = lib.mkPackageOption pkgs "k3s" { };
- 
--    role = mkOption {
-+    role = lib.mkOption {
-       description = ''
-         Whether k3s should run as a server or agent.
- 
-@@ -152,14 +150,14 @@ in
-         - `serverAddr` is required.
+       # this default is also what kubernetes users
+       default = (
+-        concatStringsSep "." (
+-          take 3 (splitString "." config.services.kubernetes.apiserver.serviceClusterIpRange
++        lib.concatStringsSep "." (
++          lib.take 3 (lib.splitString "." config.services.kubernetes.apiserver.serviceClusterIpRange
+         ))
+       ) + ".254";
+-      defaultText = literalMD ''
++      defaultText = lib.literalMD ''
+         The `x.y.z.254` IP of
+         `config.${options.services.kubernetes.apiserver.serviceClusterIpRange}`.
        '';
-       default = "server";
--      type = types.enum [
-+      type = lib.types.enum [
-         "server"
-         "agent"
-       ];
-     };
- 
--    serverAddr = mkOption {
 -      type = types.str;
-+    serverAddr = lib.mkOption {
 +      type = lib.types.str;
-       description = ''
-         The k3s server to connect to.
- 
-@@ -171,8 +169,8 @@ in
-       default = "";
      };
  
--    clusterInit = mkOption {
--      type = types.bool;
-+    clusterInit = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Initialize HA cluster using an embedded etcd datastore.
-@@ -193,8 +191,8 @@ in
-       '';
-     };
- 
--    token = mkOption {
+-    clusterDomain = mkOption {
++    clusterDomain = lib.mkOption {
+       description = "Dns cluster domain";
+       default = "cluster.local";
 -      type = types.str;
-+    token = lib.mkOption {
 +      type = lib.types.str;
+     };
+ 
+-    replicas = mkOption {
++    replicas = lib.mkOption {
+       description = "Number of DNS pod replicas to deploy in the cluster.";
+       default = 2;
+-      type = types.int;
++      type = lib.types.int;
+     };
+ 
+-    reconcileMode = mkOption {
++    reconcileMode = lib.mkOption {
        description = ''
-         The k3s token to use when connecting to a server.
+         Controls the addon manager reconciliation mode for the DNS addon.
  
-@@ -204,15 +202,15 @@ in
-       default = "";
+@@ -51,12 +48,12 @@ in {
+         See: <https://github.com/kubernetes/kubernetes/blob/master/cluster/addons/addon-manager/README.md>.
+       '';
+       default = "Reconcile";
+-      type = types.enum [ "Reconcile" "EnsureExists" ];
++      type = lib.types.enum [ "Reconcile" "EnsureExists" ];
      };
  
--    tokenFile = mkOption {
--      type = types.nullOr types.path;
-+    tokenFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       description = "File path containing k3s token to use when connecting to the server.";
-       default = null;
+-    coredns = mkOption {
++    coredns = lib.mkOption {
+       description = "Docker image to seed for the CoreDNS container.";
+-      type = types.attrs;
++      type = lib.types.attrs;
+       default = {
+         imageName = "coredns/coredns";
+         imageDigest = "sha256:a0ead06651cf580044aeb0a0feba63591858fb2e43ade8c9dea45a6a89ae7e5e";
+@@ -65,13 +62,13 @@ in {
+       };
      };
  
--    extraFlags = mkOption {
-+    extraFlags = lib.mkOption {
-       description = "Extra flags to pass to the k3s command.";
--      type = with types; either str (listOf str);
-+      type = with lib.types; either str (listOf str);
-       default = [ ];
-       example = [
-         "--no-deploy traefik"
-@@ -220,28 +218,28 @@ in
-       ];
-     };
- 
--    disableAgent = mkOption {
--      type = types.bool;
-+    disableAgent = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = "Only run the server. This option only makes sense for a server.";
-     };
- 
--    environmentFile = mkOption {
--      type = types.nullOr types.path;
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
+-    corefile = mkOption {
++    corefile = lib.mkOption {
        description = ''
-         File path containing environment variables for configuring the k3s service in the format of an EnvironmentFile. See systemd.exec(5).
+         Custom coredns corefile configuration.
+ 
+         See: <https://coredns.io/manual/toc/#configuration>.
        '';
-       default = null;
+-      type = types.str;
++      type = lib.types.str;
+       default = ''
+         .:${toString ports.dns} {
+           errors
+@@ -87,7 +84,7 @@ in {
+           reload
+           loadbalance
+         }'';
+-      defaultText = literalExpression ''
++      defaultText = lib.literalExpression ''
+         '''
+           .:${toString ports.dns} {
+             errors
+@@ -108,9 +105,9 @@ in {
      };
- 
--    configPath = mkOption {
--      type = types.nullOr types.path;
-+    configPath = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = "File path containing the k3s YAML config. This is useful when the config is generated (for example on boot).";
-     };
- 
--    manifests = mkOption {
--      type = types.attrsOf manifestModule;
-+    manifests = lib.mkOption {
-+      type = lib.types.attrsOf manifestModule;
-       default = { };
-       example = lib.literalExpression ''
-         deployment.source = ../manifests/deployment.yaml;
-@@ -328,8 +326,8 @@ in
-       '';
-     };
- 
--    charts = mkOption {
--      type = with types; attrsOf (either path package);
-+    charts = lib.mkOption {
-+      type = with lib.types; attrsOf (either path package);
-       default = { };
-       example = lib.literalExpression ''
-         nginx = ../charts/my-nginx-chart.tgz;
-@@ -346,8 +344,8 @@ in
-       '';
-     };
- 
--    containerdConfigTemplate = mkOption {
--      type = types.nullOr types.str;
-+    containerdConfigTemplate = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       example = lib.literalExpression ''
-         # Base K3s config
-@@ -366,8 +364,8 @@ in
-       '';
-     };
- 
--    images = mkOption {
--      type = with types; listOf package;
-+    images = lib.mkOption {
-+      type = with lib.types; listOf package;
-       default = [ ];
-       example = lib.literalExpression ''
-         [
-@@ -440,7 +438,7 @@ in
- 
-   # implementation
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     warnings =
-       (lib.optional (cfg.role != "server" && cfg.manifests != { })
-         "k3s: Auto deploying manifests are only installed on server nodes (role == server), they will be ignored by this node."
-@@ -500,7 +498,7 @@ in
-           "network-online.target"
-         ];
-         wantedBy = [ "multi-user.target" ];
--        path = optional config.boot.zfs.enabled config.boot.zfs.package;
-+        path = lib.optional config.boot.zfs.enabled config.boot.zfs.package;
-         serviceConfig = {
-           # See: https://github.com/rancher/k3s/blob/dddbd16305284ae4bd14c0aade892412310d7edc/install.sh#L197
-           Type = if cfg.role == "agent" then "exec" else "notify";
-@@ -514,15 +512,15 @@ in
-           TasksMax = "infinity";
-           EnvironmentFile = cfg.environmentFile;
-           ExecStartPre = activateK3sContent;
--          ExecStart = concatStringsSep " \\\n " (
-+          ExecStart = lib.concatStringsSep " \\\n " (
-             [ "${cfg.package}/bin/k3s ${cfg.role}" ]
--            ++ (optional cfg.clusterInit "--cluster-init")
--            ++ (optional cfg.disableAgent "--disable-agent")
--            ++ (optional (cfg.serverAddr != "") "--server ${cfg.serverAddr}")
--            ++ (optional (cfg.token != "") "--token ${cfg.token}")
--            ++ (optional (cfg.tokenFile != null) "--token-file ${cfg.tokenFile}")
--            ++ (optional (cfg.configPath != null) "--config ${cfg.configPath}")
--            ++ (optional (kubeletParams != { }) "--kubelet-arg=config=${kubeletConfig}")
-+            ++ (lib.optional cfg.clusterInit "--cluster-init")
-+            ++ (lib.optional cfg.disableAgent "--disable-agent")
-+            ++ (lib.optional (cfg.serverAddr != "") "--server ${cfg.serverAddr}")
-+            ++ (lib.optional (cfg.token != "") "--token ${cfg.token}")
-+            ++ (lib.optional (cfg.tokenFile != null) "--token-file ${cfg.tokenFile}")
-+            ++ (lib.optional (cfg.configPath != null) "--config ${cfg.configPath}")
-+            ++ (lib.optional (kubeletParams != { }) "--kubelet-arg=config=${kubeletConfig}")
-             ++ (lib.flatten cfg.extraFlags)
-           );
-         };
+     services.kubernetes.kubelet.seedDockerImages =
+-      singleton (pkgs.dockerTools.pullImage cfg.coredns);
++      lib.singleton (pkgs.dockerTools.pullImage cfg.coredns);
+ 
+     services.kubernetes.addonManager.bootstrapAddons = {
+       coredns-cr = {
+@@ -366,7 +363,7 @@ in {
+       };
+     };
+ 
+-    services.kubernetes.kubelet.clusterDns = mkDefault [ cfg.clusterIp ];
++    services.kubernetes.kubelet.clusterDns = lib.mkDefault [ cfg.clusterIp ];
+   };
+ 
+   meta.buildDocsInSandbox = false;

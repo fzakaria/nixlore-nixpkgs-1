@@ -1,43 +1,98 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] nixos/hardware.usb-storage: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:42 +0000
-Message-ID: <335618.patch.09c8cfddd239@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] nixos/hardware.bumblebee: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:43 +0000
+Message-ID: <335618.patch.97d41bd9af02@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/09c8cfddd2392c95aa711439c660302eeda88086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/97d41bd9af02f6ba950a844118a620208cef8605
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/usb-storage.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/hardware/video/bumblebee.nix | 28 ++++++++++------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/hardware/usb-storage.nix b/nixos/modules/hardware/usb-storage.nix
-index 6e20b93d2262..8d145ce51c00 100644
---- a/nixos/modules/hardware/usb-storage.nix
-+++ b/nixos/modules/hardware/usb-storage.nix
-@@ -1,9 +1,7 @@
+diff --git a/nixos/modules/hardware/video/bumblebee.nix b/nixos/modules/hardware/video/bumblebee.nix
+index b6af4f80445a..b5339f0dda53 100644
+--- a/nixos/modules/hardware/video/bumblebee.nix
++++ b/nixos/modules/hardware/video/bumblebee.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
--with lib;
 -
- {
--  options.hardware.usbStorage.manageStartStop = mkOption {
--    type = types.bool;
-+  options.hardware.usbStorage.manageStartStop = lib.mkOption {
-+    type = lib.types.bool;
-     default = true;
-     description = ''
-       Enable this option to gracefully spin-down external storage during shutdown.
-@@ -12,7 +10,7 @@ with lib;
-     '';
+-with lib;
+ let
+   cfg = config.hardware.bumblebee;
+ 
+@@ -26,9 +24,9 @@ in
+   options = {
+     hardware.bumblebee = {
+ 
+-      enable = mkOption {
++      enable = lib.mkOption {
+         default = false;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = ''
+           Enable the bumblebee daemon to manage Optimus hybrid video cards.
+           This should power off secondary GPU until its use is requested
+@@ -36,16 +34,16 @@ in
+         '';
+       };
+ 
+-      group = mkOption {
++      group = lib.mkOption {
+         default = "wheel";
+         example = "video";
+-        type = types.str;
++        type = lib.types.str;
+         description = "Group for bumblebee socket";
+       };
+ 
+-      connectDisplay = mkOption {
++      connectDisplay = lib.mkOption {
+         default = false;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = ''
+           Set to true if you intend to connect your discrete card to a
+           monitor. This option will set up your Nvidia card for EDID
+@@ -55,17 +53,17 @@ in
+         '';
+       };
+ 
+-      driver = mkOption {
++      driver = lib.mkOption {
+         default = "nvidia";
+-        type = types.enum [ "nvidia" "nouveau" ];
++        type = lib.types.enum [ "nvidia" "nouveau" ];
+         description = ''
+           Set driver used by bumblebeed. Supported are nouveau and nvidia.
+         '';
+       };
+ 
+-      pmMethod = mkOption {
++      pmMethod = lib.mkOption {
+         default = "auto";
+-        type = types.enum [ "auto" "bbswitch" "switcheroo" "none" ];
++        type = lib.types.enum [ "auto" "bbswitch" "switcheroo" "none" ];
+         description = ''
+           Set preferred power management method for unused card.
+         '';
+@@ -74,10 +72,10 @@ in
+     };
    };
  
--  config = mkIf config.hardware.usbStorage.manageStartStop {
-+  config = lib.mkIf config.hardware.usbStorage.manageStartStop {
-     services.udev.extraRules = ''
-       ACTION=="add|change", SUBSYSTEM=="scsi_disk", DRIVERS=="usb-storage", ATTR{manage_system_start_stop}="1"
-     '';
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     boot.blacklistedKernelModules = [ "nvidia-drm" "nvidia" "nouveau" ];
+-    boot.kernelModules = optional useBbswitch "bbswitch";
+-    boot.extraModulePackages = optional useBbswitch kernel.bbswitch ++ optional useNvidia kernel.nvidia_x11.bin;
++    boot.kernelModules = lib.optional useBbswitch "bbswitch";
++    boot.extraModulePackages = lib.optional useBbswitch kernel.bbswitch ++ lib.optional useNvidia kernel.nvidia_x11.bin;
+ 
+     environment.systemPackages = [ bumblebee primus ];
+ 

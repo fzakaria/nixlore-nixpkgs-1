@@ -1,185 +1,121 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] nixos/services.dysnomia: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:48 +0000
-Message-ID: <335618.patch.57c0e18882ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] nixos/services.errbot: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:49 +0000
+Message-ID: <335618.patch.0971178e732e@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/57c0e18882ad3b7e11ea040ba9b73227f5721aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/0971178e732e705183aba448201f774cda5ace21
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/dysnomia.nix | 75 ++++++++++++------------
- 1 file changed, 36 insertions(+), 39 deletions(-)
+ nixos/modules/services/misc/errbot.nix | 41 ++++++++++++--------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
-index 8150b7876221..9f421d7ec375 100644
---- a/nixos/modules/services/misc/dysnomia.nix
-+++ b/nixos/modules/services/misc/dysnomia.nix
-@@ -1,16 +1,13 @@
- {pkgs, lib, config, ...}:
+diff --git a/nixos/modules/services/misc/errbot.nix b/nixos/modules/services/misc/errbot.nix
+index b447ba5d438d..1c7135e774e8 100644
+--- a/nixos/modules/services/misc/errbot.nix
++++ b/nixos/modules/services/misc/errbot.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.dysnomia;
+   cfg = config.services.errbot;
+   pluginEnv = plugins: pkgs.buildEnv {
+@@ -17,7 +14,7 @@ let
+     BOT_LOG_LEVEL = logging.${instanceCfg.logLevel}
+     BOT_LOG_FILE = False
  
-   printProperties = properties:
--    concatMapStrings (propertyName:
-+    lib.concatMapStrings (propertyName:
-       let
-         property = properties.${propertyName};
-       in
--      if isList property then "${propertyName}=(${lib.concatMapStrings (elem: "\"${toString elem}\" ") (properties.${propertyName})})\n"
-+      if lib.isList property then "${propertyName}=(${lib.concatMapStrings (elem: "\"${toString elem}\" ") (properties.${propertyName})})\n"
-       else "${propertyName}=\"${toString property}\"\n"
-     ) (builtins.attrNames properties);
+-    BOT_ADMINS = (${concatMapStringsSep "," (name: "'${name}'") instanceCfg.admins})
++    BOT_ADMINS = (${lib.concatMapStringsSep "," (name: "'${name}'") instanceCfg.admins})
  
-@@ -29,7 +26,7 @@ let
-       mkdir -p $out
-       cd $out
+     BOT_IDENTITY = ${builtins.toJSON instanceCfg.identity}
  
--      ${concatMapStrings (containerName:
-+      ${lib.concatMapStrings (containerName:
-         let
-           containerProperties = cfg.containers.${containerName};
-         in
-@@ -47,7 +44,7 @@ let
-     ''
-       mkdir ${containerName}
- 
--      ${concatMapStrings (componentName:
-+      ${lib.concatMapStrings (componentName:
-         let
-           component = cfg.components.${containerName}.${componentName};
-         in
-@@ -61,7 +58,7 @@ let
-       mkdir -p $out
-       cd $out
- 
--      ${concatMapStrings (containerName:
-+      ${lib.concatMapStrings (containerName:
-         linkMutableComponents { inherit containerName; }
-       ) (builtins.attrNames cfg.components)}
-     '';
-@@ -84,68 +81,68 @@ in
+@@ -25,48 +22,48 @@ let
+   '';
+ in {
    options = {
-     dysnomia = {
+-    services.errbot.instances = mkOption {
++    services.errbot.instances = lib.mkOption {
+       default = {};
+       description = "Errbot instance configs";
+-      type = types.attrsOf (types.submodule {
++      type = lib.types.attrsOf (lib.types.submodule {
+         options = {
+-          dataDir = mkOption {
+-            type = types.nullOr types.path;
++          dataDir = lib.mkOption {
++            type = lib.types.nullOr lib.types.path;
+             default = null;
+             description = "Data directory for errbot instance.";
+           };
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether to enable Dysnomia";
-       };
+-          plugins = mkOption {
+-            type = types.listOf types.package;
++          plugins = lib.mkOption {
++            type = lib.types.listOf lib.types.package;
+             default = [];
+             description = "List of errbot plugin derivations.";
+           };
  
--      enableAuthentication = mkOption {
--        type = types.bool;
-+      enableAuthentication = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether to publish privacy-sensitive authentication credentials";
-       };
+-          logLevel = mkOption {
+-            type = types.str;
++          logLevel = lib.mkOption {
++            type = lib.types.str;
+             default = "INFO";
+             description = "Errbot log level";
+           };
  
--      package = mkOption {
--        type = types.path;
-+      package = lib.mkOption {
-+        type = lib.types.path;
-         description = "The Dysnomia package";
-       };
+-          admins = mkOption {
+-            type = types.listOf types.str;
++          admins = lib.mkOption {
++            type = lib.types.listOf lib.types.str;
+             default = [];
+             description = "List of identifiers of errbot admins.";
+           };
  
--      properties = mkOption {
-+      properties = lib.mkOption {
-         description = "An attribute set in which each attribute represents a machine property. Optionally, these values can be shell substitutions.";
-         default = {};
--        type = types.attrs;
-+        type = lib.types.attrs;
-       };
+-          backend = mkOption {
+-            type = types.str;
++          backend = lib.mkOption {
++            type = lib.types.str;
+             default = "XMPP";
+             description = "Errbot backend name.";
+           };
  
--      containers = mkOption {
-+      containers = lib.mkOption {
-         description = "An attribute set in which each key represents a container and each value an attribute set providing its configuration properties";
-         default = {};
--        type = types.attrsOf types.attrs;
-+        type = lib.types.attrsOf lib.types.attrs;
-       };
+-          identity = mkOption {
+-            type = types.attrs;
++          identity = lib.mkOption {
++            type = lib.types.attrs;
+             description = "Errbot identity configuration";
+           };
  
--      components = mkOption {
-+      components = lib.mkOption {
-         description = "An attribute set in which each key represents a container and each value an attribute set in which each key represents a component and each value a derivation constructing its initial state";
-         default = {};
--        type = types.attrsOf types.attrs;
-+        type = lib.types.attrsOf lib.types.attrs;
-       };
- 
--      extraContainerProperties = mkOption {
-+      extraContainerProperties = lib.mkOption {
-         description = "An attribute set providing additional container settings in addition to the default properties";
-         default = {};
--        type = types.attrs;
-+        type = lib.types.attrs;
-       };
- 
--      extraContainerPaths = mkOption {
-+      extraContainerPaths = lib.mkOption {
-         description = "A list of paths containing additional container configurations that are added to the search folders";
-         default = [];
--        type = types.listOf types.path;
-+        type = lib.types.listOf lib.types.path;
-       };
- 
--      extraModulePaths = mkOption {
-+      extraModulePaths = lib.mkOption {
-         description = "A list of paths containing additional modules that are added to the search folders";
-         default = [];
--        type = types.listOf types.path;
-+        type = lib.types.listOf lib.types.path;
-       };
- 
--      enableLegacyModules = mkOption {
--        type = types.bool;
-+      enableLegacyModules = lib.mkOption {
-+        type = lib.types.bool;
-         default = true;
-         description = "Whether to enable Dysnomia legacy process and wrapper modules";
-       };
+-          extraConfig = mkOption {
+-            type = types.lines;
++          extraConfig = lib.mkOption {
++            type = lib.types.lines;
+             default = "";
+             description = "String to be appended to the config verbatim";
+           };
+@@ -75,14 +72,14 @@ in {
      };
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
- 
-     environment.etc = {
-       "dysnomia/containers" = {
-@@ -199,16 +196,16 @@ in
-         "sysvinit-script"
-         "nixos-configuration"
-       ]
--      ++ optional (dysnomiaFlags.enableApacheWebApplication) "apache-webapplication"
--      ++ optional (dysnomiaFlags.enableAxis2WebService) "axis2-webservice"
--      ++ optional (dysnomiaFlags.enableDockerContainer) "docker-container"
--      ++ optional (dysnomiaFlags.enableEjabberdDump) "ejabberd-dump"
--      ++ optional (dysnomiaFlags.enableInfluxDatabase) "influx-database"
--      ++ optional (dysnomiaFlags.enableMySQLDatabase) "mysql-database"
--      ++ optional (dysnomiaFlags.enablePostgreSQLDatabase) "postgresql-database"
--      ++ optional (dysnomiaFlags.enableTomcatWebApplication) "tomcat-webapplication"
--      ++ optional (dysnomiaFlags.enableMongoDatabase) "mongo-database"
--      ++ optional (dysnomiaFlags.enableSubversionRepository) "subversion-repository";
-+      ++ lib.optional (dysnomiaFlags.enableApacheWebApplication) "apache-webapplication"
-+      ++ lib.optional (dysnomiaFlags.enableAxis2WebService) "axis2-webservice"
-+      ++ lib.optional (dysnomiaFlags.enableDockerContainer) "docker-container"
-+      ++ lib.optional (dysnomiaFlags.enableEjabberdDump) "ejabberd-dump"
-+      ++ lib.optional (dysnomiaFlags.enableInfluxDatabase) "influx-database"
-+      ++ lib.optional (dysnomiaFlags.enableMySQLDatabase) "mysql-database"
-+      ++ lib.optional (dysnomiaFlags.enablePostgreSQLDatabase) "postgresql-database"
-+      ++ lib.optional (dysnomiaFlags.enableTomcatWebApplication) "tomcat-webapplication"
-+      ++ lib.optional (dysnomiaFlags.enableMongoDatabase) "mongo-database"
-+      ++ lib.optional (dysnomiaFlags.enableSubversionRepository) "subversion-repository";
+-  config = mkIf (cfg.instances != {}) {
++  config = lib.mkIf (cfg.instances != {}) {
+     users.users.errbot = {
+       group = "errbot";
+       isSystemUser = true;
      };
+     users.groups.errbot = {};
  
-     dysnomia.containers = lib.recursiveUpdate ({
+-    systemd.services = mapAttrs' (name: instanceCfg: nameValuePair "errbot-${name}" (
++    systemd.services = lib.mapAttrs' (name: instanceCfg: lib.nameValuePair "errbot-${name}" (
+     let
+       dataDir = if instanceCfg.dataDir != null then instanceCfg.dataDir else
+         "/var/lib/errbot/${name}";

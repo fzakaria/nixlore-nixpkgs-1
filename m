@@ -1,75 +1,94 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] nixos/security.please: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:00 +0000
-Message-ID: <335623.patch.3c80b14a8145@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nixos/services.oxidized: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:01 +0000
+Message-ID: <335623.patch.503fd3014a47@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/3c80b14a814541e27632d7676d3530236c6acdf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/503fd3014a4719adc16fe6709304e330eb276b7b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/please.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ nixos/modules/services/admin/oxidized.nix | 31 ++++++++++-------------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/security/please.nix b/nixos/modules/security/please.nix
-index 39df5dfd50d5..05a189dfbaaa 100644
---- a/nixos/modules/security/please.nix
-+++ b/nixos/modules/security/please.nix
-@@ -1,22 +1,19 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
+index 49ea3ced76a4..e20994067448 100644
+--- a/nixos/modules/services/admin/oxidized.nix
++++ b/nixos/modules/services/admin/oxidized.nix
+@@ -1,39 +1,36 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.security.please;
-   ini = pkgs.formats.ini { };
+   cfg = config.services.oxidized;
  in
  {
-   options.security.please = {
--    enable = mkEnableOption ''
-+    enable = lib.mkEnableOption ''
-       please, a Sudo clone which allows a users to execute a command or edit a
-       file as another user
-     '';
+   options.services.oxidized = {
+-    enable = mkEnableOption "the oxidized configuration backup service";
++    enable = lib.mkEnableOption "the oxidized configuration backup service";
  
--    package = mkPackageOption pkgs "please" { };
-+    package = lib.mkPackageOption pkgs "please" { };
- 
--    wheelNeedsPassword = mkOption {
--      type = types.bool;
-+    wheelNeedsPassword = lib.mkOption {
-+      type = lib.types.bool;
-       default = true;
+-    user = mkOption {
+-      type = types.str;
++    user = lib.mkOption {
++      type = lib.types.str;
+       default = "oxidized";
        description = ''
-         Whether users of the `wheel` group must provide a password to run
-@@ -25,7 +22,7 @@ in
+         User under which the oxidized service runs.
        '';
      };
  
--    settings = mkOption {
-+    settings = lib.mkOption {
-       type = ini.type;
-       default = { };
-       example = {
-@@ -53,7 +50,7 @@ in
+-    group = mkOption {
+-      type = types.str;
++    group = lib.mkOption {
++      type = lib.types.str;
+       default = "oxidized";
+       description = ''
+         Group under which the oxidized service runs.
+       '';
+     };
+ 
+-    dataDir = mkOption {
+-      type = types.path;
++    dataDir = lib.mkOption {
++      type = lib.types.path;
+       default = "/var/lib/oxidized";
+       description = "State directory for the oxidized service.";
+     };
+ 
+-    configFile = mkOption {
+-      type = types.path;
+-      example = literalExpression ''
++    configFile = lib.mkOption {
++      type = lib.types.path;
++      example = lib.literalExpression ''
+         pkgs.writeText "oxidized-config.yml" '''
+           ---
+           debug: true
+@@ -67,9 +64,9 @@ in
+       '';
+     };
+ 
+-    routerDB = mkOption {
+-      type = types.path;
+-      example = literalExpression ''
++    routerDB = lib.mkOption {
++      type = lib.types.path;
++      example = lib.literalExpression ''
+         pkgs.writeText "oxidized-router.db" '''
+           hostname-sw1:powerconnect:username1:password2
+           hostname-sw2:procurve:username2:password2
+@@ -82,7 +79,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     security.wrappers =
-       let
-         owner = "root";
-@@ -110,6 +107,6 @@ in
-       usshAuth = true;
-     };
- 
--    meta.maintainers = with maintainers; [ azahi ];
-+    meta.maintainers = with lib.maintainers; [ azahi ];
-   };
- }
+     users.groups.${cfg.group} = { };
+     users.users.${cfg.user} = {
+       description = "Oxidized service user";

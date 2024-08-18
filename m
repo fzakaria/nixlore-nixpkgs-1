@@ -1,46 +1,51 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python31{2,1}Packages.lammps: init at 2Aug2023_update3
-Date: Sun, 18 Aug 2024 12:47:52 +0000
-Message-ID: <335598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lammps: don't use with lib in meta
+Date: Sun, 18 Aug 2024 12:47:53 +0000
+Message-ID: <335598.patch.df2bfebf33a8@nixpkgs.nixlore.dev>
+In-Reply-To: <335598@nixpkgs.nixlore.dev>
+References: <335598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335598/commits/df2bfebf33a8f467585d640d2c6f74e09ed64523
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/molecular-dynamics/lammps/default.nix     | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335598
-base-commit: 52d9f7d6b973afdfdd08caa86ef37b969ea06890
+diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+index b881d339300c..0288664dca3b 100644
+--- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s $out/share/vim-plugins/lammps $out/share/nvim/site
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Classical Molecular Dynamics simulation code";
+     longDescription = ''
+       LAMMPS is a classical molecular dynamics simulation code designed to
+@@ -109,13 +109,16 @@ stdenv.mkDerivation (finalAttrs: {
+       under the terms of the GNU Public License (GPL).
+       '';
+     homepage = "https://www.lammps.org";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
+     # compiling lammps with 64 bit support blas and lapack might cause runtime
+     # segfaults. In anycase both blas and lapack should have the same #bits
+     # support.
+     broken = (blas.isILP64 && lapack.isILP64);
+-    maintainers = [ maintainers.costrouc maintainers.doronbehar ];
++    maintainers = with lib.maintainers; [
++      costrouc
++      doronbehar
++    ];
+     mainProgram = "lmp";
+   };
+ })

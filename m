@@ -1,55 +1,43 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
-Date: Sun, 18 Aug 2024 21:34:54 +0000
-Message-ID: <335682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cmake: setup-hook.sh: format with shfmt
+Date: Sun, 18 Aug 2024 21:34:55 +0000
+Message-ID: <335682.patch.23cb3c2c3d4f@nixpkgs.nixlore.dev>
+In-Reply-To: <335682@nixpkgs.nixlore.dev>
+References: <335682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682/commits/23cb3c2c3d4f222fad6ecc6d035768c7a0090117
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Format with `shfmt -i 4 -w pkgs/by-name/cm/cmake/setup-hook.sh`.
 
-This PR extracts the default CMake flags pretending code into its own Bash function `genCmakeDefaultFlags()`. Instead of pretending the flags to `cmakeFlags`, it collects them into a global Bash array `cmakeDefaultFlags`.
-
-Original discussions:
-https://github.com/NixOS/nixpkgs/pull/318614#issuecomment-2214801613
-https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2295022373
-
-Cc: @AndersonTorres @jtojnar @wolfgangwalther
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux (built `cmakeMinimal`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Keeping the code auto-formatted makes refactoring easier.
 ---
+ pkgs/by-name/cm/cmake/setup-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335682
-base-commit: 6fa945bccb4e4f00b7c4778d86c171dba184c756
+diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+index ea2d3d2a45bb..b6025935664e 100755
+--- a/pkgs/by-name/cm/cmake/setup-hook.sh
++++ b/pkgs/by-name/cm/cmake/setup-hook.sh
+@@ -9,7 +9,7 @@ fixCmakeFiles() {
+     echo "fixing cmake files..."
+     find "$1" -type f \( -name "*.cmake" -o -name "*.cmake.in" -o -name CMakeLists.txt \) -print |
+         while read fn; do
+-            sed -e 's^/usr\([ /]\|$\)^/var/empty\1^g' -e 's^/opt\([ /]\|$\)^/var/empty\1^g' < "$fn" > "$fn.tmp"
++            sed -e 's^/usr\([ /]\|$\)^/var/empty\1^g' -e 's^/opt\([ /]\|$\)^/var/empty\1^g' <"$fn" >"$fn.tmp"
+             mv "$fn.tmp" "$fn"
+         done
+ }
+@@ -74,7 +74,7 @@ cmakeConfigurePhase() {
+     if [[ -z "$shareDocName" ]]; then
+         local cmakeLists="${cmakeDir}/CMakeLists.txt"
+         if [[ -f "$cmakeLists" ]]; then
+-            local shareDocName="$(grep --only-matching --perl-regexp --ignore-case '\bproject\s*\(\s*"?\K([^[:space:]")]+)' < "$cmakeLists" | head -n1)"
++            local shareDocName="$(grep --only-matching --perl-regexp --ignore-case '\bproject\s*\(\s*"?\K([^[:space:]")]+)' <"$cmakeLists" | head -n1)"
+         fi
+         # The argument sometimes contains garbage or variable interpolation.
+         # When that is the case, let’s fall back to the derivation name.

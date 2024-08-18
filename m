@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hatch: clean, format and fix build
-Date: Sun, 18 Aug 2024 21:38:46 +0000
-Message-ID: <335539.c2295403169@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2024 21:38:59 +0000
+Message-ID: <335539.c2295403236@nixpkgs.nixlore.dev>
 In-Reply-To: <335539@nixpkgs.nixlore.dev>
 References: <335539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335539#issuecomment-2295403169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335539#issuecomment-2295403236
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335539` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 335539` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built:
 

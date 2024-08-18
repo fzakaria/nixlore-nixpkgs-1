@@ -1,75 +1,185 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nixos/services.dwm-status: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:47 +0000
-Message-ID: <335618.patch.078a6f8d496f@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] nixos/services.dysnomia: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:48 +0000
+Message-ID: <335618.patch.57c0e18882ad@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/078a6f8d496f9fcf40ea57a998f5ee4e388b306a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/57c0e18882ad3b7e11ea040ba9b73227f5721aca
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/dwm-status.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ nixos/modules/services/misc/dysnomia.nix | 75 ++++++++++++------------
+ 1 file changed, 36 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/modules/services/misc/dwm-status.nix b/nixos/modules/services/misc/dwm-status.nix
-index 081451f2ace9..927561270a79 100644
---- a/nixos/modules/services/misc/dwm-status.nix
-+++ b/nixos/modules/services/misc/dwm-status.nix
-@@ -1,11 +1,8 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
+index 8150b7876221..9f421d7ec375 100644
+--- a/nixos/modules/services/misc/dysnomia.nix
++++ b/nixos/modules/services/misc/dysnomia.nix
+@@ -1,16 +1,13 @@
+ {pkgs, lib, config, ...}:
 -
 -with lib;
 -
  let
-   cfg = config.services.dwm-status;
+   cfg = config.dysnomia;
  
--  order = concatMapStringsSep "," (feature: ''"${feature}"'') cfg.order;
-+  order = lib.concatMapStringsSep "," (feature: ''"${feature}"'') cfg.order;
+   printProperties = properties:
+-    concatMapStrings (propertyName:
++    lib.concatMapStrings (propertyName:
+       let
+         property = properties.${propertyName};
+       in
+-      if isList property then "${propertyName}=(${lib.concatMapStrings (elem: "\"${toString elem}\" ") (properties.${propertyName})})\n"
++      if lib.isList property then "${propertyName}=(${lib.concatMapStrings (elem: "\"${toString elem}\" ") (properties.${propertyName})})\n"
+       else "${propertyName}=\"${toString property}\"\n"
+     ) (builtins.attrNames properties);
  
-   configFile = pkgs.writeText "dwm-status.toml" ''
-     order = [${order}]
-@@ -22,21 +19,21 @@ in
+@@ -29,7 +26,7 @@ let
+       mkdir -p $out
+       cd $out
  
-     services.dwm-status = {
+-      ${concatMapStrings (containerName:
++      ${lib.concatMapStrings (containerName:
+         let
+           containerProperties = cfg.containers.${containerName};
+         in
+@@ -47,7 +44,7 @@ let
+     ''
+       mkdir ${containerName}
  
--      enable = mkEnableOption "dwm-status user service";
-+      enable = lib.mkEnableOption "dwm-status user service";
+-      ${concatMapStrings (componentName:
++      ${lib.concatMapStrings (componentName:
+         let
+           component = cfg.components.${containerName}.${componentName};
+         in
+@@ -61,7 +58,7 @@ let
+       mkdir -p $out
+       cd $out
  
--      package = mkPackageOption pkgs "dwm-status" {
-+      package = lib.mkPackageOption pkgs "dwm-status" {
-         example = "dwm-status.override { enableAlsaUtils = false; }";
+-      ${concatMapStrings (containerName:
++      ${lib.concatMapStrings (containerName:
+         linkMutableComponents { inherit containerName; }
+       ) (builtins.attrNames cfg.components)}
+     '';
+@@ -84,68 +81,68 @@ in
+   options = {
+     dysnomia = {
+ 
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Whether to enable Dysnomia";
        };
  
--      order = mkOption {
--        type = types.listOf (types.enum [ "audio" "backlight" "battery" "cpu_load" "network" "time" ]);
-+      order = lib.mkOption {
-+        type = lib.types.listOf (lib.types.enum [ "audio" "backlight" "battery" "cpu_load" "network" "time" ]);
-         description = ''
-           List of enabled features in order.
-         '';
+-      enableAuthentication = mkOption {
+-        type = types.bool;
++      enableAuthentication = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Whether to publish privacy-sensitive authentication credentials";
        };
  
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = ''
-           Extra config in TOML format.
-@@ -50,9 +47,9 @@ in
+-      package = mkOption {
+-        type = types.path;
++      package = lib.mkOption {
++        type = lib.types.path;
+         description = "The Dysnomia package";
+       };
  
-   ###### implementation
+-      properties = mkOption {
++      properties = lib.mkOption {
+         description = "An attribute set in which each attribute represents a machine property. Optionally, these values can be shell substitutions.";
+         default = {};
+-        type = types.attrs;
++        type = lib.types.attrs;
+       };
+ 
+-      containers = mkOption {
++      containers = lib.mkOption {
+         description = "An attribute set in which each key represents a container and each value an attribute set providing its configuration properties";
+         default = {};
+-        type = types.attrsOf types.attrs;
++        type = lib.types.attrsOf lib.types.attrs;
+       };
+ 
+-      components = mkOption {
++      components = lib.mkOption {
+         description = "An attribute set in which each key represents a container and each value an attribute set in which each key represents a component and each value a derivation constructing its initial state";
+         default = {};
+-        type = types.attrsOf types.attrs;
++        type = lib.types.attrsOf lib.types.attrs;
+       };
+ 
+-      extraContainerProperties = mkOption {
++      extraContainerProperties = lib.mkOption {
+         description = "An attribute set providing additional container settings in addition to the default properties";
+         default = {};
+-        type = types.attrs;
++        type = lib.types.attrs;
+       };
+ 
+-      extraContainerPaths = mkOption {
++      extraContainerPaths = lib.mkOption {
+         description = "A list of paths containing additional container configurations that are added to the search folders";
+         default = [];
+-        type = types.listOf types.path;
++        type = lib.types.listOf lib.types.path;
+       };
+ 
+-      extraModulePaths = mkOption {
++      extraModulePaths = lib.mkOption {
+         description = "A list of paths containing additional modules that are added to the search folders";
+         default = [];
+-        type = types.listOf types.path;
++        type = lib.types.listOf lib.types.path;
+       };
+ 
+-      enableLegacyModules = mkOption {
+-        type = types.bool;
++      enableLegacyModules = lib.mkOption {
++        type = lib.types.bool;
+         default = true;
+         description = "Whether to enable Dysnomia legacy process and wrapper modules";
+       };
+     };
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
  
--    services.upower.enable = elem "battery" cfg.order;
-+    services.upower.enable = lib.elem "battery" cfg.order;
+     environment.etc = {
+       "dysnomia/containers" = {
+@@ -199,16 +196,16 @@ in
+         "sysvinit-script"
+         "nixos-configuration"
+       ]
+-      ++ optional (dysnomiaFlags.enableApacheWebApplication) "apache-webapplication"
+-      ++ optional (dysnomiaFlags.enableAxis2WebService) "axis2-webservice"
+-      ++ optional (dysnomiaFlags.enableDockerContainer) "docker-container"
+-      ++ optional (dysnomiaFlags.enableEjabberdDump) "ejabberd-dump"
+-      ++ optional (dysnomiaFlags.enableInfluxDatabase) "influx-database"
+-      ++ optional (dysnomiaFlags.enableMySQLDatabase) "mysql-database"
+-      ++ optional (dysnomiaFlags.enablePostgreSQLDatabase) "postgresql-database"
+-      ++ optional (dysnomiaFlags.enableTomcatWebApplication) "tomcat-webapplication"
+-      ++ optional (dysnomiaFlags.enableMongoDatabase) "mongo-database"
+-      ++ optional (dysnomiaFlags.enableSubversionRepository) "subversion-repository";
++      ++ lib.optional (dysnomiaFlags.enableApacheWebApplication) "apache-webapplication"
++      ++ lib.optional (dysnomiaFlags.enableAxis2WebService) "axis2-webservice"
++      ++ lib.optional (dysnomiaFlags.enableDockerContainer) "docker-container"
++      ++ lib.optional (dysnomiaFlags.enableEjabberdDump) "ejabberd-dump"
++      ++ lib.optional (dysnomiaFlags.enableInfluxDatabase) "influx-database"
++      ++ lib.optional (dysnomiaFlags.enableMySQLDatabase) "mysql-database"
++      ++ lib.optional (dysnomiaFlags.enablePostgreSQLDatabase) "postgresql-database"
++      ++ lib.optional (dysnomiaFlags.enableTomcatWebApplication) "tomcat-webapplication"
++      ++ lib.optional (dysnomiaFlags.enableMongoDatabase) "mongo-database"
++      ++ lib.optional (dysnomiaFlags.enableSubversionRepository) "subversion-repository";
+     };
  
-     systemd.user.services.dwm-status = {
-       description = "Highly performant and configurable DWM status service";
+     dysnomia.containers = lib.recursiveUpdate ({

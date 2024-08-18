@@ -1,18 +1,17 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-packages: fix argsOverride
-Date: Sun, 18 Aug 2024 08:28:11 +0000
-Message-ID: <330834.c2295176295@nixpkgs.nixlore.dev>
-In-Reply-To: <330834@nixpkgs.nixlore.dev>
-References: <330834@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_rio_0.1.1_=E2=86=92_0.1.6?=
+Date: Sun, 18 Aug 2024 08:28:56 +0000
+Message-ID: <330764.c2295176485@nixpkgs.nixlore.dev>
+In-Reply-To: <330764@nixpkgs.nixlore.dev>
+References: <330764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330834#issuecomment-2295176295
-X-GitHub-Login: AtaraxiaSjel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330764#issuecomment-2295176485
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900
-Yes, I've tested the update scripts for lqx and zen kernel (update-zen.py).
-The linux-libre script didn't work for me even before my PR, as nix-prefetch-svn doesn't print the hash. However, I haven't made any changes that could have broken this script.
-Additionally, xanmod does not appear to have an update script, at least not one that I'm aware of?
+> Thanks! Did one of the checks get stuck?
+
+No, we just need to wait for a person with write access to this repo to accept the PR. This could take up some days.

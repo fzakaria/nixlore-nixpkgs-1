@@ -1,120 +1,78 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] nixos/services.confd: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:38 +0000
-Message-ID: <335618.patch.f57be92dcbf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos/services.cpuminer-cryptonight: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:39 +0000
+Message-ID: <335618.patch.ea5f93bf138e@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/f57be92dcbf0c5c5ffe9a905e0c978b659feda51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/ea5f93bf138e59e949fb6cae3d7eddc7a912e81d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/confd.nix | 43 +++++++++++++--------------
- 1 file changed, 20 insertions(+), 23 deletions(-)
+ .../services/misc/cpuminer-cryptonight.nix    | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/misc/confd.nix b/nixos/modules/services/misc/confd.nix
-index 836a1119a577..7744cee32049 100644
---- a/nixos/modules/services/misc/confd.nix
-+++ b/nixos/modules/services/misc/confd.nix
+diff --git a/nixos/modules/services/misc/cpuminer-cryptonight.nix b/nixos/modules/services/misc/cpuminer-cryptonight.nix
+index 907b9d90da29..c61c0d7c34bd 100644
+--- a/nixos/modules/services/misc/cpuminer-cryptonight.nix
++++ b/nixos/modules/services/misc/cpuminer-cryptonight.nix
 @@ -1,7 +1,4 @@
- { config, pkgs, lib, ... }:
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.confd;
+   cfg = config.services.cpuminer-cryptonight;
  
-@@ -9,62 +6,62 @@ let
-     backend = "${cfg.backend}"
-     confdir = "${cfg.confDir}"
-     interval = ${toString cfg.interval}
--    nodes = [ ${concatMapStringsSep "," (s: ''"${s}"'') cfg.nodes}, ]
-+    nodes = [ ${lib.concatMapStringsSep "," (s: ''"${s}"'') cfg.nodes}, ]
-     prefix = "${cfg.prefix}"
-     log-level = "${cfg.logLevel}"
--    watch = ${boolToString cfg.watch}
-+    watch = ${lib.boolToString cfg.watch}
-   '';
+@@ -20,28 +17,28 @@ in
+   options = {
  
- in {
-   options.services.confd = {
--    enable = mkEnableOption "confd, a service to manage local application configuration files using templates and data from etcd/consul/redis/zookeeper";
-+    enable = lib.mkEnableOption "confd, a service to manage local application configuration files using templates and data from etcd/consul/redis/zookeeper";
+     services.cpuminer-cryptonight = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to enable the cpuminer cryptonight miner.
+         '';
+       };
+-      url = mkOption {
+-        type = types.str;
++      url = lib.mkOption {
++        type = lib.types.str;
+         description = "URL of mining server";
+       };
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         description = "Username for mining server";
+       };
+-      pass = mkOption {
+-        type = types.str;
++      pass = lib.mkOption {
++        type = lib.types.str;
+         default = "x";
+         description = "Password for mining server";
+       };
+-      threads = mkOption {
+-        type = types.int;
++      threads = lib.mkOption {
++        type = lib.types.int;
+         default = 0;
+         description = "Number of miner threads, defaults to available processors";
+       };
+@@ -49,7 +46,7 @@ in
  
--    backend = mkOption {
-+    backend = lib.mkOption {
-       description = "Confd config storage backend to use.";
-       default = "etcd";
--      type = types.enum ["etcd" "consul" "redis" "zookeeper"];
-+      type = lib.types.enum ["etcd" "consul" "redis" "zookeeper"];
-     };
- 
--    interval = mkOption {
-+    interval = lib.mkOption {
-       description = "Confd check interval.";
-       default = 10;
--      type = types.int;
-+      type = lib.types.int;
-     };
- 
--    nodes = mkOption {
-+    nodes = lib.mkOption {
-       description = "Confd list of nodes to connect to.";
-       default = [ "http://127.0.0.1:2379" ];
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-     };
- 
--    watch = mkOption {
-+    watch = lib.mkOption {
-       description = "Confd, whether to watch etcd config for changes.";
-       default = true;
--      type = types.bool;
-+      type = lib.types.bool;
-     };
- 
--    prefix = mkOption {
-+    prefix = lib.mkOption {
-       description = "The string to prefix to keys.";
-       default = "/";
--      type = types.path;
-+      type = lib.types.path;
-     };
- 
--    logLevel = mkOption {
-+    logLevel = lib.mkOption {
-       description = "Confd log level.";
-       default = "info";
--      type = types.enum ["info" "debug"];
-+      type = lib.types.enum ["info" "debug"];
-     };
- 
--    confDir = mkOption {
-+    confDir = lib.mkOption {
-       description = "The path to the confd configs.";
-       default = "/etc/confd";
--      type = types.path;
-+      type = lib.types.path;
-     };
- 
--    package = mkPackageOption pkgs "confd" { };
-+    package = lib.mkPackageOption pkgs "confd" { };
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.confd = {
-       description = "Confd Service.";
-       wantedBy = [ "multi-user.target" ];
-@@ -80,6 +77,6 @@ in {
+-  config = mkIf config.services.cpuminer-cryptonight.enable {
++  config = lib.mkIf config.services.cpuminer-cryptonight.enable {
  
-     environment.systemPackages = [ cfg.package ];
- 
--    services.etcd.enable = mkIf (cfg.backend == "etcd") (mkDefault true);
-+    services.etcd.enable = lib.mkIf (cfg.backend == "etcd") (lib.mkDefault true);
-   };
- }
+     systemd.services.cpuminer-cryptonight = {
+       description = "Cryptonight cpuminer";

@@ -1,53 +1,138 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libwebp: build with cmake
-Date: Sun, 18 Aug 2024 23:34:44 +0000
-Message-ID: <335702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libwebp: format
+Date: Sun, 18 Aug 2024 23:34:45 +0000
+Message-ID: <335702.patch.a9a9833f0178@nixpkgs.nixlore.dev>
+In-Reply-To: <335702@nixpkgs.nixlore.dev>
+References: <335702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335702/commits/a9a9833f0178b9f799de6fab9e3b236a25496296
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Replace Autotools build with CMake.
-
-It results in the same output tree plus the CMake configuration files.
-
-Closes #334148.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/libwebp/default.nix | 90 ++++++++++++-------
+ 1 file changed, 59 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335702
-base-commit: ba8924e6a04c59954e6256c61c4b6fdd590faf86
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index f788a7f59b9c..cf2285c7368f 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -1,27 +1,39 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
+-, threadingSupport ? true # multi-threading
+-, openglSupport ? false, libglut, libGL, libGLU # OpenGL (required for vwebp)
+-, pngSupport ? true, libpng # PNG image format
+-, jpegSupport ? true, libjpeg # JPEG image format
+-, tiffSupport ? true, libtiff # TIFF image format
+-, gifSupport ? true, giflib # GIF image format
+-, alignedSupport ? false # Force aligned memory operations
+-, swap16bitcspSupport ? false # Byte swap for 16bit color spaces
+-, experimentalSupport ? false # Experimental code
+-, libwebpmuxSupport ? true # Build libwebpmux
+-, libwebpdemuxSupport ? true # Build libwebpdemux
+-, libwebpdecoderSupport ? true # Build libwebpdecoder
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  libtool,
++  threadingSupport ? true, # multi-threading
++  openglSupport ? false,
++  libglut,
++  libGL,
++  libGLU, # OpenGL (required for vwebp)
++  pngSupport ? true,
++  libpng, # PNG image format
++  jpegSupport ? true,
++  libjpeg, # JPEG image format
++  tiffSupport ? true,
++  libtiff, # TIFF image format
++  gifSupport ? true,
++  giflib, # GIF image format
++  alignedSupport ? false, # Force aligned memory operations
++  swap16bitcspSupport ? false, # Byte swap for 16bit color spaces
++  experimentalSupport ? false, # Experimental code
++  libwebpmuxSupport ? true, # Build libwebpmux
++  libwebpdemuxSupport ? true, # Build libwebpdemux
++  libwebpdecoderSupport ? true, # Build libwebpdecoder
+ 
+-# for passthru.tests
+-, gd
+-, graphicsmagick
+-, haskellPackages
+-, imagemagick
+-, imlib2
+-, libjxl
+-, opencv
+-, python3
+-, vips
++  # for passthru.tests
++  gd,
++  graphicsmagick,
++  haskellPackages,
++  imagemagick,
++  imlib2,
++  libjxl,
++  opencv,
++  python3,
++  vips,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -29,10 +41,10 @@ stdenv.mkDerivation rec {
+   version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+-    owner  = "webmproject";
+-    repo   = pname;
+-    rev    = "v${version}";
+-    hash   = "sha256-OR/VzKNn3mnwjf+G+RkEGAaaKrhVlAu1e2oTRwdsPj8=";
++    owner = "webmproject";
++    repo = "libwebp";
++    rev = "v${version}";
++    hash = "sha256-OR/VzKNn3mnwjf+G+RkEGAaaKrhVlAu1e2oTRwdsPj8=";
+   };
+ 
+   configureFlags = [
+@@ -50,9 +62,17 @@ stdenv.mkDerivation rec {
+     (lib.enableFeature libwebpdecoderSupport "libwebpdecoder")
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook libtool ];
+-  buildInputs = [ ]
+-    ++ lib.optionals openglSupport [ libglut libGL libGLU ]
++  nativeBuildInputs = [
++    autoreconfHook
++    libtool
++  ];
++  buildInputs =
++    [ ]
++    ++ lib.optionals openglSupport [
++      libglut
++      libGL
++      libGLU
++    ]
+     ++ lib.optionals pngSupport [ libpng ]
+     ++ lib.optionals jpegSupport [ libjpeg ]
+     ++ lib.optionals tiffSupport [ libtiff ]
+@@ -61,7 +81,15 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   passthru.tests = {
+-    inherit gd graphicsmagick imagemagick imlib2 libjxl opencv vips;
++    inherit
++      gd
++      graphicsmagick
++      imagemagick
++      imlib2
++      libjxl
++      opencv
++      vips
++      ;
+     inherit (python3.pkgs) pillow imread;
+     haskell-webp = haskellPackages.webp;
+   };

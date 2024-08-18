@@ -1,17 +1,19 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lug-helper: init at 2.18
-Date: Sat, 17 Aug 2024 22:55:14 +0000
-Message-ID: <331526.c2295019068@nixpkgs.nixlore.dev>
-In-Reply-To: <331526@nixpkgs.nixlore.dev>
-References: <331526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
+Date: Sun, 18 Aug 2024 00:27:02 +0000
+Message-ID: <331327.c2295041408@nixpkgs.nixlore.dev>
+In-Reply-To: <331327@nixpkgs.nixlore.dev>
+References: <331327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526#issuecomment-2295019068
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#issuecomment-2295041408
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new version has been released, I have adjusted the package to the new release:
-Changelog: https://github.com/starcitizen-lug/lug-helper/releases/tag/v2.18
-Diff: https://github.com/starcitizen-lug/lug-helper/compare/v1.17...v1.18
+Result of `nixpkgs-review pr 331327` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fh

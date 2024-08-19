@@ -1,17 +1,37 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert #314299: dhcpcd: 10.0.6 -> 10.0.8
-Date: Mon, 19 Aug 2024 11:29:43 +0000
-Message-ID: <335789.r2245314795@nixpkgs.nixlore.dev>
-In-Reply-To: <335789@nixpkgs.nixlore.dev>
-References: <335789@nixpkgs.nixlore.dev>
+Subject: Firefox crashes on wayland with NVIDIA due egl-wayland update and related sync issue
+Date: Mon, 19 Aug 2024 11:31:19 +0000
+Message-ID: <335791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335789#pullrequestreview-2245314795
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335791
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+Firefox crashes on wayland when using an NVIDIA card through egl-wayland. This issue has been partially addressed upstream and on other distributions, some patches are available. Refer to:
+
+- https://gitlab.freedesktop.org/mesa/mesa/-/issues/11541
+- https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/issues/7
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Launch firefox on wayland with egl-wayland (NVIDIA)
+2. Toggle fullscreen -> crash
+
+### Notify maintainers
+
+@edolstra @lovesegfault @mweinelt 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335791

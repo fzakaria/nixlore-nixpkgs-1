@@ -1,19 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add applyPatches and support patch directories
-Date: Mon, 19 Aug 2024 15:23:08 +0000
-Message-ID: <335579.r2245827379@nixpkgs.nixlore.dev>
-In-Reply-To: <335579@nixpkgs.nixlore.dev>
-References: <335579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faiss: unbreak pythonless build
+Date: Mon, 19 Aug 2024 15:23:12 +0000
+Message-ID: <335815.r2245846906@nixpkgs.nixlore.dev>
+In-Reply-To: <335815@nixpkgs.nixlore.dev>
+References: <335815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335579#pullrequestreview-2245827379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335815#pullrequestreview-2245846906
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Requesting changes for suspected inode order nondeterminism in patch application.
+Built the derivation on master, saw the failure, built with your PR, saw the success.
 
-I _really_ like most of this patch and I'm letting the directory application thing marinate. Appreciate the discussion.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

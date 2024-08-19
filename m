@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hatch: clean, format and fix build
-Date: Mon, 19 Aug 2024 11:00:33 +0000
-Message-ID: <335539.rc1721613262@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 11:01:24 +0000
+Message-ID: <335539.rc1721614213@nixpkgs.nixlore.dev>
 In-Reply-To: <335539.rc1720922939@nixpkgs.nixlore.dev>
 References: <335539@nixpkgs.nixlore.dev> <335539.rc1720922939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335539#discussion_r1721613262
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335539#discussion_r1721614213
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tests.version = testers.testVersion { package = hatch; };
 > +    updateScript = nix-update-script { };
 
-It uses a python builder, so it gets the default updater.
+Ok, good to know. Thanks !

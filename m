@@ -1,21 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpaks not working with KDE Discover
+Subject: Re: [PATCH 0/1] runiq: add workarounds for building with Rust 1.80.0
 Date: Mon, 19 Aug 2024 14:48:11 +0000
-Message-ID: <335696.c2296764294@nixpkgs.nixlore.dev>
-In-Reply-To: <335696@nixpkgs.nixlore.dev>
-References: <335696@nixpkgs.nixlore.dev>
+Message-ID: <335826.c2296764291@nixpkgs.nixlore.dev>
+In-Reply-To: <335826@nixpkgs.nixlore.dev>
+References: <335826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335696#issuecomment-2296764294
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335826#issuecomment-2296764291
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I added to kdePackages.discover and flatpak to environment.systemPackages = with pkgs within configuration.nix
-
-What happens if instead you enable flatpaks with:
-
-    services.flatpak.enable = true; 
-
-in your `configuration.nix`?
+Turns out I overlooked that the version of `jen` used in `runiq` is outdated. Might not be too hard to fix this upstream after all

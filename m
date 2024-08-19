@@ -1,20 +1,21 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: add ozone platform hint for wayland
-Date: Mon, 19 Aug 2024 20:43:49 +0000
-Message-ID: <335867.c2297421264@nixpkgs.nixlore.dev>
-In-Reply-To: <335867@nixpkgs.nixlore.dev>
-References: <335867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lubelogger: init
+Date: Mon, 19 Aug 2024 20:44:23 +0000
+Message-ID: <335653.c2297423023@nixpkgs.nixlore.dev>
+In-Reply-To: <335653@nixpkgs.nixlore.dev>
+References: <335653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335867#issuecomment-2297421264
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335653#issuecomment-2297423023
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plexamp uses `appimageTools.wrapType2` which doesn't seem to accept `nativeBuildInputs` (it forwards its args to `buildFHSEnv`) - I copied sourcing the setup hook from another app image because of this.
+> Lubelogger also [supports Postgres](https://docs.lubelogger.com/Postgres), should options for that be included in the scope of this PR?
 
-I can change it to source the binary wrapper setup hook, but it seems like it needs `set +u` before `wrapProgram` as otherwise I get:
-```text
-/nix/store/hpdx3zx4jxpk8qw2ggk2aqfa4y1npja0-make-binary-wrapper-hook/nix-support/setup-hook: line 152: flagsBefore: unbound variable
-```
+I don't have any experience with Postgres, but yes that definitely could be added
+
+> I would also be interested in adding myself as a maintainer as I plan to use this software.
+
+Great! As I said, I would love to not be the maintainer for either the module or the package, since I don't use it

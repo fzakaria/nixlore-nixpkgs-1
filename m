@@ -1,8 +1,8 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dbeaver-bin fails to start in master branch
-Date: Mon, 19 Aug 2024 14:18:45 +0000
-Message-ID: <330889.closed.1724077125@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 14:18:46 +0000
+Message-ID: <330889.closed.1724077126@nixpkgs.nixlore.dev>
 In-Reply-To: <330889@nixpkgs.nixlore.dev>
 References: <330889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

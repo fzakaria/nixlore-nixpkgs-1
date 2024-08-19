@@ -1,22 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runiq: add workarounds for building with Rust 1.80.0
-Date: Mon, 19 Aug 2024 14:26:55 +0000
-Message-ID: <335826.rc1721883675@nixpkgs.nixlore.dev>
-In-Reply-To: <335826.rc1721870735@nixpkgs.nixlore.dev>
-References: <335826@nixpkgs.nixlore.dev> <335826.rc1721870735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.188.0 -> 0.189.0
+Date: Mon, 19 Aug 2024 14:27:08 +0000
+Message-ID: <335808.c2296715460@nixpkgs.nixlore.dev>
+In-Reply-To: <335808@nixpkgs.nixlore.dev>
+References: <335808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335826#discussion_r1721883675
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335808#issuecomment-2296715460
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/runiq/default.nix b/pkgs/tools/text/runiq/default.nix
-> @@ -15,6 +15,9 @@ rustPlatform.buildRustPackage rec {
->      darwin.apple_sdk.frameworks.Security
->    ];
->  
-> +  cargoBuildFlags = [ "-Z avoid-dev-deps" ];
-
-Turns out, `avoid-dev-deps` is not needed actually, disabling the tests works.
+@NixOS/nixpkgs-merge-bot merge

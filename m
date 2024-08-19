@@ -1,17 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picard: pkgs/by-name migration
-Date: Mon, 19 Aug 2024 14:25:13 +0000
-Message-ID: <335810.c2296711097@nixpkgs.nixlore.dev>
-In-Reply-To: <335810@nixpkgs.nixlore.dev>
-References: <335810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runiq: add workarounds for building with Rust 1.80.0
+Date: Mon, 19 Aug 2024 14:26:55 +0000
+Message-ID: <335826.rc1721883675@nixpkgs.nixlore.dev>
+In-Reply-To: <335826.rc1721870735@nixpkgs.nixlore.dev>
+References: <335826@nixpkgs.nixlore.dev> <335826.rc1721870735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335810#issuecomment-2296711097
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335826#discussion_r1721883675
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> TBH I too slightly dislike the new formatting, and I avoid it as much as possible, but the truth is that I don't have a choice as the RFC process dictated that this formatting is the consensus 😢 . Unless you are willing to become a maintainer, I tend to disapprove this change, sorry.
+> diff --git a/pkgs/tools/text/runiq/default.nix b/pkgs/tools/text/runiq/default.nix
+> @@ -15,6 +15,9 @@ rustPlatform.buildRustPackage rec {
+>      darwin.apple_sdk.frameworks.Security
+>    ];
+>  
+> +  cargoBuildFlags = [ "-Z avoid-dev-deps" ];
 
-I have already dropped the change.
+Turns out, `avoid-dev-deps` is not needed actually, disabling the tests works.

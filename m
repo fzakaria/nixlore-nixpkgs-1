@@ -1,49 +1,143 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labctl: 0.0.22 -> 0.0.22-unstable-2024-05-10
-Date: Mon, 19 Aug 2024 12:58:14 +0000
-Message-ID: <335809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labctl: 0.0.22 -> 0.0.22-unstable-2024-05-10
+Date: Mon, 19 Aug 2024 12:58:15 +0000
+Message-ID: <335809.patch.f3c94988cd60@nixpkgs.nixlore.dev>
+In-Reply-To: <335809@nixpkgs.nixlore.dev>
+References: <335809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335809/commits/f3c94988cd60d8bba9b442bbee22f269263c4802
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Patch was merged a while ago, no new release in sight, updating to latest commit from main.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/la/labctl/package.nix       | 43 ++++++++++++++++++++
+ pkgs/tools/networking/labctl/default.nix | 52 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 43 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/la/labctl/package.nix
+ delete mode 100644 pkgs/tools/networking/labctl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335809
-base-commit: 00221e9e2e61401536db333db2df87ddb76ea7b3
+diff --git a/pkgs/by-name/la/labctl/package.nix b/pkgs/by-name/la/labctl/package.nix
+new file mode 100644
+index 000000000000..231d0984b207
+--- /dev/null
++++ b/pkgs/by-name/la/labctl/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++buildGoModule rec {
++  pname = "labctl";
++  version = "0.0.22-unstable-2024-05-10";
++
++  src = fetchFromGitHub {
++    owner = "labctl";
++    repo = "labctl";
++    rev = "1a8b11402def10819d36b9f7f44e82612ef22674";
++    hash = "sha256-px5jrfllo6teJaNrqIQVyqMwArCw625xSVM7V/xW/IA=";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  vendorHash = "sha256-Ycr/IZckIFysS9Goes58hhgh96UMRHjYWfWlQU23mXk=";
++
++  ldflags = [
++    "-X=github.com/labctl/labctl/app.version=${version}"
++    "-X=github.com/labctl/labctl/app.commit=${src.rev}"
++    "-X=github.com/labctl/labctl/app.date=1970-01-01T00:00:00Z"
++  ];
++
++  postInstall = ''
++    local INSTALL="$out/bin/labctl"
++    installShellCompletion --cmd labctl \
++      --bash <(echo "complete -C $INSTALL labctl") \
++      --zsh <(echo "complete -o nospace -C $INSTALL labctl")
++  '';
++
++  meta = with lib; {
++    description = "collection of helper tools for network engineers, while configuring and experimenting with their own network labs";
++    homepage = "https://labctl.net";
++    license = licenses.asl20;
++    maintainers = [ ];
++    mainProgram = "labctl";
++  };
++}
+diff --git a/pkgs/tools/networking/labctl/default.nix b/pkgs/tools/networking/labctl/default.nix
+deleted file mode 100644
+index 89c84e4f1832..000000000000
+--- a/pkgs/tools/networking/labctl/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, fetchpatch
+-, installShellFiles
+-}:
+-
+-buildGoModule rec {
+-  pname = "labctl";
+-  version = "0.0.22";
+-
+-  src = fetchFromGitHub {
+-    owner = "labctl";
+-    repo = "labctl";
+-    rev = "v${version}";
+-    hash = "sha256-84t7qhLafNyPLgHmFQUsizEn6Us44dDTercGEm9lup4=";
+-  };
+-
+-  patches = [
+-    # Fix build failure with Go 1.21 by updating go4.org/unsafe/assume-no-moving-gc
+-    # See https://github.com/labctl/labctl/pull/4
+-    (fetchpatch {
+-      url = "https://github.com/labctl/labctl/commit/615d05e94b991362beddce71c7ee34eae7fc93ff.patch";
+-      hash = "sha256-4JrXSsg8rfuH6i8XyLd/qO6AibkRMDBIpfT8r1yS75c=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  vendorHash = "sha256-Ycr/IZckIFysS9Goes58hhgh96UMRHjYWfWlQU23mXk=";
+-
+-  ldflags = [
+-    "-X=github.com/labctl/labctl/app.version=${version}"
+-    "-X=github.com/labctl/labctl/app.commit=${src.rev}"
+-    "-X=github.com/labctl/labctl/app.date=1970-01-01T00:00:00Z"
+-  ];
+-
+-  postInstall = ''
+-    local INSTALL="$out/bin/labctl"
+-    installShellCompletion --cmd labctl \
+-      --bash <(echo "complete -C $INSTALL labctl") \
+-      --zsh <(echo "complete -o nospace -C $INSTALL labctl")
+-  '';
+-
+-  meta = with lib; {
+-    description = "collection of helper tools for network engineers, while configuring and experimenting with their own network labs";
+-    homepage = "https://labctl.net";
+-    license = licenses.asl20;
+-    maintainers = [ ];
+-    mainProgram = "labctl";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aba3cf0100fc..6b86c8cc8234 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2459,8 +2459,6 @@ with pkgs;
+ 
+   lab = callPackage ../applications/version-management/lab { };
+ 
+-  labctl = callPackage ../tools/networking/labctl { };
+-
+   legit = callPackage ../applications/version-management/legit { };
+ 
+   legit-web = callPackage ../applications/version-management/legit-web { };

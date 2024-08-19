@@ -1,26 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: re-enable a few tests that are fixed upstream
-Date: Mon, 19 Aug 2024 15:02:53 +0000
-Message-ID: <335817.r2245797870@nixpkgs.nixlore.dev>
-In-Reply-To: <335817@nixpkgs.nixlore.dev>
-References: <335817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: fix crash at startup
+Date: Mon, 19 Aug 2024 15:05:12 +0000
+Message-ID: <335633.c2296803954@nixpkgs.nixlore.dev>
+In-Reply-To: <335633@nixpkgs.nixlore.dev>
+References: <335633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335817#pullrequestreview-2245797870
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335633#issuecomment-2296803954
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Due to the number of rebuilds, this needs to target staging.
-
-1. Mark as draft.
-2. Move the base branch to staging
-3. `git rebase -i staging` (making sure to strip any commits that aren't part of this PR)
-4. `git push --force-with-lease`
-5. See that the commits and PR look appropriate, i.e. you aren't about to ping a large number of people.
-6. Mark as ready for review.
-
-Note that the version of Git on staging is 2.46.0 after https://github.com/NixOS/nixpkgs/pull/331223.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-335633-to-release-24.05 origin/release-24.05
+cd .worktree/backport-335633-to-release-24.05
+git switch --create backport-335633-to-release-24.05
+git cherry-pick -x da69826d745bdad0f2d9fc00830403387c6f3eb7
+```

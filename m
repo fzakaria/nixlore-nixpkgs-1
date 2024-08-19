@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dvc: 3.53.2 -> 3.54.0
-Date: Mon, 19 Aug 2024 19:56:46 +0000
-Message-ID: <335895.patch.b706dea6a07d@nixpkgs.nixlore.dev>
-In-Reply-To: <335895@nixpkgs.nixlore.dev>
-References: <335895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
+Date: Mon, 19 Aug 2024 19:59:53 +0000
+Message-ID: <335682.rc1722285088@nixpkgs.nixlore.dev>
+In-Reply-To: <335682.rc1722234881@nixpkgs.nixlore.dev>
+References: <335682@nixpkgs.nixlore.dev> <335682.rc1722234881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335895/commits/b706dea6a07d1b61adab36bacfb2f4b29e188439
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682#discussion_r1722285088
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc/compare/refs/tags/3.53.2...3.54.0
+> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+> @@ -47,21 +27,21 @@ cmakeConfigurePhase() {
+> [...]
+> -    prependToVar cmakeFlags "-DCMAKE_AR=$(command -v $AR)"
+> -    prependToVar cmakeFlags "-DCMAKE_RANLIB=$(command -v $RANLIB)"
+> -    prependToVar cmakeFlags "-DCMAKE_STRIP=$(command -v $STRIP)"
+> +    prependToVar cmakeDefaultFlags "-DCMAKE_CXX_COMPILER=$CXX"
+> +    prependToVar cmakeDefaultFlags "-DCMAKE_C_COMPILER=$CC"
+> +    prependToVar cmakeDefaultFlags "-DCMAKE_AR=$(command -v $AR)"
+> +    prependToVar cmakeDefaultFlags "-DCMAKE_RANLIB=$(command -v $RANLIB)"
+> +    prependToVar cmakeDefaultFlags "-DCMAKE_STRIP=$(command -v $STRIP)"
 
-Changelog: https://github.com/iterative/dvc/releases/tag/3.54.0
----
- pkgs/development/python-modules/dvc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index 8571704821e6..810973a9d7b3 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -57,7 +57,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc";
--  version = "3.53.2";
-+  version = "3.54.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "dvc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5akMXeHpj7LXhUGxpKLgp4p9WDhRcRRfisILsS1f9kM=";
-+    hash = "sha256-FmWL6NHFnR/NHI1QTIqByRyX27/SocuTWT9huBa4KWA=";
-   };
- 
-   pythonRelaxDeps = [
+Ah, yes.

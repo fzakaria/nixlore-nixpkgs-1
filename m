@@ -1,56 +1,32 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electron_29-bin: mark as insecure because it's EOL, electron-source.electron_29: remove as it's EOL
-Date: Mon, 19 Aug 2024 16:14:57 +0000
-Message-ID: <335850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron_29-bin: mark as insecure because it's EOL
+Date: Mon, 19 Aug 2024 16:14:58 +0000
+Message-ID: <335850.patch.39f4f0877bcb@nixpkgs.nixlore.dev>
+In-Reply-To: <335850@nixpkgs.nixlore.dev>
+References: <335850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335850/commits/39f4f0877bcbd5c7ad569e203e1b8d6feaa683d6
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`electron_29` will be EOL tomorrow (2024-08-20), as per <https://www.electronjs.org/docs/latest/tutorial/electron-timelines>.
-
-Packages that depend on `electron_29` and as such will require the user to opt-into the `knownVulnerabilities`.
-
-- [ ] `antares`: @hatch01 https://github.com/NixOS/nixpkgs/pull/335924
-- [x] `bitwarden-desktop`: @amarshall https://github.com/NixOS/nixpkgs/pull/337164
-- [ ] `breitbandmessung`: @B4dM4n
-- [x] `heroic`: @aidalgol #335737
-- [ ] `kuro`: @LostAttractor
-- [x] `morgen`: @justanotherariel #336026
-- [ ] `passky-desktop`: @akkesm
-- [ ] `teams-for-linux`: @muscaln @qjoly @chvp https://github.com/NixOS/nixpkgs/pull/337868
-- [x] `webcord-vencord`: @FlafyDev @NotAShelf https://github.com/NixOS/nixpkgs/pull/335876
-
-Related: #333907
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/335850
-base-commit: 1f9b3bbe176e386f6d91cf5574bc2492a1c6bbbc
+ pkgs/development/tools/electron/binary/generic.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+index d90183bd7bc4..6b0d3d12e5e3 100644
+--- a/pkgs/development/tools/electron/binary/generic.nix
++++ b/pkgs/development/tools/electron/binary/generic.nix
+@@ -42,7 +42,8 @@ let
+       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ]
+       ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    knownVulnerabilities = optional (versionOlder version "29.0.0") "Electron version ${version} is EOL";
++    # https://www.electronjs.org/docs/latest/tutorial/electron-timelines
++    knownVulnerabilities = optional (versionOlder version "30.0.0") "Electron version ${version} is EOL";
+   };
+ 
+   fetcher = vers: tag: hash: fetchurl {

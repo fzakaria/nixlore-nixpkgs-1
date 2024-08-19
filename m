@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jonhoo" <jonhoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build/launch failure: jcm-deepfilternet (easyeffects plugin)
-Date: Mon, 19 Aug 2024 08:26:11 +0000
-Message-ID: <335551.c2295971036@nixpkgs.nixlore.dev>
-In-Reply-To: <335551@nixpkgs.nixlore.dev>
-References: <335551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.20.0 -> 0.20.1
+Date: Mon, 19 Aug 2024 08:36:39 +0000
+Message-ID: <335192.c2295993964@nixpkgs.nixlore.dev>
+In-Reply-To: <335192@nixpkgs.nixlore.dev>
+References: <335192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335551#issuecomment-2295971036
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335192#issuecomment-2295993964
+X-GitHub-Login: jonhoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a different issue if easyeffects itself is failing to build (also thanks for tipping me off to the new release 😆)
+Worth pointing out that this mitigates https://github.com/NixOS/nixpkgs/issues/332957 for cargo-audit (which is also affected), as confirmed upstream in https://github.com/rustsec/rustsec/issues/1240.

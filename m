@@ -1,15 +1,18 @@
-From: "Kommynct" <Kommynct@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gtk3-classic
-Date: Mon, 19 Aug 2024 04:21:49 +0000
-Message-ID: <334803.c2295639646@nixpkgs.nixlore.dev>
-In-Reply-To: <334803@nixpkgs.nixlore.dev>
-References: <334803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: init at 0.2.0
+Date: Mon, 19 Aug 2024 05:40:29 +0000
+Message-ID: <334706.c2295710108@nixpkgs.nixlore.dev>
+In-Reply-To: <334706@nixpkgs.nixlore.dev>
+References: <334706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334803#issuecomment-2295639646
-X-GitHub-Login: Kommynct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334706#issuecomment-2295710108
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dunno, I can't really help you there, I haven't moved to nixos yet, I just requested the packages I was missing from arch before I moved unfortunately, sorry!
+Can we fix the ratatui stuff upstream so we don't need to include `Cargo.lock` for a [1 line diff](https://github.com/benjajaja/ratatui-image/commit/4d3f6eb2a454fa28e452e04a9b6c7579aef02939)?
+
+- https://github.com/josueBarretogit/manga-tui/issues/5
+- https://github.com/NixOS/nixpkgs/issues/327063

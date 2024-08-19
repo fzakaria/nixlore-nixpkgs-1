@@ -1,54 +1,35 @@
 From: "hakutaku" <qq20099@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fofax: init at 0.1.47
-Date: Mon, 19 Aug 2024 12:17:20 +0000
-Message-ID: <335799.patch.b40d0751728d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add hakutaku
+Date: Mon, 19 Aug 2024 12:17:21 +0000
+Message-ID: <335799.patch.89fd514901ba@nixpkgs.nixlore.dev>
 In-Reply-To: <335799@nixpkgs.nixlore.dev>
 References: <335799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335799/commits/b40d0751728dabbf389798e3e3e3e072f123afe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335799/commits/89fd514901bac97bf37120b1aaefcca9e64be61b
 X-GitHub-Login: 1235467
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/fofax/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/fo/fofax/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/fo/fofax/package.nix b/pkgs/by-name/fo/fofax/package.nix
-new file mode 100644
-index 000000000000..35136520e9c9
---- /dev/null
-+++ b/pkgs/by-name/fo/fofax/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "fofax";
-+  version = "0.1.47";
-+
-+  src = fetchFromGitHub {
-+    owner = "xiecat";
-+    repo = "fofax";
-+    rev = "v${version}";
-+    hash = "sha256-DNidfQjehWn+/aFhfEHr2l39UVvCSv+5jNZyOLWxTbc=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c3dcaeeb67ff..dda98a0a28e8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7950,6 +7950,12 @@
+     githubId = 1498782;
+     name = "Jesse Haber-Kucharsky";
+   };
++  hakutaku = {
++    email = "nix@hakutaku.org";
++    github = "1235467";
++    githubId = 30495555;
++    name = "Xin Xu";
 +  };
-+
-+  vendorHash = null;
-+
-+  modRoot = "cmd/fofax";
-+
-+  meta = {
-+    description = "Command line query tool based on fofa.info API";
-+    homepage = "https://github.com/xiecat/fofax";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ hakutaku ];
-+    mainProgram = "fofax";
-+  };
-+}
+   hamburger1984 = {
+     email = "hamburger1984@gmail.com";
+     github = "hamburger1984";

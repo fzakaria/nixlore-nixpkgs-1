@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kvendingoldo" <kvendingoldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samrewritten: fix `.desktop` file
-Date: Mon, 19 Aug 2024 23:32:09 +0000
-Message-ID: <335940.r2246706464@nixpkgs.nixlore.dev>
-In-Reply-To: <335940@nixpkgs.nixlore.dev>
-References: <335940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 3.0.0 -> 3.1.0
+Date: Mon, 19 Aug 2024 23:37:38 +0000
+Message-ID: <335725.r2246710359@nixpkgs.nixlore.dev>
+In-Reply-To: <335725@nixpkgs.nixlore.dev>
+References: <335725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335940#pullrequestreview-2246706464
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335725#pullrequestreview-2246710359
+X-GitHub-Login: kvendingoldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-pending requested change
+Reviewed-by: kvendingoldo <kvendingoldo@users.noreply.github.com>

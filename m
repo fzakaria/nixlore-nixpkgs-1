@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: apply patches for CVE-2022-48174, CVE-2023-42366, CVE-2023-42363, CVE-2023-42364 and CVE-2023-42365
-Date: Mon, 19 Aug 2024 07:59:39 +0000
-Message-ID: <334899.c2295912602@nixpkgs.nixlore.dev>
-In-Reply-To: <334899@nixpkgs.nixlore.dev>
-References: <334899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: init at 0.2.0
+Date: Mon, 19 Aug 2024 08:04:37 +0000
+Message-ID: <334706.c2295923678@nixpkgs.nixlore.dev>
+In-Reply-To: <334706@nixpkgs.nixlore.dev>
+References: <334706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334899#issuecomment-2295912602
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334706#issuecomment-2295923678
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afraid that this makes a test hang on x86_64-linux and consequently is blocking the `nixos-unstable` channel.  (I retried multiple times.)
+> Can we fix the ratatui stuff upstream so we don't need to include `Cargo.lock` for a [1 line diff](https://github.com/benjajaja/ratatui-image/commit/4d3f6eb2a454fa28e452e04a9b6c7579aef02939)?
 
-You can run it e.g. by
-```bash
-nix build -f. nixosTests.networking.scripted.dhcpSimple
-```
-Log: https://hydra.nixos.org/build/269972172/nixlog/3/tail
-
-Curiously, it [succeeded on aarch64-linux](https://hydra.nixos.org/build/269984582) on Hydra.
+I'm not sure if upstreaming that diff is even worth it. Because then we would be forcing lock ratui-image upstream to a singular version when they still support many.

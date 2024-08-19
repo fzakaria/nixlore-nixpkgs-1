@@ -1,12 +1,12 @@
 From: "Jan Christoph Ebersbach" <jceb@e-jc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Update pkgs/by-name/xa/xautocfg/package.nix
-Date: Mon, 19 Aug 2024 05:27:58 +0000
-Message-ID: <335733.patch.e11d1707907c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xauthcfg: add platforms
+Date: Mon, 19 Aug 2024 05:27:59 +0000
+Message-ID: <335733.patch.5aeb48131e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <335733@nixpkgs.nixlore.dev>
 References: <335733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335733/commits/e11d1707907c94cbeb6e4bbf91ce294671e1d4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335733/commits/5aeb48131e9af6e22786eb295e0b0017fe731f5d
 X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- pkgs/by-name/xa/xautocfg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xa/xautocfg/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/xa/xautocfg/package.nix b/pkgs/by-name/xa/xautocfg/package.nix
-index d2f67dd7202f..aa1d460ab939 100644
+index aa1d460ab939..3267374cb50b 100644
 --- a/pkgs/by-name/xa/xautocfg/package.nix
 +++ b/pkgs/by-name/xa/xautocfg/package.nix
-@@ -23,8 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   makeFlags = [
--    "PREFIX=$(out)"
--    "MANPREFIX=$(out)"
-+    "PREFIX=${placeholder "out"}"
-+    "MANPREFIX=${placeholder "out"}"
-   ];
- 
-   meta = {
+@@ -33,5 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ jceb ];
+     mainProgram = "xautocfg";
++    platforms = lib.platforms.linux;
+   };
+ })

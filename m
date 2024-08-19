@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
-Date: Mon, 19 Aug 2024 22:14:02 +0000
-Message-ID: <329938.c2297558598@nixpkgs.nixlore.dev>
-In-Reply-To: <329938@nixpkgs.nixlore.dev>
-References: <329938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtirpc: 1.3.4 -> 1.3.5
+Date: Mon, 19 Aug 2024 22:18:06 +0000
+Message-ID: <329738.c2297566700@nixpkgs.nixlore.dev>
+In-Reply-To: <329738@nixpkgs.nixlore.dev>
+References: <329738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#issuecomment-2297558598
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329738#issuecomment-2297566700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `"-Dtests=${lib.boolToString finalAttrs.finalPackage.doCheck}"` and seems to work. Prefer keeping the diff small here so no refactoring
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4432

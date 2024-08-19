@@ -1,25 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinxcontrib-jinjadomain: init at 0.5.1
-Date: Mon, 19 Aug 2024 14:40:16 +0000
-Message-ID: <335822.r2245739569@nixpkgs.nixlore.dev>
-In-Reply-To: <335822@nixpkgs.nixlore.dev>
-References: <335822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: 0.4.5 -> 0.5.1
+Date: Mon, 19 Aug 2024 14:40:22 +0000
+Message-ID: <335795.rc1721904819@nixpkgs.nixlore.dev>
+In-Reply-To: <335795.rc1721872552@nixpkgs.nixlore.dev>
+References: <335795@nixpkgs.nixlore.dev> <335795.rc1721872552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335822#pullrequestreview-2245739569
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335795#discussion_r1721904819
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building '/nix/store/g4yi2441jyqq4f0md55hlragwz38ikb1-source.drv'...
+> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+> @@ -22,12 +22,12 @@
+>  
+>  let
+>    pname = "treedome";
+> -  version = "0.4.5";
+> +  version = "0.5.1";
+>  
+>    src = fetchgit {
 
-trying https://github.com/offlinehacker/sphinxcontrib.jinjadomain/archive/refs/tags/v0.5.1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download source from any mirror
-```
+sure, could change it to fetchFromGitea

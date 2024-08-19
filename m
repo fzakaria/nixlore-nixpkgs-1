@@ -1,59 +1,50 @@
-From: "zubieta" <zubieta@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hatch 1.12.0
-Date: Mon, 19 Aug 2024 06:37:18 +0000
-Message-ID: <335561.c2295775239@nixpkgs.nixlore.dev>
-In-Reply-To: <335561@nixpkgs.nixlore.dev>
-References: <335561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python312Packages.flask-limiter: 3.7.0 -> 3.8.0
+Date: Mon, 19 Aug 2024 06:38:08 +0000
+Message-ID: <335747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335561#issuecomment-2295775239
-X-GitHub-Login: zubieta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335747
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either way, it looks like the same patch that was used in poetry solves the `ps not found` issue, but the tests are still failing due to other issues.
+## Description of changes
+Diff: https://github.com/alisaifee/flask-limiter/compare/refs/tags/3.7.0...3.8.0
 
-```patch
-diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
-index c3c760abafec..bbd4c5b5514a 100644
---- a/pkgs/by-name/ha/hatch/package.nix
-+++ b/pkgs/by-name/ha/hatch/package.nix
-@@ -5,6 +5,7 @@
- , cargo
- , git
- , uv
-+, darwin
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -50,7 +51,9 @@ python3.pkgs.buildPythonApplication rec {
-     pytest-mock
-     pytest-xdist
-     setuptools
--  ]);
-+  ]) ++ lib.optionals stdenv.isDarwin [
-+    darwin.ps
-+  ];
- 
-   preCheck = ''
-     export HOME=$(mktemp -d);
-```
+Changelog: https://github.com/alisaifee/flask-limiter/blob/3.8.0/HISTORY.rst
 
-```
-[user@system:~]$ nix-build
-...
-FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
-FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies_from_tool_config - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
-================= 61 failed, 1510 passed, 53 skipped in 28.31s =================
-error: builder for '/nix/store/w740m5sswgrlpzwmkmld8wha7nnb7kkj-hatch-1.12.0.drv' failed with exit code 1;
-```
+## Things done
 
-Several of them seem to happen either because the executable is set, and the subprocess calls do not match the way the tests are set up. For example:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-E       AssertionError: assert [call('pytest...2p32/bin/sh')] == [call('pytest..., shell=True)]
-E
-E         At index 0 diff: call('pytest tests', shell=True, executable='/nix/store/b34ianga4diikh0kymkpqwmvba0mmzf7-bash-5.2p32/bin/sh') != call('pytest tests', shell=True)
-E         Use -v to get more diff
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335747
+base-commit: c1ecf19b2a66a259116410fa07ba419b148e0cc2

@@ -1,38 +1,25 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.21.2 -> 2.21.3
-Date: Mon, 19 Aug 2024 10:57:50 +0000
-Message-ID: <335787.patch.dc9fccd6c731@nixpkgs.nixlore.dev>
-In-Reply-To: <335787@nixpkgs.nixlore.dev>
-References: <335787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
+Date: Mon, 19 Aug 2024 10:58:47 +0000
+Message-ID: <335751.c2296296264@nixpkgs.nixlore.dev>
+In-Reply-To: <335751@nixpkgs.nixlore.dev>
+References: <335751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335787/commits/dc9fccd6c7319179461ae4d97b923c0197480512
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#issuecomment-2296296264
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Editorconfig check is failing
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index ef846a9fb406..e3f8a04e97a4 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -47,13 +47,13 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.21.2";
-+  version = "2.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-wh8k/+2Wj5XhYvBD+s7IHLGi7v7gxn6rxLHlZTvw+Rk=";
-+    hash = "sha256-AnURAH5tSIwmbLtB7FjjrOODGxrXbMOIqVjIBwOU+lo=";
-   };
- 
-   outputs = [
+Not really sure what to do there as it's failing due to an icon file
+
+> Ofborg is also failing on insulator2
+
+As said in the original comment, this is due to the `time` crate and unrelated to this PR
+
+> because of newer rust version, I got an error when testing treedome. I can make a fix and a quick release, can the new release be in this PR?
+
+Once the update for treedome is merged into master, you can run `nixpkgs-review pr 335751 --package treedome` and it will automatically merge this PR locally and build treedome. I'll probably end up rebasing on master when I make more changes though, so

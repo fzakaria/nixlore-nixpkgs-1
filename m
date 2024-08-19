@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: clean, format and fix build
-Date: Mon, 19 Aug 2024 06:26:33 +0000
-Message-ID: <335539.c2295761179@nixpkgs.nixlore.dev>
-In-Reply-To: <335539@nixpkgs.nixlore.dev>
-References: <335539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] _86Box: darwin support, add maintainer, derivation cleanup (`with lib;` and RFC format)
+Date: Mon, 19 Aug 2024 06:41:34 +0000
+Message-ID: <335384.c2295780652@nixpkgs.nixlore.dev>
+In-Reply-To: <335384@nixpkgs.nixlore.dev>
+References: <335384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335539#issuecomment-2295761179
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335384#issuecomment-2295780652
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335539` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- hatch
-- hatch.dist
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1910

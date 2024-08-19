@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "biscotty666" <biscotty666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Mon, 19 Aug 2024 21:43:21 +0000
-Message-ID: <334715.c2297509442@nixpkgs.nixlore.dev>
-In-Reply-To: <334715@nixpkgs.nixlore.dev>
-References: <334715@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph 18.2.4 (via python3.11-cryptography 40.0.1)
+Date: Mon, 19 Aug 2024 21:46:00 +0000
+Message-ID: <334843.c2297513025@nixpkgs.nixlore.dev>
+In-Reply-To: <334843@nixpkgs.nixlore.dev>
+References: <334843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#issuecomment-2297509442
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334843#issuecomment-2297513025
+X-GitHub-Login: biscotty666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86 test failures due to comparing execution times with magic values. So these should be be disabled universally.
-```sh
-> FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_invoke - assert (1724100854.8413777 - 1724100854.6739) < 0.15
-> FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_astream - assert 0.1 < (1724100856.3672216 - 1724100856.3302705)
-```
+Same error today with 'github:nixos/nixpkgs/8a3354191c0d7144db9756a74755672387b702ba' (2024-08-18)'

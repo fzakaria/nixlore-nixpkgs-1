@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
-Date: Mon, 19 Aug 2024 19:29:48 +0000
-Message-ID: <333262.r2246305487@nixpkgs.nixlore.dev>
-In-Reply-To: <333262@nixpkgs.nixlore.dev>
-References: <333262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] testers.runCommand: init
+Date: Mon, 19 Aug 2024 19:29:54 +0000
+Message-ID: <333236.c2297291297@nixpkgs.nixlore.dev>
+In-Reply-To: <333236@nixpkgs.nixlore.dev>
+References: <333236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#pullrequestreview-2246305487
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333236#issuecomment-2297291297
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Hope you're feeling better now !
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Somewhat!  It's at least less horribly-hot now, and I'm starting to catch up on all the things which piled up over the summer.

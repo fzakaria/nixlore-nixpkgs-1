@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocs-git-revision-date-localized-plugin: 1.2.6 -> 1.2.7
-Date: Mon, 19 Aug 2024 20:56:37 +0000
-Message-ID: <335836.merged.1724100997@nixpkgs.nixlore.dev>
-In-Reply-To: <335836@nixpkgs.nixlore.dev>
-References: <335836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maskromtool: 2024-07-14 -> 2024-08-18
+Date: Mon, 19 Aug 2024 20:56:40 +0000
+Message-ID: <335714.r2246444850@nixpkgs.nixlore.dev>
+In-Reply-To: <335714@nixpkgs.nixlore.dev>
+References: <335714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335836
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335714#pullrequestreview-2246444850
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76e36a83c848006a855f216bd25bfb7c1523f15b.
+Approved.
+
+Reviewed-by: evanrichter <evanrichter@users.noreply.github.com>

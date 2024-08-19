@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.engrampa: 1.28.1 -> 1.28.2
-Date: Mon, 19 Aug 2024 19:50:58 +0000
-Message-ID: <335505.r2246341651@nixpkgs.nixlore.dev>
-In-Reply-To: <335505@nixpkgs.nixlore.dev>
-References: <335505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spade: enable build on darwin
+Date: Mon, 19 Aug 2024 20:05:17 +0000
+Message-ID: <335520.merged.1724097917@nixpkgs.nixlore.dev>
+In-Reply-To: <335520@nixpkgs.nixlore.dev>
+References: <335520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335505#pullrequestreview-2246341651
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335520
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Merged into master as a7d066ea4ba9cb7586d154740e86b97ee8218deb.

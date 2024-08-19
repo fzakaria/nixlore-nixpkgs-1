@@ -1,38 +1,21 @@
-From: "Ahsan Moin" <123082059+ahmoin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-gstreamer: 0.4.0 -> 0.4.1
-Date: Mon, 19 Aug 2024 20:11:35 +0000
-Message-ID: <335897.patch.bfc7cb8740c1@nixpkgs.nixlore.dev>
-In-Reply-To: <335897@nixpkgs.nixlore.dev>
-References: <335897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: re-enable a few tests that are fixed upstream
+Date: Mon, 19 Aug 2024 20:12:50 +0000
+Message-ID: <335817.c2297366271@nixpkgs.nixlore.dev>
+In-Reply-To: <335817@nixpkgs.nixlore.dev>
+References: <335817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335897/commits/bfc7cb8740c1c8f62417b9f1246600d45184c0b5
-X-GitHub-Login: ahmoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335817#issuecomment-2297366271
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed and getting notifications for everything in this pull request. Unfortunately, they cannot be automatically unsubscribed from the issue (removing review request does not unsubscribe), therefore development cannot continue in this pull request anymore.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix b/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix
-index d6341eba5342..64d8967c9769 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-gstreamer";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "fzwoch";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-C4yee7hzkSOjIeaacLaTGPzZ1qYdYtHK5a3m9gz2pPI=";
-+    hash = "sha256-23LyxN1Vgo19uA7rDdfZXcmfhG410RfMYGbofbhObBE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config meson ninja ];
+Please create a new pull request, link back to this one and ping the people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+
+In order to avoid this in the future, there are instructions for how to properly rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+
+Setting your pull request to draft prior to rebasing is strongly recommended. In draft status, you can preview the list of people that are about to be requested for review, which allows you to sidestep this issue. This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.

@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/pkgs: remove `with lib;`, part 2
-Date: Mon, 19 Aug 2024 22:36:50 +0000
-Message-ID: <335232.rc1722464897@nixpkgs.nixlore.dev>
-In-Reply-To: <335232.rc1722461825@nixpkgs.nixlore.dev>
-References: <335232@nixpkgs.nixlore.dev> <335232.rc1722461825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: 6.7.4 -> 6.7.6
+Date: Mon, 19 Aug 2024 22:47:55 +0000
+Message-ID: <335364.merged.1724107675@nixpkgs.nixlore.dev>
+In-Reply-To: <335364@nixpkgs.nixlore.dev>
+References: <335364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232#discussion_r1722464897
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335364
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-> @@ -371,21 +371,21 @@ effectiveStdenv.mkDerivation {
-> [...]
-> -    cuda_cccl # <thrust/*>
-> -    libnpp # npp.h
-> -    nvidia-optical-flow-sdk
-> +  ] ++ lib.optionals enableCuda [
-> +    cudaPackages.cuda_cudart
-> +    cudaPackages.cuda_cccl # <thrust/*>
-> +    cudaPackages.libnpp # npp.h
-> +    cudaPackages.nvidia-optical-flow-sdk
-
-A good example of the pitfalls of `with`!
+Merged into master as 7d0a154e69410b51c941a33a4c8c90ad5e0c5ba0.

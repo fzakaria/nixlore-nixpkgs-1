@@ -1,27 +1,44 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
-Date: Mon, 19 Aug 2024 19:04:57 +0000
-Message-ID: <335666.rc1722229498@nixpkgs.nixlore.dev>
-In-Reply-To: <335666.rc1721509710@nixpkgs.nixlore.dev>
-References: <335666@nixpkgs.nixlore.dev> <335666.rc1721509710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] owocr: init at 1.7.5-unstable-2024-06-26; python312Packages.{azure-ai-vision-imageanalysis,pyperclipfix,ewmhlib,pymonctl,winbox,winct}: init
+Date: Mon, 19 Aug 2024 19:06:54 +0000
+Message-ID: <335869.c2297251355@nixpkgs.nixlore.dev>
+In-Reply-To: <335869@nixpkgs.nixlore.dev>
+References: <335869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#discussion_r1722229498
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335869#issuecomment-2297251355
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bm/bmake/setup-hook.sh b/pkgs/by-name/bm/bmake/setup-hook.sh
-> @@ -42,11 +41,9 @@ bmakeCheckPhase() {
-> [...]
->              ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
->              SHELL="$SHELL"
-> -            # Old bash empty array hack
-> -            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
-> -            ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
-> -            ${checkTarget}
->          )
-> +        : "${checkFlags:=VERBOSE=y}"
+Result of `nixpkgs-review pr 335869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I prefer the explicit helper.
+  26 packages built:
+
+- owocr
+- owocr.dist
+- python311Packages.azure-ai-vision-imageanalysis
+- python311Packages.azure-ai-vision-imageanalysis.dist
+- python311Packages.ewmhlib
+- python311Packages.ewmhlib.dist
+- python311Packages.pymonctl
+- python311Packages.pymonctl.dist
+- python311Packages.pyperclipfix
+- python311Packages.pyperclipfix.dist
+- python311Packages.pywinbox
+- python311Packages.pywinbox.dist
+- python311Packages.pywinctl
+- python311Packages.pywinctl.dist
+- python312Packages.azure-ai-vision-imageanalysis
+- python312Packages.azure-ai-vision-imageanalysis.dist
+- python312Packages.ewmhlib
+- python312Packages.ewmhlib.dist
+- python312Packages.pymonctl
+- python312Packages.pymonctl.dist
+- python312Packages.pyperclipfix
+- python312Packages.pyperclipfix.dist
+- python312Packages.pywinbox
+- python312Packages.pywinbox.dist
+- python312Packages.pywinctl
+- python312Packages.pywinctl.dist

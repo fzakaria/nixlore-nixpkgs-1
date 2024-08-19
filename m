@@ -1,43 +1,24 @@
-From: "hellodword" <46193371+hellodword@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.9.3 -> 1.9.4
-Date: Mon, 19 Aug 2024 04:34:21 +0000
-Message-ID: <335729.patch.25a8ee78fe0a@nixpkgs.nixlore.dev>
-In-Reply-To: <335729@nixpkgs.nixlore.dev>
-References: <335729@nixpkgs.nixlore.dev>
+Subject: Re: GDM provides a fingerprint login even if it's disabled via security.pam.services.login.fprintAuth
+Date: Mon, 19 Aug 2024 04:46:23 +0000
+Message-ID: <335681.c2295660092@nixpkgs.nixlore.dev>
+In-Reply-To: <335681@nixpkgs.nixlore.dev>
+References: <335681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335729/commits/25a8ee78fe0a9b2cb8919ec62f83abf242147de8
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335681#issuecomment-2295660092
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SagerNet/sing-box/compare/v1.9.3...v1.9.4
----
- pkgs/tools/networking/sing-box/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`config.security.pam.services.login.fprintAuth` does not control whether GDM fingerprint login enabled for GDM. 
+https://github.com/NixOS/nixpkgs/blob/67c501fcd095bbbc08372ec23d7b61c13b3d86c8/nixos/modules/services/x11/display-managers/gdm.nix#L330
 
-diff --git a/pkgs/tools/networking/sing-box/default.nix b/pkgs/tools/networking/sing-box/default.nix
-index 339219cd8ef1..d654b75e4990 100644
---- a/pkgs/tools/networking/sing-box/default.nix
-+++ b/pkgs/tools/networking/sing-box/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "sing-box";
--  version = "1.9.3";
-+  version = "1.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5T3Z5tayiKLeyP92Sgmxe3+QQW1QFIw3f+SF9qlr6bI=";
-+    hash = "sha256-+BQWmb09kCAjJioutD9xOWxQoZtBrTJFp0yAun/nDCc=";
-   };
- 
--  vendorHash = "sha256-UVFswS51OlYf01UJT7kqeCvmh3kGsiKet7tH/2AOkjc=";
-+  vendorHash = "sha256-LCA59LijHLpM1bo4/yuFGrnk0g9DSXEZwmBUspGylV8=";
- 
-   tags = [
-     "with_quic"
+In fact is already disabled as it would cause issues for fingerprint login, GDM implements it differently.
+
+I believe you can disable it by setting the `gdm-fingerprint` pam config to a empty string.
+
+```nix
+security.pam.services.gdm-fingerprint.text = lib.mkForce "";
+```

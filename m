@@ -1,57 +1,49 @@
-From: "Andrey Donets" <donets.andre@gmail.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera-proxy: init at 1.4.2
-Date: Mon, 19 Aug 2024 13:48:40 +0000
-Message-ID: <335819.patch.4e6da5fd35a5@nixpkgs.nixlore.dev>
-In-Reply-To: <335819@nixpkgs.nixlore.dev>
-References: <335819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Mon, 19 Aug 2024 13:48:56 +0000
+Message-ID: <335820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335819/commits/4e6da5fd35a5e63dccab372c44335f35a8dd78c6
-X-GitHub-Login: Ligthiago
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335820
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opera-proxy/package.nix | 32 +++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/op/opera-proxy/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/op/opera-proxy/package.nix b/pkgs/by-name/op/opera-proxy/package.nix
-new file mode 100644
-index 000000000000..4026f12ca9ac
---- /dev/null
-+++ b/pkgs/by-name/op/opera-proxy/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "opera-proxy";
-+  version = "1.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "Snawoot";
-+    repo = "opera-proxy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-vQlf5wDmREhASZ0wn9LmJkHH9De86gRoyxQ3uvZ+Huo=";
-+  };
-+
-+  vendorHash = "sha256-b2rhXChEpMkC9L+12K1NmbAOoSLJH95t8p0mI22zHxw=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "Standalone client for proxies of Opera VPN";
-+    homepage = "https://github.com/Snawoot/opera-proxy";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Ligthiago ];
-+    mainProgram = "opera-proxy";
-+  };
-+}
+auto update
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335820
+base-commit: b0113fefd67af0b6c987b38abfe34c2696d727b1

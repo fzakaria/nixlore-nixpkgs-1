@@ -1,31 +1,20 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eintopf: fix frontend build
-Date: Mon, 19 Aug 2024 21:47:12 +0000
-Message-ID: <335926.patch.6d206633f6dd@nixpkgs.nixlore.dev>
-In-Reply-To: <335926@nixpkgs.nixlore.dev>
-References: <335926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] powerpipe: 0.4.1 -> 0.4.2
+Date: Mon, 19 Aug 2024 21:52:29 +0000
+Message-ID: <335927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335926/commits/6d206633f6dd631b57935aec3b0f553fd975163a
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335927
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eintopf/frontend.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #335572.
 
-diff --git a/pkgs/by-name/ei/eintopf/frontend.nix b/pkgs/by-name/ei/eintopf/frontend.nix
-index f16198b30484..80cb19001f5b 100644
---- a/pkgs/by-name/ei/eintopf/frontend.nix
-+++ b/pkgs/by-name/ei/eintopf/frontend.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   sourceRoot = "${finalAttrs.src.name}/backstage";
- 
-   offlineCache = fetchYarnDeps {
--    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    yarnLock = "${finalAttrs.src}/backstage/yarn.lock";
-     hash = "sha256-Z/Pkk/qCWwr99g11DjEgnisPfxOhfD8+OCn6otxJtfI=";
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335927
+base-commit: f1bad50880bae73ff2d82fafc22010b4fc097a9c

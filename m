@@ -1,35 +1,19 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gitbutler_0.12.16_=E2=86=92_0.12.20?=
-Date: Mon, 19 Aug 2024 18:22:54 +0000
-Message-ID: <335875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widelands: darwin support
+Date: Mon, 19 Aug 2024 18:23:00 +0000
+Message-ID: <335858.r2246190406@nixpkgs.nixlore.dev>
+In-Reply-To: <335858@nixpkgs.nixlore.dev>
+References: <335858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335875
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335858#pullrequestreview-2246190406
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gitbutler
-- Latest released version: 0.12.20
+Approved.
 
-- Current version on the unstable channel:0.12.16
-- Current version on the stable/release channel: none
+LGTM!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-@getchoo
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335875
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

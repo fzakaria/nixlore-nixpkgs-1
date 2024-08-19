@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walker: 0.6.7 -> 0.7.6
-Date: Mon, 19 Aug 2024 02:26:27 +0000
-Message-ID: <333958.merged.1724034387@nixpkgs.nixlore.dev>
-In-Reply-To: <333958@nixpkgs.nixlore.dev>
-References: <333958@nixpkgs.nixlore.dev>
+Subject: Re: stdenv.isNixos
+Date: Mon, 19 Aug 2024 07:51:39 +0000
+Message-ID: <333977.c2295895710@nixpkgs.nixlore.dev>
+In-Reply-To: <333977@nixpkgs.nixlore.dev>
+References: <333977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333958
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333977#issuecomment-2295895710
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 594e210da2c0faa26e2022071880d9f110002bfe.
+@RAVENz46, would adding `stdenv.isNixOS` cause derivations (using stdenv) to differ between NixOS and non-NixOS?
+
+If so, that would require separate builds (NixOS and non-NixOS) of everything on every supported architecture (for Linux)

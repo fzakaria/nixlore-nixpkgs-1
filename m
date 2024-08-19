@@ -1,15 +1,15 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.cupy
-Date: Sat, 17 Aug 2024 19:29:30 +0000
-Message-ID: <324351.c2294953722@nixpkgs.nixlore.dev>
-In-Reply-To: <324351@nixpkgs.nixlore.dev>
-References: <324351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.29.6 -> 3.30.0
+Date: Mon, 19 Aug 2024 03:51:33 +0000
+Message-ID: <324106.c2295615211@nixpkgs.nixlore.dev>
+In-Reply-To: <324106@nixpkgs.nixlore.dev>
+References: <324106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324351#issuecomment-2294953722
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324106#issuecomment-2295615211
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to be an issue anymore on b4bc024641b3c877bd0ab7b45c34099da8279d53 for `python310Packages.cupy`, `python311Packages.cupy`, or `python312Packages.cupy`.
+@ofborg build cmake

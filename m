@@ -1,61 +1,63 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Mon, 19 Aug 2024 20:41:21 +0000
-Message-ID: <334715.c2297415735@nixpkgs.nixlore.dev>
-In-Reply-To: <334715@nixpkgs.nixlore.dev>
-References: <334715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reSnap: init at 2.5.2
+Date: Mon, 19 Aug 2024 20:45:06 +0000
+Message-ID: <334700.rc1722329458@nixpkgs.nixlore.dev>
+In-Reply-To: <334700.patch.e2039ee404e8@nixpkgs.nixlore.dev>
+References: <334700@nixpkgs.nixlore.dev> <334700.patch.e2039ee404e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#issuecomment-2297415735
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334700#discussion_r1722329458
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Darwin failure happens when testing the Postgres checkpointer:
+> diff --git a/pkgs/by-name/re/resnap/package.nix b/pkgs/by-name/re/resnap/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  pkgs,
+> +  fetchFromGitHub,
+> +  writeShellApplication,
+> +}:
+> +writeShellApplication {
 
-```sh
-Running phase: pytestCheckPhase
-@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
-install: skipping file '/dev/fd/63', as it was replaced while being copied
-Executing pytestCheckPhase
-initializing postgresql
-The files belonging to this database system will be owned by user "_nixbld2".
-This user must also own the server process.
+Since we're using `writeShellApplication`, we don't have a `version` or `src` attributes, but they're pretty useful to have, so we can do something like this:
 
-The database cluster will be initialized with locale "en_US.UTF-8".
-The default database encoding has accordingly been set to "UTF8".
-The default text search configuration will be set to "english".
+```suggestion
+let
+  name = "reSnap";
+  version = "2.5.2";
 
-Data page checksums are disabled.
+  src = fetchFromGitHub {
+    owner = "cloudsftp";
+    repo = "reSnap";
+    rev = "v${version}";
+    hash = "sha256-P+q5NMGtXE2XCcGGHZJGw8RoOqJSHSv7oyMLkn/ltfY=";
+  };
+in
+writeShellApplication {
+  inherit name;
 
-creating directory /private/tmp/nix-build-python3.12-langgraph-checkpoint-postgres-1.0.3.drv-0/postgresql ... ok
-creating subdirectories ... ok
-selecting dynamic shared memory implementation ... posix
-selecting default max_connections ... 100
-selecting default shared_buffers ... 128MB
-selecting default time zone ... UTC
-creating configuration files ... ok
-running bootstrap script ... ok
-performing post-bootstrap initialization ... ok
-syncing data to disk ... ok
+  runtimeInputs = [
+    feh
+    ffmpeg
+    imagemagick_light
+    lz4
+  ];
 
-initdb: warning: enabling "trust" authentication for local connections
-initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+  text = "${src}/reSnap.sh";
 
-Success. You can now start the database server using:
-
-    pg_ctl -D /private/tmp/nix-build-python3.12-langgraph-checkpoint-postgres-1.0.3.drv-0/postgresql -l logfile start
-
-starting postgresql
-waiting for server to start....2024-08-19 20:36:48.750 UTC [56994] LOG:  starting PostgreSQL 16.4 on aarch64-apple-darwin23.6.0, compiled by clang version 1
-6.0.6, 64-bit
-2024-08-19 20:36:48.750 UTC [56994] LOG:  Unix-domain socket path "/private/tmp/nix-build-python3.12-langgraph-checkpoint-postgres-1.0.3.drv-0/run/postgresq
-l/.s.PGSQL.5432" is too long (maximum 103 bytes)
-2024-08-19 20:36:48.750 UTC [56994] WARNING:  could not create Unix-domain socket in directory "/private/tmp/nix-build-python3.12-langgraph-checkpoint-postg
-res-1.0.3.drv-0/run/postgresql"
-2024-08-19 20:36:48.750 UTC [56994] FATAL:  could not create any Unix-domain sockets
-2024-08-19 20:36:48.750 UTC [56994] LOG:  database system is shut down
- stopped waiting
-pg_ctl: could not start server
+  meta = {
+    description = " Take screnshots of your reMarkable tablet over SSH";
+    homepage = "https://github.com/cloudsftp/reSnap";
+    license = with lib.licenses; [ mit ];
+    maintainers = with lib.maintainers; [ _404wolf ];
+    mainProgram = "reSnap";
+  };
+}
 ```
+
+Also, the latest git revision seems to be the same as the latest tagged release (2.5.2), so we should use that, instead. 
+
+Can you update the commit message and the PR title to reflect this?

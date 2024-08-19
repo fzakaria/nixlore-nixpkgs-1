@@ -1,98 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aquamarine: 0.3.1 -> 0.3.3
-Date: Mon, 19 Aug 2024 22:04:26 +0000
-Message-ID: <335930.patch.25327c029e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <335930@nixpkgs.nixlore.dev>
-References: <335930@nixpkgs.nixlore.dev>
+Subject: simplify neovim plugin addition
+Date: Mon, 19 Aug 2024 22:13:41 +0000
+Message-ID: <335931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335930/commits/25327c029e7dcf433f0386d5ab9728bed53ce484
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335931
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix changelog link
----
- ...nd.xml-is-in-wayland-scanner-pkgdata.patch | 37 -------------------
- pkgs/by-name/aq/aquamarine/package.nix        |  9 ++---
- 2 files changed, 3 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/by-name/aq/aquamarine/CMakeLists-wayland.xml-is-in-wayland-scanner-pkgdata.patch
+## Issue description
+The way to package neovim plugins (ie, lua-based) is a bit obscure, and this for historical reasons. 
 
-diff --git a/pkgs/by-name/aq/aquamarine/CMakeLists-wayland.xml-is-in-wayland-scanner-pkgdata.patch b/pkgs/by-name/aq/aquamarine/CMakeLists-wayland.xml-is-in-wayland-scanner-pkgdata.patch
-deleted file mode 100644
-index dbce9fe936f1..000000000000
---- a/pkgs/by-name/aq/aquamarine/CMakeLists-wayland.xml-is-in-wayland-scanner-pkgdata.patch
-+++ /dev/null
-@@ -1,37 +0,0 @@
--From 735130758ee6fca74115ca4ec89c6d0dd26777eb Mon Sep 17 00:00:00 2001
--From: Florian Klink <flokli@flokli.de>
--Date: Mon, 19 Aug 2024 14:17:37 +0300
--Subject: [PATCH] CMakeLists: wayland.xml is in wayland-scanner pkgdatadir
--
--See https://gitlab.freedesktop.org/wayland/wayland/-/blob/6c4a695045155583a99f3fbce7bb745f79c2e726/meson.build#L129-136
-----
-- CMakeLists.txt | 6 +++---
-- 1 file changed, 3 insertions(+), 3 deletions(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index fc4db31..a61e375 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -71,8 +71,8 @@ endif()
-- # Protocols
-- pkg_get_variable(WAYLAND_PROTOCOLS_DIR wayland-protocols pkgdatadir)
-- message(STATUS "Found wayland-protocols at ${WAYLAND_PROTOCOLS_DIR}")
---pkg_get_variable(WAYLAND_CLIENT_DIR wayland-client pkgdatadir)
---message(STATUS "Found wayland-client at ${WAYLAND_CLIENT_DIR}")
--+pkg_get_variable(WAYLAND_SCANNER_PKGDATA_DIR wayland-scanner pkgdatadir)
--+message(STATUS "Found wayland-scanner pkgdatadir at ${WAYLAND_SCANNER_PKGDATA_DIR}")
-- 
-- function(protocolNew protoPath protoName external)
--   if(external)
--@@ -94,7 +94,7 @@ function(protocolWayland)
--     OUTPUT ${CMAKE_SOURCE_DIR}/protocols/wayland.cpp
--            ${CMAKE_SOURCE_DIR}/protocols/wayland.hpp
--     COMMAND hyprwayland-scanner --wayland-enums --client
---            ${WAYLAND_CLIENT_DIR}/wayland.xml ${CMAKE_SOURCE_DIR}/protocols/
--+            ${WAYLAND_SCANNER_PKGDATA_DIR}/wayland.xml ${CMAKE_SOURCE_DIR}/protocols/
--     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
--   target_sources(aquamarine PRIVATE protocols/wayland.cpp protocols/wayland.hpp)
-- endfunction()
---- 
--2.45.2
--
-diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
-index 6c8290f4d721..0bc91bde511b 100644
---- a/pkgs/by-name/aq/aquamarine/package.nix
-+++ b/pkgs/by-name/aq/aquamarine/package.nix
-@@ -23,18 +23,15 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aquamarine";
--  version = "0.3.1";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "aquamarine";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1RYuBS/CQhtyIeXrLDvGWJhuVG1kiQMG+aYaBkoGnEU=";
-+    hash = "sha256-zushuLkBblDZGVo2qbiMTJ51LSkqYJpje/R2dvfec1U=";
-   };
- 
--  # https://github.com/hyprwm/aquamarine/pull/55
--  patches = [ ./CMakeLists-wayland.xml-is-in-wayland-scanner-pkgdata.patch ];
--
-   nativeBuildInputs = [
-     cmake
-     hyprwayland-scanner
-@@ -70,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    changelog = "https://github.com/hyprwm/aquamarine/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/hyprwm/aquamarine/releases/tag/v${finalAttrs.version}";
-     description = "A very light linux rendering backend library";
-     homepage = "https://github.com/hyprwm/aquamarine";
-     license = lib.licenses.bsd3;
+
+=== some history ===
+Neovim plugins are packaged with the `buildNeovimPlugin` function while vim plugins are packaged with `buildVimPlugin`.
+`buildVimPlugin` is simple: unpack folder + generate doc. 
+`buildNeovimPlugin` is more complex. `buildNeovimPlugin` takes a lua package (by name currently), and reinstalls it via luarocks with a different luarocks config that does a "flat" install (by default luarocks install files in different  lib/ and share/ subfolders. As neovim reads from the plugin folder in runtimepath, a "flat" install installs everything in a single folder).
+
+When I introduced neovim plugins as derivatives of lua packages (with the goal of automatic dependencies), many things were brittle in the lua ecosystem (broken updater, bugs in LUA_PATH generation etc) and uploading rockspecs to luarocks.org was a lot of work. So I designed it such that one quickly revert/switch back the lua-based plugins to the traditional vim infrastructure.
+=== end ===
+
+The lua-based infrastructure is now robust thanks mostly to the rocks.nvim team so this complexity is unnecessary (and Lazy.nvim and rocks.nvim can now install plugins from luarocks !).
+Now is a good time for a cleanup and make it easier to contribute.
+
+Right now to add a neovim plugin, you must:
+1. add it as a lua plugin
+2. run the lua updater
+3. add it as a vim plugin && run the vim 
+or 3bis. add a `buildNeovimPlugin` call to pkgs/applications/editors/vim/plugins/overrides.nix
+
+3/ is redundant with 2. 3bis doesn't look that complex `haskell-tools-nvim = neovimUtils.buildNeovimPlugin { luaAttr = "haskell-tools-nvim"; };` but it isn't very discoverable ( a bunch of `buildNeovimPlugin` calls scattered in `overrides.nix`).
+The `vimPlugins` is a composition of overlays so we could add an overlay generated from a list of neovim plugin ( 
+pkgs/applications/editors/vim/plugins/neovim-plugin-names ) ? but then how to reconcile it with `maintainers/scripts/luarocks-packages.csv`, we would have 2 source of truths.
+We could have the luarocks updater spit the pkgs/applications/editors/vim/plugins/neovim-plugin-names. The updater would process neovim luarocks packages differently from other luarocks packages.
+We could encode the fact that the package is a neovim plugin either into maintainers/scripts/luarocks-packages.csv or have `luarocks(2nix)` tell us (if the rockspec contains a "neovim" label for instance). 
+
+Sorry for the wall of text, I dont have any proposition I am satisfied with so looking forward for ideas.
+
+cc @GaetanLepage @mrcjkb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335931

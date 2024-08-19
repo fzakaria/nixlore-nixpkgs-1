@@ -1,13 +1,13 @@
-From: "gregorburger" <gregorburger@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide/pkgs: remove `with lib;`, part 2
-Date: Mon, 19 Aug 2024 22:33:53 +0000
-Message-ID: <335232.rc1722461825@nixpkgs.nixlore.dev>
-In-Reply-To: <335232.patch.e949a91d0255@nixpkgs.nixlore.dev>
-References: <335232@nixpkgs.nixlore.dev> <335232.patch.e949a91d0255@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 22:35:16 +0000
+Message-ID: <335232.rc1722463295@nixpkgs.nixlore.dev>
+In-Reply-To: <335232.rc1722461825@nixpkgs.nixlore.dev>
+References: <335232@nixpkgs.nixlore.dev> <335232.rc1722461825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232#discussion_r1722461825
-X-GitHub-Login: gregorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232#discussion_r1722463295
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cudaPackages.libnpp # npp.h
 > +    cudaPackages.nvidia-optical-flow-sdk
 
-@philiptaron nvidia-optical-flow-sdk is not contained in cudaPackages, this breaks opencv builds with cuda enabled.
+Yes, I messed this up. Fixed in https://github.com/NixOS/nixpkgs/pull/335880.

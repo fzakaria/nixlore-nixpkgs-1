@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Mon, 19 Aug 2024 21:55:42 +0000
-Message-ID: <334715.r2246531149@nixpkgs.nixlore.dev>
-In-Reply-To: <334715@nixpkgs.nixlore.dev>
-References: <334715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: init at 0.2.0
+Date: Mon, 19 Aug 2024 22:54:54 +0000
+Message-ID: <334706.c2297653601@nixpkgs.nixlore.dev>
+In-Reply-To: <334706@nixpkgs.nixlore.dev>
+References: <334706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#pullrequestreview-2246531149
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334706#issuecomment-2297653601
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Sorry I meant fixing the problem causing the version to be held back. There should be multiple ways to solve this without a big `Cargo.lock` but I'm not sure how big the time commitment would be.
 
-Added the test failure from x86 as a suggestion
+In the meantime I've asked upstream for their opinion here: https://github.com/josueBarretogit/manga-tui/issues/5#issuecomment-2297648037

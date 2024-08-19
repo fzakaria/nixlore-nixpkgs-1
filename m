@@ -1,47 +1,45 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeal: fix build against Qt 6.7.2
-Date: Mon, 19 Aug 2024 08:40:41 +0000
-Message-ID: <335763.patch.66c27851b83f@nixpkgs.nixlore.dev>
-In-Reply-To: <335763@nixpkgs.nixlore.dev>
-References: <335763@nixpkgs.nixlore.dev>
+Subject: NixOS does not boot with systemd 256 and linux 5.4
+Date: Mon, 19 Aug 2024 08:40:58 +0000
+Message-ID: <335764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335763/commits/66c27851b83f1bfa553f003324722d0ede0b8127
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335764
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/data/documentation/zeal/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This issue is mostly for information purposes.
 
-diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
-index 6cd429071acb..856f9ad58ca4 100644
---- a/pkgs/data/documentation/zeal/default.nix
-+++ b/pkgs/data/documentation/zeal/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , cmake
- , extra-cmake-modules
-+, fetchpatch2
- , pkg-config
- , qtbase
- , qtimageformats
-@@ -30,6 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-918hWy5be5mHINLbFJPiE29wlL1kRUD4MS3AjML/6fs=";
-   };
- 
-+  patches = [
-+    # https://github.com/zealdocs/zeal/pull/1644
-+    (fetchpatch2 {
-+      name = "fix-qtconcurrent-component.patch";
-+      url = "https://github.com/zealdocs/zeal/commit/c432a0ac22b59ed44bdcec8819c030d993177883.patch";
-+      hash = "sha256-DW7rBRMnXm7r+jps1/3RTXA1PpwEUCprW9qrHMRii84=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     extra-cmake-modules
+On `nixos-unstable` after systemd update to 256 (`2024-07-28`) changing `boot.kernelPackages` to any variation using linux 5.4 will result in not being able to boot into your system after reboot.
+Similarly updating `nixos-unstable` past systemd 256 update while using linux 5.4 (that may have some problems even before rebooting).
+
+All systemd units during stage 2 would not start with error - "Argument list too long":
+```text
+[    3.253550] systemd[1]: systemd-modules-load.service: Failed to spawn executor: Argument list too long
+[    3.255119] systemd[1]: systemd-modules-load.service: Failed to spawn 'start' task: Argument list too long
+[    3.256749] systemd[1]: systemd-modules-load.service: Failed with result 'resources'.
+```
+
+Upstream systemd issue:
+https://github.com/systemd/systemd/issues/33613
+Unmerged PR that may have a potential fix:
+https://github.com/systemd/systemd/pull/34005
+
+---
+
+Ways to resolve it, in case you are affected and cannot boot:
+- Reboot again and on bootloader menu choose previous generation, boot with it and change `boot.kernelPackages` back to version other than linux 5.4.
+- If booting with previous generation does not work, boot with nixos installation iso and change `boot.kernelPackages` that way.
+
+If you need to use older kernel - any version other than 5.4 should not be affected: 4.19, 5.10, etc.
+If you need to use linux 5.4 specifically, the easiest way to do it would be to switch to `nixos-24.05` instead of `nixos-unstable` (as `nixos-24.05` still uses systemd 255).
+
+NixOS tests on hydra indicating the problem:
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.kernel-generic.linux_5_4.x86_64-linux
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.kernel-generic.linux_rt_5_4.x86_64-linux
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.kernel-generic.linux_5_4_hardened.x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335764

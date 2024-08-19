@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-subprocess: 1.5.0 -> 1.5.2
-Date: Mon, 19 Aug 2024 20:07:53 +0000
-Message-ID: <332720.merged.1724098073@nixpkgs.nixlore.dev>
-In-Reply-To: <332720@nixpkgs.nixlore.dev>
-References: <332720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailsy: init at 5.0.0
+Date: Mon, 19 Aug 2024 20:19:15 +0000
+Message-ID: <332859.rc1722304258@nixpkgs.nixlore.dev>
+In-Reply-To: <332859.patch.53798727067f@nixpkgs.nixlore.dev>
+References: <332859@nixpkgs.nixlore.dev> <332859.patch.53798727067f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332720
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332859#discussion_r1722304258
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a315e572e3c358f19c3a421f8da4c18fdcdede0.
+> diff --git a/pkgs/by-name/ma/mailsy/package.nix b/pkgs/by-name/ma/mailsy/package.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, buildNpmPackage, fetchFromGitHub, }:
+
+I think you used the wrong formatter. The nixfmt you should use is [nixfmt-rfc-style](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=nixfmt-rfc-style)
+
+```suggestion
+{
+  lib,
+  buildNpmPackage,
+  fetchFromGitHub,
+}:
+```

@@ -1,19 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beetsPackages.alternatives: 0.11.1 -> 0.13.0
-Date: Mon, 19 Aug 2024 06:58:35 +0000
-Message-ID: <328811.r2244748511@nixpkgs.nixlore.dev>
-In-Reply-To: <328811@nixpkgs.nixlore.dev>
-References: <328811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5_4: 5.4.6 -> 5.4.7
+Date: Mon, 19 Aug 2024 22:18:04 +0000
+Message-ID: <328839.c2297566638@nixpkgs.nixlore.dev>
+In-Reply-To: <328839@nixpkgs.nixlore.dev>
+References: <328839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328811#pullrequestreview-2244748511
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328839#issuecomment-2297566638
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can't test functionality right now, but beets doesn't complain with the plugin enabled.
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4432

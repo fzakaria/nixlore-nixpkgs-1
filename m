@@ -1,27 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libndctl: 71.1 -> 79
-Date: Mon, 19 Aug 2024 07:03:07 +0000
-Message-ID: <322392.rc1721301738@nixpkgs.nixlore.dev>
-In-Reply-To: <322392.rc1720009882@nixpkgs.nixlore.dev>
-References: <322392@nixpkgs.nixlore.dev> <322392.rc1720009882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiofiles: 23.2.1 -> 24.1.0
+Date: Mon, 19 Aug 2024 09:21:11 +0000
+Message-ID: <322279.rc1721474973@nixpkgs.nixlore.dev>
+In-Reply-To: <322279.patch.d4e720fcd671@nixpkgs.nixlore.dev>
+References: <322279@nixpkgs.nixlore.dev> <322279.patch.d4e720fcd671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322392#discussion_r1721301738
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322279#discussion_r1721474973
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
-> @@ -1,43 +1,65 @@
-> [...]
+> diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
+> @@ -20,7 +20,7 @@ buildPythonPackage rec {
+>      owner = "Tinche";
+>      repo = pname;
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-EbRQD/AoTMWAlPOMWmD0UdFjRyjt5MUBkJtcydUCdHM=";
+> +    hash = "sha256-uDKDMSNbMIlAaifpEBh1+q2bdZNUia8pPb30IOIgOAE=";
+>    };
 >  
->    patchPhase = ''
->      patchShebangs test
->  
->      substituteInPlace git-version --replace /bin/bash ${stdenv.shell}
->      substituteInPlace git-version-gen --replace /bin/sh ${stdenv.shell}
-> -
-> -    echo "m4_define([GIT_VERSION], [${version}])" > version.m4;
+>    nativeBuildInputs = [ hatchling ];
 
-Thanks. If the output is the same then it's alright. I'll leave the decision to keep or remove it up to you.
+```suggestion
+  build-system = [ hatchling ];
+```

@@ -1,17 +1,15 @@
-From: "biscotty666" <biscotty666@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quickemu
-Date: Mon, 19 Aug 2024 21:43:26 +0000
-Message-ID: <335394.c2297509593@nixpkgs.nixlore.dev>
-In-Reply-To: <335394@nixpkgs.nixlore.dev>
-References: <335394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
+Date: Mon, 19 Aug 2024 21:52:46 +0000
+Message-ID: <335464.c2297522499@nixpkgs.nixlore.dev>
+In-Reply-To: <335464@nixpkgs.nixlore.dev>
+References: <335464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335394#issuecomment-2297509593
-X-GitHub-Login: biscotty666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464#issuecomment-2297522499
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same error with 'github:nixos/nixpkgs/8a3354191c0d7144db9756a74755672387b702ba' (2024-08-18)'
-
-EDIT: posted this to the thread referenced above, so I guess just fyi.
+Would you mind just squashing these commits all into a single commit? Some of them (for example changing the version field from `yosys-0.44` to `0.44`) aren't particularly meaningful on their own and can all just go into one, as I typically rebase it onto master anyway. LGTM otherwise, thanks

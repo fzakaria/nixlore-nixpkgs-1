@@ -1,59 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.scalene
-Date: Mon, 19 Aug 2024 18:53:41 +0000
-Message-ID: <335882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] threema-desktop: fix build
+Date: Mon, 19 Aug 2024 18:57:58 +0000
+Message-ID: <335883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335882
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335883
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/329108
+cc @eyJhb
 
-Steps to reproduce the behavior:
-1. build *python312Packages.scalene*
+## Things done
 
-### Build log
-```
-* Getting build dependencies for wheel...
-running egg_info
-make vendor-deps
-make: Nothing to be done for 'vendor-deps'.
-writing scalene.egg-info/PKG-INFO
-writing dependency_links to scalene.egg-info/dependency_links.txt
-writing entry points to scalene.egg-info/entry_points.txt
-writing requirements to scalene.egg-info/requires.txt
-writing top-level names to scalene.egg-info/top_level.txt
-reading manifest file 'scalene.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-no previously-included directories found matching 'vendor/Heap-Layers/.git'
-no previously-included directories found matching 'vendor/printf/.git'
-warning: no previously-included files found matching 'scalene/old/*'
-adding license file 'LICENSE'
-writing manifest file 'scalene.egg-info/SOURCES.txt'
-
-ERROR Missing dependencies:
-        setuptools<71.0,>=65.5.1
-```
-### Additional context
-Per https://github.com/pypa/setuptools/issues/4483, this failure is intentional due to some behaviour changes in setuptools. I'm not completely familiar with the change or setuptools overall, but the gist seems to be that setuptools now "prefers installed dependencies over vendored ones", whatever that means in this case.
-
-### Notify maintainers
-
-@sarahec
-
-### Metadata
-
-fails on `master` (5963d2a4088941cb88a1d40058443c2ef1473e69)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335882
+GitHub: https://github.com/NixOS/nixpkgs/pull/335883
+base-commit: cbd64d71ea0585c10970ce1c4127ea635945fcd2

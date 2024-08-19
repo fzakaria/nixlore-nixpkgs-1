@@ -1,19 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-24.05] Backport Hyprland module 315827, 318759, 320737, 322591
-Date: Mon, 19 Aug 2024 13:24:13 +0000
-Message-ID: <335732.r2245542165@nixpkgs.nixlore.dev>
-In-Reply-To: <335732@nixpkgs.nixlore.dev>
-References: <335732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beidconnect: init at 2.10
+Date: Mon, 19 Aug 2024 13:25:06 +0000
+Message-ID: <335607.r2245544135@nixpkgs.nixlore.dev>
+In-Reply-To: <335607@nixpkgs.nixlore.dev>
+References: <335607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335732#pullrequestreview-2245542165
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335607#pullrequestreview-2245544135
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM. Sorry for the delay.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Looks good to me, thanks! Please set `platforms = lib.platforms.linux;` in `meta` as this does not build on macOS, and I’ll merge.

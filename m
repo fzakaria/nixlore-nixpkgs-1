@@ -1,15 +1,15 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Update kicad-unstable version
-Date: Mon, 19 Aug 2024 10:54:27 +0000
-Message-ID: <334877.closed.1724064867@nixpkgs.nixlore.dev>
-In-Reply-To: <334877@nixpkgs.nixlore.dev>
-References: <334877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/initrd: don't allow `emergencyAccess` to be null
+Date: Mon, 19 Aug 2024 11:44:39 +0000
+Message-ID: <335047.c2296376130@nixpkgs.nixlore.dev>
+In-Reply-To: <335047@nixpkgs.nixlore.dev>
+References: <335047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334877
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335047#issuecomment-2296376130
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#334337 got merged. Closing.

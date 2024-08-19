@@ -1,79 +1,94 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] owocr: init at 1.7.5-unstable-2024-06-26
-Date: Mon, 19 Aug 2024 17:43:43 +0000
-Message-ID: <335869.patch.dc5a24b7faed@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.azure-ai-vision-imageanalysis: init at 1.0.0b3
+Date: Mon, 19 Aug 2024 17:43:44 +0000
+Message-ID: <335869.patch.2bb86d54bf05@nixpkgs.nixlore.dev>
 In-Reply-To: <335869@nixpkgs.nixlore.dev>
 References: <335869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335869/commits/dc5a24b7faeded84cc39f9110bb70aee192d0a2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335869/commits/2bb86d54bf05963a4148e4325106401bae53cad5
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-owocr
 ---
- pkgs/by-name/ow/owocr/package.nix | 53 +++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ow/owocr/package.nix
+ pkgs/by-name/ow/owocr/package.nix             |  1 +
+ .../azure-ai-vision-imageanalysis/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix
 
 diff --git a/pkgs/by-name/ow/owocr/package.nix b/pkgs/by-name/ow/owocr/package.nix
-new file mode 100644
-index 000000000000..4432c0f94e4a
---- /dev/null
+index 4432c0f94e4a..b0900bee6478 100644
+--- a/pkgs/by-name/ow/owocr/package.nix
 +++ b/pkgs/by-name/ow/owocr/package.nix
-@@ -0,0 +1,53 @@
+@@ -34,6 +34,7 @@ python3Packages.buildPythonApplication {
+     psutil
+     pywinctl
+     # extra optional libs for OCR engines
++    azure-ai-vision-imageanalysis
+     easyocr
+     pyjson5 # Google Lens
+     google-cloud-vision
+diff --git a/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix b/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix
+new file mode 100644
+index 000000000000..0c56ff666530
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
-+  python3Packages,
++  buildPythonPackage,
 +  fetchFromGitHub,
++  setuptools,
++  azure-core,
++  isodate,
++  pytestCheckHook,
 +}:
 +
-+python3Packages.buildPythonApplication {
-+  pname = "owocr";
-+  version = "1.7.5-unstable-2024-06-26";
++buildPythonPackage rec {
++  pname = "azure-ai-vision-imageanalysis";
++  version = "1.0.0b3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "AuroraWright";
-+    repo = "owocr";
-+    rev = "743c64aa16a760f87bf5ea1f54364d828eb3eddb"; # no tags
-+    hash = "sha256-TXQwJRgRp7fZBN0r4XGVtlb+iOMRqEUf+LbfBG/vsr8=";
++    owner = "Azure";
++    repo = "azure-sdk-for-python";
++    rev = "refs/tags/azure-ai-vision-imageanalysis_${version}";
++    hash = "sha256-Hkj9mrjCc8Li8z6e1BjpzANRVx6+DjN0MhTLANMT78E=";
 +  };
 +
-+  build-system = [ python3Packages.setuptools ];
++  sourceRoot = "${src.name}/sdk/vision/azure-ai-vision-imageanalysis";
 +
-+  dependencies = with python3Packages; [
-+    fire
-+    jaconv
-+    loguru
-+    numpy
-+    pillow
-+    pyperclipfix
-+    pynput
-+    websockets
-+    desktop-notifier
-+    mss
-+    pysbd
-+    langid
-+    psutil
-+    pywinctl
-+    # extra optional libs for OCR engines
-+    easyocr
-+    pyjson5 # Google Lens
-+    google-cloud-vision
-+    manga-ocr
-+    rapidocr-onnxruntime
-+    requests # winRT OCR
++  build-system = [ setuptools ];
++
++  dependencies = [
++    azure-core
++    isodate
 +  ];
 +
-+  doCheck = false; # no tests
++  pythonImportsCheck = [ "azure.ai.vision.imageanalysis" ];
++
++  doCheck = false; # cannot import 'devtools_testutils'
 +
 +  meta = {
-+    description = "Optical character recognition for Japanese text";
-+    homepage = "https://github.com/AuroraWright/owocr";
-+    license = lib.licenses.asl20;
++    homepage = "https://github.com/Kalmat/PyMonCtl";
++    license = lib.licenses.bsd3;
++    description = "Cross-Platform toolkit to get info on and control monitors connected";
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 360abccf4b7e..86e23eff17bf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1167,6 +1167,8 @@ self: super: with self; {
+ 
+   azure-ai-documentintelligence = callPackage ../development/python-modules/azure-ai-documentintelligence { };
+ 
++  azure-ai-vision-imageanalysis = callPackage ../development/python-modules/azure-ai-vision-imageanalysis { };
++
+   azure-appconfiguration = callPackage ../development/python-modules/azure-appconfiguration { };
+ 
+   azure-applicationinsights = callPackage ../development/python-modules/azure-applicationinsights { };

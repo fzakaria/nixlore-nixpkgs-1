@@ -1,30 +1,59 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zubieta" <zubieta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uwsm: init
-Date: Mon, 19 Aug 2024 06:35:07 +0000
-Message-ID: <335625.c2295772444@nixpkgs.nixlore.dev>
-In-Reply-To: <335625@nixpkgs.nixlore.dev>
-References: <335625@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hatch 1.12.0
+Date: Mon, 19 Aug 2024 06:37:18 +0000
+Message-ID: <335561.c2295775239@nixpkgs.nixlore.dev>
+In-Reply-To: <335561@nixpkgs.nixlore.dev>
+References: <335561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335625#issuecomment-2295772444
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335561#issuecomment-2295775239
+X-GitHub-Login: zubieta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am asking for. Let's say a config file exists in `/etc/uwsm/config.json` (can be in any format to be honest, as long as it is convenient to generate using a nix expression, `ini` will also do https://noogle.dev/q?term=lib.generators.to)
+Either way, it looks like the same patch that was used in poetry solves the `ps not found` issue, but the tests are still failing due to other issues.
 
-```json
-{
-  "session-directory": "/nix/store/HASH-sessions/wayland-sessions"
-  "exported-variables": "SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME"
-  "extra-init": "/etc/uwsm/init-commands.sh"
-  "default-session": "hyprland"
-}
+```patch
+diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
+index c3c760abafec..bbd4c5b5514a 100644
+--- a/pkgs/by-name/ha/hatch/package.nix
++++ b/pkgs/by-name/ha/hatch/package.nix
+@@ -5,6 +5,7 @@
+ , cargo
+ , git
+ , uv
++, darwin
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -50,7 +51,9 @@ python3.pkgs.buildPythonApplication rec {
+     pytest-mock
+     pytest-xdist
+     setuptools
+-  ]);
++  ]) ++ lib.optionals stdenv.isDarwin [
++    darwin.ps
++  ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d);
 ```
 
-`uwsm` will export these variables to systemd/dbus environment at the end of its startup. Obviously variables like `XDG_CURRENT_DESKTOP`, `XDG_DATA_DIRS`, `PATH` should always be exported. (Related: https://github.com/Vladimir-csp/uwsm?tab=readme-ov-file#2-service-startup-notification-and-vars-set-by-compositor)
+```
+[user@system:~]$ nix-build
+...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies_from_tool_config - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+================= 61 failed, 1510 passed, 53 skipped in 28.31s =================
+error: builder for '/nix/store/w740m5sswgrlpzwmkmld8wha7nnb7kkj-hatch-1.12.0.drv' failed with exit code 1;
+```
 
-As for the session directory, uwsm will search through it first if `uwsm start Hyprland` is provided, then fallback to user environment paths.
+Several of them seem to happen either because the executable is set, and the subprocess calls do not match the way the tests are set up. For example:
 
-`default-session` parameter could be used when starting something like `uwsm start default`.
+```
+E       AssertionError: assert [call('pytest...2p32/bin/sh')] == [call('pytest..., shell=True)]
+E
+E         At index 0 diff: call('pytest tests', shell=True, executable='/nix/store/b34ianga4diikh0kymkpqwmvba0mmzf7-bash-5.2p32/bin/sh') != call('pytest tests', shell=True)
+E         Use -v to get more diff
+```

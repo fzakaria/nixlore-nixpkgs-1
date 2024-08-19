@@ -1,45 +1,260 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: simplify neovim plugin addition
-Date: Mon, 19 Aug 2024 22:13:41 +0000
-Message-ID: <335931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.huggingface-hub: 0.24.5 -> 0.24.6
+Date: Mon, 19 Aug 2024 22:17:11 +0000
+Message-ID: <335918.c2297564717@nixpkgs.nixlore.dev>
+In-Reply-To: <335918@nixpkgs.nixlore.dev>
+References: <335918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335931
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335918#issuecomment-2297564717
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The way to package neovim plugins (ie, lua-based) is a bit obscure, and this for historical reasons. 
+Result of `nixpkgs-review pr 335918` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
+  42 packages marked as broken and skipped:
 
-=== some history ===
-Neovim plugins are packaged with the `buildNeovimPlugin` function while vim plugins are packaged with `buildVimPlugin`.
-`buildVimPlugin` is simple: unpack folder + generate doc. 
-`buildNeovimPlugin` is more complex. `buildNeovimPlugin` takes a lua package (by name currently), and reinstalls it via luarocks with a different luarocks config that does a "flat" install (by default luarocks install files in different  lib/ and share/ subfolders. As neovim reads from the plugin folder in runtimepath, a "flat" install installs everything in a single folder).
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- open-interpreter
+- open-interpreter.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
 
-When I introduced neovim plugins as derivatives of lua packages (with the goal of automatic dependencies), many things were brittle in the lua ecosystem (broken updater, bugs in LUA_PATH generation etc) and uploading rockspecs to luarocks.org was a lot of work. So I designed it such that one quickly revert/switch back the lua-based plugins to the traditional vim infrastructure.
-=== end ===
+  47 packages failed to build:
 
-The lua-based infrastructure is now robust thanks mostly to the rocks.nvim team so this complexity is unnecessary (and Lazy.nvim and rocks.nvim can now install plugins from luarocks !).
-Now is a good time for a cleanup and make it easier to contribute.
+- aider-chat
+- aider-chat.dist
+- open-webui
+- open-webui.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.gradio.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- rclip
+- rclip.dist
 
-Right now to add a neovim plugin, you must:
-1. add it as a lua plugin
-2. run the lua updater
-3. add it as a vim plugin && run the vim 
-or 3bis. add a `buildNeovimPlugin` call to pkgs/applications/editors/vim/plugins/overrides.nix
+  147 packages built:
 
-3/ is redundant with 2. 3bis doesn't look that complex `haskell-tools-nvim = neovimUtils.buildNeovimPlugin { luaAttr = "haskell-tools-nvim"; };` but it isn't very discoverable ( a bunch of `buildNeovimPlugin` calls scattered in `overrides.nix`).
-The `vimPlugins` is a composition of overlays so we could add an overlay generated from a list of neovim plugin ( 
-pkgs/applications/editors/vim/plugins/neovim-plugin-names ) ? but then how to reconcile it with `maintainers/scripts/luarocks-packages.csv`, we would have 2 source of truths.
-We could have the luarocks updater spit the pkgs/applications/editors/vim/plugins/neovim-plugin-names. The updater would process neovim luarocks packages differently from other luarocks packages.
-We could encode the fact that the package is a neovim plugin either into maintainers/scripts/luarocks-packages.csv or have `luarocks(2nix)` tell us (if the rockspec contains a "neovim" label for instance). 
-
-Sorry for the wall of text, I dont have any proposition I am satisfied with so looking forward for ideas.
-
-cc @GaetanLepage @mrcjkb
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335931
+- datatrove
+- datatrove.dist
+- mokuro
+- mokuro.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.datasets
+- python311Packages.datasets.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.evaluate
+- python311Packages.evaluate.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.huggingface-hub
+- python311Packages.huggingface-hub.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.datasets
+- python312Packages.datasets.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.evaluate
+- python312Packages.evaluate.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.huggingface-hub
+- python312Packages.huggingface-hub.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- shell-gpt
+- shell-gpt.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

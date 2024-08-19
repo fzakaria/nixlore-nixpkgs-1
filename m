@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.quil: 0.10.0 -> 0.11.2
-Date: Mon, 19 Aug 2024 17:41:21 +0000
-Message-ID: <328234.merged.1724089281@nixpkgs.nixlore.dev>
-In-Reply-To: <328234@nixpkgs.nixlore.dev>
-References: <328234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simpleitk: 2.3.1 -> 2.4.0
+Date: Mon, 19 Aug 2024 18:26:38 +0000
+Message-ID: <328212.c2297178426@nixpkgs.nixlore.dev>
+In-Reply-To: <328212@nixpkgs.nixlore.dev>
+References: <328212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328234
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328212#issuecomment-2297178426
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50a867f7df806ad7910dcae1285f483279b18c10.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4427

@@ -1,35 +1,17 @@
-From: "undefined" <i@undefined.moe>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add taoky
-Date: Mon, 19 Aug 2024 21:02:43 +0000
-Message-ID: <335919.patch.c7768f4df4d2@nixpkgs.nixlore.dev>
-In-Reply-To: <335919@nixpkgs.nixlore.dev>
-References: <335919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lubelogger: Switch maintainer from samasaur1 to lyndeno
+Date: Mon, 19 Aug 2024 21:09:28 +0000
+Message-ID: <335916.r2246464900@nixpkgs.nixlore.dev>
+In-Reply-To: <335916@nixpkgs.nixlore.dev>
+References: <335916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335919/commits/c7768f4df4d2ab24834ddfcd660c3600975242e4
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335916#pullrequestreview-2246464900
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0fd6c293a7ad..555ce38cbd5e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19909,6 +19909,12 @@
-     githubId = 1901799;
-     name = "Nathan van Doorn";
-   };
-+  taoky = {
-+    email = "me@taoky.moe";
-+    github = "taoky";
-+    githubId = 2109893;
-+    name = "Keyu Tao";
-+  };
-   taranarmo = {
-     email = "taranarmo@gmail.com";
-     github = "taranarmo";
+Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>

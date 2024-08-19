@@ -1,27 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: clean, format and fix build
-Date: Mon, 19 Aug 2024 11:01:24 +0000
-Message-ID: <335539.rc1721614213@nixpkgs.nixlore.dev>
-In-Reply-To: <335539.rc1720922939@nixpkgs.nixlore.dev>
-References: <335539@nixpkgs.nixlore.dev> <335539.rc1720922939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/chromadb: init
+Date: Mon, 19 Aug 2024 11:28:58 +0000
+Message-ID: <335151.r2245313518@nixpkgs.nixlore.dev>
+In-Reply-To: <335151@nixpkgs.nixlore.dev>
+References: <335151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335539#discussion_r1721614213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335151#pullrequestreview-2245313518
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
-> @@ -41,51 +47,70 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +      # See https://github.com/pypa/hatch/pull/709 for the relevant code.
-> +      "test_populate_default_popen_kwargs_executable"
-> +    ]
-> +    ++ lib.optionals stdenv.isAarch64 [ "test_resolve" ];
-> +
-> +  passthru = {
-> +    tests.version = testers.testVersion { package = hatch; };
-> +    updateScript = nix-update-script { };
+Approved.
 
-Ok, good to know. Thanks !
+Everything looks OK to me.
+I haven't tested it locally though.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

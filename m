@@ -1,15 +1,47 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simgrid: use `lib.cmakeBool/cmakeFeature`
-Date: Mon, 19 Aug 2024 09:11:35 +0000
-Message-ID: <335664.merged.1724058695@nixpkgs.nixlore.dev>
-In-Reply-To: <335664@nixpkgs.nixlore.dev>
-References: <335664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-web: don't inherit jitsi-meet's knownVulnerabilities
+Date: Mon, 19 Aug 2024 09:14:18 +0000
+Message-ID: <335753.c2296074261@nixpkgs.nixlore.dev>
+In-Reply-To: <335753@nixpkgs.nixlore.dev>
+References: <335753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335664
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335753#issuecomment-2296074261
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca17c446da9fca6379364f408edd66949e1058f5.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 335753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- element-desktop
+- element-desktop-wayland
+- element-web (element-web-unwrapped)
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+element-desktop-wayland:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+An empty (vendor) directory got detected.
+
+If this is a go package try replacing vendorSha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
+with vendorSha256 = null;
+
+got build log for '/nix/store/74jh8dcwr486qyn8x306afd7apykwyw1-element-desktop' from 'daemon'
+When evaluating attribute ‘element-desktop-wayland’:
+warning: unused-argument
+Unused argument: `paths`.
+Near pkgs/build-support/trivial-builders/default.nix:475:7:
+```
+    |
+475 |     , paths
+    |       ^
+```

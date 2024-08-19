@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xdg-desktop-portal
-Date: Mon, 19 Aug 2024 01:00:55 +0000
-Message-ID: <335612.c2295484350@nixpkgs.nixlore.dev>
-In-Reply-To: <335612@nixpkgs.nixlore.dev>
-References: <335612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Mon, 19 Aug 2024 01:01:17 +0000
+Message-ID: <335593.rc1721109984@nixpkgs.nixlore.dev>
+In-Reply-To: <335593.rc1721090831@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev> <335593.rc1721090831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335612#issuecomment-2295484350
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#discussion_r1721109984
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a hilarious test actually: https://github.com/flatpak/xdg-desktop-portal/blob/main/tests/test_trash.py#L27-L32
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1121,7 +1121,13 @@ substituteAllInPlace() {
+> [...]
+> -        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
+> +        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
+> +        # so first we create the file and then write to it
+> +        # See https://github.com/NixOS/nixpkgs/issues/335016
+> +        {
+> +            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" && \
+> +            export 2>/dev/null >| "$NIX_BUILD_TOP/env-vars"
+> +        } || true
 
-I'm tempted to just disable it entirely.
+Sure, let’s fix this as it is and then do a follow‐up PR.

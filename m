@@ -1,54 +1,30 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python312Packages.fastapi: cannot use inside python env because of executable name clash with fastapi-cli
-Date: Mon, 19 Aug 2024 15:27:35 +0000
-Message-ID: <335841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: add applyPatches and support patch directories
+Date: Mon, 19 Aug 2024 15:29:34 +0000
+Message-ID: <335579.rc1721978177@nixpkgs.nixlore.dev>
+In-Reply-To: <335579.rc1721964345@nixpkgs.nixlore.dev>
+References: <335579@nixpkgs.nixlore.dev> <335579.rc1721964345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335841
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335579#discussion_r1721978177
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Not too long ago `fastapi` was updated to have `fastapi-cli` as its dependency. However both python packages have a `$out/bin/fastapi`, so the `env` created from `python3.withPackages` can't successfully build.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1308,38 +1308,92 @@ unpackPhase() {
+> [...]
+> +                esac
+> +                lines[n]=$p/$line
+> +                n+=1
+> +            done
+> +            patchFiles+=( "${lines[@]::n}" )
+> +        elif [[ -d $p ]]; then
+> +            # NB nullglob is set in stdenv.
+> +            patchFiles+=( "$p"/*.{patch,diff}{,.gz,.bz2,.xz,.lzma} )
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to build `(python3.withPackages (ps: [ ps.fastapi ])).env`
-2. Get error:
-```
-error: collision between `/nix/store/jjlprf16a0skl1pmqxkgbzg96f59mr38-python3.12-fastapi-cli-0.0.4/bin/fastapi' and `/nix/store/zm8in64c2gzbnfc6cajc2v5v14l5q8fv-python3.12-fastapi-0.112.0/bin/fastapi'
-```
-### Expected behavior
-Not exactly sure what should be done, since I'm not familiar with the `fastapi` cli tools.
+Bash filename expansions are sorted alphabetically.
+https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html#:~:text=If%20one%20of%20these%20characters%20appears,matching%20the%20pattern
 
-### Additional context
-As a workaround you can probably do
-```
-fastapi.overrideAttrs {
-  postInstall = ''
-    rm -r $out/bin
-  '';
-}
-```
-### Notify maintainers
-
-@wd15 (listed in meta.maintainers)
-@mweinelt (author of the [version bump commit](https://github.com/NixOS/nixpkgs/commit/154042fc2c19f0848ffcef036f9c6c4dcca349a6) that added the dependency)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335841
+This is locale dependent (not an issue in Nix sandbox) but not affected by inode order.

@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/qtile: test extraPackages and qtile-extras
-Date: Mon, 19 Aug 2024 23:18:37 +0000
-Message-ID: <316208.r2246694683@nixpkgs.nixlore.dev>
-In-Reply-To: <316208@nixpkgs.nixlore.dev>
-References: <316208@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 23:40:36 +0000
+Message-ID: <316208.rc1722511280@nixpkgs.nixlore.dev>
+In-Reply-To: <316208.rc1722498265@nixpkgs.nixlore.dev>
+References: <316208@nixpkgs.nixlore.dev> <316208.rc1722498265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316208#pullrequestreview-2246694683
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316208#discussion_r1722511280
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-took a while due to the non-move diff, i have one blocker and some nits
+> diff --git a/nixos/tests/qtile/default.nix b/nixos/tests/qtile/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +    config = { stdenvNoCC, fetchurl }:
+> +      stdenvNoCC.mkDerivation {
+> +        name = "qtile-config";
+> +        version = "0.0.1";
+> +
+> +        src = fetchurl {
+> +          url = "https://raw.githubusercontent.com/qtile/qtile/master/libqtile/resources/default_config.py";
+
+should I use `${qtile.srv.rev}` or just hard code something like `v0.28.1`?

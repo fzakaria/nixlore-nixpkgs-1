@@ -1,31 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] threema-desktop: fix build
-Date: Mon, 19 Aug 2024 18:57:59 +0000
-Message-ID: <335883.patch.8d974586d7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <335883@nixpkgs.nixlore.dev>
-References: <335883@nixpkgs.nixlore.dev>
+Subject: Package request: bizhawk
+Date: Mon, 19 Aug 2024 19:02:15 +0000
+Message-ID: <335884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335883/commits/8d974586d7dcf01643dc999c6a9c56c83a3a0dd6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335884
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/threema-desktop/default.nix   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/instant-messengers/threema-desktop/default.nix b/pkgs/applications/networking/instant-messengers/threema-desktop/default.nix
-index 2f71df5cef5a..25878085a30f 100644
---- a/pkgs/applications/networking/instant-messengers/threema-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/threema-desktop/default.nix
-@@ -32,7 +32,7 @@ let
-     npmBuildScript = "dist";
- 
-     nativeBuildInputs = [
--      python3 # Used by gyp
-+      (python3.withPackages (ps: [ ps.setuptools ])) # Used by gyp
-     ];
- 
-     patches = [
+BizHawk is a multi-platform emulator with full rerecording support and [Lua scripting](https://tasvideos.org/Bizhawk/LuaFunctions). BizHawk focuses on core accuracy and power user tools while still being an easy-to-use emulator for casual gaming.
+
+**Metadata**
+
+* homepage URL: https://tasvideos.org/BizHawk
+* source URL: https://github.com/TASEmulators/BizHawk
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335884

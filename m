@@ -1,33 +1,36 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.esbenp.prettier-vscode: 10.4.0 -> 11.0.0
-Date: Mon, 19 Aug 2024 06:18:07 +0000
-Message-ID: <335742.patch.c02e155285ef@nixpkgs.nixlore.dev>
-In-Reply-To: <335742@nixpkgs.nixlore.dev>
-References: <335742@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_proton-pass_1.20.2_=E2=86=92_1.22.0?=
+Date: Mon, 19 Aug 2024 06:18:54 +0000
+Message-ID: <335743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335742/commits/c02e155285efbee398686a37b270232a135055fa
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335743
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: proton-pass
+- Latest released version: 1.22.0
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 17eb87f0c17e..bc10ea31b826 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1740,8 +1740,8 @@ let
-         mktplcRef = {
-           name = "prettier-vscode";
-           publisher = "esbenp";
--          version = "10.4.0";
--          hash = "sha256-8+90cZpqyH+wBgPFaX5GaU6E02yBWUoB+T9C2z2Ix8c=";
-+          version = "11.0.0";
-+          hash = "sha256-pNjkJhof19cuK0PsXJ/Q/Zb2H7eoIkfXJMLZJ4lDn7k=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
+- Current version on the unstable channel: 1.20.2
+- Current version on the stable/release channel: none
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@massix @SebTM
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335743

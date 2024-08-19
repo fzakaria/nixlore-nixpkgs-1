@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.8.0 -> 2024.8.1
-Date: Mon, 19 Aug 2024 14:44:28 +0000
-Message-ID: <335828.c2296756117@nixpkgs.nixlore.dev>
-In-Reply-To: <335828@nixpkgs.nixlore.dev>
-References: <335828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picard: pkgs/by-name migration
+Date: Mon, 19 Aug 2024 14:46:36 +0000
+Message-ID: <335810.c2296760785@nixpkgs.nixlore.dev>
+In-Reply-To: <335810@nixpkgs.nixlore.dev>
+References: <335810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335828#issuecomment-2296756117
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335810#issuecomment-2296760785
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335828` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
+Haha there is no way I could have figured that meaning spontaneously :) In general I'd avoid using jokes based on cultural knowledge in a diverse space such as Nixpkgs.

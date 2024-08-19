@@ -1,45 +1,49 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS does not boot with systemd 256 and linux 5.4
-Date: Mon, 19 Aug 2024 08:40:58 +0000
-Message-ID: <335764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-cli-extensions.storage-preview: init at 1.0.0b2
+Date: Mon, 19 Aug 2024 08:42:51 +0000
+Message-ID: <335765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335764
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335765
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is mostly for information purposes.
+## Description of changes
 
-On `nixos-unstable` after systemd update to 256 (`2024-07-28`) changing `boot.kernelPackages` to any variation using linux 5.4 will result in not being able to boot into your system after reboot.
-Similarly updating `nixos-unstable` past systemd 256 update while using linux 5.4 (that may have some problems even before rebooting).
+Fixes https://github.com/NixOS/nixpkgs/issues/331605
 
-All systemd units during stage 2 would not start with error - "Argument list too long":
-```text
-[    3.253550] systemd[1]: systemd-modules-load.service: Failed to spawn executor: Argument list too long
-[    3.255119] systemd[1]: systemd-modules-load.service: Failed to spawn 'start' task: Argument list too long
-[    3.256749] systemd[1]: systemd-modules-load.service: Failed with result 'resources'.
-```
+## Things done
 
-Upstream systemd issue:
-https://github.com/systemd/systemd/issues/33613
-Unmerged PR that may have a potential fix:
-https://github.com/systemd/systemd/pull/34005
-
----
-
-Ways to resolve it, in case you are affected and cannot boot:
-- Reboot again and on bootloader menu choose previous generation, boot with it and change `boot.kernelPackages` back to version other than linux 5.4.
-- If booting with previous generation does not work, boot with nixos installation iso and change `boot.kernelPackages` that way.
-
-If you need to use older kernel - any version other than 5.4 should not be affected: 4.19, 5.10, etc.
-If you need to use linux 5.4 specifically, the easiest way to do it would be to switch to `nixos-24.05` instead of `nixos-unstable` (as `nixos-24.05` still uses systemd 255).
-
-NixOS tests on hydra indicating the problem:
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.kernel-generic.linux_5_4.x86_64-linux
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.kernel-generic.linux_rt_5_4.x86_64-linux
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.kernel-generic.linux_5_4_hardened.x86_64-linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335764
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335765
+base-commit: 2f130c2388171763e886cabd24ff2a06c856b111

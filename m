@@ -1,19 +1,19 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 44.5.0.29672 -> 44.8.0.30404
-Date: Mon, 19 Aug 2024 11:41:38 +0000
-Message-ID: <335657.r2245334611@nixpkgs.nixlore.dev>
-In-Reply-To: <335657@nixpkgs.nixlore.dev>
-References: <335657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: 1.1.1 -> 1.1.2
+Date: Mon, 19 Aug 2024 11:44:01 +0000
+Message-ID: <335709.c2296375026@nixpkgs.nixlore.dev>
+In-Reply-To: <335709@nixpkgs.nixlore.dev>
+References: <335709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335657#pullrequestreview-2245334611
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335709#issuecomment-2296375026
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 335709` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Checked that application is working :+1:
+  1 package built:
 
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+- cargo-shear

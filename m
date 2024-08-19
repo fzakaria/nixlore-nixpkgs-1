@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] everforest-gtk-theme: 0-unstable-2023-03-20 -> 0-unstable-2025-04-11
-Date: Mon, 19 Aug 2024 18:35:18 +0000
-Message-ID: <332543.c2297194674@nixpkgs.nixlore.dev>
-In-Reply-To: <332543@nixpkgs.nixlore.dev>
-References: <332543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scalene: 1.5.42.2 -> 1.5.43.2
+Date: Mon, 19 Aug 2024 18:46:00 +0000
+Message-ID: <332178.c2297213967@nixpkgs.nixlore.dev>
+In-Reply-To: <332178@nixpkgs.nixlore.dev>
+References: <332178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332543#issuecomment-2297194674
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332178#issuecomment-2297213967
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I can't take full credit, the most recent fix came from the maintainer herself (#326169) but fair enough, I forgot about my PR entirely.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4428
+anyway, reported in #335882 now

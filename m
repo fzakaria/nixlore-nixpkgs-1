@@ -1,30 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lomiri.libusermetrics: 1.3.2 -> 1.3.3
-Date: Mon, 19 Aug 2024 19:54:41 +0000
-Message-ID: <335853.c2297333935@nixpkgs.nixlore.dev>
-In-Reply-To: <335853@nixpkgs.nixlore.dev>
-References: <335853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: init at 7.0.14
+Date: Mon, 19 Aug 2024 19:55:39 +0000
+Message-ID: <335665.c2297335570@nixpkgs.nixlore.dev>
+In-Reply-To: <335665@nixpkgs.nixlore.dev>
+References: <335665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335853#issuecomment-2297333935
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335665#issuecomment-2297335570
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 335665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  3 packages built:
 
-- lomiri.libusermetrics
-- lomiri.libusermetrics.dev
-- lomiri.libusermetrics.doc
-- lomiri.lomiri
-- lomiri.lomiri-camera-app
-- lomiri.lomiri-clock-app
-- lomiri.lomiri-session
-- lomiri.telephony-service
-
----
-
-@ofborg build nixosTests.lomiri nixosTests.lomiri-camera-app nixosTests.lomiri-clock-app nixosTests.ayatana-indicators
+- mongodb (mongodb-6_0)
+- mongodb-5_0
+- mongodb-7_0

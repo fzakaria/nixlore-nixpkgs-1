@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] userborn: init at 0.1.0
-Date: Mon, 19 Aug 2024 08:24:33 +0000
-Message-ID: <332719.rc1721398239@nixpkgs.nixlore.dev>
-In-Reply-To: <332719.rc1721287735@nixpkgs.nixlore.dev>
-References: <332719@nixpkgs.nixlore.dev> <332719.rc1721287735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] compressDrv and compressDrvWeb follow up
+Date: Mon, 19 Aug 2024 11:05:17 +0000
+Message-ID: <332752.rc1721617963@nixpkgs.nixlore.dev>
+In-Reply-To: <332752.rc1711788454@nixpkgs.nixlore.dev>
+References: <332752@nixpkgs.nixlore.dev> <332752.rc1711788454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332719#discussion_r1721398239
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332752#discussion_r1721617963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/userborn/package.nix b/pkgs/by-name/us/userborn/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/build-support/compress-drv/default.nix b/pkgs/build-support/compress-drv/default.nix
+> @@ -65,14 +73,22 @@ let
 > [...]
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "userborn";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nikstur";
+> +      nativeBuildInputs = [ xorg.lndir ];
+> +    }
+> +    // (lib.optionalAttrs (drv ? pname) { inherit (drv) pname; })
+> +    // (lib.optionalAttrs (drv ? version) { inherit (drv) version; })
+> +  )
+> +  ''
+> +    mkdir $out
+> +    (cd $out; lndir -silent ${drv})
 
-I agree. Always happy to accept contributions (incl. eventually moving the repo to another org)!
+Yeah, it just prints all the directories it creates which is really noisy.

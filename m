@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencv
-Date: Mon, 19 Aug 2024 19:32:20 +0000
-Message-ID: <335878.closed.1724095940@nixpkgs.nixlore.dev>
-In-Reply-To: <335878@nixpkgs.nixlore.dev>
-References: <335878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtfocli: 0.0.4 -> 0.0.5
+Date: Mon, 19 Aug 2024 19:32:41 +0000
+Message-ID: <335617.r2246310496@nixpkgs.nixlore.dev>
+In-Reply-To: <335617@nixpkgs.nixlore.dev>
+References: <335617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335878
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335617#pullrequestreview-2246310496
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

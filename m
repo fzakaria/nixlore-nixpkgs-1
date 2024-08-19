@@ -1,32 +1,67 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] doc/release-notes: add section on `cargo-tauri.hook`
-Date: Mon, 19 Aug 2024 07:42:09 +0000
-Message-ID: <335751.patch.0539d522be2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] en-croissant: use cargo-tauri.hook
+Date: Mon, 19 Aug 2024 07:42:10 +0000
+Message-ID: <335751.patch.a678b77f9b17@nixpkgs.nixlore.dev>
 In-Reply-To: <335751@nixpkgs.nixlore.dev>
 References: <335751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751/commits/0539d522be2f1a50d0fdfb147eb012c967d4165c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751/commits/a678b77f9b17d2e24d496489e8a93ae55afe734c
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/en/en-croissant/package.nix | 29 +-----------------------
+ 1 file changed, 1 insertion(+), 28 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 06ac7a60e2ba..38274583d540 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -591,6 +591,9 @@
+diff --git a/pkgs/by-name/en/en-croissant/package.nix b/pkgs/by-name/en/en-croissant/package.nix
+index 72019cbcb9c9..81489925d19f 100644
+--- a/pkgs/by-name/en/en-croissant/package.nix
++++ b/pkgs/by-name/en/en-croissant/package.nix
+@@ -56,7 +56,7 @@ buildRustPackage rec {
+     [
+       pnpm_9.configHook
+       nodejs
+-      cargo-tauri
++      cargo-tauri.hook
+       pkg-config
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ]
+@@ -77,35 +77,8 @@ buildRustPackage rec {
+       darwin.apple_sdk_11_0.frameworks.WebKit
+     ];
  
- - The arguments from [](#opt-services.postgresql.initdbArgs) now get shell-escaped.
+-  # remove once cargo-tauri.hook becomes available
+-  # https://github.com/NixOS/nixpkgs/pull/335751
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    cargo tauri build --bundles ${if stdenv.hostPlatform.isDarwin then "app" else "deb"}
+-
+-    runHook postBuild
+-  '';
+-
+   doCheck = false; # many scoring tests fail
  
-+- `cargo-tauri.hook` was introduced to help users build [Tauri](https://tauri.app/) projects. It is meant to be used alongside
-+  `rustPlatform.buildRustPackage` and Node hooks such as `npmConfigHook`, `pnpm.configHook`, and the new `yarnConfig`
-+
- - Support for *runner registration tokens* has been [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/380872)
-   in `gitlab-runner` 15.6 and is expected to be removed in `gitlab-runner` 18.0. Configuration of existing runners
-   should be changed to using *runner authentication tokens* by configuring
+-  # remove once cargo-tauri.hook becomes available
+-  installPhase = ''
+-    runHook preInstall
+-
+-    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p "$out"/Applications
+-      cp -r src-tauri/target/release/bundle/macos/* "$out"/Applications
+-    ''}
+-
+-    ${lib.optionalString stdenv.hostPlatform.isLinux ''
+-      mkdir -p "$out"
+-      cp -r src-tauri/target/release/bundle/deb/*/data/usr/* "$out"
+-    ''}
+-
+-    runHook postInstall
+-  '';
+-
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     makeWrapper "$out"/Applications/en-croissant.app/Contents/MacOS/en-croissant $out/bin/en-croissant
+   '';

@@ -1,15 +1,40 @@
-From: "biscotty666" <biscotty666@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph 18.2.4 (via python3.11-cryptography 40.0.1)
-Date: Mon, 19 Aug 2024 21:46:00 +0000
-Message-ID: <334843.c2297513025@nixpkgs.nixlore.dev>
-In-Reply-To: <334843@nixpkgs.nixlore.dev>
-References: <334843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Mon, 19 Aug 2024 21:55:08 +0000
+Message-ID: <334715.rc1722391678@nixpkgs.nixlore.dev>
+In-Reply-To: <334715.patch.9813b1c29df8@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev> <334715.patch.9813b1c29df8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334843#issuecomment-2297513025
-X-GitHub-Login: biscotty666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1722391678
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same error today with 'github:nixos/nixpkgs/8a3354191c0d7144db9756a74755672387b702ba' (2024-08-18)'
+> diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+> @@ -86,15 +89,22 @@ buildPythonPackage rec {
+> [...]
+> +      "test_queue_for_streaming_via_sync_call"
+> +      "test_same_event_loop"
+> +      # Comparisons with magic numbers
+> +      "test_rate_limit_ainvoke"
+> +      "test_rate_limit_astream"
+> +      # Flaky
+> +      "test_rate_limit_invoke"
+> +      "test_rate_limit_stream"
+
+```suggestion
+      "test_map_stream"
+      # Compares with machine-specific timings
+      "test_rate_limit_invoke"
+      "test_rate_limit_stream"
+    ]
+    ++ lib.optionals stdenv.isDarwin [
+      # Langchain-core the following tests due to the test comparing execution time with magic values.
+      "test_queue_for_streaming_via_sync_call"
+      "test_same_event_loop"
+      # Comparisons with magic numbers
+      "test_rate_limit_ainvoke"
+      "test_rate_limit_astream"
+```

@@ -1,66 +1,26 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bbox-services: init at 0.6.1
-Date: Mon, 19 Aug 2024 13:49:24 +0000
-Message-ID: <335821.patch.ba60b1c1948a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbox-services: init at 0.6.0
+Date: Mon, 19 Aug 2024 13:51:42 +0000
+Message-ID: <335821.c2296633908@nixpkgs.nixlore.dev>
 In-Reply-To: <335821@nixpkgs.nixlore.dev>
 References: <335821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335821/commits/ba60b1c1948a493ecc9e9ff6d9424cc207040708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335821#issuecomment-2296633908
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bb/bbox-services/package.nix | 41 +++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/bb/bbox-services/package.nix
+Build is currently failing on
 
-diff --git a/pkgs/by-name/bb/bbox-services/package.nix b/pkgs/by-name/bb/bbox-services/package.nix
-new file mode 100644
-index 000000000000..a7ad2cd5d9ed
---- /dev/null
-+++ b/pkgs/by-name/bb/bbox-services/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  protobuf,
-+  darwin,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "bbox-services";
-+  version = "0.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "bbox-services";
-+    repo = "bbox";
-+    rev = "v${version}";
-+    hash = "sha256-NI6EL9UPqv1OtvEySGpk1jfHOykOvkTELkH+qR3dL3w=";
-+  };
-+
-+  cargoHash = "sha256-ofby7fHgybRE4inx0n28glwqHcddKTo+hKN/JkmR22I=";
-+
-+  nativeBuildInputs = [
-+    protobuf
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-+
-+  meta = with lib; {
-+    description = "Composable spatial services";
-+    homepage = "https://www.bbox.earth/";
-+    changelog = "https://github.com/bbox-services/bbox/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = teams.geospatial.members;
-+    mainProgram = "";  # FIXME
-+    platforms = platforms.unix;
-+  };
-+}
+```
+   Compiling mbtiles v0.9.1
+error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+   --> /build/bbox-services-0.6.0-vendor.tar.gz/mbtiles/src/mbtiles.rs:135:21
+    |
+135 |         let query = query! {"SELECT tile_data from tiles where zoom_level = ? AND tile_column = ? AND tile_row = ?", z, x, y};
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `query` (in Nightly builds, run with -Z macro-backtrace for more info)
+```

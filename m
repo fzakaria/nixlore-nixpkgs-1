@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: apply patches for CVE-2022-48174, CVE-2023-42366, CVE-2023-42363, CVE-2023-42364 and CVE-2023-42365
-Date: Mon, 19 Aug 2024 08:24:54 +0000
-Message-ID: <334899.c2295968388@nixpkgs.nixlore.dev>
-In-Reply-To: <334899@nixpkgs.nixlore.dev>
-References: <334899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins/playground: remove parser query
+Date: Mon, 19 Aug 2024 08:27:59 +0000
+Message-ID: <334823.c2295974719@nixpkgs.nixlore.dev>
+In-Reply-To: <334823@nixpkgs.nixlore.dev>
+References: <334823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334899#issuecomment-2295968388
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334823#issuecomment-2295974719
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, wait.  I did some mistakes, apparently.  Reverting did not help.
+I think you are right. We should remove both to avoid friction. So I close this PR.

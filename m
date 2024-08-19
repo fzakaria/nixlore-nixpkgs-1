@@ -1,35 +1,15 @@
-From: "Ludovico Piero" <lewdovico@gnuweeb.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] samrewritten: fix `.desktop` file
-Date: Mon, 19 Aug 2024 23:15:40 +0000
-Message-ID: <335940.patch.85a6ff509f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <335940@nixpkgs.nixlore.dev>
-References: <335940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.flask-limiter: 3.7.0 -> 3.8.0
+Date: Mon, 19 Aug 2024 23:16:36 +0000
+Message-ID: <335747.merged.1724109396@nixpkgs.nixlore.dev>
+In-Reply-To: <335747@nixpkgs.nixlore.dev>
+References: <335747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335940/commits/85a6ff509f7c257b032c1e7336dc3e4ee0bd7ecb
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335747
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
----
- pkgs/by-name/sa/samrewritten/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
-index 0d0a06ee92a3..d689a1feb089 100644
---- a/pkgs/by-name/sa/samrewritten/package.nix
-+++ b/pkgs/by-name/sa/samrewritten/package.nix
-@@ -34,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
-     yajl
-   ];
- 
-+  postInstall = ''
-+    substituteInPlace $out/share/applications/samrewritten.desktop \
-+      --replace-fail "Exec=/usr/bin/samrewritten" "Exec=samrewritten"
-+  '';
-+
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = {
+Merged into master as 94c66368e01b37c60b85ce8cfa5f2cb48cc5651f.

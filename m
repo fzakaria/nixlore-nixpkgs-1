@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dyalog: isolates (parallel forEach and co) appear to be broken
-Date: Sun, 18 Aug 2024 07:43:24 +0000
-Message-ID: <316439.closed.1723967004@nixpkgs.nixlore.dev>
-In-Reply-To: <316439@nixpkgs.nixlore.dev>
-References: <316439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/qtile: test extraPackages and qtile-extras
+Date: Mon, 19 Aug 2024 18:45:27 +0000
+Message-ID: <316208.c2297212952@nixpkgs.nixlore.dev>
+In-Reply-To: <316208@nixpkgs.nixlore.dev>
+References: <316208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316439
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316208#issuecomment-2297212952
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4429

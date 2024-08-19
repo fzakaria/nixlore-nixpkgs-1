@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: enable ktls support
-Date: Thu, 15 Aug 2024 09:51:28 +0000
-Message-ID: <278235.c2290993057@nixpkgs.nixlore.dev>
-In-Reply-To: <278235@nixpkgs.nixlore.dev>
-References: <278235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
+Date: Mon, 19 Aug 2024 09:09:43 +0000
+Message-ID: <278079.r2245013436@nixpkgs.nixlore.dev>
+In-Reply-To: <278079@nixpkgs.nixlore.dev>
+References: <278079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278235#issuecomment-2290993057
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278079#pullrequestreview-2245013436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

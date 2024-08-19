@@ -1,15 +1,17 @@
-From: "dacevedo12" <dacevedo12@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.amazon-kclpy: mark as broken
-Date: Thu, 15 Aug 2024 20:12:51 +0000
-Message-ID: <313303.c2292140620@nixpkgs.nixlore.dev>
-In-Reply-To: <313303@nixpkgs.nixlore.dev>
-References: <313303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
+Date: Mon, 19 Aug 2024 11:30:18 +0000
+Message-ID: <313497.c2296350590@nixpkgs.nixlore.dev>
+In-Reply-To: <313497@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313303#issuecomment-2292140620
-X-GitHub-Login: dacevedo12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2296350590
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone needs a reference on how to deal with these jars https://gitlab.com/fluidattacks/universe/-/blob/trunk/integrates/infra/src/streams_lambda/local/amazon_kclpy/main.nix#L208
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/im-not-convinced-flake-inputs-should-exist/50636/18

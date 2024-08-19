@@ -1,20 +1,20 @@
-From: "textshell" <textshell@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termpaint: init at 0.3.0
-Date: Mon, 19 Aug 2024 19:40:51 +0000
-Message-ID: <335576.r2246311702@nixpkgs.nixlore.dev>
-In-Reply-To: <335576@nixpkgs.nixlore.dev>
-References: <335576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] librewolf-unwrapped: 128.0.3-1 -> 128.0.3-2
+Date: Mon, 19 Aug 2024 19:51:09 +0000
+Message-ID: <335891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335576#pullrequestreview-2246311702
-X-GitHub-Login: textshell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #332670.
 
-Thanks.
-I think fixing the one typo might get the CI green.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: textshell <textshell@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335891
+base-commit: 649465b05d36865dbc175bbccee5f06c8cfb3254

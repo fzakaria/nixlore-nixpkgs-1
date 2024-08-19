@@ -1,57 +1,185 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] hwinfo: several improvements
-Date: Mon, 19 Aug 2024 20:36:58 +0000
-Message-ID: <335909@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] hwinfo: move package to by-name
+Date: Mon, 19 Aug 2024 20:36:59 +0000
+Message-ID: <335909.patch.b0511aa2a58c@nixpkgs.nixlore.dev>
+In-Reply-To: <335909@nixpkgs.nixlore.dev>
+References: <335909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335909/commits/b0511aa2a58c7cb2e63cd814e231ecae733439a2
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow-up from https://github.com/NixOS/nixpkgs/pull/334633#pullrequestreview-2244309876
-
-This PR includes several improvements to the hwinfo package.
-See the individual commits for more details.
-
-The newly introduced tests pass.
-The updater seems to be working.
-
-This also fixes another possible use of `/usr/bin/`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hw/hwinfo/package.nix   | 68 +++++++++++++++++++++++++++
+ pkgs/tools/system/hwinfo/default.nix | 70 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 68 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/hw/hwinfo/package.nix
+ delete mode 100644 pkgs/tools/system/hwinfo/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335909
-base-commit: c79da508a6bea132f3a0debcec870063f99078f1
+diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
+new file mode 100644
+index 000000000000..c1e8ceb25304
+--- /dev/null
++++ b/pkgs/by-name/hw/hwinfo/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  flex,
++  libuuid,
++  libx86emu,
++  perl,
++  kmod,
++  systemdMinimal,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "hwinfo";
++  version = "23.2";
++
++  src = fetchFromGitHub {
++    owner = "opensuse";
++    repo = "hwinfo";
++    rev = version;
++    hash = "sha256-YAhsnE1DJ5UlYAuhDxS/5IpfIJB6DrhCT3E0YiKENjU=";
++  };
++
++  nativeBuildInputs = [ flex ];
++
++  buildInputs = [
++    libuuid
++    libx86emu
++    perl
++  ];
++
++  postPatch = ''
++    # VERSION and changelog are usually generated using Git
++    # unless HWINFO_VERSION is defined (see Makefile)
++    export HWINFO_VERSION="${version}"
++    sed -i 's|^\(TARGETS\s*=.*\)\<changelog\>\(.*\)$|\1\2|g' Makefile
++
++    substituteInPlace Makefile --replace "/sbin" "/bin" --replace "/usr/" "/"
++    substituteInPlace src/isdn/cdb/Makefile --replace "lex isdn_cdb.lex" "flex isdn_cdb.lex"
++    substituteInPlace hwinfo.pc.in --replace "prefix=/usr" "prefix=$out"
++
++    # replace absolute paths with relative, we will prefix PATH later
++    substituteInPlace src/hd/hd_int.h \
++      --replace-fail "/sbin/modprobe" "${kmod}/bin/modprobe" \
++      --replace-fail "/sbin/rmmod" "${kmod}/bin/rmmod" \
++      --replace-fail "/usr/bin/udevinfo" "${systemdMinimal}/bin/udevinfo" \
++      --replace-fail "/usr/bin/udevadm" "${systemdMinimal}/bin/udevadm"
++
++    # check for leftover references to FHS binaries.
++    if grep /sbin /usr/bin src/hd/hd_int.h
++    then
++      echo "Santity check failed. The above lines should be replaced in src/hd/hd_int.h"
++      exit 1
++    fi
++  '';
++
++  makeFlags = [ "LIBDIR=/lib" ];
++
++  installFlags = [ "DESTDIR=$(out)" ];
++
++  meta = with lib; {
++    description = "Hardware detection tool from openSUSE";
++    license = licenses.gpl2Only;
++    homepage = "https://github.com/openSUSE/hwinfo";
++    maintainers = with maintainers; [ bobvanderlinden ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
+deleted file mode 100644
+index 7798a5903e97..000000000000
+--- a/pkgs/tools/system/hwinfo/default.nix
++++ /dev/null
+@@ -1,70 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  flex,
+-  libuuid,
+-  libx86emu,
+-  perl,
+-  kmod,
+-  systemdMinimal,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "hwinfo";
+-  version = "23.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "opensuse";
+-    repo = "hwinfo";
+-    rev = version;
+-    hash = "sha256-YAhsnE1DJ5UlYAuhDxS/5IpfIJB6DrhCT3E0YiKENjU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    flex
+-  ];
+-
+-  buildInputs = [
+-    libuuid
+-    libx86emu
+-    perl
+-  ];
+-
+-  postPatch = ''
+-    # VERSION and changelog are usually generated using Git
+-    # unless HWINFO_VERSION is defined (see Makefile)
+-    export HWINFO_VERSION="${version}"
+-    sed -i 's|^\(TARGETS\s*=.*\)\<changelog\>\(.*\)$|\1\2|g' Makefile
+-
+-    substituteInPlace Makefile --replace "/sbin" "/bin" --replace "/usr/" "/"
+-    substituteInPlace src/isdn/cdb/Makefile --replace "lex isdn_cdb.lex" "flex isdn_cdb.lex"
+-    substituteInPlace hwinfo.pc.in --replace "prefix=/usr" "prefix=$out"
+-
+-    # replace absolute paths with relative, we will prefix PATH later
+-    substituteInPlace src/hd/hd_int.h \
+-      --replace-fail "/sbin/modprobe" "${kmod}/bin/modprobe" \
+-      --replace-fail "/sbin/rmmod" "${kmod}/bin/rmmod" \
+-      --replace-fail "/usr/bin/udevinfo" "${systemdMinimal}/bin/udevinfo" \
+-      --replace-fail "/usr/bin/udevadm" "${systemdMinimal}/bin/udevadm"
+-
+-    # check for leftover references to FHS binaries.
+-    if grep /sbin /usr/bin src/hd/hd_int.h
+-    then
+-      echo "Santity check failed. The above lines should be replaced in src/hd/hd_int.h"
+-      exit 1
+-    fi
+-  '';
+-
+-  makeFlags = [ "LIBDIR=/lib" ];
+-
+-  installFlags = [ "DESTDIR=$(out)" ];
+-
+-  meta = with lib; {
+-    description = "Hardware detection tool from openSUSE";
+-    license = licenses.gpl2Only;
+-    homepage = "https://github.com/openSUSE/hwinfo";
+-    maintainers = with maintainers; [ bobvanderlinden ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aba3cf0100fc..9f76a0e4a078 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8813,8 +8813,6 @@ with pkgs;
+ 
+   humanfriendly = with python3Packages; toPythonApplication humanfriendly;
+ 
+-  hwinfo = callPackage ../tools/system/hwinfo { };
+-
+   hw-probe = perlPackages.callPackage ../tools/system/hw-probe { };
+ 
+   hybridreverb2 = callPackage ../applications/audio/hybridreverb2 { };

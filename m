@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] element-web: don't inherit jitsi-meet's knownVulnerabilities
-Date: Mon, 19 Aug 2024 14:07:26 +0000
-Message-ID: <335803.merged.1724076446@nixpkgs.nixlore.dev>
-In-Reply-To: <335803@nixpkgs.nixlore.dev>
-References: <335803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: add ozone platform hint for wayland
+Date: Mon, 19 Aug 2024 14:07:34 +0000
+Message-ID: <335608.c2296670718@nixpkgs.nixlore.dev>
+In-Reply-To: <335608@nixpkgs.nixlore.dev>
+References: <335608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335803
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335608#issuecomment-2296670718
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ffd1e06c996bef885aa65fd947e316b89d41dd75.
+> but I take it it's working
+
+yes, the app starts.

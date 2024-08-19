@@ -1,15 +1,21 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/geoclue2: add compass and static sources
-Date: Sun, 18 Aug 2024 23:47:10 +0000
-Message-ID: <329654.c2295438669@nixpkgs.nixlore.dev>
-In-Reply-To: <329654@nixpkgs.nixlore.dev>
-References: <329654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
+Date: Mon, 19 Aug 2024 07:51:46 +0000
+Message-ID: <329938.c2295895981@nixpkgs.nixlore.dev>
+In-Reply-To: <329938@nixpkgs.nixlore.dev>
+References: <329938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329654#issuecomment-2295438669
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#issuecomment-2295895981
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl I haven't tested this yet but it looks good to me. Considering this is complete re-implementation of this PR with nothing in common, do you want to open a new PR? Otherwise I can update this PR with your code.
+When I remove `doCheck = true` in `pkgs/applications/misc/feedbackd/default.nix`, it no longer compiles:
+```
+Run-time dependency umockdev-1.0 found: NO (tried pkgconfig)
+
+tests/meson.build:3:15: ERROR: Dependency "umockdev-1.0" not found, tried pkgconfig
+```
+Is that expected?

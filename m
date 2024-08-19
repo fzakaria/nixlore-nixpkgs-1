@@ -1,57 +1,58 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-24.05] Backport Hyprland module 315827, 318759, 320737, 322591
-Date: Mon, 19 Aug 2024 05:14:26 +0000
-Message-ID: <335732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/hyprland: disable wlr-portal for Hyprland
+Date: Mon, 19 Aug 2024 05:14:27 +0000
+Message-ID: <335732.patch.8d03ed320209@nixpkgs.nixlore.dev>
+In-Reply-To: <335732@nixpkgs.nixlore.dev>
+References: <335732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335732/commits/8d03ed320209befdc4cca2d1f336f64ba98adddb
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This commit:
+- Adds wlr-portal override of wayland-session module (enabled by default)
+- Disable it for hyprland module
 
-Stable is on Hyprland v0.41.2 so it makes sense to backport #322591 but the prerequisite commits are also needed.
-
-Backports 
-- #315827
-- #318759
-- #320737
-- #322591
-
-I believe the consensus was to run these on unstable for a while and backport these.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0b0b7cefcce7f67bd56e2903be34db579b22528a)
 ---
+ nixos/modules/programs/wayland/hyprland.nix        | 1 +
+ nixos/modules/programs/wayland/wayland-session.nix | 9 +++++++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335732
-base-commit: 3f38e71a8e23a27569acbbfee0e83b76c86fa569
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index f5ca741f9432..1d6fe4f102cd 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -70,6 +70,7 @@ in
+     (import ./wayland-session.nix {
+       inherit lib pkgs;
+       xwayland = cfg.xwayland.enable;
++      wlr-portal = false; # Hyprland has its own portal, wlr is not needed
+     })
+   ]);
+ 
+diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
+index e9c12da156ab..094af8388c72 100644
+--- a/nixos/modules/programs/wayland/wayland-session.nix
++++ b/nixos/modules/programs/wayland/wayland-session.nix
+@@ -1,4 +1,9 @@
+-{ lib, pkgs, xwayland ? true }:
++{
++  lib,
++  pkgs,
++  xwayland ? true,
++  wlr-portal ? true,
++}:
+ 
+ {
+   security = {
+@@ -14,5 +19,5 @@
+     xwayland.enable = lib.mkDefault xwayland;
+   };
+ 
+-  xdg.portal.wlr.enable = lib.mkDefault true;
++  xdg.portal.wlr.enable = wlr-portal;
+ }

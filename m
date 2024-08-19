@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.15.2 -> 8.15.3
-Date: Mon, 19 Aug 2024 18:40:33 +0000
-Message-ID: <334565.c2297204069@nixpkgs.nixlore.dev>
-In-Reply-To: <334565@nixpkgs.nixlore.dev>
-References: <334565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Mon, 19 Aug 2024 18:56:53 +0000
+Message-ID: <334715.c2297233395@nixpkgs.nixlore.dev>
+In-Reply-To: <334715@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334565#issuecomment-2297204069
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#issuecomment-2297233395
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libvips/libvips/compare/v8.15.2...v8.15.3
+Apologies for the radio silence, I've been ill.

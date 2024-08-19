@@ -1,26 +1,29 @@
-From: "tobtobxx" <tobtobxx@users.noreply.github.com>
+From: "TobTobXX" <git@tobtobxx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bind: Fix cacheNetworks option
-Date: Mon, 19 Aug 2024 14:40:14 +0000
-Message-ID: <335832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bind: Fix cacheNetworks option
+Date: Mon, 19 Aug 2024 14:40:15 +0000
+Message-ID: <335832.patch.26fbd1adbe13@nixpkgs.nixlore.dev>
+In-Reply-To: <335832@nixpkgs.nixlore.dev>
+References: <335832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335832/commits/26fbd1adbe13cbe7205a16e8c0eca9ba99139642
 X-GitHub-Login: tobtobxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-services.bind.cacheNetworks should only apply to recursive queryies, as per the option documentation:
+services.bind.cacheNetworks should only apply to recursive queryies, as
+per the option documentation:
 > Note that this is for recursive queries – all networks are allowed to
 > query zones configured with the zones option by default [...].
 
-This would correspond to the `allow-query-cache` option in named.conf, as per the BIND docs[1]:
+This would correspond to the `allow-query-cache` option in named.conf,
+as per the BIND docs[1]:
 > Specifies which hosts (an IP address list) can access this server’s
 > cache and thus effectively controls recursion.
 
-And not `allow-query`, which restricts all requests (including requests where the server has authority) [2]:
+And not `allow-query`, which restricts all requests (including requests
+where the server has authority) [2]:
 > Specifies which hosts (an IP address list) are allowed to send queries
 > to this resolver.
 > [...]
@@ -29,37 +32,46 @@ And not `allow-query`, which restricts all requests (including requests where th
 
 [1]: https://bind9.readthedocs.io/en/v9.20.0/reference.html#namedconf-statement-allow-query-cache
 [2]: https://bind9.readthedocs.io/en/v9.20.0/reference.html#namedconf-statement-allow-query
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 4 +++-
+ nixos/modules/services/networking/bind.nix        | 5 +----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335832
-base-commit: f17c1d575af7d0d791dc3adbb29c4c85c5ea916c
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 4a6bf60a6c24..ab018c6ac5aa 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -900,7 +900,9 @@
+ 
+ - `freecad` now supports addons and custom configuration in nix-way, which can be used by calling `freecad.customize`.
+ 
+-## Detailed Migration Information {#sec-release-24.11-migration}
++- `bind.cacheNetworks` now only controls access for recursive queries, where it previously controlled access for all queries.
++
++## Detailed migration information {#sec-release-24.11-migration}
+ 
+ ### `sound` options removal {#sec-release-24.11-migration-sound}
+ 
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index 6079062db6c3..41c099cd130c 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -38,9 +38,6 @@ let
+         description = ''
+           List of address ranges allowed to query this zone. Instead of the address(es), this may instead
+           contain the single string "any".
+-
+-          NOTE: This overrides the global-level `allow-query` setting, which is set to the contents
+-          of `cachenetworks`.
+         '';
+         default = [ "any" ];
+       };
+@@ -65,7 +62,7 @@ let
+       options {
+         listen-on { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
+         listen-on-v6 { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
+-        allow-query { cachenetworks; };
++        allow-query-cache { cachenetworks; };
+         blackhole { badnetworks; };
+         forward ${cfg.forward};
+         forwarders { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };

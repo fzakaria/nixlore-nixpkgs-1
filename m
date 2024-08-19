@@ -1,17 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add function to generate a config file with out of band values
-Date: Mon, 19 Aug 2024 13:58:16 +0000
-Message-ID: <328472.rc1721839544@nixpkgs.nixlore.dev>
-In-Reply-To: <328472.rc1721020391@nixpkgs.nixlore.dev>
-References: <328472@nixpkgs.nixlore.dev> <328472.rc1721020391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/perlless: correct documented warning
+Date: Mon, 19 Aug 2024 14:13:12 +0000
+Message-ID: <328513.c2296683369@nixpkgs.nixlore.dev>
+In-Reply-To: <328513@nixpkgs.nixlore.dev>
+References: <328513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472#discussion_r1721839544
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328513#issuecomment-2296683369
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> I would agree but then the option of `system.disableInstallerTools` would no longer be honoured.
 
-TIL this exists, what a great feature.
+What about creating an option for this, say `includeNixosRebuild`. This way it would be possible to flag `disableInstallerTools` as incompatible with `includeNixosRebuild`

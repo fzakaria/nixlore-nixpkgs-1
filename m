@@ -1,22 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runiq: add workarounds for building with Rust 1.80.0
-Date: Mon, 19 Aug 2024 14:18:35 +0000
-Message-ID: <335826.rc1721870735@nixpkgs.nixlore.dev>
-In-Reply-To: <335826.patch.aece3b2d010d@nixpkgs.nixlore.dev>
-References: <335826@nixpkgs.nixlore.dev> <335826.patch.aece3b2d010d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-web: don't inherit jitsi-meet's knownVulnerabilities
+Date: Mon, 19 Aug 2024 14:18:42 +0000
+Message-ID: <335753.c2296695750@nixpkgs.nixlore.dev>
+In-Reply-To: <335753@nixpkgs.nixlore.dev>
+References: <335753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335826#discussion_r1721870735
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335753#issuecomment-2296695750
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/runiq/default.nix b/pkgs/tools/text/runiq/default.nix
-> @@ -15,6 +15,9 @@ rustPlatform.buildRustPackage rec {
->      darwin.apple_sdk.frameworks.Security
->    ];
->  
-> +  cargoBuildFlags = [ "-Z avoid-dev-deps" ];
-
-I don't know if this is good enough, but please add a comment here to indicate the intention.
+I’ve reported this to Element.

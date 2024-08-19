@@ -1,47 +1,71 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miracle-wm: 0.3.0 -> 0.3.2, fix build
-Date: Mon, 19 Aug 2024 09:43:21 +0000
-Message-ID: <335772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miracle-wm: 0.3.0 -> 0.3.2, fix build
+Date: Mon, 19 Aug 2024 09:43:22 +0000
+Message-ID: <335772.patch.fecc6af46265@nixpkgs.nixlore.dev>
+In-Reply-To: <335772@nixpkgs.nixlore.dev>
+References: <335772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335772/commits/fecc6af462655f2f061957b2b12bf6fe62dd768f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/miracle-wm/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335772
-base-commit: 6cb5757dce96718ad47108f0a5a3ff1b2b9b96c2
+diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
+index e29deb34f943..c93995188502 100644
+--- a/pkgs/by-name/mi/miracle-wm/package.nix
++++ b/pkgs/by-name/mi/miracle-wm/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   gitUpdater,
+   nixosTests,
+   boost,
+@@ -19,20 +20,30 @@
+   nlohmann_json,
+   pcre2,
+   pkg-config,
++  wayland,
+   yaml-cpp,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miracle-wm";
+-  version = "0.3.0";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mattkae";
+     repo = "miracle-wm";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Ss93yI33e+XFjbKedbBjmYHkjPeWUWxEStwNTgTszA4=";
++    hash = "sha256-T5KDnUy/+wRL74v48i3D1OQrHuIoI1WUeybx9D7y+8Y=";
+   };
+ 
++  patches = [
++    # Remove when https://github.com/mattkae/miracle-wm/pull/211 merged & in release
++    (fetchpatch {
++      name = "0001-miracle-wm-Dont-ignore-PKG_CONFIG_PATH.patch";
++      url = "https://github.com/mattkae/miracle-wm/commit/a9fe6ed1e7dc605f72e18cdc2d19afb3c187be3a.patch";
++      hash = "sha256-zzOwqUjyZGYIy/3BvOiedfCubrqaeglvsAzTXyq3wYU=";
++    })
++  ];
++
+   postPatch =
+     ''
+       substituteInPlace session/usr/local/share/wayland-sessions/miracle-wm.desktop.in \
+@@ -66,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mir
+     nlohmann_json
+     pcre2
++    wayland
+     yaml-cpp
+   ];
+ 

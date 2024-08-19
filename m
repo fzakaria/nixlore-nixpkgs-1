@@ -1,56 +1,103 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: Unable to update suwayomi-server by setting package field
-Date: Mon, 19 Aug 2024 22:34:17 +0000
-Message-ID: <335933@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/56] haskell.packages.ghc910.haskell-language-server: fix package
+Date: Mon, 19 Aug 2024 22:34:18 +0000
+Message-ID: <335932.patch.c4f8cd1a4498@nixpkgs.nixlore.dev>
+In-Reply-To: <335932@nixpkgs.nixlore.dev>
+References: <335932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335933
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335932/commits/c4f8cd1a4498e9803ef00b77ba9a6ea8e7884a4a
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Unable to update suwayomi-server by setting package field as such:
-```
-suwayomi-server = {
-  enable = true;
-  package = pkgs.unstable.suwayomi-server;
-};
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set package to unstable
-2. Service is not updated
-
-### Expected behavior
-Suwayomi Server should be running using the unstable package
-
-
-### Notify maintainers
-
-@RatCornu 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.20240704.c0d0be0`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - nixpkgs: `not found`
-```
-
 ---
+ .../haskell-modules/configuration-ghc-9.10.x.nix    | 13 ++++++++++---
+ .../configuration-hackage2nix/main.yaml             |  1 +
+ .../haskell-modules/hackage-packages.nix            | 13 +++++++++++++
+ 3 files changed, 24 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335933
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index a41e2cebc2bf..0dd47690b4dc 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -68,11 +68,14 @@ self: super: {
+   apply-refact = doDistribute self.apply-refact_0_14_0_0;
+   attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_2_0;
+   extensions = doDistribute self.extensions_0_1_0_2;
++  fourmolu = doDistribute self.fourmolu_0_16_2_0;
+   hashable = doDistribute self.hashable_1_4_7_0;
+   integer-conversion = doDistribute self.integer-conversion_0_1_1;
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_1_20240511;
++  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
+   lens = doDistribute self.lens_5_3_2;
+   lukko = doDistribute self.lukko_0_1_2;
++  ormolu = doDistribute self.ormolu_0_7_7_0;
+   primitive = doDistribute (dontCheck self.primitive_0_9_0_0); # tests introduce a recursive dependency via hspec
+   quickcheck-instances = doDistribute self.quickcheck-instances_0_3_31;
+   rebase = doDistribute self.rebase_1_21_1;
+@@ -83,15 +86,15 @@ self: super: {
+   uuid-types = doDistribute self.uuid-types_1_0_6;
+ 
+   # A given major version of ghc-exactprint only supports one version of GHC.
+-  ghc-exactprint = doDistribute self.ghc-exactprint_1_10_0_0;
+-  ghc-exactprint_1_10_0_0 = addBuildDepends [
++  ghc-exactprint = doDistribute self.ghc-exactprint_1_9_0_0;
++  ghc-exactprint_1_9_0_0 = addBuildDepends [
+     self.Diff
+     self.extra
+     self.ghc-paths
+     self.silently
+     self.syb
+     self.HUnit
+-  ] super.ghc-exactprint_1_10_0_0;
++  ] super.ghc-exactprint_1_9_0_0;
+ 
+   #
+   # Jailbreaks
+@@ -120,4 +123,8 @@ self: super: {
+   lukko_0_1_2 = dontCheck super.lukko_0_1_2; # doesn't compile with tasty ==1.4.*
+   resolv = dontCheck super.resolv; # doesn't compile with filepath ==1.5.*
+   primitive-unlifted = dontCheck super.primitive-unlifted; # doesn't compile with primitive ==0.9.*
++
++  haskell-language-server = disableCabalFlag "retrie" (disableCabalFlag "hlint" (disableCabalFlag "stylishhaskel" (super.haskell-language-server.override {stylish-haskell = null;retrie = null;apply-refact=null;hlint = null;})));
++
++
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index bac7d621854b..cb0e9538c901 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -66,6 +66,7 @@ extra-packages:
+   - ghc-exactprint == 1.5.*             # 2023-03-30: needed for GHC == 9.2
+   - ghc-exactprint == 1.6.*             # 2023-03-30: needed for GHC == 9.4
+   - ghc-exactprint == 1.8.*             # 2024-05-20: needed for GHC == 9.8
++  - ghc-exactprint == 1.9.*             # 2024-08-27: needed for GHC == 9.10
+   - ghc-lib == 9.2.*                    # 2022-02-17: preserve for GHC 8.10, 9.0
+   - ghc-lib == 9.8.*                    # 2024-05-19: preserve for GHC 9.8
+   - ghc-lib-parser == 9.2.*             # 2022-02-17: preserve for GHC 8.10, 9.0
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8c71a28fcfdd..917fa6657031 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -120625,6 +120625,19 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
++  "ghc-exactprint_1_9_0_0" = callPackage
++    ({ mkDerivation }:
++     mkDerivation {
++       pname = "ghc-exactprint";
++       version = "1.9.0.0";
++       sha256 = "195y3yy7bjrx3b21nqrhxrnbxidaydb9g28i37wqx5glv8y65v51";
++       isLibrary = true;
++       isExecutable = true;
++       description = "ExactPrint for GHC";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "ghc-exactprint_1_10_0_0" = callPackage
+     ({ mkDerivation }:
+      mkDerivation {

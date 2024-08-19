@@ -1,26 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbox-services: init at 0.6.0
-Date: Mon, 19 Aug 2024 13:51:42 +0000
-Message-ID: <335821.c2296633908@nixpkgs.nixlore.dev>
-In-Reply-To: <335821@nixpkgs.nixlore.dev>
-References: <335821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uwsm: init
+Date: Mon, 19 Aug 2024 13:52:17 +0000
+Message-ID: <335625.c2296635376@nixpkgs.nixlore.dev>
+In-Reply-To: <335625@nixpkgs.nixlore.dev>
+References: <335625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335821#issuecomment-2296633908
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335625#issuecomment-2296635376
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build is currently failing on
+I'll try to implement merging configurations.
 
-```
-   Compiling mbtiles v0.9.1
-error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
-   --> /build/bbox-services-0.6.0-vendor.tar.gz/mbtiles/src/mbtiles.rs:135:21
-    |
-135 |         let query = query! {"SELECT tile_data from tiles where zoom_level = ? AND tile_column = ? AND tile_row = ?", z, x, y};
-    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `query` (in Nightly builds, run with -Z macro-backtrace for more info)
-```
+> I don't see anyone actually declaring their whole configuration in `/etc/xdg/hypr`
+
+Not yet, since there's no option for it, so it's not very discoverable. I assume if we add the possibility there'd be at least one person who'd do it over using Home Manager. I know some people aren't too keen on HM.

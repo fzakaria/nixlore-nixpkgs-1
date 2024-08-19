@@ -1,19 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widelands: darwin support
-Date: Mon, 19 Aug 2024 19:15:56 +0000
-Message-ID: <335858.c2297266958@nixpkgs.nixlore.dev>
-In-Reply-To: <335858@nixpkgs.nixlore.dev>
-References: <335858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
+Date: Mon, 19 Aug 2024 19:16:05 +0000
+Message-ID: <335666.rc1722240165@nixpkgs.nixlore.dev>
+In-Reply-To: <335666.rc1721509710@nixpkgs.nixlore.dev>
+References: <335666@nixpkgs.nixlore.dev> <335666.rc1721509710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335858#issuecomment-2297266958
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#discussion_r1722240165
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335858` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/bm/bmake/setup-hook.sh b/pkgs/by-name/bm/bmake/setup-hook.sh
+> @@ -42,11 +41,9 @@ bmakeCheckPhase() {
+> [...]
+>              ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
+>              SHELL="$SHELL"
+> -            # Old bash empty array hack
+> -            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+> -            ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
+> -            ${checkTarget}
+>          )
+> +        : "${checkFlags:=VERBOSE=y}"
 
-  1 package built:
-
-- widelands
+One more note: The `: ${var:=default}` pattern is used in other setup hooks already, for example in `cmake`. So my vote would be to... just use it that way, too.

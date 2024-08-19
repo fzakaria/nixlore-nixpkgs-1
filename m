@@ -1,21 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] electron_31: init at 31.4.0, electron: bump default version to v31, electron-chromedriver_31: 31.3.0 -> 31.4.0
-Date: Mon, 19 Aug 2024 18:58:28 +0000
-Message-ID: <333907.c2297236271@nixpkgs.nixlore.dev>
-In-Reply-To: <333907@nixpkgs.nixlore.dev>
-References: <333907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.notobuilder: init at 0-unstable-2024-08-03
+Date: Mon, 19 Aug 2024 20:38:59 +0000
+Message-ID: <333709.rc1722323576@nixpkgs.nixlore.dev>
+In-Reply-To: <333709.rc1720930611@nixpkgs.nixlore.dev>
+References: <333709@nixpkgs.nixlore.dev> <333709.rc1720930611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907#issuecomment-2297236271
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709#discussion_r1722323576
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * redisinsight (`ModuleNotFoundError: No module named 'distutils'`)
+> diff --git a/pkgs/development/python-modules/paintcompiler/default.nix b/pkgs/development/python-modules/paintcompiler/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    hash = "sha256-dmVBQUUyFc71zq8fXBQ4ii/llrGdtUCOponCzSeut6g=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    fonttools
+> +    black
 
-fixed by https://github.com/NixOS/nixpkgs/pull/335874
-
-> * threema-desktop https://hydra.nixos.org/build/269178821/nixlog/1
-
-fixed by https://github.com/NixOS/nixpkgs/pull/335883
+Because it can decompile COLR tables to python files and format these with black.

@@ -1,17 +1,19 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: add ozone platform hint for wayland
-Date: Mon, 19 Aug 2024 14:07:34 +0000
-Message-ID: <335608.c2296670718@nixpkgs.nixlore.dev>
-In-Reply-To: <335608@nixpkgs.nixlore.dev>
-References: <335608@nixpkgs.nixlore.dev>
+Subject: Re: GitLab test reliably hangs with erofs-utils 1.8.1
+Date: Mon, 19 Aug 2024 14:08:32 +0000
+Message-ID: <335611.c2296672833@nixpkgs.nixlore.dev>
+In-Reply-To: <335611@nixpkgs.nixlore.dev>
+References: <335611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335608#issuecomment-2296670718
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335611#issuecomment-2296672833
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I take it it's working
+It almost certainly comes from this invocation of `mkfs.erofs`:
 
-yes, the app starts.
+https://github.com/NixOS/nixpkgs/blob/097350409e37e6fd7d6f93610107fa15f6d82911/nixos/modules/virtualisation/qemu-vm.nix#L140C9-L153C1
+
+I'll hopefully have time to look at this in more detail soon.

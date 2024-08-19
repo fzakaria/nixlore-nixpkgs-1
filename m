@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maui-shell: remove
-Date: Sun, 18 Aug 2024 20:38:11 +0000
-Message-ID: <327296.merged.1724013491@nixpkgs.nixlore.dev>
-In-Reply-To: <327296@nixpkgs.nixlore.dev>
-References: <327296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: add icu to FHS env
+Date: Mon, 19 Aug 2024 05:47:12 +0000
+Message-ID: <327273.c2295716536@nixpkgs.nixlore.dev>
+In-Reply-To: <327273@nixpkgs.nixlore.dev>
+References: <327273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327296
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327273#issuecomment-2295716536
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f567598371a8dc32ae018dd97127d0a62c4e5aed.
+Superseded by #335737

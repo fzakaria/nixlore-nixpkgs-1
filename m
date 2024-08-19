@@ -1,21 +1,30 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "nuwawa" <nuwawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] materialgram: init at 5.4.1.1
-Date: Mon, 19 Aug 2024 21:25:47 +0000
-Message-ID: <321531.c2297485347@nixpkgs.nixlore.dev>
-In-Reply-To: <321531@nixpkgs.nixlore.dev>
-References: <321531@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 21:36:56 +0000
+Message-ID: <321531.rc1722374965@nixpkgs.nixlore.dev>
+In-Reply-To: <321531.patch.9e2357e0dfc4@nixpkgs.nixlore.dev>
+References: <321531@nixpkgs.nixlore.dev> <321531.patch.9e2357e0dfc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321531#issuecomment-2297485347
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321531#discussion_r1722374965
+X-GitHub-Login: nuwawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oluceps @Aleksanaa [package.nix](https://gist.github.com/Kamillaova/3ca3bca61d3d7568cc5f6cc52a835267)
+> diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  finalAttrs: previousAttrs: {
+> +    pname = "materialgram";
+> +    version = "5.2.1.1";
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "kukuruzka165";
+> +      repo = "materialgram";
+> +      rev = "v${finalAttrs.version}";
 
-this version works, I think the only changed part is the version
-
-tested on x86_64-linux (cc @dvtfl @incycledream), aarch64-darwin
-
-https://github.com/user-attachments/assets/02b96ca2-1244-4a8f-8ac5-d2ebc15559f9
+nitpick:
+```suggestion
+      rev = "refs/tags/v${finalAttrs.version}";
+```

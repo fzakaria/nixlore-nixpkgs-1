@@ -1,26 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiofiles: 23.2.1 -> 24.1.0
-Date: Mon, 19 Aug 2024 09:22:25 +0000
-Message-ID: <322279.rc1721476470@nixpkgs.nixlore.dev>
-In-Reply-To: <322279.patch.d4e720fcd671@nixpkgs.nixlore.dev>
-References: <322279@nixpkgs.nixlore.dev> <322279.patch.d4e720fcd671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-24.05]_dwarfs:_0.7.5_?= =?utf-8?q?=E2=86=92_0.9.10?=
+Date: Mon, 19 Aug 2024 23:50:35 +0000
+Message-ID: <322181.c2297708962@nixpkgs.nixlore.dev>
+In-Reply-To: <322181@nixpkgs.nixlore.dev>
+References: <322181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322279#discussion_r1721476470
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322181#issuecomment-2297708962
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
-> @@ -11,7 +11,7 @@
->  
->  buildPythonPackage rec {
->    pname = "aiofiles";
-> -  version = "23.2.1";
-> +  version = "24.1.0";
->    format = "pyproject";
+Result of `nixpkgs-review pr 322181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pyproject = true;
-```
+  1 package built:
+
+- dwarfs

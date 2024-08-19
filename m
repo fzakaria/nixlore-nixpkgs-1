@@ -1,71 +1,51 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.mdtraj
-Date: Mon, 19 Aug 2024 21:17:58 +0000
-Message-ID: <335922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] dbeaver-bin: fix crash at startup
+Date: Mon, 19 Aug 2024 21:20:20 +0000
+Message-ID: <335923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335922
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335923
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Fixes #330889
 
-``` shell
-nix build --impure --expr 'let nixpkgs = builtins.getFlake "github:nixos/nixpkgs/nixpkgs-unstable"; pkgs = nixpkgs.legacyPackages.x86_64-linux; in pkgs.python3Packages.mdtraj'
-```
+(cherry picked and adapted from commit da69826d745bdad0f2d9fc00830403387c6f3eb7)
 
-### Build log
+## Description of changes
 
-```
-Running phase: patchPhase
-applying patch /nix/store/45xz4hyhik3f56j2hzg05dvm3kafnjws-gsd_3-compatibility.patch
-patching file devtools/conda-envs/test.yaml
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file devtools/conda-envs/test.yaml.rej
-patching file mdtraj/formats/gsd.py
-Hunk #1 FAILED at 32.
-Hunk #2 FAILED at 41.
-Hunk #3 FAILED at 57.
-Hunk #4 FAILED at 85.
-Hunk #5 FAILED at 99.
-Hunk #6 FAILED at 119.
-Hunk #7 FAILED at 134.
-Hunk #8 FAILED at 147.
-Hunk #9 FAILED at 155.
-Hunk #10 FAILED at 167.
-Hunk #11 FAILED at 177.
-Hunk #12 FAILED at 185.
-Hunk #13 FAILED at 208.
-Hunk #14 FAILED at 231.
-Hunk #15 FAILED at 263.
-Hunk #16 FAILED at 283.
-16 out of 16 hunks FAILED -- saving rejects to file mdtraj/formats/gsd.py.rej
-```
+## Things done
 
-### Notify maintainers
-
-@natsukium
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.45, NixOS, 24.05 (Uakari), 24.05.20240815.c3d4ac7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/7sprarsdfz9qcd7859phvr9nvhi14mri-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335922
+GitHub: https://github.com/NixOS/nixpkgs/pull/335923
+base-commit: f1bad50880bae73ff2d82fafc22010b4fc097a9c

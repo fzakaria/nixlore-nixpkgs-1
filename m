@@ -1,15 +1,19 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Mon, 19 Aug 2024 14:26:24 +0000
-Message-ID: <332957.c2296713792@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] compressDrv and compressDrvWeb follow up
+Date: Mon, 19 Aug 2024 16:12:18 +0000
+Message-ID: <332752.r2245956870@nixpkgs.nixlore.dev>
+In-Reply-To: <332752@nixpkgs.nixlore.dev>
+References: <332752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2296713792
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332752#pullrequestreview-2245956870
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a fix for `swc`: https://github.com/NixOS/nixpkgs/pull/335823
+Approved.
+
+Built, tested, approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

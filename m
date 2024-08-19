@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdvlk: apply nixfmt-rfc-style, move to finalAttrs, pkgs/by-name
-Date: Mon, 19 Aug 2024 05:56:26 +0000
-Message-ID: <335424.merged.1724046986@nixpkgs.nixlore.dev>
-In-Reply-To: <335424@nixpkgs.nixlore.dev>
-References: <335424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meteor-git: init at 0.22.0 (and add self to maintainer-list.nix)
+Date: Mon, 19 Aug 2024 06:20:50 +0000
+Message-ID: <335282.c2295754277@nixpkgs.nixlore.dev>
+In-Reply-To: <335282@nixpkgs.nixlore.dev>
+References: <335282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335424
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335282#issuecomment-2295754277
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64481d023aa2221f74a1badd8b78617670b10a7d.
+Thanks for addressing all the suggestions, @nebunebu, much appreciated and welcome to nixpkgs 🙂

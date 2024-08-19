@@ -1,15 +1,19 @@
-From: "hsiangkao" <hsiangkao@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab test reliably hangs with erofs-utils 1.8.1
-Date: Mon, 19 Aug 2024 06:49:40 +0000
-Message-ID: <335611.c2295791535@nixpkgs.nixlore.dev>
-In-Reply-To: <335611@nixpkgs.nixlore.dev>
-References: <335611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.2.14 -> 5.3.1
+Date: Mon, 19 Aug 2024 06:50:02 +0000
+Message-ID: <335728.c2295792096@nixpkgs.nixlore.dev>
+In-Reply-To: <335728@nixpkgs.nixlore.dev>
+References: <335728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335611#issuecomment-2295791535
-X-GitHub-Login: hsiangkao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335728#issuecomment-2295792096
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot parse the log in the link above or reproduce locally, could someone give some hints what happens or a reproducable way?
+Result of `nixpkgs-review pr 335728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- miru

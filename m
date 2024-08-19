@@ -1,17 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.systemd-boot.memtest86: only run when `memtest86plus` is available
-Date: Mon, 19 Aug 2024 14:47:48 +0000
-Message-ID: <335825.r2245758944@nixpkgs.nixlore.dev>
-In-Reply-To: <335825@nixpkgs.nixlore.dev>
-References: <335825@nixpkgs.nixlore.dev>
+Subject: Re: Flatpaks not working with KDE Discover
+Date: Mon, 19 Aug 2024 14:48:11 +0000
+Message-ID: <335696.c2296764294@nixpkgs.nixlore.dev>
+In-Reply-To: <335696@nixpkgs.nixlore.dev>
+References: <335696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335825#pullrequestreview-2245758944
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335696#issuecomment-2296764294
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I added to kdePackages.discover and flatpak to environment.systemPackages = with pkgs within configuration.nix
 
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+What happens if instead you enable flatpaks with:
+
+    services.flatpak.enable = true; 
+
+in your `configuration.nix`?

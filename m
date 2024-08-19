@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "martiege" <martiege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-cli: 0.4.10 -> 0.4.11
-Date: Mon, 19 Aug 2024 13:10:11 +0000
-Message-ID: <335792.c2296543489@nixpkgs.nixlore.dev>
-In-Reply-To: <335792@nixpkgs.nixlore.dev>
-References: <335792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 1.3.1 -> 1.4.0
+Date: Mon, 19 Aug 2024 13:12:38 +0000
+Message-ID: <335806.c2296548303@nixpkgs.nixlore.dev>
+In-Reply-To: <335806@nixpkgs.nixlore.dev>
+References: <335806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335792#issuecomment-2296543489
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335806#issuecomment-2296548303
+X-GitHub-Login: martiege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Pinging maintainers as well @robberer @qknight @globin

@@ -1,47 +1,75 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gofumpt: 0.6.0 -> 0.7.0
-Date: Mon, 19 Aug 2024 06:29:42 +0000
-Message-ID: <335746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gofumpt: 0.6.0 -> 0.7.0
+Date: Mon, 19 Aug 2024 06:29:43 +0000
+Message-ID: <335746.patch.b79285900b76@nixpkgs.nixlore.dev>
+In-Reply-To: <335746@nixpkgs.nixlore.dev>
+References: <335746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335746/commits/b79285900b76077d2af1d77f4e9ae0938c73e1f5
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/go/gofumpt/package.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335746
-base-commit: aac35007254b1e84d387a78e31f2fefd6dd59e52
+diff --git a/pkgs/by-name/go/gofumpt/package.nix b/pkgs/by-name/go/gofumpt/package.nix
+index f2b0875a3e6c..697ab47010fe 100644
+--- a/pkgs/by-name/go/gofumpt/package.nix
++++ b/pkgs/by-name/go/gofumpt/package.nix
+@@ -1,29 +1,29 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, nix-update-script
+-, testers
+-, gofumpt
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  testers,
++  gofumpt,
+ }:
+ 
+ buildGoModule rec {
+   pname = "gofumpt";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mvdan";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-94aaLqoalFredkxaSPgJEnFtKw7GmkkL5N+I8ws9zxY=";
++    hash = "sha256-mJM0uKztX0OUQvynnxeKL9yft7X/Eh28ERg8SbZC5Ws=";
+   };
+ 
+-  vendorHash = "sha256-q8+Blzab9TLTRY2/KncIlVp53+K6YWzg1D0SS7FPM9I=";
++  vendorHash = "sha256-kJysyxROvB0eMAHbvNF+VXatEicn4ln2Vqkzp7GDWAQ=";
+ 
+   CGO_ENABLED = "0";
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+     "-X main.version=v${version}"
+   ];
+ 
+@@ -45,7 +45,10 @@ buildGoModule rec {
+     homepage = "https://github.com/mvdan/gofumpt";
+     changelog = "https://github.com/mvdan/gofumpt/releases/tag/v${version}";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ rvolosatovs katexochen ];
++    maintainers = with maintainers; [
++      rvolosatovs
++      katexochen
++    ];
+     mainProgram = "gofumpt";
+   };
+ }

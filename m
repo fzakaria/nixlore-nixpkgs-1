@@ -1,19 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiwitalk: fix build with rust 1.80
-Date: Mon, 19 Aug 2024 11:40:36 +0000
-Message-ID: <335790.c2296368999@nixpkgs.nixlore.dev>
-In-Reply-To: <335790@nixpkgs.nixlore.dev>
-References: <335790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert #314299: dhcpcd: 10.0.6 -> 10.0.8
+Date: Mon, 19 Aug 2024 11:40:43 +0000
+Message-ID: <335789.r2245333046@nixpkgs.nixlore.dev>
+In-Reply-To: <335789@nixpkgs.nixlore.dev>
+References: <335789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335790#issuecomment-2296368999
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335789#pullrequestreview-2245333046
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- kiwitalk
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_lapce_0.4.0_=E2=86=92_0.4.1?=
-Date: Mon, 19 Aug 2024 20:11:00 +0000
-Message-ID: <334842.closed.1724098260@nixpkgs.nixlore.dev>
-In-Reply-To: <334842@nixpkgs.nixlore.dev>
-References: <334842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Mon, 19 Aug 2024 20:15:33 +0000
+Message-ID: <334715.c2297371293@nixpkgs.nixlore.dev>
+In-Reply-To: <334715@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334842
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#issuecomment-2297371293
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build python312Packages.langgraph python312Packages.langgraph-checkpoint python312Packages.langgraph-checkpoint-postgres python312Packages.langgraph-checkpoint-sqlite python312Packages.langchain-mongodb python312Packages.langchain-aws python312Packages.langchain-openai python312Packages.langchain python312Packages.langchain-core python312Packages.langchain-community python312Packages.openai

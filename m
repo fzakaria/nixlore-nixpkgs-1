@@ -1,54 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runiq: add workarounds for building with Rust 1.80.0
-Date: Mon, 19 Aug 2024 14:13:12 +0000
-Message-ID: <335826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runiq: disable tests as a workaround for building with Rust 1.80.0
+Date: Mon, 19 Aug 2024 14:13:13 +0000
+Message-ID: <335826.patch.aece3b2d010d@nixpkgs.nixlore.dev>
+In-Reply-To: <335826@nixpkgs.nixlore.dev>
+References: <335826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335826/commits/aece3b2d010d8bf25783949285359df1429b4e64
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a stop gap measure to make it build with current Rust in nixpkgs.
-The issue is the `time` package which is a dependency of `bson` buried in the `dev-deps` of the package. So as a stop gap measure I disable the tests, until `bson` and `jen` are updated.
-
-cc @figsoda
-
-## Things done
-
-built using `nix-build -A runiq` on current master
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/runiq/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335826
-base-commit: 0606893752059659f1fe69875ea276bdbc4b73f3
+diff --git a/pkgs/tools/text/runiq/default.nix b/pkgs/tools/text/runiq/default.nix
+index 022667798109..eb4e79d1e0dd 100644
+--- a/pkgs/tools/text/runiq/default.nix
++++ b/pkgs/tools/text/runiq/default.nix
+@@ -15,6 +15,8 @@ rustPlatform.buildRustPackage rec {
+     darwin.apple_sdk.frameworks.Security
+   ];
+ 
++  doCheck = false; # jen / bson don't build yet with Rust 1.80.0, needed for the tests
++
+   meta = with lib; {
+     description = "Efficient way to filter duplicate lines from input, à la uniq";
+     mainProgram = "runiq";

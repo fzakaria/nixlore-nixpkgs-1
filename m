@@ -1,15 +1,15 @@
-From: "Sicheng-Pan" <Sicheng-Pan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] kdePackages.wallpaper-engine-plugin: init at 0.5.5-unstable-2024-06-16
-Date: Mon, 19 Aug 2024 05:42:32 +0000
-Message-ID: <334984.c2295712105@nixpkgs.nixlore.dev>
-In-Reply-To: <334984@nixpkgs.nixlore.dev>
-References: <334984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
+Date: Mon, 19 Aug 2024 05:47:49 +0000
+Message-ID: <334826.c2295717155@nixpkgs.nixlore.dev>
+In-Reply-To: <334826@nixpkgs.nixlore.dev>
+References: <334826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334984#issuecomment-2295712105
-X-GitHub-Login: Sicheng-Pan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#issuecomment-2295717155
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Please take another look at the PR, and let me know if there is anything else I should do!
+Should this be merged now ? Any remaining blocker ?

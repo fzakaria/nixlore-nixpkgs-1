@@ -1,25 +1,22 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.4.5 -> 0.5.1
-Date: Mon, 19 Aug 2024 14:40:22 +0000
-Message-ID: <335795.rc1721904819@nixpkgs.nixlore.dev>
-In-Reply-To: <335795.rc1721872552@nixpkgs.nixlore.dev>
-References: <335795@nixpkgs.nixlore.dev> <335795.rc1721872552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.8.0 -> 2024.8.1
+Date: Mon, 19 Aug 2024 14:40:37 +0000
+Message-ID: <335828.c2296747376@nixpkgs.nixlore.dev>
+In-Reply-To: <335828@nixpkgs.nixlore.dev>
+References: <335828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335795#discussion_r1721904819
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335828#issuecomment-2296747376
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-> @@ -22,12 +22,12 @@
->  
->  let
->    pname = "treedome";
-> -  version = "0.4.5";
-> +  version = "0.5.1";
->  
->    src = fetchgit {
+Result of `nixpkgs-review pr 335828` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-sure, could change it to fetchFromGitea
+  4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
-Date: Mon, 19 Aug 2024 10:18:22 +0000
-Message-ID: <335112.rc1721558300@nixpkgs.nixlore.dev>
-In-Reply-To: <335112.patch.74a3e13be1d0@nixpkgs.nixlore.dev>
-References: <335112@nixpkgs.nixlore.dev> <335112.patch.74a3e13be1d0@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 10:24:24 +0000
+Message-ID: <335112.rc1721566813@nixpkgs.nixlore.dev>
+In-Reply-To: <335112.rc1721558300@nixpkgs.nixlore.dev>
+References: <335112@nixpkgs.nixlore.dev> <335112.rc1721558300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#discussion_r1721558300
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#discussion_r1721566813
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "==" ">="
 > +  '';
 
-This file does not exist in this version.
+It does, but not in the one pinned by home-assistant.

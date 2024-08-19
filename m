@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.MenhirLib: init at 20240715
-Date: Mon, 19 Aug 2024 09:38:08 +0000
-Message-ID: <334922.c2296122352@nixpkgs.nixlore.dev>
-In-Reply-To: <334922@nixpkgs.nixlore.dev>
-References: <334922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: init at 0.2.0
+Date: Mon, 19 Aug 2024 09:38:48 +0000
+Message-ID: <334706.c2296123711@nixpkgs.nixlore.dev>
+In-Reply-To: <334706@nixpkgs.nixlore.dev>
+References: <334706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334922#issuecomment-2296122352
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334706#issuecomment-2296123711
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll rename the library into `coqPackages.MenhirLib` if you think it is better.
-
-Yes please. You are also right about `coq-ext-lib`. It might be worth renaming it at some point (and also improving the documentation).
+The program works and is interesting (to me at least) but like @donovanglover  I am reluctant to merge these big lockfiles

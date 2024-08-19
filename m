@@ -1,23 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycoolmasternet-async: 0.2.1 -> 0.2.2
-Date: Mon, 19 Aug 2024 08:13:22 +0000
-Message-ID: <335108.c2295942438@nixpkgs.nixlore.dev>
-In-Reply-To: <335108@nixpkgs.nixlore.dev>
-References: <335108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.msal: 1.29.0 -> 1.30.0, python312Packages.msal-extensions: 1.1.0 -> 1.2.0
+Date: Mon, 19 Aug 2024 08:16:05 +0000
+Message-ID: <335225.r2244890485@nixpkgs.nixlore.dev>
+In-Reply-To: <335225@nixpkgs.nixlore.dev>
+References: <335225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335108#issuecomment-2295942438
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335225#pullrequestreview-2244890485
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+I verified the failing packages are all also failing on master (mostly caused by build failure of mupdf/fastapi dependency), so unrelated.
 
-- home-assistant-component-tests.coolmaster
-- python311Packages.pycoolmasternet-async
-- python311Packages.pycoolmasternet-async.dist
-- python312Packages.pycoolmasternet-async
-- python312Packages.pycoolmasternet-async.dist
+Explicitly tested functionality of azure-cli after update, works fine.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

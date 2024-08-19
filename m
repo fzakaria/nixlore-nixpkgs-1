@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.10.1-zen1 -> 6.10.3-zen1 ; linuxKernel.kernels.linux_lqx: 6.9.11-lqx1 -> 6.10.3-lqx1
-Date: Mon, 19 Aug 2024 03:27:59 +0000
-Message-ID: <332700.closed.1724038079@nixpkgs.nixlore.dev>
-In-Reply-To: <332700@nixpkgs.nixlore.dev>
-References: <332700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenv: 2.4.8 -> 2.4.10
+Date: Mon, 19 Aug 2024 03:56:08 +0000
+Message-ID: <332557.merged.1724039768@nixpkgs.nixlore.dev>
+In-Reply-To: <332557@nixpkgs.nixlore.dev>
+References: <332557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332700
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332557
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6020675ccf88136e985928a579640a645cac2b42.

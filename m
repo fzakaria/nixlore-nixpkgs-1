@@ -1,17 +1,17 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _64gram: 1.1.31 -> 1.1.34 and disable self update
-Date: Mon, 19 Aug 2024 13:01:00 +0000
-Message-ID: <335448.r2245487712@nixpkgs.nixlore.dev>
-In-Reply-To: <335448@nixpkgs.nixlore.dev>
-References: <335448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] picard: 2.12 -> 2.12.1
+Date: Mon, 19 Aug 2024 13:07:41 +0000
+Message-ID: <335147.r2245503287@nixpkgs.nixlore.dev>
+In-Reply-To: <335147@nixpkgs.nixlore.dev>
+References: <335147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335448#pullrequestreview-2245487712
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335147#pullrequestreview-2245503287
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

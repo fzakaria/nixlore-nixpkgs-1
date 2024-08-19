@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audio system not working after an system upgrade on my thinkpad x1yoga gen5
-Date: Mon, 19 Aug 2024 06:15:04 +0000
-Message-ID: <330685.closed.1724048104@nixpkgs.nixlore.dev>
-In-Reply-To: <330685@nixpkgs.nixlore.dev>
-References: <330685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.luvit-meta: init at 2024-01-20
+Date: Mon, 19 Aug 2024 09:38:36 +0000
+Message-ID: <331008.r2245073225@nixpkgs.nixlore.dev>
+In-Reply-To: <331008@nixpkgs.nixlore.dev>
+References: <331008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330685
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331008#pullrequestreview-2245073225
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 331008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- vimPlugins.luvit-meta
+- vimPluginsUpdater
+
+[CC](https://github.com/NixOS/nixpkgs/pull/333817#issuecomment-2294798601) @GaetanLepage
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

@@ -1,85 +1,79 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python312Packages.winctl: init at 0.4
-Date: Mon, 19 Aug 2024 17:43:42 +0000
-Message-ID: <335869.patch.35840986b6f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] owocr: init at 1.7.5-unstable-2024-06-26
+Date: Mon, 19 Aug 2024 17:43:43 +0000
+Message-ID: <335869.patch.dc5a24b7faed@nixpkgs.nixlore.dev>
 In-Reply-To: <335869@nixpkgs.nixlore.dev>
 References: <335869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335869/commits/35840986b6f993313d0b6df1ccae58fa7bbf5511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335869/commits/dc5a24b7faeded84cc39f9110bb70aee192d0a2c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pywinctl
+owocr
 ---
- .../python-modules/pywinctl/default.nix       | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pywinctl/default.nix
+ pkgs/by-name/ow/owocr/package.nix | 53 +++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ow/owocr/package.nix
 
-diff --git a/pkgs/development/python-modules/pywinctl/default.nix b/pkgs/development/python-modules/pywinctl/default.nix
+diff --git a/pkgs/by-name/ow/owocr/package.nix b/pkgs/by-name/ow/owocr/package.nix
 new file mode 100644
-index 000000000000..e5e1726e5522
+index 000000000000..4432c0f94e4a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pywinctl/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/ow/owocr/package.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  ewmhlib,
-+  pymonctl,
-+  pywinbox,
-+  xlib,
-+  typing-extensions,
 +}:
 +
-+buildPythonPackage rec {
-+  version = "0.4";
-+  pname = "pywinctl";
++python3Packages.buildPythonApplication {
++  pname = "owocr";
++  version = "1.7.5-unstable-2024-06-26";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Kalmat";
-+    repo = "pywinctl";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-n7P12+8e1pPnJQrsYnRiYlzsKJTIYPH+iF1FuRx8A7M=";
++    owner = "AuroraWright";
++    repo = "owocr";
++    rev = "743c64aa16a760f87bf5ea1f54364d828eb3eddb"; # no tags
++    hash = "sha256-TXQwJRgRp7fZBN0r4XGVtlb+iOMRqEUf+LbfBG/vsr8=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ python3Packages.setuptools ];
 +
-+  dependencies = [
-+    ewmhlib
-+    pymonctl
-+    pywinbox
-+    xlib
-+    typing-extensions
++  dependencies = with python3Packages; [
++    fire
++    jaconv
++    loguru
++    numpy
++    pillow
++    pyperclipfix
++    pynput
++    websockets
++    desktop-notifier
++    mss
++    pysbd
++    langid
++    psutil
++    pywinctl
++    # extra optional libs for OCR engines
++    easyocr
++    pyjson5 # Google Lens
++    google-cloud-vision
++    manga-ocr
++    rapidocr-onnxruntime
++    requests # winRT OCR
 +  ];
 +
-+  # requires x session (use ewmhlib)
-+  pythonImportsCheck = [ ];
-+  doCheck = false;
++  doCheck = false; # no tests
 +
 +  meta = {
-+    homepage = "https://github.com/Kalmat/PyWinCtl";
-+    license = lib.licenses.bsd3;
-+    description = "Cross-Platform module to get info on and control windows on screen";
++    description = "Optical character recognition for Japanese text";
++    homepage = "https://github.com/AuroraWright/owocr";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd069c84fedf..360abccf4b7e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13856,6 +13856,8 @@ self: super: with self; {
- 
-   pywinbox = callPackage ../development/python-modules/pywinbox { };
- 
-+  pywinctl = callPackage ../development/python-modules/pywinctl { };
-+
-   pywinrm = callPackage ../development/python-modules/pywinrm { };
- 
-   pywizlight = callPackage ../development/python-modules/pywizlight { };

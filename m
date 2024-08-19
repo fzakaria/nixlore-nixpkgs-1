@@ -1,27 +1,16 @@
-From: "Gordon-BP" <Gordon-BP@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] azure-cli-extensions.ssh: init at 2.0.5
-Date: Mon, 19 Aug 2024 13:23:15 +0000
-Message-ID: <334452.rc1721783543@nixpkgs.nixlore.dev>
-In-Reply-To: <334452.rc1721264949@nixpkgs.nixlore.dev>
-References: <334452@nixpkgs.nixlore.dev> <334452.rc1721264949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: update s390x-unknown-linux-gnu bootstrap-files
+Date: Mon, 19 Aug 2024 13:45:44 +0000
+Message-ID: <334334.c2296619757@nixpkgs.nixlore.dev>
+In-Reply-To: <334334@nixpkgs.nixlore.dev>
+References: <334334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334452#discussion_r1721783543
-X-GitHub-Login: Gordon-BP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334334#issuecomment-2296619757
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-> @@ -42,6 +42,20 @@
-> [...]
-> +    sha256 = "80c98b10d7bf1ce4005b7694aedd05c47355456775ba6125308be65fb0fefc93";
-> +    description = "SSH into Azure VMs using RBAC and AAD OpenSSH Certificates";
-> +    propagatedBuildInputs =
-> +      (with python3Packages; [
-> +        oras
-> +        oschmod
-> +      ])
-> +      ++ [ mycli ];
-
-I think it is left over from another manual extension which I copied from. Thanks for pointing it out!
+So I asked around and the current consensus is that whoever has uploads permission can upload, so that is for example everyone in the infra team. To improve the security story a bit, I also enabled cloudtrail logging on this s3 bucket: https://github.com/NixOS/infra/pull/467
+This way we can see who uploaded what to the bucket.

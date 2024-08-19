@@ -1,19 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "HaskellHegemonie" <HaskellHegemonie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lubelogger: init
-Date: Mon, 19 Aug 2024 20:32:10 +0000
-Message-ID: <335653.c2297399057@nixpkgs.nixlore.dev>
-In-Reply-To: <335653@nixpkgs.nixlore.dev>
-References: <335653@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cl-raylib
+Date: Mon, 19 Aug 2024 20:32:40 +0000
+Message-ID: <335673.c2297400024@nixpkgs.nixlore.dev>
+In-Reply-To: <335673@nixpkgs.nixlore.dev>
+References: <335673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335653#issuecomment-2297399057
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335673#issuecomment-2297400024
+X-GitHub-Login: HaskellHegemonie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lubelogger also [supports Postgres](https://docs.lubelogger.com/Postgres), should options for that be included in the scope of this PR?
-
-I would also be interested in adding myself as a maintainer as I plan to use this software.
-
-Offtopic: Out of curiosity, what do you use now to track this information, if anything?
+Missed only the `nativeLibs`🙃. Your solution seems to work as intended -> I don't see a reason why we should hold it back from nixpkgs. Especially because your issue didn't seem to get much attention over the last 3 years; but I'm fine with waiting another x months and using your solution as a hotfix for now

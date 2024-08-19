@@ -1,17 +1,29 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xdg-desktop-portal
-Date: Mon, 19 Aug 2024 00:50:23 +0000
-Message-ID: <335612.c2295475973@nixpkgs.nixlore.dev>
-In-Reply-To: <335612@nixpkgs.nixlore.dev>
-References: <335612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Mon, 19 Aug 2024 00:50:35 +0000
+Message-ID: <335593.rc1721106141@nixpkgs.nixlore.dev>
+In-Reply-To: <335593.rc1721090831@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev> <335593.rc1721090831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335612#issuecomment-2295475973
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#discussion_r1721106141
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant I mean we shouldn't read this actually, according to https://github.com/NixOS/nix/issues/4327 . That was a bug caused by nix. I think the best way is disabling this test.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1121,7 +1121,13 @@ substituteAllInPlace() {
+> [...]
+> -        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
+> +        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
+> +        # so first we create the file and then write to it
+> +        # See https://github.com/NixOS/nixpkgs/issues/335016
+> +        {
+> +            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" && \
+> +            export 2>/dev/null >| "$NIX_BUILD_TOP/env-vars"
+> +        } || true
 
-Anyway, I just use linux-zen-6.10.1 without any rebuild just from cache. I do not think It has anything to do with my kernel config.
+I agree it is not in the "scope" of this issue to address it, so I won't bring it up again here.
+
+EDIT: Beat me to it -- simplify to hopefully not seem like an argumentative response to the latest reply.

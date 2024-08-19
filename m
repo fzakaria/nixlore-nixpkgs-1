@@ -1,43 +1,196 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1213 -> 3.0.1214
-Date: Mon, 19 Aug 2024 10:39:26 +0000
-Message-ID: <335782.patch.cc2887629977@nixpkgs.nixlore.dev>
-In-Reply-To: <335782@nixpkgs.nixlore.dev>
-References: <335782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_12_4: init at 12.4.0
+Date: Mon, 19 Aug 2024 10:39:39 +0000
+Message-ID: <335749.c2296260327@nixpkgs.nixlore.dev>
+In-Reply-To: <335749@nixpkgs.nixlore.dev>
+References: <335749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335782/commits/cc2887629977ddd961f78294ae7d509ccc3885d9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335749#issuecomment-2296260327
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1213...3.0.1214
+Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1214/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 42eee643af23..f77909d98315 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1213";
-+  version = "3.0.1214";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-yDMAYfMaV57Rxh7ApaF/06Ir1AN20VH4NDJW5GenTvM=";
-+    hash = "sha256-0PnB+4PF+XRlfVi4MD4aqvror/hH3eekdw252kf2z+M=";
-   };
- 
-   build-system = [ setuptools ];
+- cudaPackages.nccl-tests
+- cudaPackages.nvidia_driver
+- cudaPackages.nvidia_driver.bin
+- cudaPackages.nvidia_driver.lib
+- truecrack-cuda
+
+  29 packages failed to build:
+
+- cudaPackages.cutensor_1_3
+- cudaPackages.cutensor_1_3.dev
+- cudaPackages.cutensor_1_3.lib
+- cudaPackages.cutensor_1_3.static
+- cudaPackages.cutensor_1_4
+- cudaPackages.cutensor_1_4.dev
+- cudaPackages.cutensor_1_4.lib
+- cudaPackages.cutensor_1_4.static
+- cudaPackages.cutensor_1_5
+- cudaPackages.cutensor_1_5.dev
+- cudaPackages.cutensor_1_5.lib
+- cudaPackages.cutensor_1_5.static
+- cudaPackages.libcudla
+- cudaPackages.nsight_systems
+- cudaPackages.nsight_systems.bin
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- python311Packages.bitsandbytes
+- python311Packages.bitsandbytes.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.tiny-cuda-nn
+- python312Packages.bitsandbytes
+- python312Packages.bitsandbytes.dist
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- python312Packages.tiny-cuda-nn
+- tiny-cuda-nn
+- xgboostWithCuda
+
+  138 packages built:
+
+- cudaPackages.backendStdenv
+- cudaPackages.cuda_cccl
+- cudaPackages.cuda_cccl.dev
+- cudaPackages.cuda_cudart
+- cudaPackages.cuda_cudart.dev
+- cudaPackages.cuda_cudart.lib
+- cudaPackages.cuda_cudart.static
+- cudaPackages.cuda_cudart.stubs
+- cudaPackages.cuda_cuobjdump
+- cudaPackages.cuda_cuobjdump.bin
+- cudaPackages.cuda_cupti
+- cudaPackages.cuda_cupti.dev
+- cudaPackages.cuda_cupti.lib
+- cudaPackages.cuda_cupti.sample
+- cudaPackages.cuda_cuxxfilt
+- cudaPackages.cuda_cuxxfilt.bin
+- cudaPackages.cuda_cuxxfilt.dev
+- cudaPackages.cuda_cuxxfilt.static
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb
+- cudaPackages.cuda_gdb.bin
+- cudaPackages.cuda_nvcc
+- cudaPackages.cuda_nvcc.static
+- cudaPackages.cuda_nvdisasm
+- cudaPackages.cuda_nvdisasm.bin
+- cudaPackages.cuda_nvml_dev
+- cudaPackages.cuda_nvml_dev.dev
+- cudaPackages.cuda_nvml_dev.lib
+- cudaPackages.cuda_nvml_dev.static
+- cudaPackages.cuda_nvprune
+- cudaPackages.cuda_nvprune.bin
+- cudaPackages.cuda_nvrtc
+- cudaPackages.cuda_nvrtc.dev
+- cudaPackages.cuda_nvrtc.lib
+- cudaPackages.cuda_nvrtc.static
+- cudaPackages.cuda_nvtx
+- cudaPackages.cuda_nvtx.dev
+- cudaPackages.cuda_nvtx.lib
+- cudaPackages.cuda_profiler_api
+- cudaPackages.cuda_profiler_api.dev
+- cudaPackages.cuda_sanitizer_api
+- cudaPackages.cuda_sanitizer_api.bin
+- cudaPackages.cudatoolkit
+- cudaPackages.cutensor
+- cudaPackages.cutensor.dev
+- cudaPackages.cutensor.lib
+- cudaPackages.cutensor.static
+- cudaPackages.cutensor_1_6
+- cudaPackages.cutensor_1_6.dev
+- cudaPackages.cutensor_1_6.lib
+- cudaPackages.cutensor_1_6.static
+- cudaPackages.cutensor_1_7
+- cudaPackages.cutensor_1_7.dev
+- cudaPackages.cutensor_1_7.lib
+- cudaPackages.cutensor_1_7.static
+- cudaPackages.fabricmanager
+- cudaPackages.fabricmanager.bin
+- cudaPackages.fabricmanager.dev
+- cudaPackages.fabricmanager.lib
+- cudaPackages.imex
+- cudaPackages.libcublas
+- cudaPackages.libcublas.dev
+- cudaPackages.libcublas.lib
+- cudaPackages.libcublas.static
+- cudaPackages.libcufft
+- cudaPackages.libcufft.dev
+- cudaPackages.libcufft.lib
+- cudaPackages.libcufft.static
+- cudaPackages.libcufile
+- cudaPackages.libcufile.dev
+- cudaPackages.libcufile.lib
+- cudaPackages.libcufile.static
+- cudaPackages.libcurand
+- cudaPackages.libcurand.dev
+- cudaPackages.libcurand.lib
+- cudaPackages.libcurand.static
+- cudaPackages.libcusolver
+- cudaPackages.libcusolver.dev
+- cudaPackages.libcusolver.lib
+- cudaPackages.libcusolver.static
+- cudaPackages.libcusparse
+- cudaPackages.libcusparse.dev
+- cudaPackages.libcusparse.lib
+- cudaPackages.libcusparse.static
+- cudaPackages.libnpp
+- cudaPackages.libnpp.dev
+- cudaPackages.libnpp.lib
+- cudaPackages.libnpp.static
+- cudaPackages.libnvfatbin
+- cudaPackages.libnvfatbin.dev
+- cudaPackages.libnvfatbin.lib
+- cudaPackages.libnvfatbin.static
+- cudaPackages.libnvidia_nscq
+- cudaPackages.libnvidia_nscq.lib
+- cudaPackages.libnvjitlink
+- cudaPackages.libnvjitlink.dev
+- cudaPackages.libnvjitlink.lib
+- cudaPackages.libnvjitlink.static
+- cudaPackages.libnvjpeg
+- cudaPackages.libnvjpeg.dev
+- cudaPackages.libnvjpeg.lib
+- cudaPackages.libnvjpeg.static
+- cudaPackages.nccl
+- cudaPackages.nccl.dev
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_compute.bin
+- cudaPackages.nvidia_fs
+- cudaPackages.saxpy
+- cudaPackages.setupCudaHook
+- faissWithCuda
+- faissWithCuda.demos
+- faissWithCuda.dist
+- gpt4all-cuda
+- gpu-burn
+- gromacsCudaMpi
+- gromacsCudaMpi.dev
+- gromacsCudaMpi.man
+- magma-cuda
+- magma-cuda-static
+- magma-cuda-static.test
+- magma-cuda.test
+- nvtopPackages.full
+- nvtopPackages.nvidia
+- ollama-cuda
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.triton-cuda
+- python311Packages.triton-cuda.dist
+- python312Packages.numbaWithCuda
+- python312Packages.numbaWithCuda.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.triton-cuda
+- python312Packages.triton-cuda.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist

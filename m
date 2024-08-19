@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-generator-cli: 7.7.0 -> 7.8.0
-Date: Mon, 19 Aug 2024 14:56:46 +0000
-Message-ID: <335838.patch.89a8fc9557f1@nixpkgs.nixlore.dev>
-In-Reply-To: <335838@nixpkgs.nixlore.dev>
-References: <335838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.21.2 -> 2.21.3
+Date: Mon, 19 Aug 2024 14:56:49 +0000
+Message-ID: <335787.r2245781200@nixpkgs.nixlore.dev>
+In-Reply-To: <335787@nixpkgs.nixlore.dev>
+References: <335787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335838/commits/89a8fc9557f11dbaa2d35b3d8816de3fc58aa480
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335787#pullrequestreview-2245781200
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openapi-generator-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
-index f89c284a2c76..995637e61d1d 100644
---- a/pkgs/tools/networking/openapi-generator-cli/default.nix
-+++ b/pkgs/tools/networking/openapi-generator-cli/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, lib, stdenv, fetchurl, jre, makeWrapper }:
- 
- let this = stdenv.mkDerivation (finalAttrs: {
--  version = "7.7.0";
-+  version = "7.8.0";
-   pname = "openapi-generator-cli";
- 
-   jarfilename = "openapi-generator-cli-${finalAttrs.version}.jar";
-@@ -12,7 +12,7 @@ let this = stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://maven/org/openapitools/openapi-generator-cli/${finalAttrs.version}/${finalAttrs.jarfilename}";
--    sha256 = "sha256-OnVydsMdJJpPBqFGUbH/Hxpc9G4RCnCtzEpqKDT4VWE=";
-+    sha256 = "sha256-0Yec9C2jH4z2HPaHmLjvJBivDGvZOlwYcOH/VD+7k2U=";
-   };
- 
-   dontUnpack = true;
+Result of `nixpkgs-review pr 335787` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- fastfetch
+- fastfetch.man
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

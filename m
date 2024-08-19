@@ -1,48 +1,77 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "tochiaha" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.sphinxcontrib-jinjadomain: init at 0.5.1
-Date: Mon, 19 Aug 2024 13:59:37 +0000
-Message-ID: <335822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.sphinxcontrib-jinjadomain: init at 0.5.1
+Date: Mon, 19 Aug 2024 13:59:38 +0000
+Message-ID: <335822.patch.08ffc80b0b2d@nixpkgs.nixlore.dev>
+In-Reply-To: <335822@nixpkgs.nixlore.dev>
+References: <335822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335822/commits/08ffc80b0b2dd94db780f2b85ae4385ac7ce6f64
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/offlinehacker/sphinxcontrib.jinjadomain
-Required by: https://github.com/ComplianceAsCode/content
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sphinxcontrib-jinjadomain/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-jinjadomain/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335822
-base-commit: deb4f62a8ad1971753042cdb34138f739110425f
+diff --git a/pkgs/development/python-modules/sphinxcontrib-jinjadomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-jinjadomain/default.nix
+new file mode 100644
+index 000000000000..172230d2306d
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-jinjadomain/default.nix
+@@ -0,0 +1,38 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  pytestCheckHook,
++  setuptools,
++  sphinx,
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-jinjadomain";
++  version = "0.5.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-frzcrUnJna8wmKbsC7wduazLSZ8lzOKOCf75Smk675E=";
++  };
++
++  prePatch = ''
++    substituteInPlace sphinxcontrib/jinjadomain.py \
++      --replace-fail "content.sort(key=lambda (k, v): k)" "content.sort(key=lambda kv: kv[0])"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [ sphinx ];
++
++  pythonImportsCheck = [ "sphinxcontrib.jinjadomain" ];
++
++  meta = {
++    description = "Sphinx domain for describing jinja templates";
++    homepage = "https://github.com/offlinehacker/sphinxcontrib.jinjadomain";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ tochiaha ];
++    mainProgram = "sphinxcontrib-jinjadomain";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5134f53d3b4c..5b304d382522 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14852,6 +14852,8 @@ self: super: with self; {
+ 
+   sphinxcontrib-httpdomain = callPackage ../development/python-modules/sphinxcontrib-httpdomain { };
+ 
++  sphinxcontrib-jinjadomain = callPackage ../development/python-modules/sphinxcontrib-jinjadomain { };
++
+   sphinxcontrib-jquery = callPackage ../development/python-modules/sphinxcontrib-jquery { };
+ 
+   sphinxcontrib-jsmath = callPackage ../development/python-modules/sphinxcontrib-jsmath { };

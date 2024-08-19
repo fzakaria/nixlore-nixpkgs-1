@@ -1,25 +1,23 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build/launch failure: jcm-deepfilternet (easyeffects plugin)
-Date: Mon, 19 Aug 2024 08:08:44 +0000
-Message-ID: <335551.c2295932804@nixpkgs.nixlore.dev>
-In-Reply-To: <335551@nixpkgs.nixlore.dev>
-References: <335551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyblu: 0.4.0 -> 0.5.2
+Date: Mon, 19 Aug 2024 08:12:16 +0000
+Message-ID: <335091.c2295940167@nixpkgs.nixlore.dev>
+In-Reply-To: <335091@nixpkgs.nixlore.dev>
+References: <335091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335551#issuecomment-2295932804
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335091#issuecomment-2295940167
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have this issue on ubuntu using nix+home-manager, manually pointing to the newest version of easyeffects fixes the issue:
-```nix
-services.easyeffects = {
-      enable = true;
-      package = pkgs.fetchFromGitHub {
-      owner = "wwmm";
-      repo = "easyeffects";
-      rev = "v7.1.8";
-      hash = "sha256-eDjtmr100WOCd0k0p3rUEtu6O9LlSGs43oaIXT07ikI=";
-    };
-```
+Result of `nixpkgs-review pr 335091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.bluesound
+- python311Packages.pyblu
+- python311Packages.pyblu.dist
+- python312Packages.pyblu
+- python312Packages.pyblu.dist

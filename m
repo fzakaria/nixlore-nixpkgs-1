@@ -1,15 +1,22 @@
-From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdiskinfo: 0.2 -> 0.3
-Date: Mon, 19 Aug 2024 16:52:51 +0000
-Message-ID: <335854.c2297014468@nixpkgs.nixlore.dev>
-In-Reply-To: <335854@nixpkgs.nixlore.dev>
-References: <335854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.8.0 -> 2024.8.1
+Date: Mon, 19 Aug 2024 16:55:09 +0000
+Message-ID: <335828.c2297018286@nixpkgs.nixlore.dev>
+In-Reply-To: <335828@nixpkgs.nixlore.dev>
+References: <335828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335854#issuecomment-2297014468
-X-GitHub-Login: RoyDubnium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335828#issuecomment-2297018286
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a side note, this project has the ability to implement the CrystalDiskInfo custom themes, but it requires the user to extract a zip archive and place certain files in the build directory? Could this be done with Nix, and would that even be something people would want?
+Result of `nixpkgs-review pr 335828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

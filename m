@@ -1,98 +1,176 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] cargo-tauri.hook: init
-Date: Mon, 19 Aug 2024 07:41:55 +0000
-Message-ID: <335751@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] cargo-tauri: migrate to by-name
+Date: Mon, 19 Aug 2024 07:41:56 +0000
+Message-ID: <335751.patch.e4efc386131d@nixpkgs.nixlore.dev>
+In-Reply-To: <335751@nixpkgs.nixlore.dev>
+References: <335751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751/commits/e4efc386131d7b34cc99a6f0ce99d9b3fde8c195
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With Tauri apps getting more popular and added to nixpkgs, I believe it's time we share the tedious setup required to build them. This PR introduces a new hook in `cargo-tauri.hook` that builds on top of `rustPlatform.buildRustPackage` (or more acurately, its hooks) to leverage Tauri's bundling feature in creating packages. It is compatible with the two primary targets we share with Tauri -- Linux and macOS -- and meant to be used alongside pre-existing tools for package managers such as npm, pnpm, and yarn
-
-Supersedes #318117
-
-CC @doronbehar for changes made to `yarnConfigHook`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-tauri/package.nix       | 65 +++++++++++++++++++
+ .../tools/rust/cargo-tauri/default.nix        | 65 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 65 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/ca/cargo-tauri/package.nix
+ delete mode 100644 pkgs/development/tools/rust/cargo-tauri/default.nix
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- insulator2
-- kiwitalk
-- powerdns-admin
-- surrealist
-- treedome
-
-  24 packages built:
-
-- auto-changelog
-- cargo-tauri
-- coc-diagnostic
-- codefresh
-- diagnostic-languageserver
-- dotenv-cli
-- get-graphql-schema
-- gitbutler
-- koodo-reader
-- kuro
-- listmonk
-- modrinth-app
-- modrinth-app-unwrapped
-- nixpkgs-manual
-- postlight-parser
-- pot
-- screego
-- spectral-language-server
-- textlint-rule-prh
-- vim-language-server
-- vimPlugins.coc-diagnostic
-- xplorer
-- yarnConfigHook
-- your_spotify
-
-`powerdns-admin` has been broken since 574c80a110e903c46fe4d6c2df8127b65e8ba1ca
-
-The remaining packages fail with the now infamous
-
-> error[E0282]: type annotations needed for `Box<_>`
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335751
-base-commit: fab601bdc0e550ae79bdeb5ff2f1d18603cfac17
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+new file mode 100644
+index 000000000000..7ae69fa55283
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  openssl,
++  pkg-config,
++  glibc,
++  libsoup,
++  cairo,
++  gtk3,
++  webkitgtk,
++  darwin,
++}:
++
++let
++  inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
++in
++rustPlatform.buildRustPackage rec {
++  pname = "tauri";
++  version = "1.7.1-unstable-2024-08-16";
++
++  src = fetchFromGitHub {
++    owner = "tauri-apps";
++    repo = "tauri";
++    rev = "2b61447dfc167ec11724f99671bf9e2de0bf6768";
++    hash = "sha256-gKG7olZuTCkW+SKI3FVZqgS6Pp5hFemRJshdma8rpyg=";
++  };
++
++  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
++  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
++  sourceRoot = "${src.name}/tooling/cli";
++
++  cargoHash = "sha256-VXg/dAhwPTSrLwJm8HNzAi/sVF9RqgpHIF3PZe1LjSA=";
++
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      glibc
++      libsoup
++      cairo
++      gtk3
++      webkitgtk
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      CoreServices
++      Security
++      SystemConfiguration
++    ];
++  nativeBuildInputs = [ pkg-config ];
++
++  meta = {
++    description = "Build smaller, faster, and more secure desktop applications with a web frontend";
++    mainProgram = "cargo-tauri";
++    homepage = "https://tauri.app/";
++    license = with lib.licenses; [
++      asl20 # or
++      mit
++    ];
++    maintainers = with lib.maintainers; [
++      dit7ya
++      happysalada
++    ];
++  };
++}
+diff --git a/pkgs/development/tools/rust/cargo-tauri/default.nix b/pkgs/development/tools/rust/cargo-tauri/default.nix
+deleted file mode 100644
+index 7ae69fa55283..000000000000
+--- a/pkgs/development/tools/rust/cargo-tauri/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  openssl,
+-  pkg-config,
+-  glibc,
+-  libsoup,
+-  cairo,
+-  gtk3,
+-  webkitgtk,
+-  darwin,
+-}:
+-
+-let
+-  inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+-in
+-rustPlatform.buildRustPackage rec {
+-  pname = "tauri";
+-  version = "1.7.1-unstable-2024-08-16";
+-
+-  src = fetchFromGitHub {
+-    owner = "tauri-apps";
+-    repo = "tauri";
+-    rev = "2b61447dfc167ec11724f99671bf9e2de0bf6768";
+-    hash = "sha256-gKG7olZuTCkW+SKI3FVZqgS6Pp5hFemRJshdma8rpyg=";
+-  };
+-
+-  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+-  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+-  sourceRoot = "${src.name}/tooling/cli";
+-
+-  cargoHash = "sha256-VXg/dAhwPTSrLwJm8HNzAi/sVF9RqgpHIF3PZe1LjSA=";
+-
+-  buildInputs =
+-    [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      glibc
+-      libsoup
+-      cairo
+-      gtk3
+-      webkitgtk
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      CoreServices
+-      Security
+-      SystemConfiguration
+-    ];
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  meta = {
+-    description = "Build smaller, faster, and more secure desktop applications with a web frontend";
+-    mainProgram = "cargo-tauri";
+-    homepage = "https://tauri.app/";
+-    license = with lib.licenses; [
+-      asl20 # or
+-      mit
+-    ];
+-    maintainers = with lib.maintainers; [
+-      dit7ya
+-      happysalada
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f80f2ded90e5..f6dd8f09a047 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15799,7 +15799,6 @@ with pkgs;
+   cargo-ui = callPackage ../development/tools/rust/cargo-ui { };
+   cargo-unused-features = callPackage ../development/tools/rust/cargo-unused-features { };
+ 
+-  cargo-tauri = callPackage ../development/tools/rust/cargo-tauri { };
+   cargo-mobile2 = callPackage ../development/tools/rust/cargo-mobile2 { };
+ 
+   cargo-valgrind = callPackage ../development/tools/rust/cargo-valgrind { };

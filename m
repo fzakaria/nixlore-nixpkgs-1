@@ -1,27 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "gregorburger" <gregorburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stargazer: 1.2.1 -> 1.3.0
-Date: Mon, 19 Aug 2024 22:24:50 +0000
-Message-ID: <335272.rc1722447561@nixpkgs.nixlore.dev>
-In-Reply-To: <335272.rc1722335135@nixpkgs.nixlore.dev>
-References: <335272@nixpkgs.nixlore.dev> <335272.rc1722335135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/pkgs: remove `with lib;`, part 2
+Date: Mon, 19 Aug 2024 22:33:53 +0000
+Message-ID: <335232.rc1722461825@nixpkgs.nixlore.dev>
+In-Reply-To: <335232.patch.e949a91d0255@nixpkgs.nixlore.dev>
+References: <335232@nixpkgs.nixlore.dev> <335232.patch.e949a91d0255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335272#discussion_r1722447561
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232#discussion_r1722461825
+X-GitHub-Login: gregorburger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/stargazer/default.nix b/pkgs/servers/gemini/stargazer/default.nix
-> @@ -6,25 +6,25 @@
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -371,21 +371,21 @@ effectiveStdenv.mkDerivation {
 > [...]
->  
-> -  doCheck = false; # Uses external testing framework that requires network
-> -
-> -  passthru.tests = {
-> -    basic-functionality = nixosTests.stargazer;
-> +  passthru = {
-> +    tests.basic-functionality = nixosTests.stargazer;
-> +    updateScript = nix-update-script { };
+> -    cuda_cccl # <thrust/*>
+> -    libnpp # npp.h
+> -    nvidia-optical-flow-sdk
+> +  ] ++ lib.optionals enableCuda [
+> +    cudaPackages.cuda_cudart
+> +    cudaPackages.cuda_cccl # <thrust/*>
+> +    cudaPackages.libnpp # npp.h
+> +    cudaPackages.nvidia-optical-flow-sdk
 
-I have no strong opinions, I just wanted to understand.
+@philiptaron nvidia-optical-flow-sdk is not contained in cudaPackages, this breaks opencv builds with cuda enabled.

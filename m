@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
-Date: Mon, 19 Aug 2024 09:51:06 +0000
-Message-ID: <335666.r2245092087@nixpkgs.nixlore.dev>
-In-Reply-To: <335666@nixpkgs.nixlore.dev>
-References: <335666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.38.1 -> 3.38.2
+Date: Mon, 19 Aug 2024 09:51:26 +0000
+Message-ID: <335609.merged.1724061086@nixpkgs.nixlore.dev>
+In-Reply-To: <335609@nixpkgs.nixlore.dev>
+References: <335609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#pullrequestreview-2245092087
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335609
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, although the changes introduce some side effects (see comment).
+Merged into master as 3e7b3a35a4a656db36a1a444c564f3e2e939c8c9.

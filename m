@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-themes: 0-unstable-2024-06-26 -> 0-unstable-2024-08-14
-Date: Mon, 19 Aug 2024 22:51:46 +0000
-Message-ID: <335912.c2297648345@nixpkgs.nixlore.dev>
-In-Reply-To: <335912@nixpkgs.nixlore.dev>
-References: <335912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.30 -> 0.2.31
+Date: Mon, 19 Aug 2024 22:51:48 +0000
+Message-ID: <335899.r2246670741@nixpkgs.nixlore.dev>
+In-Reply-To: <335899@nixpkgs.nixlore.dev>
+References: <335899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335912#issuecomment-2297648345
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335899#pullrequestreview-2246670741
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow too fast!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

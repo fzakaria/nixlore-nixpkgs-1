@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbtemulator: 1.22.0 -> 1.29.0
-Date: Mon, 19 Aug 2024 11:48:28 +0000
-Message-ID: <335699.merged.1724068108@nixpkgs.nixlore.dev>
-In-Reply-To: <335699@nixpkgs.nixlore.dev>
-References: <335699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicity: 2.2.3 -> 3.0.2
+Date: Mon, 19 Aug 2024 11:49:42 +0000
+Message-ID: <335767.c2296385440@nixpkgs.nixlore.dev>
+In-Reply-To: <335767@nixpkgs.nixlore.dev>
+References: <335767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335699
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335767#issuecomment-2296385440
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc7490086815a7fd18a6711f966ca803c6c0ccb0.
+> > The [changelog](https://gitlab.com/duplicity/duplicity/-/blob/rel.3.0.2/CHANGELOG.md) seemingly lists no breaking changes despite the major version bump.
+> 
+> Should it be backported then?
+
+Why would we? Are there issues with version 2.2.3?

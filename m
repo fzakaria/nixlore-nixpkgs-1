@@ -1,15 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutterPackages-source.v3_{13,16,19}.engine.release.src: fix output size
-Date: Mon, 19 Aug 2024 01:42:17 +0000
-Message-ID: <335491.c2295513218@nixpkgs.nixlore.dev>
-In-Reply-To: <335491@nixpkgs.nixlore.dev>
-References: <335491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper-bridge-manager: 0.12.0 -> 0.12.1
+Date: Mon, 19 Aug 2024 01:51:34 +0000
+Message-ID: <335358.r2244493400@nixpkgs.nixlore.dev>
+In-Reply-To: <335358@nixpkgs.nixlore.dev>
+References: <335358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335491#issuecomment-2295513218
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335358#pullrequestreview-2244493400
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flutterPackages-source.v3_13.engine.release.src flutterPackages-source.v3_16.engine.release.src flutterPackages-source.v3_19.engine.release.src
+Approved.
+
+Worked as expected for me on NixOS (amd64) and MacOS (aarch64).
+
+Reviewed-by: heywoodlh <heywoodlh@users.noreply.github.com>

@@ -1,17 +1,34 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labctl: 0.0.22 -> 0.0.22-unstable-2024-05-10
-Date: Mon, 19 Aug 2024 15:18:32 +0000
-Message-ID: <335809.r2245835546@nixpkgs.nixlore.dev>
-In-Reply-To: <335809@nixpkgs.nixlore.dev>
-References: <335809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: add applyPatches and support patch directories
+Date: Mon, 19 Aug 2024 15:18:53 +0000
+Message-ID: <335579.rc1721962770@nixpkgs.nixlore.dev>
+In-Reply-To: <335579.patch.2bf6953f97d5@nixpkgs.nixlore.dev>
+References: <335579@nixpkgs.nixlore.dev> <335579.patch.2bf6953f97d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335809#pullrequestreview-2245835546
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335579#discussion_r1721962770
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1308,38 +1308,92 @@ unpackPhase() {
+> [...]
+> +    local -i n
+> +    local line lines
+> +    for p in "${patchSets[@]}"; do
+> +        if [[ -f $p/series ]]; then
+> +            # We support a simple series file with a list of patches. Empty
+> +            # lines and comments are ignored. Guards-like conditions (see
+> +            # guards(1) from quilt) are explicitly forbidden to avoid breaking
+> +            # changes if support is added in the future.
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Stupid line breaking suggestions to avoid enjambment. 
+
+```suggestion
+            # We support a simple series file with a list of patches.
+            # Empty lines and comments are ignored. Guards-like conditions
+            # (see guards(1) from quilt) are explicitly forbidden
+            # to avoid breaking changes if support is added in the future.
+```

@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lint-staged: 15.2.8 -> 15.2.9
-Date: Mon, 19 Aug 2024 07:59:31 +0000
-Message-ID: <335754.patch.7ba5c23a8ced@nixpkgs.nixlore.dev>
-In-Reply-To: <335754@nixpkgs.nixlore.dev>
-References: <335754@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cl-raylib
+Date: Mon, 19 Aug 2024 07:59:39 +0000
+Message-ID: <335673.c2295912601@nixpkgs.nixlore.dev>
+In-Reply-To: <335673@nixpkgs.nixlore.dev>
+References: <335673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335754/commits/7ba5c23a8ced44b6ee2e28dc407876872117b8bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335673#issuecomment-2295912601
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lint-staged/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I have packages this over at my NUR repository: https://github.com/nagy/nur-packages/blob/master/pkgs/cl-raylib/default.nix
 
-diff --git a/pkgs/by-name/li/lint-staged/package.nix b/pkgs/by-name/li/lint-staged/package.nix
-index 2ddcbdccaf1e..4500de64cb68 100644
---- a/pkgs/by-name/li/lint-staged/package.nix
-+++ b/pkgs/by-name/li/lint-staged/package.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "lint-staged";
--  version = "15.2.8";
-+  version = "15.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "okonet";
-     repo = "lint-staged";
-     rev = "v${version}";
--    hash = "sha256-N1mPtF23YP1yeVNUPIxCAFK3ozOCMKV3ZTt+axIWFmQ=";
-+    hash = "sha256-qEqjB6GBzKx4zRqumMPSRxFnWQ4j+sBKWTspaeorL6Q=";
-   };
- 
--  npmDepsHash = "sha256-ivlbaTCvVbs7k4zpP7fFbMdWuO5rOcT/5451PQh2CKs=";
-+  npmDepsHash = "sha256-VQ8UDdPIrhiLvDfpAWLMvCtBIhW/LtRj/CC1j2yEm5o=";
- 
-   dontNpmBuild = true;
- 
+Also, I have requested it to be added to quicklisp here:
+
+  - https://github.com/quicklisp/quicklisp-projects/issues/2072
+
+I would argue, that we should just wait until it gets added and then wait for a quicklisp update.

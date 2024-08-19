@@ -1,15 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quickfix: fix build on darwin
-Date: Mon, 19 Aug 2024 09:10:06 +0000
-Message-ID: <333268.c2296065349@nixpkgs.nixlore.dev>
-In-Reply-To: <333268@nixpkgs.nixlore.dev>
-References: <333268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crispy-doom: 6.0 -> 7.0
+Date: Mon, 19 Aug 2024 09:20:58 +0000
+Message-ID: <333441.r2245037870@nixpkgs.nixlore.dev>
+In-Reply-To: <333441@nixpkgs.nixlore.dev>
+References: <333441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333268#issuecomment-2296065349
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333441#pullrequestreview-2245037870
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be failing on `aarch64-linux` (https://github.com/NixOS/nixpkgs/pull/333268/checks?check_run_id=28920449612). If you can fix it, it would be nice. If not, please adjust the `meta.platforms` to avoid building on unsupported platforms.
+Approved.
+
+Result of `nixpkgs-review pr 333441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- crispy-doom
+
+Also done basic testing.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>

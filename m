@@ -1,31 +1,15 @@
-From: "Stephen Huan" <stephen.huan@cgdct.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] backintime: fix backintime-askpass
-Date: Mon, 19 Aug 2024 06:06:05 +0000
-Message-ID: <335738.patch.162dd80fe94e@nixpkgs.nixlore.dev>
-In-Reply-To: <335738@nixpkgs.nixlore.dev>
-References: <335738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-nest-sdm: 4.0.6 -> 4.0.7
+Date: Mon, 19 Aug 2024 06:06:21 +0000
+Message-ID: <335694.merged.1724047581@nixpkgs.nixlore.dev>
+In-Reply-To: <335694@nixpkgs.nixlore.dev>
+References: <335694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335738/commits/162dd80fe94e6fbce85e351f8a1a14b74d8b8bc7
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335694
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/backintime/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/sync/backintime/common.nix b/pkgs/applications/networking/sync/backintime/common.nix
-index 95594dc93cb7..087b415c241f 100644
---- a/pkgs/applications/networking/sync/backintime/common.nix
-+++ b/pkgs/applications/networking/sync/backintime/common.nix
-@@ -29,7 +29,7 @@ in stdenv.mkDerivation rec {
-     substituteInPlace configure \
-       --replace-fail "/.." "" \
-       --replace-fail "share/backintime" "${python'.sitePackages}/backintime"
--    substituteInPlace "backintime" \
-+    substituteInPlace "backintime" "backintime-askpass" \
-       --replace-fail "share" "${python'.sitePackages}"
-   '';
- 
+Merged into master as e9b5094b8f6e06a46f9f53bb97a9573b7cedf2a2.

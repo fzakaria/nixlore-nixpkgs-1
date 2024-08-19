@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
-Date: Mon, 19 Aug 2024 21:52:46 +0000
-Message-ID: <335464.c2297522499@nixpkgs.nixlore.dev>
-In-Reply-To: <335464@nixpkgs.nixlore.dev>
-References: <335464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargazer: 1.2.1 -> 1.3.0
+Date: Mon, 19 Aug 2024 22:24:50 +0000
+Message-ID: <335272.rc1722447561@nixpkgs.nixlore.dev>
+In-Reply-To: <335272.rc1722335135@nixpkgs.nixlore.dev>
+References: <335272@nixpkgs.nixlore.dev> <335272.rc1722335135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464#issuecomment-2297522499
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335272#discussion_r1722447561
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind just squashing these commits all into a single commit? Some of them (for example changing the version field from `yosys-0.44` to `0.44`) aren't particularly meaningful on their own and can all just go into one, as I typically rebase it onto master anyway. LGTM otherwise, thanks
+> diff --git a/pkgs/servers/gemini/stargazer/default.nix b/pkgs/servers/gemini/stargazer/default.nix
+> @@ -6,25 +6,25 @@
+> [...]
+>  
+> -  doCheck = false; # Uses external testing framework that requires network
+> -
+> -  passthru.tests = {
+> -    basic-functionality = nixosTests.stargazer;
+> +  passthru = {
+> +    tests.basic-functionality = nixosTests.stargazer;
+> +    updateScript = nix-update-script { };
+
+I have no strong opinions, I just wanted to understand.

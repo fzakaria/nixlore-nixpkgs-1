@@ -1,57 +1,50 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudaPackages.cudnn_9_3: add sbsa and jetson
-Date: Mon, 19 Aug 2024 07:24:45 +0000
-Message-ID: <335749.patch.e0ffe42febb6@nixpkgs.nixlore.dev>
-In-Reply-To: <335749@nixpkgs.nixlore.dev>
-References: <335749@nixpkgs.nixlore.dev>
+Subject: azure-cli: `user ... does not exits in MSAL token cache`
+Date: Mon, 19 Aug 2024 07:26:25 +0000
+Message-ID: <335750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335749/commits/e0ffe42febb6bde8d3e551d938c8f1b73c8a566f
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335750
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/cudnn/releases.nix           | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
-index 26acaf4a3640..2b4afc160abe 100644
---- a/pkgs/development/cuda-modules/cudnn/releases.nix
-+++ b/pkgs/development/cuda-modules/cudnn/releases.nix
-@@ -11,6 +11,13 @@
-         url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-aarch64/cudnn-linux-aarch64-8.9.5.30_cuda12-archive.tar.xz";
-         hash = "sha256-BJH3sC9VwiB362eL8xTB+RdSS9UHz1tlgjm/mKRyM6E=";
-       }
-+      {
-+        version = "9.3.0.75";
-+        minCudaVersion = "12.0";
-+        maxCudaVersion = "12.6";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-aarch64/cudnn-linux-aarch64-9.3.0.75_cuda12-archive.tar.xz";
-+        hash = "sha256-Gq5L/O1j+TC0Z3+eko4ZeHjezi7dUcqPp6uDY9Dm7WA=";
-+      }
-     ];
-     # powerpc
-     linux-ppc64le = [ ];
-@@ -72,6 +79,20 @@
-         url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-8.9.7.29_cuda12-archive.tar.xz";
-         hash = "sha256-6Yt8gAEHheXVygHuTOm1sMjHNYfqb4ZIvjTT+NHUe9E=";
-       }
-+      {
-+        version = "9.3.0.75";
-+        minCudaVersion = "12.0";
-+        maxCudaVersion = "12.6";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-9.3.0.75_cuda12-archive.tar.xz";
-+        hash = "sha256-Eibdm5iciYY4VSlj0ACjz7uKCgy5uvjLCear137X1jk=";
-+      }
-+      {
-+        version = "9.3.0.75";
-+        minCudaVersion = "11.8";
-+        maxCudaVersion = "11.8";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-9.3.0.75_cuda11-archive.tar.xz";
-+        hash = "sha256-BLVvv3vuFcJOM5wrqU0Xqoi54zTQzRnnWFPcVFJ5S/c=";
-+      }
-     ];
-     # x86_64
-     linux-x86_64 = [
+Trying to run an action with azure-cli that requries authentication, az will fail to read the cached authentication token from the token cache:
+
+```
+User 'xxx' does not exist in MSAL token cache. Run `az login`.
+```
+
+This is due to a version mismatch of `python312Packages.msal`.
+
+https://github.com/NixOS/nixpkgs/pull/335225 will update the package, I checked that the authentication works afterwards.
+
+### Notify maintainers
+
+That's me! @katexochen 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source````
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335750

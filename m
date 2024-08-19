@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yarnInstallHook: init
-Date: Mon, 19 Aug 2024 08:11:11 +0000
-Message-ID: <328544.c2295937989@nixpkgs.nixlore.dev>
-In-Reply-To: <328544@nixpkgs.nixlore.dev>
-References: <328544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/perlless: correct documented warning
+Date: Mon, 19 Aug 2024 08:26:41 +0000
+Message-ID: <328513.r2244918864@nixpkgs.nixlore.dev>
+In-Reply-To: <328513@nixpkgs.nixlore.dev>
+References: <328513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#issuecomment-2295937989
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328513#pullrequestreview-2244918864
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW Another option is to use the plural `postInstallHooks`, as done in the `yarnConfigHook` commit at https://github.com/NixOS/nixpkgs/pull/335751 . See https://github.com/NixOS/nixpkgs/commit/28e5a20afbfeb2cd4c1e4249bebc89cd1b261de3 ( Hopefully this link won't die at some point).
+Approved.
+
+At this point, should we just add `nixos-rebuild` to `environement.systemPackages` in this profiles and remove the warning entirely?
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

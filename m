@@ -1,51 +1,65 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/timesyncd: default explicit config to the empty list
-Date: Mon, 19 Aug 2024 12:32:36 +0000
-Message-ID: <335802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/timesyncd: default explicit config to the empty list
+Date: Mon, 19 Aug 2024 12:32:37 +0000
+Message-ID: <335802.patch.cff8c502f124@nixpkgs.nixlore.dev>
+In-Reply-To: <335802@nixpkgs.nixlore.dev>
+References: <335802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335802/commits/cff8c502f1242d1a3a25cab7740e4b14109d9b20
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows systemd-timesyncd to use NTP servers advertised via DHCP. Our current approach effectively hardcodes them to `{0..4}.nixos.pool.ntp.org`.
+This allows systemd-timesyncd to use NTP servers advertised via DHCP.
+Our current approach effectively hardcodes them to
+`{0..4}.nixos.pool.ntp.org`.
 
 Closes #335050.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 8 ++++++++
+ nixos/modules/system/boot/timesyncd.nix           | 8 ++++----
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335802
-base-commit: 34a8b3aa250af1e447651347eaff2af05783b5ad
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 2b68d876100c..b5d16f0e2737 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -363,6 +363,14 @@
+ 
+ - The hooks `yarnConfigHook` and `yarnBuildHook` were added. These should replace `yarn2nix.mkYarnPackage` and other `yarn2nix` related tools. The motivation to get rid of `yarn2nix` tools is the fact that they are too complex and hard to maintain, and they rely upon too much Nix evaluation which is problematic if import-from-derivation is not allowed (see more details at [#296856](https://github.com/NixOS/nixpkgs/issues/296856). The transition from `mkYarnPackage` to `yarn{Config,Build}Hook` is tracked at [#324246](https://github.com/NixOS/nixpkgs/issues/324246).
+ 
++- `services.timesyncd.servers` now defaults to an empty list, allowing
++  systemd-networkd to configure NTP servers advertised by DHCP, rather them being
++  hardcoded to `{0..3}.nixos.pool.ntp.org`.
++  `systemd` still uses these as fallback in case none are announced via DHCP, or
++  `UseNTP=no` is configured on that link.
++  You can enforce to keep using `{0..3}.nixos.pool.ntp.org` in all cases by
++  manually setting `services.timesyncd.servers` back to these hostnames.
++
+ - Cinnamon has been updated to 6.2.
+   - Following Mint 22 defaults, the Cinnamon module no longer ships geary and hexchat by default.
+   - Nemo is now built with gtk-layer-shell support, note that for now it will be expected to see nemo-desktop
+diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+index f93064569bf6..6574f0b78dd8 100644
+--- a/nixos/modules/system/boot/timesyncd.nix
++++ b/nixos/modules/system/boot/timesyncd.nix
+@@ -16,13 +16,13 @@ with lib;
+         '';
+       };
+       servers = mkOption {
+-        default = config.networking.timeServers;
+-        defaultText = literalExpression "config.networking.timeServers";
++        default = [ ];
++        defaultText = literalExpression "[]";
+         type = types.listOf types.str;
+         description = ''
+           The set of NTP servers from which to synchronise.
+-          Note if this is set to an empty list, the defaults systemd itself is
+-          compiled with ({0..4}.nixos.pool.ntp.org) apply,
++          In case this is set to an empty list (the default), the time servers
++          systemd itself is compiled with ({0..4}.nixos.pool.ntp.org) apply.
+           In case you want to disable timesyncd altogether, use the `enable` option.
+         '';
+       };

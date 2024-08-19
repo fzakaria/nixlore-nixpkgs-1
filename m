@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwinfo: fix runtime dependencies
-Date: Mon, 19 Aug 2024 08:42:37 +0000
-Message-ID: <334633.r2244955457@nixpkgs.nixlore.dev>
-In-Reply-To: <334633@nixpkgs.nixlore.dev>
-References: <334633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weblate: 5.6.2 -> 5.7
+Date: Mon, 19 Aug 2024 08:48:34 +0000
+Message-ID: <334849.c2296019740@nixpkgs.nixlore.dev>
+In-Reply-To: <334849@nixpkgs.nixlore.dev>
+References: <334849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334633#pullrequestreview-2244955457
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334849#issuecomment-2296019740
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me 👌 thanks for the improvement 👍
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+I noticed that this also unbreaks the current weblate build, as it currently fails due to dependency version bounds.

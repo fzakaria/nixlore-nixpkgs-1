@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] librewolf-unwrapped: 128.0.3-2 -> 129.0-1
-Date: Mon, 19 Aug 2024 20:35:41 +0000
-Message-ID: <335903.c2297404894@nixpkgs.nixlore.dev>
-In-Reply-To: <335903@nixpkgs.nixlore.dev>
-References: <335903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frp: 0.59.0 -> 0.60.0
+Date: Mon, 19 Aug 2024 20:36:33 +0000
+Message-ID: <335812.r2246414234@nixpkgs.nixlore.dev>
+In-Reply-To: <335812@nixpkgs.nixlore.dev>
+References: <335812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335903#issuecomment-2297404894
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335812#pullrequestreview-2246414234
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build librewolf
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

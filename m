@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
-Date: Mon, 19 Aug 2024 08:08:28 +0000
-Message-ID: <335112.c2295932187@nixpkgs.nixlore.dev>
-In-Reply-To: <335112@nixpkgs.nixlore.dev>
-References: <335112@nixpkgs.nixlore.dev>
+Subject: Re: Build/launch failure: jcm-deepfilternet (easyeffects plugin)
+Date: Mon, 19 Aug 2024 08:08:44 +0000
+Message-ID: <335551.c2295932804@nixpkgs.nixlore.dev>
+In-Reply-To: <335551@nixpkgs.nixlore.dev>
+References: <335551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2295932187
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335551#issuecomment-2295932804
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge in a few hours unless someone objects.
+I still have this issue on ubuntu using nix+home-manager, manually pointing to the newest version of easyeffects fixes the issue:
+```nix
+services.easyeffects = {
+      enable = true;
+      package = pkgs.fetchFromGitHub {
+      owner = "wwmm";
+      repo = "easyeffects";
+      rev = "v7.1.8";
+      hash = "sha256-eDjtmr100WOCd0k0p3rUEtu6O9LlSGs43oaIXT07ikI=";
+    };
+```

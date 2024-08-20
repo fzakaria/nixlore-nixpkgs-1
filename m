@@ -1,57 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] crate2nix: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:09 +0000
-Message-ID: <336172.patch.e153a7653147@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cups-kyocera-3500-4500: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:10 +0000
+Message-ID: <336172.patch.256592bd666e@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/e153a7653147ad30d4cf891e0fb4844d3878cc59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/256592bd666e28a4857f9e1cd3d854135ccc7245
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crate2nix/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cr/crate2nix/package.nix b/pkgs/by-name/cr/crate2nix/package.nix
-index 12ce3f76edeb..8016d2db2fe2 100644
---- a/pkgs/by-name/cr/crate2nix/package.nix
-+++ b/pkgs/by-name/cr/crate2nix/package.nix
-@@ -15,12 +15,12 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix b/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
+index 14f89056daf9..32470d4ab4ba 100644
+--- a/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
++++ b/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+     # for lib/cups/filter/kyofilter_pre_H
+     wrapPythonProgramsIn $out/lib/cups/filter "$propagatedBuildInputs"
  
-   src = fetchFromGitHub {
-     owner = "nix-community";
--    repo = pname;
-+    repo = "crate2nix";
-     rev = version;
-     hash = "sha256-esWhRnt7FhiYq0CcIxw9pvH+ybOQmWBfHYMtleaMhBE=";
-   };
- 
--  sourceRoot = "${src.name}/${pname}";
-+  sourceRoot = "${src.name}/crate2nix";
- 
-   cargoHash = "sha256-nQ1VUCFMmpWZWvKFbyJFIZUJ24N9ZPY8JCHWju385NE=";
- 
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-   doCheck = false;
- 
-   postInstall = ''
--    wrapProgram $out/bin/${pname} \
-+    wrapProgram $out/bin/crate2nix \
-       --prefix PATH ":" ${
-         lib.makeBinPath [
-           cargo
-@@ -44,8 +44,8 @@ rustPlatform.buildRustPackage rec {
- 
-       for shell in bash zsh fish
-       do
--        $out/bin/${pname} completions -s $shell
--        installShellCompletion ${pname}.$shell || installShellCompletion --$shell _${pname}
-+        $out/bin/crate2nix completions -s $shell
-+        installShellCompletion crate2nix.$shell || installShellCompletion --$shell _crate2nix
-       done
+-    install -Dm444 usr/share/doc/kyodialog/copyright $out/share/doc/${pname}/copyright
++    install -Dm444 usr/share/doc/kyodialog/copyright $out/share/doc/cups-kyocera-3500-4500/copyright
    '';
  
+   meta = with lib; {

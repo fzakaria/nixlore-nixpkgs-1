@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lscolors: 0.18.0 -> 0.19.0
-Date: Tue, 20 Aug 2024 02:49:12 +0000
-Message-ID: <335971.patch.edcc3f5c8a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <335971@nixpkgs.nixlore.dev>
-References: <335971@nixpkgs.nixlore.dev>
+Subject: Update request: tailscale 1.70.0 -> 1.72.0
+Date: Tue, 20 Aug 2024 02:55:14 +0000
+Message-ID: <335972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335971/commits/edcc3f5c8a2bd08209a629174caf6149559a8594
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335972
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lscolors/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: tailscale
+- Latest released version: 1.72.0
 
-diff --git a/pkgs/applications/misc/lscolors/default.nix b/pkgs/applications/misc/lscolors/default.nix
-index 2778db3ca8b2..263ac29eaed2 100644
---- a/pkgs/applications/misc/lscolors/default.nix
-+++ b/pkgs/applications/misc/lscolors/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lscolors";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-m9S8fG0c+67/msdWaN8noazEdsdLk1aswUJ+8hkjhxo=";
-+    hash = "sha256-9xYWjpeXg646JEW7faRLE1Au6LRVU6QQ7zfAwmYffT0=";
-   };
- 
--  cargoHash = "sha256-6d/v89Yqn9FioWQTb5513kPbO9lnzBxaubfcdCzwUP4=";
-+  cargoHash = "sha256-gtcznStbuYWcBPKZ/hdH15cwRQL0+Q0fZHe+YW5Rek0=";
- 
-   buildFeatures = [ "nu-ansi-term" ];
- 
+- Current version on the unstable channel: 1.70.0
+- Current version on the stable/release channel: 1.66.4
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@martinbaillie @06kellyjac @mfrw @pyrox0
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335972

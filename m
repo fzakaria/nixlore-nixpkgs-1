@@ -1,89 +1,85 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] windowmaker.dockapps.wmsm-app: init
-Date: Tue, 20 Aug 2024 01:10:58 +0000
-Message-ID: <335961.patch.64b2af197bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos.windowmaker: rewrite
+Date: Tue, 20 Aug 2024 01:10:59 +0000
+Message-ID: <335961.patch.852446942a6e@nixpkgs.nixlore.dev>
 In-Reply-To: <335961@nixpkgs.nixlore.dev>
 References: <335961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/64b2af197bd1ad0a0bd6d8baabb5f2806ecb5f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/852446942a6ed6b981349aacebe7eec156206e34
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../windowmaker/dockapps/wmsm-app/package.nix | 64 +++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix
+ .../x11/window-managers/windowmaker.nix       | 45 +++++++++++++++----
+ 1 file changed, 37 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix
-new file mode 100644
-index 000000000000..e070aee0d3ae
---- /dev/null
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix
-@@ -0,0 +1,64 @@
+diff --git a/nixos/modules/services/x11/window-managers/windowmaker.nix b/nixos/modules/services/x11/window-managers/windowmaker.nix
+index b62723758056..36935803fc73 100644
+--- a/nixos/modules/services/x11/window-managers/windowmaker.nix
++++ b/nixos/modules/services/x11/window-managers/windowmaker.nix
+@@ -1,25 +1,54 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
 +{
++  config,
 +  lib,
-+  libX11,
-+  libXext,
-+  libXpm,
-+  stdenv,
-+  windowmaker,
++  pkgs,
++  ...
 +}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wmsm.app";
-+  inherit (finalAttrs.src) version;
-+
-+  src = windowmaker.dockapps.dockapps-sources;
-+
-+  sourceRoot = "${finalAttrs.src.name}/wmsm.app/wmsm";
-+
-+  buildInputs = [
-+    libX11
-+    libXext
-+    libXpm
-+    windowmaker.dockapps.libdockapp
-+  ];
-+
-+  strictDeps = true;
-+
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "PREFIX	= /usr/X11R6/bin" "" \
-+      --replace "/usr/bin/install" "install"
-+  '';
-+
-+  preBuild = ''
-+    makeFlagsArray+=(
-+      CC="${stdenv.cc.targetPrefix}cc"
-+      PREFIX="${placeholder "out"}"
-+      LIBDIR="-L${lib.getLib libX11}/lib -L${lib.getLib libXext}/lib \
-+    -L${lib.getLib libXpm}/lib -L${lib.getLib windowmaker.dockapps.libdockapp}/lib"
-+      INCDIR="-I${lib.getDev libX11}/lib -I${lib.getDev libXext}/lib \
-+    -I${lib.getDev libXpm}/lib -I${lib.getDev windowmaker.dockapps.libdockapp}/lib"
-+      LIBS="-lm -lXpm -lXext -lX11 -ldockapp"
-+    )
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -pv ''${!outputBin}/bin/
-+
-+    install -Dm755 -T wmsm ''${!outputBin}/bin/wmsm
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.dockapps.net/wmsmapp";
-+    description = "System monitor for Windowmaker";
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "wmsm";
-+    inherit (windowmaker.meta) maintainers platforms;
-+  };
-+})
+ 
+ let
++  inherit (lib)
++    mkEnableOption
++    mkPackageOption
++    mkOption
++    literalExpression
++    mkIf
++    singleton
++    ;
++  inherit (lib.types) functionTo listOf package;
+   cfg = config.services.xserver.windowManager.windowmaker;
+ in
+ {
+-  ###### interface
+   options = {
+-    services.xserver.windowManager.windowmaker.enable = mkEnableOption "windowmaker";
++    services.xserver.windowManager.windowmaker = {
++      enable = mkEnableOption "windowmaker";
++      package = mkPackageOption pkgs "windowmaker" { };
++      dockapps = mkOption {
++        type = functionTo (listOf package);
++        default = _: [ ];
++        defaultText = literalExpression ''
++          windowmaker: with windowmaker.dockapps; [ ];
++        '';
++        description = ''
++          Extra dockapps available to WindowMaker.
++        '';
++        example = literalExpression ''
++          windowmaker: with windowmaker.dockapps; [
++            cputnik
++            wmcube
++          ];
++        '';
++      };
++    };
+   };
+ 
+-  ###### implementation
+   config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ] ++ cfg.dockapps cfg.package;
+     services.xserver.windowManager.session = singleton {
+       name = "windowmaker";
+       start = ''
+-        ${pkgs.windowmaker}/bin/wmaker &
++        ${lib.getExe cfg.package} &
+         waitPID=$!
+       '';
+     };
+-    environment.systemPackages = [ pkgs.windowmaker ];
+   };
+ }

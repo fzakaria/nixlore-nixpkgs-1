@@ -1,30 +1,32 @@
-From: "Vivek" <vivek@revankar.net>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update caddy service
-Date: Tue, 20 Aug 2024 04:04:17 +0000
-Message-ID: <335983.patch.fb3b6cd77b20@nixpkgs.nixlore.dev>
-In-Reply-To: <335983@nixpkgs.nixlore.dev>
-References: <335983@nixpkgs.nixlore.dev>
+Subject: Package request: Zen browser
+Date: Tue, 20 Aug 2024 04:11:35 +0000
+Message-ID: <335984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335983/commits/fb3b6cd77b202cad1042876671705736851217f7
-X-GitHub-Login: master-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335984
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/caddy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-index 59c0ab13de19..496705beff7b 100644
---- a/nixos/modules/services/web-servers/caddy/default.nix
-+++ b/nixos/modules/services/web-servers/caddy/default.nix
-@@ -356,6 +356,7 @@ in
-       startLimitIntervalSec = 14400;
-       startLimitBurst = 10;
-       reloadTriggers = optional cfg.enableReload cfg.configFile;
-+      restartTriggers = optional (! cfg.enableReload) cfg.configFile;
- 
-       serviceConfig = let
-         runOptions = ''--config ${configPath} ${optionalString (cfg.adapter != null) "--adapter ${cfg.adapter}"}'';
+Zen browser is a Firefox based browser somewhat like Vivaldi or Floorp
+
+**Metadata**
+
+* homepage URL: https://www.zen-browser.app/
+* source URL: https://github.com/zen-browser/desktop
+* license: Mozilla Public License 2.0
+* platforms: Linux, MacOS, Windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335984

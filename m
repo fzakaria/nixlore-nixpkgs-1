@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redisinsight: fix build
-Date: Tue, 20 Aug 2024 07:46:11 +0000
-Message-ID: <335874.r2247218841@nixpkgs.nixlore.dev>
-In-Reply-To: <335874@nixpkgs.nixlore.dev>
-References: <335874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 1.3.1 -> 1.4.0
+Date: Tue, 20 Aug 2024 07:48:11 +0000
+Message-ID: <335806.c2298195372@nixpkgs.nixlore.dev>
+In-Reply-To: <335806@nixpkgs.nixlore.dev>
+References: <335806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335874#pullrequestreview-2247218841
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335806#issuecomment-2298195372
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'll merge if CI is happy
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I'm not sure those darwin passthroughs are ever gonna finish...

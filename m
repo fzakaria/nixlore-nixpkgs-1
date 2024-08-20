@@ -1,50 +1,51 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkex: fix tests on darwin
-Date: Tue, 20 Aug 2024 16:50:49 +0000
-Message-ID: <336109.patch.4a9f3c459610@nixpkgs.nixlore.dev>
-In-Reply-To: <336109@nixpkgs.nixlore.dev>
-References: <336109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.{ffmpeg-light,opencv{,-extra}}: remove overrides
+Date: Tue, 20 Aug 2024 16:55:51 +0000
+Message-ID: <336110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336109/commits/4a9f3c459610178fba3ed7102af1c3722b9a6f14
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336110
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inkex/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
-index 154848eae351..c796a0136953 100644
---- a/pkgs/development/python-modules/inkex/default.nix
-+++ b/pkgs/development/python-modules/inkex/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   inkscape,
-   fetchpatch,
-@@ -62,10 +63,16 @@ buildPythonPackage {
-     scour
-   ];
- 
--  disabledTests = [
--    "test_extract_multiple"
--    "test_lookup_and"
--  ];
-+  disabledTests =
-+    [
-+      "test_extract_multiple"
-+      "test_lookup_and"
-+    ]
-+    ++ lib.optional stdenv.isDarwin [
-+      "test_image_extract"
-+      "test_path_number_nodes"
-+      "test_plotter" # Hangs
-+    ];
- 
-   disabledTestPaths = [
-     # Fatal Python error: Segmentation fault
+These are dead code due to the packages being marked broken, and they depend on libraries (FFmpeg 4 and OpenCV 3) we’re trying to remove from Nixpkgs. Sending this PR to `haskell-updates` accordingly, as requested in the Haskell room on Matrix.
+
+cc @nh2 – the second commit here will need reverting and adjusting if you land https://github.com/LumiGuide/haskell-opencv/pull/157 to get this fixed (as well `cabal2nix`, of course).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336110
+base-commit: d267fd9cc4e03b2c758a99a62d9e896eeae137e0

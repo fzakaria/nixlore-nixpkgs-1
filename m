@@ -1,17 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad-unstable: 2024-07-24 -> 2024-08-17
-Date: Tue, 20 Aug 2024 16:23:45 +0000
-Message-ID: <336102.r2248493241@nixpkgs.nixlore.dev>
-In-Reply-To: <336102@nixpkgs.nixlore.dev>
-References: <336102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_24: 2.24.2 -> 2.24.3
+Date: Tue, 20 Aug 2024 16:24:08 +0000
+Message-ID: <336076.c2299262272@nixpkgs.nixlore.dev>
+In-Reply-To: <336076@nixpkgs.nixlore.dev>
+References: <336076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336102#pullrequestreview-2248493241
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336076#issuecomment-2299262272
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+Isn't the `@NixOS/nix-team` is supposed to be "code owner" rather than `RaitoBezarius`?

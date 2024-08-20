@@ -1,40 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] eog: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:16 +0000
-Message-ID: <336172.patch.6045c561a87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] evolution-data-server-gtk4: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:17 +0000
+Message-ID: <336172.patch.9cc344f95809@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/6045c561a87c07a652c22a3d8b58b345bfb08e2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/9cc344f95809c02308a2acb9be4dcff61a80bc6e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eo/eog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ev/evolution-data-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/eo/eog/package.nix b/pkgs/by-name/eo/eog/package.nix
-index 27aa4149e6c5..9ef4b303828b 100644
---- a/pkgs/by-name/eo/eog/package.nix
-+++ b/pkgs/by-name/eo/eog/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "devdoc" ];
+diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
+index fce52129f0ac..228e20ae0eab 100644
+--- a/pkgs/by-name/ev/evolution-data-server/package.nix
++++ b/pkgs/by-name/ev/evolution-data-server/package.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/eog/${lib.versions.major version}/eog-${version}.tar.xz";
-     sha256 = "sha256-tQ8yHHCsZK97yqW0Rg3GdbPKYP2tOFYW86x7dw4GZv4=";
+-    url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/evolution-data-server-${version}.tar.xz";
+     hash = "sha256-GzaoOdscjYmAZuGb54uZWTCgovKohvFJ5PZOF1XwZPc=";
    };
  
-@@ -111,7 +111,7 @@ stdenv.mkDerivation rec {
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     substitute ${./hardcode-gsettings.patch} hardcode-gsettings.patch \
+-      --subst-var-by EDS ${glib.makeSchemaPath "$out" "${pname}-${version}"} \
++      --subst-var-by EDS ${glib.makeSchemaPath "$out" "evolution-data-server-${version}"} \
+       --subst-var-by GDS ${glib.getSchemaPath gsettings-desktop-schemas}
+     patches="$patches $PWD/hardcode-gsettings.patch"
+   '';
+@@ -149,7 +149,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = lib.optionalString stdenv.isDarwin ''
+-    ln -s $out/lib/${pname}/*.dylib $out/lib/
++    ln -s $out/lib/evolution-data-server/*.dylib $out/lib/
+   '';
  
    passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "eog";
-     };
-   };
- 

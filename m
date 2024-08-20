@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Heroic Games Launcher: 2.14.1 -> 2.15.1
-Date: Tue, 20 Aug 2024 08:39:36 +0000
-Message-ID: <335737.c2298301058@nixpkgs.nixlore.dev>
-In-Reply-To: <335737@nixpkgs.nixlore.dev>
-References: <335737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: 24.07 -> 24.08
+Date: Tue, 20 Aug 2024 08:43:12 +0000
+Message-ID: <335602.merged.1724143392@nixpkgs.nixlore.dev>
+In-Reply-To: <335602@nixpkgs.nixlore.dev>
+References: <335602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335737#issuecomment-2298301058
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335602
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR https://github.com/NixOS/nixpkgs/pull/333907 has been merged, this can be rebased.
+Merged into master as c8c5e1c8ca97a3daaa1c0297d4fec64f2b3c9ae0.

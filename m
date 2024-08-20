@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "e1mo" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] maintainers: update information for e1mo
-Date: Tue, 20 Aug 2024 14:22:20 +0000
-Message-ID: <336072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update information for e1mo
+Date: Tue, 20 Aug 2024 14:22:21 +0000
+Message-ID: <336072.patch.c3651610caab@nixpkgs.nixlore.dev>
+In-Reply-To: <336072@nixpkgs.nixlore.dev>
+References: <336072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336072/commits/c3651610caab1e809fb54491307af9529a31cd5e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #336071.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 31d6f7806b07b235f34f835ce178e065af140d53)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/336072
-base-commit: 7a06c2443ff295f8ce4019183e3b634dce3c9f4e
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 31e88db700a8..7e3f45435799 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5402,7 +5402,7 @@
+     matrix = "@e1mo:chaos.jetzt";
+     github = "e1mo";
+     githubId = 61651268;
+-    name = "Moritz Fromm";
++    name = "Nina Fromm";
+     keys = [ { fingerprint = "67BE E563 43B6 420D 550E  DF2A 6D61 7FD0 A85B AADA"; } ];
+   };
+   eadwu = {

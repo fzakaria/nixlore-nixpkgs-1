@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] firefox-unwrapped: 129.0.1 -> 129.0.2
-Date: Tue, 20 Aug 2024 23:26:36 +0000
-Message-ID: <336083.merged.1724196396@nixpkgs.nixlore.dev>
-In-Reply-To: <336083@nixpkgs.nixlore.dev>
-References: <336083@nixpkgs.nixlore.dev>
+Subject: Re: mullvad service provides different (incompatible) versions for daemon and cli
+Date: Tue, 20 Aug 2024 23:27:53 +0000
+Message-ID: <336101.c2299924329@nixpkgs.nixlore.dev>
+In-Reply-To: <336101@nixpkgs.nixlore.dev>
+References: <336101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336083
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336101#issuecomment-2299924329
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 1c5f849214c6c03c47e684622306aad181c107a4.
+Yeah we really need the nixpkgs rev for this one.  Listing stuff in your store doesn't tell us too much.
+FYI on `nixos-24.05`, both `mullvad` and `mullvad-vpn` are on version `2024.3`, so it's hard to see where you're getting `2023.5` from.

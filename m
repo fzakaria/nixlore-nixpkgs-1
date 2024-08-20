@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Tue, 20 Aug 2024 19:04:18 +0000
-Message-ID: <284085.rc1723838091@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 19:21:09 +0000
+Message-ID: <284085.rc1723866326@nixpkgs.nixlore.dev>
 In-Reply-To: <284085.rc1723828407@nixpkgs.nixlore.dev>
 References: <284085@nixpkgs.nixlore.dev> <284085.rc1723828407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#discussion_r1723838091
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#discussion_r1723866326
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  _7zz,
 > +  vaapiVdpau,
 
-Either way, this broke eval with aliases disabled
+#336138

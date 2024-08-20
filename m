@@ -1,45 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] engage: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:15 +0000
-Message-ID: <336172.patch.4a20ebbd58ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] eog: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:16 +0000
+Message-ID: <336172.patch.6045c561a87c@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/4a20ebbd58ba5f49fd03ce8b389b726aceea523c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/6045c561a87c07a652c22a3d8b58b345bfb08e2b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/engage/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/eo/eog/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/en/engage/package.nix b/pkgs/by-name/en/engage/package.nix
-index 585d072dae42..b355f96513c9 100644
---- a/pkgs/by-name/en/engage/package.nix
-+++ b/pkgs/by-name/en/engage/package.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage {
-   src = fetchFromGitLab {
-     domain = "gitlab.computer.surgery";
-     owner = "charles";
--    repo = pname;
-+    repo = "engage";
-     rev = "v${version}";
-     hash = "sha256-niXh63xTpXSp9Wqwfi8hUBKJSClOUSvB+TPCTaqHfZk=";
-   };
-@@ -27,11 +27,11 @@ rustPlatform.buildRustPackage {
-   ];
+diff --git a/pkgs/by-name/eo/eog/package.nix b/pkgs/by-name/eo/eog/package.nix
+index 27aa4149e6c5..9ef4b303828b 100644
+--- a/pkgs/by-name/eo/eog/package.nix
++++ b/pkgs/by-name/eo/eog/package.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "devdoc" ];
  
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) (
--    "installShellCompletion --cmd ${pname} "
-+    "installShellCompletion --cmd engage "
-     + builtins.concatStringsSep
-       " "
-       (builtins.map
--        (shell: "--${shell} <($out/bin/${pname} completions ${shell})")
-+        (shell: "--${shell} <($out/bin/engage completions ${shell})")
-         [
-           "bash"
-           "fish"
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/eog/${lib.versions.major version}/eog-${version}.tar.xz";
+     sha256 = "sha256-tQ8yHHCsZK97yqW0Rg3GdbPKYP2tOFYW86x7dw4GZv4=";
+   };
+ 
+@@ -111,7 +111,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "eog";
+     };
+   };
+ 

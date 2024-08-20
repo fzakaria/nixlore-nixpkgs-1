@@ -1,15 +1,26 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.24.0 -> 1.25.0
-Date: Tue, 20 Aug 2024 15:58:09 +0000
-Message-ID: <336011.merged.1724169489@nixpkgs.nixlore.dev>
-In-Reply-To: <336011@nixpkgs.nixlore.dev>
-References: <336011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
+Date: Tue, 20 Aug 2024 16:04:55 +0000
+Message-ID: <336018.rc1723578390@nixpkgs.nixlore.dev>
+In-Reply-To: <336018.rc1722989806@nixpkgs.nixlore.dev>
+References: <336018@nixpkgs.nixlore.dev> <336018.rc1722989806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336011
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1723578390
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2ff53d541c4521b5645f0efdf43d07c5e6f087b.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17977,8 +17978,9 @@ with pkgs;
+>    electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
+>    electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
+>    electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
+> -  electron = electron_29;
+> -  electron-bin = electron_29-bin;
+> +  electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
+> +  electron = electron_31;
+> +  electron-bin = electron_31-bin;
+
+I don’t think it’s okay from a security perspective to keep packages widely depending on EOL browser engines. Those are already an established exception to stability.

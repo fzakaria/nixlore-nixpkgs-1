@@ -1,23 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oama: init at 0.14
+Subject: Re: [PATCH 0/1] terragrunt: 0.66.4 -> 0.66.8
 Date: Tue, 20 Aug 2024 07:05:35 +0000
-Message-ID: <335989.c2298121763@nixpkgs.nixlore.dev>
-In-Reply-To: <335989@nixpkgs.nixlore.dev>
-References: <335989@nixpkgs.nixlore.dev>
+Message-ID: <336004.r2247136382@nixpkgs.nixlore.dev>
+In-Reply-To: <336004@nixpkgs.nixlore.dev>
+References: <336004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335989#issuecomment-2298121763
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336004#pullrequestreview-2247136382
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aidalgol 
+Approved.
 
-> No, just that the mailctl repo redirects to the oama repo.
-
-Could you link to that in this PR, just for posterity?
-
-> I'm using the executable named nixpkgs-fmt from the derivation nixpkgs-fmt.
-
-Please look at the error message in the GitHub action, it tells you what to do.
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

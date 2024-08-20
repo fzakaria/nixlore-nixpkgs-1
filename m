@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmenu-rs: 5.5.3 -> 5.5.4
-Date: Tue, 20 Aug 2024 12:45:18 +0000
-Message-ID: <336054.patch.7995a2277359@nixpkgs.nixlore.dev>
-In-Reply-To: <336054@nixpkgs.nixlore.dev>
-References: <336054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove some vendored go.mod files
+Date: Tue, 20 Aug 2024 12:48:56 +0000
+Message-ID: <336037.r2247902312@nixpkgs.nixlore.dev>
+In-Reply-To: <336037@nixpkgs.nixlore.dev>
+References: <336037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336054/commits/7995a227735997e12c1caef72dbc370ee6d8a288
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336037#pullrequestreview-2247902312
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dmenu-rs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/dmenu-rs/default.nix b/pkgs/applications/misc/dmenu-rs/default.nix
-index 37ddb8922a83..87d484c2e9bf 100644
---- a/pkgs/applications/misc/dmenu-rs/default.nix
-+++ b/pkgs/applications/misc/dmenu-rs/default.nix
-@@ -18,13 +18,13 @@
- # See: https://github.com/Shizcow/dmenu-rs#plugins
- stdenv.mkDerivation rec {
-   pname = "dmenu-rs";
--  version = "5.5.3";
-+  version = "5.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "Shizcow";
-     repo = "dmenu-rs";
-     rev = version;
--    hash = "sha256-05Ia+GHeL8PzOwR7H+NEVhKJVMPhlIaQLwGfvwOAl0g=";
-+    hash = "sha256-LdbTvuq1IbzWEoASscIh3j3VAHm+W3UekJNiMHTxSQI=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: onny <onny@users.noreply.github.com>

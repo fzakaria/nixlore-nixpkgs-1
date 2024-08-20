@@ -1,51 +1,145 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.clustershell: drop nose dependency
-Date: Tue, 20 Aug 2024 20:52:37 +0000
-Message-ID: <336158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.clustershell: drop nose dependency
+Date: Tue, 20 Aug 2024 20:52:38 +0000
+Message-ID: <336158.patch.5e6cc7bd5a06@nixpkgs.nixlore.dev>
+In-Reply-To: <336158@nixpkgs.nixlore.dev>
+References: <336158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336158/commits/5e6cc7bd5a064d3b421a1b14c83300a8d11aa7c3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- #326513
-
-Couldn't get it to work with `pytestCheckHook`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/clustershell/default.nix   | 69 +++++++------------
+ 1 file changed, 26 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336158
-base-commit: 37b25d9b045b380b22b6fda2a9f288bd13ebb2e1
+diff --git a/pkgs/development/python-modules/clustershell/default.nix b/pkgs/development/python-modules/clustershell/default.nix
+index 964b2724d07c..9c166af7f550 100644
+--- a/pkgs/development/python-modules/clustershell/default.nix
++++ b/pkgs/development/python-modules/clustershell/default.nix
+@@ -3,9 +3,11 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
++  distutils,
+   pyyaml,
+   openssh,
+-  nose,
++  unittestCheckHook,
+   bc,
+   hostname,
+   bash,
+@@ -14,6 +16,7 @@
+ buildPythonPackage rec {
+   pname = "clustershell";
+   version = "1.9.2";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "ClusterShell";
+@@ -21,30 +24,29 @@ buildPythonPackage rec {
+     hash = "sha256-rsF/HG4GNBC+N49b+sDO2AyUI1G44wJNBUwQNPzShD0=";
+   };
+ 
++  build-system = [
++    setuptools
++    distutils
++  ];
++
+   postPatch = ''
+     substituteInPlace lib/ClusterShell/Worker/Ssh.py \
+-      --replace '"ssh"' '"${openssh}/bin/ssh"' \
+-      --replace '"scp"' '"${openssh}/bin/scp"'
++      --replace-fail '"ssh"' '"${openssh}/bin/ssh"' \
++      --replace-fail '"scp"' '"${openssh}/bin/scp"'
+ 
+     substituteInPlace lib/ClusterShell/Worker/fastsubprocess.py \
+-      --replace '"/bin/sh"' '"${bash}/bin/sh"'
++      --replace-fail '"/bin/sh"' '"${bash}/bin/sh"'
+ 
+     for f in tests/*; do
+       substituteInPlace $f \
+-        --replace '/bin/hostname'   '${hostname}/bin/hostname' \
+-        --replace '/bin/sleep'      'sleep' \
+-        --replace '/bin/echo'       'echo' \
+-        --replace '/bin/uname'      'uname' \
+-        --replace '/bin/false'      'false' \
+-        --replace '/bin/true'       'true' \
+-        --replace '/usr/bin/printf' 'printf'
++        --replace-quiet '/bin/hostname'   '${hostname}/bin/hostname' \
++        --replace-quiet '/bin/sleep'      'sleep' \
++        --replace-quiet '/bin/echo'       'echo' \
++        --replace-quiet '/bin/uname'      'uname' \
++        --replace-quiet '/bin/false'      'false' \
++        --replace-quiet '/bin/true'       'true' \
++        --replace-quiet '/usr/bin/printf' 'printf'
+     done
+-
+-    # Fix warnings
+-    substituteInPlace lib/ClusterShell/Task.py \
+-      --replace "notifyAll" "notify_all"
+-    substituteInPlace tests/TaskPortTest.py lib/ClusterShell/Task.py \
+-      --replace "currentThread" "current_thread"
+   '';
+ 
+   propagatedBuildInputs = [ pyyaml ];
+@@ -52,18 +54,22 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     bc
+     hostname
+-    nose
++    unittestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "ClusterShell" ];
+ 
+-  doCheck = false; # tests often get stuck
++  unittestFlagsArray = [
++    "tests"
++    "-p"
++    "'*Test.py'"
++  ];
+ 
+   # Many tests want to open network connections
+   # https://github.com/cea-hpc/clustershell#test-suite
+   #
+   # Several tests fail on Darwin
+-  checkPhase = ''
++  preCheck = ''
+     rm tests/CLIClushTest.py
+     rm tests/TreeWorkerTest.py
+     rm tests/TaskDistantMixin.py
+@@ -72,29 +78,6 @@ buildPythonPackage rec {
+     rm tests/TaskDistantPdshTest.py
+     rm tests/TaskRLimitsTest.py
+     rm tests/TreeGatewayTest.py
+-
+-    nosetests -v \
+-      -e test_fromall_grouplist \
+-      -e test_rank_placeholder \
+-      -e test_engine_on_the_fly_launch \
+-      -e test_ev_pickup_fanout \
+-      -e test_ev_pickup_fanout_legacy \
+-      -e test_timeout \
+-      -e test_008_broken_pipe_on_write \
+-      -e testLocalBufferRCGathering \
+-      -e testLocalBuffers \
+-      -e testLocalErrorBuffers \
+-      -e testLocalFanout \
+-      -e testLocalRetcodes \
+-      -e testLocalRCBufferGathering \
+-      -e testLocalSingleLineBuffers \
+-      -e testLocalWorkerFanout \
+-      -e testSimpleMultipleCommands \
+-      -e testClushConfigSetRlimit  \
+-      -e testTimerInvalidateInHandler \
+-      -e testTimerSetNextFireInHandler \
+-      -e test_node_placeholder \
+-    tests/*.py
+   '';
+ 
+   meta = with lib; {

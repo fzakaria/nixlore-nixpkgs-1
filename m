@@ -1,127 +1,103 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.validphys2: drop
-Date: Tue, 20 Aug 2024 20:17:59 +0000
-Message-ID: <336152.patch.83d7278d8f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.n3fit: drop
+Date: Tue, 20 Aug 2024 20:18:00 +0000
+Message-ID: <336152.patch.b02dc5f58a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <336152@nixpkgs.nixlore.dev>
 References: <336152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152/commits/83d7278d8f044cba3a42093ddc0f93e6ade1c804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152/commits/b02dc5f58a4b3c8eea54d7584ce70b9162fc68ad
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/validphys2/default.nix     | 48 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
+ .../python-modules/n3fit/default.nix          | 51 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 5 files changed, 2 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/development/python-modules/validphys2/default.nix
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/n3fit/default.nix
 
-diff --git a/pkgs/development/python-modules/validphys2/default.nix b/pkgs/development/python-modules/validphys2/default.nix
+diff --git a/pkgs/development/python-modules/n3fit/default.nix b/pkgs/development/python-modules/n3fit/default.nix
 deleted file mode 100644
-index fd408820a2d7..000000000000
---- a/pkgs/development/python-modules/validphys2/default.nix
+index 01c56659465c..000000000000
+--- a/pkgs/development/python-modules/n3fit/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  lhapdf,
+-  hyperopt,
+-  keras,
 -  nnpdf,
--  prompt-toolkit,
--  reportengine,
--  requests,
--  seaborn,
--  validobj,
+-  psutil,
+-  tensorflow,
+-  validphys2,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "validphys2";
+-  pname = "n3fit";
 -  version = "4.0";
 -  format = "setuptools";
 -
 -  inherit (nnpdf) src;
 -
 -  prePatch = ''
--    cd validphys2
+-    cd n3fit
 -  '';
 -
 -  postPatch = ''
--    substituteInPlace src/validphys/version.py \
+-    substituteInPlace src/n3fit/version.py \
 -      --replace '= __give_git()' '= "'$version'"'
 -  '';
 -
 -  propagatedBuildInputs = [
--    lhapdf
--    nnpdf
--    prompt-toolkit
--    reportengine
--    requests
--    seaborn
--    validobj
+-    hyperopt
+-    keras
+-    psutil
+-    tensorflow
+-    validphys2
 -  ];
 -
+-  postInstall = ''
+-    for prog in "$out"/bin/*; do
+-      wrapProgram "$prog" --set PYTHONPATH "$PYTHONPATH:$(toPythonPath "$out")"
+-    done
+-  '';
+-
 -  doCheck = false; # no tests
--  pythonImportsCheck = [ "validphys" ];
+-  pythonImportsCheck = [ "n3fit" ];
 -
 -  meta = with lib; {
--    description = "NNPDF analysis framework";
--    homepage = "https://data.nnpdf.science/validphys-docs/guide.html";
+-    description = "NNPDF fitting framework";
+-    homepage = "https://docs.nnpdf.science";
 -    inherit (nnpdf.meta) license;
 -    maintainers = with maintainers; [ veprbl ];
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 502ba2156d20..815a6ac8b53a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1522,6 +1522,7 @@ mapAliases ({
-   ### V ###
- 
-   v4l_utils = throw "'v4l_utils' has been renamed to/replaced by 'v4l-utils'"; # Converted to throw 2023-09-10
-+  validphys2 = throw "validphys2 has been removed, since it has a broken dependency that was removed"; # Added 2024-08-21
-   vamp = { vampSDK = vamp-plugin-sdk; }; # Added 2020-03-26
-   vaapiIntel = intel-vaapi-driver; # Added 2023-05-31
-   vaapiVdpau = libva-vdpau-driver; # Added 2024-06-05
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6d1116db509..d42eb5e112ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37393,8 +37393,6 @@ with pkgs;
- 
-   shtns = callPackage ../applications/science/physics/shtns { };
- 
--  validphys2 = with python3Packages; toPythonApplication validphys2;
--
-   xfitter = callPackage ../applications/science/physics/xfitter { };
- 
-   xflr5 = libsForQt5.callPackage ../applications/science/physics/xflr5 { };
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c707b5bc328e..c803165a1d7e 100644
+index c803165a1d7e..acd9f4d6bce7 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -620,6 +620,7 @@ mapAliases ({
-   urwid-mitmproxy-mitmproxy = throw "urwid-mitmproxy has been removed because mitmproxy no longer uses it"; # Added 2024-07-26
-   uuid = throw "uuid is a Python standard module"; # added 2024-04-18
-   validictory = throw "validictory has been removed, since it abandoned"; # added 2023-07-07
-+  validphys2 = throw "validphys2 has been removed, since it had a broken dependency that was removed"; # added 2023-07-07
-   vega_datasets = vega-datasets; # added 2023-11-04
-   ViennaRNA = viennarna; # added 2023-08-23
-   virtual-display = throw "virtual-display has been renamed to PyVirtualDisplay"; # added 2023-01-07
+@@ -327,6 +327,7 @@ mapAliases ({
+   mrkd = throw "mrkd has been promoted to a top-level attribute name: `pkgs.mrkd`"; # added 2023-08-01
+   multi_key_dict = multi-key-dict; # added 2023-11-05
+   mutmut = throw "mutmut has been promoted to a top-level attribute name: `pkgs.mutmut`"; # added 2022-10-02
++  n3fit = throw "n3fit has been removed since it relies on a dependency that was removed"; # added 2024-08-24
+   nbmerge = throw "nbmerge has moved to pkgs.nbmerge"; # added 2024-07-05
+   net2grid = gridnet; # add 2022-04-22
+   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8ccdcbcb344..5f7b753ce9fa 100644
+index 5f7b753ce9fa..f4e874480b5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17182,8 +17182,6 @@ self: super: with self; {
+@@ -8934,8 +8934,6 @@ self: super: with self; {
  
-   validobj = callPackage ../development/python-modules/validobj { };
+   myuplink = callPackage ../development/python-modules/myuplink { };
  
--  validphys2 = callPackage ../development/python-modules/validphys2 { };
+-  n3fit = callPackage ../development/python-modules/n3fit { };
 -
-   vallox-websocket-api = callPackage ../development/python-modules/vallox-websocket-api { };
+   nad-receiver = callPackage ../development/python-modules/nad-receiver { };
  
-   vapoursynth = callPackage ../development/python-modules/vapoursynth {
+   nagiosplugin = callPackage ../development/python-modules/nagiosplugin { };

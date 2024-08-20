@@ -1,26 +1,25 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygame-ce: 2.5.0 -> 2.5.1
-Date: Tue, 20 Aug 2024 01:23:51 +0000
-Message-ID: <334133.c2297787973@nixpkgs.nixlore.dev>
-In-Reply-To: <334133@nixpkgs.nixlore.dev>
-References: <334133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {liboop,lsh}: drop
+Date: Tue, 20 Aug 2024 01:31:48 +0000
+Message-ID: <334495.rc1722574349@nixpkgs.nixlore.dev>
+In-Reply-To: <334495.patch.e959525e1547@nixpkgs.nixlore.dev>
+References: <334495@nixpkgs.nixlore.dev> <334495.patch.e959525e1547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334133#issuecomment-2297787973
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334495#discussion_r1722574349
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -311,6 +311,8 @@
+>  
+>  - The `services.trust-dns` module has been renamed to `services.hickory-dns`.
+>  
+> +- The `lsh` package and the `services.lsh` module have been removed as they had no maintainer in Nixpkgs and hadn’t seen an upstream release in over a decade. It is recommended to migrate to `openssh` and `services.openssh`.
 
-  8 packages built:
-
-- python311Packages.pygame-ce
-- python311Packages.pygame-ce.dist
-- python311Packages.pygame-gui
-- python311Packages.pygame-gui.dist
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
+Ah, sorry, this time *I* messed up:
+```suggestion
+- The `lsh` package and the `services.lshd` module have been removed as they had no maintainer in Nixpkgs and hadn’t seen an upstream release in over a decade. It is recommended to migrate to `openssh` and `services.openssh`.
+```

@@ -1,53 +1,51 @@
-From: "Emily" <vcs@emily.moe>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplescreenrecorder: 0.4.4 -> 0.4.4-unstable-2024-08-13
-Date: Tue, 20 Aug 2024 21:12:13 +0000
-Message-ID: <336164.patch.b2617bae2012@nixpkgs.nixlore.dev>
-In-Reply-To: <336164@nixpkgs.nixlore.dev>
-References: <336164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.60.1 -> 1.60.2
+Date: Tue, 20 Aug 2024 21:12:15 +0000
+Message-ID: <336165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336164/commits/b2617bae2012d31aa88b04b69713dd237203ae93
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes fixes for FFmpeg 7.
----
- .../video/simplescreenrecorder/default.nix             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/golangci/golangci-lint/compare/v1.60.1...v1.60.2
 
-diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
-index 4e78ef877492..9b503abab6a1 100644
---- a/pkgs/applications/video/simplescreenrecorder/default.nix
-+++ b/pkgs/applications/video/simplescreenrecorder/default.nix
-@@ -1,16 +1,16 @@
--{ lib, stdenv, mkDerivation, fetchFromGitHub, alsa-lib, ffmpeg_4, libjack2, libX11, libXext, libXinerama, qtx11extras
-+{ lib, stdenv, mkDerivation, fetchFromGitHub, alsa-lib, ffmpeg_7, libjack2, libX11, libXext, libXinerama, qtx11extras
- , libXfixes, libGLU, libGL, pkg-config, libpulseaudio, libv4l, qtbase, qttools, cmake, ninja, nix-update-script
- }:
- 
- mkDerivation rec {
-   pname = "simplescreenrecorder";
--  version = "0.4.4";
-+  version = "0.4.4-unstable-2024-08-13";
- 
-   src = fetchFromGitHub {
-     owner = "MaartenBaert";
-     repo = "ssr";
--    rev = version;
--    sha256 = "sha256-cVjQmyk+rCqmDJzdnDk7bQ8kpyD3HtTw3wLVx2thHok=";
-+    rev = "4e3ba13dd212fc4213fe0911f371bc7d34033b8d";
-+    hash = "sha256-jBZkyrZOrUljWgO8U4SZOTCu3sOm83unQ7vyv+KkAuE=";
-   };
- 
-   cmakeFlags = [
-@@ -29,7 +29,7 @@ mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config cmake ninja ];
-   buildInputs = [
--    alsa-lib ffmpeg_4 libjack2 libX11 libXext libXfixes libXinerama libGLU libGL
-+    alsa-lib ffmpeg_7 libjack2 libX11 libXext libXfixes libXinerama libGLU libGL
-     libpulseaudio libv4l qtbase qttools qtx11extras
-   ];
- 
+Changelog: https://github.com/golangci/golangci-lint/blob/v1.60.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336165
+base-commit: c39578502ffa26b3ceefd7560478ed53e75d2975

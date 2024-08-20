@@ -1,31 +1,33 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/85] lockfileProgs: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 23:29:43 +0000
-Message-ID: <336195.patch.c5cd99a12b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/85] map-cmd: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 23:29:44 +0000
+Message-ID: <336195.patch.e58928da8e3f@nixpkgs.nixlore.dev>
 In-Reply-To: <336195@nixpkgs.nixlore.dev>
 References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/c5cd99a12b9be93bcf733aa6b520e9a95ad8ad56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/e58928da8e3fbb25798d6beb8385ff4fcbf4bd4f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lockfile-progs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/map/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/lockfile-progs/default.nix b/pkgs/tools/misc/lockfile-progs/default.nix
-index 4d85d95c6de9..82bcf3669b66 100644
---- a/pkgs/tools/misc/lockfile-progs/default.nix
-+++ b/pkgs/tools/misc/lockfile-progs/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "0.1.19";
+diff --git a/pkgs/tools/misc/map/default.nix b/pkgs/tools/misc/map/default.nix
+index 6416e12e9c19..bd70971e0b1e 100644
+--- a/pkgs/tools/misc/map/default.nix
++++ b/pkgs/tools/misc/map/default.nix
+@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "PREFIX=$(out)" ];
  
-   src = fetchurl {
--    url = "mirror://debian/pool/main/l/${pname}/${pname}_${version}.tar.gz";
-+    url = "mirror://debian/pool/main/l/lockfile-progs/lockfile-progs_${version}.tar.gz";
-     sha256 = "sha256-LFcEsByPR0+CkheA5Fkqknsr9qbXYWNUpsXXzVZkhX4=";
-   };
+   postInstall = ''
+-    mkdir -p "$out/share/doc/${pname}"
+-    cp README* LICENSE "$out/share/doc/${pname}"
++    mkdir -p "$out/share/doc/map"
++    cp README* LICENSE "$out/share/doc/map"
+   '';
  
+   doCheck = true;

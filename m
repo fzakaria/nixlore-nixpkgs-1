@@ -1,15 +1,17 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mpv-discord
-Date: Tue, 20 Aug 2024 12:05:39 +0000
-Message-ID: <330795.c2298694793@nixpkgs.nixlore.dev>
-In-Reply-To: <330795@nixpkgs.nixlore.dev>
-References: <330795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matomo_5: 5.0.2 -> 5.1.1
+Date: Tue, 20 Aug 2024 12:24:12 +0000
+Message-ID: <331030.r2247846208@nixpkgs.nixlore.dev>
+In-Reply-To: <331030@nixpkgs.nixlore.dev>
+References: <331030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330795#issuecomment-2298694793
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331030#pullrequestreview-2247846208
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've already [packaged this personally](https://github.com/bddvlpr/resonance/blob/main/pkgs/mpv-discord/default.nix) but haven't PR'ed this to nixpkgs yet. Will probably do this when I get home from vacation next week.
+Approved.
+
+Reviewed-by: dpausp <dpausp@users.noreply.github.com>

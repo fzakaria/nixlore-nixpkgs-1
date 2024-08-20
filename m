@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: disable bad test
-Date: Tue, 20 Aug 2024 12:03:56 +0000
-Message-ID: <335708.c2298691429@nixpkgs.nixlore.dev>
-In-Reply-To: <335708@nixpkgs.nixlore.dev>
-References: <335708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] mastodon: 4.2.11 -> 4.2.12
+Date: Tue, 20 Aug 2024 12:13:23 +0000
+Message-ID: <335920.merged.1724156003@nixpkgs.nixlore.dev>
+In-Reply-To: <335920@nixpkgs.nixlore.dev>
+References: <335920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335708#issuecomment-2298691429
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335920
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Please review it.
+Merged into release-24.05 as 7a06c2443ff295f8ce4019183e3b634dce3c9f4e.

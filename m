@@ -1,49 +1,84 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dvdstyler: 3.2.1 -> 3.3b4
-Date: Tue, 20 Aug 2024 23:10:14 +0000
-Message-ID: <336193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvdstyler: 3.2.1 -> 3.3b4
+Date: Tue, 20 Aug 2024 23:10:15 +0000
+Message-ID: <336193.patch.0500071cc571@nixpkgs.nixlore.dev>
+In-Reply-To: <336193@nixpkgs.nixlore.dev>
+References: <336193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336193/commits/0500071cc57165c76d0178052c7220cd07325542
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Includes fixes for FFmpeg 7 and the patch we were shipping for wxGTK 3.2.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Includes fixes for FFmpeg 7 and the patch we were shipping for
+wxGTK 3.2.
 ---
+ pkgs/applications/video/dvdstyler/default.nix   | 15 +++++----------
+ pkgs/applications/video/dvdstyler/wxgtk32.patch | 12 ------------
+ 2 files changed, 5 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/applications/video/dvdstyler/wxgtk32.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336193
-base-commit: 5807e2c10ff83b2f34777bc0a00f62805aadade7
+diff --git a/pkgs/applications/video/dvdstyler/default.nix b/pkgs/applications/video/dvdstyler/default.nix
+index ec15a47090fd..7ec4658aee32 100644
+--- a/pkgs/applications/video/dvdstyler/default.nix
++++ b/pkgs/applications/video/dvdstyler/default.nix
+@@ -7,7 +7,7 @@
+ , docbook-xsl-nons
+ , dvdauthor
+ , dvdplusrwtools
+-, ffmpeg_4
++, ffmpeg_7
+ , flex
+ , fontconfig
+ , gettext
+@@ -32,18 +32,13 @@ let
+   inherit (lib) optionals makeBinPath;
+ in stdenv.mkDerivation rec {
+   pname = "dvdstyler";
+-  version = "3.2.1";
++  version = "3.3b4";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/dvdstyler/dvdstyler/${version}/DVDStyler-${version}.tar.bz2";
+-    sha256 = "sha256-C7M0hzn0yTCXRUuBTss6WPa6zo8DD0Fhmp/ur7R0dVg=";
++    url = "mirror://sourceforge/project/dvdstyler/dvdstyler-devel/${version}/DVDStyler-${version}.tar.bz2";
++    hash = "sha256-JCaKcE7jkTxT57KKePs8gmgQedoOcP5NEQ2FwIDS2Ho=";
+   };
+ 
+-  patches = [
+-    # https://sourceforge.net/p/dvdstyler/DVDStyler/ci/679fa8dc6ac7657775eda9d7b0ed9da9d069aeec/
+-    ./wxgtk32.patch
+-  ];
+-
+   nativeBuildInputs = [
+     bison
+     docbook_xml_dtd_412
+@@ -60,7 +55,7 @@ in stdenv.mkDerivation rec {
+     cdrtools
+     dvdauthor
+     dvdplusrwtools
+-    ffmpeg_4
++    ffmpeg_7
+     fontconfig
+     glib
+     libexif
+diff --git a/pkgs/applications/video/dvdstyler/wxgtk32.patch b/pkgs/applications/video/dvdstyler/wxgtk32.patch
+deleted file mode 100644
+index 92b3c3fbe3ba..000000000000
+--- a/pkgs/applications/video/dvdstyler/wxgtk32.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/wxVillaLib/PropDlg.cpp
+-+++ b/wxVillaLib/PropDlg.cpp
+-@@ -12,7 +12,9 @@
+- #include "utils.h"
+- #include <wx/fontdlg.h>
+- #include <wx/colordlg.h>
+-+#ifdef __WXMSW__
+- #include <wx/generic/colrdlgg.h>
+-+#endif
+- #include <wx/filedlg.h>
+- #include <wx/dirdlg.h>
+- #include <wx/grid.h>

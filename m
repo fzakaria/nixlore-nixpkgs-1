@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.9.4 -> 1.11.0
-Date: Tue, 20 Aug 2024 08:35:58 +0000
-Message-ID: <335954.c2298293792@nixpkgs.nixlore.dev>
-In-Reply-To: <335954@nixpkgs.nixlore.dev>
-References: <335954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Games Launcher: 2.14.1 -> 2.15.1
+Date: Tue, 20 Aug 2024 08:39:36 +0000
+Message-ID: <335737.c2298301058@nixpkgs.nixlore.dev>
+In-Reply-To: <335737@nixpkgs.nixlore.dev>
+References: <335737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335954#issuecomment-2298293792
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335737#issuecomment-2298301058
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bcachefs-tools
+PR https://github.com/NixOS/nixpkgs/pull/333907 has been merged, this can be rebased.

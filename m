@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] gowall: 0.1.5 -> 0.1.6
-Date: Tue, 20 Aug 2024 03:58:38 +0000
-Message-ID: <335981.patch.b54ef6c6252c@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Merge pull request #333448 from NixOS/backport-332940-to-release-24.05
+Date: Tue, 20 Aug 2024 03:58:39 +0000
+Message-ID: <335981.patch.b260b35e28a8@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/b54ef6c6252cf5892de5164ecfb9a36ecdcc9cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/b260b35e28a83de8b44d4cc408a8bc8ec278a0e4
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f54f488fd9a130e78732e5eecb76100978a46b31)
----
- pkgs/by-name/go/gowall/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
-index f84635e6879a..c707dbcdfeaa 100644
---- a/pkgs/by-name/go/gowall/package.nix
-+++ b/pkgs/by-name/go/gowall/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "gowall";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "Achno";
-     repo = "gowall";
-     rev = "v${version}";
--    hash = "sha256-4h7vRu1aqCGccKx2UiLSFNloqf22QUml4BHkKzzdwYA=";
-+    hash = "sha256-BNksshg1yK3mQuBaC4S3HzwfJ8vW0XxfDkG7YJAF00E=";
-   };
- 
-   vendorHash = "sha256-jNx4ehew+IBx7M6ey/rT0vb53+9OBVYSEDJv8JWfZIw=";
+[nixlore: commit b260b35e28a83de8b44d4cc408a8bc8ec278a0e4 is a merge and has no patch of its own.]

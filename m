@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FireFragment" <FireFragment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syn2mas: 0.9.0 -> 0.10.0
-Date: Tue, 20 Aug 2024 11:23:57 +0000
-Message-ID: <336046.patch.758c084a0be6@nixpkgs.nixlore.dev>
-In-Reply-To: <336046@nixpkgs.nixlore.dev>
-References: <336046@nixpkgs.nixlore.dev>
+Subject: Zed editor tries to auto-update
+Date: Tue, 20 Aug 2024 11:31:36 +0000
+Message-ID: <336047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336046/commits/758c084a0be629c6011bbf323c225ae0ca87c13e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336047
+X-GitHub-Login: FireFragment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e26d0a24b8cc69000f96ceb085b70b84f78b94c2)
----
- pkgs/by-name/sy/syn2mas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Zed editor from nixpkgs automatically downloads updates and lets users install them (and obviously fails).
+It shows related messages in the statusbar, such as `Downloading updates` or `Click to restart and update`.
 
-diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
-index 38e78d4bf92b..5143a9c8f128 100644
---- a/pkgs/by-name/sy/syn2mas/package.nix
-+++ b/pkgs/by-name/sy/syn2mas/package.nix
-@@ -5,18 +5,18 @@
- 
- buildNpmPackage rec {
-   pname = "syn2mas";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "matrix-authentication-service";
-     rev = "v${version}";
--    hash = "sha256-e5JlkcSJ44iE+pVnGQpGiSNahxUcIFeaPyOjp9E3eD0=";
-+    hash = "sha256-cZJ9ibBtxVBBVCBTGhtfM6lQTFvgUnO1WPO1WmDGuks=";
-   };
- 
-   sourceRoot = "${src.name}/tools/syn2mas";
- 
--  npmDepsHash = "sha256-47tFcKgzH/2WEX99rs7F79TXBXjqVwEumg5aLkx86Fw=";
-+  npmDepsHash = "sha256-Dk/aSkCbuHiZN5H/f692/Yef+f5SJDSXuSMbePkU66g=";
- 
-   dontBuild = true;
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open Zed from Nixpkgs, that is not the newest Zed (in my case Zed 0.141.3)
+2. See the statusbar message `Downloading updates`
+
+### Expected behavior
+Zed shouldn't try to download the updates. The fix should be really simple, it's just a matter of setting the `ZED_UPDATE_EXPLANATION` environment variable, which disables auto-update as described in the official [Notes for packaging Zed](https://zed.dev/docs/development/linux#notes-for-packaging-zed)
+
+### Screenshots
+
+![Screenshot_20240820_132202](https://github.com/user-attachments/assets/013ace33-de30-40eb-aff2-dab8aa121e06)
+### Notify maintainers
+
+@GaetanLepage @niklaskorz
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.42, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336047

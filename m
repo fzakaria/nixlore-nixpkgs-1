@@ -1,19 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-parallel: init 1.18.1
-Date: Tue, 20 Aug 2024 05:05:51 +0000
-Message-ID: <334966.c2297973812@nixpkgs.nixlore.dev>
-In-Reply-To: <334966@nixpkgs.nixlore.dev>
-References: <334966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: 0.0.9 -> 0.0.9-unstable-2024-08-15
+Date: Tue, 20 Aug 2024 05:19:08 +0000
+Message-ID: <334910.c2297987062@nixpkgs.nixlore.dev>
+In-Reply-To: <334910@nixpkgs.nixlore.dev>
+References: <334910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334966#issuecomment-2297973812
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334910#issuecomment-2297987062
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- rust-parallel
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4436

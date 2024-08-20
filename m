@@ -1,31 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] cups-kyocera-3500-4500: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:10 +0000
-Message-ID: <336172.patch.256592bd666e@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] dbqn: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:11 +0000
+Message-ID: <336172.patch.f56c8c6f461b@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/256592bd666e28a4857f9e1cd3d854135ccc7245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/f56c8c6f461bf3dd27aeea319df31e19ddd349a0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/db/dbqn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix b/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
-index 14f89056daf9..32470d4ab4ba 100644
---- a/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
-+++ b/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
-     # for lib/cups/filter/kyofilter_pre_H
-     wrapPythonProgramsIn $out/lib/cups/filter "$propagatedBuildInputs"
+diff --git a/pkgs/by-name/db/dbqn/package.nix b/pkgs/by-name/db/dbqn/package.nix
+index ff7f8fe14a7f..0e9d311c4dc7 100644
+--- a/pkgs/by-name/db/dbqn/package.nix
++++ b/pkgs/by-name/db/dbqn/package.nix
+@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+   '' + (if buildNativeImage then ''
+     mv dbqn $out/bin
+   '' else ''
+-    mkdir -p $out/share/${pname}
+-    mv BQN.jar $out/share/${pname}/
++    mkdir -p $out/share/dbqn
++    mv BQN.jar $out/share/dbqn/
  
--    install -Dm444 usr/share/doc/kyodialog/copyright $out/share/doc/${pname}/copyright
-+    install -Dm444 usr/share/doc/kyodialog/copyright $out/share/doc/cups-kyocera-3500-4500/copyright
-   '';
+     makeWrapper "${lib.getBin jdk}/bin/java" "$out/bin/dbqn" \
+-      --add-flags "-jar $out/share/${pname}/BQN.jar"
++      --add-flags "-jar $out/share/dbqn/BQN.jar"
+   '') + ''
+     ln -s $out/bin/dbqn $out/bin/bqn
  
-   meta = with lib; {

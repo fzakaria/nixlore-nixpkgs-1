@@ -1,17 +1,26 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.4.3 -> 2.7.0 (WIP)
-Date: Tue, 20 Aug 2024 08:49:16 +0000
-Message-ID: <335824.c2298320318@nixpkgs.nixlore.dev>
-In-Reply-To: <335824@nixpkgs.nixlore.dev>
-References: <335824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/timesyncd: allow NTP servers advertised by DHCP to be used
+Date: Tue, 20 Aug 2024 08:54:56 +0000
+Message-ID: <335755.rc1722946693@nixpkgs.nixlore.dev>
+In-Reply-To: <335755.rc1721371329@nixpkgs.nixlore.dev>
+References: <335755@nixpkgs.nixlore.dev> <335755.rc1721371329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335824#issuecomment-2298320318
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335755#discussion_r1722946693
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merging this pull request should probably be hold off until a compatibility release 2.1.1 of the standard library [has been published](https://github.com/agda/agda-stdlib/issues/2461) (thereby rendering the cherry picking superfluous).
+> diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+> @@ -82,8 +93,9 @@ with lib;
+>  
+>      environment.etc."systemd/timesyncd.conf".text = ''
+>        [Time]
+> -      NTP=${concatStringsSep " " config.services.timesyncd.servers}
+> -      ${config.services.timesyncd.extraConfig}
+> +      NTP=${concatStringsSep " " cfg.servers}
 
-Agda will update when https://github.com/NixOS/nixpkgs/pull/335932 is merged anyway, as always. I don't think we should hold up the Haskell merge cycle. Ideally, Agda updates would be handled separately from Hackage, but this has still not been implemented.
+Wouldn't setting this to an empty string imply the defaults are always used, and it's not possible to receive config over DHCP?
+
+I feel like we need a VM test that sends config over DHCP and peeks at what's getting set.

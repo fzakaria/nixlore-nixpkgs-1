@@ -1,31 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] pocket-updater-utility: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:43:07 +0000
-Message-ID: <336172.patch.b0fc08202cd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] proto: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:43:08 +0000
+Message-ID: <336172.patch.e18ff7747a23@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/b0fc08202cd8e5f4622b43e86decfbe1e1d6f184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/e18ff7747a239a3ad3988d5a6bc313e6e5a1a8a2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pu/pupdate/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pr/proto/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pu/pupdate/package.nix b/pkgs/by-name/pu/pupdate/package.nix
-index c1b925e200bb..b78ac0a2b50d 100644
---- a/pkgs/by-name/pu/pupdate/package.nix
-+++ b/pkgs/by-name/pu/pupdate/package.nix
-@@ -15,7 +15,7 @@ buildDotnetModule rec {
+diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
+index 0e19eb417167..d108ed652b10 100644
+--- a/pkgs/by-name/pr/proto/package.nix
++++ b/pkgs/by-name/pr/proto/package.nix
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
  
    src = fetchFromGitHub {
-     owner = "mattpannella";
--    repo = "${pname}";
-+    repo = "pupdate";
-     rev = "${version}";
-     hash = "sha256-odlKNp6kjOAYeRIHnLniqkCXTi1UXF3szn8tJtrxzQU=";
+     owner = "moonrepo";
+-    repo = pname;
++    repo = "proto";
+     rev = "v${version}";
+     hash = "sha256-o/du9XmiS7U5ypm6osQtVTjrJY60iLCkJ4DWCYOeIoY=";
    };
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     # proto looks up a proto-shim executable file in $PROTO_LOOKUP_DIR
+-    wrapProgram $out/bin/${pname} \
++    wrapProgram $out/bin/proto \
+       --set PROTO_LOOKUP_DIR $out/bin
+   '';
+ 

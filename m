@@ -1,26 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "404Wolf" <404Wolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: 0.0.9 -> 0.0.9-unstable-2024-08-15
-Date: Tue, 20 Aug 2024 05:33:12 +0000
-Message-ID: <334910.r2247003726@nixpkgs.nixlore.dev>
-In-Reply-To: <334910@nixpkgs.nixlore.dev>
-References: <334910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reSnap: init at 2.5.2
+Date: Tue, 20 Aug 2024 06:54:27 +0000
+Message-ID: <334700.c2298104199@nixpkgs.nixlore.dev>
+In-Reply-To: <334700@nixpkgs.nixlore.dev>
+References: <334700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334910#pullrequestreview-2247003726
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334700#issuecomment-2298104199
+X-GitHub-Login: 404Wolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Tested with `nix repl`:
-
-```
-nix-repl> :b inputs.test.legacyPackages.x86_64-linux.iamb
-
-This derivation produced the following outputs:
-  out -> /nix/store/23c6lczn83qhcggi58qccb62c5aq25kn-iamb-0.0.9-unstable-2024-08-15
-```
-
-Reviewed-by: Nanotwerp <Nanotwerp@users.noreply.github.com>
+Cool, I've made all the changes, but I rebased the wrong things and am fixing a git issue now. This should be ready to merge soon

@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove xxxFlagsArray from nix derivations
-Date: Tue, 20 Aug 2024 05:05:50 +0000
-Message-ID: <335925.r2246975999@nixpkgs.nixlore.dev>
-In-Reply-To: <335925@nixpkgs.nixlore.dev>
-References: <335925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
+Date: Tue, 20 Aug 2024 05:06:28 +0000
+Message-ID: <335666.r2246976610@nixpkgs.nixlore.dev>
+In-Reply-To: <335666@nixpkgs.nixlore.dev>
+References: <335666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335925#pullrequestreview-2246975999
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#pullrequestreview-2246976610
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built every package on `x86_64-linux`. I intend to merge this tomorrow; keeping it open to hear any other commentary.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: tie <tie@users.noreply.github.com>

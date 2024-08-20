@@ -1,40 +1,56 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] assemblyscript: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:41:56 +0000
-Message-ID: <336172.patch.655a42a47a06@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] audiobookshelf: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:41:57 +0000
+Message-ID: <336172.patch.4114527c017e@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/655a42a47a06279d9ec9f9381175ec54399c4aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/4114527c017eb10f9cb7be6a9a7c5d2ae94baa7c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/assemblyscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/audiobookshelf/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/as/assemblyscript/package.nix b/pkgs/by-name/as/assemblyscript/package.nix
-index 43b630607b76..b2fcb5ff6317 100644
---- a/pkgs/by-name/as/assemblyscript/package.nix
-+++ b/pkgs/by-name/as/assemblyscript/package.nix
-@@ -9,7 +9,7 @@ buildNpmPackage rec {
+diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
+index a1a4df946704..91008472059b 100644
+--- a/pkgs/by-name/au/audiobookshelf/package.nix
++++ b/pkgs/by-name/au/audiobookshelf/package.nix
+@@ -20,13 +20,13 @@ let
  
    src = fetchFromGitHub {
-     owner = "AssemblyScript";
+     owner = "advplyr";
 -    repo = pname;
-+    repo = "assemblyscript";
-     rev = "v${version}";
-     sha256 = "sha256-Jhjq+kLRzDesTPHHonImCnuzt1Ay04n7+O9aK4knb5g=";
++    repo = "audiobookshelf";
+     rev = "refs/tags/v${source.version}";
+     inherit (source) hash;
    };
-@@ -17,7 +17,7 @@ buildNpmPackage rec {
-   npmDepsHash = "sha256-mWRQPQVprM+9SCYd8M7NMDtiwDjSH5cr4Xlr5VP9eHo=";
  
-   meta = with lib; {
--    homepage = "https://github.com/AssemblyScript/${pname}";
-+    homepage = "https://github.com/AssemblyScript/assemblyscript";
-     description = "TypeScript-like language for WebAssembly";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ lucperkins ];
+   client = buildNpmPackage {
+-    pname = "${pname}-client";
++    pname = "audiobookshelf-client";
+     inherit (source) version;
+ 
+     src = runCommand "cp-source" { } ''
+@@ -74,13 +74,13 @@ buildNpmPackage {
+   installPhase = ''
+     mkdir -p $out/opt/client
+     cp -r index.js server package* node_modules $out/opt/
+-    cp -r ${client}/lib/node_modules/${pname}-client/dist $out/opt/client/dist
++    cp -r ${client}/lib/node_modules/audiobookshelf-client/dist $out/opt/client/dist
+     mkdir $out/bin
+ 
+-    echo '${wrapper}' > $out/bin/${pname}
+-    echo "  exec ${nodejs}/bin/node $out/opt/index.js" >> $out/bin/${pname}
++    echo '${wrapper}' > $out/bin/audiobookshelf
++    echo "  exec ${nodejs}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
+ 
+-    chmod +x $out/bin/${pname}
++    chmod +x $out/bin/audiobookshelf
+   '';
+ 
+   passthru = {

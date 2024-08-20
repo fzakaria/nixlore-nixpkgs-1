@@ -1,17 +1,17 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monado: unstable-2024-01-02 -> 24.0.0
-Date: Sat, 17 Aug 2024 02:34:07 +0000
-Message-ID: <318203.c2294573172@nixpkgs.nixlore.dev>
-In-Reply-To: <318203@nixpkgs.nixlore.dev>
-References: <318203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-config: init at 0.33.1
+Date: Tue, 20 Aug 2024 00:52:54 +0000
+Message-ID: <318459.c2297763425@nixpkgs.nixlore.dev>
+In-Reply-To: <318459@nixpkgs.nixlore.dev>
+References: <318459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203#issuecomment-2294573172
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318459#issuecomment-2297763425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am sure #295107 would just need to add its library to LD_LIBRARY_PATH (or perhaps even RPATH) to make it work then :D
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oh! Nice to hear that! I updated the package to use the latest release of basalt, so I guess we would just need to make a simple module to add it to `LD_LIBRARY_PATH` like in https://github.com/NixOS/nixpkgs/blob/cd7b95ee3725af7113bacbce91dd6549cee58ca5/nixos/modules/system/boot/timesyncd.nix#L58, right?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1912

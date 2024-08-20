@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.22.x_=E2=86=92_3.24.0?=
-Date: Tue, 20 Aug 2024 22:51:15 +0000
-Message-ID: <333197.c2299892358@nixpkgs.nixlore.dev>
-In-Reply-To: <333197@nixpkgs.nixlore.dev>
-References: <333197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mov-cli: 4.4.7 -> 4.4.8
+Date: Tue, 20 Aug 2024 23:32:32 +0000
+Message-ID: <333062.merged.1724196752@nixpkgs.nixlore.dev>
+In-Reply-To: <333062@nixpkgs.nixlore.dev>
+References: <333062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333197#issuecomment-2299892358
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333062
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how is it looking with updating the flutter version?
-
-I plan on doing that on my next day off work which will be Thursday.
+Merged into master as da59245f674abaf79bd43eff1b87fbdafef17ce4.

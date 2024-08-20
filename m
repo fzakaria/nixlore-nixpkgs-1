@@ -1,24 +1,17 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-network: init at 0.33.0
-Date: Tue, 20 Aug 2024 19:44:51 +0000
-Message-ID: <336136.rc1723895672@nixpkgs.nixlore.dev>
-In-Reply-To: <336136.patch.df2e781e36e8@nixpkgs.nixlore.dev>
-References: <336136@nixpkgs.nixlore.dev> <336136.patch.df2e781e36e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-d2: 0.3.0 -> 0.3.1
+Date: Tue, 20 Aug 2024 19:45:56 +0000
+Message-ID: <336063.r2248958933@nixpkgs.nixlore.dev>
+In-Reply-To: <336063@nixpkgs.nixlore.dev>
+References: <336063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336136#discussion_r1723895672
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336063#pullrequestreview-2248958933
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-network/default.nix b/pkgs/development/python-modules/scikit-network/default.nix
-> @@ -0,0 +1,62 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  pythonOlder,
-> +
+Approved.
 
-Remove empty line here.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

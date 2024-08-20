@@ -1,15 +1,28 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.70.0 -> 1.72.0
-Date: Tue, 20 Aug 2024 17:37:27 +0000
-Message-ID: <335973.c2299397253@nixpkgs.nixlore.dev>
-In-Reply-To: <335973@nixpkgs.nixlore.dev>
-References: <335973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarum: add fof extensions
+Date: Tue, 20 Aug 2024 17:44:38 +0000
+Message-ID: <336044.rc1723710497@nixpkgs.nixlore.dev>
+In-Reply-To: <336044.rc1723626023@nixpkgs.nixlore.dev>
+References: <336044@nixpkgs.nixlore.dev> <336044.rc1723626023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335973#issuecomment-2299397253
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336044#discussion_r1723710497
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just thinking to add it to the 24.11 release notes, but good point, there aren't any. I guess it could go on the Nix :heart: MacOS thread on the discourse, but yeah idk if there's a better place for them
+> diff --git a/pkgs/by-name/fl/flarum/package.nix b/pkgs/by-name/fl/flarum/package.nix
+> @@ -14,15 +16,27 @@ php.buildComposerProject (finalAttrs: {
+>      hash = "sha256-kigUZpiHTM24XSz33VQYdeulG1YI5s/M02V7xue72VM=";
+>    };
+>  
+> +  patches = [
+> +    # Add useful extensions from https://github.com/FriendsOfFlarum
+> +    # Extensions included: fof/upload, fof/polls, fof/subscribed
+> +    (fetchpatch {
+> +      url = "https://github.com/flarum/flarum/commit/aa4c8148f5614f437c9e7be4a5364e9d3303606f.patch";
+
+This commit comes from your fork at https://github.com/fsagbuya/flarum/commit/aa4c8148f5614f437c9e7be4a5364e9d3303606f
+
+Therefore, I would definitely favour a commit coming straight from the official project or switch back to a custom patch.

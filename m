@@ -1,31 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] ghex: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:22 +0000
-Message-ID: <336172.patch.405e1e8289a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] gitg: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:23 +0000
+Message-ID: <336172.patch.9c874624035c@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/405e1e8289a392ce42b589f28862524fd3f58de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/9c874624035c3e0cc33a65fdb6be1af0a5d80eb4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghex/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gi/gitg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghex/package.nix b/pkgs/by-name/gh/ghex/package.nix
-index 95c4448025ef..0d81d0ba969f 100644
---- a/pkgs/by-name/gh/ghex/package.nix
-+++ b/pkgs/by-name/gh/ghex/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "devdoc" ];
+diff --git a/pkgs/by-name/gi/gitg/package.nix b/pkgs/by-name/gi/gitg/package.nix
+index 923f1ccc28bf..5c99f00c1206 100644
+--- a/pkgs/by-name/gi/gitg/package.nix
++++ b/pkgs/by-name/gi/gitg/package.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   version = "44";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/ghex/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/ghex/${lib.versions.major version}/ghex-${version}.tar.xz";
-     hash = "sha256-ocRvMCDLNYuDIwJds6U5yX2ZSkxG9wH0jtxjV/f7y9E=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/gitg/${lib.versions.majorMinor version}/gitg-${version}.tar.xz";
+     hash = "sha256-NCoxaE2rlnHNNBvT485mWtzuBGDCoIHdxJPNvAMTJTA=";
+   };
+ 
+@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "gitg";
+     };
    };
  

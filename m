@@ -1,49 +1,70 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/qgroundcontrol: fix qgroundcontrol module
-Date: Tue, 20 Aug 2024 22:35:36 +0000
-Message-ID: <336183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qgroundcontrol: Disable bad message
+Date: Tue, 20 Aug 2024 22:35:37 +0000
+Message-ID: <336183.patch.380350455a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <336183@nixpkgs.nixlore.dev>
+References: <336183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336183/commits/380350455a9e896ae0708afc779663c55d7b1c32
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As it turns out, there were a couple issues with the module I made that for some reason I wasn't able to find. This PR fixes those issues.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../qgroundcontrol/disable-bad-message.patch  | 29 +++++++++++++++++++
+ pkgs/by-name/qg/qgroundcontrol/package.nix    |  4 +++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/qg/qgroundcontrol/disable-bad-message.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336183
-base-commit: fd698a4ab779fb7fb95425f1b56974ba9c2fa16c
+diff --git a/pkgs/by-name/qg/qgroundcontrol/disable-bad-message.patch b/pkgs/by-name/qg/qgroundcontrol/disable-bad-message.patch
+new file mode 100644
+index 000000000000..31ed17c43bc6
+--- /dev/null
++++ b/pkgs/by-name/qg/qgroundcontrol/disable-bad-message.patch
+@@ -0,0 +1,29 @@
++diff --git a/src/QGCApplication.cc b/src/QGCApplication.cc
++index 7992ed00d..a9e0f0ba7 100644
++--- a/src/QGCApplication.cc
+++++ b/src/QGCApplication.cc
++@@ -207,24 +207,6 @@ QGCApplication::QGCApplication(int &argc, char* argv[], bool unitTesting)
++                     "sudo apt-get remove modemmanager</pre>").arg(qgcApp()->applicationName())));
++             return;
++         }
++-        // Determine if we have the correct permissions to access USB serial devices
++-        QFile permFile("/etc/group");
++-        if(permFile.open(QIODevice::ReadOnly)) {
++-            while(!permFile.atEnd()) {
++-                QString line = permFile.readLine();
++-                if (line.contains("dialout") && !line.contains(getenv("USER"))) {
++-                    permFile.close();
++-                    _exitWithError(QString(
++-                        tr("The current user does not have the correct permissions to access serial devices. "
++-                           "You should also remove modemmanager since it also interferes.<br/><br/>"
++-                           "If you are using Ubuntu, execute the following commands to fix these issues:<br/>"
++-                           "<pre>sudo usermod -a -G dialout $USER<br/>"
++-                           "sudo apt-get remove modemmanager</pre>")));
++-                    return;
++-                }
++-            }
++-            permFile.close();
++-        }
++ 
++         // Always set style to default, this way QT_QUICK_CONTROLS_STYLE environment variable doesn't cause random changes in ui
++         QQuickStyle::setStyle("Default");
+diff --git a/pkgs/by-name/qg/qgroundcontrol/package.nix b/pkgs/by-name/qg/qgroundcontrol/package.nix
+index b27e6bb51b4a..4650b594c5e6 100644
+--- a/pkgs/by-name/qg/qgroundcontrol/package.nix
++++ b/pkgs/by-name/qg/qgroundcontrol/package.nix
+@@ -91,6 +91,10 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    ./disable-bad-message.patch
++  ];
++
+   meta = {
+     description = "Provides full ground station support and configuration for the PX4 and APM Flight Stacks";
+     homepage = "https://qgroundcontrol.com/";

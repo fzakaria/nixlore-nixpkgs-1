@@ -1,15 +1,15 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to update suwayomi-server by setting package field
-Date: Tue, 20 Aug 2024 13:01:17 +0000
-Message-ID: <335933.c2298805906@nixpkgs.nixlore.dev>
-In-Reply-To: <335933@nixpkgs.nixlore.dev>
-References: <335933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widelands: darwin support
+Date: Tue, 20 Aug 2024 13:03:59 +0000
+Message-ID: <335858.merged.1724159039@nixpkgs.nixlore.dev>
+In-Reply-To: <335858@nixpkgs.nixlore.dev>
+References: <335858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335933#issuecomment-2298805906
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335858
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried on my computer and I have the right version, could you provide more information on your setup ?
+Merged into master as 7280f8f893c8ff9ccb1acc314972433e9fda0083.

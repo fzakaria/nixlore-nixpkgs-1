@@ -1,13 +1,13 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] phpdocumentor: format with nixfmt-rfc-style; switch to buildComposerProject2
-Date: Tue, 20 Aug 2024 21:04:13 +0000
-Message-ID: <336145.rc1723976069@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 21:05:34 +0000
+Message-ID: <336145.rc1723977304@nixpkgs.nixlore.dev>
 In-Reply-To: <336145.rc1723957298@nixpkgs.nixlore.dev>
 References: <336145@nixpkgs.nixlore.dev> <336145.rc1723957298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336145#discussion_r1723976069
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336145#discussion_r1723977304
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,16 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  vendorHash = "sha256-VNlAzWueF7ZXBpr9RrJghMPrAUof7f1DCh1osFIwFfs=";
 > +  vendorHash = "sha256-PJ5D48C1JThXblMlADm7YqI1iITsK/MYZW1fpkNr+54=";
 
-ofborg shows:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/5qqkjhnkx2ninwpxfg20h0hy3a5nhb6z-phpdocumentor-3.5.3-composer-repository.drv':
-         specified: sha256-PJ5D48C1JThXblMlADm7YqI1iITsK/MYZW1fpkNr+54=
-            got:    sha256-L8QOA2O4lLf5y7oAkyB+ALaMRmwA9Cxsvw9x77OHtik=
-```
-and
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/flr9prqzn4lb52n31ps7zgbbq8yqjm3i-phpdocumentor-3.5.3-composer-repository.drv':
-         specified: sha256-PJ5D48C1JThXblMlADm7YqI1iITsK/MYZW1fpkNr+54=
-            got:    sha256-Kc88CPo+86EnnCyGW+u8hHx3qxvhGyASxwYiXlEneMc=
-```
+There's something unstable, that's what I feared. We need to find the issue now...

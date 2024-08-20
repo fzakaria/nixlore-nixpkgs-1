@@ -1,59 +1,52 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tokei: 13.0.0-alpha.1 -> 13.0.0-alpha.5
-Date: Tue, 20 Aug 2024 17:46:52 +0000
-Message-ID: <336118.patch.e7e3d18a8da4@nixpkgs.nixlore.dev>
-In-Reply-To: <336118@nixpkgs.nixlore.dev>
-References: <336118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nom: 2.5.1 -> 2.6.0
+Date: Tue, 20 Aug 2024 17:47:31 +0000
+Message-ID: <336119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336118/commits/e7e3d18a8da4f4e1a1a840dd21a30d1490f9ab2a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336119
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tokei/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/to/tokei/package.nix b/pkgs/by-name/to/tokei/package.nix
-index 06b37207b833..c7202616a84b 100644
---- a/pkgs/by-name/to/tokei/package.nix
-+++ b/pkgs/by-name/to/tokei/package.nix
-@@ -6,20 +6,22 @@
-   libiconv,
-   darwin,
-   zlib,
-+  testers,
-+  tokei,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tokei";
--  version = "13.0.0-alpha.1";
-+  version = "13.0.0-alpha.5";
- 
-   src = fetchFromGitHub {
-     owner = "XAMPPRocky";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-oKgTBfwOAP4fJzgN8NBR0KcuVD0caa9Qf3dkCb0zUR8=";
-+    sha256 = "sha256-o5MIwDw8/y9k+FSmSVjFHAeJ/g2F3chPrF7HhkEzCIw=";
-   };
- 
--  cargoHash = "sha256-NE6hw6rgSDOsmSD6JpOfBLgGKGPfPmHjpMIsqLOkH7M=";
-+  cargoHash = "sha256-rEAvn8ecTrFtU2bo0vpt5BELOriqhzB8AtFmhe5gr74=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     libiconv
-@@ -31,6 +33,10 @@ rustPlatform.buildRustPackage rec {
-   # enable all output formats
-   buildFeatures = [ "all" ];
- 
-+  passthru.tests = {
-+    version = testers.testVersion { package = tokei; };
-+  };
-+
-   meta = with lib; {
-     description = "Program that allows you to count your code, quickly";
-     longDescription = ''
+Changelog: https://github.com/guyfedwards/nom/releases/tag/v2.6.0
+
+> - refactor: make refresh async (https://github.com/guyfedwards/nom/pull/93)
+> - specify minimum tls version (https://github.com/guyfedwards/nom/pull/94)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336119
+base-commit: 5b42669732cfab9e3acb30ba4fac76675a398415

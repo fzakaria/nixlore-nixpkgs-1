@@ -1,15 +1,17 @@
-From: "pdeva" <pdeva@users.noreply.github.com>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] rustc: 1.80.0 -> 1.80.1, add zlib dependency on Darwin
-Date: Tue, 20 Aug 2024 16:38:14 +0000
-Message-ID: <333387.c2299290373@nixpkgs.nixlore.dev>
-In-Reply-To: <333387@nixpkgs.nixlore.dev>
-References: <333387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet-language-server: 0.13.1 -> 0.14.0
+Date: Tue, 20 Aug 2024 17:08:34 +0000
+Message-ID: <333127.r2248585519@nixpkgs.nixlore.dev>
+In-Reply-To: <333127@nixpkgs.nixlore.dev>
+References: <333127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333387#issuecomment-2299290373
-X-GitHub-Login: pdeva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333127#pullrequestreview-2248585519
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pretty sure the 2 go hand in hand
+Approved.
+
+Reviewed-by: hardselius <hardselius@users.noreply.github.com>

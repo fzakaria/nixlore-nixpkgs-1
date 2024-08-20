@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockbarx 1.0-beta2 -> 1.0-beta4
-Date: Tue, 20 Aug 2024 12:28:23 +0000
-Message-ID: <332529.merged.1724156903@nixpkgs.nixlore.dev>
-In-Reply-To: <332529@nixpkgs.nixlore.dev>
-References: <332529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] thunderbird: 115.13.0 -> 128.0.1esr; firefox-esr: 115.13.0esr -> 128.0esr
+Date: Tue, 20 Aug 2024 14:40:11 +0000
+Message-ID: <332361.merged.1724164811@nixpkgs.nixlore.dev>
+In-Reply-To: <332361@nixpkgs.nixlore.dev>
+References: <332361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332529
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332361
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 773abcbfcacf4895dbc240df6a01fa0654a5d6cc.
+Merged into release-24.05 as b61563c45eeedf58c28b43c808eb6d23a606c6aa.

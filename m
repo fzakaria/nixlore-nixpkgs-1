@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.1.4 -> 2.2.0
-Date: Tue, 20 Aug 2024 13:54:00 +0000
-Message-ID: <335677.c2298922497@nixpkgs.nixlore.dev>
-In-Reply-To: <335677@nixpkgs.nixlore.dev>
-References: <335677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofumpt: 0.6.0 -> 0.7.0
+Date: Tue, 20 Aug 2024 14:02:03 +0000
+Message-ID: <335746.merged.1724162523@nixpkgs.nixlore.dev>
+In-Reply-To: <335746@nixpkgs.nixlore.dev>
+References: <335746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335677#issuecomment-2298922497
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335746
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #336062
+Merged into master as 98f1796d1985fd5eaee226eade340d0a620d17b7.

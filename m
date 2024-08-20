@@ -1,19 +1,20 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 3.66.0 -> 3.72.1
-Date: Tue, 20 Aug 2024 20:06:33 +0000
-Message-ID: <336146.c2299673402@nixpkgs.nixlore.dev>
-In-Reply-To: <336146@nixpkgs.nixlore.dev>
-References: <336146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/ups: restart upsdrv.service on config changes
+Date: Tue, 20 Aug 2024 20:08:38 +0000
+Message-ID: <336148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336146#issuecomment-2299673402
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336148
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336146` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #334354.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- wrangler
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336148
+base-commit: d747b5b3982bc2ccd1a12d4df0522a4eadcdd33a

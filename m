@@ -1,47 +1,51 @@
-From: "c0dingDom" <c0dingDom@users.noreply.github.com>
+From: "c0dingDom" <deman.mails@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 2.14.17 -> 3.0.14 (latest stable)
-Date: Tue, 20 Aug 2024 17:48:18 +0000
-Message-ID: <336120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update to latest stable 3.0.14
+Date: Tue, 20 Aug 2024 17:48:19 +0000
+Message-ID: <336120.patch.eec18a887123@nixpkgs.nixlore.dev>
+In-Reply-To: <336120@nixpkgs.nixlore.dev>
+References: <336120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336120/commits/eec18a8871231a346e7b1e3d83e68e2493f09f5c
 X-GitHub-Login: c0dingDom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/joplin-desktop/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336120
-base-commit: c42fcfbdfeae23e68fc520f9182dde9f38ad1890
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 7127d83c6584..aae3ae27c9cf 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "2.14.17";
++  version = "3.0.14";
+ 
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+@@ -10,15 +10,15 @@ let
+   suffix = {
+     x86_64-linux = ".AppImage";
+     x86_64-darwin = ".dmg";
+-    aarch64-darwin = "-arm64.dmg";
++    aarch64-darwin = "-arm64.DMG";
+   }.${system} or throwSystem;
+ 
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}${suffix}";
+     sha256 = {
+-      x86_64-linux = "sha256-u4wEchyljurmwVZsRnmUBITZUR6SxDxyGczZjXNsJkg=";
+-      x86_64-darwin = "sha256-KjNwAnJZGX/DvHDPw15vGlSbJ47s6YT59EalARt1mx4=";
+-      aarch64-darwin = "sha256-OYpsHPI+7riMVNAp2JpBlmdFdJUSNqNvBmeYHDw6yzY=";
++      x86_64-linux = "sha256-9/PfpuUAbFUIU9/3yMQV4jZEPm/eQ3UcNwwE/wvfloM=";
++      x86_64-darwin = "sha256-FOs0oZ3bLoJyalN91/LALMSgU/rkbBpjcnf6fRkQktg=";
++      aarch64-darwin = "sha256-FRuRdYXy/3mjB4UcuowWSVx3yfVm3MSsdE+elphnEtc=";
+     }.${system} or throwSystem;
+   };
+ 

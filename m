@@ -1,15 +1,31 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.70.0 -> 1.72.0
-Date: Tue, 20 Aug 2024 16:56:34 +0000
-Message-ID: <335973.c2299323949@nixpkgs.nixlore.dev>
-In-Reply-To: <335973@nixpkgs.nixlore.dev>
-References: <335973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjj: init at 0.3.1
+Date: Tue, 20 Aug 2024 17:16:59 +0000
+Message-ID: <335980.rc1723679288@nixpkgs.nixlore.dev>
+In-Reply-To: <335980.patch.c6dccbcd780b@nixpkgs.nixlore.dev>
+References: <335980@nixpkgs.nixlore.dev> <335980.patch.c6dccbcd780b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335973#issuecomment-2299323949
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335980#discussion_r1723679288
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this have included a breaking changes notice in the release notes? Per the release notes on the website, 1.72.0 no longer supports MacOS 10.15, which I believe is still supported by Nix since we have SDK 10.12 packaged. If that's incorrect and we only support, say, 11+, I haven't found that documented anywhere, and that probably should be documented, or documented in a more accessible place if it is already(maybe on the MacOS installation page of nixos.org?)
+> diff --git a/pkgs/by-name/la/lazyjj/package.nix b/pkgs/by-name/la/lazyjj/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-VlGmOdF/XsrZ/9vQ14UuK96LIK8NIkPZk4G4mbS8brg=";
+> +  };
+> +
+> +  cargoHash = "sha256-TAq9FufGsNVsmqCE41REltYRSSLihWJwTMoj0bTxdFc=";
+> +
+> +  postInstall = ''
+> +    # mv $out/bin/lazyjj $out/bin/lazyjj-unwrapped
+
+question: I guess this is left over from a previous iteration?
+
+```suggestion
+    # mv $out/bin/lazyjj $out/bin/lazyjj-unwrapped
+```

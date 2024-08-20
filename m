@@ -1,47 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.prayer-times-calculator-offline: use fetchFromGitHub
-Date: Tue, 20 Aug 2024 00:29:49 +0000
-Message-ID: <335952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.prayer-times-calculator-offline: use fetchFromGitHub
+Date: Tue, 20 Aug 2024 00:29:50 +0000
+Message-ID: <335952.patch.59e2925fab6b@nixpkgs.nixlore.dev>
+In-Reply-To: <335952@nixpkgs.nixlore.dev>
+References: <335952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335952/commits/59e2925fab6b4c8f0b8d0f29c94b962ec79dead9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../prayer-times-calculator-offline/default.nix      | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335952
-base-commit: 3b20755e7280e7ccfaf3720cf08913f913f33e4e
+diff --git a/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix b/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix
+index 976620c5dc5d..dfaf77528d26 100644
+--- a/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix
++++ b/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix
+@@ -1,6 +1,6 @@
+ {
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   lib,
+   setuptools,
+ }:
+@@ -10,10 +10,11 @@ buildPythonPackage rec {
+   version = "1.0.3";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "prayer_times_calculator_offline";
+-    inherit version;
+-    hash = "sha256-vmy1hYZXuDvdjjBN5YivzP+lcwfE86Z9toBzj+kyj14=";
++  src = fetchFromGitHub {
++    owner = "cpfair";
++    repo = "prayer-times-calculator-offline";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sVEdjtwxwGa354YimeaNqjqZ9yEecNXg8kk6Pafvvd4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -24,6 +25,7 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   meta = {
++    changelog = "https://github.com/cpfair/prayer-times-calculator-offline/releases/tag/v${version}";
+     description = "Prayer Times Calculator - Offline";
+     homepage = "https://github.com/cpfair/prayer-times-calculator-offline";
+     license = lib.licenses.mit;

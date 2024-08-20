@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 20 Aug 2024 16:41:20 +0000
-Message-ID: <324127.rc1723633935@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet: add SRI hash support to dotnet packages
+Date: Tue, 20 Aug 2024 16:41:57 +0000
+Message-ID: <324526.c2299297468@nixpkgs.nixlore.dev>
+In-Reply-To: <324526@nixpkgs.nixlore.dev>
+References: <324526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1723633935
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324526#issuecomment-2299297468
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -309,6 +311,8 @@
->  
->  - The `services.trust-dns` module has been renamed to `services.hickory-dns`.
->  
-> +- The legacy `immich-cli` package has been replaced with the new cli under 'immich.cli'.
+Is there still a plan to backport this? This is causing more backport churn here:
 
-This means it will not be discoverable from s.n.o. anymore. Does it make sense to use the CLI from a remote machine to interact with Immich?
+https://github.com/NixOS/nixpkgs/pull/333767

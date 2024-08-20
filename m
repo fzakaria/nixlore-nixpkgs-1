@@ -1,19 +1,17 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geoclue2 failing to find /etc/geoclue/conf.d
-Date: Sun, 18 Aug 2024 23:23:03 +0000
-Message-ID: <327464.c2295431743@nixpkgs.nixlore.dev>
-In-Reply-To: <327464@nixpkgs.nixlore.dev>
-References: <327464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smatch: fix scan of standard headers, collect system headers
+Date: Tue, 20 Aug 2024 00:52:43 +0000
+Message-ID: <327513.c2297763282@nixpkgs.nixlore.dev>
+In-Reply-To: <327513@nixpkgs.nixlore.dev>
+References: <327513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327464#issuecomment-2295431743
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327513#issuecomment-2297763282
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it has already been fixed and will probably appear in the next release.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://gitlab.freedesktop.org/geoclue/geoclue/-/merge_requests/169
-
-Since this issue was mostly cosmetic in the first place, I'll remove the fix from the PR.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4434

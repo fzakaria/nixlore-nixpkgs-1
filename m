@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.craft-application: unpin pygit2
-Date: Tue, 20 Aug 2024 07:40:39 +0000
-Message-ID: <335906.merged.1724139639@nixpkgs.nixlore.dev>
-In-Reply-To: <335906@nixpkgs.nixlore.dev>
-References: <335906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: 8.0.7 -> 8.0.8, init 8.0.4xx
+Date: Tue, 20 Aug 2024 07:43:03 +0000
+Message-ID: <335861.c2298185851@nixpkgs.nixlore.dev>
+In-Reply-To: <335861@nixpkgs.nixlore.dev>
+References: <335861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335906
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335861#issuecomment-2298185851
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c16a4c19e06edb153bd3d580c5c3e7116195a0d.
+I happened to see this on a Discourse post too https://discourse.nixos.org/t/dependency-auto-update-failing-to-install/50814/4 (in a Haskell build).

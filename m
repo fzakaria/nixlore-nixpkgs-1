@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.4.3 -> 2.7.0 (WIP)
-Date: Tue, 20 Aug 2024 09:05:05 +0000
-Message-ID: <335824.c2298354038@nixpkgs.nixlore.dev>
-In-Reply-To: <335824@nixpkgs.nixlore.dev>
-References: <335824@nixpkgs.nixlore.dev>
+Subject: Re: vcpkg: Linux arm64 requires VCPKG_FORCE_SYSTEM_BINARIES
+Date: Tue, 20 Aug 2024 09:09:59 +0000
+Message-ID: <335868.c2298364341@nixpkgs.nixlore.dev>
+In-Reply-To: <335868@nixpkgs.nixlore.dev>
+References: <335868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335824#issuecomment-2298354038
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335868#issuecomment-2298364341
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1lab is handled by https://github.com/NixOS/nixpkgs/pull/336027, so AFAICT all that is left here is the changes to `pkgs/development/libraries/agda/agda-prelude/default.nix` and `pkgs/development/libraries/agda/standard-library/default.nix`.
+It comes from here https://github.com/microsoft/vcpkg-tool/commit/e379c8edcf231c8d0bd1fc7e8962ac1710b381d7

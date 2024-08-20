@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thorium-browser: 120.0.6099.235 -> 126.0.6478.231
-Date: Tue, 20 Aug 2024 19:41:30 +0000
-Message-ID: <336138.closed.1724182890@nixpkgs.nixlore.dev>
-In-Reply-To: <336138@nixpkgs.nixlore.dev>
-References: <336138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: disable auto-updates
+Date: Tue, 20 Aug 2024 19:42:15 +0000
+Message-ID: <336078.c2299633414@nixpkgs.nixlore.dev>
+In-Reply-To: <336078@nixpkgs.nixlore.dev>
+References: <336078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336138
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336078#issuecomment-2299633414
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 336078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zed-editor

@@ -1,31 +1,16 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/85] recutils: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 23:29:57 +0000
-Message-ID: <336195.patch.1f90cab925ea@nixpkgs.nixlore.dev>
-In-Reply-To: <336195@nixpkgs.nixlore.dev>
-References: <336195@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mupdf_1.23.6_=E2=86=92_1.24.8?=
+Date: Tue, 20 Aug 2024 23:29:58 +0000
+Message-ID: <336153.c2299926086@nixpkgs.nixlore.dev>
+In-Reply-To: <336153@nixpkgs.nixlore.dev>
+References: <336153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/1f90cab925ea9768afdedb5d2b8304d52b7484b5
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336153#issuecomment-2299926086
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/recutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/recutils/default.nix b/pkgs/tools/misc/recutils/default.nix
-index 4bd3ef131c11..e96375f6a0a4 100644
---- a/pkgs/tools/misc/recutils/default.nix
-+++ b/pkgs/tools/misc/recutils/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   version = "1.9";
- 
-   src = fetchurl {
--    url = "mirror://gnu/recutils/${pname}-${version}.tar.gz";
-+    url = "mirror://gnu/recutils/recutils-${version}.tar.gz";
-     hash = "sha256-YwFZKwAgwUtFZ1fvXUNNSfYCe45fOkmdEzYvIFxIbg4=";
-   };
- 
+Already updated, please search PRs next time.
+#332385

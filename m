@@ -1,35 +1,19 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpdocumentor: format with nixfmt-rfc-style
-Date: Tue, 20 Aug 2024 19:46:03 +0000
-Message-ID: <336145.patch.8bbb561c4149@nixpkgs.nixlore.dev>
-In-Reply-To: <336145@nixpkgs.nixlore.dev>
-References: <336145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-network: init at 0.33.0
+Date: Tue, 20 Aug 2024 19:46:27 +0000
+Message-ID: <336136.r2248934044@nixpkgs.nixlore.dev>
+In-Reply-To: <336136@nixpkgs.nixlore.dev>
+References: <336136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336145/commits/8bbb561c41493cdef72cb76a8e327efd0a8e88ff
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336136#pullrequestreview-2248934044
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpdocumentor/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
-index 003503fb3457..67db55285bc9 100644
---- a/pkgs/by-name/ph/phpdocumentor/package.nix
-+++ b/pkgs/by-name/ph/phpdocumentor/package.nix
-@@ -1,7 +1,8 @@
--{ lib
--, php
--, fetchFromGitHub
--, makeBinaryWrapper
-+{
-+  lib,
-+  php,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
- }:
- 
- php.buildComposerProject2 (finalAttrs: {
+- the three commits 7988c47faf346d440d74f73c440d20624c812f3b, 706dc4f8e4542bac75f9de94ce7be6a16595adb0 and afd3fc24dc071af6586aa82f3d7a3c19a160b90f should be squashed together 
+- package needs an entry in `pkgs/top-level/python-packages.nix`
+- the title of the commit introducing the package should be `python3Packages.scikit-network: init at 0.33.0`

@@ -1,26 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
-Date: Tue, 20 Aug 2024 11:05:44 +0000
-Message-ID: <336018.rc1723127500@nixpkgs.nixlore.dev>
-In-Reply-To: <336018.rc1722989806@nixpkgs.nixlore.dev>
-References: <336018@nixpkgs.nixlore.dev> <336018.rc1722989806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.7.4 -> 0.8.0
+Date: Tue, 20 Aug 2024 11:06:31 +0000
+Message-ID: <335960.rc1723128353@nixpkgs.nixlore.dev>
+In-Reply-To: <335960.rc1722729875@nixpkgs.nixlore.dev>
+References: <335960@nixpkgs.nixlore.dev> <335960.rc1722729875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1723127500
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335960#discussion_r1723128353
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17977,8 +17978,9 @@ with pkgs;
->    electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
->    electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
->    electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
-> -  electron = electron_29;
-> -  electron-bin = electron_29-bin;
-> +  electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
-> +  electron = electron_31;
-> +  electron-bin = electron_31-bin;
+> diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
+> @@ -77,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      homepage = "https://github.com/labwc/labwc";
+>      description = "Wayland stacking compositor, inspired by Openbox";
+> -    changelog = "https://github.com/labwc/labwc/blob/${finalAttrs.src.rev}/NEWS.md";
 
-Would be nice to reach some consensus on this. We have this disucssion every time an Electron major release reaches end-of-life :sweat_smile:
+It would be ugly, and again, it can break when the revision is a raw hash.
+
+Maybe a static link for Master branch is better.

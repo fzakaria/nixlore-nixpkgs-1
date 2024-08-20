@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swc: 0.91.69 -> 0.91.369
-Date: Tue, 20 Aug 2024 09:21:31 +0000
-Message-ID: <335823.r2247456030@nixpkgs.nixlore.dev>
-In-Reply-To: <335823@nixpkgs.nixlore.dev>
-References: <335823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threema-desktop: fix build
+Date: Tue, 20 Aug 2024 09:23:02 +0000
+Message-ID: <335883.r2247460300@nixpkgs.nixlore.dev>
+In-Reply-To: <335883@nixpkgs.nixlore.dev>
+References: <335883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335823#pullrequestreview-2247456030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335883#pullrequestreview-2247460300
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,17 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
-Date: Tue, 20 Aug 2024 08:35:35 +0000
-Message-ID: <329938.r2247335297@nixpkgs.nixlore.dev>
-In-Reply-To: <329938@nixpkgs.nixlore.dev>
-References: <329938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 17.2.0 -> 17.2.2
+Date: Tue, 20 Aug 2024 11:26:43 +0000
+Message-ID: <329872.c2298624585@nixpkgs.nixlore.dev>
+In-Reply-To: <329872@nixpkgs.nixlore.dev>
+References: <329872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#pullrequestreview-2247335297
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329872#issuecomment-2298624585
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+Cherry-picked and deployed on x86_64-linux, release-24.05 for local testing. Seems to work fine.

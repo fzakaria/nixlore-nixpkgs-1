@@ -1,17 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lima-bin: Fix completion generation
-Date: Tue, 20 Aug 2024 09:28:42 +0000
-Message-ID: <331782.c2298402216@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 09:43:14 +0000
+Message-ID: <331782.c2298432139@nixpkgs.nixlore.dev>
 In-Reply-To: <331782@nixpkgs.nixlore.dev>
 References: <331782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331782#issuecomment-2298402216
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331782#issuecomment-2298432139
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@YorikSar ~~Seems like we can just move the shellCompletion installation to the `postDist` phase. Then we don´t have to patch manually.~~
+@tricktron I don't like the idea of pulling in the compiler just to patch the binary. It seems like you're reimplementing what autopatchelf already [does](https://github.com/NixOS/nixpkgs/blob/4ab23fb6fc62dc78a4896cc9366d5b11067957ce/pkgs/build-support/setup-hooks/auto-patchelf.py#L410-L411), but using NIX_CC. I don't see the benefit of it compared to my [original version](https://github.com/NixOS/nixpkgs/commit/916c118e9bb7829b6d663bd3155ca30fd5eae39e).
 
-EDIT: See https://github.com/NixOS/nixpkgs/pull/331782#discussion_r1722997774
+I've modified it to add a postFixup hook to run after everything is patched. It seems cleaner than overriding fixupPhase entirely and less intrusive than pulling in the compiler or manually patching the binary.

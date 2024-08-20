@@ -1,27 +1,21 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oama: init at 0.14
-Date: Tue, 20 Aug 2024 08:30:07 +0000
-Message-ID: <335989.rc1722910209@nixpkgs.nixlore.dev>
-In-Reply-To: <335989.rc1722737777@nixpkgs.nixlore.dev>
-References: <335989@nixpkgs.nixlore.dev> <335989.rc1722737777@nixpkgs.nixlore.dev>
+Subject: Re: Package request: stylix
+Date: Tue, 20 Aug 2024 08:30:58 +0000
+Message-ID: <336016.c2298283263@nixpkgs.nixlore.dev>
+In-Reply-To: <336016@nixpkgs.nixlore.dev>
+References: <336016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335989#discussion_r1722910209
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336016#issuecomment-2298283263
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/oama/default.nix b/pkgs/tools/networking/oama/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    time
-> +    twain
-> +    unix
-> +    utf8-string
-> +    warp
-> +    yaml
-> +  ];
-> +
+> `stylix` is much more than a package, and I think that including it into nixpkgs/NixOS directly, requires much more work than just adding a "build recipe" and a module. There is also a lot of documentation to transfer over (we don't want to repeat the yarn2nix debacle, don't we).
+> 
+> If this really is a wanted thing, then in my opinion the stylix maintainer (@danth) has to be a big part of the work.
+> 
+> I also think that a tight integration slows down the potential of stylix, as its further development will have to be tied to the nixpkgs release cycle.
 
-The `haskellPackages` version of `mkDerivation` doesn't like that, and instead all the attributes that would normally go in `meta` go at the top level.
++ `stylix` and `home-manager` integration..

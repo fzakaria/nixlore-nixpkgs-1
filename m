@@ -1,40 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] proto: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:43:08 +0000
-Message-ID: <336172.patch.e18ff7747a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] pw3270: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:43:09 +0000
+Message-ID: <336172.patch.c3078acd318a@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/e18ff7747a239a3ad3988d5a6bc313e6e5a1a8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/c3078acd318acd90ecb85fe27a34bdfaeb970ac7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proto/package.nix | 4 ++--
+ pkgs/by-name/pw/pw3270/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index 0e19eb417167..d108ed652b10 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/pw/pw3270/package.nix b/pkgs/by-name/pw/pw3270/package.nix
+index 953674cd3ec5..b46d30355a29 100644
+--- a/pkgs/by-name/pw/pw3270/package.nix
++++ b/pkgs/by-name/pw/pw3270/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
    src = fetchFromGitHub {
-     owner = "moonrepo";
+     owner = "PerryWerneck";
 -    repo = pname;
-+    repo = "proto";
-     rev = "v${version}";
-     hash = "sha256-o/du9XmiS7U5ypm6osQtVTjrJY60iLCkJ4DWCYOeIoY=";
++    repo = "pw3270";
+     rev = version;
+     hash = "sha256-Nk/OUqrWngKgb1D1Wi8q5ygKtvuRKUPhPQaLvWi1Z4g=";
    };
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall = ''
-     # proto looks up a proto-shim executable file in $PROTO_LOOKUP_DIR
--    wrapProgram $out/bin/${pname} \
-+    wrapProgram $out/bin/proto \
-       --set PROTO_LOOKUP_DIR $out/bin
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     # Schemas get installed to wrong directory.
+     mkdir -p $out/share/glib-2.0
+-    mv $out/share/gsettings-schemas/${pname}-${version}/glib-2.0/schemas $out/share/glib-2.0/
++    mv $out/share/gsettings-schemas/pw3270-${version}/glib-2.0/schemas $out/share/glib-2.0/
+     rm -rf $out/share/gsettings-schemas
    '';
  

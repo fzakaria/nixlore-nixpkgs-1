@@ -1,19 +1,144 @@
-From: "wwmoraes" <wwmoraes@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goutline: init at 1.0.1
-Date: Tue, 20 Aug 2024 15:54:48 +0000
-Message-ID: <334258.c2299194018@nixpkgs.nixlore.dev>
-In-Reply-To: <334258@nixpkgs.nixlore.dev>
-References: <334258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capstone: 5.0.1 -> 5.0.3
+Date: Tue, 20 Aug 2024 16:22:47 +0000
+Message-ID: <334145.c2299259186@nixpkgs.nixlore.dev>
+In-Reply-To: <334145@nixpkgs.nixlore.dev>
+References: <334145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334258#issuecomment-2299194018
-X-GitHub-Login: wwmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334145#issuecomment-2299259186
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upon closer look, I may have another couple of suggestions regarding the packaging, but before I mention those: Have you considered whether this package is used broadly enough to warrant maintaining it in Nixpkgs (per the informal criteria found [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package))? If not, there's always the NUR as mentioned in that same section of the documentation. My question comes from the last commit to the project occurring 4 years ago and the GitHub repository not seeing any stars -- neither of which means the project should not be a part of Nixpkgs, but both of which may indicate an unmaintained and/or niche project that not many users will seek out.
+Result of `nixpkgs-review pr 334145` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-That's a fair question. I presume the CLI isn't popular as it is installed from source by its companion [Visual Studio Code extension](https://marketplace.visualstudio.com/items?itemName=1pkg.gopium) if its not on the PATH. The extension documentation mentions that.
+  16 packages marked as broken and skipped:
 
-Commit-wise its expected: the Golang programming language didn't introduce any breaking changes to its tagging syntax, so this tool has no need to update often. Excuses apart, I have to agree that it looks niche. I'm fine with keeping it in a NUR, as I already [have a repository I use as testbed](https://github.com/wwmoraes/kaizen/blob/master/default.nix) to avoid development noise here.
+- OVMFFull
+- OVMFFull.fd
+- adenum
+- cot
+- cot.dist
+- cutter
+- cutterPlugins.rz-ghidra
+- edl
+- edl.dist
+- perl536Packages.SysVirt
+- perl536Packages.SysVirt.devdoc
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- python312Packages.cot
+- python312Packages.cot.dist
+- quickemu
+
+  73 packages failed to build:
+
+- appvm
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- mgmt
+- ocamlPackages.ocaml_libvirt
+- pwntools (python312Packages.pwntools)
+- pwntools.dist (python312Packages.pwntools.dist)
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.capstone
+- python311Packages.capstone.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+- python311Packages.libvirt
+- python311Packages.libvirt.dist
+- python311Packages.malduck
+- python311Packages.malduck.dist
+- python311Packages.pwndbg
+- python311Packages.pwndbg.dist
+- python311Packages.pwntools
+- python311Packages.pwntools.dist
+- python311Packages.qiling
+- python311Packages.qiling.dist
+- python311Packages.ropgadget
+- python311Packages.ropgadget.dist
+- python311Packages.ropper
+- python311Packages.ropper.dist
+- python311Packages.telfhash
+- python311Packages.telfhash.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- python312Packages.capstone
+- python312Packages.capstone.dist
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
+- python312Packages.karton-config-extractor
+- python312Packages.karton-config-extractor.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- python312Packages.malduck
+- python312Packages.malduck.dist
+- python312Packages.pwndbg
+- python312Packages.pwndbg.dist
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- ropgadget (python312Packages.ropgadget)
+- ropgadget.dist (python312Packages.ropgadget.dist)
+- python312Packages.ropper
+- python312Packages.ropper.dist
+- python312Packages.telfhash
+- python312Packages.telfhash.dist
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_3.ruby-libvirt
+- sbclPackages.capstone
+- sbclPackages.gtirb-capstone
+- virt-manager
+- virt-manager.dist
+- virt-viewer
+- volatility3
+- volatility3.dist
+
+  31 packages built:
+
+- apkleaks
+- apkleaks.dist
+- bloaty
+- boomerang
+- capstone
+- colima
+- cutterPlugins.jsdec
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- jadx
+- lima
+- lima-bin
+- out-of-tree
+- python311Packages.cot
+- python311Packages.cot.dist
+- python311Packages.r2pipe
+- python311Packages.r2pipe.dist
+- python312Packages.r2pipe
+- python312Packages.r2pipe.dist
+- qemu
+- qemu_full
+- qemu_kvm
+- qemu_test
+- quark-engine
+- quark-engine.dist
+- radare2
+- rehex
+- rizin
+- rizinPlugins.rz-ghidra
+- tracy (tracy-x11)

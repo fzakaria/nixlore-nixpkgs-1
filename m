@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sismic: init at 1.6.6
-Date: Tue, 20 Aug 2024 17:02:37 +0000
-Message-ID: <335556.c2299334775@nixpkgs.nixlore.dev>
-In-Reply-To: <335556@nixpkgs.nixlore.dev>
-References: <335556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Tue, 20 Aug 2024 17:03:31 +0000
+Message-ID: <335593.rc1723662361@nixpkgs.nixlore.dev>
+In-Reply-To: <335593.rc1721089846@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev> <335593.rc1721089846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335556#issuecomment-2299334775
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#discussion_r1723662361
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.sismic
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1121,7 +1121,13 @@ substituteAllInPlace() {
+> [...]
+>  dumpVars() {
+>      if [ "${noDumpEnvVars:-0}" != 1 ]; then
+> -        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
+> +        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
+> +        # so first we create the file and then write to it
+> +        # See https://github.com/NixOS/nixpkgs/issues/335016
+> +        {
+> +            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" && \
+
+Done, thanks.

@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] filebot: 5.1.3 -> 5.1.4
-Date: Tue, 20 Aug 2024 03:58:56 +0000
-Message-ID: <335981.patch.82a46cd47fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Merge pull request #333786 from NixOS/backport-333382-to-release-24.05
+Date: Tue, 20 Aug 2024 03:58:57 +0000
+Message-ID: <335981.patch.b4d854c7802d@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/82a46cd47fb3ef4685287419ead48d09957e83a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/b4d854c7802df5dfee772c63759ed52d7d49faa4
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5759d4b1f2aa0d803c94fa3027fc706eb8e4c91)
----
- pkgs/applications/video/filebot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-index 738bd9418f00..d3ec60f0e743 100644
---- a/pkgs/applications/video/filebot/default.nix
-+++ b/pkgs/applications/video/filebot/default.nix
-@@ -10,11 +10,11 @@ let
-   };
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "filebot";
--  version = "5.1.3";
-+  version = "5.1.4";
- 
-   src = fetchurl {
-     url = "https://web.archive.org/web/20230917142929/https://get.filebot.net/filebot/FileBot_${finalAttrs.version}/FileBot_${finalAttrs.version}-portable.tar.xz";
--    hash = "sha256-1TkCV3Cjg/5YZODceV5mQDsPYk09IU7+UHwPRwt2vAQ=";
-+    hash = "sha256-UEgG3bQT5GPMfh/nxC1aXGsb8HKE5Ov5ax0ULjLr73U=";
-   };
- 
-   unpackPhase = "tar xvf $src";
+[nixlore: commit b4d854c7802df5dfee772c63759ed52d7d49faa4 is a merge and has no patch of its own.]

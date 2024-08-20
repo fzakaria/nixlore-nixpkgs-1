@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 3.0.0 -> 3.1.0
-Date: Tue, 20 Aug 2024 19:10:31 +0000
-Message-ID: <335725.merged.1724181031@nixpkgs.nixlore.dev>
-In-Reply-To: <335725@nixpkgs.nixlore.dev>
-References: <335725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: 1.0.18 -> 1.0.19
+Date: Tue, 20 Aug 2024 19:10:53 +0000
+Message-ID: <335723.r2248873421@nixpkgs.nixlore.dev>
+In-Reply-To: <335723@nixpkgs.nixlore.dev>
+References: <335723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335723#pullrequestreview-2248873421
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ac1dbb4ccc4554e84d079ef42d83037443de58.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

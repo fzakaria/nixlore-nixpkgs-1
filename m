@@ -1,15 +1,17 @@
-From: "muradbu" <muradbu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autobrr: init at 1.57.0
-Date: Tue, 23 Jul 2024 00:15:52 +0000
-Message-ID: <287593.c2244023924@nixpkgs.nixlore.dev>
-In-Reply-To: <287593@nixpkgs.nixlore.dev>
-References: <287593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
+Date: Tue, 20 Aug 2024 21:46:20 +0000
+Message-ID: <287565.c2299819570@nixpkgs.nixlore.dev>
+In-Reply-To: <287565@nixpkgs.nixlore.dev>
+References: <287565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#issuecomment-2244023924
-X-GitHub-Login: muradbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#issuecomment-2299819570
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still being worked on?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4438

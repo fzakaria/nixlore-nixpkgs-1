@@ -1,41 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agdaPackages._1lab: unstable-2024-03-07 -> unstable-2024-08-05
-Date: Tue, 20 Aug 2024 09:04:23 +0000
-Message-ID: <336027.patch.291255600b60@nixpkgs.nixlore.dev>
-In-Reply-To: <336027@nixpkgs.nixlore.dev>
-References: <336027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: restart caddy on config change when "enableReload" is turned off
+Date: Tue, 20 Aug 2024 09:05:02 +0000
+Message-ID: <335983.c2298353968@nixpkgs.nixlore.dev>
+In-Reply-To: <335983@nixpkgs.nixlore.dev>
+References: <335983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336027/commits/291255600b608b470f6f6e2fd966bf5126b090ed
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335983#issuecomment-2298353968
+X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to a version compatible with Agda 2.7.0.
----
- pkgs/development/libraries/agda/1lab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/agda/1lab/default.nix b/pkgs/development/libraries/agda/1lab/default.nix
-index 3e8f3f0de318..b9cea79b582a 100644
---- a/pkgs/development/libraries/agda/1lab/default.nix
-+++ b/pkgs/development/libraries/agda/1lab/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "1lab";
--  version = "unstable-2024-03-07";
-+  version = "unstable-2024-08-05";
- 
-   src = fetchFromGitHub {
--    owner = "plt-amy";
-+    owner = "the1lab";
-     repo = pname;
--    rev = "d698f21793c4815082c94d174b9eafae912abb1a";
--    hash = "sha256-v8avF9zNNz32kLuAacPdEVeUI9rjn6JCiWPzkXfzBS0=";
-+    rev = "7cc9bf7bbe90be5491e0d64da90a36afa29a540b";
-+    hash = "sha256-hOyf6ZzejDAFDRj6liFZsBc9bKdxV5bzTPP4kGXIhW0=";
-   };
- 
-   postPatch = ''
+i have opened a new PR - sorry about that @RossComputerGuy

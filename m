@@ -1,28 +1,28 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] windowmaker.dockapps.wmcube: init
-Date: Tue, 20 Aug 2024 01:10:57 +0000
-Message-ID: <335961.patch.c7626b67c15f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] windowmaker.dockapps.wmsm-app: init
+Date: Tue, 20 Aug 2024 01:10:58 +0000
+Message-ID: <335961.patch.64b2af197bd1@nixpkgs.nixlore.dev>
 In-Reply-To: <335961@nixpkgs.nixlore.dev>
 References: <335961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/c7626b67c15fed0056038248107dcd248ba0ebf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/64b2af197bd1ad0a0bd6d8baabb5f2806ecb5f70
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../windowmaker/dockapps/wmcube/package.nix   | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmcube/package.nix
+ .../windowmaker/dockapps/wmsm-app/package.nix | 64 +++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmcube/package.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmcube/package.nix
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix
 new file mode 100644
-index 000000000000..7196a4c70a11
+index 000000000000..e070aee0d3ae
 --- /dev/null
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/wmcube/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  libX11,
@@ -33,12 +33,12 @@ index 000000000000..7196a4c70a11
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "wmcube";
-+  inherit (windowmaker.dockapps.dockapps-sources) version;
++  pname = "wmsm.app";
++  inherit (finalAttrs.src) version;
 +
 +  src = windowmaker.dockapps.dockapps-sources;
 +
-+  sourceRoot = "${finalAttrs.src.name}/wmcube/wmcube";
++  sourceRoot = "${finalAttrs.src.name}/wmsm.app/wmsm";
 +
 +  buildInputs = [
 +    libX11
@@ -47,27 +47,20 @@ index 000000000000..7196a4c70a11
 +    windowmaker.dockapps.libdockapp
 +  ];
 +
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
++  strictDeps = true;
 +
 +  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
 +
 +  postPatch = ''
-+    substituteInPlace wmcube.c \
-+      --replace-fail "/usr/share/wmcube/" "$out/share/wmcube/"
++    substituteInPlace Makefile \
++      --replace "PREFIX	= /usr/X11R6/bin" "" \
++      --replace "/usr/bin/install" "install"
 +  '';
 +
 +  preBuild = ''
 +    makeFlagsArray+=(
 +      CC="${stdenv.cc.targetPrefix}cc"
 +      PREFIX="${placeholder "out"}"
-+      BINDIR=''${!outputBin}/bin
-+      MANDIR=''${!outputMan}/share/man/man1
-+      DOCDIR=''${!outputDoc}/share/doc/wmcube-${finalAttrs.version}
-+      VERSION="${finalAttrs.version}"
 +      LIBDIR="-L${lib.getLib libX11}/lib -L${lib.getLib libXext}/lib \
 +    -L${lib.getLib libXpm}/lib -L${lib.getLib windowmaker.dockapps.libdockapp}/lib"
 +      INCDIR="-I${lib.getDev libX11}/lib -I${lib.getDev libXext}/lib \
@@ -76,22 +69,21 @@ index 000000000000..7196a4c70a11
 +    )
 +  '';
 +
-+  preInstall = ''
-+    mkdir -pv ''${!outputBin}/bin \
-+              ''${!outputMan}/share/man/man1 \
-+              ''${!outputDoc}/share/doc/wmcube-${finalAttrs.version}
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -pv ''${!outputBin}/bin/
++
++    install -Dm755 -T wmsm ''${!outputBin}/bin/wmsm
++
++    runHook postInstall
 +  '';
 +
 +  meta = {
-+    homepage = "https://www.dockapps.net/wmcube";
-+    description = "Show a rotating 3D object";
-+    longDescription = ''
-+      wmcube is a dockapp displaying a realtime rotating 3D object (plugin)
-+      together with the current CPU load.  The speed of the rotation depends on
-+      the CPU load.
-+    '';
++    homepage = "https://www.dockapps.net/wmsmapp";
++    description = "System monitor for Windowmaker";
 +    license = lib.licenses.gpl2Plus;
-+    mainProgram = "wmcube";
++    mainProgram = "wmsm";
 +    inherit (windowmaker.meta) maintainers platforms;
 +  };
 +})

@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: 129.0.1 -> 129.0.2
-Date: Tue, 20 Aug 2024 15:14:52 +0000
-Message-ID: <336055.c2299110378@nixpkgs.nixlore.dev>
-In-Reply-To: <336055@nixpkgs.nixlore.dev>
-References: <336055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.24.0 -> 1.25.0
+Date: Tue, 20 Aug 2024 15:47:28 +0000
+Message-ID: <336011.r2248393585@nixpkgs.nixlore.dev>
+In-Reply-To: <336011@nixpkgs.nixlore.dev>
+References: <336011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336055#issuecomment-2299110378
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336011#pullrequestreview-2248393585
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #336083
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

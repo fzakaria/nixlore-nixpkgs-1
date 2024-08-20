@@ -1,40 +1,45 @@
-From: "Justus Perlwitz" <hello@justus.pw>
+From: "mateowoetam" <mateowoetam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thc-hydra: --replace -> --replace-fail
-Date: Tue, 20 Aug 2024 03:39:38 +0000
-Message-ID: <335977.patch.5440e5426a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <335977@nixpkgs.nixlore.dev>
-References: <335977@nixpkgs.nixlore.dev>
+Subject: Package request: Goverlay 0.7.1 -> 1.2
+Date: Tue, 20 Aug 2024 03:44:15 +0000
+Message-ID: <335978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335977/commits/5440e5426a2c223ca46cbea1d86226b2ad90a845
-X-GitHub-Login: justuswilhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335978
+X-GitHub-Login: mateowoetam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---replace of substituteInPlace is deprecated
----
- pkgs/tools/security/thc-hydra/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Update request: Goverlay 0.7.1 -> 1.2
 
-diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
-index fc68205299fe..aa0e9fd8fb43 100644
---- a/pkgs/tools/security/thc-hydra/default.nix
-+++ b/pkgs/tools/security/thc-hydra/default.nix
-@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
-     makeDirs = output: subDir: lib.concatStringsSep " " (map (path: lib.getOutput output path + "/" + subDir) buildInputs);
-   in ''
-     substituteInPlace configure \
--      --replace '$LIBDIRS' "${makeDirs "lib" "lib"}" \
--      --replace '$INCDIRS' "${makeDirs "dev" "include"}" \
--      --replace "/usr/include/math.h" "${lib.getDev stdenv.cc.libc}/include/math.h" \
--      --replace "libcurses.so" "libncurses.so" \
--      --replace "-lcurses" "-lncurses"
-+      --replace-fail '$LIBDIRS' "${makeDirs "lib" "lib"}" \
-+      --replace-fail '$INCDIRS' "${makeDirs "dev" "include"}" \
-+      --replace-fail "/usr/include/math.h" "${lib.getDev stdenv.cc.libc}/include/math.h" \
-+      --replace-fail "libcurses.so" "libncurses.so" \
-+      --replace-fail "-lcurses" "-lncurses"
-   '';
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-undef-prefix";
+  -  Package name: Goverlay
+  - Latest released version: 0.7.1
+
+   - Current version on the unstable channel: 0.7.1
+   - Current version on the stable/release channel: 0.7.1
+   
+- [x]   Checked the nixpkgs pull requests (there is a failed pull request to v0.9.1)
+
+
+* homepage URL: https://github.com/benjamimgois/goverlay
+* source URL: https://github.com/benjamimgois/goverlay/
+* license: GPL-3.0
+* platforms: linux
+
+ **Notify maintainers**
+
+**@kira-bruneau** 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335978

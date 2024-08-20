@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Tue, 20 Aug 2024 20:51:18 +0000
-Message-ID: <335342.c2299742598@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: install the default limits config, make group always exist
+Date: Tue, 20 Aug 2024 22:43:28 +0000
+Message-ID: <335066.c2299883232@nixpkgs.nixlore.dev>
+In-Reply-To: <335066@nixpkgs.nixlore.dev>
+References: <335066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2299742598
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335066#issuecomment-2299883232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have debugged the devenv issue above and it is caused by insufficient care in backporting protocol changes to the devenv nix fork, rather than any bug in CppNix. However, it does have user impact and devenv will have to roll a new version that is not broken to mitigate that user impact.
+So if I am in the pipewire group I don't need rtkit anymore?

@@ -1,49 +1,71 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thorium-browser: 120.0.6099.235 -> 126.0.6478.231
-Date: Tue, 20 Aug 2024 19:12:56 +0000
-Message-ID: <336138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thorium-browser: 120.0.6099.235 -> 126.0.6478.231
+Date: Tue, 20 Aug 2024 19:12:57 +0000
+Message-ID: <336138.patch.f1376b6895f8@nixpkgs.nixlore.dev>
+In-Reply-To: <336138@nixpkgs.nixlore.dev>
+References: <336138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336138/commits/f1376b6895f87f87505909107fe670b430f11720
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix eval, due to `vaapiVdpau` -> `libva-vdpau-driver`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/th/thorium-browser/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336138
-base-commit: c28f6e5c65802c83b80289a285e33f21bbd2f451
+diff --git a/pkgs/by-name/th/thorium-browser/package.nix b/pkgs/by-name/th/thorium-browser/package.nix
+index 15d3d687ce57..f95845339c4f 100644
+--- a/pkgs/by-name/th/thorium-browser/package.nix
++++ b/pkgs/by-name/th/thorium-browser/package.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   autoPatchelfHook,
+   dpkg,
+-  wrapGAppsHook,
++  wrapGAppsHook4,
+   alsa-lib,
+   at-spi2-atk,
+   at-spi2-core,
+@@ -41,7 +41,7 @@
+   systemd,
+   udev,
+   _7zz,
+-  vaapiVdpau,
++  libva-vdpau-driver,
+   vulkan-loader,
+   wayland,
+   wget,
+@@ -51,17 +51,17 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "thorium-browser";
+-  version = "120.0.6099.235";
++  version = "126.0.6478.231";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Alex313031/thorium/releases/download/M${version}/thorium-browser_${version}_amd64.deb";
+-    hash = "sha256-UQqYXlkjXuZ3Vkcie0SNp4AMnBjemavW2G7dKGTxVAc=";
++    url = "https://github.com/Alex313031/thorium/releases/download/M${version}/thorium-browser_${version}_SSE3.deb";
++    hash = "sha256-Xc6jw1CLn+a0mQ2GYyVPajM6Wk/gZEqfhs7KWldESic=";
+   };
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
+     dpkg
+-    wrapGAppsHook
++    wrapGAppsHook4
+     qt6.wrapQtAppsHook
+   ];
+ 
+@@ -102,7 +102,7 @@ stdenv.mkDerivation rec {
+     speechd
+     udev
+     _7zz
+-    vaapiVdpau
++    libva-vdpau-driver
+     vulkan-loader
+     wayland
+     wget

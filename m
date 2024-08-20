@@ -1,47 +1,129 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] localsend: 1.15.0 -> 1.15.4
-Date: Tue, 20 Aug 2024 22:59:40 +0000
-Message-ID: <336188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] localsend: 1.15.0 -> 1.15.4
+Date: Tue, 20 Aug 2024 22:59:41 +0000
+Message-ID: <336188.patch.27d5b878eabc@nixpkgs.nixlore.dev>
+In-Reply-To: <336188@nixpkgs.nixlore.dev>
+References: <336188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336188/commits/27d5b878eabcf7e9fd88ab7e58e96916da59bf42
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/localsend/package.nix       |  6 ++--
+ pkgs/by-name/lo/localsend/pubspec.lock.json | 32 ++++-----------------
+ 2 files changed, 9 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336188
-base-commit: fcdecc256adcdf46ec77d26f60421c8dcfa69fcc
+diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
+index 8fbfc3acbf0d..504500cad7aa 100644
+--- a/pkgs/by-name/lo/localsend/package.nix
++++ b/pkgs/by-name/lo/localsend/package.nix
+@@ -14,7 +14,7 @@
+ 
+ let
+   pname = "localsend";
+-  version = "1.15.0";
++  version = "1.15.4";
+ 
+   linux = flutter313.buildFlutterApplication rec {
+     inherit pname version;
+@@ -23,7 +23,7 @@ let
+       owner = pname;
+       repo = pname;
+       rev = "v${version}";
+-      hash = "sha256-u/vPVuY2YX+LQGzqiohtaYcUu7lEmGkcsWDMBIaXKok=";
++      hash = "sha256-kfqLYe15NIRH12+AastWkLBk4L0MKEV5XZ/klE+pK7g=";
+     };
+ 
+     sourceRoot = "${src.name}/app";
+@@ -75,7 +75,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}.dmg";
+-      hash = "sha256-45IV2rDaL5tAOLLqPrMHHHFJaiFqmDyTyro6RilI0Zo=";
++      hash = "sha256-ZU2aXZNKo01TnXNH0e+r0l4J5HIILmGam3T4+6GaeA4=";
+     };
+ 
+     nativeBuildInputs = [
+diff --git a/pkgs/by-name/lo/localsend/pubspec.lock.json b/pkgs/by-name/lo/localsend/pubspec.lock.json
+index 6969397b6009..55af791cddd5 100644
+--- a/pkgs/by-name/lo/localsend/pubspec.lock.json
++++ b/pkgs/by-name/lo/localsend/pubspec.lock.json
+@@ -473,11 +473,11 @@
+       "dependency": "direct main",
+       "description": {
+         "name": "file_picker",
+-        "sha256": "d1d0ac3966b36dc3e66eeefb40280c17feb87fa2099c6e22e6a1fc959327bd03",
++        "sha256": "45c70b43df893027e441a6fa0aacc8f484fb9f9c60c746dc8f1dc4f774cf55cd",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "8.0.0+1"
++      "version": "8.0.2"
+     },
+     "file_selector": {
+       "dependency": "direct main",
+@@ -743,16 +743,6 @@
+       "source": "hosted",
+       "version": "3.0.0"
+     },
+-    "http_methods": {
+-      "dependency": "transitive",
+-      "description": {
+-        "name": "http_methods",
+-        "sha256": "6bccce8f1ec7b5d701e7921dca35e202d425b57e317ba1a37f2638590e29e566",
+-        "url": "https://pub.dev"
+-      },
+-      "source": "hosted",
+-      "version": "1.1.1"
+-    },
+     "http_multi_server": {
+       "dependency": "transitive",
+       "description": {
+@@ -1595,7 +1585,7 @@
+       "version": "0.8.1"
+     },
+     "shelf": {
+-      "dependency": "direct main",
++      "dependency": "transitive",
+       "description": {
+         "name": "shelf",
+         "sha256": "ad29c505aee705f41a4d8963641f91ac4cee3c8fad5947e033390a7bd8180fa4",
+@@ -1614,16 +1604,6 @@
+       "source": "hosted",
+       "version": "3.0.2"
+     },
+-    "shelf_router": {
+-      "dependency": "direct main",
+-      "description": {
+-        "name": "shelf_router",
+-        "sha256": "f5e5d492440a7fb165fe1e2e1a623f31f734d3370900070b2b1e0d0428d59864",
+-        "url": "https://pub.dev"
+-      },
+-      "source": "hosted",
+-      "version": "1.1.4"
+-    },
+     "shelf_static": {
+       "dependency": "transitive",
+       "description": {
+@@ -2101,14 +2081,14 @@
+       "version": "1.1.0"
+     },
+     "web": {
+-      "dependency": "transitive",
++      "dependency": "direct overridden",
+       "description": {
+         "name": "web",
+-        "sha256": "dc8ccd225a2005c1be616fe02951e2e342092edf968cf0844220383757ef8f10",
++        "sha256": "97da13628db363c635202ad97068d47c5b8aa555808e7a9411963c533b449b27",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "0.1.4-beta"
++      "version": "0.5.1"
+     },
+     "web_socket_channel": {
+       "dependency": "transitive",

@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: fix crash at startup
-Date: Tue, 20 Aug 2024 19:33:27 +0000
-Message-ID: <335669.merged.1724182407@nixpkgs.nixlore.dev>
-In-Reply-To: <335669@nixpkgs.nixlore.dev>
-References: <335669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.19 -> 0.11.20
+Date: Tue, 20 Aug 2024 19:36:36 +0000
+Message-ID: <335951.r2248940161@nixpkgs.nixlore.dev>
+In-Reply-To: <335951@nixpkgs.nixlore.dev>
+References: <335951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335669
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335951#pullrequestreview-2248940161
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13265dab8a621ee13aedcf48bb0c8263137736f0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

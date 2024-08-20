@@ -1,19 +1,17 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bosh-cli: 7.6.1 -> 7.7.0
-Date: Tue, 20 Aug 2024 23:03:14 +0000
-Message-ID: <326760.c2299903326@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 23:03:17 +0000
+Message-ID: <326760.r2249251761@nixpkgs.nixlore.dev>
 In-Reply-To: <326760@nixpkgs.nixlore.dev>
 References: <326760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326760#issuecomment-2299903326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326760#pullrequestreview-2249251761
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326760` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- bosh-cli
+Reviewed-by: smancill <smancill@users.noreply.github.com>

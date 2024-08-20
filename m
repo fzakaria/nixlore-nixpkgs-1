@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libsForQt5.qt5.qtwebengine on aarch64-darwin
-Date: Tue, 20 Aug 2024 07:41:03 +0000
-Message-ID: <332495.closed.1724139663@nixpkgs.nixlore.dev>
-In-Reply-To: <332495@nixpkgs.nixlore.dev>
-References: <332495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokuwiki: 2024-02-06a -> 2024-02-06b
+Date: Tue, 20 Aug 2024 11:11:10 +0000
+Message-ID: <332474.c2298597116@nixpkgs.nixlore.dev>
+In-Reply-To: <332474@nixpkgs.nixlore.dev>
+References: <332474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332495
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332474#issuecomment-2298597116
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Redundant with #332804 which did the same thing (despite the title).

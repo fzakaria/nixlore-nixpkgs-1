@@ -1,76 +1,49 @@
-From: "Gabriel Maguire" <gabrielmaguire@proton.me>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chicago95: init at 3.0.1
-Date: Tue, 20 Aug 2024 02:31:00 +0000
-Message-ID: <335968.patch.315ea55a65a7@nixpkgs.nixlore.dev>
-In-Reply-To: <335968@nixpkgs.nixlore.dev>
-References: <335968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dotnet: august 2024 upgrades
+Date: Tue, 20 Aug 2024 02:35:08 +0000
+Message-ID: <335969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335968/commits/315ea55a65a720bbd661380ad04aa918525e80f8
-X-GitHub-Login: GabrielMaguire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335969
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chicago95/package.nix | 51 +++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ch/chicago95/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ch/chicago95/package.nix b/pkgs/by-name/ch/chicago95/package.nix
-new file mode 100644
-index 000000000000..d3a9e61289a7
---- /dev/null
-+++ b/pkgs/by-name/ch/chicago95/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gtk3,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "chicago95";
-+  version = "3.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "grassmunk";
-+    repo = "Chicago95";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-EHcDIct2VeTsjbQWnKB2kwSFNb97dxuydAu+i/VquBA=";
-+  };
-+
-+  nativeBuildInputs = [ gtk3 ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/themes
-+    mv Theme/Chicago95 $out/share/themes
-+
-+    mkdir -p $out/share/icons
-+    mv Icons/Chicago95 $out/share/icons
-+    gtk-update-icon-cache $out/share/icons/Chicago95
-+
-+    mkdir -p $out/share/sddm/themes
-+    tar -xzf KDE/SDDM/Chicago95.tar.gz -C "$out/share/sddm/themes/"
-+
-+    mkdir -p $out/share/fonts
-+    cp Fonts/vga_font/* $out/share/fonts
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Windows 95 theme for GTK";
-+    homepage = "https://github.com/grassmunk/Chicago95";
-+    changelog = "https://github.com/grassmunk/Chicago95/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      mit
-+    ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ GabrielMaguire ];
-+  };
-+})
+FYI @NixOS/dotnet
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335969
+base-commit: 5807e2c10ff83b2f34777bc0a00f62805aadade7

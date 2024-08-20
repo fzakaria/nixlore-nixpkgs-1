@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to update suwayomi-server by setting package field
-Date: Tue, 20 Aug 2024 21:34:29 +0000
-Message-ID: <335933.closed.1724189669@nixpkgs.nixlore.dev>
-In-Reply-To: <335933@nixpkgs.nixlore.dev>
-References: <335933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Tue, 20 Aug 2024 21:55:25 +0000
+Message-ID: <335593.r2249160421@nixpkgs.nixlore.dev>
+In-Reply-To: <335593@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335933
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#pullrequestreview-2249160421
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>

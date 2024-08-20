@@ -1,17 +1,22 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multimonitor on wayland CRASHES (Nvidia/PRIME)
-Date: Tue, 20 Aug 2024 04:21:55 +0000
-Message-ID: <331013.c2297936281@nixpkgs.nixlore.dev>
-In-Reply-To: <331013@nixpkgs.nixlore.dev>
-References: <331013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ndn-tools: 22.12 -> 24.07
+Date: Tue, 20 Aug 2024 08:30:13 +0000
+Message-ID: <330897.rc1722910338@nixpkgs.nixlore.dev>
+In-Reply-To: <330897.rc1721009868@nixpkgs.nixlore.dev>
+References: <330897@nixpkgs.nixlore.dev> <330897.rc1721009868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331013#issuecomment-2297936281
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330897#discussion_r1722910338
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been solved, I will close this issue, I haven't tested x11 or gnome, but ill update this issue (maybe) when I do, also this is the version I'm on now:
-Linux 6.8.12, NixOS, 24.11 (Vicuna), 24.11.20240818.8a33541
-If anyone know what happened and where the patch happened I hope you can comment to this issue.
+> diff --git a/pkgs/tools/networking/ndn-tools/default.nix b/pkgs/tools/networking/ndn-tools/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib
+>  , stdenv
+> -, boost
+> +, boost ? ndn-cxx.boost
+
+We need to guarantee that the same version of boost is used for both the NDN library (ndn-cxx) and the applications (ndn-tools, nfd, ...). Is this the most appropriate way?

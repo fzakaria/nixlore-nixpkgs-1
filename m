@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
-Date: Tue, 20 Aug 2024 22:59:18 +0000
-Message-ID: <335751.rc1724075803@nixpkgs.nixlore.dev>
-In-Reply-To: <335751.rc1723402554@nixpkgs.nixlore.dev>
-References: <335751@nixpkgs.nixlore.dev> <335751.rc1723402554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] wget: add patch for CVE-2024-38428
+Date: Tue, 20 Aug 2024 23:23:25 +0000
+Message-ID: <335697.c2299920596@nixpkgs.nixlore.dev>
+In-Reply-To: <335697@nixpkgs.nixlore.dev>
+References: <335697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#discussion_r1724075803
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335697#issuecomment-2299920596
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-tauri/test-app/.gitignore b/pkgs/by-name/ca/cargo-tauri/test-app/.gitignore
-
-It's been replaced with a basic example from upstream's source
+`nixpkgs-review` reveals no new failures, macos 12 x86_64.

@@ -1,24 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {liboop,lsh}: drop
-Date: Tue, 20 Aug 2024 01:59:35 +0000
-Message-ID: <334495.rc1722592391@nixpkgs.nixlore.dev>
-In-Reply-To: <334495.patch.e959525e1547@nixpkgs.nixlore.dev>
-References: <334495@nixpkgs.nixlore.dev> <334495.patch.e959525e1547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixVersions.lix_2_91: init
+Date: Tue, 20 Aug 2024 02:31:05 +0000
+Message-ID: <334269.rc1722609332@nixpkgs.nixlore.dev>
+In-Reply-To: <334269.rc1721371627@nixpkgs.nixlore.dev>
+References: <334269@nixpkgs.nixlore.dev> <334269.rc1721371627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334495#discussion_r1722592391
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334269#discussion_r1722609332
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -70,7 +70,8 @@ in
->      (mkRemovedOptionModule [ "services" "hydron" ] "The `services.hydron` module has been removed as the project has been archived upstream since 2022 and is affected by a severe remote code execution vulnerability.")
->      (mkRemovedOptionModule [ "services" "ihatemoney" ] "The ihatemoney module has been removed for lack of downstream maintainer")
->      (mkRemovedOptionModule [ "services" "kippo" ] "The corresponding package was removed from nixpkgs.")
-> -    (mkRemovedOptionModule [ "services" "mailpile" ] "The corresponding package was removed from nixpkgs.")
-> +    (mkRemovedOptionModule [ "services" "lshd" ] "The corresponding package was removed from nixpkgs.")
-> +    (mkRemovedOptionModule [ "services" "mailpile" ] "The corresponding package was removed from nixpkgs as it had no maintainer in Nixpkgs and hasn't seen an upstream release in over a decades.")
+> diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+> @@ -102,32 +96,33 @@ stdenv.mkDerivation {
+> [...]
+>      ]
+> -    ++ lib.optionals (enableDocumentation) [
+> +    ++ lib.optionals isLegacyParser [ bison ]
+> +    ++ lib.optionals enableDocumentation [
+>        (lib.getBin lowdown)
+>        mdbook
+>        mdbook-linkcheck
+> +      doxygen
 
-This is still editing the wrong removal.
+nope, that's because of the internal-api-docs feature, which we should be able to disable.

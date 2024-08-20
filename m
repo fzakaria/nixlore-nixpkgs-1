@@ -1,37 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.12.0 -> 0.12.1
-Date: Tue, 20 Aug 2024 08:08:33 +0000
-Message-ID: <335997.c2298235893@nixpkgs.nixlore.dev>
-In-Reply-To: <335997@nixpkgs.nixlore.dev>
-References: <335997@nixpkgs.nixlore.dev>
+Subject: Re: rustic: `No such file or directory` since latest PR
+Date: Tue, 20 Aug 2024 08:10:07 +0000
+Message-ID: <336013.c2298239265@nixpkgs.nixlore.dev>
+In-Reply-To: <336013@nixpkgs.nixlore.dev>
+References: <336013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335997#issuecomment-2298235893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336013#issuecomment-2298239265
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yes, I indeed checked and had the dev snapshot running for about 20 hours under my setup. It worked for me and I even exercised a small recovery.
 
-  2 packages marked as broken and skipped:
+I am sorry for the inconvinience you had, though this particular case would probably have happened on the next update anyway.
 
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  14 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+I am happy you have been able to figure it out.

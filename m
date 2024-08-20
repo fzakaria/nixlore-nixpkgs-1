@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netease-cloud-music-gtk: 2.4.0 -> 2.4.1
-Date: Tue, 20 Aug 2024 19:42:39 +0000
-Message-ID: <336031.merged.1724182959@nixpkgs.nixlore.dev>
-In-Reply-To: <336031@nixpkgs.nixlore.dev>
-References: <336031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transifex-cli: 1.6.15 -> 1.6.16
+Date: Tue, 20 Aug 2024 19:43:31 +0000
+Message-ID: <335999.r2248954318@nixpkgs.nixlore.dev>
+In-Reply-To: <335999@nixpkgs.nixlore.dev>
+References: <335999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335999#pullrequestreview-2248954318
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a9edb304fa7d33ee970383bd084c6584323a1c6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "bglebrun" <bglebrun@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Multiviewer For F1: 1.35.2 -> 1.35.4, added update script
-Date: Tue, 20 Aug 2024 05:57:30 +0000
-Message-ID: <336000.closed.1724133450@nixpkgs.nixlore.dev>
-In-Reply-To: <336000@nixpkgs.nixlore.dev>
-References: <336000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.7.4 -> 0.8.0
+Date: Tue, 20 Aug 2024 05:58:55 +0000
+Message-ID: <335960.rc1722729459@nixpkgs.nixlore.dev>
+In-Reply-To: <335960.patch.cf6b1924146e@nixpkgs.nixlore.dev>
+References: <335960@nixpkgs.nixlore.dev> <335960.patch.cf6b1924146e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336000
-X-GitHub-Login: bglebrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335960#discussion_r1722729459
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
+> @@ -1,41 +1,46 @@
+> [...]
+> +  scdoc,
+> +  stdenv,
+> +  wayland,
+> +  wayland-protocols,
+> +  wayland-scanner,
+> +  wlroots_0_18,
+> +  xcbutilwm,
+> +  xwayland,
+
+what was the goal here? i think old syntax was better.

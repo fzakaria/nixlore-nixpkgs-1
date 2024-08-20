@@ -1,49 +1,87 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python312Packages.blessings: drop
-Date: Tue, 20 Aug 2024 20:17:50 +0000
-Message-ID: <336152@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python312Packages.blessings: drop nose dependency
+Date: Tue, 20 Aug 2024 20:17:51 +0000
+Message-ID: <336152.patch.6db07cb07a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <336152@nixpkgs.nixlore.dev>
+References: <336152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152/commits/6db07cb07a0eab1c7f2cabc2371a90a950f358da
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- #326513
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/blessings/default.nix      | 35 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/blessings/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336152
-base-commit: 9cb1d5825b273ad007b6de5b7585f1290b8783e4
+diff --git a/pkgs/development/python-modules/blessings/default.nix b/pkgs/development/python-modules/blessings/default.nix
+deleted file mode 100644
+index d4d4e887ce11..000000000000
+--- a/pkgs/development/python-modules/blessings/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  six,
+-  nose,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "blessings";
+-  version = "1.7";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "98e5854d805f50a5b58ac2333411b0482516a8210f23f43308baeb58d77c157d";
+-  };
+-
+-  # 4 failing tests, 2to3
+-  doCheck = false;
+-
+-  propagatedBuildInputs = [ six ];
+-  nativeCheckInputs = [ nose ];
+-
+-  checkPhase = ''
+-    nosetests
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/erikrose/blessings";
+-    description = "Thin, practical wrapper around terminal coloring, styling, and positioning";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ domenkozar ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index cea0900e2e34..ea3ae922f152 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -72,6 +72,7 @@ mapAliases ({
+   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
+   bip_utils = bip-utils; # 2023-10-08
+   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
++  blessings = throw "blessings has been removed in favor of blessed, as it was unmaintained"; # added 2024-08-20
+   BlinkStick = blinkstick; # added 2023-02-19
+   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
+   bsblan = python-bsblan; # added 2022-11-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce3728ea525a..e1299e5f1ded 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1668,8 +1668,6 @@ self: super: with self; {
+ 
+   blessed = callPackage ../development/python-modules/blessed { };
+ 
+-  blessings = callPackage ../development/python-modules/blessings { };
+-
+   blinker = callPackage ../development/python-modules/blinker { };
+ 
+   blinkpy = callPackage ../development/python-modules/blinkpy { };

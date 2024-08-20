@@ -1,17 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shapely_1_8: disable failing test
-Date: Tue, 20 Aug 2024 18:12:30 +0000
-Message-ID: <331285.c2299455171@nixpkgs.nixlore.dev>
-In-Reply-To: <331285@nixpkgs.nixlore.dev>
-References: <331285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: finalAttrs.doCheck -> finalAttrs.finalPackage.doCheck
+Date: Tue, 20 Aug 2024 22:14:36 +0000
+Message-ID: <331116.c2299853049@nixpkgs.nixlore.dev>
+In-Reply-To: <331116@nixpkgs.nixlore.dev>
+References: <331116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331285#issuecomment-2299455171
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331116#issuecomment-2299853049
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imincik, unfortunately that turned into a minor adventure. I've dropped shapely 1.8 in https://github.com/NixOS/nixpkgs/pull/336124.
+is that offer for treewides in general, or simple find-replaces?
 
-I'd suggest that we close this PR in favor of that one.
+edit: i just saw https://github.com/NixOS/nixpkgs/pull/335232, i assume the former :)

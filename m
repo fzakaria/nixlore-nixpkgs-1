@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Direct firmware load for mediatek/BT_RAM_CODE_MT7961_1a_2_hdr.bin failed with error -2
-Date: Mon, 19 Aug 2024 10:22:39 +0000
-Message-ID: <315103.closed.1724062959@nixpkgs.nixlore.dev>
-In-Reply-To: <315103@nixpkgs.nixlore.dev>
-References: <315103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: fix wayland - remove legacy build, add deps
+Date: Tue, 20 Aug 2024 17:27:46 +0000
+Message-ID: <315205.c2299381205@nixpkgs.nixlore.dev>
+In-Reply-To: <315205@nixpkgs.nixlore.dev>
+References: <315205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315103
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315205#issuecomment-2299381205
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+can we backport this to 24.05?

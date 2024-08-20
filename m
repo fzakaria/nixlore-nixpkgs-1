@@ -1,38 +1,21 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blastem 0.6.2-unstable-2024-03-31 -> 0.6.2-unstable-2024-08-14
-Date: Tue, 20 Aug 2024 08:11:01 +0000
-Message-ID: <336019.patch.e85f5305f058@nixpkgs.nixlore.dev>
-In-Reply-To: <336019@nixpkgs.nixlore.dev>
-References: <336019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.25.0 -> 0.26.0
+Date: Tue, 20 Aug 2024 08:13:12 +0000
+Message-ID: <336012.r2247280994@nixpkgs.nixlore.dev>
+In-Reply-To: <336012@nixpkgs.nixlore.dev>
+References: <336012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336019/commits/e85f5305f058ba73e3eb614fd668679104086be5
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336012#pullrequestreview-2247280994
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blastem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bl/blastem/package.nix b/pkgs/by-name/bl/blastem/package.nix
-index 6cc7e97c7c8b..d1ba8d3cb826 100644
---- a/pkgs/by-name/bl/blastem/package.nix
-+++ b/pkgs/by-name/bl/blastem/package.nix
-@@ -12,12 +12,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blastem";
--  version = "0.6.2-unstable-2024-03-31";
-+  version = "0.6.2-unstable-2024-08-14";
- 
-   src = fetchhg {
-     url = "https://www.retrodev.com/repos/blastem";
--    rev = "48ab1e3e5df5";
--    hash = "sha256-UZl5fIE7LJqxwS8kFJ3xr8BJyHF60dnRNeA5k7lAuxg=";
-+    rev = "aa888682faa0";
-+    hash = "sha256-0xw9O0o1pkJiXHyZer4nMJeLlRXS3Z4YYoLgfkrz3Yo=";
-   };
- 
-   # will probably be fixed in https://github.com/NixOS/nixpkgs/pull/302481
+Tested briefly and it seems to be working good.
+
+[Changelog v0.25.0...v0.26.0](https://github.com/albertlauncher/albert/compare/v0.25.0...v0.26.0)
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

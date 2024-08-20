@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dieBakterie" <dieBakterie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.python312: fix build
-Date: Tue, 20 Aug 2024 12:51:23 +0000
-Message-ID: <335986.merged.1724158283@nixpkgs.nixlore.dev>
-In-Reply-To: <335986@nixpkgs.nixlore.dev>
-References: <335986@nixpkgs.nixlore.dev>
+Subject: Re: Package request: stylix
+Date: Tue, 20 Aug 2024 13:00:32 +0000
+Message-ID: <336016.c2298804237@nixpkgs.nixlore.dev>
+In-Reply-To: <336016@nixpkgs.nixlore.dev>
+References: <336016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335986
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336016#issuecomment-2298804237
+X-GitHub-Login: dieBakterie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9676b77269cfd765e79490a56d5282636b9dbdf.
+It's that i'm tried anything in the docs to add/install stylix and norhing worked. Sorry for the trouble and the late reply. I haven't really thought before opening this issue and i'm kinda new to NixOS.Sorry again for the trouble.

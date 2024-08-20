@@ -1,23 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpdocumentor: format with nixfmt-rfc-style; switch to buildComposerProject2
-Date: Tue, 20 Aug 2024 21:05:34 +0000
-Message-ID: <336145.rc1723977304@nixpkgs.nixlore.dev>
-In-Reply-To: <336145.rc1723957298@nixpkgs.nixlore.dev>
-References: <336145@nixpkgs.nixlore.dev> <336145.rc1723957298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.148.1 -> 0.149.3
+Date: Tue, 20 Aug 2024 21:11:31 +0000
+Message-ID: <336135.c2299774320@nixpkgs.nixlore.dev>
+In-Reply-To: <336135@nixpkgs.nixlore.dev>
+References: <336135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336145#discussion_r1723977304
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336135#issuecomment-2299774320
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
-> @@ -15,7 +16,7 @@ php.buildComposerProject (finalAttrs: {
->      hash = "sha256-zpAKygpxyKYfefa5ag76saTSQNLon/v3rYkl0Nj2+FM=";
->    };
->  
-> -  vendorHash = "sha256-VNlAzWueF7ZXBpr9RrJghMPrAUof7f1DCh1osFIwFfs=";
-> +  vendorHash = "sha256-PJ5D48C1JThXblMlADm7YqI1iITsK/MYZW1fpkNr+54=";
+Result of `nixpkgs-review pr 336135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-There's something unstable, that's what I feared. We need to find the issue now...
+  1 package built:
+
+- zed-editor

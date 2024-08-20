@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/85] most: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 23:29:46 +0000
-Message-ID: <336195.patch.d06e438a46a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/85] mrtg: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 23:29:47 +0000
+Message-ID: <336195.patch.ecc111eb1621@nixpkgs.nixlore.dev>
 In-Reply-To: <336195@nixpkgs.nixlore.dev>
 References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/d06e438a46a832ca71c93246d93b20f8c0da7fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/ecc111eb16211c168a45ef63e1085cebe27c5664
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/most/default.nix | 2 +-
+ pkgs/tools/misc/mrtg/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/most/default.nix b/pkgs/tools/misc/most/default.nix
-index 3cea48c31c27..91af6a2d02a5 100644
---- a/pkgs/tools/misc/most/default.nix
-+++ b/pkgs/tools/misc/most/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "5.2.0";
+diff --git a/pkgs/tools/misc/mrtg/default.nix b/pkgs/tools/misc/mrtg/default.nix
+index ee74024d0556..69219010ac20 100644
+--- a/pkgs/tools/misc/mrtg/default.nix
++++ b/pkgs/tools/misc/mrtg/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   version = "2.17.10";
  
    src = fetchurl {
--    url = "https://www.jedsoft.org/releases/${pname}/${pname}-${version}.tar.gz";
-+    url = "https://www.jedsoft.org/releases/most/most-${version}.tar.gz";
-     hash = "sha256-lFWuuPgm+oOFyFDcIr8PIs+QabPDQj+6S/LG9iJtmQM=";
+-    url = "https://oss.oetiker.ch/mrtg/pub/${pname}-${version}.tar.gz";
++    url = "https://oss.oetiker.ch/mrtg/pub/mrtg-${version}.tar.gz";
+     sha256 = "sha256-x/EcteIXpQDYfuO10mxYqGUu28DTKRaIu3krAQ+uQ6w=";
    };
  

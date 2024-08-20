@@ -1,35 +1,29 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] yarp: fix cmakeFlags for __structuredAttrs
-Date: Tue, 20 Aug 2024 22:07:53 +0000
-Message-ID: <336178.patch.1e8290ea5f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] aws-c-common: fix setup hook cmakeFlags for __structuredAttrs
+Date: Tue, 20 Aug 2024 22:07:54 +0000
+Message-ID: <336178.patch.8fa3649f99a3@nixpkgs.nixlore.dev>
 In-Reply-To: <336178@nixpkgs.nixlore.dev>
 References: <336178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336178/commits/1e8290ea5f4e9cfd6d4a6bbc427394e15a4e1f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336178/commits/8fa3649f99a3438d9236020fe761d22eae893d51
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/robotics/yarp/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/aws-c-common/setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/robotics/yarp/default.nix b/pkgs/applications/science/robotics/yarp/default.nix
-index 3b33096dc683..4f2e45384b76 100644
---- a/pkgs/applications/science/robotics/yarp/default.nix
-+++ b/pkgs/applications/science/robotics/yarp/default.nix
-@@ -18,11 +18,9 @@ stdenv.mkDerivation rec {
-     "-DYARP_COMPILE_UNMAINTAINED:BOOL=ON"
-     "-DCREATE_YARPC:BOOL=ON"
-     "-DCREATE_YARPCXX:BOOL=ON"
-+    "-DCMAKE_INSTALL_LIBDIR=${placeholder "out"}/lib"
-   ];
+diff --git a/pkgs/development/libraries/aws-c-common/setup-hook.sh b/pkgs/development/libraries/aws-c-common/setup-hook.sh
+index e670f7cf8529..174933621f00 100644
+--- a/pkgs/development/libraries/aws-c-common/setup-hook.sh
++++ b/pkgs/development/libraries/aws-c-common/setup-hook.sh
+@@ -1,5 +1,5 @@
+ addAwsCCommonModuleDir() {
+-    cmakeFlags="-DCMAKE_MODULE_PATH=@out@/lib/cmake ${cmakeFlags:-}"
++    prependToVar cmakeFlags "-DCMAKE_MODULE_PATH=@out@/lib/cmake"
+ }
  
--  # since we cant expand $out in cmakeFlags
--  preConfigure = ''cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_LIBDIR=$out/lib"'';
--
-   postInstall = "mv ./$out/lib/*.so $out/lib/";
- 
-   meta = {
+ postHooks+=(addAwsCCommonModuleDir)

@@ -1,15 +1,37 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pet: 0.8.4 -> 0.9.0
-Date: Tue, 20 Aug 2024 06:12:08 +0000
-Message-ID: <335970.merged.1724134328@nixpkgs.nixlore.dev>
-In-Reply-To: <335970@nixpkgs.nixlore.dev>
-References: <335970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.12.0 -> 0.12.1
+Date: Tue, 20 Aug 2024 06:15:03 +0000
+Message-ID: <335997.c2298048465@nixpkgs.nixlore.dev>
+In-Reply-To: <335997@nixpkgs.nixlore.dev>
+References: <335997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335970
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335997#issuecomment-2298048465
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86663f7751750e79b75137a8ac200faef2e03211.
+Result of `nixpkgs-review pr 335997` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  14 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.mizani
+- python311Packages.mizani.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

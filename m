@@ -1,24 +1,17 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/timesyncd: allow NTP servers advertised by DHCP to be used
-Date: Tue, 20 Aug 2024 09:20:18 +0000
-Message-ID: <335755.rc1722985936@nixpkgs.nixlore.dev>
-In-Reply-To: <335755.rc1721371329@nixpkgs.nixlore.dev>
-References: <335755@nixpkgs.nixlore.dev> <335755.rc1721371329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swc: 0.91.69 -> 0.91.369
+Date: Tue, 20 Aug 2024 09:21:31 +0000
+Message-ID: <335823.r2247456030@nixpkgs.nixlore.dev>
+In-Reply-To: <335823@nixpkgs.nixlore.dev>
+References: <335823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335755#discussion_r1722985936
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335823#pullrequestreview-2247456030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
-> @@ -82,8 +93,9 @@ with lib;
->  
->      environment.etc."systemd/timesyncd.conf".text = ''
->        [Time]
-> -      NTP=${concatStringsSep " " config.services.timesyncd.servers}
-> -      ${config.services.timesyncd.extraConfig}
-> +      NTP=${concatStringsSep " " cfg.servers}
+Approved.
 
-I just do not want to break compatibility for users who are setting `networking.timeServers` to something different than the compiled-in values (i.e. `{0..4}.nixos.pool.ntp.org`). Hence the necessity to add the `fallbackServers` option.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

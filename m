@@ -1,125 +1,75 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "UnclePsymon" <UnclePsymon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagspaces: init at 5.9.2
-Date: Tue, 20 Aug 2024 15:36:07 +0000
-Message-ID: <336094.patch.80fae1913e80@nixpkgs.nixlore.dev>
-In-Reply-To: <336094@nixpkgs.nixlore.dev>
-References: <336094@nixpkgs.nixlore.dev>
+Subject: Pinokio can not install dependencies unless conda is installed separately
+Date: Tue, 20 Aug 2024 15:38:49 +0000
+Message-ID: <336095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336094/commits/80fae1913e80ee2ed4b67520d054b0806eba6f64
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336095
+X-GitHub-Login: UnclePsymon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/by-name/ta/tagspaces/package.nix | 99 +++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ta/tagspaces/package.nix
+### Describe the bug
+I don't know if this is intended or not, but Pinoko can not install dependencies like `conda`, `git` or `zip` unless `conda` is installed separately inside a `nix-shell`. The installation will be shown as completed, but several dependencies are still missing after the installation, so my program (ComfyUI) can not launch. Reinstalling the dependencies does not work either. This also happens with the Appimage provided by the Pinokio developers.
 
-diff --git a/pkgs/by-name/ta/tagspaces/package.nix b/pkgs/by-name/ta/tagspaces/package.nix
-new file mode 100644
-index 000000000000..682c72996061
---- /dev/null
-+++ b/pkgs/by-name/ta/tagspaces/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  makeWrapper,
-+  electron,
-+  autoPatchelfHook,
-+  libgcc,
-+  glib,
-+  nss,
-+  at-spi2-atk,
-+  cups,
-+  libdrm,
-+  gtk3,
-+  mesa,
-+  alsa-lib,
-+  libGL,
-+  libnotify,
-+  libsecret,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tagspaces";
-+  version = "5.9.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/tagspaces/tagspaces/releases/download/v${version}/tagspaces-linux-amd64-${version}.deb";
-+    hash = "sha256-0D9ZXWaaFcKyySTAfGxA3svjSKPKD1EVPR9yoa35Nes=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    dpkg
-+  ] ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+
-+  buildInputs = lib.optionals stdenv.isLinux [
-+    libgcc.libgcc
-+    glib
-+    nss
-+    at-spi2-atk
-+    cups
-+    libdrm
-+    gtk3
-+    mesa
-+    alsa-lib
-+    libGL
-+  ];
-+
-+  runtimeDependencies = lib.optionals stdenv.isLinux [
-+    libGL
-+    libnotify
-+    libsecret
-+  ];
-+
-+  dontAutoPatchelf = true;
-+
-+  unpackPhase = "dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/opt $out/share
-+    cp -R opt/TagSpaces $out/opt/
-+    cp -R usr/share/{applications,icons} $out/share
-+    substituteInPlace $out/share/applications/tagspaces.desktop \
-+      --replace-fail "/opt/TagSpaces/tagspaces" "$out/bin/tagspaces"
-+
-+    makeWrapper ${electron}/bin/electron $out/bin/tagspaces \
-+      --add-flags $out/opt/TagSpaces/resources/app.asar \
-+      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-+      --set-default ELECTRON_IS_DEV 0 \
-+      --inherit-argv0
-+
-+    runHook postInstall
-+  '';
-+
-+  fixupPhase = lib.optionalString stdenv.isLinux ''
-+    runHook preFixup
-+
-+    autoPatchelf $out/opt/TagSpaces/resources
-+
-+    runHook postFixup
-+  '';
-+
-+  meta = {
-+    description = "Free, no vendor lock-in, open source application for managing local files with the help of tags";
-+    changelog = "https://github.com/tagspaces/tagspaces/blob/develop/CHANGELOG.md";
-+    homepage = "https://www.tagspaces.org";
-+    license = lib.licenses.agpl3Only;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ gador ];
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+    mainProgram = "tagspaces";
-+  };
-+}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Pinokio
+2. Download ComfyUI ( also other programs could not be installed) from the "Discover" page
+3. Click "Install" to install the dependencies
+
+### Expected behavior
+It should just work out of the box without a seperate installation of `conda`
+
+### Additional context
+Output from Pinokio:
+```
+PREFIX=/home/simon/pinokio/bin/miniconda
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda config --add create_default_packages python=3.10 && conda update -y --all && conda remove -y libarchive && conda install -y -c conInstall finished
+rm installer.sh
+da-forge libarchive && conda install -y -c conda-forge pip brotli brotlipy
+success
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda install -y -c conda-forge git git-lfs
+bash: conda: command not found
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda install -y -c conda-forge p7zip
+bash: conda: command not found
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda install nodejs ffmpeg -y -c conda-forge
+bash: conda: command not found
+bash: conda: command not found
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && git clone https://github.com/pinokiocomputer/python py
+bash: conda: command not found
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && pip install -r requirements.txt
+bash: conda: command not found
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda install -y cudnn -c conda-forge
+bash: conda: command not found
+<<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda install -y cuda -c nvidia/label/cuda-12.1.0
+bash: conda: command not found
+bash: conda: command not found
+<<PINOKIO SHELL>> <<PINOKIO SHELL>> eval "$(conda shell.bash hook)" && conda deactivate && conda deactivate && conda deactivate && conda activate base && conda install ffmpeg -y -c conda-forge
+bash: conda: command not found
+```
+### Notify maintainers
+@ByteSudoer
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1-zen1, NixOS, 24.11 (Vicuna), 24.11.20240802.d049530`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(simon): `"nixos-23.05, nixpkgs-23.05, unstable"`
+ - channels(root): `"home-manager, nixos-23.11, nixos-unstable, unstable"`
+ - nixpkgs: `/nix/store/920a6ivyd50598z8djw9x3mr33gys0j5-source
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336095

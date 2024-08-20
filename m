@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyeapi: 1.0.2 -> 1.0.4
-Date: Tue, 20 Aug 2024 04:03:17 +0000
-Message-ID: <335982.patch.9b8d0ec90e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pyeapi: update changelog URL
+Date: Tue, 20 Aug 2024 04:03:18 +0000
+Message-ID: <335982.patch.e64ca20dd9a9@nixpkgs.nixlore.dev>
 In-Reply-To: <335982@nixpkgs.nixlore.dev>
 References: <335982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335982/commits/9b8d0ec90e0c87d44b39625a8c2ef58553d76d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335982/commits/e64ca20dd9a9a369dfa86e4ce045d2f6c870c943
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyeapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyeapi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyeapi/default.nix b/pkgs/development/python-modules/pyeapi/default.nix
-index a7063c55e7ae..97b46eb63c33 100644
+index 97b46eb63c33..190ea1c9beae 100644
 --- a/pkgs/development/python-modules/pyeapi/default.nix
 +++ b/pkgs/development/python-modules/pyeapi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyeapi";
--  version = "1.0.2";
-+  version = "1.0.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "arista-eosplus";
-     repo = "pyeapi";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-GZBoCoAqij54rZezRDF/ihJDQ5T6FFyDSRXGV3//avQ=";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-KDtL+ed9t9QoHVSVR2RQ+1Pll6CJuPrCamNem3keZRo=";
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Client for Arista eAPI";
+     homepage = "https://github.com/arista-eosplus/pyeapi";
+-    changelog = "https://github.com/arista-eosplus/pyeapi/releases/tag/v${version}";
++    changelog = "https://github.com/arista-eosplus/pyeapi/releases/tag/v.${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ astro ];
    };
- 
-   patches = [

@@ -1,35 +1,64 @@
 From: "Gordon-BP" <gordynumberone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add gordon-bp
-Date: Tue, 20 Aug 2024 04:21:55 +0000
-Message-ID: <335987.patch.068a963c8103@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.oschmod: init at 0.3.12
+Date: Tue, 20 Aug 2024 04:21:56 +0000
+Message-ID: <335987.patch.6b4c53fe0f97@nixpkgs.nixlore.dev>
 In-Reply-To: <335987@nixpkgs.nixlore.dev>
 References: <335987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335987/commits/068a963c8103e8f520bdc77ad8b0fcdab25dc5f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335987/commits/6b4c53fe0f9731d914f34e9829e970781c43a69d
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/oschmod/default.nix        | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oschmod/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c8a054597e5a..205d21a6dfd9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7677,6 +7677,12 @@
-     githubId = 1621335;
-     name = "Andrew Trachenko";
-   };
-+  gordon-bp = {
-+    email = "gordy@hanakano.com";
-+    github = "Gordon-BP";
-+    githubId = 77560236;
-+    name = "Gordon Clark";
+diff --git a/pkgs/development/python-modules/oschmod/default.nix b/pkgs/development/python-modules/oschmod/default.nix
+new file mode 100644
+index 000000000000..18a30b5c31aa
+--- /dev/null
++++ b/pkgs/development/python-modules/oschmod/default.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "oschmod";
++  version = "0.3.12";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-vsmSFvMWFe5lOypch8rPtOS2GEwOn3HaGGMA2srpdPM=";
 +  };
-   gotcha = {
-     email = "gotcha@bubblenet.be";
-     github = "gotcha";
++  build-system = [ setuptools ];
++
++  meta = {
++    description = "Change file permissions on Windows, macOS, and Linux";
++    homepage = "https://github.com/yakdriver/oschmod";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ gordon-bp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 602d2fcb8acc..8ccbd811177a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9689,6 +9689,8 @@ self: super: with self; {
+ 
+   osc-sdk-python = callPackage ../development/python-modules/osc-sdk-python { };
+ 
++  oschmod = callPackage ../development/python-modules/oschmod { };
++
+   oscpy = callPackage ../development/python-modules/oscpy { };
+ 
+   oscrypto = callPackage ../development/python-modules/oscrypto { };

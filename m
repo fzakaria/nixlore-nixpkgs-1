@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/85] fxlinuxprintutil: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 23:29:28 +0000
-Message-ID: <336195.patch.338fc809c58b@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/85] gbdfed: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 23:29:29 +0000
+Message-ID: <336195.patch.f271a57263ab@nixpkgs.nixlore.dev>
 In-Reply-To: <336195@nixpkgs.nixlore.dev>
 References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/338fc809c58b89057b32212251527db9744a8f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/f271a57263ab25f1c8eaf5fffcd99e70d407fa0b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fxlinuxprintutil/default.nix | 2 +-
+ pkgs/tools/misc/gbdfed/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/fxlinuxprintutil/default.nix b/pkgs/tools/misc/fxlinuxprintutil/default.nix
-index e5285cba642c..edb2ca73737d 100644
---- a/pkgs/tools/misc/fxlinuxprintutil/default.nix
-+++ b/pkgs/tools/misc/fxlinuxprintutil/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ cups tcl tk ];
+diff --git a/pkgs/tools/misc/gbdfed/default.nix b/pkgs/tools/misc/gbdfed/default.nix
+index 0d709117b924..9ad0590c96d5 100644
+--- a/pkgs/tools/misc/gbdfed/default.nix
++++ b/pkgs/tools/misc/gbdfed/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   pname = "gbdfed";
  
-   sourceRoot = ".";
--  unpackCmd = "dpkg-deb -x $curSrc/${pname}_${version}_${debPlatform}.deb .";
-+  unpackCmd = "dpkg-deb -x $curSrc/fxlinuxprintutil_${version}_${debPlatform}.deb .";
+   src = fetchurl {
+-    url = "http://sofia.nmsu.edu/~mleisher/Software/gbdfed/${pname}-${version}.tar.bz2";
++    url = "http://sofia.nmsu.edu/~mleisher/Software/gbdfed/gbdfed-${version}.tar.bz2";
+     sha256 = "0g09k6wim58hngxncq2brr7mwjm92j3famp0vs4b3p48wr65vcjx";
+   };
  
-   dontConfigure = true;
-   dontBuild = true;

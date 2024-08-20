@@ -1,33 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyeapi: 1.0.2 -> 1.0.4
-Date: Tue, 20 Aug 2024 12:07:55 +0000
-Message-ID: <335982.c2298699012@nixpkgs.nixlore.dev>
-In-Reply-To: <335982@nixpkgs.nixlore.dev>
-References: <335982@nixpkgs.nixlore.dev>
+Subject: Package request: Vichan
+Date: Tue, 20 Aug 2024 12:14:56 +0000
+Message-ID: <336051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335982#issuecomment-2298699012
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336051
+X-GitHub-Login: gianmarcogg03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Vichan is an open-source, highly customizable imageboard software package written in PHP. It is designed to accommodate the needs of dynamic online communities that share images and discussions.
 
-  15 packages built:
+**Metadata**
 
-- napalm
-- napalm.dist
-- peering-manager
-- python311Packages.napalm
-- python311Packages.napalm-hp-procurve
-- python311Packages.napalm-hp-procurve.dist
-- python311Packages.napalm.dist
-- python311Packages.pyeapi
-- python311Packages.pyeapi.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm.dist
-- python312Packages.pyeapi
-- python312Packages.pyeapi.dist
+* homepage URL: https://vichan.info
+* source URL: https://github.com/vichan-devel/vichan
+* license: MIT (slightly modified)
+* platforms: Linux, BSD
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336051

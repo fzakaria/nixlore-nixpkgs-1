@@ -1,40 +1,57 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] cosmic-term: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:08 +0000
-Message-ID: <336172.patch.a63d54b112a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] crate2nix: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:09 +0000
+Message-ID: <336172.patch.e153a7653147@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/a63d54b112a7fc59d5e793104428f76e610c17ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/e153a7653147ad30d4cf891e0fb4844d3878cc59
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-term/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cr/crate2nix/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
-index bd0fde3b8c95..699c8a8564e3 100644
---- a/pkgs/by-name/co/cosmic-term/package.nix
-+++ b/pkgs/by-name/co/cosmic-term/package.nix
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/cr/crate2nix/package.nix b/pkgs/by-name/cr/crate2nix/package.nix
+index 12ce3f76edeb..8016d2db2fe2 100644
+--- a/pkgs/by-name/cr/crate2nix/package.nix
++++ b/pkgs/by-name/cr/crate2nix/package.nix
+@@ -15,12 +15,12 @@ rustPlatform.buildRustPackage rec {
  
    src = fetchFromGitHub {
-     owner = "pop-os";
+     owner = "nix-community";
 -    repo = pname;
-+    repo = "cosmic-term";
-     rev = "epoch-${version}";
-     hash = "sha256-dY4QGQXJFL+yjCYRGCg3NfMLMjlEBSEmxHn68PvhCAQ=";
++    repo = "crate2nix";
+     rev = version;
+     hash = "sha256-esWhRnt7FhiYq0CcIxw9pvH+ybOQmWBfHYMtleaMhBE=";
    };
-@@ -95,7 +95,7 @@ rustPlatform.buildRustPackage rec {
  
-   # LD_LIBRARY_PATH can be removed once tiny-xlib is bumped above 0.2.2
+-  sourceRoot = "${src.name}/${pname}";
++  sourceRoot = "${src.name}/crate2nix";
+ 
+   cargoHash = "sha256-nQ1VUCFMmpWZWvKFbyJFIZUJ24N9ZPY8JCHWju385NE=";
+ 
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false;
+ 
    postInstall = ''
--    wrapProgram "$out/bin/${pname}" \
-+    wrapProgram "$out/bin/cosmic-term" \
-       --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
-         libxkbcommon
+-    wrapProgram $out/bin/${pname} \
++    wrapProgram $out/bin/crate2nix \
+       --prefix PATH ":" ${
+         lib.makeBinPath [
+           cargo
+@@ -44,8 +44,8 @@ rustPlatform.buildRustPackage rec {
+ 
+       for shell in bash zsh fish
+       do
+-        $out/bin/${pname} completions -s $shell
+-        installShellCompletion ${pname}.$shell || installShellCompletion --$shell _${pname}
++        $out/bin/crate2nix completions -s $shell
++        installShellCompletion crate2nix.$shell || installShellCompletion --$shell _crate2nix
+       done
+   '';
+ 

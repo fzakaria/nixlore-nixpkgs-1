@@ -1,27 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] New package ankama-launcher
-Date: Tue, 20 Aug 2024 11:48:13 +0000
-Message-ID: <336028.rc1723176413@nixpkgs.nixlore.dev>
-In-Reply-To: <336028.rc1723059448@nixpkgs.nixlore.dev>
-References: <336028@nixpkgs.nixlore.dev> <336028.rc1723059448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chicago95: init at 3.0.1
+Date: Tue, 20 Aug 2024 11:48:30 +0000
+Message-ID: <335968.rc1723176746@nixpkgs.nixlore.dev>
+In-Reply-To: <335968@nixpkgs.nixlore.dev>
+References: <335968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336028#discussion_r1723176413
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335968#discussion_r1723176746
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ankama-launcher/package.nix b/pkgs/by-name/an/ankama-launcher/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/data/themes/chicago95/default.nix b/pkgs/data/themes/chicago95/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  extraPkgs = pkgs: [
-> +    pkgs.wine
-> +  ];
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "chicago95";
+> +  version = "v3.0.1";
 > +
-> +  meta = {
-> +    description = "Ankama Launcher";
-> +    longDescription = ''Ankama Launcher is a portal that lets you access all of Ankama's many universes with just a single click! Connect to our video games, VOD animations, webtoons, and even our livestreams! Download updates, stay up to date with the latest news, and chat with your friends!
-> +    If you have a wine error when running Dofus, delete or rename the cinematics directory. More infos on https://harbiinger.xyz/content/dofus'';
+> +  src = fetchFromGitHub {
+> +    owner = "grassmunk";
+> +    repo = "Chicago95";
+> +    rev = "${version}";
 
-No, seems fine. I'd rather not have external unofficial links in the description, so maybe you can copy the most relevant parts of the instructions.
+```suggestion
+    rev = "v${version}";
+```

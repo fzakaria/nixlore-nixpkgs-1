@@ -1,64 +1,45 @@
 From: "Gordon-BP" <gordynumberone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.oschmod: init at 0.3.12
-Date: Tue, 20 Aug 2024 04:21:56 +0000
-Message-ID: <335987.patch.6b4c53fe0f97@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] azure-cli-extensions.ssh: init at 2.0.5
+Date: Tue, 20 Aug 2024 04:21:57 +0000
+Message-ID: <335987.patch.8ce923e5c28b@nixpkgs.nixlore.dev>
 In-Reply-To: <335987@nixpkgs.nixlore.dev>
 References: <335987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335987/commits/6b4c53fe0f9731d914f34e9829e970781c43a69d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335987/commits/8ce923e5c28bd5142e3d2970dcc53801bdfd8ad5
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oschmod/default.nix        | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/oschmod/default.nix
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/python-modules/oschmod/default.nix b/pkgs/development/python-modules/oschmod/default.nix
-new file mode 100644
-index 000000000000..18a30b5c31aa
---- /dev/null
-+++ b/pkgs/development/python-modules/oschmod/default.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "oschmod";
-+  version = "0.3.12";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-vsmSFvMWFe5lOypch8rPtOS2GEwOn3HaGGMA2srpdPM=";
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index a1f495cd2f9e..f81e61ea2ec9 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -60,6 +60,22 @@
+     meta.maintainers = with lib.maintainers; [ obreitwi ];
+   };
+ 
++  ssh = mkAzExtension rec {
++    pname = "ssh";
++    version = "2.0.5";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/ssh-${version}-py3-none-any.whl";
++    sha256 = "80c98b10d7bf1ce4005b7694aedd05c47355456775ba6125308be65fb0fefc93";
++    description = "SSH into Azure VMs using RBAC and AAD OpenSSH Certificates";
++    propagatedBuildInputs = (
++      with python3Packages;
++      [
++        oras
++        oschmod
++      ]
++    );
++    meta.maintainers = with lib.maintainers; [ gordon-bp ];
 +  };
-+  build-system = [ setuptools ];
 +
-+  meta = {
-+    description = "Change file permissions on Windows, macOS, and Linux";
-+    homepage = "https://github.com/yakdriver/oschmod";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ gordon-bp ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 602d2fcb8acc..8ccbd811177a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9689,6 +9689,8 @@ self: super: with self; {
- 
-   osc-sdk-python = callPackage ../development/python-modules/osc-sdk-python { };
- 
-+  oschmod = callPackage ../development/python-modules/oschmod { };
-+
-   oscpy = callPackage ../development/python-modules/oscpy { };
- 
-   oscrypto = callPackage ../development/python-modules/oscrypto { };
+   storage-preview = mkAzExtension rec {
+     pname = "storage-preview";
+     version = "1.0.0b2";

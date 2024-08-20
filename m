@@ -1,15 +1,17 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 4.28.0 -> 4.29.1
-Date: Tue, 20 Aug 2024 23:22:12 +0000
-Message-ID: <332388.merged.1724196132@nixpkgs.nixlore.dev>
-In-Reply-To: <332388@nixpkgs.nixlore.dev>
-References: <332388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndpi: 4.8 -> 4.10
+Date: Tue, 20 Aug 2024 23:23:13 +0000
+Message-ID: <332486.r2249268710@nixpkgs.nixlore.dev>
+In-Reply-To: <332486@nixpkgs.nixlore.dev>
+References: <332486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332486#pullrequestreview-2249268710
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f14f7abfcaadcc2ee62ce4c2f9fb5b5c3da6453e.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>

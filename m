@@ -1,42 +1,99 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] cbeams: replaced blessings with blessed
-Date: Tue, 20 Aug 2024 20:17:54 +0000
-Message-ID: <336152.patch.0305bd86005e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] cbeams: migrate to pkgs/by-name, modernize
+Date: Tue, 20 Aug 2024 20:17:55 +0000
+Message-ID: <336152.patch.e414edaa0d14@nixpkgs.nixlore.dev>
 In-Reply-To: <336152@nixpkgs.nixlore.dev>
 References: <336152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152/commits/0305bd86005e18bbf68361e3b32f2ef914ebefaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152/commits/e414edaa0d145f6207d17bad98f51b66e78b3854
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/cbeams/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/cb/cbeams/package.nix | 26 ++++++++++++++++++++++++++
+ pkgs/misc/cbeams/default.nix       | 26 --------------------------
+ pkgs/top-level/python-packages.nix |  2 --
+ 3 files changed, 26 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/by-name/cb/cbeams/package.nix
+ delete mode 100644 pkgs/misc/cbeams/default.nix
 
-diff --git a/pkgs/misc/cbeams/default.nix b/pkgs/misc/cbeams/default.nix
-index 928b03df09f7..2c473bdf3b03 100644
---- a/pkgs/misc/cbeams/default.nix
-+++ b/pkgs/misc/cbeams/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonApplication, fetchPypi, isPy3k, blessings, docopt }:
-+{ lib, buildPythonApplication, fetchPypi, isPy3k, blessed, docopt }:
- 
- buildPythonApplication rec {
-   pname = "cbeams";
-@@ -10,7 +10,12 @@ buildPythonApplication rec {
-     sha256 = "1agcjg6kmcyvk834xd2j60mi349qi9iw3dc2vwpd7pqwq1daq3gi";
-   };
- 
--  propagatedBuildInputs = [ blessings docopt ];
+diff --git a/pkgs/by-name/cb/cbeams/package.nix b/pkgs/by-name/cb/cbeams/package.nix
+new file mode 100644
+index 000000000000..fe2463dbc36c
+--- /dev/null
++++ b/pkgs/by-name/cb/cbeams/package.nix
+@@ -0,0 +1,26 @@
++{ lib, python3Packages, fetchPypi }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "cbeams";
++  version = "1.0.3";
++  disabled = !python3Packages.isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1agcjg6kmcyvk834xd2j60mi349qi9iw3dc2vwpd7pqwq1daq3gi";
++  };
++
 +  postPatch = ''
 +    substituteInPlace cbeams/terminal.py \
 +      --replace-fail "blessings" "blessed"
 +  '';
 +
-+  propagatedBuildInputs = [ blessed docopt ];
++  propagatedBuildInputs = with python3Packages; [ blessed docopt ];
++
++  meta = with lib; {
++    homepage = "https://github.com/tartley/cbeams";
++    description = "Command-line program to draw animated colored circles in the terminal";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ oxzi ];
++  };
++}
+diff --git a/pkgs/misc/cbeams/default.nix b/pkgs/misc/cbeams/default.nix
+deleted file mode 100644
+index 2c473bdf3b03..000000000000
+--- a/pkgs/misc/cbeams/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, buildPythonApplication, fetchPypi, isPy3k, blessed, docopt }:
+-
+-buildPythonApplication rec {
+-  pname = "cbeams";
+-  version = "1.0.3";
+-  disabled = !isPy3k;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1agcjg6kmcyvk834xd2j60mi349qi9iw3dc2vwpd7pqwq1daq3gi";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace cbeams/terminal.py \
+-      --replace-fail "blessings" "blessed"
+-  '';
+-
+-  propagatedBuildInputs = [ blessed docopt ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/tartley/cbeams";
+-    description = "Command-line program to draw animated colored circles in the terminal";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ oxzi ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e1299e5f1ded..1e4b8d33d017 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2027,8 +2027,6 @@ self: super: with self; {
  
-   meta = with lib; {
-     homepage = "https://github.com/tartley/cbeams";
+   cattrs = callPackage ../development/python-modules/cattrs { };
+ 
+-  cbeams = callPackage ../misc/cbeams { };
+-
+   cbor2 = callPackage ../development/python-modules/cbor2 { };
+ 
+   cbor = callPackage ../development/python-modules/cbor { };

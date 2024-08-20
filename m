@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 1.3.1 -> 1.4.0
-Date: Tue, 20 Aug 2024 07:48:11 +0000
-Message-ID: <335806.c2298195372@nixpkgs.nixlore.dev>
-In-Reply-To: <335806@nixpkgs.nixlore.dev>
-References: <335806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 129.0.1 -> 129.0.1-1
+Date: Tue, 20 Aug 2024 07:57:24 +0000
+Message-ID: <335892.merged.1724140644@nixpkgs.nixlore.dev>
+In-Reply-To: <335892@nixpkgs.nixlore.dev>
+References: <335892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335806#issuecomment-2298195372
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335892
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll merge if CI is happy
-
-I'm not sure those darwin passthroughs are ever gonna finish...
+Merged into master as ff99b73fc845b25cf7cd25ac7a1f660802cc8053.

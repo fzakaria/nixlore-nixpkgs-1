@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jloh" <jloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-about: 0.6.3 -> 0.6.4
-Date: Tue, 20 Aug 2024 01:47:16 +0000
-Message-ID: <335965.patch.e3ac2227f144@nixpkgs.nixlore.dev>
-In-Reply-To: <335965@nixpkgs.nixlore.dev>
-References: <335965@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_resticprofile_0.27.0_=E2=86=92_0.28.0?=
+Date: Tue, 20 Aug 2024 01:57:32 +0000
+Message-ID: <335966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335965/commits/e3ac2227f1447a259f5c02ae621c909dc0e04eb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335966
+X-GitHub-Login: jloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-about/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: `resticprofile`
+- Latest released version: 0.28.0
 
-diff --git a/pkgs/development/tools/rust/cargo-about/default.nix b/pkgs/development/tools/rust/cargo-about/default.nix
-index 512f176e5686..ee7da1db8890 100644
---- a/pkgs/development/tools/rust/cargo-about/default.nix
-+++ b/pkgs/development/tools/rust/cargo-about/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-about";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-about";
-     rev = version;
--    sha256 = "sha256-J86tX/g3FW7fM24WVTZ8Afwu9hzXrac3qgYPcvUo8z4=";
-+    sha256 = "sha256-KFTG4FmmEji+0yNTwrunqOQuaU+qUcu1Vg7ZqoeUy4c=";
-   };
- 
--  cargoHash = "sha256-Uyki5iDv5eKKcGZOZQwpNYe6jELg3zUNY5LzFKUfzXY=";
-+  cargoHash = "sha256-bCw30ooQdSMRD3oM9BeUt9sJe5v+ketO73FjEypNy9s=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+- Current version on the unstable channel: 0.27.0
+- Current version on the stable/release channel: N/A
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+There is an old one for updating to `0.27.1` https://github.com/NixOS/nixpkgs/pull/330444
+
+**Notify maintainers**
+
+@TomaSajt
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335966

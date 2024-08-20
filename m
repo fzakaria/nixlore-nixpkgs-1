@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qtile-extras: disable flaky test
-Date: Tue, 20 Aug 2024 23:42:44 +0000
-Message-ID: <336174.merged.1724197364@nixpkgs.nixlore.dev>
-In-Reply-To: <336174@nixpkgs.nixlore.dev>
-References: <336174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oven-media-engine: add Arch patch for FFmpeg 7
+Date: Tue, 20 Aug 2024 23:43:57 +0000
+Message-ID: <336179.c2299937352@nixpkgs.nixlore.dev>
+In-Reply-To: <336179@nixpkgs.nixlore.dev>
+References: <336179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336174
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336179#issuecomment-2299937352
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4eaa292c7b9a806fc0999d6e8d6bb9f6dd7e180.
+Still waiting to get yelled at for the branch names :)
+
+Thanks for the quick merge! 💜

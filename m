@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Harbiinger" <Harbiinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.python312: fix build
-Date: Tue, 20 Aug 2024 09:10:10 +0000
-Message-ID: <335986.r2247424911@nixpkgs.nixlore.dev>
-In-Reply-To: <335986@nixpkgs.nixlore.dev>
-References: <335986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] New package ankama-launcher
+Date: Tue, 20 Aug 2024 09:10:57 +0000
+Message-ID: <336028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335986#pullrequestreview-2247424911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336028
+X-GitHub-Login: Harbiinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
+Added a new package: ankama-launcher. Used to play Ankama games like the mmorpg Dofus.
+## Things done
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336028
+base-commit: b59586637197e6e6c09185b4bd296390ba982109

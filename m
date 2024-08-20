@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nix-format: Better `nix-shell` message
-Date: Tue, 20 Aug 2024 16:26:07 +0000
-Message-ID: <335829.c2299266783@nixpkgs.nixlore.dev>
-In-Reply-To: <335829@nixpkgs.nixlore.dev>
-References: <335829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] karabiner-elements: 14.13.0 -> 15.0.0, refactor and cleanup
+Date: Tue, 20 Aug 2024 16:29:28 +0000
+Message-ID: <335700.c2299273823@nixpkgs.nixlore.dev>
+In-Reply-To: <335700@nixpkgs.nixlore.dev>
+References: <335700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335829#issuecomment-2299266783
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335700#issuecomment-2299273823
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg error is unrelated
+I do not see how commits split into atomic units in any way constitute an "unclean" history; quite the opposite.

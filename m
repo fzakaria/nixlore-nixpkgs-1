@@ -1,35 +1,29 @@
-From: "Georges Dubus" <georges.dubus@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-jena-fuseki: fix provided scripts
-Date: Tue, 20 Aug 2024 15:57:40 +0000
-Message-ID: <336099.patch.0713f4eb0315@nixpkgs.nixlore.dev>
-In-Reply-To: <336099@nixpkgs.nixlore.dev>
-References: <336099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_24: 2.24.2 -> 2.24.3
+Date: Tue, 20 Aug 2024 16:00:11 +0000
+Message-ID: <336076.c2299204847@nixpkgs.nixlore.dev>
+In-Reply-To: <336076@nixpkgs.nixlore.dev>
+References: <336076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336099/commits/0713f4eb031597cc59fc98a8674904c84913f196
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336076#issuecomment-2299204847
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fuseki provides a suite of utility scripts that don't need to be wrapped,
-but that are broken by the wrapping because they look at their own name.
+Result of `nixpkgs-review pr 336076` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-By only wrapping the actual fuseki binaries, we fix the issue.
----
- pkgs/servers/nosql/apache-jena/fuseki-binary.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  11 packages built:
 
-diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
-index 65a5b720d468..ade900bacb60 100644
---- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
-+++ b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     cp -r . "$out"
-     chmod +x $out/fuseki
-     ln -s "$out"/{fuseki-backup,fuseki-server,fuseki} "$out/bin"
--    for i in "$out"/bin/*; do
-+    for i in "$out"/bin/fuseki*; do
-       # It is necessary to set the default $FUSEKI_BASE directory to a writable location
-       # By default it points to $FUSEKI_HOME/run which is in the nix store
-       wrapProgram "$i" \
+- colmena
+- harmonia
+- nil
+- nix-eval-jobs
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.latest (nixVersions.nix_2_24)
+- nixVersions.latest.debug (nixVersions.nix_2_24.debug)
+- nixVersions.latest.dev (nixVersions.nix_2_24.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_24.doc)
+- nixVersions.latest.man (nixVersions.nix_2_24.man)

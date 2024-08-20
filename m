@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automake117x: init 1.17
-Date: Mon, 19 Aug 2024 22:18:05 +0000
-Message-ID: <329245.c2297566676@nixpkgs.nixlore.dev>
-In-Reply-To: <329245@nixpkgs.nixlore.dev>
-References: <329245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: Use native DNS resolver
+Date: Tue, 20 Aug 2024 06:12:23 +0000
+Message-ID: <329114.merged.1724134343@nixpkgs.nixlore.dev>
+In-Reply-To: <329114@nixpkgs.nixlore.dev>
+References: <329114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329245#issuecomment-2297566676
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329114
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4432
+Merged into master as bffee014a141b8dca216d2b1c6def9be04977739.

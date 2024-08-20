@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual: fix build
-Date: Tue, 20 Aug 2024 13:53:22 +0000
-Message-ID: <336061.merged.1724162002@nixpkgs.nixlore.dev>
-In-Reply-To: <336061@nixpkgs.nixlore.dev>
-References: <336061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] miniflux: 2.1.4 -> 2.2.0
+Date: Tue, 20 Aug 2024 13:53:59 +0000
+Message-ID: <336062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336061
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336062
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 249c25602c05de024d20bc0f57ee3d566c0aa01b.
+Bot-based backport to `release-24.05`, triggered by a label in #335677.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336062
+base-commit: 7a06c2443ff295f8ce4019183e3b634dce3c9f4e

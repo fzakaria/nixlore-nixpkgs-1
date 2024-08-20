@@ -1,27 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc: 0.7.4 -> 0.8.0
-Date: Tue, 20 Aug 2024 09:55:00 +0000
-Message-ID: <335960.rc1723039229@nixpkgs.nixlore.dev>
-In-Reply-To: <335960.rc1722729459@nixpkgs.nixlore.dev>
-References: <335960@nixpkgs.nixlore.dev> <335960.rc1722729459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] New package ankama-launcher
+Date: Tue, 20 Aug 2024 09:57:12 +0000
+Message-ID: <336028.rc1723042328@nixpkgs.nixlore.dev>
+In-Reply-To: <336028.r2247540338@nixpkgs.nixlore.dev>
+References: <336028@nixpkgs.nixlore.dev> <336028.r2247540338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335960#discussion_r1723039229
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336028#discussion_r1723042328
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
-> @@ -1,41 +1,46 @@
+> diff --git a/pkgs/by-name/an/ankama-launcher/package.nix b/pkgs/by-name/an/ankama-launcher/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  scdoc,
-> +  stdenv,
-> +  wayland,
-> +  wayland-protocols,
-> +  wayland-scanner,
-> +  wlroots_0_18,
-> +  xcbutilwm,
-> +  xwayland,
+> +  meta = {
+> +    description = "Ankama Launcher";
+> +    longDescription = ''Ankama Launcher is a portal that lets you access all of Ankama's many universes with just a single click! Connect to our video games, VOD animations, webtoons, and even our livestreams! Download updates, stay up to date with the latest news, and chat with your friends!
+> +    If you have a wine error when running Dofus, delete or rename the cinematics directory. More infos on https://harbiinger.xyz/content/dofus'';
+> +    homepage = "https://www.ankama.com/en/launcher";
+> +    license = lib.licenses.unfree;
+> +    mainProgram = "ankama-launcher";
+> +    maintainers = with lib.maintainers; [ harbiinger ];
 
-The formatter is now obligatory.
+```suggestion
+    maintainers = with lib.maintainers; [ harbiinger ];
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+```

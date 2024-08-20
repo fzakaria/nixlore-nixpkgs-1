@@ -1,15 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytorch-lightning: 2.3.3 -> 2.4.0
-Date: Tue, 20 Aug 2024 03:29:33 +0000
-Message-ID: <333025.closed.1724124573@nixpkgs.nixlore.dev>
-In-Reply-To: <333025@nixpkgs.nixlore.dev>
-References: <333025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git.compiler-rt: disable building `ctx_profile` when build sanitizers are disabled
+Date: Tue, 20 Aug 2024 05:16:07 +0000
+Message-ID: <332918.c2297983585@nixpkgs.nixlore.dev>
+In-Reply-To: <332918@nixpkgs.nixlore.dev>
+References: <332918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333025
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332918#issuecomment-2297983585
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1914

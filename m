@@ -1,45 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] shellhub-agent: 0.15.1 -> 0.16.0
-Date: Tue, 20 Aug 2024 03:59:02 +0000
-Message-ID: <335981.patch.58779f490ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] grub2: generate manpages
+Date: Tue, 20 Aug 2024 03:59:03 +0000
+Message-ID: <335981.patch.6ef37fe5bc93@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/58779f490ec633ee2e7da54d13a1ca2ba63fcfb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/6ef37fe5bc93f38ce91846df33f6e05238f85656
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac9d4dadd70b3d8d43edc14bb698ffb93690968e)
----
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ This appears to add 27.8 KiB to the closure
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 9a50dcb17f17..192f8f02c71c 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -11,18 +11,18 @@
+(cherry picked from commit 3ed3b4565842165f2635a32b599753024eca0eec)
+---
+ pkgs/tools/misc/grub/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+index d48f35915896..86722906b1fb 100644
+--- a/pkgs/tools/misc/grub/default.nix
++++ b/pkgs/tools/misc/grub/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, runCommand, fetchFromSavannah, fetchpatch, flex, bison, python3, autoconf, automake, libtool, bash
+ , gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2, unifont, pkg-config
++, help2man
+ , fetchzip
+ , buildPackages
+ , nixosTests
+@@ -85,7 +86,7 @@ stdenv.mkDerivation rec {
+   '';
  
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    hash = "sha256-QwbxGym0eesCzrT//1+Hcr15B4nFck5u1VNRU8xE3Qo=";
-+    hash = "sha256-CJ9ZkoQmZlDI9mgZkEOWuJn66Dvt2f1DjPGf140qJDg=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-JlfQRYdmxghGrKGwrn8jK1m32EhskmhMiyxNHZma0N0=";
-+  vendorHash = "sha256-QWscqQlkvpfvJnI4C74qqD2P9V7ZAY29kCLF1WTTJ7Q=";
- 
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ bison flex python3 pkg-config gettext freetype autoconf automake ];
++  nativeBuildInputs = [ bison flex python3 pkg-config gettext freetype autoconf automake help2man ];
+   buildInputs = [ ncurses libusb-compat-0_1 freetype lvm2 fuse libtool bash ]
+     ++ lib.optional doCheck qemu
+     ++ lib.optional zfsSupport zfs;

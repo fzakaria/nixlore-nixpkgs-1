@@ -1,76 +1,76 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] windowmaker.dockapps.AlsaMixer-app: init
-Date: Tue, 20 Aug 2024 01:10:54 +0000
-Message-ID: <335961.patch.230a509633b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] windowmaker.dockapps.cputnik: init
+Date: Tue, 20 Aug 2024 01:10:55 +0000
+Message-ID: <335961.patch.47997c8c8549@nixpkgs.nixlore.dev>
 In-Reply-To: <335961@nixpkgs.nixlore.dev>
 References: <335961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/230a509633b04c597ba88651c522875b048399a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/47997c8c8549407622e07b0359506619ea7ff53e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dockapps/AlsaMixer-app/package.nix        | 51 +++++++++++++++++++
+ .../windowmaker/dockapps/cputnik/package.nix  | 51 +++++++++++++++++++
  1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app/package.nix
+ create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/cputnik/package.nix
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app/package.nix b/pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app/package.nix
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/cputnik/package.nix b/pkgs/by-name/wi/windowmaker/dockapps/cputnik/package.nix
 new file mode 100644
-index 000000000000..b983ce8b27f3
+index 000000000000..e076f6c0d463
 --- /dev/null
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app/package.nix
++++ b/pkgs/by-name/wi/windowmaker/dockapps/cputnik/package.nix
 @@ -0,0 +1,51 @@
 +{
 +  lib,
-+  alsa-lib,
 +  libX11,
 +  libXext,
 +  libXpm,
-+  pkg-config,
 +  stdenv,
 +  windowmaker,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "AlsaMixer.app";
-+  inherit (windowmaker.dockapps.dockapps-sources) version;
++  pname = "cputnik";
++  inherit (finalAttrs.src) version;
 +
 +  src = windowmaker.dockapps.dockapps-sources;
 +
-+  sourceRoot = "${finalAttrs.src.name}/AlsaMixer.app";
-+
-+  nativeBuildInputs = [ pkg-config ];
++  sourceRoot = "${finalAttrs.src.name}/cputnik/src";
 +
 +  buildInputs = [
-+    alsa-lib
 +    libX11
-+    libXpm
 +    libXext
++    libXpm
 +  ];
 +
-+  hardeningDisable = [ "fortify" ];
++  hardeningDisable = [ "format" ];
 +
 +  strictDeps = true;
++
++  # TODO: convert to __structuredAttrs
++  preBuild = ''
++    makeFlagsArray+=(
++      INCS="-I${libX11.dev}/include -I${libXext.dev}/include -I${libXpm.dev}/include"
++      LIBS="-L${libX11}/lib -L${libXext}/lib -L${libXpm}/lib -lX11 -lXpm -lXext"
++    )
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -D -t ${placeholder "out"}/bin/ AlsaMixer.app
-+    pushd ${placeholder "out"}/bin
-+    ln -s AlsaMixer.app AlsaMixer
-+    popd
++    install -Dm755 -t $out/bin/ cputnik
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    homepage = "https://www.dockapps.net/alsamixerapp";
-+    description = "Alsa mixer application for Windowmaker";
++    homepage = "https://www.dockapps.net/cputnik";
++    description = "CPU and memory monitor";
 +    license = lib.licenses.gpl2Plus;
-+    mainProgram = "AlsaMixer";
++    mainProgram = "cputnik";
 +    inherit (windowmaker.meta) maintainers platforms;
 +  };
 +})

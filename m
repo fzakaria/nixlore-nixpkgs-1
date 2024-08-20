@@ -1,17 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cinny-desktop: 4.0.3 -> 4.1.0, use hashRouter
-Date: Tue, 20 Aug 2024 20:36:21 +0000
-Message-ID: <334805.c2299719959@nixpkgs.nixlore.dev>
-In-Reply-To: <334805@nixpkgs.nixlore.dev>
-References: <334805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfpm: 2.38.0 -> 2.39.0
+Date: Tue, 20 Aug 2024 21:20:14 +0000
+Message-ID: <334881.r2249115510@nixpkgs.nixlore.dev>
+In-Reply-To: <334881@nixpkgs.nixlore.dev>
+References: <334881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334805#issuecomment-2299719959
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334881#pullrequestreview-2249115510
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm getting some launch failure or another on KWin and Weston, Intel or Nvidia, `GDK_BACKEND=x11` or Wayland. What compositor and graphics driver are you on?
+Approved.
 
-I'm on KDE Plasma 6 (Wayland) with the beta Nvidia driver.
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

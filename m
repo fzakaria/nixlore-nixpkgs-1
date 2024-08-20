@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "samos667" <samos667@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Tue, 20 Aug 2024 18:35:59 +0000
-Message-ID: <284085.merged.1724178959@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 18:38:50 +0000
+Message-ID: <284085.c2299504336@nixpkgs.nixlore.dev>
 In-Reply-To: <284085@nixpkgs.nixlore.dev>
 References: <284085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-2299504336
+X-GitHub-Login: samos667
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2de0f770776764b7348e74065f027d6ccd06894b.
+wow t4t !

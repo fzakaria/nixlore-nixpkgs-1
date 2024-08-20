@@ -1,67 +1,38 @@
-From: "master-hax" <master-hax@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nixos/tailscale: add extraSetFlags to configure daemon (#333049)
-Date: Tue, 20 Aug 2024 03:58:03 +0000
-Message-ID: <335981.patch.0935f33279df@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] go_1_21: 1.21.12 -> 1.21.13
+Date: Tue, 20 Aug 2024 03:58:04 +0000
+Message-ID: <335981.patch.312298081752@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/0935f33279df73318ba01570550076b0b8d8ba8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/312298081752b2905fc3a6fa2ceade7a44f22644
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81a58be20b4634615d17df3466ba65714a24d626)
-
-Co-authored-by: Kyungrok Chung <acadx0@gmail.com>
+Changelog: https://go.dev/doc/devel/release#go1.21
+(cherry picked from commit fd0133851efa483a5ed8c196d74eddff0d4ccdde)
 ---
- .../modules/services/networking/tailscale.nix | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/go/1.21.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index a79e47d8491b..a690dc610e82 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -61,12 +61,21 @@ in {
-     };
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+index d421118295e9..3dc8fbda154e 100644
+--- a/pkgs/development/compilers/go/1.21.nix
++++ b/pkgs/development/compilers/go/1.21.nix
+@@ -47,11 +47,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.21.12";
++  version = "1.21.13";
  
-     extraUpFlags = mkOption {
--      description = "Extra flags to pass to {command}`tailscale up`.";
-+      description = ''
-+        Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
-+      '';
-       type = types.listOf types.str;
-       default = [];
-       example = ["--ssh"];
-     };
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-MOaK8nvB8d8jHjq3Tz0X07jVKgicebyqtXO08bgH7U8=";
++    hash = "sha256-cfsxYGod5I0SnVkehxemPgxVZf+6CaJOqfiZoTIUw00=";
+   };
  
-+    extraSetFlags = mkOption {
-+      description = "Extra flags to pass to {command}`tailscale set`.";
-+      type = types.listOf types.str;
-+      default = [];
-+      example = ["--advertise-exit-node"];
-+    };
-+
-     extraDaemonFlags = mkOption {
-       description = "Extra flags to pass to {command}`tailscaled`.";
-       type = types.listOf types.str;
-@@ -120,6 +129,18 @@ in {
-       '';
-     };
- 
-+    systemd.services.tailscaled-set = mkIf (cfg.extraSetFlags != []) {
-+      after = ["tailscaled.service"];
-+      wants = ["tailscaled.service"];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+      };
-+      script = ''
-+        ${cfg.package}/bin/tailscale set ${escapeShellArgs cfg.extraSetFlags}
-+      '';
-+    };
-+
-     boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-       "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
-       "net.ipv6.conf.all.forwarding" = mkOverride 97 true;
+   strictDeps = true;

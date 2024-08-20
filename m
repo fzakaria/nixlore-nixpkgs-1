@@ -1,141 +1,47 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc: 0.7.4 -> 0.8.0
-Date: Tue, 20 Aug 2024 01:10:34 +0000
-Message-ID: <335960.patch.cf6b1924146e@nixpkgs.nixlore.dev>
-In-Reply-To: <335960@nixpkgs.nixlore.dev>
-References: <335960@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Windowmaker: rework
+Date: Tue, 20 Aug 2024 01:10:48 +0000
+Message-ID: <335961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335960/commits/cf6b1924146e2b262186cb8fbfe17f1de6565b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labwc/package.nix | 70 ++++++++++++++++---------------
- pkgs/top-level/all-packages.nix   |  4 --
- 2 files changed, 36 insertions(+), 38 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
-index 137097779a7b..594a255bb989 100644
---- a/pkgs/by-name/la/labwc/package.nix
-+++ b/pkgs/by-name/la/labwc/package.nix
-@@ -1,41 +1,46 @@
--{ lib
--, cairo
--, fetchFromGitHub
--, gettext
--, glib
--, libdrm
--, libinput
--, libpng
--, librsvg
--, libxcb
--, libxkbcommon
--, libxml2
--, meson
--, ninja
--, pango
--, pkg-config
--, scdoc
--, stdenv
--, wayland
--, wayland-protocols
--, wayland-scanner
--, wlroots
--, xcbutilwm
--, xwayland
-+{
-+  lib,
-+  cairo,
-+  fetchFromGitHub,
-+  gettext,
-+  glib,
-+  libdrm,
-+  libinput,
-+  libpng,
-+  librsvg,
-+  libxcb,
-+  libxkbcommon,
-+  libxml2,
-+  meson,
-+  ninja,
-+  pango,
-+  pkg-config,
-+  scdoc,
-+  stdenv,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  wlroots_0_18,
-+  xcbutilwm,
-+  xwayland,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc";
--  version = "0.7.4";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc";
--    rev = finalAttrs.version;
--    hash = "sha256-7MH1mMfyMkaTVwEBJWvI1Lt3M6kosXOwkowuBTZej3c=";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-1PyPk6r/hXkC0EfOIeDqNGrrpvo616derD9u7i3XjkA=";
-   };
- 
--  outputs = [ "out" "man" ];
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
- 
-   nativeBuildInputs = [
-     gettext
-@@ -59,16 +64,14 @@ stdenv.mkDerivation (finalAttrs: {
-     pango
-     wayland
-     wayland-protocols
--    wlroots
-+    wlroots_0_18
-     xcbutilwm
-     xwayland
-   ];
- 
--  strictDeps = true;
-+  mesonFlags = [ (lib.mesonEnable "xwayland" true) ];
- 
--  mesonFlags = [
--    (lib.mesonEnable "xwayland" true)
--  ];
-+  strictDeps = true;
- 
-   passthru = {
-     providedSessions = [ "labwc" ];
-@@ -77,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/labwc/labwc";
-     description = "Wayland stacking compositor, inspired by Openbox";
--    changelog = "https://github.com/labwc/labwc/blob/${finalAttrs.src.rev}/NEWS.md";
-     license = with lib.licenses; [ gpl2Plus ];
-     mainProgram = "labwc";
-     maintainers = with lib.maintainers; [ AndersonTorres ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9775674b0f0f..aa0b62ae4708 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31531,10 +31531,6 @@ with pkgs;
- 
-   lame = callPackage ../development/libraries/lame { };
- 
--  labwc = callPackage ../by-name/la/labwc/package.nix {
--    wlroots = wlroots_0_17;
--  };
--
-   larswm = callPackage ../applications/window-managers/larswm { };
- 
-   lash = callPackage ../applications/audio/lash { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335961
+base-commit: 9958dd2df86bd42d9c8de9bbf70901b42e27b750

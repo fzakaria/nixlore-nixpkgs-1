@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
-Date: Tue, 20 Aug 2024 11:57:04 +0000
-Message-ID: <335545.r2247771724@nixpkgs.nixlore.dev>
-In-Reply-To: <335545@nixpkgs.nixlore.dev>
-References: <335545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: update patch to fix aarch64-darwin build
+Date: Tue, 20 Aug 2024 11:57:39 +0000
+Message-ID: <335479.c2298679342@nixpkgs.nixlore.dev>
+In-Reply-To: <335479@nixpkgs.nixlore.dev>
+References: <335479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#pullrequestreview-2247771724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335479#issuecomment-2298679342
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg build openssh_hpn

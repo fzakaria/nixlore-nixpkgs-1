@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] project-lemonlime: init at 0.3.5
-Date: Tue, 20 Aug 2024 00:52:45 +0000
-Message-ID: <329904.c2297763301@nixpkgs.nixlore.dev>
-In-Reply-To: <329904@nixpkgs.nixlore.dev>
-References: <329904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.topojson: init at 1.9; rdp,python312Package.simplification: init
+Date: Tue, 20 Aug 2024 01:05:48 +0000
+Message-ID: <329928.rc1722558370@nixpkgs.nixlore.dev>
+In-Reply-To: <329928.rc1691836501@nixpkgs.nixlore.dev>
+References: <329928@nixpkgs.nixlore.dev> <329928.rc1691836501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329904#issuecomment-2297763301
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329928#discussion_r1722558370
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/simplification/default.nix b/pkgs/development/python-modules/simplification/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    owner = "urschrei";
+> +    repo = "simplification";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-DgPzcpg6x7kkNfOGypbdVys5iYMyLlf+SjOE1Mr7A+A=";
+> +  };
+> +
+> +  prePatch = ''
+> +    cp ${rdp}/{include/header.h,lib/librdp.so} src/simplification
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4434
+this is only a build time requirement

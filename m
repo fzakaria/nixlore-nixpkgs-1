@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] threema-desktop: fix build
-Date: Tue, 20 Aug 2024 09:23:18 +0000
-Message-ID: <335883.c2298391263@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 09:23:23 +0000
+Message-ID: <335883.merged.1724145803@nixpkgs.nixlore.dev>
 In-Reply-To: <335883@nixpkgs.nixlore.dev>
 References: <335883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335883#issuecomment-2298391263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335883
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All those impure setuptools we now find 😂
+Merged into master as a19a9cee3f88da6afb66921b83b7687bea535707.

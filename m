@@ -1,25 +1,43 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] elpa-packages: updated 2024-08-20 (from overlay)
-Date: Tue, 20 Aug 2024 15:23:52 +0000
-Message-ID: <336085.patch.f5b3a9cd32d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] elpa-devel-packages: updated 2024-08-20 (from overlay)
+Date: Tue, 20 Aug 2024 15:23:53 +0000
+Message-ID: <336085.patch.d2e6659b0ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <336085@nixpkgs.nixlore.dev>
 References: <336085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336085/commits/f5b3a9cd32d98a3cbcd318592fa468052dfb0c87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336085/commits/d2e6659b0ebddcfc49513b7d0d2bc37f8d8b7a41
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/elpa-generated.nix   | 1458 ++++++-----------
- 1 file changed, 480 insertions(+), 978 deletions(-)
+ .../elisp-packages/elpa-devel-generated.nix   | 2612 +++++++----------
+ 1 file changed, 1020 insertions(+), 1592 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-index 9610c4070262..d9839c4d46e5 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
+index acfafcacbef8..f01f841edbe5 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
+@@ -17,7 +17,7 @@
+       };
+       packageRequires = [ avy ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ace-window.html";
++        homepage = "https://elpa.gnu.org/devel/ace-window.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -38,7 +38,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ack.html";
++        homepage = "https://elpa.gnu.org/devel/ack.html";
+         license = lib.licenses.free;
+       };
+     }
 @@ -46,7 +46,6 @@
    activities = callPackage (
      {
@@ -28,17 +46,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        persist,
-@@ -54,15 +53,12 @@
+@@ -54,17 +53,14 @@
      elpaBuild {
        pname = "activities";
        ename = "activities";
--      version = "0.7";
-+      version = "0.7.1";
+-      version = "0.8pre0.20240709.193836";
++      version = "0.8pre0.20240727.5721";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/activities-0.7.tar";
--        sha256 = "1775cdk9hv257m6l7icg247fc36g7lwgjg8iivj52m6qg7p7cz9g";
-+        url = "https://elpa.gnu.org/packages/activities-0.7.1.tar";
-+        sha256 = "1khhkfyy251mag5zqybsvfg3sak0aac1qlsdl1wyiin7f6sq9563";
+-        url = "https://elpa.gnu.org/devel/activities-0.8pre0.20240709.193836.tar";
+-        sha256 = "1spvk9z1gc522nq36mhyvn86cq9j64chd3mkizj21j93wkd5i3gy";
++        url = "https://elpa.gnu.org/devel/activities-0.8pre0.20240727.5721.tar";
++        sha256 = "0f4p39vgi7fv3bh97267ys6rfy0ak0b4c15p57xfbybc47f8iwi1";
        };
 -      packageRequires = [
 -        emacs
@@ -46,8 +64,11 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ persist ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/activities.html";
+-        homepage = "https://elpa.gnu.org/packages/activities.html";
++        homepage = "https://elpa.gnu.org/devel/activities.html";
          license = lib.licenses.free;
+       };
+     }
 @@ -72,7 +68,6 @@
    ada-mode = callPackage (
      {
@@ -56,15 +77,51 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        gnat-compiler,
        lib,
-@@ -88,7 +83,6 @@
-         sha256 = "10k514al716qjx3qg1m4k1rnf70fa73vrmmx3pp75zrw1d0db9y6";
+@@ -88,13 +83,12 @@
+         sha256 = "07kd6dj1dbds68qmi4dh4w3fc8l18jyxrfbz4lxb5v9c59hk8c46";
        };
        packageRequires = [
 -        emacs
          gnat-compiler
          uniquify-files
          wisi
-@@ -144,7 +138,6 @@
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ada-mode.html";
++        homepage = "https://elpa.gnu.org/devel/ada-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -115,7 +109,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ada-ref-man.html";
++        homepage = "https://elpa.gnu.org/devel/ada-ref-man.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -123,7 +117,6 @@
+   adaptive-wrap = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -135,9 +128,9 @@
+         url = "https://elpa.gnu.org/devel/adaptive-wrap-0.8.0.20240113.95028.tar";
+         sha256 = "0dj20mmipnik62480cm11rnvsvbc3js2ql5r321kj20g87rz9l2a";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/adaptive-wrap.html";
++        homepage = "https://elpa.gnu.org/devel/adaptive-wrap.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -145,7 +138,6 @@
    adjust-parens = callPackage (
      {
        elpaBuild,
@@ -72,16 +129,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -156,7 +149,7 @@
-         url = "https://elpa.gnu.org/packages/adjust-parens-3.2.tar";
-         sha256 = "1gdlykg7ix3833s40152p1ji4r1ycp18niqjr1f994y4ydqxq8yl";
+@@ -157,9 +149,9 @@
+         url = "https://elpa.gnu.org/devel/adjust-parens-3.2.0.20240113.95404.tar";
+         sha256 = "0l7s63dfpar2ddiydl43m6ipzc7qghv9k5hfcnj56aj6hs7ibcd2";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/adjust-parens.html";
+-        homepage = "https://elpa.gnu.org/packages/adjust-parens.html";
++        homepage = "https://elpa.gnu.org/devel/adjust-parens.html";
          license = lib.licenses.free;
-@@ -166,7 +159,6 @@
+       };
+     }
+@@ -167,7 +159,6 @@
    advice-patch = callPackage (
      {
        elpaBuild,
@@ -89,16 +149,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -178,7 +170,7 @@
-         url = "https://elpa.gnu.org/packages/advice-patch-0.1.tar";
-         sha256 = "0km891648k257k4d6hbrv6jyz9663kww8gfarvzf9lv8i4qa5scp";
+@@ -179,9 +170,9 @@
+         url = "https://elpa.gnu.org/devel/advice-patch-0.1.0.20201220.233221.tar";
+         sha256 = "1bca9s6cxpsyvyl0fxqa59x68rpdj44kxcaxmaa0lsy10vgib542";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/advice-patch.html";
+-        homepage = "https://elpa.gnu.org/packages/advice-patch.html";
++        homepage = "https://elpa.gnu.org/devel/advice-patch.html";
          license = lib.licenses.free;
-@@ -188,7 +180,6 @@
+       };
+     }
+@@ -189,7 +180,6 @@
    aggressive-completion = callPackage (
      {
        elpaBuild,
@@ -106,16 +169,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -200,7 +191,7 @@
-         url = "https://elpa.gnu.org/packages/aggressive-completion-1.7.tar";
-         sha256 = "0d388w0yjpjzhqlar9fjrxsjxma09j8as6758sswv01r084gpdbk";
+@@ -201,9 +191,9 @@
+         url = "https://elpa.gnu.org/devel/aggressive-completion-1.7.0.20220417.71805.tar";
+         sha256 = "1nmh9as4m0xjvda1f0hda8s1wk1z973wlfxcfci768y45ffnjn0g";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/aggressive-completion.html";
+-        homepage = "https://elpa.gnu.org/packages/aggressive-completion.html";
++        homepage = "https://elpa.gnu.org/devel/aggressive-completion.html";
          license = lib.licenses.free;
-@@ -210,7 +201,6 @@
+       };
+     }
+@@ -211,7 +201,6 @@
    aggressive-indent = callPackage (
      {
        elpaBuild,
@@ -123,16 +189,39 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -222,7 +212,7 @@
-         url = "https://elpa.gnu.org/packages/aggressive-indent-1.10.0.tar";
-         sha256 = "1c27g9qhqc4bh96bkxdcjbrhiwi7kzki1l4yhxvyvwwarisl6c7b";
+@@ -223,9 +212,9 @@
+         url = "https://elpa.gnu.org/devel/aggressive-indent-1.10.0.0.20230112.100030.tar";
+         sha256 = "0vp49nz5n82pcds2hxqz0fy5zcmvcrpfd1zgsm1cwyph7vvx7djj";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/aggressive-indent.html";
+-        homepage = "https://elpa.gnu.org/packages/aggressive-indent.html";
++        homepage = "https://elpa.gnu.org/devel/aggressive-indent.html";
          license = lib.licenses.free;
-@@ -232,7 +222,6 @@
+       };
+     }
+@@ -233,7 +222,6 @@
+   agitate = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -245,9 +233,9 @@
+         url = "https://elpa.gnu.org/devel/agitate-0.0.20240117.23316.tar";
+         sha256 = "0md795hvmz15bb3vsji4p12g9lm8j34mj9wqq338dhn6zw91n5hi";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/agitate.html";
++        homepage = "https://elpa.gnu.org/devel/agitate.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -255,7 +243,6 @@
    ahungry-theme = callPackage (
      {
        elpaBuild,
@@ -140,16 +229,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -244,7 +233,7 @@
-         url = "https://elpa.gnu.org/packages/ahungry-theme-1.10.0.tar";
-         sha256 = "16k6wm1qss5bk45askhq5vswrqsjic5dijpkgnmwgvm8xsdlvni6";
+@@ -267,9 +254,9 @@
+         url = "https://elpa.gnu.org/devel/ahungry-theme-1.10.0.0.20211231.115425.tar";
+         sha256 = "0iddqqkv9i3d9yajhysl54av91i0gdngxqyn7vvapf1nz3pxzrvz";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ahungry-theme.html";
+-        homepage = "https://elpa.gnu.org/packages/ahungry-theme.html";
++        homepage = "https://elpa.gnu.org/devel/ahungry-theme.html";
          license = lib.licenses.free;
-@@ -254,7 +243,6 @@
+       };
+     }
+@@ -277,7 +264,6 @@
    aircon-theme = callPackage (
      {
        elpaBuild,
@@ -157,16 +249,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -266,7 +254,7 @@
-         url = "https://elpa.gnu.org/packages/aircon-theme-0.0.6.tar";
-         sha256 = "0dcnlk3q95bcghlwj8ii40xxhspnfbqcr9mvj1v3adl1s623fyp0";
+@@ -289,9 +275,9 @@
+         url = "https://elpa.gnu.org/devel/aircon-theme-0.0.6.0.20240613.140459.tar";
+         sha256 = "1npppgbs1dfixqpmdc0nfxx4vvnsvpy101q8lcf7h9i8br63mlqy";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/aircon-theme.html";
+-        homepage = "https://elpa.gnu.org/packages/aircon-theme.html";
++        homepage = "https://elpa.gnu.org/devel/aircon-theme.html";
          license = lib.licenses.free;
-@@ -276,7 +264,6 @@
+       };
+     }
+@@ -299,7 +285,6 @@
    all = callPackage (
      {
        elpaBuild,
@@ -174,16 +269,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -288,7 +275,7 @@
-         url = "https://elpa.gnu.org/packages/all-1.1.tar";
-         sha256 = "067c5ynklw1inbjwd1l6dkbpx3vw487qv39y7mdl55a6nqx7hgk4";
+@@ -311,9 +296,9 @@
+         url = "https://elpa.gnu.org/devel/all-1.1.0.20240405.133638.tar";
+         sha256 = "0cybsyr7ksgslwdfnrz8cpymk34f9gz75ahz368rhg926qlxy95j";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/all.html";
+-        homepage = "https://elpa.gnu.org/packages/all.html";
++        homepage = "https://elpa.gnu.org/devel/all.html";
          license = lib.licenses.free;
-@@ -298,7 +285,6 @@
+       };
+     }
+@@ -321,7 +306,6 @@
    altcaps = callPackage (
      {
        elpaBuild,
@@ -191,16 +289,57 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -310,7 +296,7 @@
-         url = "https://elpa.gnu.org/packages/altcaps-1.2.0.tar";
-         sha256 = "1smqvq21jparnph03kyyzm47rv5kia6bna1m1pf8ibpkph64rykw";
+@@ -333,9 +317,9 @@
+         url = "https://elpa.gnu.org/devel/altcaps-1.2.0.0.20240117.23410.tar";
+         sha256 = "0ylsxw86h2d8b407rmai174yw4hq4jjcpviz7hq2aj0amvk7p5ml";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/altcaps.html";
+-        homepage = "https://elpa.gnu.org/packages/altcaps.html";
++        homepage = "https://elpa.gnu.org/devel/altcaps.html";
          license = lib.licenses.free;
-@@ -384,7 +370,6 @@
+       };
+     }
+@@ -343,7 +327,6 @@
+   ampc = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -355,9 +338,9 @@
+         url = "https://elpa.gnu.org/devel/ampc-0.2.0.20240220.181558.tar";
+         sha256 = "139gqhijy92qnprk25av550zd7165ilsnnmdx4v0v0fnwgxnya7h";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ampc.html";
++        homepage = "https://elpa.gnu.org/devel/ampc.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -379,7 +362,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/arbitools.html";
++        homepage = "https://elpa.gnu.org/devel/arbitools.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -400,7 +383,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ascii-art-to-unicode.html";
++        homepage = "https://elpa.gnu.org/devel/ascii-art-to-unicode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -408,7 +391,6 @@
    assess = callPackage (
      {
        elpaBuild,
@@ -208,9 +347,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        m-buffer,
-@@ -397,10 +382,7 @@
-         url = "https://elpa.gnu.org/packages/assess-0.7.tar";
-         sha256 = "1wka2idr63bn8fgh0cz4lf21jvlhkr895y0xnh3syp9vrss5hzsp";
+@@ -421,12 +403,9 @@
+         url = "https://elpa.gnu.org/devel/assess-0.7.0.20240303.95456.tar";
+         sha256 = "0yqiqlgnhqvqc4w9s05csk2h2iwyv1m32wb121v6famfqaicgl12";
        };
 -      packageRequires = [
 -        emacs
@@ -218,9 +357,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ m-buffer ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/assess.html";
+-        homepage = "https://elpa.gnu.org/packages/assess.html";
++        homepage = "https://elpa.gnu.org/devel/assess.html";
          license = lib.licenses.free;
-@@ -410,7 +392,6 @@
+       };
+     }
+@@ -434,21 +413,20 @@
    async = callPackage (
      {
        elpaBuild,
@@ -228,16 +370,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -422,7 +403,7 @@
-         url = "https://elpa.gnu.org/packages/async-1.9.8.tar";
-         sha256 = "0m9w7f8rgpcljsv2p6a9gwqx12whf66mbjranwwzacn98rwchh4v";
+     elpaBuild {
+       pname = "async";
+       ename = "async";
+-      version = "1.9.8.0.20240712.45742";
++      version = "1.9.8.0.20240811.143437";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/async-1.9.8.0.20240712.45742.tar";
+-        sha256 = "0a4zbpb58mdcmfq7vfwbsqhcfghxx8c3fkvwsrlg5a3gdcjv4ymv";
++        url = "https://elpa.gnu.org/devel/async-1.9.8.0.20240811.143437.tar";
++        sha256 = "0fybzmnw8gyz2c1zw1qbgk5j5sllgxnjjzj3jw5lqqa211ppy700";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/async.html";
+-        homepage = "https://elpa.gnu.org/packages/async.html";
++        homepage = "https://elpa.gnu.org/devel/async.html";
          license = lib.licenses.free;
-@@ -432,7 +413,6 @@
+       };
+     }
+@@ -456,21 +434,20 @@
    auctex = callPackage (
      {
        elpaBuild,
@@ -245,16 +397,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -444,7 +424,7 @@
-         url = "https://elpa.gnu.org/packages/auctex-14.0.6.tar";
-         sha256 = "0cajri7x6770wjkrasa0p2s0dvcp74fpv1znac5wdfiwhvl1i9yr";
+     elpaBuild {
+       pname = "auctex";
+       ename = "auctex";
+-      version = "14.0.6.0.20240630.205810";
++      version = "14.0.6.0.20240819.102544";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/auctex-14.0.6.0.20240630.205810.tar";
+-        sha256 = "0d1pkrqghyz2fqf7qs1yxnibjq0c7a0633j4kq7aqahcb9izpzj1";
++        url = "https://elpa.gnu.org/devel/auctex-14.0.6.0.20240819.102544.tar";
++        sha256 = "1ca4h7d3shaykzay0cv48sfwkykjwc717557f1syy42xgnq1ghhd";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/auctex.html";
+-        homepage = "https://elpa.gnu.org/packages/auctex.html";
++        homepage = "https://elpa.gnu.org/devel/auctex.html";
          license = lib.licenses.free;
-@@ -455,7 +435,6 @@
+       };
+     }
+@@ -479,7 +456,6 @@
      {
        auctex,
        elpaBuild,
@@ -262,9 +424,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -467,10 +446,7 @@
-         url = "https://elpa.gnu.org/packages/auctex-cont-latexmk-0.2.tar";
-         sha256 = "0ggyjxjqwpx3h1963i8w96m6kisc65ni9hksn2kjfjddnj1hx0hf";
+@@ -491,12 +467,9 @@
+         url = "https://elpa.gnu.org/devel/auctex-cont-latexmk-0.2.0.20240625.221402.tar";
+         sha256 = "1yxc34q68cnri7k9m2gdnhhwyqz0gs1ip2r956fbxv65s0s7nbab";
        };
 -      packageRequires = [
 -        auctex
@@ -272,9 +434,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ auctex ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/auctex-cont-latexmk.html";
+-        homepage = "https://elpa.gnu.org/packages/auctex-cont-latexmk.html";
++        homepage = "https://elpa.gnu.org/devel/auctex-cont-latexmk.html";
          license = lib.licenses.free;
-@@ -481,7 +457,6 @@
+       };
+     }
+@@ -505,7 +478,6 @@
      {
        auctex,
        elpaBuild,
@@ -282,9 +447,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -493,10 +468,7 @@
-         url = "https://elpa.gnu.org/packages/auctex-label-numbers-0.2.tar";
-         sha256 = "1cd68yvpm061r9k4x6rvy3g2wdynv5gbjg2dyp06nkrgvakdb00x";
+@@ -517,12 +489,9 @@
+         url = "https://elpa.gnu.org/devel/auctex-label-numbers-0.2.0.20240617.174703.tar";
+         sha256 = "14zj8wgk1vs96z5sba4m3m0zhl02zr3mbapgpypf9ff4c28v8g1b";
        };
 -      packageRequires = [
 -        auctex
@@ -292,9 +457,48 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ auctex ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/auctex-label-numbers.html";
+-        homepage = "https://elpa.gnu.org/packages/auctex-label-numbers.html";
++        homepage = "https://elpa.gnu.org/devel/auctex-label-numbers.html";
          license = lib.licenses.free;
-@@ -591,7 +563,6 @@
+       };
+     }
+@@ -543,7 +512,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/aumix-mode.html";
++        homepage = "https://elpa.gnu.org/devel/aumix-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -564,7 +533,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/auto-correct.html";
++        homepage = "https://elpa.gnu.org/devel/auto-correct.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -585,7 +554,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/auto-header.html";
++        homepage = "https://elpa.gnu.org/devel/auto-header.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -607,7 +576,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/auto-overlays.html";
++        homepage = "https://elpa.gnu.org/devel/auto-overlays.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -615,7 +584,6 @@
    autocrypt = callPackage (
      {
        elpaBuild,
@@ -302,16 +506,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -603,7 +574,7 @@
-         url = "https://elpa.gnu.org/packages/autocrypt-0.4.2.tar";
-         sha256 = "0mc4vb6x7qzn29dg9m05zgli6mwh9cj4vc5n6hvarzkn9lxl6mr3";
+@@ -627,9 +595,9 @@
+         url = "https://elpa.gnu.org/devel/autocrypt-0.4.2.0.20240410.70023.tar";
+         sha256 = "13g6422lcv8bjwcfrkxmw7fi5by1liz2ni6zxf10pr3qcpv6046n";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/autocrypt.html";
+-        homepage = "https://elpa.gnu.org/packages/autocrypt.html";
++        homepage = "https://elpa.gnu.org/devel/autocrypt.html";
          license = lib.licenses.free;
-@@ -614,7 +585,6 @@
+       };
+     }
+@@ -638,7 +606,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -319,9 +526,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -626,10 +596,7 @@
-         url = "https://elpa.gnu.org/packages/avy-0.5.0.tar";
-         sha256 = "1xfcml38qmrwdd0rkhwrvv2s7dbznwhk3vy9pjd6ljpg22wkb80d";
+@@ -650,12 +617,9 @@
+         url = "https://elpa.gnu.org/devel/avy-0.5.0.0.20230424.65712.tar";
+         sha256 = "1z7d59fif97j12jx9vmk2p91sr01d53gp57gjvqdcdr2lqvdsaz8";
        };
 -      packageRequires = [
 -        cl-lib
@@ -329,9 +536,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/avy.html";
+-        homepage = "https://elpa.gnu.org/packages/avy.html";
++        homepage = "https://elpa.gnu.org/devel/avy.html";
          license = lib.licenses.free;
-@@ -640,7 +607,6 @@
+       };
+     }
+@@ -664,7 +628,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -339,9 +549,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -652,10 +618,7 @@
-         url = "https://elpa.gnu.org/packages/bbdb-3.2.2.4.tar";
-         sha256 = "1ymjydf54z3rbkxk4irvan5s8lc8wdhk01691741vfznx0nsc4a2";
+@@ -676,12 +639,9 @@
+         url = "https://elpa.gnu.org/devel/bbdb-3.2.2.4.0.20231023.5901.tar";
+         sha256 = "16m5irp1y9crv13l2qncafys4fscwq2d28ig8hnx4g5bag9bi7j4";
        };
 -      packageRequires = [
 -        cl-lib
@@ -349,9 +559,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/bbdb.html";
+-        homepage = "https://elpa.gnu.org/packages/bbdb.html";
++        homepage = "https://elpa.gnu.org/devel/bbdb.html";
          license = lib.licenses.free;
-@@ -665,7 +628,6 @@
+       };
+     }
+@@ -689,7 +649,6 @@
    beacon = callPackage (
      {
        elpaBuild,
@@ -359,16 +572,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -677,7 +639,7 @@
-         url = "https://elpa.gnu.org/packages/beacon-1.3.4.tar";
-         sha256 = "1hxb6vyvpppj7yzphknmh8m4a1h89lg6jr98g4d62k0laxazvdza";
+@@ -701,9 +660,9 @@
+         url = "https://elpa.gnu.org/devel/beacon-1.3.4.0.20220729.220057.tar";
+         sha256 = "1dpd3j2aip3zi3ivbszsgrifw43bryx01df868hmrxm1s0vvjhh6";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/beacon.html";
+-        homepage = "https://elpa.gnu.org/packages/beacon.html";
++        homepage = "https://elpa.gnu.org/devel/beacon.html";
          license = lib.licenses.free;
-@@ -687,7 +649,6 @@
+       };
+     }
+@@ -711,21 +670,20 @@
    beframe = callPackage (
      {
        elpaBuild,
@@ -376,16 +592,55 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -699,7 +660,7 @@
-         url = "https://elpa.gnu.org/packages/beframe-1.1.1.tar";
-         sha256 = "0xx2zvgjilivi6nnr2x9bwwcifinj66j6r07wxjawqkrsknyypas";
+     elpaBuild {
+       pname = "beframe";
+       ename = "beframe";
+-      version = "1.1.1.0.20240522.34215";
++      version = "1.1.1.0.20240815.175555";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/beframe-1.1.1.0.20240522.34215.tar";
+-        sha256 = "1ws11ynbcgi37sbh6p3nilq9ca26694qzqvd1h4dk0lb815b66l4";
++        url = "https://elpa.gnu.org/devel/beframe-1.1.1.0.20240815.175555.tar";
++        sha256 = "1rzc4r9dfp0wnjlc1j662avpip1m8s00amv9sdshpbkz142c7paq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/beframe.html";
+-        homepage = "https://elpa.gnu.org/packages/beframe.html";
++        homepage = "https://elpa.gnu.org/devel/beframe.html";
          license = lib.licenses.free;
-@@ -751,7 +712,6 @@
+       };
+     }
+@@ -746,7 +704,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/bicep-ts-mode.html";
++        homepage = "https://elpa.gnu.org/devel/bicep-ts-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -754,7 +712,6 @@
+   bind-key = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -766,9 +723,9 @@
+         url = "https://elpa.gnu.org/devel/bind-key-2.4.1.0.20240321.194020.tar";
+         sha256 = "02v2pc830b9vp0rmdxwcxjj36y5x2p8sy381h3c8hsi61pwyqy93";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/bind-key.html";
++        homepage = "https://elpa.gnu.org/devel/bind-key.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -776,7 +733,6 @@
    blist = callPackage (
      {
        elpaBuild,
@@ -393,17 +648,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        ilist,
        lib,
-@@ -759,15 +719,12 @@
+@@ -784,17 +740,14 @@
      elpaBuild {
        pname = "blist";
        ename = "blist";
--      version = "0.3";
-+      version = "0.4";
+-      version = "0.3.0.20231213.61103";
++      version = "0.4.0.20240807.40202";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/blist-0.3.tar";
--        sha256 = "1p10d9q14px19m3vajqmm71lmnbxxsc7qczgq11vhg485c20y3va";
-+        url = "https://elpa.gnu.org/packages/blist-0.4.tar";
-+        sha256 = "0k1h6rmyphqsgznk53hc1xbbnj2h2n2jknlb8vjxlv01z83s32wy";
+-        url = "https://elpa.gnu.org/devel/blist-0.3.0.20231213.61103.tar";
+-        sha256 = "01pqf794syngh6v4bym3qzg2rh2gp3z9h6hvpw74nadimfg5pz61";
++        url = "https://elpa.gnu.org/devel/blist-0.4.0.20240807.40202.tar";
++        sha256 = "1y1sfyvxca5g2rsh579lly1drr9qs1czb1z692fysir7l48p3y3w";
        };
 -      packageRequires = [
 -        emacs
@@ -411,9 +666,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ ilist ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/blist.html";
+-        homepage = "https://elpa.gnu.org/packages/blist.html";
++        homepage = "https://elpa.gnu.org/devel/blist.html";
          license = lib.licenses.free;
-@@ -778,7 +735,6 @@
+       };
+     }
+@@ -803,7 +756,6 @@
      {
        dash,
        elpaBuild,
@@ -421,9 +679,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -790,10 +746,7 @@
-         url = "https://elpa.gnu.org/packages/bluetooth-0.3.1.tar";
-         sha256 = "1yjqjm6cis6bq18li63hbhc4qzki3486xvdjkzs2gj4chc1yw1x4";
+@@ -815,12 +767,9 @@
+         url = "https://elpa.gnu.org/devel/bluetooth-0.3.1.0.20230119.122638.tar";
+         sha256 = "1s5vfprs06xf400p01qiwxbcy0y05pbgmp731c8z3zyk5ai4s88g";
        };
 -      packageRequires = [
 -        dash
@@ -431,9 +689,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ dash ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/bluetooth.html";
+-        homepage = "https://elpa.gnu.org/packages/bluetooth.html";
++        homepage = "https://elpa.gnu.org/devel/bluetooth.html";
          license = lib.licenses.free;
-@@ -804,7 +757,6 @@
+       };
+     }
+@@ -829,7 +778,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -441,9 +702,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -816,10 +768,7 @@
-         url = "https://elpa.gnu.org/packages/bnf-mode-0.4.5.tar";
-         sha256 = "1x6km8rhhb5bkas3yfmjfpyxlhyxkqnzviw1pqlq88c95j88h3d4";
+@@ -841,12 +789,9 @@
+         url = "https://elpa.gnu.org/devel/bnf-mode-0.4.5.0.20221205.150230.tar";
+         sha256 = "0ljzk39ck12hyshm32vbwjx1a87dw7v9v3wmf01cyc7k2i5d8rip";
        };
 -      packageRequires = [
 -        cl-lib
@@ -451,9 +712,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/bnf-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/bnf-mode.html";
++        homepage = "https://elpa.gnu.org/devel/bnf-mode.html";
          license = lib.licenses.free;
-@@ -829,7 +778,6 @@
+       };
+     }
+@@ -854,7 +799,6 @@
    boxy = callPackage (
      {
        elpaBuild,
@@ -461,16 +725,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -841,7 +789,7 @@
-         url = "https://elpa.gnu.org/packages/boxy-1.1.4.tar";
-         sha256 = "0mwj1qc626f1iaq5iaqm1f4iwyz91hzqhzfk5f53gsqka7yz2fnf";
+@@ -866,9 +810,9 @@
+         url = "https://elpa.gnu.org/devel/boxy-1.1.4.0.20240505.204058.tar";
+         sha256 = "18sgxarymy65vjzb94jjd0npxfd7920xlw49py5lc2y8d508p3rf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/boxy.html";
+-        homepage = "https://elpa.gnu.org/packages/boxy.html";
++        homepage = "https://elpa.gnu.org/devel/boxy.html";
          license = lib.licenses.free;
-@@ -852,7 +800,6 @@
+       };
+     }
+@@ -877,7 +821,6 @@
      {
        boxy,
        elpaBuild,
@@ -478,7 +745,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -867,7 +814,6 @@
+@@ -892,11 +835,10 @@
        };
        packageRequires = [
          boxy
@@ -486,7 +753,12 @@ index 9610c4070262..d9839c4d46e5 100644
          org
        ];
        meta = {
-@@ -879,7 +825,6 @@
+-        homepage = "https://elpa.gnu.org/packages/boxy-headings.html";
++        homepage = "https://elpa.gnu.org/devel/boxy-headings.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -904,7 +846,6 @@
    breadcrumb = callPackage (
      {
        elpaBuild,
@@ -494,9 +766,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        project,
-@@ -892,10 +837,7 @@
-         url = "https://elpa.gnu.org/packages/breadcrumb-1.0.1.tar";
-         sha256 = "1s69a2z183mla4d4b5pcsswbwa3hjvsg1xj7r3hdw6j841b0l9dw";
+@@ -917,12 +858,9 @@
+         url = "https://elpa.gnu.org/devel/breadcrumb-1.0.1.0.20231126.221621.tar";
+         sha256 = "11qx345ggpm78dcvlrnji50b50wh3cv3i0ihxwxsw55n86kv9x0k";
        };
 -      packageRequires = [
 -        emacs
@@ -504,9 +776,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ project ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/breadcrumb.html";
+-        homepage = "https://elpa.gnu.org/packages/breadcrumb.html";
++        homepage = "https://elpa.gnu.org/devel/breadcrumb.html";
          license = lib.licenses.free;
-@@ -932,7 +874,6 @@
+       };
+     }
+@@ -948,7 +886,7 @@
+         nadvice
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/brief.html";
++        homepage = "https://elpa.gnu.org/devel/brief.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -957,7 +895,6 @@
      {
        compat,
        elpaBuild,
@@ -514,9 +798,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -944,10 +885,7 @@
-         url = "https://elpa.gnu.org/packages/buffer-env-0.6.tar";
-         sha256 = "08qaw4y1sszhh97ih13vfrm0r1nn1k410f2wwvffvncxhqgxz5lv";
+@@ -969,12 +906,9 @@
+         url = "https://elpa.gnu.org/devel/buffer-env-0.6.0.20240323.72724.tar";
+         sha256 = "061cbq2pb5wg3jap3l9lbm1axb700aqar9s8vx2zys0hl65klw51";
        };
 -      packageRequires = [
 -        compat
@@ -524,9 +808,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/buffer-env.html";
+-        homepage = "https://elpa.gnu.org/packages/buffer-env.html";
++        homepage = "https://elpa.gnu.org/devel/buffer-env.html";
          license = lib.licenses.free;
-@@ -958,7 +896,6 @@
+       };
+     }
+@@ -983,7 +917,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -534,9 +821,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -970,10 +907,7 @@
-         url = "https://elpa.gnu.org/packages/buffer-expose-0.4.3.tar";
-         sha256 = "1ymjjjrbknp3hdfwd8zyzfrsn5n267245ffmplm7yk2s34kgxr0n";
+@@ -995,12 +928,9 @@
+         url = "https://elpa.gnu.org/devel/buffer-expose-0.4.3.0.20190429.135558.tar";
+         sha256 = "0f3a064i4a1ylb1ibqmz302h24kymir3zj1d225b7v6r89nam216";
        };
 -      packageRequires = [
 -        cl-lib
@@ -544,9 +831,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/buffer-expose.html";
+-        homepage = "https://elpa.gnu.org/packages/buffer-expose.html";
++        homepage = "https://elpa.gnu.org/devel/buffer-expose.html";
          license = lib.licenses.free;
-@@ -983,7 +917,6 @@
+       };
+     }
+@@ -1008,7 +938,6 @@
    bufferlo = callPackage (
      {
        elpaBuild,
@@ -554,16 +844,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -995,7 +928,7 @@
-         url = "https://elpa.gnu.org/packages/bufferlo-0.8.tar";
-         sha256 = "0ypd611xmjsir24nv8gr19pq7f1n0gbgq9yzvfy3m6k97gpw2jzq";
+@@ -1020,9 +949,9 @@
+         url = "https://elpa.gnu.org/devel/bufferlo-0.8.0.20240621.221659.tar";
+         sha256 = "14nmd2c3d6vdbr5jj8mdyg0r1i4gvhjxq6y37xy3mj4lf96v1yjp";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/bufferlo.html";
+-        homepage = "https://elpa.gnu.org/packages/bufferlo.html";
++        homepage = "https://elpa.gnu.org/devel/bufferlo.html";
          license = lib.licenses.free;
-@@ -1031,7 +964,6 @@
+       };
+     }
+@@ -1048,7 +977,7 @@
+         seq
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/bug-hunter.html";
++        homepage = "https://elpa.gnu.org/devel/bug-hunter.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1056,7 +985,6 @@
    buildbot = callPackage (
      {
        elpaBuild,
@@ -571,16 +873,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1043,7 +975,7 @@
-         url = "https://elpa.gnu.org/packages/buildbot-0.0.1.tar";
-         sha256 = "056jakpyslizsp8sik5f7m90dpcga8y38hb5rh1yfa7k1xwcrrk2";
+@@ -1068,9 +996,9 @@
+         url = "https://elpa.gnu.org/devel/buildbot-0.0.1.0.20230726.134747.tar";
+         sha256 = "1z27pfx3h1fad9wiazrkqgfdc1h06g2rlb3cq1zk83hilg64nnjd";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/buildbot.html";
+-        homepage = "https://elpa.gnu.org/packages/buildbot.html";
++        homepage = "https://elpa.gnu.org/devel/buildbot.html";
          license = lib.licenses.free;
-@@ -1054,7 +986,6 @@
+       };
+     }
+@@ -1079,7 +1007,6 @@
      {
        compat,
        elpaBuild,
@@ -588,9 +893,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1066,10 +997,7 @@
-         url = "https://elpa.gnu.org/packages/calibre-1.4.1.tar";
-         sha256 = "1ak05y3cmmwpg8bijkwl97kvfxhxh9xxc74askyafc50n0jvaq87";
+@@ -1091,12 +1018,9 @@
+         url = "https://elpa.gnu.org/devel/calibre-1.4.1.0.20240208.85735.tar";
+         sha256 = "1rbmck8bc28c2rf321606w748nqc5klly6yrm3r8zyviggwd1v2c";
        };
 -      packageRequires = [
 -        compat
@@ -598,9 +903,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/calibre.html";
+-        homepage = "https://elpa.gnu.org/packages/calibre.html";
++        homepage = "https://elpa.gnu.org/devel/calibre.html";
          license = lib.licenses.free;
-@@ -1080,22 +1008,18 @@
+       };
+     }
+@@ -1105,24 +1029,20 @@
      {
        compat,
        elpaBuild,
@@ -611,13 +919,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "cape";
        ename = "cape";
--      version = "1.5";
-+      version = "1.6";
+-      version = "1.5.0.20240710.192144";
++      version = "1.6.0.20240818.141447";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/cape-1.5.tar";
--        sha256 = "1kg5a2x23gmdcv8kwzmz8qjfr05r9rfzwb7cj38ambpqpppxl7ij";
-+        url = "https://elpa.gnu.org/packages/cape-1.6.tar";
-+        sha256 = "1pqkdajl7nd510hxq4lph5cqj3j84mi01nl0ka2k4j8wrvb9zagn";
+-        url = "https://elpa.gnu.org/devel/cape-1.5.0.20240710.192144.tar";
+-        sha256 = "0kg9qv8qkcs2v3x1dkyg3j1zxqql000bhbdh7awfk42dfq181lcj";
++        url = "https://elpa.gnu.org/devel/cape-1.6.0.20240818.141447.tar";
++        sha256 = "0gs6xqmv3qv6b1d373n42g6qhb5v4g5x0g6ra2z58bjggz1qz30h";
        };
 -      packageRequires = [
 -        compat
@@ -625,9 +933,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/cape.html";
+-        homepage = "https://elpa.gnu.org/packages/cape.html";
++        homepage = "https://elpa.gnu.org/devel/cape.html";
          license = lib.licenses.free;
-@@ -1105,7 +1029,6 @@
+       };
+     }
+@@ -1130,7 +1050,6 @@
    capf-autosuggest = callPackage (
      {
        elpaBuild,
@@ -635,16 +946,64 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1117,7 +1040,7 @@
-         url = "https://elpa.gnu.org/packages/capf-autosuggest-0.3.tar";
-         sha256 = "18cwiv227m8y1xqvsnjrzgd6f6kvvih742h8y38pphljssl109fk";
+@@ -1142,9 +1061,9 @@
+         url = "https://elpa.gnu.org/devel/capf-autosuggest-0.3.0.20211123.104430.tar";
+         sha256 = "0f16csl2ky8kys3wcv41zqh1l9976gc009pjy21kp6ck0pm0m3kg";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/capf-autosuggest.html";
+-        homepage = "https://elpa.gnu.org/packages/capf-autosuggest.html";
++        homepage = "https://elpa.gnu.org/devel/capf-autosuggest.html";
          license = lib.licenses.free;
-@@ -1233,7 +1156,6 @@
+       };
+     }
+@@ -1165,7 +1084,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/caps-lock.html";
++        homepage = "https://elpa.gnu.org/devel/caps-lock.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1186,7 +1105,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/captain.html";
++        homepage = "https://elpa.gnu.org/devel/captain.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1208,7 +1127,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/chess.html";
++        homepage = "https://elpa.gnu.org/devel/chess.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1229,7 +1148,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/cl-generic.html";
++        homepage = "https://elpa.gnu.org/devel/cl-generic.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1250,7 +1169,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/cl-lib.html";
++        homepage = "https://elpa.gnu.org/devel/cl-lib.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1258,7 +1177,6 @@
    clipboard-collector = callPackage (
      {
        elpaBuild,
@@ -652,16 +1011,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1245,7 +1167,7 @@
-         url = "https://elpa.gnu.org/packages/clipboard-collector-0.3.tar";
-         sha256 = "0v70f9pljq3jar3d1vpaj48nhrg90jzsvqcbzgv54989w8rvvcd6";
+@@ -1270,9 +1188,9 @@
+         url = "https://elpa.gnu.org/devel/clipboard-collector-0.3.0.20190215.154741.tar";
+         sha256 = "03y1wivagbsl4f2qgmxcy43pbpvpxhd1d57ihpdvsl2illb6bwlq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/clipboard-collector.html";
+-        homepage = "https://elpa.gnu.org/packages/clipboard-collector.html";
++        homepage = "https://elpa.gnu.org/devel/clipboard-collector.html";
          license = lib.licenses.free;
-@@ -1277,7 +1199,6 @@
+       };
+     }
+@@ -1294,7 +1212,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/cobol-mode.html";
++        homepage = "https://elpa.gnu.org/devel/cobol-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1302,21 +1220,20 @@
    code-cells = callPackage (
      {
        elpaBuild,
@@ -669,16 +1040,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1289,7 +1210,7 @@
-         url = "https://elpa.gnu.org/packages/code-cells-0.4.tar";
-         sha256 = "0kxpnydxlj8pqh54c4c80jlyc6jcplf89bkh3jmm509fmyr7sf20";
+     elpaBuild {
+       pname = "code-cells";
+       ename = "code-cells";
+-      version = "0.4.0.20231119.213845";
++      version = "0.4.0.20240809.93222";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/code-cells-0.4.0.20231119.213845.tar";
+-        sha256 = "1i66d234fb9g4aqnpzjz9dn6hs37bq5l1vrk076hib1rb1vm36ir";
++        url = "https://elpa.gnu.org/devel/code-cells-0.4.0.20240809.93222.tar";
++        sha256 = "19mibw99y13fmbngbg1x1zv02j50pcbrifl62slrx4aj3v796839";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/code-cells.html";
+-        homepage = "https://elpa.gnu.org/packages/code-cells.html";
++        homepage = "https://elpa.gnu.org/devel/code-cells.html";
          license = lib.licenses.free;
-@@ -1300,7 +1221,6 @@
+       };
+     }
+@@ -1325,7 +1242,6 @@
      {
        compat,
        elpaBuild,
@@ -686,9 +1067,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1312,10 +1232,7 @@
-         url = "https://elpa.gnu.org/packages/colorful-mode-1.0.4.tar";
-         sha256 = "0vy1rqv9aknns81v97j6dwr621hbs0489p7bhpg7k7qva39i97vs";
+@@ -1337,12 +1253,9 @@
+         url = "https://elpa.gnu.org/devel/colorful-mode-1.0.4.0.20240712.155246.tar";
+         sha256 = "1n2b5av3k8kwx6f5x0ziq7virv7n2d9npw11s934qzq3qfk2m8i3";
        };
 -      packageRequires = [
 -        compat
@@ -696,9 +1077,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/colorful-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/colorful-mode.html";
++        homepage = "https://elpa.gnu.org/devel/colorful-mode.html";
          license = lib.licenses.free;
-@@ -1325,7 +1242,6 @@
+       };
+     }
+@@ -1350,21 +1263,20 @@
    comint-mime = callPackage (
      {
        elpaBuild,
@@ -706,16 +1090,35 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1337,7 +1253,7 @@
-         url = "https://elpa.gnu.org/packages/comint-mime-0.4.tar";
-         sha256 = "13vi973p0ahpvssv5m1pb63f2wkca0lz0nw3nsj6p4s3jzp46npa";
+     elpaBuild {
+       pname = "comint-mime";
+       ename = "comint-mime";
+-      version = "0.4.0.20240426.193136";
++      version = "0.4.0.20240810.184048";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/comint-mime-0.4.0.20240426.193136.tar";
+-        sha256 = "1znk6anr6yxb9jfh3z7702msl011k54z37vbixbdk2bvd7hihcx3";
++        url = "https://elpa.gnu.org/devel/comint-mime-0.4.0.20240810.184048.tar";
++        sha256 = "0gaz8f730d6z8y1f8yckklgimm85c7qm96ascdj8yw0mh483xcg6";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/comint-mime.html";
+-        homepage = "https://elpa.gnu.org/packages/comint-mime.html";
++        homepage = "https://elpa.gnu.org/devel/comint-mime.html";
          license = lib.licenses.free;
-@@ -1368,7 +1284,6 @@
+       };
+     }
+@@ -1385,7 +1297,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/compact-docstrings.html";
++        homepage = "https://elpa.gnu.org/devel/compact-docstrings.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1393,21 +1305,20 @@
    company = callPackage (
      {
        elpaBuild,
@@ -723,16 +1126,44 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1380,7 +1295,7 @@
-         url = "https://elpa.gnu.org/packages/company-0.10.2.tar";
-         sha256 = "1708cqrcw26y8z7inm4nzbn2y8gkan5nv5bjzc4ry8zhqz94sxkz";
+     elpaBuild {
+       pname = "company";
+       ename = "company";
+-      version = "0.10.2.0.20240713.30311";
++      version = "0.10.2.0.20240729.84605";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/company-0.10.2.0.20240713.30311.tar";
+-        sha256 = "166sgcwvwysvnlwm91bz2c4k85y846qflpg80ywyhnjklskldjh9";
++        url = "https://elpa.gnu.org/devel/company-0.10.2.0.20240729.84605.tar";
++        sha256 = "09r7jjz0hqks08syxg889d1qbwwla6kwp29n5h660np4ymx38gbq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/company.html";
+-        homepage = "https://elpa.gnu.org/packages/company.html";
++        homepage = "https://elpa.gnu.org/devel/company.html";
          license = lib.licenses.free;
-@@ -1443,7 +1358,6 @@
+       };
+     }
+@@ -1433,7 +1344,7 @@
+         ebdb
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/company-ebdb.html";
++        homepage = "https://elpa.gnu.org/devel/company-ebdb.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1459,7 +1370,7 @@
+         math-symbol-lists
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/company-math.html";
++        homepage = "https://elpa.gnu.org/devel/company-math.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1468,7 +1379,6 @@
      {
        company,
        elpaBuild,
@@ -740,9 +1171,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1455,10 +1369,7 @@
-         url = "https://elpa.gnu.org/packages/company-statistics-0.2.3.tar";
-         sha256 = "1gfwhgv7q9d3xjgaim25diyd6jfl9w3j07qrssphcrdxv0q24d14";
+@@ -1480,12 +1390,9 @@
+         url = "https://elpa.gnu.org/devel/company-statistics-0.2.3.0.20170210.193350.tar";
+         sha256 = "0fwvaadfr5jlx3021kfjbij9692c2v3l600v2rwqijc563phdfg3";
        };
 -      packageRequires = [
 -        company
@@ -750,9 +1181,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ company ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/company-statistics.html";
+-        homepage = "https://elpa.gnu.org/packages/company-statistics.html";
++        homepage = "https://elpa.gnu.org/devel/company-statistics.html";
          license = lib.licenses.free;
-@@ -1468,7 +1379,6 @@
+       };
+     }
+@@ -1493,7 +1400,6 @@
    compat = callPackage (
      {
        elpaBuild,
@@ -760,9 +1194,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -1481,10 +1391,7 @@
-         url = "https://elpa.gnu.org/packages/compat-30.0.0.0.tar";
-         sha256 = "0z7049xkdyx22ywq821d19lp73ywaz6brxj461h0h2a73y7999cl";
+@@ -1501,17 +1407,14 @@
+     elpaBuild {
+       pname = "compat";
+       ename = "compat";
+-      version = "30.0.0.0.0.20240708.182228";
++      version = "30.0.0.0.0.20240803.181300";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/compat-30.0.0.0.0.20240708.182228.tar";
+-        sha256 = "0qgr35606hqz5x6161lwq8zv15z08pm1xbfv32qgzpszmyj8855d";
++        url = "https://elpa.gnu.org/devel/compat-30.0.0.0.0.20240803.181300.tar";
++        sha256 = "15an93nh3l0njb9vl1bmg59r8z7mcp3zpjp27vwg0rmvldqg72r3";
        };
 -      packageRequires = [
 -        emacs
@@ -770,9 +1212,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ seq ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/compat.html";
+-        homepage = "https://elpa.gnu.org/packages/compat.html";
++        homepage = "https://elpa.gnu.org/devel/compat.html";
          license = lib.licenses.free;
-@@ -1495,22 +1402,18 @@
+       };
+     }
+@@ -1520,24 +1423,20 @@
      {
        compat,
        elpaBuild,
@@ -783,13 +1228,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "consult";
        ename = "consult";
--      version = "1.7";
-+      version = "1.8";
+-      version = "1.7.0.20240710.202854";
++      version = "1.8.0.20240818.112757";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/consult-1.7.tar";
--        sha256 = "02ji5yxa92jj7chs6al5amjdag1waz2sngbbk45mgg9nv81b4d3c";
-+        url = "https://elpa.gnu.org/packages/consult-1.8.tar";
-+        sha256 = "0k3k1jmwdw4w8rr5z2030ba37mcia2zghh6p4c36ck51hwvfkb8w";
+-        url = "https://elpa.gnu.org/devel/consult-1.7.0.20240710.202854.tar";
+-        sha256 = "0l4w88530qh65m5wkh8i5z2sv3zfm1jylr3885s550ix0dq45503";
++        url = "https://elpa.gnu.org/devel/consult-1.8.0.20240818.112757.tar";
++        sha256 = "1f5likm0mv41by193dc714lvcjz9604k31pswr2nnfknia164x5k";
        };
 -      packageRequires = [
 -        compat
@@ -797,9 +1242,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/consult.html";
+-        homepage = "https://elpa.gnu.org/packages/consult.html";
++        homepage = "https://elpa.gnu.org/devel/consult.html";
          license = lib.licenses.free;
-@@ -1522,7 +1425,6 @@
+       };
+     }
+@@ -1547,7 +1446,6 @@
        consult,
        denote,
        elpaBuild,
@@ -807,15 +1255,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1537,7 +1439,6 @@
+@@ -1562,10 +1460,9 @@
        packageRequires = [
          consult
          denote
 -        emacs
        ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/consult-denote.html";
-@@ -1548,7 +1449,6 @@
+-        homepage = "https://elpa.gnu.org/packages/consult-denote.html";
++        homepage = "https://elpa.gnu.org/devel/consult-denote.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1573,7 +1470,6 @@
    consult-hoogle = callPackage (
      {
        elpaBuild,
@@ -823,9 +1275,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        haskell-mode,
        lib,
-@@ -1561,10 +1461,7 @@
-         url = "https://elpa.gnu.org/packages/consult-hoogle-0.2.1.tar";
-         sha256 = "15am29sn0qx6yn8xcmdafzh1ijph10yd65cphcax02yx782hv6pr";
+@@ -1586,12 +1482,9 @@
+         url = "https://elpa.gnu.org/devel/consult-hoogle-0.2.1.0.20240427.131842.tar";
+         sha256 = "05rx4kw9w51cbgx8nm1jbi2yv7p70w1yv9np8gmpj7z65gbw7v0m";
        };
 -      packageRequires = [
 -        emacs
@@ -833,9 +1285,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ haskell-mode ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/consult-hoogle.html";
+-        homepage = "https://elpa.gnu.org/packages/consult-hoogle.html";
++        homepage = "https://elpa.gnu.org/devel/consult-hoogle.html";
          license = lib.licenses.free;
-@@ -1575,7 +1472,6 @@
+       };
+     }
+@@ -1600,7 +1493,6 @@
      {
        consult,
        elpaBuild,
@@ -843,9 +1298,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1587,10 +1483,7 @@
-         url = "https://elpa.gnu.org/packages/consult-recoll-0.8.1.tar";
-         sha256 = "1zdmkq9cjb6kb0hf3ngm07r3mhrjal27x34i1bm7ri3089wbsp8v";
+@@ -1612,12 +1504,9 @@
+         url = "https://elpa.gnu.org/devel/consult-recoll-0.8.1.0.20231211.122134.tar";
+         sha256 = "1hpgcqbnvqcd6vzhxqi4axihjyp764hvbggk1skviys2apywk4s1";
        };
 -      packageRequires = [
 -        consult
@@ -853,9 +1308,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ consult ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/consult-recoll.html";
+-        homepage = "https://elpa.gnu.org/packages/consult-recoll.html";
++        homepage = "https://elpa.gnu.org/devel/consult-recoll.html";
          license = lib.licenses.free;
-@@ -1600,7 +1493,6 @@
+       };
+     }
+@@ -1625,7 +1514,6 @@
    context-coloring = callPackage (
      {
        elpaBuild,
@@ -863,16 +1321,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1612,7 +1504,7 @@
-         url = "https://elpa.gnu.org/packages/context-coloring-8.1.0.tar";
-         sha256 = "0mqdl34g493pps85ckin5i3iz8kwlqkcwjvsf2sj4nldjvvfk1ng";
+@@ -1637,9 +1525,9 @@
+         url = "https://elpa.gnu.org/devel/context-coloring-8.1.0.0.20240331.133753.tar";
+         sha256 = "1m8c7vccdb868n777rqi8mhjwfbm25q7hbx7x6y145mxmnqr1vgn";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/context-coloring.html";
+-        homepage = "https://elpa.gnu.org/packages/context-coloring.html";
++        homepage = "https://elpa.gnu.org/devel/context-coloring.html";
          license = lib.licenses.free;
-@@ -1623,22 +1515,18 @@
+       };
+     }
+@@ -1648,24 +1536,20 @@
      {
        compat,
        elpaBuild,
@@ -883,13 +1344,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "corfu";
        ename = "corfu";
--      version = "1.4";
-+      version = "1.5";
+-      version = "1.4.0.20240711.184800";
++      version = "1.5.0.20240818.102943";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/corfu-1.4.tar";
--        sha256 = "0jsxrs08zwbwb1mzn8a2ja3wr2w34cx8ca09l4fz05labv7p7i85";
-+        url = "https://elpa.gnu.org/packages/corfu-1.5.tar";
-+        sha256 = "0m80slhpr9xd57b3nvrqgfxm44851v9gfcy8ky3d3v2g5i2mrm6x";
+-        url = "https://elpa.gnu.org/devel/corfu-1.4.0.20240711.184800.tar";
+-        sha256 = "0fvpsblz8750vlnv4mbwh0zz90xn35svbii2hyz2ngzb0yjrygch";
++        url = "https://elpa.gnu.org/devel/corfu-1.5.0.20240818.102943.tar";
++        sha256 = "0arfkrnls7gj6z1k764p6vgfmb915fa61hwbflfgsnhms3x0vpmv";
        };
 -      packageRequires = [
 -        compat
@@ -897,9 +1358,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/corfu.html";
+-        homepage = "https://elpa.gnu.org/packages/corfu.html";
++        homepage = "https://elpa.gnu.org/devel/corfu.html";
          license = lib.licenses.free;
-@@ -1649,7 +1537,6 @@
+       };
+     }
+@@ -1674,7 +1558,6 @@
      {
        compat,
        elpaBuild,
@@ -907,9 +1371,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1661,10 +1548,7 @@
-         url = "https://elpa.gnu.org/packages/coterm-1.6.tar";
-         sha256 = "0kgsg99dggirz6asyppwx1ydc0jh62xd1bfhnm2hyby5qkqz1yvk";
+@@ -1686,12 +1569,9 @@
+         url = "https://elpa.gnu.org/devel/coterm-1.6.0.20221015.160420.tar";
+         sha256 = "1633q3vrqhjfv4ipirirgkpmal5j1rfh6jxkq3sm3qwlg8lgak4s";
        };
 -      packageRequires = [
 -        compat
@@ -917,9 +1381,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/coterm.html";
+-        homepage = "https://elpa.gnu.org/packages/coterm.html";
++        homepage = "https://elpa.gnu.org/devel/coterm.html";
          license = lib.licenses.free;
-@@ -1674,7 +1558,6 @@
+       };
+     }
+@@ -1699,7 +1579,6 @@
    counsel = callPackage (
      {
        elpaBuild,
@@ -927,15 +1394,68 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        ivy,
        lib,
-@@ -1689,7 +1572,6 @@
-         sha256 = "10jajfl2vhqj2awy991kqrf1hcsj8nkvn760cbxjsm2lhzvqqhj3";
+@@ -1714,12 +1593,11 @@
+         sha256 = "1xpvkyljahcjf84f4b40ivax1i06vyyyhlj3v7x0g90qjl6ba2cr";
        };
        packageRequires = [
 -        emacs
          ivy
          swiper
        ];
-@@ -1786,7 +1668,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/counsel.html";
++        homepage = "https://elpa.gnu.org/devel/counsel.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1727,7 +1605,6 @@
+   cpio-mode = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -1739,9 +1616,9 @@
+         url = "https://elpa.gnu.org/devel/cpio-mode-0.17.0.20211211.193556.tar";
+         sha256 = "0z9dkdz1s1b7gfd0fgfxjdvbjlwwqwa6q4jjf8kkvvkgwwvqv3yq";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/cpio-mode.html";
++        homepage = "https://elpa.gnu.org/devel/cpio-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1762,7 +1639,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/cpupower.html";
++        homepage = "https://elpa.gnu.org/devel/cpupower.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1783,7 +1660,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/crdt.html";
++        homepage = "https://elpa.gnu.org/devel/crdt.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1804,7 +1681,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/crisp.html";
++        homepage = "https://elpa.gnu.org/devel/crisp.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1812,7 +1689,6 @@
    csharp-mode = callPackage (
      {
        elpaBuild,
@@ -943,16 +1463,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1798,7 +1679,7 @@
-         url = "https://elpa.gnu.org/packages/csharp-mode-2.0.0.tar";
-         sha256 = "1jjxq5vkqq2v8rkcm2ygggpg355aqmrl2hdhh1xma3jlnj5carnf";
+@@ -1824,9 +1700,9 @@
+         url = "https://elpa.gnu.org/devel/csharp-mode-2.0.0.0.20221205.181941.tar";
+         sha256 = "1cmc6b7pwjalzipc2clis2si7d03r0glpgxj7qpvfdp26y1cjabv";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/csharp-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/csharp-mode.html";
++        homepage = "https://elpa.gnu.org/devel/csharp-mode.html";
          license = lib.licenses.free;
-@@ -1809,32 +1690,48 @@
+       };
+     }
+@@ -1835,24 +1711,41 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -963,13 +1486,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "csv-mode";
        ename = "csv-mode";
--      version = "1.25";
-+      version = "1.27";
+-      version = "1.25.0.20240529.65338";
++      version = "1.27.0.20240816.74202";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/csv-mode-1.25.tar";
--        sha256 = "15yhhn742fqq7699i6jsimg3gpifrhhybiav1qwwzq4prmk9g984";
-+        url = "https://elpa.gnu.org/packages/csv-mode-1.27.tar";
-+        sha256 = "0jxf4id5c9696nh666x0xbzqx3vskyv810km61y9nkg7sp4ln2qf";
+-        url = "https://elpa.gnu.org/devel/csv-mode-1.25.0.20240529.65338.tar";
+-        sha256 = "0rr4gz38y1gyzg8mwyl62macjq31rs6fvx3pngamyq1y3ghpivsb";
++        url = "https://elpa.gnu.org/devel/csv-mode-1.27.0.20240816.74202.tar";
++        sha256 = "1j6iqjp9k14i3d9n9dnk3m4wpixkflq8dlr6mapbgvd2kksmgigp";
        };
 -      packageRequires = [
 -        cl-lib
@@ -977,11 +1500,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/csv-mode.html";
-         license = lib.licenses.free;
-       };
-     }
-   ) { };
+-        homepage = "https://elpa.gnu.org/packages/csv-mode.html";
++        homepage = "https://elpa.gnu.org/devel/csv-mode.html";
++        license = lib.licenses.free;
++      };
++    }
++  ) { };
 +  cursor-undo = callPackage (
 +    {
 +      elpaBuild,
@@ -991,18 +1515,18 @@ index 9610c4070262..d9839c4d46e5 100644
 +    elpaBuild {
 +      pname = "cursor-undo";
 +      ename = "cursor-undo";
-+      version = "1.1.5";
++      version = "1.1.5.0.20240818.152228";
 +      src = fetchurl {
-+        url = "https://elpa.gnu.org/packages/cursor-undo-1.1.5.tar";
-+        sha256 = "1zbn4wfirnwjhy4q0lz8s0zffp84v6zs1x6wjxlcr0la7xn2sx4v";
++        url = "https://elpa.gnu.org/devel/cursor-undo-1.1.5.0.20240818.152228.tar";
++        sha256 = "0hz6na9izpzbf50sq0bsy0q265g66ic67kc9zzhw0hqsfpym6b7f";
 +      };
 +      packageRequires = [ ];
 +      meta = {
-+        homepage = "https://elpa.gnu.org/packages/cursor-undo.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
++        homepage = "https://elpa.gnu.org/devel/cursor-undo.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1860,7 +1753,6 @@
    cursory = callPackage (
      {
        elpaBuild,
@@ -1010,16 +1534,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1846,7 +1743,7 @@
-         url = "https://elpa.gnu.org/packages/cursory-1.0.1.tar";
-         sha256 = "09ddn7rlmznq833nsm6s6zhzrq94lrbmm1vln43hax9yf784pqbr";
+@@ -1872,9 +1764,9 @@
+         url = "https://elpa.gnu.org/devel/cursory-1.0.1.0.20240425.35714.tar";
+         sha256 = "0bm381nbrnh4j0pq1a53whsbs0mjvznr9mp0ymhxw8w935cvbl72";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/cursory.html";
+-        homepage = "https://elpa.gnu.org/packages/cursory.html";
++        homepage = "https://elpa.gnu.org/devel/cursory.html";
          license = lib.licenses.free;
-@@ -1877,7 +1774,6 @@
+       };
+     }
+@@ -1895,7 +1787,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/cycle-quotes.html";
++        homepage = "https://elpa.gnu.org/devel/cycle-quotes.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1903,7 +1795,6 @@
    dape = callPackage (
      {
        elpaBuild,
@@ -1027,17 +1563,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        jsonrpc,
        lib,
-@@ -1885,15 +1781,12 @@
+@@ -1911,17 +1802,14 @@
      elpaBuild {
        pname = "dape";
        ename = "dape";
--      version = "0.13.0";
-+      version = "0.14.0";
+-      version = "0.13.0.0.20240711.211516";
++      version = "0.14.0.0.20240818.195258";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/dape-0.13.0.tar";
--        sha256 = "1zzghp73yh1vl9vf3njkqyhh6vmmx6klnd9z37p62467bd19wr8a";
-+        url = "https://elpa.gnu.org/packages/dape-0.14.0.tar";
-+        sha256 = "1aakk2v3nw1pl4ai9bb4h748z6bkfkilw283ndfah7jz61j90van";
+-        url = "https://elpa.gnu.org/devel/dape-0.13.0.0.20240711.211516.tar";
+-        sha256 = "13wzg3z8pfd0gydld2np2bih7bpmpvm98m6z5cwmc2bfh20p8xpa";
++        url = "https://elpa.gnu.org/devel/dape-0.14.0.0.20240818.195258.tar";
++        sha256 = "0bl8a05vrf7z7pc5gj947cir7cg3rzzljn2ck11l5801w5zq5yr5";
        };
 -      packageRequires = [
 -        emacs
@@ -1045,9 +1581,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ jsonrpc ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/dape.html";
+-        homepage = "https://elpa.gnu.org/packages/dape.html";
++        homepage = "https://elpa.gnu.org/devel/dape.html";
          license = lib.licenses.free;
-@@ -1925,7 +1818,6 @@
+       };
+     }
+@@ -1943,7 +1831,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/darkroom.html";
++        homepage = "https://elpa.gnu.org/devel/darkroom.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1951,7 +1839,6 @@
    dash = callPackage (
      {
        elpaBuild,
@@ -1055,16 +1603,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -1937,7 +1829,7 @@
-         url = "https://elpa.gnu.org/packages/dash-2.19.1.tar";
-         sha256 = "1c7yibfikkwlip8zh4kiamh3kljil3hyl250g8fkxpdyhljjdk6m";
+@@ -1963,9 +1850,9 @@
+         url = "https://elpa.gnu.org/devel/dash-2.19.1.0.20240510.132708.tar";
+         sha256 = "1m16w781gzsjim087jj8n42kn1lrvkplsigbsx0l7fd6hqagyl2k";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/dash.html";
+-        homepage = "https://elpa.gnu.org/packages/dash.html";
++        homepage = "https://elpa.gnu.org/devel/dash.html";
          license = lib.licenses.free;
-@@ -1969,7 +1861,6 @@
+       };
+     }
+@@ -1987,7 +1874,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/dbus-codegen.html";
++        homepage = "https://elpa.gnu.org/devel/dbus-codegen.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -1995,7 +1882,6 @@
    debbugs = callPackage (
      {
        elpaBuild,
@@ -1072,9 +1632,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        soap-client,
-@@ -1982,10 +1873,7 @@
-         url = "https://elpa.gnu.org/packages/debbugs-0.40.tar";
-         sha256 = "1agms2il38lgz02g4fswil9x5j1xwpl8kvhbd48jcx57nq18a7bl";
+@@ -2003,17 +1889,14 @@
+     elpaBuild {
+       pname = "debbugs";
+       ename = "debbugs";
+-      version = "0.40.0.20240318.175047";
++      version = "0.40.0.20240812.95045";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/debbugs-0.40.0.20240318.175047.tar";
+-        sha256 = "02kb6klsixyxn4a65mgr9m8n1cx68n7zqyym8m14381k0mi8pq0h";
++        url = "https://elpa.gnu.org/devel/debbugs-0.40.0.20240812.95045.tar";
++        sha256 = "0lylhjg1a6iwb7w08xnblv9890c3din8w7hgja8bf4qq8j6w8xwq";
        };
 -      packageRequires = [
 -        emacs
@@ -1082,9 +1650,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ soap-client ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/debbugs.html";
+-        homepage = "https://elpa.gnu.org/packages/debbugs.html";
++        homepage = "https://elpa.gnu.org/devel/debbugs.html";
          license = lib.licenses.free;
-@@ -2021,19 +1909,18 @@
+       };
+     }
+@@ -2039,7 +1922,7 @@
+         nadvice
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/delight.html";
++        homepage = "https://elpa.gnu.org/devel/delight.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2047,21 +1930,20 @@
    denote = callPackage (
      {
        elpaBuild,
@@ -1095,20 +1675,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "denote";
        ename = "denote";
--      version = "3.0.6";
-+      version = "3.0.8";
+-      version = "3.0.6.0.20240712.154245";
++      version = "3.0.8.0.20240804.85702";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/denote-3.0.6.tar";
--        sha256 = "1wq44r4j624hiwpyzkrrbk998321wzj7x45y9rwy4gpi8f6xi1nv";
-+        url = "https://elpa.gnu.org/packages/denote-3.0.8.tar";
-+        sha256 = "0hqv0lbjjs3df2vjwx3mnyj98kl3shh9aahl2y9mnmfq4fingdi8";
+-        url = "https://elpa.gnu.org/devel/denote-3.0.6.0.20240712.154245.tar";
+-        sha256 = "134s5mgkrsi65skvhqic89ch9806ln6s9glhh8dz552yb46pwbdd";
++        url = "https://elpa.gnu.org/devel/denote-3.0.8.0.20240804.85702.tar";
++        sha256 = "01kvkcdl60xdfrdxj02llbdxnp5dbkkmyabw9188hd58kvvxkwdn";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/denote.html";
+-        homepage = "https://elpa.gnu.org/packages/denote.html";
++        homepage = "https://elpa.gnu.org/devel/denote.html";
          license = lib.licenses.free;
-@@ -2044,22 +1931,18 @@
+       };
+     }
+@@ -2070,24 +1952,20 @@
      {
        denote,
        elpaBuild,
@@ -1119,13 +1702,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "denote-menu";
        ename = "denote-menu";
--      version = "1.2.0";
-+      version = "1.3.0";
+-      version = "1.2.0.0.20240712.110155";
++      version = "1.3.0.0.20240813.204446";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/denote-menu-1.2.0.tar";
--        sha256 = "042avabc97wgkz85x40dq7rmv4h9n5kmq935lrg9s20klbs9axs1";
-+        url = "https://elpa.gnu.org/packages/denote-menu-1.3.0.tar";
-+        sha256 = "0flkb3f1zpp3sbjx6h7qb6fnjgg44s53zkv3q3fj6cl7c0f11n02";
+-        url = "https://elpa.gnu.org/devel/denote-menu-1.2.0.0.20240712.110155.tar";
+-        sha256 = "182dbr5hay13nca52qyymmrsmfcwd62ncayjh76ii0jn3khbcqzf";
++        url = "https://elpa.gnu.org/devel/denote-menu-1.3.0.0.20240813.204446.tar";
++        sha256 = "0ifs4f1x9cgz324cj57f86qifwx0pnzvq12ma0b55s3din0xsvcc";
        };
 -      packageRequires = [
 -        denote
@@ -1133,9 +1716,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ denote ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/denote-menu.html";
+-        homepage = "https://elpa.gnu.org/packages/denote-menu.html";
++        homepage = "https://elpa.gnu.org/devel/denote-menu.html";
          license = lib.licenses.free;
-@@ -2069,7 +1952,6 @@
+       };
+     }
+@@ -2095,7 +1973,6 @@
    detached = callPackage (
      {
        elpaBuild,
@@ -1143,16 +1729,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2081,7 +1963,7 @@
-         url = "https://elpa.gnu.org/packages/detached-0.10.1.tar";
-         sha256 = "0w6xgidi0g1pc13xfm8hcgmc7i2h5brj443cykwgvr5wkqnpmp9m";
+@@ -2107,9 +1984,9 @@
+         url = "https://elpa.gnu.org/devel/detached-0.10.1.0.20221129.143049.tar";
+         sha256 = "0fidhqf1m599v939hv3xsqbkckgk2fm550i7lkh0p961a3v542i8";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/detached.html";
+-        homepage = "https://elpa.gnu.org/packages/detached.html";
++        homepage = "https://elpa.gnu.org/devel/detached.html";
          license = lib.licenses.free;
-@@ -2091,7 +1973,6 @@
+       };
+     }
+@@ -2117,7 +1994,6 @@
    devdocs = callPackage (
      {
        elpaBuild,
@@ -1160,16 +1749,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2103,7 +1984,7 @@
-         url = "https://elpa.gnu.org/packages/devdocs-0.6.1.tar";
-         sha256 = "04m3jd3wymrsdlb1i7z6dz9pf1q8q38ihkbn3jisdca6xkk9jd6p";
+@@ -2129,9 +2005,9 @@
+         url = "https://elpa.gnu.org/devel/devdocs-0.6.1.0.20240428.71147.tar";
+         sha256 = "0pvv4rvr14rc51gxb20zbyh42ijpq37dsmlzdsk8ypbfbgz3jw1s";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/devdocs.html";
+-        homepage = "https://elpa.gnu.org/packages/devdocs.html";
++        homepage = "https://elpa.gnu.org/devel/devdocs.html";
          license = lib.licenses.free;
-@@ -2113,7 +1994,6 @@
+       };
+     }
+@@ -2139,7 +2015,6 @@
    devicetree-ts-mode = callPackage (
      {
        elpaBuild,
@@ -1177,16 +1769,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2125,7 +2005,7 @@
-         url = "https://elpa.gnu.org/packages/devicetree-ts-mode-0.3.tar";
-         sha256 = "06j385pvlhd7hp9isqp5gcf378m8p6578q6nz81r8dx93ymaak79";
+@@ -2151,9 +2026,9 @@
+         url = "https://elpa.gnu.org/devel/devicetree-ts-mode-0.3.0.20240117.132538.tar";
+         sha256 = "12jfiv7j0k5sqjbz28nd5x34hpxp76lyl41fl7bvsgiyb06i0gnf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/devicetree-ts-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/devicetree-ts-mode.html";
++        homepage = "https://elpa.gnu.org/devel/devicetree-ts-mode.html";
          license = lib.licenses.free;
-@@ -2135,7 +2015,6 @@
+       };
+     }
+@@ -2161,7 +2036,6 @@
    dict-tree = callPackage (
      {
        elpaBuild,
@@ -1194,15 +1789,22 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        heap,
        lib,
-@@ -2151,7 +2030,6 @@
-         sha256 = "0p4j0m3b9i38l4rcgzdps95wqk27zz156d4q73vq054kpcphrfpp";
+@@ -2177,13 +2051,12 @@
+         sha256 = "0nij9pkscr6mdjmrq9dlqnks91sd21pn01bsgn4zk918zygnkggj";
        };
        packageRequires = [
 -        emacs
          heap
          tNFA
          trie
-@@ -2166,22 +2044,18 @@
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/dict-tree.html";
++        homepage = "https://elpa.gnu.org/devel/dict-tree.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2192,24 +2065,20 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -1213,13 +1815,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "diff-hl";
        ename = "diff-hl";
--      version = "1.9.2";
-+      version = "1.10.0";
+-      version = "1.9.2.0.20240702.202011";
++      version = "1.10.0.0.20240802.231611";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/diff-hl-1.9.2.tar";
--        sha256 = "0skla012qw55qhzykgrk3zk5x76dfsj11kq8q2msyrq3jxcbyq6p";
-+        url = "https://elpa.gnu.org/packages/diff-hl-1.10.0.tar";
-+        sha256 = "0v8nm2sx3v405fj6i5v7nnar47j6na0q5cm5za9y33n6xaw3v2yh";
+-        url = "https://elpa.gnu.org/devel/diff-hl-1.9.2.0.20240702.202011.tar";
+-        sha256 = "12i8vl4jiv3v952h7amlmzkvvdpdfmfj77xz3hyjyrr6zvdhygls";
++        url = "https://elpa.gnu.org/devel/diff-hl-1.10.0.0.20240802.231611.tar";
++        sha256 = "11zp0h0n1myj1d9x5bi8b0kdrgs4wf0nc3zc2zkz8zh7fz5rhc9p";
        };
 -      packageRequires = [
 -        cl-lib
@@ -1227,9 +1829,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/diff-hl.html";
+-        homepage = "https://elpa.gnu.org/packages/diff-hl.html";
++        homepage = "https://elpa.gnu.org/devel/diff-hl.html";
          license = lib.licenses.free;
-@@ -2212,7 +2086,6 @@
+       };
+     }
+@@ -2230,7 +2099,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/diffview.html";
++        homepage = "https://elpa.gnu.org/devel/diffview.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2238,7 +2107,6 @@
    diminish = callPackage (
      {
        elpaBuild,
@@ -1237,16 +1851,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2224,7 +2097,7 @@
-         url = "https://elpa.gnu.org/packages/diminish-0.46.tar";
-         sha256 = "1xqd6ldxl93l281ncddik1lfxjngi2drq61mv7v18r756c7bqr5r";
+@@ -2250,9 +2118,9 @@
+         url = "https://elpa.gnu.org/devel/diminish-0.46.0.20220909.84745.tar";
+         sha256 = "1d31bk42p1qjhpbr6lin87y18nya1qk9dm37vhhiq5sxajfr5ab9";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/diminish.html";
+-        homepage = "https://elpa.gnu.org/packages/diminish.html";
++        homepage = "https://elpa.gnu.org/devel/diminish.html";
          license = lib.licenses.free;
-@@ -2235,7 +2108,6 @@
+       };
+     }
+@@ -2261,7 +2129,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -1254,9 +1871,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2247,10 +2119,7 @@
-         url = "https://elpa.gnu.org/packages/dired-du-0.5.2.tar";
-         sha256 = "066yjy9vdbf20adcqdcknk5b0ml18fy2bm9gkgcp0qfg37yy1yjg";
+@@ -2273,12 +2140,9 @@
+         url = "https://elpa.gnu.org/devel/dired-du-0.5.2.0.20221221.75108.tar";
+         sha256 = "0h31k45sx47vmk20sn77fzz86gbwiqxrryr091p5s05smrlsfxc2";
        };
 -      packageRequires = [
 -        cl-lib
@@ -1264,9 +1881,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/dired-du.html";
+-        homepage = "https://elpa.gnu.org/packages/dired-du.html";
++        homepage = "https://elpa.gnu.org/devel/dired-du.html";
          license = lib.licenses.free;
-@@ -2260,7 +2129,6 @@
+       };
+     }
+@@ -2286,7 +2150,6 @@
    dired-duplicates = callPackage (
      {
        elpaBuild,
@@ -1274,16 +1894,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2272,7 +2140,7 @@
-         url = "https://elpa.gnu.org/packages/dired-duplicates-0.4.tar";
-         sha256 = "1srih47bq7szg6n3qlz4yzzcijg79p8xpwmi5c4v9xscl94nnc4z";
+@@ -2298,9 +2161,9 @@
+         url = "https://elpa.gnu.org/devel/dired-duplicates-0.4.0.20240328.201645.tar";
+         sha256 = "0122wxl2sql31s4h7rf7mxz6kv15m77q9bqmixxsgzhfghbia7k7";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/dired-duplicates.html";
+-        homepage = "https://elpa.gnu.org/packages/dired-duplicates.html";
++        homepage = "https://elpa.gnu.org/devel/dired-duplicates.html";
          license = lib.licenses.free;
-@@ -2282,7 +2150,6 @@
+       };
+     }
+@@ -2308,7 +2171,6 @@
    dired-git-info = callPackage (
      {
        elpaBuild,
@@ -1291,16 +1914,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2294,7 +2161,7 @@
-         url = "https://elpa.gnu.org/packages/dired-git-info-0.3.1.tar";
-         sha256 = "0rryvlbqx1j48wafja15yc39jd0fzgz9i6bzmq9jpql3w9445772";
+@@ -2320,9 +2182,9 @@
+         url = "https://elpa.gnu.org/devel/dired-git-info-0.3.1.0.20191229.192948.tar";
+         sha256 = "0zq74nynra4cbyb81l3v9w0qrzz057z9abg6c6zjshlrq8kxv5kx";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/dired-git-info.html";
+-        homepage = "https://elpa.gnu.org/packages/dired-git-info.html";
++        homepage = "https://elpa.gnu.org/devel/dired-git-info.html";
          license = lib.licenses.free;
-@@ -2304,7 +2171,6 @@
+       };
+     }
+@@ -2330,21 +2192,20 @@
    dired-preview = callPackage (
      {
        elpaBuild,
@@ -1308,16 +1934,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2316,7 +2182,7 @@
-         url = "https://elpa.gnu.org/packages/dired-preview-0.2.0.tar";
-         sha256 = "15l01javijjjjc9bycljgshg9jv3clmfnsisy7f3caqxq78sb61l";
+     elpaBuild {
+       pname = "dired-preview";
+       ename = "dired-preview";
+-      version = "0.2.0.0.20240507.55800";
++      version = "0.2.0.0.20240805.90710";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/dired-preview-0.2.0.0.20240507.55800.tar";
+-        sha256 = "1m7zgmjhw86yrhj5chci73rbgky3ybzni5j6xvwpxqxl6g41ph04";
++        url = "https://elpa.gnu.org/devel/dired-preview-0.2.0.0.20240805.90710.tar";
++        sha256 = "0n606w117y7swf95hxycxdf7nrzyxz8lsa6723p7bbrjnbal5863";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/dired-preview.html";
+-        homepage = "https://elpa.gnu.org/packages/dired-preview.html";
++        homepage = "https://elpa.gnu.org/devel/dired-preview.html";
          license = lib.licenses.free;
-@@ -2326,7 +2192,6 @@
+       };
+     }
+@@ -2352,7 +2213,6 @@
    disk-usage = callPackage (
      {
        elpaBuild,
@@ -1325,87 +1961,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2338,7 +2203,7 @@
-         url = "https://elpa.gnu.org/packages/disk-usage-1.3.3.tar";
-         sha256 = "02i7i7mrn6ky3lzhcadvq7wlznd0b2ay107h2b3yh4wwwxjxymyg";
+@@ -2364,9 +2224,9 @@
+         url = "https://elpa.gnu.org/devel/disk-usage-1.3.3.0.20230920.164444.tar";
+         sha256 = "06vd56yaaz9a6b46g4r6ccasc74pyqls9krj3bcrdayhj34w3mxy";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/disk-usage.html";
+-        homepage = "https://elpa.gnu.org/packages/disk-usage.html";
++        homepage = "https://elpa.gnu.org/devel/disk-usage.html";
          license = lib.licenses.free;
-@@ -2391,7 +2256,6 @@
-   do-at-point = callPackage (
-     {
-       elpaBuild,
--      emacs,
-       fetchurl,
-       lib,
-     }:
-@@ -2403,7 +2267,7 @@
-         url = "https://elpa.gnu.org/packages/do-at-point-0.1.2.tar";
-         sha256 = "0kirhg78ra6311hx1f1kpqhpxjxxg61gnzsh9j6id10f92h6m5gz";
        };
--      packageRequires = [ emacs ];
-+      packageRequires = [ ];
-       meta = {
-         homepage = "https://elpa.gnu.org/packages/do-at-point.html";
-         license = lib.licenses.free;
-@@ -2413,7 +2277,6 @@
-   doc-toc = callPackage (
-     {
-       elpaBuild,
--      emacs,
-       fetchurl,
-       lib,
-     }:
-@@ -2425,7 +2288,7 @@
-         url = "https://elpa.gnu.org/packages/doc-toc-1.2.tar";
-         sha256 = "09xwa0xgnzlaff0j5zy3kam6spcnw0npppc3gf6ka5bizbk4dq99";
-       };
--      packageRequires = [ emacs ];
-+      packageRequires = [ ];
-       meta = {
-         homepage = "https://elpa.gnu.org/packages/doc-toc.html";
-         license = lib.licenses.free;
-@@ -2457,7 +2320,6 @@
-     {
-       comint-mime,
-       elpaBuild,
--      emacs,
-       fetchurl,
-       lib,
-     }:
-@@ -2469,10 +2331,7 @@
-         url = "https://elpa.gnu.org/packages/drepl-0.3.tar";
-         sha256 = "0dy8xvx5nwibiyhddm6nhcw384vhkhsbbxcs4hah0yxwajfm8yds";
-       };
--      packageRequires = [
--        comint-mime
--        emacs
--      ];
-+      packageRequires = [ comint-mime ];
-       meta = {
-         homepage = "https://elpa.gnu.org/packages/drepl.html";
-         license = lib.licenses.free;
-@@ -2482,7 +2341,6 @@
-   dts-mode = callPackage (
-     {
-       elpaBuild,
--      emacs,
-       fetchurl,
-       lib,
-     }:
-@@ -2494,7 +2352,7 @@
-         url = "https://elpa.gnu.org/packages/dts-mode-1.0.tar";
-         sha256 = "16ads9xjbqgmgwzj63anhc6yb1j79qpcnxjafqrzdih1p5j7hrr9";
-       };
--      packageRequires = [ emacs ];
-+      packageRequires = [ ];
-       meta = {
-         homepage = "https://elpa.gnu.org/packages/dts-mode.html";
-         license = lib.licenses.free;
-@@ -2526,7 +2384,6 @@
+     }
+@@ -2375,7 +2235,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -1413,9 +1981,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2538,10 +2395,7 @@
-         url = "https://elpa.gnu.org/packages/easy-kill-0.9.5.tar";
-         sha256 = "1nwhqidy5zq6j867b21zng5ppb7n56drnhn3wjs7hjmkf23r63qy";
+@@ -2387,12 +2246,9 @@
+         url = "https://elpa.gnu.org/devel/dismal-1.5.2.0.20221221.75154.tar";
+         sha256 = "0nyy9dkafkzxvx60d1bzrn2a1m3n53al3x17r3kf7d2b24gcljbd";
        };
 -      packageRequires = [
 -        cl-lib
@@ -1423,9 +1991,152 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/easy-kill.html";
+-        homepage = "https://elpa.gnu.org/packages/dismal.html";
++        homepage = "https://elpa.gnu.org/devel/dismal.html";
          license = lib.licenses.free;
-@@ -2551,7 +2405,6 @@
+       };
+     }
+@@ -2413,7 +2269,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/djvu.html";
++        homepage = "https://elpa.gnu.org/devel/djvu.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2421,7 +2277,6 @@
+   do-at-point = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -2433,9 +2288,9 @@
+         url = "https://elpa.gnu.org/devel/do-at-point-0.1.2.0.20240625.155102.tar";
+         sha256 = "035f0gqywlrr8cwwk9b04nczcv8slf76f2ixvam949fphhc0zkrb";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/do-at-point.html";
++        homepage = "https://elpa.gnu.org/devel/do-at-point.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2443,7 +2298,6 @@
+   doc-toc = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -2455,9 +2309,9 @@
+         url = "https://elpa.gnu.org/devel/doc-toc-1.2.0.20230409.212954.tar";
+         sha256 = "1gcdkcb1ydgl24jmrnkg1a7kndl7kkvckwf12y5pj2l2idf9ifx8";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/doc-toc.html";
++        homepage = "https://elpa.gnu.org/devel/doc-toc.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2478,7 +2332,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/docbook.html";
++        homepage = "https://elpa.gnu.org/devel/docbook.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2487,24 +2341,20 @@
+     {
+       comint-mime,
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+     elpaBuild {
+       pname = "drepl";
+       ename = "drepl";
+-      version = "0.3.0.20240603.71909";
++      version = "0.3.0.20240810.74103";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/drepl-0.3.0.20240603.71909.tar";
+-        sha256 = "0fjs0k36xm2sy3p0yi2km7pcrjv3f0gsc6qbrh47qimn7x5b9bkh";
++        url = "https://elpa.gnu.org/devel/drepl-0.3.0.20240810.74103.tar";
++        sha256 = "0l1xgw6wh1j6xmiqhf7h5h9wg010dhclpxn6xxb372mqxlnylvld";
+       };
+-      packageRequires = [
+-        comint-mime
+-        emacs
+-      ];
++      packageRequires = [ comint-mime ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/drepl.html";
++        homepage = "https://elpa.gnu.org/devel/drepl.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2512,7 +2362,6 @@
+   dts-mode = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -2524,9 +2373,9 @@
+         url = "https://elpa.gnu.org/devel/dts-mode-1.0.0.20221221.75311.tar";
+         sha256 = "1bpd6npx70rzh3mb5235g1ydh839bnjag70qp17r0wd2wkj6w0gj";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/dts-mode.html";
++        homepage = "https://elpa.gnu.org/devel/dts-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2547,7 +2396,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/easy-escape.html";
++        homepage = "https://elpa.gnu.org/devel/easy-escape.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2556,7 +2405,6 @@
+     {
+       cl-lib ? null,
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -2568,12 +2416,9 @@
+         url = "https://elpa.gnu.org/devel/easy-kill-0.9.5.0.20220511.55730.tar";
+         sha256 = "0il8lhi2j80sz63lnjkayryikcya03zn3z40bnfjbsydpyqj4kzd";
+       };
+-      packageRequires = [
+-        cl-lib
+-        emacs
+-      ];
++      packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/easy-kill.html";
++        homepage = "https://elpa.gnu.org/devel/easy-kill.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2581,7 +2426,6 @@
    ebdb = callPackage (
      {
        elpaBuild,
@@ -1433,9 +2144,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -2564,10 +2417,7 @@
-         url = "https://elpa.gnu.org/packages/ebdb-0.8.22.tar";
-         sha256 = "0nmrhjk2ddml115ibsy8j4crw5hzq9fa94v8y41iyj9h3gf8irzc";
+@@ -2594,12 +2438,9 @@
+         url = "https://elpa.gnu.org/devel/ebdb-0.8.22.0.20240305.123820.tar";
+         sha256 = "0j6wflmslapq3wr5bg6ql7qamh9k9zzp1xzadkxq3i3124syanfs";
        };
 -      packageRequires = [
 -        emacs
@@ -1443,9 +2154,39 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ seq ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ebdb.html";
+-        homepage = "https://elpa.gnu.org/packages/ebdb.html";
++        homepage = "https://elpa.gnu.org/devel/ebdb.html";
          license = lib.licenses.free;
-@@ -2650,19 +2500,18 @@
+       };
+     }
+@@ -2625,7 +2466,7 @@
+         gnorb
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ebdb-gnorb.html";
++        homepage = "https://elpa.gnu.org/devel/ebdb-gnorb.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2651,7 +2492,7 @@
+         pyim
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ebdb-i18n-chn.html";
++        homepage = "https://elpa.gnu.org/devel/ebdb-i18n-chn.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2672,7 +2513,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ediprolog.html";
++        homepage = "https://elpa.gnu.org/devel/ediprolog.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2680,21 +2521,20 @@
    eev = callPackage (
      {
        elpaBuild,
@@ -1456,20 +2197,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "eev";
        ename = "eev";
--      version = "20240710";
-+      version = "20240811";
+-      version = "20240710.0.20240710.214351";
++      version = "20240811.0.20240811.220128";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/eev-20240710.tar";
--        sha256 = "1mia27ilfg4zkkwvwy3m24ypgi1fm8k27rm77xwjpq87pb2wvr02";
-+        url = "https://elpa.gnu.org/packages/eev-20240811.tar";
-+        sha256 = "1m5d0jr408fc42kk5vdkdb2kk3x4k1q7k32hwbjb7fkmp8nkv7ll";
+-        url = "https://elpa.gnu.org/devel/eev-20240710.0.20240710.214351.tar";
+-        sha256 = "120yka4xv6zqcd7gi6c4qlgydyqv86s15p444jsjiz57zvc5p991";
++        url = "https://elpa.gnu.org/devel/eev-20240811.0.20240811.220128.tar";
++        sha256 = "0smywkzygmbmzv4zj95y6cjj9gjj5ggh4cknscgsrbva2nffrp7v";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/eev.html";
+-        homepage = "https://elpa.gnu.org/packages/eev.html";
++        homepage = "https://elpa.gnu.org/devel/eev.html";
          license = lib.licenses.free;
-@@ -2672,7 +2521,6 @@
+       };
+     }
+@@ -2702,21 +2542,20 @@
    ef-themes = callPackage (
      {
        elpaBuild,
@@ -1477,32 +2221,62 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2684,7 +2532,7 @@
-         url = "https://elpa.gnu.org/packages/ef-themes-1.7.0.tar";
-         sha256 = "0d6rpwk1z9sc1yzfc4d4icb43pqwvdfvqap1m4r4aajvc5kasq1v";
+     elpaBuild {
+       pname = "ef-themes";
+       ename = "ef-themes";
+-      version = "1.7.0.0.20240605.183445";
++      version = "1.7.0.0.20240819.163406";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/ef-themes-1.7.0.0.20240605.183445.tar";
+-        sha256 = "09zmi2rsykdjkmj7hdylsqhqfd87i1g2g4v6sizm94s0hmvxa148";
++        url = "https://elpa.gnu.org/devel/ef-themes-1.7.0.0.20240819.163406.tar";
++        sha256 = "1shapc9zjw3ca1x4gxwy7pz7ajm0h07nk8xrf4bypc629gzsg107";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ef-themes.html";
+-        homepage = "https://elpa.gnu.org/packages/ef-themes.html";
++        homepage = "https://elpa.gnu.org/devel/ef-themes.html";
          license = lib.licenses.free;
-@@ -2695,7 +2543,6 @@
-     {
+       };
+     }
+@@ -2726,7 +2565,6 @@
+       compat,
        eldoc,
        elpaBuild,
 -      emacs,
        external-completion,
        fetchurl,
        flymake ? null,
-@@ -2715,7 +2562,6 @@
+@@ -2740,15 +2578,14 @@
+     elpaBuild {
+       pname = "eglot";
+       ename = "eglot";
+-      version = "1.17.0.20240707.154630";
++      version = "1.17.0.20240817.135350";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/eglot-1.17.0.20240707.154630.tar";
+-        sha256 = "0f7lbbsh5y4945j8115ph5i2k9c3r0ipcxhmig9kvba6knrshgin";
++        url = "https://elpa.gnu.org/devel/eglot-1.17.0.20240817.135350.tar";
++        sha256 = "1sk1xgliar7c5glhx8k9r6di7f5xpxx6m0myh8kdsmrsh67198gh";
        };
        packageRequires = [
+         compat
          eldoc
 -        emacs
          external-completion
          flymake
          jsonrpc
-@@ -2733,7 +2579,6 @@
+@@ -2758,7 +2595,7 @@
+         xref
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/eglot.html";
++        homepage = "https://elpa.gnu.org/devel/eglot.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2767,7 +2604,6 @@
      {
        cl-print ? null,
        elpaBuild,
@@ -1510,7 +2284,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        stream,
-@@ -2748,7 +2593,6 @@
+@@ -2782,11 +2618,10 @@
        };
        packageRequires = [
          cl-print
@@ -1518,7 +2292,12 @@ index 9610c4070262..d9839c4d46e5 100644
          stream
        ];
        meta = {
-@@ -2760,7 +2604,6 @@
+-        homepage = "https://elpa.gnu.org/packages/el-search.html";
++        homepage = "https://elpa.gnu.org/devel/el-search.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2794,7 +2629,6 @@
    eldoc = callPackage (
      {
        elpaBuild,
@@ -1526,19 +2305,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2772,7 +2615,7 @@
-         url = "https://elpa.gnu.org/packages/eldoc-1.15.0.tar";
-         sha256 = "05fgk3y2rp0xrm3x0xmf9fm72l442y7ydxxg3xk006d9cq06h8kz";
+@@ -2806,9 +2640,9 @@
+         url = "https://elpa.gnu.org/devel/eldoc-1.15.0.0.20240708.123037.tar";
+         sha256 = "1ngi7zfg0l261myhnyifbvywak2clagiqmjdqbnwwnvs8gmj02in";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/eldoc.html";
+-        homepage = "https://elpa.gnu.org/packages/eldoc.html";
++        homepage = "https://elpa.gnu.org/devel/eldoc.html";
          license = lib.licenses.free;
-@@ -2800,6 +2643,36 @@
        };
      }
-   ) { };
+@@ -2829,7 +2663,37 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/electric-spacing.html";
++        homepage = "https://elpa.gnu.org/devel/electric-spacing.html";
++        license = lib.licenses.free;
++      };
++    }
++  ) { };
 +  elisa = callPackage (
 +    {
 +      async,
@@ -1552,10 +2340,10 @@ index 9610c4070262..d9839c4d46e5 100644
 +    elpaBuild {
 +      pname = "elisa";
 +      ename = "elisa";
-+      version = "1.0.4";
++      version = "1.0.4.0.20240721.124701";
 +      src = fetchurl {
-+        url = "https://elpa.gnu.org/packages/elisa-1.0.4.tar";
-+        sha256 = "07f9micfp3p8r58kdnqv0pa7i8nyqaz35llahwp2jl16c63pl9wn";
++        url = "https://elpa.gnu.org/devel/elisa-1.0.4.0.20240721.124701.tar";
++        sha256 = "0p903ljagaza0n2kw2hicvara903mwwjia4587wqwvydrfvhal7a";
 +      };
 +      packageRequires = [
 +        async
@@ -1564,15 +2352,20 @@ index 9610c4070262..d9839c4d46e5 100644
 +        plz
 +      ];
 +      meta = {
-+        homepage = "https://elpa.gnu.org/packages/elisa.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
-   elisp-benchmarks = callPackage (
-     {
-       elpaBuild,
-@@ -2825,7 +2698,6 @@
++        homepage = "https://elpa.gnu.org/devel/elisa.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2850,7 +2714,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/elisp-benchmarks.html";
++        homepage = "https://elpa.gnu.org/devel/elisp-benchmarks.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2859,7 +2723,6 @@
      {
        compat,
        elpaBuild,
@@ -1580,17 +2373,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        llm,
-@@ -2834,14 +2706,13 @@
+@@ -2868,19 +2731,18 @@
      elpaBuild {
        pname = "ellama";
        ename = "ellama";
--      version = "0.11.9";
-+      version = "0.11.13";
+-      version = "0.11.9.0.20240710.202758";
++      version = "0.11.13.0.20240721.113845";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/ellama-0.11.9.tar";
--        sha256 = "0h41hsvz34v0gb9d7d8aw6phc7iyrpbs0r8djsz59yd0ijzbz12j";
-+        url = "https://elpa.gnu.org/packages/ellama-0.11.13.tar";
-+        sha256 = "1i5pn976a8y3b6927wq51cy9adjipn7xqlmdxy9gnhfnjsma2446";
+-        url = "https://elpa.gnu.org/devel/ellama-0.11.9.0.20240710.202758.tar";
+-        sha256 = "01qfp01lgs84xzzkkky4539bvmakf3xbgr1h57asfsy3j50nsblf";
++        url = "https://elpa.gnu.org/devel/ellama-0.11.13.0.20240721.113845.tar";
++        sha256 = "123gzcxmszx25464d7as8w9c2pv94kpr1br2njf03474vj7fa91m";
        };
        packageRequires = [
          compat
@@ -1598,7 +2391,13 @@ index 9610c4070262..d9839c4d46e5 100644
          llm
          spinner
        ];
-@@ -2854,7 +2725,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ellama.html";
++        homepage = "https://elpa.gnu.org/devel/ellama.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2888,7 +2750,6 @@
    emacs-gc-stats = callPackage (
      {
        elpaBuild,
@@ -1606,16 +2405,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2866,7 +2736,7 @@
-         url = "https://elpa.gnu.org/packages/emacs-gc-stats-1.4.2.tar";
-         sha256 = "055ma32r92ksjnqy8xbzv0a79r7aap12h61dj860781fapfnifa3";
+@@ -2900,9 +2761,9 @@
+         url = "https://elpa.gnu.org/devel/emacs-gc-stats-1.4.2.0.20231206.152254.tar";
+         sha256 = "08ivfm6m9y4i1w0xmjkbs6b2h7i5q1v2991rjs2w5s9d864yqg2l";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/emacs-gc-stats.html";
+-        homepage = "https://elpa.gnu.org/packages/emacs-gc-stats.html";
++        homepage = "https://elpa.gnu.org/devel/emacs-gc-stats.html";
          license = lib.licenses.free;
-@@ -2877,7 +2747,6 @@
+       };
+     }
+@@ -2911,24 +2772,20 @@
      {
        compat,
        elpaBuild,
@@ -1623,9 +2425,16 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -2889,10 +2758,7 @@
-         url = "https://elpa.gnu.org/packages/embark-1.1.tar";
-         sha256 = "074ggh7dkr5jdkwcndl6znhkq48jmc62rp7mc6vjidr6yxf8d1rn";
+     elpaBuild {
+       pname = "embark";
+       ename = "embark";
+-      version = "1.1.0.20240607.161338";
++      version = "1.1.0.20240724.120153";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/embark-1.1.0.20240607.161338.tar";
+-        sha256 = "14ar8sfjrk1q6f2dis2w8qa8nsqla8cz91l4nsssr1mfgs7x517b";
++        url = "https://elpa.gnu.org/devel/embark-1.1.0.20240724.120153.tar";
++        sha256 = "15qbmcx86yb8qk1k89gdrdj09bdaganzd82w23710z5qblmkpn44";
        };
 -      packageRequires = [
 -        compat
@@ -1633,9 +2442,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/embark.html";
+-        homepage = "https://elpa.gnu.org/packages/embark.html";
++        homepage = "https://elpa.gnu.org/devel/embark.html";
          license = lib.licenses.free;
-@@ -2904,7 +2770,6 @@
+       };
+     }
+@@ -2938,7 +2795,6 @@
        compat,
        consult,
        elpaBuild,
@@ -1643,7 +2455,18 @@ index 9610c4070262..d9839c4d46e5 100644
        embark,
        fetchurl,
        lib,
-@@ -2920,7 +2785,6 @@
+@@ -2946,19 +2802,18 @@
+     elpaBuild {
+       pname = "embark-consult";
+       ename = "embark-consult";
+-      version = "1.1.0.20240607.161338";
++      version = "1.1.0.20240724.120153";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/embark-consult-1.1.0.20240607.161338.tar";
+-        sha256 = "1m48pddbyxpi7ji9cl0pd4npkl6xj7fdak4raacglbgayg4z9qdb";
++        url = "https://elpa.gnu.org/devel/embark-consult-1.1.0.20240724.120153.tar";
++        sha256 = "1i17xwlnmimnqzgnm2chghv1jnd026iiz6n94nfgwvw0avs7h5g2";
+       };
        packageRequires = [
          compat
          consult
@@ -1651,7 +2474,12 @@ index 9610c4070262..d9839c4d46e5 100644
          embark
        ];
        meta = {
-@@ -2932,7 +2796,6 @@
+-        homepage = "https://elpa.gnu.org/packages/embark-consult.html";
++        homepage = "https://elpa.gnu.org/devel/embark-consult.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -2966,7 +2821,6 @@
    ement = callPackage (
      {
        elpaBuild,
@@ -1659,15 +2487,33 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        map,
-@@ -2952,7 +2815,6 @@
-         sha256 = "1n1kxj5p6c6cnz6z54zayyb9lr6l54crfh5im2pbwpai1bk8lsld";
+@@ -2986,7 +2840,6 @@
+         sha256 = "0ac02r7rbw2p8wcw9dqm1aykj0ng3vmk4np6fdzzhyn78d1jkps2";
        };
        packageRequires = [
 -        emacs
          map
          persist
          plz
-@@ -2998,7 +2860,6 @@
+@@ -2996,7 +2849,7 @@
+         transient
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ement.html";
++        homepage = "https://elpa.gnu.org/devel/ement.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3024,7 +2877,7 @@
+         seq
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/emms.html";
++        homepage = "https://elpa.gnu.org/devel/emms.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3032,7 +2885,6 @@
    engrave-faces = callPackage (
      {
        elpaBuild,
@@ -1675,16 +2521,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3010,7 +2871,7 @@
-         url = "https://elpa.gnu.org/packages/engrave-faces-0.3.1.tar";
-         sha256 = "0nl5wx61192dqd0191dvaszgjc7b2adrxsyc75f529fcyrfwgqfa";
+@@ -3044,9 +2896,9 @@
+         url = "https://elpa.gnu.org/devel/engrave-faces-0.3.1.0.20240421.82802.tar";
+         sha256 = "0dxj9m9jyvrqhv67m2kkh0akjc7l6h40fvsy20k721zq9xvc6zkl";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/engrave-faces.html";
+-        homepage = "https://elpa.gnu.org/packages/engrave-faces.html";
++        homepage = "https://elpa.gnu.org/devel/engrave-faces.html";
          license = lib.licenses.free;
-@@ -3020,7 +2881,6 @@
+       };
+     }
+@@ -3054,7 +2906,6 @@
    enwc = callPackage (
      {
        elpaBuild,
@@ -1692,16 +2541,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3032,7 +2892,7 @@
-         url = "https://elpa.gnu.org/packages/enwc-2.0.tar";
-         sha256 = "0y8154ykrashgg0bina5ambdrxw2qpimycvjldrk9d67hrccfh3m";
+@@ -3066,9 +2917,9 @@
+         url = "https://elpa.gnu.org/devel/enwc-2.0.0.20171007.121321.tar";
+         sha256 = "0c308kd1pinhb1lh2vi40bcnmvzydf1j7sqka9kajhxr0l4kjazb";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/enwc.html";
+-        homepage = "https://elpa.gnu.org/packages/enwc.html";
++        homepage = "https://elpa.gnu.org/devel/enwc.html";
          license = lib.licenses.free;
-@@ -3064,7 +2924,6 @@
+       };
+     }
+@@ -3089,7 +2940,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/epoch-view.html";
++        homepage = "https://elpa.gnu.org/devel/epoch-view.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3098,24 +2949,20 @@
      {
        compat,
        elpaBuild,
@@ -1709,9 +2570,16 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3076,10 +2935,7 @@
-         url = "https://elpa.gnu.org/packages/erc-5.6.tar";
-         sha256 = "16qyfsa2q297xcfjiacjms9v14kjwwrsp3m8kcs5s50aavzfvc1s";
+     elpaBuild {
+       pname = "erc";
+       ename = "erc";
+-      version = "5.6.1snapshot0.20240709.13309";
++      version = "5.6.1snapshot0.20240813.11230";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/erc-5.6.1snapshot0.20240709.13309.tar";
+-        sha256 = "1ijn2rwl2lpqckps4xxqxsn6385y84xmid83a2cj4fkkgjks7jnv";
++        url = "https://elpa.gnu.org/devel/erc-5.6.1snapshot0.20240813.11230.tar";
++        sha256 = "1r2a3n4lfsjmlg7vg816hmxvdzmapp89vym2jh4vwkng1v5bfzq1";
        };
 -      packageRequires = [
 -        compat
@@ -1719,25 +2587,43 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/erc.html";
+-        homepage = "https://elpa.gnu.org/packages/erc.html";
++        homepage = "https://elpa.gnu.org/devel/erc.html";
          license = lib.licenses.free;
-@@ -3090,7 +2946,6 @@
+       };
+     }
+@@ -3124,7 +2971,6 @@
      {
        cl-lib ? null,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
-       undo-tree,
-@@ -3105,7 +2960,6 @@
+       nadvice,
+@@ -3132,18 +2978,17 @@
+     elpaBuild {
+       pname = "ergoemacs-mode";
+       ename = "ergoemacs-mode";
+-      version = "5.16.10.12.0.20240129.80712";
++      version = "5.16.10.12.0.20240809.174605";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/ergoemacs-mode-5.16.10.12.0.20240129.80712.tar";
+-        sha256 = "0jsl7yyhbcg1y20lp50r3i3rcxmxq035mks1kwbsnyqmdikby9s3";
++        url = "https://elpa.gnu.org/devel/ergoemacs-mode-5.16.10.12.0.20240809.174605.tar";
++        sha256 = "1pq78fyr26rmg1vg4xhl095yhaxi8pdnhx0hjcwv5gvxxd462ggq";
        };
        packageRequires = [
          cl-lib
 -        emacs
-         undo-tree
+         nadvice
        ];
        meta = {
-@@ -3117,7 +2971,6 @@
+-        homepage = "https://elpa.gnu.org/packages/ergoemacs-mode.html";
++        homepage = "https://elpa.gnu.org/devel/ergoemacs-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3151,21 +2996,20 @@
    ess = callPackage (
      {
        elpaBuild,
@@ -1745,16 +2631,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3129,7 +2982,7 @@
-         url = "https://elpa.gnu.org/packages/ess-24.1.1.tar";
-         sha256 = "11hn571q8vpjy1kx8d1hn8mm2sna0ar1q2z4vmb6rwqi9wsda6a0";
+     elpaBuild {
+       pname = "ess";
+       ename = "ess";
+-      version = "24.1.1.0.20240516.81354";
++      version = "24.1.1.0.20240819.131103";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/ess-24.1.1.0.20240516.81354.tar";
+-        sha256 = "0r4kk65sd8kzdm11c7dz1m4qicjv6zg36r7gdg2mzpl0ym33g8aj";
++        url = "https://elpa.gnu.org/devel/ess-24.1.1.0.20240819.131103.tar";
++        sha256 = "0kh6xbnw3w21dxz7d32cfckfrii104bjh05gi94agqqb2npkhgkm";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ess.html";
+-        homepage = "https://elpa.gnu.org/packages/ess.html";
++        homepage = "https://elpa.gnu.org/devel/ess.html";
          license = lib.licenses.free;
-@@ -3140,7 +2993,6 @@
+       };
+     }
+@@ -3174,7 +3018,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -1762,7 +2658,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        fsm,
        lib,
-@@ -3159,7 +3011,6 @@
+@@ -3193,7 +3036,6 @@
        };
        packageRequires = [
          cl-lib
@@ -1770,7 +2666,16 @@ index 9610c4070262..d9839c4d46e5 100644
          fsm
          nadvice
          soap-client
-@@ -3175,7 +3026,6 @@
+@@ -3201,7 +3043,7 @@
+         url-http-oauth
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/excorporate.html";
++        homepage = "https://elpa.gnu.org/devel/excorporate.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3209,7 +3051,6 @@
    expand-region = callPackage (
      {
        elpaBuild,
@@ -1778,16 +2683,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3187,7 +3037,7 @@
-         url = "https://elpa.gnu.org/packages/expand-region-1.0.0.tar";
-         sha256 = "1rjx7w4gss8sbsjaljraa6cjpb57kdpx9zxmr30kbifb5lp511rd";
+@@ -3221,9 +3062,9 @@
+         url = "https://elpa.gnu.org/devel/expand-region-1.0.0.0.20240119.103925.tar";
+         sha256 = "16npbi0nryvnrz61ycpdp4s4nb067brkv83ih7fymc0dlmvp1x50";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/expand-region.html";
+-        homepage = "https://elpa.gnu.org/packages/expand-region.html";
++        homepage = "https://elpa.gnu.org/devel/expand-region.html";
          license = lib.licenses.free;
-@@ -3197,7 +3047,6 @@
+       };
+     }
+@@ -3231,7 +3072,6 @@
    expreg = callPackage (
      {
        elpaBuild,
@@ -1795,16 +2703,38 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3209,7 +3058,7 @@
-         url = "https://elpa.gnu.org/packages/expreg-1.3.1.tar";
-         sha256 = "12msng4ypmw6s3pja66kkjxkbadla0fxmak1r3drxiihpwmh5zm6";
+@@ -3243,9 +3083,9 @@
+         url = "https://elpa.gnu.org/devel/expreg-1.3.1.0.20230915.150818.tar";
+         sha256 = "11r4vwavax904dxmcpbr2nbycr7096aalblh6pfvjbhb23a0vx7m";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/expreg.html";
+-        homepage = "https://elpa.gnu.org/packages/expreg.html";
++        homepage = "https://elpa.gnu.org/devel/expreg.html";
          license = lib.licenses.free;
-@@ -3241,7 +3090,6 @@
+       };
+     }
+@@ -3259,14 +3099,14 @@
+     elpaBuild {
+       pname = "external-completion";
+       ename = "external-completion";
+-      version = "0.1.0.20240616.203826";
++      version = "0.1.0.20240725.13518";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/external-completion-0.1.0.20240616.203826.tar";
+-        sha256 = "1zg7v08wbk8ma5k2zj0jrchf2wz483bklgi0rshjividniy99877";
++        url = "https://elpa.gnu.org/devel/external-completion-0.1.0.20240725.13518.tar";
++        sha256 = "0xhpmayv23iiysi5smk0sq9r8rp3vr5sq12p6584128pss75viqh";
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/external-completion.html";
++        homepage = "https://elpa.gnu.org/devel/external-completion.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3275,7 +3115,6 @@
      {
        compat,
        elpaBuild,
@@ -1812,7 +2742,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        xelb,
-@@ -3256,7 +3104,6 @@
+@@ -3283,18 +3122,17 @@
+     elpaBuild {
+       pname = "exwm";
+       ename = "exwm";
+-      version = "0.31.0.20240708.212458";
++      version = "0.31.0.20240818.191337";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/exwm-0.31.0.20240708.212458.tar";
+-        sha256 = "0cb9y753d7gj40wfwg4my339kiffdydch1bmhdqw1haf3a21srar";
++        url = "https://elpa.gnu.org/devel/exwm-0.31.0.20240818.191337.tar";
++        sha256 = "1mx4a3pvymja31g0b97h90qgqj11w5gddldyk4xragxq71avnf18";
        };
        packageRequires = [
          compat
@@ -1820,7 +2760,21 @@ index 9610c4070262..d9839c4d46e5 100644
          xelb
        ];
        meta = {
-@@ -3289,7 +3136,6 @@
+-        homepage = "https://elpa.gnu.org/packages/exwm.html";
++        homepage = "https://elpa.gnu.org/devel/exwm.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3316,7 +3154,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/f90-interface-browser.html";
++        homepage = "https://elpa.gnu.org/devel/f90-interface-browser.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3324,7 +3162,6 @@
    face-shift = callPackage (
      {
        elpaBuild,
@@ -1828,16 +2782,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3301,7 +3147,7 @@
-         url = "https://elpa.gnu.org/packages/face-shift-0.2.1.tar";
-         sha256 = "14sbafkxr7kmv6sd5rw7d7hcsh0hhx92wkh6arfbchxad8jzimr6";
+@@ -3336,9 +3173,9 @@
+         url = "https://elpa.gnu.org/devel/face-shift-0.2.1.0.20230426.73945.tar";
+         sha256 = "0gl9k7g3wsc045dx9mp9ypk084r4j3mhf2a4xn08lzz8z8i9k2rz";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/face-shift.html";
+-        homepage = "https://elpa.gnu.org/packages/face-shift.html";
++        homepage = "https://elpa.gnu.org/devel/face-shift.html";
          license = lib.licenses.free;
-@@ -3312,7 +3158,6 @@
+       };
+     }
+@@ -3347,7 +3184,6 @@
      {
        compat,
        elpaBuild,
@@ -1845,9 +2802,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3324,10 +3169,7 @@
-         url = "https://elpa.gnu.org/packages/filechooser-0.2.1.tar";
-         sha256 = "1q9yxq4c6lp1fllcd60mcj4bs0ia03i649jilknkcp7jmjihq07i";
+@@ -3359,12 +3195,9 @@
+         url = "https://elpa.gnu.org/devel/filechooser-0.2.1.0.20240707.120050.tar";
+         sha256 = "0ri460zys97h9q4bqg43vlfdpjrizvv412y3f4hj4cazsvwlr9k1";
        };
 -      packageRequires = [
 -        compat
@@ -1855,9 +2812,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/filechooser.html";
+-        homepage = "https://elpa.gnu.org/packages/filechooser.html";
++        homepage = "https://elpa.gnu.org/devel/filechooser.html";
          license = lib.licenses.free;
-@@ -3337,7 +3179,6 @@
+       };
+     }
+@@ -3372,7 +3205,6 @@
    filladapt = callPackage (
      {
        elpaBuild,
@@ -1865,16 +2825,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3349,7 +3190,7 @@
-         url = "https://elpa.gnu.org/packages/filladapt-2.12.2.tar";
-         sha256 = "0nmgw6v2krxn5palddqj1jzqxrajhpyq9v2x9lw12cdcldm9ab4k";
+@@ -3384,9 +3216,9 @@
+         url = "https://elpa.gnu.org/devel/filladapt-2.12.2.0.20221221.75607.tar";
+         sha256 = "11s9n8d4psjs4dbsx2w8hyir5hapz952da5nz3xihli8a0q93mhv";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/filladapt.html";
+-        homepage = "https://elpa.gnu.org/packages/filladapt.html";
++        homepage = "https://elpa.gnu.org/devel/filladapt.html";
          license = lib.licenses.free;
-@@ -3359,7 +3200,6 @@
+       };
+     }
+@@ -3394,7 +3226,6 @@
    firefox-javascript-repl = callPackage (
      {
        elpaBuild,
@@ -1882,16 +2845,42 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3371,7 +3211,7 @@
-         url = "https://elpa.gnu.org/packages/firefox-javascript-repl-0.9.5.tar";
-         sha256 = "07qmp6hfzgljrl9gkwy673xk67b3bgxq4kkw2kzr8ma4a7lx7a8l";
+@@ -3406,9 +3237,9 @@
+         url = "https://elpa.gnu.org/devel/firefox-javascript-repl-0.9.5.0.20230605.161924.tar";
+         sha256 = "1nfkzx07j3hddai213lia9pixfrrdajrvg7fvlx5js8zxfpvcjx6";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/firefox-javascript-repl.html";
+-        homepage = "https://elpa.gnu.org/packages/firefox-javascript-repl.html";
++        homepage = "https://elpa.gnu.org/devel/firefox-javascript-repl.html";
          license = lib.licenses.free;
-@@ -3403,7 +3243,6 @@
+       };
+     }
+@@ -3417,7 +3248,6 @@
+     {
+       cl-lib ? null,
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -3429,12 +3259,9 @@
+         url = "https://elpa.gnu.org/devel/flylisp-0.2.0.20221221.75619.tar";
+         sha256 = "110hfk979c664y27qf5af54phm8i4iq5qqk5vygjwd7252nd7i4a";
+       };
+-      packageRequires = [
+-        cl-lib
+-        emacs
+-      ];
++      packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/flylisp.html";
++        homepage = "https://elpa.gnu.org/devel/flylisp.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3443,7 +3270,6 @@
      {
        eldoc,
        elpaBuild,
@@ -1899,7 +2888,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        project,
-@@ -3418,7 +3257,6 @@
+@@ -3458,11 +3284,10 @@
        };
        packageRequires = [
          eldoc
@@ -1907,7 +2896,12 @@ index 9610c4070262..d9839c4d46e5 100644
          project
        ];
        meta = {
-@@ -3431,7 +3269,6 @@
+-        homepage = "https://elpa.gnu.org/packages/flymake.html";
++        homepage = "https://elpa.gnu.org/devel/flymake.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3471,7 +3296,6 @@
      {
        compat,
        elpaBuild,
@@ -1915,9 +2909,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3443,10 +3280,7 @@
-         url = "https://elpa.gnu.org/packages/flymake-codespell-0.1.tar";
-         sha256 = "1x1bmdjmdaciknd702z54002bi1a5n51vvn9g7j6rnzjc1dxw97f";
+@@ -3483,12 +3307,9 @@
+         url = "https://elpa.gnu.org/devel/flymake-codespell-0.1.0.20231030.222337.tar";
+         sha256 = "1v3a2gg4myav4cs1vj4d5isxhbw9qvryk5r2dx3x19qqmmmm6djz";
        };
 -      packageRequires = [
 -        compat
@@ -1925,9 +2919,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/flymake-codespell.html";
+-        homepage = "https://elpa.gnu.org/packages/flymake-codespell.html";
++        homepage = "https://elpa.gnu.org/devel/flymake-codespell.html";
          license = lib.licenses.free;
-@@ -3456,7 +3290,6 @@
+       };
+     }
+@@ -3496,7 +3317,6 @@
    flymake-proselint = callPackage (
      {
        elpaBuild,
@@ -1935,16 +2932,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3468,7 +3301,7 @@
-         url = "https://elpa.gnu.org/packages/flymake-proselint-0.3.0.tar";
-         sha256 = "0bq7nc1qiqwxi848xy7wg1ig8k38nmq1w13xws10scjvndlbcjpl";
+@@ -3508,9 +3328,9 @@
+         url = "https://elpa.gnu.org/devel/flymake-proselint-0.3.0.0.20230325.160756.tar";
+         sha256 = "1p3jpsv6w4hask7bk07dmafwgymbw3xl6i0vx0sjd0i5aa0xs9vz";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/flymake-proselint.html";
+-        homepage = "https://elpa.gnu.org/packages/flymake-proselint.html";
++        homepage = "https://elpa.gnu.org/devel/flymake-proselint.html";
          license = lib.licenses.free;
-@@ -3478,7 +3311,6 @@
+       };
+     }
+@@ -3518,21 +3338,20 @@
    fontaine = callPackage (
      {
        elpaBuild,
@@ -1952,16 +2952,35 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3490,7 +3322,7 @@
-         url = "https://elpa.gnu.org/packages/fontaine-2.0.0.tar";
-         sha256 = "1h3hsqfx16ff0s776xvnafrlmj0m0r66hjra1mq2j55ahvh0aavk";
+     elpaBuild {
+       pname = "fontaine";
+       ename = "fontaine";
+-      version = "2.0.0.0.20240426.105847";
++      version = "2.0.0.0.20240819.122228";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/fontaine-2.0.0.0.20240426.105847.tar";
+-        sha256 = "0h7l5agnzpq8k14c3lr6dkpsh2id9akiqa9z3x88xn440rjbld51";
++        url = "https://elpa.gnu.org/devel/fontaine-2.0.0.0.20240819.122228.tar";
++        sha256 = "17l62k153g6qd79kmpy4rw2y05dd442vm6cyslxw3n8bkgfma6xi";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/fontaine.html";
+-        homepage = "https://elpa.gnu.org/packages/fontaine.html";
++        homepage = "https://elpa.gnu.org/devel/fontaine.html";
          license = lib.licenses.free;
-@@ -3522,7 +3354,6 @@
+       };
+     }
+@@ -3553,7 +3372,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/frame-tabs.html";
++        homepage = "https://elpa.gnu.org/devel/frame-tabs.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3562,7 +3381,6 @@
      {
        avy,
        elpaBuild,
@@ -1969,7 +2988,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        posframe,
-@@ -3537,7 +3368,6 @@
+@@ -3577,11 +3395,10 @@
        };
        packageRequires = [
          avy
@@ -1977,7 +2996,12 @@ index 9610c4070262..d9839c4d46e5 100644
          posframe
        ];
        meta = {
-@@ -3550,7 +3380,6 @@
+-        homepage = "https://elpa.gnu.org/packages/frog-menu.html";
++        homepage = "https://elpa.gnu.org/devel/frog-menu.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3590,7 +3407,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -1985,9 +3009,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3562,10 +3391,7 @@
-         url = "https://elpa.gnu.org/packages/fsm-0.2.1.tar";
-         sha256 = "0kvm16077bn6bpbyw3k5935fhiq86ry2j1zcx9sj7dvb9w737qz4";
+@@ -3602,12 +3418,9 @@
+         url = "https://elpa.gnu.org/devel/fsm-0.2.1.0.20221212.223608.tar";
+         sha256 = "1zwl1b9sn4imxynada0vf8nxwm49lh8fahxfc35czlbn0w0jqm1k";
        };
 -      packageRequires = [
 -        cl-lib
@@ -1995,9 +3019,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/fsm.html";
+-        homepage = "https://elpa.gnu.org/packages/fsm.html";
++        homepage = "https://elpa.gnu.org/devel/fsm.html";
          license = lib.licenses.free;
-@@ -3575,7 +3401,6 @@
+       };
+     }
+@@ -3615,7 +3428,6 @@
    ftable = callPackage (
      {
        elpaBuild,
@@ -2005,16 +3032,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3587,7 +3412,7 @@
-         url = "https://elpa.gnu.org/packages/ftable-1.1.tar";
-         sha256 = "052vqw8892wv8lh5slm90gcvfk7ws5sgl1mzbdi4d3sy4kc4q48h";
+@@ -3627,9 +3439,9 @@
+         url = "https://elpa.gnu.org/devel/ftable-1.1.0.20230102.145125.tar";
+         sha256 = "0231qjah5s76g8dmnc5zpn6i6lysypf6jvvzmnyyv92lr8arzmfz";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ftable.html";
+-        homepage = "https://elpa.gnu.org/packages/ftable.html";
++        homepage = "https://elpa.gnu.org/devel/ftable.html";
          license = lib.licenses.free;
-@@ -3597,7 +3422,6 @@
+       };
+     }
+@@ -3637,7 +3449,6 @@
    gcmh = callPackage (
      {
        elpaBuild,
@@ -2022,16 +3052,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3609,7 +3433,7 @@
-         url = "https://elpa.gnu.org/packages/gcmh-0.2.1.tar";
-         sha256 = "030w493ilmc7w13jizwqsc33a424qjgicy1yxvlmy08yipnw3587";
+@@ -3649,9 +3460,9 @@
+         url = "https://elpa.gnu.org/devel/gcmh-0.2.1.0.20201116.225142.tar";
+         sha256 = "0yb47avdy5f3a2g9cg2028h5agsqpddsbfsc6ncavnxnnyiccj8h";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/gcmh.html";
+-        homepage = "https://elpa.gnu.org/packages/gcmh.html";
++        homepage = "https://elpa.gnu.org/devel/gcmh.html";
          license = lib.licenses.free;
-@@ -3619,7 +3443,6 @@
+       };
+     }
+@@ -3659,7 +3470,6 @@
    ggtags = callPackage (
      {
        elpaBuild,
@@ -2039,16 +3072,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3631,7 +3454,7 @@
-         url = "https://elpa.gnu.org/packages/ggtags-0.9.0.tar";
-         sha256 = "02gj8ghkk35clyscbvp1p1nlhmgm5h9g2cy4mavnfmx7jikmr4m3";
+@@ -3671,9 +3481,9 @@
+         url = "https://elpa.gnu.org/devel/ggtags-0.9.0.0.20230602.13355.tar";
+         sha256 = "1krykf1hknczhdhh8rfj4vzcba87q5sjbv0p2y41mcvmmfnhharw";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ggtags.html";
+-        homepage = "https://elpa.gnu.org/packages/ggtags.html";
++        homepage = "https://elpa.gnu.org/devel/ggtags.html";
          license = lib.licenses.free;
-@@ -3642,7 +3465,6 @@
+       };
+     }
+@@ -3682,7 +3492,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -2056,9 +3092,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3654,10 +3476,7 @@
-         url = "https://elpa.gnu.org/packages/gited-0.6.0.tar";
-         sha256 = "1s2h6y1adh28pvm3h5bivfja2nqnzm8w9sfza894pxf96kwk3pg2";
+@@ -3694,12 +3503,9 @@
+         url = "https://elpa.gnu.org/devel/gited-0.6.0.0.20221221.75709.tar";
+         sha256 = "095679pq1lam42zran5qjk3zd4gf908vd5fkq9jppqlilcsqf7zb";
        };
 -      packageRequires = [
 -        cl-lib
@@ -2066,9 +3102,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/gited.html";
+-        homepage = "https://elpa.gnu.org/packages/gited.html";
++        homepage = "https://elpa.gnu.org/devel/gited.html";
          license = lib.licenses.free;
-@@ -3689,7 +3508,6 @@
+       };
+     }
+@@ -3721,7 +3527,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gle-mode.html";
++        homepage = "https://elpa.gnu.org/devel/gle-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3729,7 +3535,6 @@
    gnat-compiler = callPackage (
      {
        elpaBuild,
@@ -2076,9 +3124,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        wisi,
-@@ -3702,10 +3520,7 @@
-         url = "https://elpa.gnu.org/packages/gnat-compiler-1.0.3.tar";
-         sha256 = "1chydgswab2m81m3kbd31b1akyw4v1c9468wlfxpg2yydy8fc7vs";
+@@ -3742,12 +3547,9 @@
+         url = "https://elpa.gnu.org/devel/gnat-compiler-1.0.3.0.20230915.165808.tar";
+         sha256 = "0rm0s33nl9dzghlfsprycr2na412z4vnfc69q2pc6nlazsliz6w0";
        };
 -      packageRequires = [
 -        emacs
@@ -2086,9 +3134,77 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ wisi ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/gnat-compiler.html";
+-        homepage = "https://elpa.gnu.org/packages/gnat-compiler.html";
++        homepage = "https://elpa.gnu.org/devel/gnat-compiler.html";
          license = lib.licenses.free;
-@@ -3849,7 +3664,6 @@
+       };
+     }
+@@ -3768,7 +3570,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gnome-c-style.html";
++        homepage = "https://elpa.gnu.org/devel/gnome-c-style.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3790,7 +3592,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gnorb.html";
++        homepage = "https://elpa.gnu.org/devel/gnorb.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3798,7 +3600,6 @@
+   gnu-elpa = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -3810,9 +3611,9 @@
+         url = "https://elpa.gnu.org/devel/gnu-elpa-1.1.0.20221212.224322.tar";
+         sha256 = "0hk9ha7f0721wnsnjazpr970lfa4q03dhpxxffw9qcn1mlvh8qb8";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gnu-elpa.html";
++        homepage = "https://elpa.gnu.org/devel/gnu-elpa.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3833,7 +3634,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gnu-elpa-keyring-update.html";
++        homepage = "https://elpa.gnu.org/devel/gnu-elpa-keyring-update.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3861,7 +3662,7 @@
+         xpm
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gnugo.html";
++        homepage = "https://elpa.gnu.org/devel/gnugo.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3882,7 +3683,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gnus-mock.html";
++        homepage = "https://elpa.gnu.org/devel/gnus-mock.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3890,7 +3691,6 @@
    gpastel = callPackage (
      {
        elpaBuild,
@@ -2096,16 +3212,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3861,7 +3675,7 @@
-         url = "https://elpa.gnu.org/packages/gpastel-0.5.0.tar";
-         sha256 = "12y1ysgnqjvsdp5gal90mp2wplif7rq1cj61393l6gf3pgv6jkzc";
+@@ -3902,9 +3702,9 @@
+         url = "https://elpa.gnu.org/devel/gpastel-0.5.0.0.20231030.71342.tar";
+         sha256 = "1d5pj1rk0xv2fww827yplpcll5hy8w9fkcm9c8wf4yi3l6igkmgz";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/gpastel.html";
+-        homepage = "https://elpa.gnu.org/packages/gpastel.html";
++        homepage = "https://elpa.gnu.org/devel/gpastel.html";
          license = lib.licenses.free;
-@@ -3871,7 +3685,6 @@
+       };
+     }
+@@ -3912,7 +3712,6 @@
    gpr-mode = callPackage (
      {
        elpaBuild,
@@ -2113,15 +3232,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        gnat-compiler,
        lib,
-@@ -3886,7 +3699,6 @@
-         sha256 = "1qdk2pkdxggfhj8gm39jb2b29g0gbw50vgil6rv3z0q7nlhpm2fp";
+@@ -3927,12 +3726,11 @@
+         sha256 = "1m768s196027zl402vmfvdzvdl3whbjg5lyfiwjx25d9gfx32351";
        };
        packageRequires = [
 -        emacs
          gnat-compiler
          wisi
        ];
-@@ -3899,7 +3711,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gpr-mode.html";
++        homepage = "https://elpa.gnu.org/devel/gpr-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3940,7 +3738,6 @@
    gpr-query = callPackage (
      {
        elpaBuild,
@@ -2129,15 +3254,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        gnat-compiler,
        lib,
-@@ -3914,7 +3725,6 @@
-         sha256 = "1y283x549w544x37lmh25n19agyah2iz0b052hx8br4rnjdd9ii3";
+@@ -3955,12 +3752,11 @@
+         sha256 = "0j0p685v1v0byma8x5lpihvfj6hyg30dx8jqa6q0xmm2c6i8cqai";
        };
        packageRequires = [
 -        emacs
          gnat-compiler
          wisi
        ];
-@@ -3927,7 +3737,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/gpr-query.html";
++        homepage = "https://elpa.gnu.org/devel/gpr-query.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -3968,7 +3764,6 @@
    graphql = callPackage (
      {
        elpaBuild,
@@ -2145,16 +3276,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -3939,7 +3748,7 @@
-         url = "https://elpa.gnu.org/packages/graphql-0.1.2.tar";
-         sha256 = "1blpsj6sav3z9gj733cccdhpdnyvnvxp48z1hnjh0f0fl5avvkix";
+@@ -3980,9 +3775,9 @@
+         url = "https://elpa.gnu.org/devel/graphql-0.1.2.0.20221202.2453.tar";
+         sha256 = "0wh1lnn85nj026iln02b7p5hgrwd3dmqjkv48gc33ypyd4afh31z";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/graphql.html";
+-        homepage = "https://elpa.gnu.org/packages/graphql.html";
++        homepage = "https://elpa.gnu.org/devel/graphql.html";
          license = lib.licenses.free;
-@@ -3950,7 +3759,6 @@
+       };
+     }
+@@ -3991,7 +3786,6 @@
      {
        compat,
        elpaBuild,
@@ -2162,17 +3296,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -3958,14 +3766,13 @@
+@@ -3999,18 +3793,17 @@
      elpaBuild {
        pname = "greader";
        ename = "greader";
--      version = "0.11.13";
-+      version = "0.11.15";
+-      version = "0.11.13.0.20240712.232251";
++      version = "0.11.15.0.20240806.162404";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/greader-0.11.13.tar";
--        sha256 = "0kyfws0b5dahf96b9wx06hmx0a0qsmywx6bay6xl6a5a4lchszsn";
-+        url = "https://elpa.gnu.org/packages/greader-0.11.15.tar";
-+        sha256 = "0052gsjdqnlxgwd8l3h3x2zh2lzw76cwfdxvgxdk6x1g4cvhmjbx";
+-        url = "https://elpa.gnu.org/devel/greader-0.11.13.0.20240712.232251.tar";
+-        sha256 = "08gajcssq4h84r61sh1hpg86dklrh86slvd3q5b65nlwps5mslh6";
++        url = "https://elpa.gnu.org/devel/greader-0.11.15.0.20240806.162404.tar";
++        sha256 = "11mh3cii9713bdl00kcxf2jhk04k9yi4x2bpazymz1iwfg4pk1hq";
        };
        packageRequires = [
          compat
@@ -2180,7 +3314,21 @@ index 9610c4070262..d9839c4d46e5 100644
          seq
        ];
        meta = {
-@@ -3998,19 +3805,18 @@
+-        homepage = "https://elpa.gnu.org/packages/greader.html";
++        homepage = "https://elpa.gnu.org/devel/greader.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4031,7 +3824,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/greenbar.html";
++        homepage = "https://elpa.gnu.org/devel/greenbar.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4039,21 +3832,20 @@
    gtags-mode = callPackage (
      {
        elpaBuild,
@@ -2191,20 +3339,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "gtags-mode";
        ename = "gtags-mode";
--      version = "1.8";
-+      version = "1.8.1";
+-      version = "1.8.0.20240712.131914";
++      version = "1.8.1.0.20240808.153728";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/gtags-mode-1.8.tar";
--        sha256 = "1rd0a3q45b5i46hi8snf25cyv65b7699ghbz8c6hrr4991h3ksll";
-+        url = "https://elpa.gnu.org/packages/gtags-mode-1.8.1.tar";
-+        sha256 = "1n4mc33hz12p0fljrs4big317148272vz2zn16n98sakpv7jk4b6";
+-        url = "https://elpa.gnu.org/devel/gtags-mode-1.8.0.20240712.131914.tar";
+-        sha256 = "1rzmgzirxxrhm8f3vbwf76nrrzd1svf4ddy20h0khp7ycldhd3hp";
++        url = "https://elpa.gnu.org/devel/gtags-mode-1.8.1.0.20240808.153728.tar";
++        sha256 = "1bfblsay8qsglhh4iqhv9wl8s445piwykyx4lz7cbn74wpn2prin";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/gtags-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/gtags-mode.html";
++        homepage = "https://elpa.gnu.org/devel/gtags-mode.html";
          license = lib.licenses.free;
-@@ -4021,7 +3827,6 @@
+       };
+     }
+@@ -4062,7 +3854,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -2212,7 +3363,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        nadvice,
-@@ -4036,7 +3841,6 @@
+@@ -4077,11 +3868,10 @@
        };
        packageRequires = [
          cl-lib
@@ -2220,7 +3371,12 @@ index 9610c4070262..d9839c4d46e5 100644
          nadvice
        ];
        meta = {
-@@ -4048,7 +3852,6 @@
+-        homepage = "https://elpa.gnu.org/packages/guess-language.html";
++        homepage = "https://elpa.gnu.org/devel/guess-language.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4089,7 +3879,6 @@
    hcel = callPackage (
      {
        elpaBuild,
@@ -2228,16 +3384,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4060,7 +3863,7 @@
-         url = "https://elpa.gnu.org/packages/hcel-1.0.0.tar";
-         sha256 = "1pm3d0nz2mpf667jkjlmlidh203i4d4gk0n8xd3r66bzwc4l042b";
+@@ -4101,9 +3890,9 @@
+         url = "https://elpa.gnu.org/devel/hcel-1.0.0.0.20221012.11633.tar";
+         sha256 = "03k08w10bvl6fz7nkmv2d7kksphxigw6cwfhfq0kkgxn4l8h37an";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/hcel.html";
+-        homepage = "https://elpa.gnu.org/packages/hcel.html";
++        homepage = "https://elpa.gnu.org/devel/hcel.html";
          license = lib.licenses.free;
-@@ -4091,7 +3894,6 @@
+       };
+     }
+@@ -4124,7 +3913,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/heap.html";
++        homepage = "https://elpa.gnu.org/devel/heap.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4132,7 +3921,6 @@
    hiddenquote = callPackage (
      {
        elpaBuild,
@@ -2245,16 +3413,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4103,7 +3905,7 @@
-         url = "https://elpa.gnu.org/packages/hiddenquote-1.2.tar";
-         sha256 = "051aqiq77n487lnsxxwa8q0vyzk6m2fwi3l7xwvrl49p5xpia6zr";
+@@ -4144,9 +3932,9 @@
+         url = "https://elpa.gnu.org/devel/hiddenquote-1.2.0.20231107.184113.tar";
+         sha256 = "0iy7mxqhph4kmp4a96r141f4dpk5vwiydx9i9gx5c13zzwvy2y7r";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/hiddenquote.html";
+-        homepage = "https://elpa.gnu.org/packages/hiddenquote.html";
++        homepage = "https://elpa.gnu.org/devel/hiddenquote.html";
          license = lib.licenses.free;
-@@ -4134,7 +3936,6 @@
+       };
+     }
+@@ -4167,7 +3955,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/highlight-escape-sequences.html";
++        homepage = "https://elpa.gnu.org/devel/highlight-escape-sequences.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4175,7 +3963,6 @@
    hook-helpers = callPackage (
      {
        elpaBuild,
@@ -2262,16 +3442,51 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4146,7 +3947,7 @@
-         url = "https://elpa.gnu.org/packages/hook-helpers-1.1.1.tar";
-         sha256 = "05nqlshdqh32smav58hzqg8wp04h7w9sxr239qrz4wqxwlxlv9im";
+@@ -4187,9 +3974,9 @@
+         url = "https://elpa.gnu.org/devel/hook-helpers-1.1.1.0.20201201.93957.tar";
+         sha256 = "0x3358k5lglnb4yf27c2ybzlsw9jp4n4jh5sizczl9n8g1vxbgkb";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/hook-helpers.html";
+-        homepage = "https://elpa.gnu.org/packages/hook-helpers.html";
++        homepage = "https://elpa.gnu.org/devel/hook-helpers.html";
          license = lib.licenses.free;
-@@ -4203,7 +4004,6 @@
+       };
+     }
+@@ -4210,7 +3997,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/html5-schema.html";
++        homepage = "https://elpa.gnu.org/devel/html5-schema.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4218,7 +4005,6 @@
+   hydra = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+       lv,
+@@ -4231,12 +4017,9 @@
+         url = "https://elpa.gnu.org/devel/hydra-0.15.0.0.20221030.224757.tar";
+         sha256 = "1d8xdxv9j3vb0jkq6bx3f6kbjc990lbmdr78yqchai861hhllmdn";
+       };
+-      packageRequires = [
+-        emacs
+-        lv
+-      ];
++      packageRequires = [ lv ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/hydra.html";
++        homepage = "https://elpa.gnu.org/devel/hydra.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4244,21 +4027,20 @@
    hyperbole = callPackage (
      {
        elpaBuild,
@@ -2279,30 +3494,54 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4215,7 +4015,7 @@
-         url = "https://elpa.gnu.org/packages/hyperbole-9.0.1.tar";
-         sha256 = "0gjscqa0zagbymm6wfilvc8g68f8myv90ryd8kqfcpy81fh4dhiz";
+     elpaBuild {
+       pname = "hyperbole";
+       ename = "hyperbole";
+-      version = "9.0.2pre0.20240707.235928";
++      version = "9.0.2pre0.20240819.10443";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/hyperbole-9.0.2pre0.20240707.235928.tar";
+-        sha256 = "1rrj0zmc5wfrdzzwpihpxrw6xawswnkszb1753p5sg3sxmj5h2kw";
++        url = "https://elpa.gnu.org/devel/hyperbole-9.0.2pre0.20240819.10443.tar";
++        sha256 = "0j3rz9hpqbv8757y3cbg5yx1kf56f5wkdvncch5pmg774v4lk5cl";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/hyperbole.html";
+-        homepage = "https://elpa.gnu.org/packages/hyperbole.html";
++        homepage = "https://elpa.gnu.org/devel/hyperbole.html";
          license = lib.licenses.free;
-@@ -4252,10 +4052,10 @@
-     elpaBuild {
-       pname = "ilist";
-       ename = "ilist";
--      version = "0.3";
-+      version = "0.4";
-       src = fetchurl {
--        url = "https://elpa.gnu.org/packages/ilist-0.3.tar";
--        sha256 = "01a522sqx7j5m6b1k8xn71963igm93cd7ms1aawh1v2wmb09vbhm";
-+        url = "https://elpa.gnu.org/packages/ilist-0.4.tar";
-+        sha256 = "1hsja208yaszviv8p3mzi04j0jz8ij02nbl1y6shk3b965sflhyp";
+       };
+     }
+@@ -4279,7 +4061,7 @@
        };
        packageRequires = [ ];
        meta = {
-@@ -4267,19 +4067,18 @@
+-        homepage = "https://elpa.gnu.org/packages/idlwave.html";
++        homepage = "https://elpa.gnu.org/devel/idlwave.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4293,14 +4075,14 @@
+     elpaBuild {
+       pname = "ilist";
+       ename = "ilist";
+-      version = "0.3.0.20240219.40214";
++      version = "0.4.0.20240807.41050";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/ilist-0.3.0.20240219.40214.tar";
+-        sha256 = "0nxwvnpnyccx384f8ik0z8a74fksvwrmpdzk4wia1x6wdwwvblvs";
++        url = "https://elpa.gnu.org/devel/ilist-0.4.0.20240807.41050.tar";
++        sha256 = "1j9ihvkbribvach3z23qw1fcf03gm9ijhmh6mrcvagcy7gllz02n";
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ilist.html";
++        homepage = "https://elpa.gnu.org/devel/ilist.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4308,21 +4090,20 @@
    inspector = callPackage (
      {
        elpaBuild,
@@ -2313,20 +3552,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "inspector";
        ename = "inspector";
--      version = "0.36";
-+      version = "0.37";
+-      version = "0.36.0.20230925.194622";
++      version = "0.37.0.20240731.203714";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/inspector-0.36.tar";
--        sha256 = "0hbh4a71w4yxicn7v7v492i7iv0ncv5sxwwsbwknbl9ixm482h2z";
-+        url = "https://elpa.gnu.org/packages/inspector-0.37.tar";
-+        sha256 = "0825qd5ldx63li3vf89dsizn6w2gj87jn16yrfw0bxxn5jg255a0";
+-        url = "https://elpa.gnu.org/devel/inspector-0.36.0.20230925.194622.tar";
+-        sha256 = "1g989zgbhila0f4yca70iwgnqr0zcainji9mps0ywrmlmn270gdv";
++        url = "https://elpa.gnu.org/devel/inspector-0.37.0.20240731.203714.tar";
++        sha256 = "0w6hqi2hv7vps8l5mgzvgxn53wxnyc24fhrmvxldajw8q8isi122";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/inspector.html";
+-        homepage = "https://elpa.gnu.org/packages/inspector.html";
++        homepage = "https://elpa.gnu.org/devel/inspector.html";
          license = lib.licenses.free;
-@@ -4290,7 +4089,6 @@
+       };
+     }
+@@ -4331,7 +4112,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -2334,9 +3576,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4302,10 +4100,7 @@
-         url = "https://elpa.gnu.org/packages/ioccur-2.6.tar";
-         sha256 = "0xyx5xd46n5x078k7pv022h84xmxv7fkh31ddib872bmnirhk6ln";
+@@ -4343,12 +4123,9 @@
+         url = "https://elpa.gnu.org/devel/ioccur-2.6.0.20211231.163129.tar";
+         sha256 = "0v048d1p95km3jwgs6x805fjg6qfv5pjwdwia1wzl9liqai21v1c";
        };
 -      packageRequires = [
 -        cl-lib
@@ -2344,9 +3586,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ioccur.html";
+-        homepage = "https://elpa.gnu.org/packages/ioccur.html";
++        homepage = "https://elpa.gnu.org/devel/ioccur.html";
          license = lib.licenses.free;
-@@ -4315,7 +4110,6 @@
+       };
+     }
+@@ -4356,7 +4133,6 @@
    isearch-mb = callPackage (
      {
        elpaBuild,
@@ -2354,16 +3599,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4327,7 +4121,7 @@
-         url = "https://elpa.gnu.org/packages/isearch-mb-0.8.tar";
-         sha256 = "1b4929vr5gib406p51zcvq1ysmzvnz6bs1lqwjp517kzp6r4gc5y";
+@@ -4368,9 +4144,9 @@
+         url = "https://elpa.gnu.org/devel/isearch-mb-0.8.0.20240310.84654.tar";
+         sha256 = "1rb97ir8nbv7ici8isjcm4bfaxakd6a05yxv9as2wv9xl8fzfhwq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/isearch-mb.html";
+-        homepage = "https://elpa.gnu.org/packages/isearch-mb.html";
++        homepage = "https://elpa.gnu.org/devel/isearch-mb.html";
          license = lib.licenses.free;
-@@ -4337,7 +4131,6 @@
+       };
+     }
+@@ -4378,7 +4154,6 @@
    iterators = callPackage (
      {
        elpaBuild,
@@ -2371,16 +3619,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4349,7 +4142,7 @@
-         url = "https://elpa.gnu.org/packages/iterators-0.1.1.tar";
-         sha256 = "1xcqvj9dail1irvj2nbfx9x106mcav104pp89jz2diamrky6ja49";
+@@ -4390,9 +4165,9 @@
+         url = "https://elpa.gnu.org/devel/iterators-0.1.1.0.20221221.80300.tar";
+         sha256 = "10cx933rk7f92jk8q87b69ls3w823fwxnr7i6j0bxpzjx66q15yk";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/iterators.html";
+-        homepage = "https://elpa.gnu.org/packages/iterators.html";
++        homepage = "https://elpa.gnu.org/devel/iterators.html";
          license = lib.licenses.free;
-@@ -4359,7 +4152,6 @@
+       };
+     }
+@@ -4400,7 +4175,6 @@
    ivy = callPackage (
      {
        elpaBuild,
@@ -2388,16 +3639,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4371,7 +4163,7 @@
-         url = "https://elpa.gnu.org/packages/ivy-0.14.2.tar";
-         sha256 = "1h9gfkkcw9nfw85m0mh08qfmi2y0jkvdk54qx0iy5p04ysmhs6k1";
+@@ -4412,9 +4186,9 @@
+         url = "https://elpa.gnu.org/devel/ivy-0.14.2.0.20240524.114155.tar";
+         sha256 = "0k6nyyc1pmwdsqbvrz1w2bchm426cbgffgqq37sm2n4wjzcvmfz9";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ivy.html";
+-        homepage = "https://elpa.gnu.org/packages/ivy.html";
++        homepage = "https://elpa.gnu.org/devel/ivy.html";
          license = lib.licenses.free;
-@@ -4382,7 +4174,6 @@
+       };
+     }
+@@ -4423,7 +4197,6 @@
      {
        avy,
        elpaBuild,
@@ -2405,7 +3659,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        ivy,
        lib,
-@@ -4397,7 +4188,6 @@
+@@ -4438,11 +4211,10 @@
        };
        packageRequires = [
          avy
@@ -2413,7 +3667,12 @@ index 9610c4070262..d9839c4d46e5 100644
          ivy
        ];
        meta = {
-@@ -4409,7 +4199,6 @@
+-        homepage = "https://elpa.gnu.org/packages/ivy-avy.html";
++        homepage = "https://elpa.gnu.org/devel/ivy-avy.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4450,7 +4222,6 @@
    ivy-explorer = callPackage (
      {
        elpaBuild,
@@ -2421,9 +3680,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        ivy,
        lib,
-@@ -4422,10 +4211,7 @@
-         url = "https://elpa.gnu.org/packages/ivy-explorer-0.3.2.tar";
-         sha256 = "0wv7gp2kznc6f6g9ky1gvq72i78ihp582kyks82h13w25rvh6f0a";
+@@ -4463,12 +4234,9 @@
+         url = "https://elpa.gnu.org/devel/ivy-explorer-0.3.2.0.20190909.192125.tar";
+         sha256 = "1jvahaswknvaia62cq8bz5lx55fb1c07zr63n7awcp0sajk3ph3z";
        };
 -      packageRequires = [
 -        emacs
@@ -2431,9 +3690,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ ivy ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ivy-explorer.html";
+-        homepage = "https://elpa.gnu.org/packages/ivy-explorer.html";
++        homepage = "https://elpa.gnu.org/devel/ivy-explorer.html";
          license = lib.licenses.free;
-@@ -4435,7 +4221,6 @@
+       };
+     }
+@@ -4476,7 +4244,6 @@
    ivy-hydra = callPackage (
      {
        elpaBuild,
@@ -2441,15 +3703,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        hydra,
        ivy,
-@@ -4450,7 +4235,6 @@
-         sha256 = "1p08rpj3ac2rwjcqbzkq9r5pmc1d9ci7s9bl0qv5cj5r8wpl69mx";
+@@ -4491,12 +4258,11 @@
+         sha256 = "1paqprwizhavr1kfijfbr0my3ncmw94821d3c9qj1fnjkp3nfj4x";
        };
        packageRequires = [
 -        emacs
          hydra
          ivy
        ];
-@@ -4463,7 +4247,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ivy-hydra.html";
++        homepage = "https://elpa.gnu.org/devel/ivy-hydra.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4504,7 +4270,6 @@
    ivy-posframe = callPackage (
      {
        elpaBuild,
@@ -2457,15 +3725,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        ivy,
        lib,
-@@ -4478,7 +4261,6 @@
-         sha256 = "027lbddg4rc44jpvxsqyw9n9pi1bnsssfislg2il3hbr86v88va9";
+@@ -4519,12 +4284,11 @@
+         sha256 = "03v4k7hx2bdxhjghanpmy9r50q9ksmz2xcwypxxhyywlglfk0d69";
        };
        packageRequires = [
 -        emacs
          ivy
          posframe
        ];
-@@ -4491,7 +4273,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ivy-posframe.html";
++        homepage = "https://elpa.gnu.org/devel/ivy-posframe.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4532,7 +4296,6 @@
    jami-bot = callPackage (
      {
        elpaBuild,
@@ -2473,16 +3747,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4503,7 +4284,7 @@
-         url = "https://elpa.gnu.org/packages/jami-bot-0.0.4.tar";
-         sha256 = "1dp4k5y7qy793m3fyxvkk57bfy42kac2w5wvy7zqzd4lckm0a93z";
+@@ -4544,9 +4307,9 @@
+         url = "https://elpa.gnu.org/devel/jami-bot-0.0.4.0.20240204.184721.tar";
+         sha256 = "04zdnrah3jypkyx8dl0ns7cjcws5yv4d56ixaa94vjjjvyw9d8mv";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/jami-bot.html";
+-        homepage = "https://elpa.gnu.org/packages/jami-bot.html";
++        homepage = "https://elpa.gnu.org/devel/jami-bot.html";
          license = lib.licenses.free;
-@@ -4513,7 +4294,6 @@
+       };
+     }
+@@ -4554,7 +4317,6 @@
    jarchive = callPackage (
      {
        elpaBuild,
@@ -2490,16 +3767,37 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4525,7 +4305,7 @@
-         url = "https://elpa.gnu.org/packages/jarchive-0.11.0.tar";
-         sha256 = "17klpdrv74hgpwnhknbihg90j6sbikf4j62lq0vbfv3s7r0a0gb8";
+@@ -4566,9 +4328,9 @@
+         url = "https://elpa.gnu.org/devel/jarchive-0.11.0.0.20231010.221311.tar";
+         sha256 = "122qffkbl5in1y1zpphn38kmg49xpvddxzf8im9hcvigf7dik6f5";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/jarchive.html";
+-        homepage = "https://elpa.gnu.org/packages/jarchive.html";
++        homepage = "https://elpa.gnu.org/devel/jarchive.html";
          license = lib.licenses.free;
-@@ -4579,22 +4359,18 @@
+       };
+     }
+@@ -4589,7 +4351,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/javaimp.html";
++        homepage = "https://elpa.gnu.org/devel/javaimp.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4611,7 +4373,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/jgraph-mode.html";
++        homepage = "https://elpa.gnu.org/devel/jgraph-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4620,24 +4382,20 @@
      {
        compat,
        elpaBuild,
@@ -2510,13 +3808,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "jinx";
        ename = "jinx";
--      version = "1.9";
-+      version = "1.10";
+-      version = "1.9.0.20240708.212221";
++      version = "1.10.0.20240724.91709";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/jinx-1.9.tar";
--        sha256 = "0k6km295y5w13kl18v9b6y0szdccf89nbar3zkdincy4iid5z6n1";
-+        url = "https://elpa.gnu.org/packages/jinx-1.10.tar";
-+        sha256 = "19l1wcrv610l6alb9xzyfmdkmnzgcf60z3557q4dkgvz35959p4y";
+-        url = "https://elpa.gnu.org/devel/jinx-1.9.0.20240708.212221.tar";
+-        sha256 = "10lp9pnlxaxr1rblkg3996m6bvhdkqhc4my8gxbswxsv9djaw621";
++        url = "https://elpa.gnu.org/devel/jinx-1.10.0.20240724.91709.tar";
++        sha256 = "1pfx68hcd0gfs78kq2xwr34cq6p1fm6ab4kmmhalld87jkq11ss1";
        };
 -      packageRequires = [
 -        compat
@@ -2524,9 +3822,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/jinx.html";
+-        homepage = "https://elpa.gnu.org/packages/jinx.html";
++        homepage = "https://elpa.gnu.org/devel/jinx.html";
          license = lib.licenses.free;
-@@ -4605,7 +4381,6 @@
+       };
+     }
+@@ -4646,24 +4404,20 @@
      {
        compat,
        elpaBuild,
@@ -2534,9 +3835,16 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4617,10 +4392,7 @@
-         url = "https://elpa.gnu.org/packages/jit-spell-0.4.tar";
-         sha256 = "0p9nf2n0x6c6xl32aczghzipx8n5aq7a1x6r2s78xvpwr299k998";
+     elpaBuild {
+       pname = "jit-spell";
+       ename = "jit-spell";
+-      version = "0.4.0.20240604.141707";
++      version = "0.4.0.20240810.110215";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/jit-spell-0.4.0.20240604.141707.tar";
+-        sha256 = "0qz81zrqhdymir9kbmkyavb591abv2j5iz1in2y0v96hpilxfdw6";
++        url = "https://elpa.gnu.org/devel/jit-spell-0.4.0.20240810.110215.tar";
++        sha256 = "0k4icsk8wdshdza9mgdlfyg5ybnhkzdwjjkjq4s2g6d5h0ai1xzl";
        };
 -      packageRequires = [
 -        compat
@@ -2544,9 +3852,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/jit-spell.html";
+-        homepage = "https://elpa.gnu.org/packages/jit-spell.html";
++        homepage = "https://elpa.gnu.org/devel/jit-spell.html";
          license = lib.licenses.free;
-@@ -4631,7 +4403,6 @@
+       };
+     }
+@@ -4672,7 +4426,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -2554,9 +3865,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4643,10 +4414,7 @@
-         url = "https://elpa.gnu.org/packages/js2-mode-20231224.tar";
-         sha256 = "023z76zxh5q6g26x7qlgf9476lj95sj84d5s3aqhy6xyskkyyg6c";
+@@ -4684,12 +4437,9 @@
+         url = "https://elpa.gnu.org/devel/js2-mode-20231224.0.20240418.608.tar";
+         sha256 = "0l0pcq8v2mnig6jb2qamnm3ih37bl0vlknzqkp3vsznlasjm5srj";
        };
 -      packageRequires = [
 -        cl-lib
@@ -2564,9 +3875,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/js2-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/js2-mode.html";
++        homepage = "https://elpa.gnu.org/devel/js2-mode.html";
          license = lib.licenses.free;
-@@ -4656,7 +4424,6 @@
+       };
+     }
+@@ -4697,7 +4447,6 @@
    json-mode = callPackage (
      {
        elpaBuild,
@@ -2574,16 +3888,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4668,7 +4435,7 @@
-         url = "https://elpa.gnu.org/packages/json-mode-0.2.tar";
-         sha256 = "1ix8nq9rjfgbq8vzzjp179j2wa11il0ys8fjjy9gnlqwk6lnk86h";
+@@ -4709,9 +4458,9 @@
+         url = "https://elpa.gnu.org/devel/json-mode-0.2.0.20221221.80401.tar";
+         sha256 = "0hr0dqnz3c9bc78k3nnwrhwqhgyjq1qpnjfa7wd9bsla3gfp88hk";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/json-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/json-mode.html";
++        homepage = "https://elpa.gnu.org/devel/json-mode.html";
          license = lib.licenses.free;
-@@ -4678,7 +4445,6 @@
+       };
+     }
+@@ -4719,21 +4468,20 @@
    jsonrpc = callPackage (
      {
        elpaBuild,
@@ -2591,16 +3908,35 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4690,7 +4456,7 @@
-         url = "https://elpa.gnu.org/packages/jsonrpc-1.0.25.tar";
-         sha256 = "18f0g8j1rd2fpa707w6fll6ryj7mg6hbcy2pc3xff2a4ps8zv12b";
+     elpaBuild {
+       pname = "jsonrpc";
+       ename = "jsonrpc";
+-      version = "1.0.25.0.20240616.203826";
++      version = "1.0.25.0.20240720.4208";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/jsonrpc-1.0.25.0.20240616.203826.tar";
+-        sha256 = "0jkhhds21vw4i03ya8lflkkh0yaqxqhj49zdzb1l7wgsb499hhya";
++        url = "https://elpa.gnu.org/devel/jsonrpc-1.0.25.0.20240720.4208.tar";
++        sha256 = "0r5aw8w5qxf2kqxh4x4q1lyhci2cbcxf31shshagf16zpcm71qz3";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/jsonrpc.html";
+-        homepage = "https://elpa.gnu.org/packages/jsonrpc.html";
++        homepage = "https://elpa.gnu.org/devel/jsonrpc.html";
          license = lib.licenses.free;
-@@ -4721,7 +4487,6 @@
+       };
+     }
+@@ -4754,7 +4502,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/jumpc.html";
++        homepage = "https://elpa.gnu.org/devel/jumpc.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4762,7 +4510,6 @@
    kind-icon = callPackage (
      {
        elpaBuild,
@@ -2608,9 +3944,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        svg-lib,
-@@ -4734,10 +4499,7 @@
-         url = "https://elpa.gnu.org/packages/kind-icon-0.2.2.tar";
-         sha256 = "1zafx7rvfyahb7zzl2n9gpb2lc8x3k0bkcap2fl0n54aw4j98i69";
+@@ -4770,17 +4517,14 @@
+     elpaBuild {
+       pname = "kind-icon";
+       ename = "kind-icon";
+-      version = "0.2.2.0.20240321.120430";
++      version = "0.2.2.0.20240717.130344";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/kind-icon-0.2.2.0.20240321.120430.tar";
+-        sha256 = "1cwp2cc2qy36s4zz6arfr760a9x77h0cj42q6a0s32l56sddh7ws";
++        url = "https://elpa.gnu.org/devel/kind-icon-0.2.2.0.20240717.130344.tar";
++        sha256 = "1rp4fx1ygwaz4sd26xkp3iz008dwg430dx7xzdba0prycdc9kh7f";
        };
 -      packageRequires = [
 -        emacs
@@ -2618,9 +3962,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ svg-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/kind-icon.html";
+-        homepage = "https://elpa.gnu.org/packages/kind-icon.html";
++        homepage = "https://elpa.gnu.org/devel/kind-icon.html";
          license = lib.licenses.free;
-@@ -4747,7 +4509,6 @@
+       };
+     }
+@@ -4788,7 +4532,6 @@
    kiwix = callPackage (
      {
        elpaBuild,
@@ -2628,9 +3975,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        request,
-@@ -4760,10 +4521,7 @@
-         url = "https://elpa.gnu.org/packages/kiwix-1.1.5.tar";
-         sha256 = "1krmlyfjs8b7ibixbmv41vhg1gm7prck6lpp61v17fgig92a9k2s";
+@@ -4801,12 +4544,9 @@
+         url = "https://elpa.gnu.org/devel/kiwix-1.1.5.0.20220316.84759.tar";
+         sha256 = "0pi543y1gzkhi9chzwfmp9is8jnp31wx69m9355afrvxdncq6gna";
        };
 -      packageRequires = [
 -        emacs
@@ -2638,9 +3985,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ request ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/kiwix.html";
+-        homepage = "https://elpa.gnu.org/packages/kiwix.html";
++        homepage = "https://elpa.gnu.org/devel/kiwix.html";
          license = lib.licenses.free;
-@@ -4773,7 +4531,6 @@
+       };
+     }
+@@ -4814,7 +4554,6 @@
    kmb = callPackage (
      {
        elpaBuild,
@@ -2648,18 +3998,18 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4785,13 +4542,34 @@
-         url = "https://elpa.gnu.org/packages/kmb-0.1.tar";
-         sha256 = "12klfmdjjlyjvrzz3rx8dmamnag1fwljhs05jqwd0dv4a2q11gg5";
+@@ -4826,9 +4565,30 @@
+         url = "https://elpa.gnu.org/devel/kmb-0.1.0.20221221.80420.tar";
+         sha256 = "00zqrfh1nqn01azmkd2gy3il48h1sddp6addj9yfq4kwd7ylhym5";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
-       meta = {
-         homepage = "https://elpa.gnu.org/packages/kmb.html";
-         license = lib.licenses.free;
-       };
-     }
-   ) { };
++      meta = {
++        homepage = "https://elpa.gnu.org/devel/kmb.html";
++        license = lib.licenses.free;
++      };
++    }
++  ) { };
 +  kubed = callPackage (
 +    {
 +      elpaBuild,
@@ -2669,22 +4019,28 @@ index 9610c4070262..d9839c4d46e5 100644
 +    elpaBuild {
 +      pname = "kubed";
 +      ename = "kubed";
-+      version = "0.3.2";
++      version = "0.3.2.0.20240815.172320";
 +      src = fetchurl {
-+        url = "https://elpa.gnu.org/packages/kubed-0.3.2.tar";
-+        sha256 = "1adr74gdfvg9djd8hr457jgx2p08drc235l3p4ni76fnjngki1z2";
++        url = "https://elpa.gnu.org/devel/kubed-0.3.2.0.20240815.172320.tar";
++        sha256 = "0rzf1vyzmxm36w1ljxc09adqrp2w8bn0bn5gk5k0z4vy3r5yysj6";
 +      };
 +      packageRequires = [ ];
-+      meta = {
-+        homepage = "https://elpa.gnu.org/packages/kubed.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
-   landmark = callPackage (
-     {
-       elpaBuild,
-@@ -4817,7 +4595,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/kmb.html";
++        homepage = "https://elpa.gnu.org/devel/kubed.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4849,7 +4609,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/landmark.html";
++        homepage = "https://elpa.gnu.org/devel/landmark.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4858,7 +4618,6 @@
      {
        auctex,
        elpaBuild,
@@ -2692,7 +4048,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        transient,
-@@ -4832,7 +4609,6 @@
+@@ -4873,11 +4632,10 @@
        };
        packageRequires = [
          auctex
@@ -2700,7 +4056,12 @@ index 9610c4070262..d9839c4d46e5 100644
          transient
        ];
        meta = {
-@@ -4844,7 +4620,6 @@
+-        homepage = "https://elpa.gnu.org/packages/latex-table-wizard.html";
++        homepage = "https://elpa.gnu.org/devel/latex-table-wizard.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4885,7 +4643,6 @@
    leaf = callPackage (
      {
        elpaBuild,
@@ -2708,16 +4069,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4856,7 +4631,7 @@
-         url = "https://elpa.gnu.org/packages/leaf-4.5.5.tar";
-         sha256 = "1nvpl9ffma0ybbr7vlpcj7q33ja17zrswvl91bqljlmb4lb5121m";
+@@ -4897,9 +4654,9 @@
+         url = "https://elpa.gnu.org/devel/leaf-4.5.5.0.20230803.74443.tar";
+         sha256 = "1xkqwkkk3k5k3lg10amh2lvric2xcqd35ad30c0jyvzn9fsxkbn0";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/leaf.html";
+-        homepage = "https://elpa.gnu.org/packages/leaf.html";
++        homepage = "https://elpa.gnu.org/devel/leaf.html";
          license = lib.licenses.free;
-@@ -4867,7 +4642,6 @@
+       };
+     }
+@@ -4908,7 +4665,6 @@
      {
        dash,
        elpaBuild,
@@ -2725,7 +4089,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        m-buffer,
-@@ -4882,7 +4656,6 @@
+@@ -4923,11 +4679,10 @@
        };
        packageRequires = [
          dash
@@ -2733,7 +4097,21 @@ index 9610c4070262..d9839c4d46e5 100644
          m-buffer
        ];
        meta = {
-@@ -4920,7 +4693,6 @@
+-        homepage = "https://elpa.gnu.org/packages/lentic.html";
++        homepage = "https://elpa.gnu.org/devel/lentic.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4953,7 +4708,7 @@
+         web-server
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/lentic-server.html";
++        homepage = "https://elpa.gnu.org/devel/lentic-server.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -4961,7 +4716,6 @@
    let-alist = callPackage (
      {
        elpaBuild,
@@ -2741,16 +4119,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -4932,7 +4704,7 @@
-         url = "https://elpa.gnu.org/packages/let-alist-1.0.6.tar";
-         sha256 = "1fk1yl2cg4gxcn02n2gki289dgi3lv56n0akkm2h7dhhbgfr6gqm";
+@@ -4973,9 +4727,9 @@
+         url = "https://elpa.gnu.org/devel/let-alist-1.0.6.0.20240102.14710.tar";
+         sha256 = "1iyw8kaqgd5kmfzyzcmrnaa40bn6azvhlmsppnvfnwxgslcjgp1p";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/let-alist.html";
+-        homepage = "https://elpa.gnu.org/packages/let-alist.html";
++        homepage = "https://elpa.gnu.org/devel/let-alist.html";
          license = lib.licenses.free;
-@@ -4963,19 +4735,18 @@
+       };
+     }
+@@ -4996,7 +4750,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/lex.html";
++        homepage = "https://elpa.gnu.org/devel/lex.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5004,21 +4758,20 @@
    lin = callPackage (
      {
        elpaBuild,
@@ -2761,20 +4151,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "lin";
        ename = "lin";
--      version = "1.0.0";
-+      version = "1.1.0";
+-      version = "1.0.0.0.20240117.24849";
++      version = "1.1.0.0.20240805.61912";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/lin-1.0.0.tar";
--        sha256 = "1yxvpgh3sbw0d0zkjfgbhjc2bziqvkyj7fgwcl3814q7hh8m4146";
-+        url = "https://elpa.gnu.org/packages/lin-1.1.0.tar";
-+        sha256 = "1rf81r8ylq2cccx4svdkiy2rvz1rq6cw0dakrcd4jrrscww52d7c";
+-        url = "https://elpa.gnu.org/devel/lin-1.0.0.0.20240117.24849.tar";
+-        sha256 = "1yjqq1zzv0a7ydhjjh7ycgwd8fzlkvza3m8dm9wa45lqljf5ysim";
++        url = "https://elpa.gnu.org/devel/lin-1.1.0.0.20240805.61912.tar";
++        sha256 = "1r7l28h60cv3ba361rq1r6ksf8401q147j4n76q6d51w4v0gvjfm";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/lin.html";
+-        homepage = "https://elpa.gnu.org/packages/lin.html";
++        homepage = "https://elpa.gnu.org/devel/lin.html";
          license = lib.licenses.free;
-@@ -4985,7 +4756,6 @@
+       };
+     }
+@@ -5026,7 +4779,6 @@
    listen = callPackage (
      {
        elpaBuild,
@@ -2782,15 +4175,32 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        persist,
-@@ -5002,7 +4772,6 @@
-         sha256 = "1g1sv8fs8vl93fah7liaqzgwvc4b1chasx5151ayizz4q2qgwwbp";
+@@ -5037,20 +4789,19 @@
+     elpaBuild {
+       pname = "listen";
+       ename = "listen";
+-      version = "0.10pre0.20240419.165028";
++      version = "0.10pre0.20240818.210429";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/listen-0.10pre0.20240419.165028.tar";
+-        sha256 = "1bmjnigb4ly14i3n7wgd0jx4k0g06cf2n3dapfdwlv80bi57x20a";
++        url = "https://elpa.gnu.org/devel/listen-0.10pre0.20240818.210429.tar";
++        sha256 = "1cww04hcna6biv9928xrfwh6vxhp8n66z3ws1xckg08wj18apnwv";
        };
        packageRequires = [
 -        emacs
          persist
          taxy
          taxy-magit-section
-@@ -5017,7 +4786,6 @@
+         transient
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/listen.html";
++        homepage = "https://elpa.gnu.org/devel/listen.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5058,7 +4809,6 @@
    literate-scratch = callPackage (
      {
        elpaBuild,
@@ -2798,16 +4208,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5029,7 +4797,7 @@
-         url = "https://elpa.gnu.org/packages/literate-scratch-1.0.tar";
-         sha256 = "1rby70wfj6g0p4hc6xqzwgqj2g8780qm5mnjn95bl2wrvdi0ds6n";
+@@ -5070,9 +4820,9 @@
+         url = "https://elpa.gnu.org/devel/literate-scratch-1.0.0.20240621.41043.tar";
+         sha256 = "0k1vgb1pmrdhq0mlvrpgdsamqfbhvrjwm2jgixla82j7814zzckq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/literate-scratch.html";
+-        homepage = "https://elpa.gnu.org/packages/literate-scratch.html";
++        homepage = "https://elpa.gnu.org/devel/literate-scratch.html";
          license = lib.licenses.free;
-@@ -5039,7 +4807,6 @@
+       };
+     }
+@@ -5080,7 +4830,6 @@
    llm = callPackage (
      {
        elpaBuild,
@@ -2815,17 +4228,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        plz,
-@@ -5047,15 +4814,12 @@
+@@ -5088,17 +4837,14 @@
      elpaBuild {
        pname = "llm";
        ename = "llm";
--      version = "0.16.1";
-+      version = "0.17.1";
+-      version = "0.16.1.0.20240706.201250";
++      version = "0.17.1.0.20240817.163032";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/llm-0.16.1.tar";
--        sha256 = "1fqn4fdxhazpmlh8pf6ihnh132zjqrixry3kyymsmwang6vh2y7s";
-+        url = "https://elpa.gnu.org/packages/llm-0.17.1.tar";
-+        sha256 = "15raqqychsag53q4pnlh6iwzb81z9zmi7nd0x5zkfpf4q71llsxc";
+-        url = "https://elpa.gnu.org/devel/llm-0.16.1.0.20240706.201250.tar";
+-        sha256 = "0kx90fqdsp762774f07jb4m9vr4lnimls45g4a16rq7xy783cd57";
++        url = "https://elpa.gnu.org/devel/llm-0.17.1.0.20240817.163032.tar";
++        sha256 = "13c6fr5xjiynya6dx39bp5zs9q0csq98a92nb8mg4bdx6lkldqaa";
        };
 -      packageRequires = [
 -        emacs
@@ -2833,9 +4246,62 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ plz ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/llm.html";
+-        homepage = "https://elpa.gnu.org/packages/llm.html";
++        homepage = "https://elpa.gnu.org/devel/llm.html";
          license = lib.licenses.free;
-@@ -5149,7 +4913,6 @@
+       };
+     }
+@@ -5107,7 +4853,6 @@
+     {
+       cl-lib ? null,
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -5119,12 +4864,9 @@
+         url = "https://elpa.gnu.org/devel/lmc-1.4.0.20230105.113402.tar";
+         sha256 = "0ldwr9gw0bkcj43w5x84qwq2gvv2nr53711wlh42zawh0dyhm8h7";
+       };
+-      packageRequires = [
+-        cl-lib
+-        emacs
+-      ];
++      packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/lmc.html";
++        homepage = "https://elpa.gnu.org/devel/lmc.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5146,7 +4888,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/load-dir.html";
++        homepage = "https://elpa.gnu.org/devel/load-dir.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5167,7 +4909,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/load-relative.html";
++        homepage = "https://elpa.gnu.org/devel/load-relative.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5188,7 +4930,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/loc-changes.html";
++        homepage = "https://elpa.gnu.org/devel/loc-changes.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5196,7 +4938,6 @@
    loccur = callPackage (
      {
        elpaBuild,
@@ -2843,16 +4309,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5161,7 +4924,7 @@
-         url = "https://elpa.gnu.org/packages/loccur-1.2.5.tar";
-         sha256 = "0dp7nhafx5x0aw4svd826bqsrn6qk46w12p04w7khpk7d9768a8x";
+@@ -5208,9 +4949,9 @@
+         url = "https://elpa.gnu.org/devel/loccur-1.2.5.0.20240610.183057.tar";
+         sha256 = "1apir3ijix4pkrv8q30xxqbiwvj78vp3y68ffq18fcwiww0gkavf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/loccur.html";
+-        homepage = "https://elpa.gnu.org/packages/loccur.html";
++        homepage = "https://elpa.gnu.org/devel/loccur.html";
          license = lib.licenses.free;
-@@ -5171,7 +4934,6 @@
+       };
+     }
+@@ -5218,7 +4959,6 @@
    logos = callPackage (
      {
        elpaBuild,
@@ -2860,16 +4329,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5183,7 +4945,7 @@
-         url = "https://elpa.gnu.org/packages/logos-1.1.1.tar";
-         sha256 = "0dyy1y6225kbmsl5zy4hp0bdnnp06l05m8zqxc22alsivy2qvkjb";
+@@ -5230,9 +4970,9 @@
+         url = "https://elpa.gnu.org/devel/logos-1.1.1.0.20240224.55443.tar";
+         sha256 = "1zr2g2bj2xkjwj509vijqdqhx1dgmbr73i605677hjw01d2skch3";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/logos.html";
+-        homepage = "https://elpa.gnu.org/packages/logos.html";
++        homepage = "https://elpa.gnu.org/devel/logos.html";
          license = lib.licenses.free;
-@@ -5193,7 +4955,6 @@
+       };
+     }
+@@ -5240,7 +4980,6 @@
    luwak = callPackage (
      {
        elpaBuild,
@@ -2877,16 +4349,37 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5205,7 +4966,7 @@
-         url = "https://elpa.gnu.org/packages/luwak-1.0.0.tar";
-         sha256 = "0z6h1cg7nshv87zl4fia6l5gwf9ax6f4wgxijf2smi8cpwmv6j79";
+@@ -5252,9 +4991,9 @@
+         url = "https://elpa.gnu.org/devel/luwak-1.0.0.0.20221125.50733.tar";
+         sha256 = "0b4kxq5im8gvg1zg12b8ii62w0vsf3gacimwd603srfc5l1rbvcw";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/luwak.html";
+-        homepage = "https://elpa.gnu.org/packages/luwak.html";
++        homepage = "https://elpa.gnu.org/devel/luwak.html";
          license = lib.licenses.free;
-@@ -5258,7 +5019,6 @@
+       };
+     }
+@@ -5275,7 +5014,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/lv.html";
++        homepage = "https://elpa.gnu.org/devel/lv.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5297,7 +5036,7 @@
+       };
+       packageRequires = [ seq ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/m-buffer.html";
++        homepage = "https://elpa.gnu.org/devel/m-buffer.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5305,7 +5044,6 @@
    map = callPackage (
      {
        elpaBuild,
@@ -2894,16 +4387,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5270,7 +5030,7 @@
-         url = "https://elpa.gnu.org/packages/map-3.3.1.tar";
-         sha256 = "1za8wjdvyxsxvmzla823f7z0s4wbl22l8k08v8b4h4m6i7w356lp";
+@@ -5317,9 +5055,9 @@
+         url = "https://elpa.gnu.org/devel/map-3.3.1.0.20240221.84915.tar";
+         sha256 = "0cmxxgxi7nsgbx4a94pxhn4y6qddp14crfl2250nk6a1h17zvsnn";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/map.html";
+-        homepage = "https://elpa.gnu.org/packages/map.html";
++        homepage = "https://elpa.gnu.org/devel/map.html";
          license = lib.licenses.free;
-@@ -5281,22 +5041,18 @@
+       };
+     }
+@@ -5328,24 +5066,20 @@
      {
        compat,
        elpaBuild,
@@ -2914,13 +4410,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "marginalia";
        ename = "marginalia";
--      version = "1.6";
-+      version = "1.7";
+-      version = "1.6.0.20240710.95347";
++      version = "1.7.0.20240818.101722";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/marginalia-1.6.tar";
--        sha256 = "0an3ayka1f7n511bjfwz42h9g5b1vhb6x47jy0k9psscr7pbhszg";
-+        url = "https://elpa.gnu.org/packages/marginalia-1.7.tar";
-+        sha256 = "1bwbkz71w81zcqsydvqic2xri52pm1h9nac8i7i04nl5b98pszkk";
+-        url = "https://elpa.gnu.org/devel/marginalia-1.6.0.20240710.95347.tar";
+-        sha256 = "1943srwzm6w4ixcb48d968pbf4hs3y3rwcmcnryh8az2q3j6sqgm";
++        url = "https://elpa.gnu.org/devel/marginalia-1.7.0.20240818.101722.tar";
++        sha256 = "1pvr1sr97hbibbpypvp82z85l0g4pmr3mm0qqynv5g5rfb51k53k";
        };
 -      packageRequires = [
 -        compat
@@ -2928,9 +4424,30 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/marginalia.html";
+-        homepage = "https://elpa.gnu.org/packages/marginalia.html";
++        homepage = "https://elpa.gnu.org/devel/marginalia.html";
          license = lib.licenses.free;
-@@ -5348,7 +5104,6 @@
+       };
+     }
+@@ -5366,7 +5100,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/markchars.html";
++        homepage = "https://elpa.gnu.org/devel/markchars.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5387,7 +5121,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/math-symbol-lists.html";
++        homepage = "https://elpa.gnu.org/devel/math-symbol-lists.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5395,7 +5129,6 @@
    mct = callPackage (
      {
        elpaBuild,
@@ -2938,16 +4455,37 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5360,7 +5115,7 @@
-         url = "https://elpa.gnu.org/packages/mct-1.0.0.tar";
-         sha256 = "0f8znz4basrdh56pcldsazxv3mwqir807lsaza2g5bfqws0c7h8k";
+@@ -5407,9 +5140,9 @@
+         url = "https://elpa.gnu.org/devel/mct-1.0.0.0.20240429.72524.tar";
+         sha256 = "07nb0y0ld6x2j5g1a0sjm5ihck41xkk55p5hm5279ddjklcp8p6a";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/mct.html";
+-        homepage = "https://elpa.gnu.org/packages/mct.html";
++        homepage = "https://elpa.gnu.org/devel/mct.html";
          license = lib.licenses.free;
-@@ -5413,7 +5168,6 @@
+       };
+     }
+@@ -5430,7 +5163,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/memory-usage.html";
++        homepage = "https://elpa.gnu.org/devel/memory-usage.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5452,7 +5185,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/metar.html";
++        homepage = "https://elpa.gnu.org/devel/metar.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5460,7 +5193,6 @@
    midi-kbd = callPackage (
      {
        elpaBuild,
@@ -2955,16 +4493,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5425,7 +5179,7 @@
-         url = "https://elpa.gnu.org/packages/midi-kbd-0.2.tar";
-         sha256 = "0jd92rainjd1nx72z7mrvsxs3az6axxiw1v9sbpsj03x8qq0129q";
+@@ -5472,9 +5204,9 @@
+         url = "https://elpa.gnu.org/devel/midi-kbd-0.2.0.20221221.80736.tar";
+         sha256 = "0fz9r0y3qdnaq9wi00151xzqh3ygwcfw6yl32cs1vaaxv2czkjai";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/midi-kbd.html";
+-        homepage = "https://elpa.gnu.org/packages/midi-kbd.html";
++        homepage = "https://elpa.gnu.org/devel/midi-kbd.html";
          license = lib.licenses.free;
-@@ -5436,7 +5190,6 @@
+       };
+     }
+@@ -5483,7 +5215,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -2972,9 +4513,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5448,10 +5201,7 @@
-         url = "https://elpa.gnu.org/packages/mines-1.6.tar";
-         sha256 = "0j52n43mv963hpgdh5kk1k9wi821r6w3diwdp47rfwsijdd0wnhs";
+@@ -5495,12 +5226,9 @@
+         url = "https://elpa.gnu.org/devel/mines-1.6.0.20201130.184335.tar";
+         sha256 = "0vl93im89fg72wpcqdhg1x2l4iybznh6gjvpkr1i29y05fsx2aad";
        };
 -      packageRequires = [
 -        cl-lib
@@ -2982,9 +4523,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/mines.html";
+-        homepage = "https://elpa.gnu.org/packages/mines.html";
++        homepage = "https://elpa.gnu.org/devel/mines.html";
          license = lib.licenses.free;
-@@ -5461,7 +5211,6 @@
+       };
+     }
+@@ -5508,7 +5236,6 @@
    minibuffer-header = callPackage (
      {
        elpaBuild,
@@ -2992,16 +4536,37 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5473,7 +5222,7 @@
-         url = "https://elpa.gnu.org/packages/minibuffer-header-0.5.tar";
-         sha256 = "1qic33wsdba5xw3qxigq18nibwhj45ggk0ragy4zj9cfy1l2ni44";
+@@ -5520,9 +5247,9 @@
+         url = "https://elpa.gnu.org/devel/minibuffer-header-0.5.0.20220921.71345.tar";
+         sha256 = "1s77h5s2abpm75k57zcp1s525qs74sdm6vpzlkvqjz8lpn8zkkp0";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/minibuffer-header.html";
+-        homepage = "https://elpa.gnu.org/packages/minibuffer-header.html";
++        homepage = "https://elpa.gnu.org/devel/minibuffer-header.html";
          license = lib.licenses.free;
-@@ -5526,7 +5275,6 @@
+       };
+     }
+@@ -5543,7 +5270,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/minibuffer-line.html";
++        homepage = "https://elpa.gnu.org/devel/minibuffer-line.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5564,7 +5291,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/minimap.html";
++        homepage = "https://elpa.gnu.org/devel/minimap.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5573,7 +5300,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -3009,9 +4574,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5538,10 +5286,7 @@
-         url = "https://elpa.gnu.org/packages/mmm-mode-0.5.11.tar";
-         sha256 = "0dh76lk0am07j2zi7hhbmr6cnnss7l0b9rhi9is0w0n5i7j4i0p2";
+@@ -5585,12 +5311,9 @@
+         url = "https://elpa.gnu.org/devel/mmm-mode-0.5.11.0.20240222.42825.tar";
+         sha256 = "037g19hdya14q7wivdcw8h7wyx8lb8pw5waya3ak435cyfmpg1a7";
        };
 -      packageRequires = [
 -        cl-lib
@@ -3019,9 +4584,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/mmm-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/mmm-mode.html";
++        homepage = "https://elpa.gnu.org/devel/mmm-mode.html";
          license = lib.licenses.free;
-@@ -5551,7 +5296,6 @@
+       };
+     }
+@@ -5598,21 +5321,20 @@
    modus-themes = callPackage (
      {
        elpaBuild,
@@ -3029,16 +4597,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5563,7 +5307,7 @@
-         url = "https://elpa.gnu.org/packages/modus-themes-4.4.0.tar";
-         sha256 = "1bqvyf8xq55dligwqhw4d6z9bv529rhnijxv5y5gdlzap973bf71";
+     elpaBuild {
+       pname = "modus-themes";
+       ename = "modus-themes";
+-      version = "4.4.0.0.20240709.63840";
++      version = "4.4.0.0.20240811.50238";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/modus-themes-4.4.0.0.20240709.63840.tar";
+-        sha256 = "19yys9lkfsrcbib4rd0ph8d1a3698bih0ghihpb7i1mxy2x0dxwj";
++        url = "https://elpa.gnu.org/devel/modus-themes-4.4.0.0.20240811.50238.tar";
++        sha256 = "1bmjhjgj44h4g7fg1m937s5l3rf565kczi3jmm4yc7hhh50k1had";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/modus-themes.html";
+-        homepage = "https://elpa.gnu.org/packages/modus-themes.html";
++        homepage = "https://elpa.gnu.org/devel/modus-themes.html";
          license = lib.licenses.free;
-@@ -5573,7 +5317,6 @@
+       };
+     }
+@@ -5620,7 +5342,6 @@
    mpdired = callPackage (
      {
        elpaBuild,
@@ -3046,16 +4624,46 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5585,7 +5328,7 @@
-         url = "https://elpa.gnu.org/packages/mpdired-2.tar";
-         sha256 = "0synpanyqka8nyz9mma69na307vm5pjvn21znbdvz56gka2mbg23";
+@@ -5632,9 +5353,9 @@
+         url = "https://elpa.gnu.org/devel/mpdired-2.0.20240614.95804.tar";
+         sha256 = "0xjfabyc3da6270gapx4cnqc71mxx518jnf7xmi2mz9hpq1202n3";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/mpdired.html";
+-        homepage = "https://elpa.gnu.org/packages/mpdired.html";
++        homepage = "https://elpa.gnu.org/devel/mpdired.html";
          license = lib.licenses.free;
-@@ -5659,7 +5402,6 @@
+       };
+     }
+@@ -5655,7 +5376,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/multi-mode.html";
++        homepage = "https://elpa.gnu.org/devel/multi-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5677,7 +5398,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/multishell.html";
++        homepage = "https://elpa.gnu.org/devel/multishell.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5698,7 +5419,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/muse.html";
++        homepage = "https://elpa.gnu.org/devel/muse.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5706,7 +5427,6 @@
    myers = callPackage (
      {
        elpaBuild,
@@ -3063,16 +4671,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5671,7 +5413,7 @@
-         url = "https://elpa.gnu.org/packages/myers-0.1.tar";
-         sha256 = "0a053w7nj0qfryvsh1ss854wxwbk5mhkl8a5nprcfgsh4qh2m487";
+@@ -5718,9 +5438,9 @@
+         url = "https://elpa.gnu.org/devel/myers-0.1.0.20221221.80834.tar";
+         sha256 = "11nwn1nysr09r1701cd3wvkzn01s19l6lla0f33vqm66ahj9yldh";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/myers.html";
+-        homepage = "https://elpa.gnu.org/packages/myers.html";
++        homepage = "https://elpa.gnu.org/devel/myers.html";
          license = lib.licenses.free;
-@@ -5702,7 +5444,6 @@
+       };
+     }
+@@ -5741,7 +5461,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/nadvice.html";
++        homepage = "https://elpa.gnu.org/devel/nadvice.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5749,7 +5469,6 @@
    nameless = callPackage (
      {
        elpaBuild,
@@ -3080,36 +4700,40 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5714,7 +5455,7 @@
-         url = "https://elpa.gnu.org/packages/nameless-1.0.2.tar";
-         sha256 = "0m3z701j2i13zmr4g0wjd3ms6ajr6w371n5kx95n9ssxyjwjppcm";
+@@ -5761,9 +5480,9 @@
+         url = "https://elpa.gnu.org/devel/nameless-1.0.2.0.20230112.95905.tar";
+         sha256 = "1b44w8jkqqsi995a2daw05ks64njlgpkab6m3iy3lx3v8fggjahp";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/nameless.html";
+-        homepage = "https://elpa.gnu.org/packages/nameless.html";
++        homepage = "https://elpa.gnu.org/devel/nameless.html";
          license = lib.licenses.free;
-@@ -5725,7 +5466,6 @@
+       };
+     }
+@@ -5772,7 +5491,6 @@
      {
        cl-lib ? null,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
-     }:
-@@ -5737,10 +5477,7 @@
-         url = "https://elpa.gnu.org/packages/names-20151201.0.tar";
-         sha256 = "0nf6n8hk58a7r56d899s5dsva3jjvh3qx9g2d1hra403fwlds74k";
+       nadvice,
+@@ -5787,11 +5505,10 @@
        };
--      packageRequires = [
--        cl-lib
+       packageRequires = [
+         cl-lib
 -        emacs
--      ];
-+      packageRequires = [ cl-lib ];
+         nadvice
+       ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/names.html";
+-        homepage = "https://elpa.gnu.org/packages/names.html";
++        homepage = "https://elpa.gnu.org/devel/names.html";
          license = lib.licenses.free;
-@@ -5750,7 +5487,6 @@
+       };
+     }
+@@ -5799,7 +5516,6 @@
    nano-agenda = callPackage (
      {
        elpaBuild,
@@ -3117,16 +4741,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5762,7 +5498,7 @@
-         url = "https://elpa.gnu.org/packages/nano-agenda-0.3.tar";
-         sha256 = "12sh6wqqd13sv966wj4k4djidn238fdb6l4wg3z9ib0dx36nygcr";
+@@ -5811,9 +5527,9 @@
+         url = "https://elpa.gnu.org/devel/nano-agenda-0.3.0.20230417.100538.tar";
+         sha256 = "1fhpic6zimk81a7w6m9hl6iw0vniz3pl775sxyg167ysn5sqsl2y";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/nano-agenda.html";
+-        homepage = "https://elpa.gnu.org/packages/nano-agenda.html";
++        homepage = "https://elpa.gnu.org/devel/nano-agenda.html";
          license = lib.licenses.free;
-@@ -5772,7 +5508,6 @@
+       };
+     }
+@@ -5821,7 +5537,6 @@
    nano-modeline = callPackage (
      {
        elpaBuild,
@@ -3134,16 +4761,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5784,7 +5519,7 @@
-         url = "https://elpa.gnu.org/packages/nano-modeline-1.1.0.tar";
-         sha256 = "1x4b4j82vzbi1mhbs9bwgw41hcagnfk56kswjk928i179pnkr0cx";
+@@ -5833,9 +5548,9 @@
+         url = "https://elpa.gnu.org/devel/nano-modeline-1.1.0.0.20240429.102433.tar";
+         sha256 = "0jlaqkrqn2x4fhlz57c94586xjqi1sb89p6py4j5r00669djwhrf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/nano-modeline.html";
+-        homepage = "https://elpa.gnu.org/packages/nano-modeline.html";
++        homepage = "https://elpa.gnu.org/devel/nano-modeline.html";
          license = lib.licenses.free;
-@@ -5794,7 +5529,6 @@
+       };
+     }
+@@ -5843,7 +5558,6 @@
    nano-theme = callPackage (
      {
        elpaBuild,
@@ -3151,16 +4781,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5806,7 +5540,7 @@
-         url = "https://elpa.gnu.org/packages/nano-theme-0.3.4.tar";
-         sha256 = "0x49lk0kx8mz72a81li6gwg3kivn7bn4ld0mml28smzqqfr3873a";
+@@ -5855,9 +5569,9 @@
+         url = "https://elpa.gnu.org/devel/nano-theme-0.3.4.0.20240624.80231.tar";
+         sha256 = "1h2sifcl26av1lzzmngb2svl23hchjnzd8aaszkxxwh34wg1cgnk";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/nano-theme.html";
+-        homepage = "https://elpa.gnu.org/packages/nano-theme.html";
++        homepage = "https://elpa.gnu.org/devel/nano-theme.html";
          license = lib.licenses.free;
-@@ -5816,7 +5550,6 @@
+       };
+     }
+@@ -5865,7 +5579,6 @@
    nftables-mode = callPackage (
      {
        elpaBuild,
@@ -3168,36 +4801,57 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5828,7 +5561,7 @@
-         url = "https://elpa.gnu.org/packages/nftables-mode-1.1.tar";
-         sha256 = "1wjw6n60kj84j8gj62mr6s97xd0aqvr4v7npyxwmhckw9z13xcqv";
+@@ -5877,9 +5590,9 @@
+         url = "https://elpa.gnu.org/devel/nftables-mode-1.1.0.20221221.80909.tar";
+         sha256 = "149qz88wlapln0b8d9mcmj630vyh2ha65hqb46yrf08fch992cpx";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/nftables-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/nftables-mode.html";
++        homepage = "https://elpa.gnu.org/devel/nftables-mode.html";
          license = lib.licenses.free;
-@@ -5839,7 +5572,6 @@
+       };
+     }
+@@ -5887,7 +5600,6 @@
+   nhexl-mode = callPackage (
      {
-       cl-lib ? null,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
      }:
-@@ -5851,10 +5583,7 @@
-         url = "https://elpa.gnu.org/packages/nhexl-mode-1.5.tar";
-         sha256 = "1i1by5bp5dby2r2jhzr0jvnchrybgnzmc5ln84w66180shk2s3yk";
+@@ -5899,9 +5611,9 @@
+         url = "https://elpa.gnu.org/devel/nhexl-mode-1.5.0.20221215.152407.tar";
+         sha256 = "0bdw6lycm1hclz3qzckcpnssrd4i52051dzbs87f9sv6f6v31373";
        };
--      packageRequires = [
--        cl-lib
--        emacs
--      ];
-+      packageRequires = [ cl-lib ];
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/nhexl-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/nhexl-mode.html";
++        homepage = "https://elpa.gnu.org/devel/nhexl-mode.html";
          license = lib.licenses.free;
-@@ -5906,7 +5635,6 @@
+       };
+     }
+@@ -5922,7 +5634,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/nlinum.html";
++        homepage = "https://elpa.gnu.org/devel/nlinum.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5943,7 +5655,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/notes-mode.html";
++        homepage = "https://elpa.gnu.org/devel/notes-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -5951,7 +5663,6 @@
    notmuch-indicator = callPackage (
      {
        elpaBuild,
@@ -3205,16 +4859,64 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -5918,7 +5646,7 @@
-         url = "https://elpa.gnu.org/packages/notmuch-indicator-1.2.0.tar";
-         sha256 = "1n525slxs0l5nbila1sy62fz384yz7f54nrq1ixdlq0j3czgh9kz";
+@@ -5963,9 +5674,9 @@
+         url = "https://elpa.gnu.org/devel/notmuch-indicator-1.2.0.0.20240511.94138.tar";
+         sha256 = "0f1bq1mbjiy1akqml3fb85xz5923j3w2dz4p6yij3kfb5cks42d1";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/notmuch-indicator.html";
+-        homepage = "https://elpa.gnu.org/packages/notmuch-indicator.html";
++        homepage = "https://elpa.gnu.org/devel/notmuch-indicator.html";
          license = lib.licenses.free;
-@@ -6039,7 +5767,6 @@
+       };
+     }
+@@ -5986,7 +5697,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ntlm.html";
++        homepage = "https://elpa.gnu.org/devel/ntlm.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6007,7 +5718,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/num3-mode.html";
++        homepage = "https://elpa.gnu.org/devel/num3-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6033,7 +5744,7 @@
+         nadvice
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/oauth2.html";
++        homepage = "https://elpa.gnu.org/devel/oauth2.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6054,7 +5765,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ob-asymptote.html";
++        homepage = "https://elpa.gnu.org/devel/ob-asymptote.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6075,7 +5786,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ob-haxe.html";
++        homepage = "https://elpa.gnu.org/devel/ob-haxe.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6084,7 +5795,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -3222,9 +4924,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6051,10 +5778,7 @@
-         url = "https://elpa.gnu.org/packages/objed-0.8.3.tar";
-         sha256 = "1shgpha6f1pql95v86whsw6w6j7v35cas98fyygwrpkcrxx9a56r";
+@@ -6096,12 +5806,9 @@
+         url = "https://elpa.gnu.org/devel/objed-0.8.3.0.20201002.84752.tar";
+         sha256 = "1fjcl2gm4675l430rdr2lihsj13n24pi9zwjfqvsm4bnqbx9ywiz";
        };
 -      packageRequires = [
 -        cl-lib
@@ -3232,9 +4934,30 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/objed.html";
+-        homepage = "https://elpa.gnu.org/packages/objed.html";
++        homepage = "https://elpa.gnu.org/devel/objed.html";
          license = lib.licenses.free;
-@@ -6107,19 +5831,18 @@
+       };
+     }
+@@ -6122,7 +5829,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/omn-mode.html";
++        homepage = "https://elpa.gnu.org/devel/omn-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6144,7 +5851,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/on-screen.html";
++        homepage = "https://elpa.gnu.org/devel/on-screen.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6152,43 +5859,42 @@
    openpgp = callPackage (
      {
        elpaBuild,
@@ -3245,37 +4968,51 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "openpgp";
        ename = "openpgp";
--      version = "1.0.1";
-+      version = "1.0.2";
+-      version = "1.0.1.0.20230325.141904";
++      version = "1.0.2.0.20240726.81226";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/openpgp-1.0.1.tar";
--        sha256 = "052wh38q6r09avxa0bgc5gn4769763zmgijza76mb0b3lzj66syv";
-+        url = "https://elpa.gnu.org/packages/openpgp-1.0.2.tar";
-+        sha256 = "1gaq6hf9mwk52zjqw3d0wrj9l8mgzrbrk7nzywap4psnriq0vs0j";
+-        url = "https://elpa.gnu.org/devel/openpgp-1.0.1.0.20230325.141904.tar";
+-        sha256 = "012svyzmr4rwi2a1v99klyjnwrrfqz8jd053f9xjfm44payfafkg";
++        url = "https://elpa.gnu.org/devel/openpgp-1.0.2.0.20240726.81226.tar";
++        sha256 = "0yxvzc0jbkgx9hvd57cicmw38bm178w0ahqqa6fvxn55i4ssgmjs";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/openpgp.html";
+-        homepage = "https://elpa.gnu.org/packages/openpgp.html";
++        homepage = "https://elpa.gnu.org/devel/openpgp.html";
          license = lib.licenses.free;
-@@ -6129,7 +5852,6 @@
+       };
+     }
+   ) { };
    orderless = callPackage (
      {
++      compat,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
      }:
-@@ -6141,7 +5863,7 @@
-         url = "https://elpa.gnu.org/packages/orderless-1.1.tar";
-         sha256 = "1qjxln21ydc86kabk5kwa6ky40qjqcrk5nmc92w42x3ypxs711f3";
+     elpaBuild {
+       pname = "orderless";
+       ename = "orderless";
+-      version = "1.1.0.20240711.200241";
++      version = "1.1.0.20240717.75820";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/orderless-1.1.0.20240711.200241.tar";
+-        sha256 = "04ambf76p24z45b5zswbqprbvy31vdg48mk36dmd85apl0myvi95";
++        url = "https://elpa.gnu.org/devel/orderless-1.1.0.20240717.75820.tar";
++        sha256 = "0x54jhhxm1j8hbxhwpn5ws3dcg20bszpwm7qhqg3hk1jf3f9xp61";
        };
 -      packageRequires = [ emacs ];
-+      packageRequires = [ ];
++      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/orderless.html";
+-        homepage = "https://elpa.gnu.org/packages/orderless.html";
++        homepage = "https://elpa.gnu.org/devel/orderless.html";
          license = lib.licenses.free;
-@@ -6151,19 +5873,18 @@
+       };
+     }
+@@ -6196,21 +5902,20 @@
    org = callPackage (
      {
        elpaBuild,
@@ -3286,20 +5023,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "org";
        ename = "org";
--      version = "9.7.6";
-+      version = "9.7.10";
+-      version = "9.8pre0.20240712.111340";
++      version = "9.8pre0.20240818.102310";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/org-9.7.6.tar";
--        sha256 = "0pxjc2bydnzd31wg71nfh7zzf3mhsnzm2nd7p736bj1w0pvg89ng";
-+        url = "https://elpa.gnu.org/packages/org-9.7.10.tar";
-+        sha256 = "0rabxq2diikdwifybril1b9cxkwry7agyw8gsdyf1n800f8vq5ka";
+-        url = "https://elpa.gnu.org/devel/org-9.8pre0.20240712.111340.tar";
+-        sha256 = "1nqx0kvmxf7prfip30l1br9gl2s7bmcacds5ifafawywnc720jl6";
++        url = "https://elpa.gnu.org/devel/org-9.8pre0.20240818.102310.tar";
++        sha256 = "0mcisziws7nx445csnz6q89gwm4q2fxy4ddz1d4dixqsj4r1pkdj";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org.html";
+-        homepage = "https://elpa.gnu.org/packages/org.html";
++        homepage = "https://elpa.gnu.org/devel/org.html";
          license = lib.licenses.free;
-@@ -6173,7 +5894,6 @@
+       };
+     }
+@@ -6218,7 +5923,6 @@
    org-contacts = callPackage (
      {
        elpaBuild,
@@ -3307,9 +5047,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -6186,10 +5906,7 @@
-         url = "https://elpa.gnu.org/packages/org-contacts-1.1.tar";
-         sha256 = "0gqanhnrxajx5cf7g9waks23sclbmvmwjqrs0q4frcih3gs2nhix";
+@@ -6226,17 +5930,14 @@
+     elpaBuild {
+       pname = "org-contacts";
+       ename = "org-contacts";
+-      version = "1.1.0.20240609.105801";
++      version = "1.1.0.20240807.73345";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/org-contacts-1.1.0.20240609.105801.tar";
+-        sha256 = "1rx5lnn151wn42zpnrr64g1qn5lvk0syfqm2v4h58np7lsf10c2y";
++        url = "https://elpa.gnu.org/devel/org-contacts-1.1.0.20240807.73345.tar";
++        sha256 = "1j0qwzhxaj1499qk0bjfvvgywi34v7p9cmpc585kxcanb8g1lvg2";
        };
 -      packageRequires = [
 -        emacs
@@ -3317,9 +5065,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ org ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-contacts.html";
+-        homepage = "https://elpa.gnu.org/packages/org-contacts.html";
++        homepage = "https://elpa.gnu.org/devel/org-contacts.html";
          license = lib.licenses.free;
-@@ -6199,7 +5916,6 @@
+       };
+     }
+@@ -6244,7 +5945,6 @@
    org-edna = callPackage (
      {
        elpaBuild,
@@ -3327,15 +5078,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -6214,7 +5930,6 @@
-         sha256 = "1pifs5mbcjab21ylclck4kjdcds1xkvym27ncn9wwr8fl3fff2yl";
+@@ -6259,12 +5959,11 @@
+         sha256 = "043pb34ai8rj515zgbw5nq5x3mkiyqcnk25787qc3mbddi9n9hwq";
        };
        packageRequires = [
 -        emacs
          org
          seq
        ];
-@@ -6227,7 +5942,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/org-edna.html";
++        homepage = "https://elpa.gnu.org/devel/org-edna.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6272,7 +5971,6 @@
    org-jami-bot = callPackage (
      {
        elpaBuild,
@@ -3343,9 +5100,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        jami-bot,
        lib,
-@@ -6240,10 +5954,7 @@
-         url = "https://elpa.gnu.org/packages/org-jami-bot-0.0.5.tar";
-         sha256 = "1fiv0a7k6alvfvb7c6av0kbkwbw58plw05hhcf1vnkr9gda3s13y";
+@@ -6285,12 +5983,9 @@
+         url = "https://elpa.gnu.org/devel/org-jami-bot-0.0.5.0.20240204.184749.tar";
+         sha256 = "1zl9xblhppqwddizf7s7l9d4qzcr8d6vgvjwmiw4wvb4lpyba9r4";
        };
 -      packageRequires = [
 -        emacs
@@ -3353,9 +5110,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ jami-bot ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-jami-bot.html";
+-        homepage = "https://elpa.gnu.org/packages/org-jami-bot.html";
++        homepage = "https://elpa.gnu.org/devel/org-jami-bot.html";
          license = lib.licenses.free;
-@@ -6254,22 +5965,18 @@
+       };
+     }
+@@ -6299,24 +5994,20 @@
      {
        compat,
        elpaBuild,
@@ -3366,13 +5126,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "org-modern";
        ename = "org-modern";
--      version = "1.3";
-+      version = "1.5";
+-      version = "1.3.0.20240708.215718";
++      version = "1.5.0.20240803.195206";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/org-modern-1.3.tar";
--        sha256 = "1lpl9q9ijyp6pwb0qap9ydzkq0pd5xkbfpaqy1nvcy5b906jmkdj";
-+        url = "https://elpa.gnu.org/packages/org-modern-1.5.tar";
-+        sha256 = "08s253r3z5r37swlsgrp97ls7p3bdr4hr2xvyb1pm57j7livv74b";
+-        url = "https://elpa.gnu.org/devel/org-modern-1.3.0.20240708.215718.tar";
+-        sha256 = "1r3hk48781j375c307dp3mgb662nk223g6cqfbv72jhqbis7770g";
++        url = "https://elpa.gnu.org/devel/org-modern-1.5.0.20240803.195206.tar";
++        sha256 = "1nrry2zn7ldmbmsr0iznf4w01dhkc618ywbqbbz10ahhja509z2v";
        };
 -      packageRequires = [
 -        compat
@@ -3380,9 +5140,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-modern.html";
+-        homepage = "https://elpa.gnu.org/packages/org-modern.html";
++        homepage = "https://elpa.gnu.org/devel/org-modern.html";
          license = lib.licenses.free;
-@@ -6279,7 +5986,6 @@
+       };
+     }
+@@ -6324,7 +6015,6 @@
    org-notify = callPackage (
      {
        elpaBuild,
@@ -3390,16 +5153,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6291,7 +5997,7 @@
-         url = "https://elpa.gnu.org/packages/org-notify-0.1.1.tar";
-         sha256 = "1vg0h32x5lc3p5n71m23q8mfdd1fq9ffmy9rsm5rcdphfk8s9x5l";
+@@ -6336,9 +6026,9 @@
+         url = "https://elpa.gnu.org/devel/org-notify-0.1.1.0.20231016.93952.tar";
+         sha256 = "0pxm5pbmsf965daf3y7v5x6ca8ddi2a9d4lm04ky3113zz5ay95d";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-notify.html";
+-        homepage = "https://elpa.gnu.org/packages/org-notify.html";
++        homepage = "https://elpa.gnu.org/devel/org-notify.html";
          license = lib.licenses.free;
-@@ -6302,7 +6008,6 @@
+       };
+     }
+@@ -6347,7 +6037,6 @@
      {
        boxy,
        elpaBuild,
@@ -3407,7 +5173,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -6317,7 +6022,6 @@
+@@ -6362,11 +6051,10 @@
        };
        packageRequires = [
          boxy
@@ -3415,7 +5181,12 @@ index 9610c4070262..d9839c4d46e5 100644
          org
        ];
        meta = {
-@@ -6329,7 +6033,6 @@
+-        homepage = "https://elpa.gnu.org/packages/org-real.html";
++        homepage = "https://elpa.gnu.org/devel/org-real.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6374,7 +6062,6 @@
    org-remark = callPackage (
      {
        elpaBuild,
@@ -3423,9 +5194,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -6342,10 +6045,7 @@
-         url = "https://elpa.gnu.org/packages/org-remark-1.2.2.tar";
-         sha256 = "01iprzgbyvbfpxp6fls4lfx2lxx7xkff80m35s9kc0ih5jlxc5qs";
+@@ -6387,12 +6074,9 @@
+         url = "https://elpa.gnu.org/devel/org-remark-1.2.2.0.20240629.103632.tar";
+         sha256 = "1jhqnrg8priqhs5g39jjgrnlh2bw2k0n39g3hk2m30vxbgyydqbm";
        };
 -      packageRequires = [
 -        emacs
@@ -3433,9 +5204,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ org ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-remark.html";
+-        homepage = "https://elpa.gnu.org/packages/org-remark.html";
++        homepage = "https://elpa.gnu.org/devel/org-remark.html";
          license = lib.licenses.free;
-@@ -6355,7 +6055,6 @@
+       };
+     }
+@@ -6400,7 +6084,6 @@
    org-transclusion = callPackage (
      {
        elpaBuild,
@@ -3443,9 +5217,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -6368,10 +6067,7 @@
-         url = "https://elpa.gnu.org/packages/org-transclusion-1.4.0.tar";
-         sha256 = "0ci6xja3jkj1a9f76sf3780gcjrdpbds2y2bwba3b55fjmr1fscl";
+@@ -6413,12 +6096,9 @@
+         url = "https://elpa.gnu.org/devel/org-transclusion-1.4.0.0.20240520.170949.tar";
+         sha256 = "15i8my50y1m44rhk06rfs6bwlc3mavb73bjysg3wp1j132m2dcrl";
        };
 -      packageRequires = [
 -        emacs
@@ -3453,9 +5227,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ org ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-transclusion.html";
+-        homepage = "https://elpa.gnu.org/packages/org-transclusion.html";
++        homepage = "https://elpa.gnu.org/devel/org-transclusion.html";
          license = lib.licenses.free;
-@@ -6381,7 +6077,6 @@
+       };
+     }
+@@ -6426,7 +6106,6 @@
    org-translate = callPackage (
      {
        elpaBuild,
@@ -3463,9 +5240,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        org,
-@@ -6394,10 +6089,7 @@
-         url = "https://elpa.gnu.org/packages/org-translate-0.1.4.tar";
-         sha256 = "0s0vqpncb6rvhpxdir5ghanjyhpw7bplqfh3bpgri5ay2b46kj4f";
+@@ -6439,12 +6118,9 @@
+         url = "https://elpa.gnu.org/devel/org-translate-0.1.4.0.20220312.90634.tar";
+         sha256 = "1fq0h0q5nh92dc9vgp7nmqyz2nl0byd2v6vl5k2lk3rlmbx7jnkz";
        };
 -      packageRequires = [
 -        emacs
@@ -3473,9 +5250,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ org ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/org-translate.html";
+-        homepage = "https://elpa.gnu.org/packages/org-translate.html";
++        homepage = "https://elpa.gnu.org/devel/org-translate.html";
          license = lib.licenses.free;
-@@ -6407,7 +6099,6 @@
+       };
+     }
+@@ -6452,7 +6128,6 @@
    orgalist = callPackage (
      {
        elpaBuild,
@@ -3483,16 +5263,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6419,7 +6110,7 @@
-         url = "https://elpa.gnu.org/packages/orgalist-1.16.tar";
-         sha256 = "0j78g12q66piclraa2nvd1h4ri8d6cnw5jahw6k5zi4xfjag6yx3";
+@@ -6464,9 +6139,9 @@
+         url = "https://elpa.gnu.org/devel/orgalist-1.16.0.20240618.91747.tar";
+         sha256 = "0kw1iasyg5j1kghwb952rah040qhybhycsmgk8y0rfk382ra3a1i";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/orgalist.html";
+-        homepage = "https://elpa.gnu.org/packages/orgalist.html";
++        homepage = "https://elpa.gnu.org/devel/orgalist.html";
          license = lib.licenses.free;
-@@ -6451,22 +6142,18 @@
+       };
+     }
+@@ -6487,7 +6162,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/osc.html";
++        homepage = "https://elpa.gnu.org/devel/osc.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6496,24 +6171,20 @@
      {
        compat,
        elpaBuild,
@@ -3503,13 +5295,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "osm";
        ename = "osm";
--      version = "1.3";
-+      version = "1.4";
+-      version = "1.3.0.20240708.215736";
++      version = "1.4.0.20240723.220720";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/osm-1.3.tar";
--        sha256 = "0s5k6akdvbm9gsgzjlz795vgfy3pkl4qdk45p16p40f59dr49g4r";
-+        url = "https://elpa.gnu.org/packages/osm-1.4.tar";
-+        sha256 = "0cix4jn3919xnlsj85l4m83znkqf4m2988zzqwcsvvvjrmgccanh";
+-        url = "https://elpa.gnu.org/devel/osm-1.3.0.20240708.215736.tar";
+-        sha256 = "12w8mgm7b3hg4h6yks0a1z2sy22b91gk5qsbs014ymq1z4mg38m3";
++        url = "https://elpa.gnu.org/devel/osm-1.4.0.20240723.220720.tar";
++        sha256 = "0z3ng8p5921haj0ynn6sfgsdssfmkz2gsm5ybrz9wanxznswrs9d";
        };
 -      packageRequires = [
 -        compat
@@ -3517,9 +5309,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/osm.html";
+-        homepage = "https://elpa.gnu.org/packages/osm.html";
++        homepage = "https://elpa.gnu.org/devel/osm.html";
          license = lib.licenses.free;
-@@ -6476,7 +6163,6 @@
+       };
+     }
+@@ -6521,7 +6192,6 @@
    other-frame-window = callPackage (
      {
        elpaBuild,
@@ -3527,16 +5322,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6488,7 +6174,7 @@
-         url = "https://elpa.gnu.org/packages/other-frame-window-1.0.6.tar";
-         sha256 = "1x8i6hbl48vmp5h43drr35lwaiwhcyr3vnk7rcyim5jl2ijw8yc0";
+@@ -6533,9 +6203,9 @@
+         url = "https://elpa.gnu.org/devel/other-frame-window-1.0.6.0.20221221.81352.tar";
+         sha256 = "11fdg3nl1w4vm46477kwk6d6vz769q726iz5cwknbvjzj8an994s";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/other-frame-window.html";
+-        homepage = "https://elpa.gnu.org/packages/other-frame-window.html";
++        homepage = "https://elpa.gnu.org/devel/other-frame-window.html";
          license = lib.licenses.free;
-@@ -6498,7 +6184,6 @@
+       };
+     }
+@@ -6543,7 +6213,6 @@
    pabbrev = callPackage (
      {
        elpaBuild,
@@ -3544,16 +5342,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6510,7 +6195,7 @@
-         url = "https://elpa.gnu.org/packages/pabbrev-4.3.0.tar";
-         sha256 = "1fplbmzqz066gsmvmf2indg4n348vdgs2m34dm32gnrjghfrxxhs";
+@@ -6555,9 +6224,9 @@
+         url = "https://elpa.gnu.org/devel/pabbrev-4.3.0.0.20240617.162224.tar";
+         sha256 = "0wkizis0wb6syy2lzp1mi2cn5znzangi1w18jcn5ra8k8xj66yp4";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/pabbrev.html";
+-        homepage = "https://elpa.gnu.org/packages/pabbrev.html";
++        homepage = "https://elpa.gnu.org/devel/pabbrev.html";
          license = lib.licenses.free;
-@@ -6521,7 +6206,6 @@
+       };
+     }
+@@ -6566,7 +6235,6 @@
      {
        async,
        elpaBuild,
@@ -3561,9 +5362,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6533,10 +6217,7 @@
-         url = "https://elpa.gnu.org/packages/paced-1.1.3.tar";
-         sha256 = "0j2362zq22j6qma6bb6jh6qpd12zrc161pgl9cfhnq5m3s9i1sz4";
+@@ -6578,12 +6246,9 @@
+         url = "https://elpa.gnu.org/devel/paced-1.1.3.0.20190227.204125.tar";
+         sha256 = "1ykjmv45kkfa569m8hpvya8a7wvkqrg9nbz28sbxmx79abm1bmmi";
        };
 -      packageRequires = [
 -        async
@@ -3571,9 +5372,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ async ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/paced.html";
+-        homepage = "https://elpa.gnu.org/packages/paced.html";
++        homepage = "https://elpa.gnu.org/devel/paced.html";
          license = lib.licenses.free;
-@@ -6547,7 +6228,6 @@
+       };
+     }
+@@ -6592,7 +6257,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -3581,9 +5385,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6559,10 +6239,7 @@
-         url = "https://elpa.gnu.org/packages/parsec-0.1.3.tar";
-         sha256 = "032m9iks5a05vbc4159dfs9b7shmqm6mk05jgbs9ndvy400drwd6";
+@@ -6604,12 +6268,9 @@
+         url = "https://elpa.gnu.org/devel/parsec-0.1.3.0.20180729.171626.tar";
+         sha256 = "0lhcj6cjgkq9ha85n0hqcm0ik7avfzw9f8zcklyivwn2bx80r7r7";
        };
 -      packageRequires = [
 -        cl-lib
@@ -3591,9 +5395,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/parsec.html";
+-        homepage = "https://elpa.gnu.org/packages/parsec.html";
++        homepage = "https://elpa.gnu.org/devel/parsec.html";
          license = lib.licenses.free;
-@@ -6572,7 +6249,6 @@
+       };
+     }
+@@ -6617,7 +6278,6 @@
    parser-generator = callPackage (
      {
        elpaBuild,
@@ -3601,16 +5408,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6584,7 +6260,7 @@
-         url = "https://elpa.gnu.org/packages/parser-generator-0.2.1.tar";
-         sha256 = "1vrgkvcj16550frq2jivw31cmq6rhwrifmdk4rf0266br3jdarpf";
+@@ -6629,9 +6289,9 @@
+         url = "https://elpa.gnu.org/devel/parser-generator-0.2.1.0.20240220.204114.tar";
+         sha256 = "1yb3wv183xii4rvj7asccg9cgkv061vprakcpdq99fgc9zdx0maq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/parser-generator.html";
+-        homepage = "https://elpa.gnu.org/packages/parser-generator.html";
++        homepage = "https://elpa.gnu.org/devel/parser-generator.html";
          license = lib.licenses.free;
-@@ -6594,7 +6270,6 @@
+       };
+     }
+@@ -6639,7 +6299,6 @@
    path-iterator = callPackage (
      {
        elpaBuild,
@@ -3618,16 +5428,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6606,7 +6281,7 @@
-         url = "https://elpa.gnu.org/packages/path-iterator-1.0.tar";
-         sha256 = "0v9gasc0wlqd7pks6k3695md7mdfnaknh6xinmp4pkvvalfh7shv";
+@@ -6651,9 +6310,9 @@
+         url = "https://elpa.gnu.org/devel/path-iterator-1.0.0.20221221.81414.tar";
+         sha256 = "1ln9l9x6bj1sp7shc2iafn11yji6lsgm4fm1ji1kfp3my1zhqc40";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/path-iterator.html";
+-        homepage = "https://elpa.gnu.org/packages/path-iterator.html";
++        homepage = "https://elpa.gnu.org/devel/path-iterator.html";
          license = lib.licenses.free;
-@@ -6616,7 +6291,6 @@
+       };
+     }
+@@ -6661,7 +6320,6 @@
    peg = callPackage (
      {
        elpaBuild,
@@ -3635,16 +5448,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6628,7 +6302,7 @@
-         url = "https://elpa.gnu.org/packages/peg-1.0.1.tar";
-         sha256 = "14ll56fn9n11nydydslp7xyn79122dprm89i181ks170v0qcsps3";
+@@ -6673,9 +6331,9 @@
+         url = "https://elpa.gnu.org/devel/peg-1.0.1.0.20221221.81502.tar";
+         sha256 = "0gc41pf2gy01bmjgx09c1kifi6pkhcm8jrbdx1ncblhix76ia4q4";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/peg.html";
+-        homepage = "https://elpa.gnu.org/packages/peg.html";
++        homepage = "https://elpa.gnu.org/devel/peg.html";
          license = lib.licenses.free;
-@@ -6638,7 +6312,6 @@
+       };
+     }
+@@ -6683,7 +6341,6 @@
    perl-doc = callPackage (
      {
        elpaBuild,
@@ -3652,16 +5468,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6650,7 +6323,7 @@
-         url = "https://elpa.gnu.org/packages/perl-doc-0.81.tar";
-         sha256 = "1828jfl5dwk1751jsrpr2gr8hs1x315xlb9vhiis8frzvqmsribw";
+@@ -6695,9 +6352,9 @@
+         url = "https://elpa.gnu.org/devel/perl-doc-0.81.0.20230805.210315.tar";
+         sha256 = "0n129rcmn827payv0aqg8iz7dc7wg4rm27hvvw1wwj2k5x5vnd6r";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/perl-doc.html";
+-        homepage = "https://elpa.gnu.org/packages/perl-doc.html";
++        homepage = "https://elpa.gnu.org/devel/perl-doc.html";
          license = lib.licenses.free;
-@@ -6660,7 +6333,6 @@
+       };
+     }
+@@ -6705,21 +6362,20 @@
    persist = callPackage (
      {
        elpaBuild,
@@ -3669,16 +5488,45 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6672,7 +6344,7 @@
-         url = "https://elpa.gnu.org/packages/persist-0.6.1.tar";
-         sha256 = "1a7lls81q247mbkcnifmsva16cfjjma6yihxmj5zrj8ac774z9j3";
+     elpaBuild {
+       pname = "persist";
+       ename = "persist";
+-      version = "0.6.1.0.20240615.190609";
++      version = "0.6.1.0.20240801.14323";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/persist-0.6.1.0.20240615.190609.tar";
+-        sha256 = "0qncm2q42y4xqijx468cpvbh841nw9fk27mm5zdc3l792i0i29y4";
++        url = "https://elpa.gnu.org/devel/persist-0.6.1.0.20240801.14323.tar";
++        sha256 = "05y2a66a9gzs2xn4skb7ralidfk01z49ac3hf51sznrlri3wikng";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/persist.html";
+-        homepage = "https://elpa.gnu.org/packages/persist.html";
++        homepage = "https://elpa.gnu.org/devel/persist.html";
          license = lib.licenses.free;
-@@ -6682,7 +6354,6 @@
+       };
+     }
+@@ -6734,14 +6390,14 @@
+     elpaBuild {
+       pname = "phpinspect";
+       ename = "phpinspect";
+-      version = "0.0.20240322.152749";
++      version = "0.0.20240819.94625";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/phpinspect-0.0.20240322.152749.tar";
+-        sha256 = "0060s1p60cqq0llx5m41iwqj1bxl98c444kyhfvdvx3c7z5dapmp";
++        url = "https://elpa.gnu.org/devel/phpinspect-0.0.20240819.94625.tar";
++        sha256 = "1xmyhfzl04aq82a1880p9l7m0az3267amz2qi0a36p5pxcnshz7z";
+       };
+       packageRequires = [ compat ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/phpinspect.html";
++        homepage = "https://elpa.gnu.org/devel/phpinspect.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6749,7 +6405,6 @@
    phps-mode = callPackage (
      {
        elpaBuild,
@@ -3686,16 +5534,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6694,7 +6365,7 @@
-         url = "https://elpa.gnu.org/packages/phps-mode-0.4.49.tar";
-         sha256 = "1zxzv6h2075s0ldwr9izfy3sxrrg3x5y5vilnlgnwd7prcq8qa8y";
+@@ -6761,9 +6416,9 @@
+         url = "https://elpa.gnu.org/devel/phps-mode-0.4.49.0.20240424.65247.tar";
+         sha256 = "03xz1ig3zsbwixa4hkh7g9ihjxlw2jmzydqldkvjsyv1yhyyf2j4";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/phps-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/phps-mode.html";
++        homepage = "https://elpa.gnu.org/devel/phps-mode.html";
          license = lib.licenses.free;
-@@ -6725,29 +6396,71 @@
+       };
+     }
+@@ -6784,7 +6439,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/pinentry.html";
++        homepage = "https://elpa.gnu.org/devel/pinentry.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6792,21 +6447,20 @@
    plz = callPackage (
      {
        elpaBuild,
@@ -3706,76 +5566,73 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "plz";
        ename = "plz";
--      version = "0.9";
-+      version = "0.9.1";
+-      version = "0.9.0.20240610.142147";
++      version = "0.10pre0.20240816.164727";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/plz-0.9.tar";
--        sha256 = "1wgcfwrmbw6bl00midhn99hn3fvbavkibb4r6s99yzmd48vyapr8";
-+        url = "https://elpa.gnu.org/packages/plz-0.9.1.tar";
-+        sha256 = "0kx8zjqczsqhxd95bdy9b0kkpgkva4zq549d2hcfrkqhrqivm6qd";
+-        url = "https://elpa.gnu.org/devel/plz-0.9.0.20240610.142147.tar";
+-        sha256 = "1jbm07jw7kw2s57q4d0l6r8zxwjj1mi9kx37ppdqv28dbjmbln1r";
++        url = "https://elpa.gnu.org/devel/plz-0.10pre0.20240816.164727.tar";
++        sha256 = "13rimqccllasx5zvb5hm3mkcnhwzy2b2fp5p3klv4xz0szf1981k";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/plz.html";
+-        homepage = "https://elpa.gnu.org/packages/plz.html";
++        homepage = "https://elpa.gnu.org/devel/plz.html";
          license = lib.licenses.free;
        };
      }
-   ) { };
-+  plz-event-source = callPackage (
-+    {
-+      elpaBuild,
-+      fetchurl,
-+      lib,
+@@ -6814,25 +6468,21 @@
+   plz-event-source = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+-      plz,
 +      plz-media-type,
-+    }:
-+    elpaBuild {
-+      pname = "plz-event-source";
-+      ename = "plz-event-source";
-+      version = "0.1.1";
-+      src = fetchurl {
-+        url = "https://elpa.gnu.org/packages/plz-event-source-0.1.1.tar";
-+        sha256 = "0mraza6r8p6rwmsmgz7kkllhwi6spz8jzkk458jlgqxilm0jajib";
-+      };
+     }:
+     elpaBuild {
+       pname = "plz-event-source";
+       ename = "plz-event-source";
+-      version = "0.1pre0.20240607.160859";
++      version = "0.1.1.0.20240814.73632";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/plz-event-source-0.1pre0.20240607.160859.tar";
+-        sha256 = "02wv00dij35crkff82plxlkwgninjnllpc44lq0ynxwk1lgx3q5a";
++        url = "https://elpa.gnu.org/devel/plz-event-source-0.1.1.0.20240814.73632.tar";
++        sha256 = "1bcmc2wribnhvkp0yg57k8xvdbi2hp39jmvapjfpy6hhs1c5j7n9";
+       };
+-      packageRequires = [
+-        emacs
+-        plz
+-      ];
 +      packageRequires = [ plz-media-type ];
-+      meta = {
-+        homepage = "https://elpa.gnu.org/packages/plz-event-source.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
-+  plz-media-type = callPackage (
-+    {
-+      elpaBuild,
-+      fetchurl,
-+      lib,
-+      plz,
-+    }:
-+    elpaBuild {
-+      pname = "plz-media-type";
-+      ename = "plz-media-type";
-+      version = "0.2.1";
-+      src = fetchurl {
-+        url = "https://elpa.gnu.org/packages/plz-media-type-0.2.1.tar";
-+        sha256 = "05hr78iw9s34vf2lpyh79xfnd4gs4q07rha1ahdrmxvkk9mnmk90";
-+      };
-+      packageRequires = [ plz ];
-+      meta = {
-+        homepage = "https://elpa.gnu.org/packages/plz-media-type.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
-   plz-see = callPackage (
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/plz-event-source.html";
++        homepage = "https://elpa.gnu.org/devel/plz-event-source.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6840,7 +6490,6 @@
+   plz-media-type = callPackage (
      {
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
        plz,
-@@ -6760,10 +6473,7 @@
-         url = "https://elpa.gnu.org/packages/plz-see-0.1.tar";
-         sha256 = "1mi35d9b26d425v1kkmmbh477klcxf76fnyg154ddjm0nkgqq90d";
+@@ -6848,17 +6497,14 @@
+     elpaBuild {
+       pname = "plz-media-type";
+       ename = "plz-media-type";
+-      version = "0.1pre0.20240607.134302";
++      version = "0.2.1.0.20240814.73530";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/plz-media-type-0.1pre0.20240607.134302.tar";
+-        sha256 = "1q6a4yyy339l2crc24mssxansmpmhq401h3mcqkzkcw60xh9wsr8";
++        url = "https://elpa.gnu.org/devel/plz-media-type-0.2.1.0.20240814.73530.tar";
++        sha256 = "0lw95balq4zasj7q2ck1fmbkzs8rkasaqsda3aj859y3zdsqlqkd";
        };
 -      packageRequires = [
 -        emacs
@@ -3783,9 +5640,35 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ plz ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/plz-see.html";
+-        homepage = "https://elpa.gnu.org/packages/plz-media-type.html";
++        homepage = "https://elpa.gnu.org/devel/plz-media-type.html";
          license = lib.licenses.free;
-@@ -6773,7 +6483,6 @@
+       };
+     }
+@@ -6866,7 +6512,6 @@
+   plz-see = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+       plz,
+@@ -6879,12 +6524,9 @@
+         url = "https://elpa.gnu.org/devel/plz-see-0.1.0.20231101.73512.tar";
+         sha256 = "09ibjvd9wvndrygnfq0jic7m9bk6v490rk1k3b4qjvv5xfvsvvhq";
+       };
+-      packageRequires = [
+-        emacs
+-        plz
+-      ];
++      packageRequires = [ plz ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/plz-see.html";
++        homepage = "https://elpa.gnu.org/devel/plz-see.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6892,7 +6534,6 @@
    poke = callPackage (
      {
        elpaBuild,
@@ -3793,16 +5676,57 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6785,7 +6494,7 @@
-         url = "https://elpa.gnu.org/packages/poke-3.2.tar";
-         sha256 = "15j4g5y427d9mja2irv3ak6x60ik4kpnscnwl9pqym7qly7sa3v9";
+@@ -6904,9 +6545,9 @@
+         url = "https://elpa.gnu.org/devel/poke-3.2.0.20230517.100500.tar";
+         sha256 = "0p12szh563vynl7h9j55v7373g43fhmsy03iibvnywaira4arw5l";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/poke.html";
+-        homepage = "https://elpa.gnu.org/packages/poke.html";
++        homepage = "https://elpa.gnu.org/devel/poke.html";
          license = lib.licenses.free;
-@@ -6837,7 +6546,6 @@
+       };
+     }
+@@ -6927,7 +6568,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/poke-mode.html";
++        homepage = "https://elpa.gnu.org/devel/poke-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6948,7 +6589,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/poker.html";
++        homepage = "https://elpa.gnu.org/devel/poker.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6956,7 +6597,6 @@
+   polymode = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -6968,9 +6608,9 @@
+         url = "https://elpa.gnu.org/devel/polymode-0.2.2.0.20230317.121821.tar";
+         sha256 = "17dl20fzn15km0d2ypsrzij247yjr3nx5lk1sn5hwr3dvsapvagz";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/polymode.html";
++        homepage = "https://elpa.gnu.org/devel/polymode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -6978,7 +6618,6 @@
    popper = callPackage (
      {
        elpaBuild,
@@ -3810,16 +5734,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6849,7 +6557,7 @@
-         url = "https://elpa.gnu.org/packages/popper-0.4.6.tar";
-         sha256 = "0xwy4p9g0lfd4ybamsl5gsppmx79yv16s4lh095x5y5qfmgcvq2c";
+@@ -6990,9 +6629,9 @@
+         url = "https://elpa.gnu.org/devel/popper-0.4.6.0.20240701.211603.tar";
+         sha256 = "0jhcpz0y5girsqqfliyg3a4h798hz316i813qdhz1s1xivpd91pk";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/popper.html";
+-        homepage = "https://elpa.gnu.org/packages/popper.html";
++        homepage = "https://elpa.gnu.org/devel/popper.html";
          license = lib.licenses.free;
-@@ -6859,7 +6567,6 @@
+       };
+     }
+@@ -7000,7 +6639,6 @@
    posframe = callPackage (
      {
        elpaBuild,
@@ -3827,16 +5754,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6871,7 +6578,7 @@
-         url = "https://elpa.gnu.org/packages/posframe-1.4.3.tar";
-         sha256 = "1kw37dhyd6qxj0h2qpzi539jrgc0pj90psf2k58z4jc9199bgsax";
+@@ -7012,9 +6650,9 @@
+         url = "https://elpa.gnu.org/devel/posframe-1.4.3.0.20240703.35906.tar";
+         sha256 = "19jwqgrns7i7dpyb83p7b07qbxw2w50vzcr722i1kzz0nrjl30dj";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/posframe.html";
+-        homepage = "https://elpa.gnu.org/packages/posframe.html";
++        homepage = "https://elpa.gnu.org/devel/posframe.html";
          license = lib.licenses.free;
-@@ -6881,7 +6588,6 @@
+       };
+     }
+@@ -7022,7 +6660,6 @@
    pq = callPackage (
      {
        elpaBuild,
@@ -3844,16 +5774,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6893,7 +6599,7 @@
-         url = "https://elpa.gnu.org/packages/pq-0.2.tar";
-         sha256 = "0d8ylsbmypaj29w674a4k445zr6hnggic8rsv7wx7jml6p2zph2n";
+@@ -7034,9 +6671,9 @@
+         url = "https://elpa.gnu.org/devel/pq-0.2.0.20240317.135839.tar";
+         sha256 = "0hva6d8iqqdvnllm7cssxrmn21alcb2aa4d6874bqdfqjij2hw1z";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/pq.html";
+-        homepage = "https://elpa.gnu.org/packages/pq.html";
++        homepage = "https://elpa.gnu.org/devel/pq.html";
          license = lib.licenses.free;
-@@ -6904,7 +6610,6 @@
+       };
+     }
+@@ -7057,7 +6694,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/prefixed-core.html";
++        homepage = "https://elpa.gnu.org/devel/prefixed-core.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7066,24 +6703,20 @@
      {
        auctex,
        elpaBuild,
@@ -3861,9 +5803,16 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6916,10 +6621,7 @@
-         url = "https://elpa.gnu.org/packages/preview-auto-0.3.tar";
-         sha256 = "19jih2bn6ac82jx6w7jhv9hbz47c8argv24lfglvv6532fda218r";
+     elpaBuild {
+       pname = "preview-auto";
+       ename = "preview-auto";
+-      version = "0.3.0.20240629.205058";
++      version = "0.3.0.20240818.113948";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/preview-auto-0.3.0.20240629.205058.tar";
+-        sha256 = "12qmpx9lamxkwkvximygqkczyvwxv6dn8zyv8x55v2qiav0vcp1r";
++        url = "https://elpa.gnu.org/devel/preview-auto-0.3.0.20240818.113948.tar";
++        sha256 = "1nr80nrzkq0pak5pinxz3v6j6kr879y35whaxn9q6as1c93aay9d";
        };
 -      packageRequires = [
 -        auctex
@@ -3871,9 +5820,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ auctex ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/preview-auto.html";
+-        homepage = "https://elpa.gnu.org/packages/preview-auto.html";
++        homepage = "https://elpa.gnu.org/devel/preview-auto.html";
          license = lib.licenses.free;
-@@ -6930,7 +6632,6 @@
+       };
+     }
+@@ -7092,7 +6725,6 @@
      {
        auctex,
        elpaBuild,
@@ -3881,9 +5833,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -6942,10 +6643,7 @@
-         url = "https://elpa.gnu.org/packages/preview-tailor-0.2.tar";
-         sha256 = "1mqh2myz5w84f4n01ibd695h4mnqwjxmg7rvs7pz3sylz1xqyks7";
+@@ -7104,12 +6736,9 @@
+         url = "https://elpa.gnu.org/devel/preview-tailor-0.2.0.20240617.174356.tar";
+         sha256 = "17x74wzfi7kc08x1kwlzvsyiqmimxf77k58amskyg73l1iqmr8s8";
        };
 -      packageRequires = [
 -        auctex
@@ -3891,9 +5843,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ auctex ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/preview-tailor.html";
+-        homepage = "https://elpa.gnu.org/packages/preview-tailor.html";
++        homepage = "https://elpa.gnu.org/devel/preview-tailor.html";
          license = lib.licenses.free;
-@@ -6955,7 +6653,6 @@
+       };
+     }
+@@ -7117,7 +6746,6 @@
    project = callPackage (
      {
        elpaBuild,
@@ -3901,9 +5856,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        xref,
-@@ -6968,10 +6665,7 @@
-         url = "https://elpa.gnu.org/packages/project-0.11.1.tar";
-         sha256 = "1973d6z7nx9pp5gadqk8p71v6s5wqja40a0f8zjrn6rrnfarrcd0";
+@@ -7125,17 +6753,14 @@
+     elpaBuild {
+       pname = "project";
+       ename = "project";
+-      version = "0.11.1.0.20240614.152748";
++      version = "0.11.1.0.20240817.24032";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/project-0.11.1.0.20240614.152748.tar";
+-        sha256 = "0izv7szsi3gqqafdjrqnpy3znsk1izr2zkcyc45jiyv5bafd76ik";
++        url = "https://elpa.gnu.org/devel/project-0.11.1.0.20240817.24032.tar";
++        sha256 = "1f29qrv2g772sgc4m1y2agm3hwz9fl06mpizak1kbx6ak8klw6zk";
        };
 -      packageRequires = [
 -        emacs
@@ -3911,9 +5874,30 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ xref ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/project.html";
+-        homepage = "https://elpa.gnu.org/packages/project.html";
++        homepage = "https://elpa.gnu.org/devel/project.html";
          license = lib.licenses.free;
-@@ -7023,7 +6717,6 @@
+       };
+     }
+@@ -7156,7 +6781,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/psgml.html";
++        homepage = "https://elpa.gnu.org/devel/psgml.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7177,7 +6802,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/pspp-mode.html";
++        homepage = "https://elpa.gnu.org/devel/pspp-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7185,7 +6810,6 @@
    pulsar = callPackage (
      {
        elpaBuild,
@@ -3921,16 +5905,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7035,7 +6728,7 @@
-         url = "https://elpa.gnu.org/packages/pulsar-1.0.1.tar";
-         sha256 = "0xljxkls6lckfg5whx2kb44dp67q2jfs7cbk6ih5b3zm6h599d4k";
+@@ -7197,9 +6821,9 @@
+         url = "https://elpa.gnu.org/devel/pulsar-1.0.1.0.20240429.64508.tar";
+         sha256 = "1ak3vphfw0rsm4rrqyg72zjjwm68ypwxbbif8fz31rnsp0n66f8n";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/pulsar.html";
+-        homepage = "https://elpa.gnu.org/packages/pulsar.html";
++        homepage = "https://elpa.gnu.org/devel/pulsar.html";
          license = lib.licenses.free;
-@@ -7046,7 +6739,6 @@
+       };
+     }
+@@ -7208,7 +6832,6 @@
      {
        async,
        elpaBuild,
@@ -3938,7 +5925,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        xr,
-@@ -7061,7 +6753,6 @@
+@@ -7223,11 +6846,10 @@
        };
        packageRequires = [
          async
@@ -3946,27 +5933,78 @@ index 9610c4070262..d9839c4d46e5 100644
          xr
        ];
        meta = {
-@@ -7095,7 +6786,6 @@
+-        homepage = "https://elpa.gnu.org/packages/pyim.html";
++        homepage = "https://elpa.gnu.org/devel/pyim.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7248,7 +6870,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/pyim-basedict.html";
++        homepage = "https://elpa.gnu.org/devel/pyim-basedict.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7257,7 +6879,6 @@
      {
-       cl-lib ? null,
+       compat,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
-     }:
-@@ -7107,10 +6797,7 @@
-         url = "https://elpa.gnu.org/packages/python-0.28.tar";
-         sha256 = "042jhg87bnc750wwjwvp32ici3pyswx1pza2qz014ykdqqnsx0aq";
+       seq,
+@@ -7272,11 +6893,10 @@
        };
--      packageRequires = [
--        cl-lib
+       packageRequires = [
+         compat
 -        emacs
--      ];
-+      packageRequires = [ cl-lib ];
+         seq
+       ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/python.html";
+-        homepage = "https://elpa.gnu.org/packages/python.html";
++        homepage = "https://elpa.gnu.org/devel/python.html";
          license = lib.licenses.free;
-@@ -7204,7 +6891,6 @@
+       };
+     }
+@@ -7297,7 +6917,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/quarter-plane.html";
++        homepage = "https://elpa.gnu.org/devel/quarter-plane.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7319,7 +6939,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/queue.html";
++        homepage = "https://elpa.gnu.org/devel/queue.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7340,7 +6960,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/rainbow-mode.html";
++        homepage = "https://elpa.gnu.org/devel/rainbow-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7361,7 +6981,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/rbit.html";
++        homepage = "https://elpa.gnu.org/devel/rbit.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7369,7 +6989,6 @@
    rcirc-color = callPackage (
      {
        elpaBuild,
@@ -3974,16 +6012,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7216,7 +6902,7 @@
-         url = "https://elpa.gnu.org/packages/rcirc-color-0.4.5.tar";
-         sha256 = "0sfwmi0sspj7sx1psij4fzq1knwva8706w0204mbjxsq2nh5s9f3";
+@@ -7381,9 +7000,9 @@
+         url = "https://elpa.gnu.org/devel/rcirc-color-0.4.5.0.20230414.195045.tar";
+         sha256 = "1amlzg7njbmk1kbb569ygx2az7vd7py89z9aq9cmf5rm15hjsm59";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/rcirc-color.html";
+-        homepage = "https://elpa.gnu.org/packages/rcirc-color.html";
++        homepage = "https://elpa.gnu.org/devel/rcirc-color.html";
          license = lib.licenses.free;
-@@ -7247,7 +6933,6 @@
+       };
+     }
+@@ -7404,7 +7023,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/rcirc-menu.html";
++        homepage = "https://elpa.gnu.org/devel/rcirc-menu.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7412,7 +7031,6 @@
    rcirc-sqlite = callPackage (
      {
        elpaBuild,
@@ -3991,16 +6041,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7259,7 +6944,7 @@
-         url = "https://elpa.gnu.org/packages/rcirc-sqlite-1.0.2.tar";
-         sha256 = "128wq3mm2ckcchly6c31i87jrkq19q7ysvx5fg34jhjg53dkrz28";
+@@ -7424,9 +7042,9 @@
+         url = "https://elpa.gnu.org/devel/rcirc-sqlite-1.0.2.0.20240606.194313.tar";
+         sha256 = "0x8mxf03ri10wcm4sqmf2w7858lyxvhlq7d3a7dsblpkhiyaj3fm";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/rcirc-sqlite.html";
+-        homepage = "https://elpa.gnu.org/packages/rcirc-sqlite.html";
++        homepage = "https://elpa.gnu.org/devel/rcirc-sqlite.html";
          license = lib.licenses.free;
-@@ -7269,7 +6954,6 @@
+       };
+     }
+@@ -7434,7 +7052,6 @@
    realgud = callPackage (
      {
        elpaBuild,
@@ -4008,51 +6061,66 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        load-relative,
-@@ -7285,7 +6969,6 @@
-         sha256 = "1iisvzxvdsifxkz7b2wacw85dkjagrmbcdhcfsnswnfbp3r3kg35";
+@@ -7450,13 +7067,12 @@
+         sha256 = "1nvmpbnx31fdi2ps243xx6cnvhmyv9n1kvb98ydnxydmalxs4iva";
        };
        packageRequires = [
 -        emacs
          load-relative
          loc-changes
          test-simple
-@@ -7299,7 +6982,6 @@
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud.html";
++        homepage = "https://elpa.gnu.org/devel/realgud.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7464,7 +7080,6 @@
    realgud-ipdb = callPackage (
      {
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
-       realgud,
-@@ -7312,10 +6994,7 @@
-         url = "https://elpa.gnu.org/packages/realgud-ipdb-1.0.0.tar";
-         sha256 = "0zmgsrb15rmgszidx4arjazb6fz523q5w516z5k5cn92wfzfyncr";
+       load-relative,
+@@ -7479,12 +7094,11 @@
+         sha256 = "1s08gngzq18bgxdc6qpsg7j9wjqq842wj5bki2l8jgyqpin6g3h5";
        };
--      packageRequires = [
+       packageRequires = [
 -        emacs
--        realgud
--      ];
-+      packageRequires = [ realgud ];
+         load-relative
+         realgud
+       ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/realgud-ipdb.html";
+-        homepage = "https://elpa.gnu.org/packages/realgud-ipdb.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-ipdb.html";
          license = lib.licenses.free;
-@@ -7326,7 +7005,6 @@
+       };
+     }
+@@ -7492,7 +7106,6 @@
+   realgud-jdb = callPackage (
      {
-       cl-lib ? null,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
        load-relative,
-@@ -7342,7 +7020,6 @@
+@@ -7507,12 +7120,11 @@
+         sha256 = "1vh4x50gcy5i9v9pisn0swmv0ighksn8ni68pdwxkns5ka99qqi6";
        };
        packageRequires = [
-         cl-lib
 -        emacs
          load-relative
          realgud
        ];
-@@ -7355,7 +7032,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud-jdb.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-jdb.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7520,7 +7132,6 @@
    realgud-lldb = callPackage (
      {
        elpaBuild,
@@ -4060,15 +6128,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        load-relative,
-@@ -7370,7 +7046,6 @@
-         sha256 = "1g4spjrldyi9rrh5dwrcqpz5qm37fq2qpvmirxvdqgfbwl6gapzj";
+@@ -7535,12 +7146,11 @@
+         sha256 = "0isnyflg507qngv8xjw8zwzwh4qy0d3c123d5rirwbissjcfxmrs";
        };
        packageRequires = [
 -        emacs
          load-relative
          realgud
        ];
-@@ -7384,7 +7059,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud-lldb.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-lldb.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7549,7 +7159,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -4076,7 +6150,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        load-relative,
-@@ -7400,7 +7074,6 @@
+@@ -7565,12 +7174,11 @@
        };
        packageRequires = [
          cl-lib
@@ -4084,7 +6158,13 @@ index 9610c4070262..d9839c4d46e5 100644
          load-relative
          realgud
        ];
-@@ -7414,7 +7087,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud-node-debug.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-node-debug.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7579,7 +7187,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -4092,7 +6172,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        load-relative,
-@@ -7430,7 +7102,6 @@
+@@ -7595,12 +7202,11 @@
        };
        packageRequires = [
          cl-lib
@@ -4100,23 +6180,35 @@ index 9610c4070262..d9839c4d46e5 100644
          load-relative
          realgud
        ];
-@@ -7444,7 +7115,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud-node-inspect.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-node-inspect.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7608,7 +7214,6 @@
+   realgud-trepan-ni = callPackage (
      {
-       cl-lib ? null,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
        load-relative,
-@@ -7460,7 +7130,6 @@
+@@ -7623,12 +7228,11 @@
+         sha256 = "0p7sc7g1nwg1hyvgx5mzs2qpjnrayp7brw720kzxfxnxdfj7p0gj";
        };
        packageRequires = [
-         cl-lib
 -        emacs
          load-relative
          realgud
        ];
-@@ -7473,7 +7142,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud-trepan-ni.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-trepan-ni.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7636,7 +7240,6 @@
    realgud-trepan-xpy = callPackage (
      {
        elpaBuild,
@@ -4124,15 +6216,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        load-relative,
-@@ -7488,7 +7156,6 @@
-         sha256 = "13fll0c6p2idg56q0czgv6s00vvb585b40dn3b14hdpy0givrc0x";
+@@ -7651,12 +7254,11 @@
+         sha256 = "0m9pwqbkhwkm9fys7rs2lapydkinh4v7q3q3j8b0qb0nl8qcni7i";
        };
        packageRequires = [
 -        emacs
          load-relative
          realgud
        ];
-@@ -7501,7 +7168,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/realgud-trepan-xpy.html";
++        homepage = "https://elpa.gnu.org/devel/realgud-trepan-xpy.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7664,7 +7266,6 @@
    rec-mode = callPackage (
      {
        elpaBuild,
@@ -4140,16 +6238,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7513,7 +7179,7 @@
-         url = "https://elpa.gnu.org/packages/rec-mode-1.9.3.tar";
-         sha256 = "00hps4pi7r20qqqlfl8g5dqwipgyqqrhxc4hi5igl0rg563jc1wx";
+@@ -7676,9 +7277,9 @@
+         url = "https://elpa.gnu.org/devel/rec-mode-1.9.3.0.20231120.221944.tar";
+         sha256 = "1vi5fkxfjfq7z0dc3vhdknzw8id5a1fm0zaxr3y09np7z6n3iv7z";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/rec-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/rec-mode.html";
++        homepage = "https://elpa.gnu.org/devel/rec-mode.html";
          license = lib.licenses.free;
-@@ -7544,7 +7210,6 @@
+       };
+     }
+@@ -7699,7 +7300,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/register-list.html";
++        homepage = "https://elpa.gnu.org/devel/register-list.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7707,7 +7308,6 @@
    relint = callPackage (
      {
        elpaBuild,
@@ -4157,17 +6267,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        xr,
-@@ -7552,15 +7217,12 @@
+@@ -7715,17 +7315,14 @@
      elpaBuild {
        pname = "relint";
        ename = "relint";
--      version = "1.24";
-+      version = "2.0";
+-      version = "1.24.0.20240510.91500";
++      version = "2.0.0.20240802.81954";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/relint-1.24.tar";
--        sha256 = "0pnv2pkx5jq30049zplrmspkm1cc7p6vy9xfv215d27v8nas0374";
-+        url = "https://elpa.gnu.org/packages/relint-2.0.tar";
-+        sha256 = "0r89b5yk5lp92k4gnr0sx6ccilqzpv6kd5csqhxydk0xmqh8rsff";
+-        url = "https://elpa.gnu.org/devel/relint-1.24.0.20240510.91500.tar";
+-        sha256 = "171dnhya0ij5lapn9h2d8ssxx163lwgasvfssd07739171h07389";
++        url = "https://elpa.gnu.org/devel/relint-2.0.0.20240802.81954.tar";
++        sha256 = "1ncai8nbswxgx18kc8qvm47am4n6qbhs38gjbx1ps6xxbipbks1z";
        };
 -      packageRequires = [
 -        emacs
@@ -4175,9 +6285,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ xr ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/relint.html";
+-        homepage = "https://elpa.gnu.org/packages/relint.html";
++        homepage = "https://elpa.gnu.org/devel/relint.html";
          license = lib.licenses.free;
-@@ -7570,7 +7232,6 @@
+       };
+     }
+@@ -7733,7 +7330,6 @@
    repology = callPackage (
      {
        elpaBuild,
@@ -4185,16 +6298,55 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7582,7 +7243,7 @@
-         url = "https://elpa.gnu.org/packages/repology-1.2.4.tar";
-         sha256 = "0nj4dih9mv8crqq8rd4k8dzgq7l0195syfxsf2gyikmqz9sjbr85";
+@@ -7745,9 +7341,9 @@
+         url = "https://elpa.gnu.org/devel/repology-1.2.4.0.20240108.130348.tar";
+         sha256 = "1ybr0zn647sb6gfqrm6ahdkx3q30j2b0gaab335nkc7jqx1ba565";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/repology.html";
+-        homepage = "https://elpa.gnu.org/packages/repology.html";
++        homepage = "https://elpa.gnu.org/devel/repology.html";
          license = lib.licenses.free;
-@@ -7680,7 +7341,6 @@
+       };
+     }
+@@ -7769,7 +7365,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/rich-minority.html";
++        homepage = "https://elpa.gnu.org/devel/rich-minority.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7790,7 +7386,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/rnc-mode.html";
++        homepage = "https://elpa.gnu.org/devel/rnc-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7811,7 +7407,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/rt-liberation.html";
++        homepage = "https://elpa.gnu.org/devel/rt-liberation.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7832,7 +7428,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ruby-end.html";
++        homepage = "https://elpa.gnu.org/devel/ruby-end.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7843,7 +7439,6 @@
        cl-lib ? null,
        cl-print ? null,
        elpaBuild,
@@ -4202,15 +6354,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7696,7 +7356,6 @@
+@@ -7859,10 +7454,9 @@
          cl-generic
          cl-lib
          cl-print
 -        emacs
        ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/rudel.html";
-@@ -7707,7 +7366,6 @@
+-        homepage = "https://elpa.gnu.org/packages/rudel.html";
++        homepage = "https://elpa.gnu.org/devel/rudel.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7870,7 +7464,6 @@
    satchel = callPackage (
      {
        elpaBuild,
@@ -4218,9 +6374,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        project,
-@@ -7720,10 +7378,7 @@
-         url = "https://elpa.gnu.org/packages/satchel-0.2.tar";
-         sha256 = "115rkq2ygawsg8ph44zfqwsd9ykm4370v0whgjwhc1wx2iyn5ir9";
+@@ -7883,12 +7476,9 @@
+         url = "https://elpa.gnu.org/devel/satchel-0.2.0.20220223.202624.tar";
+         sha256 = "1x558csdfahlp459m4bb827yayrzgisaijzbpxbl1pjhq595585d";
        };
 -      packageRequires = [
 -        emacs
@@ -4228,9 +6384,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ project ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/satchel.html";
+-        homepage = "https://elpa.gnu.org/packages/satchel.html";
++        homepage = "https://elpa.gnu.org/devel/satchel.html";
          license = lib.licenses.free;
-@@ -7734,7 +7389,6 @@
+       };
+     }
+@@ -7897,7 +7487,6 @@
      {
        dash,
        elpaBuild,
@@ -4238,9 +6397,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7746,10 +7400,7 @@
-         url = "https://elpa.gnu.org/packages/scanner-0.2.tar";
-         sha256 = "1c42mg7m6fa7xw3svv741sgrc9zjl1zcq0vg45k61iqmnx8d44vp";
+@@ -7909,12 +7498,9 @@
+         url = "https://elpa.gnu.org/devel/scanner-0.2.0.20210104.105054.tar";
+         sha256 = "1ah74y9ragw3kycqwgxkmnxrzl7s2n43cjpw6r25hmbyzjnhdppm";
        };
 -      packageRequires = [
 -        dash
@@ -4248,9 +6407,39 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ dash ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/scanner.html";
+-        homepage = "https://elpa.gnu.org/packages/scanner.html";
++        homepage = "https://elpa.gnu.org/devel/scanner.html";
          license = lib.licenses.free;
-@@ -7822,7 +7473,6 @@
+       };
+     }
+@@ -7935,7 +7521,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/scroll-restore.html";
++        homepage = "https://elpa.gnu.org/devel/scroll-restore.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7956,7 +7542,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sed-mode.html";
++        homepage = "https://elpa.gnu.org/devel/sed-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7977,7 +7563,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/seq.html";
++        homepage = "https://elpa.gnu.org/devel/seq.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -7985,7 +7571,6 @@
    setup = callPackage (
      {
        elpaBuild,
@@ -4258,16 +6447,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7834,7 +7484,7 @@
-         url = "https://elpa.gnu.org/packages/setup-1.4.0.tar";
-         sha256 = "0id7j8xvbkbpfiv7m55dl64y27dpiczljagldf4p9q6qwlhf42f7";
+@@ -7997,9 +7582,9 @@
+         url = "https://elpa.gnu.org/devel/setup-1.4.0.0.20240413.75454.tar";
+         sha256 = "1ryxa0991mzvx2ai4bkmjxnikpnalmr4gdggakfg8i8ag65149rn";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/setup.html";
+-        homepage = "https://elpa.gnu.org/packages/setup.html";
++        homepage = "https://elpa.gnu.org/devel/setup.html";
          license = lib.licenses.free;
-@@ -7865,7 +7515,6 @@
+       };
+     }
+@@ -8020,7 +7605,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/shelisp.html";
++        homepage = "https://elpa.gnu.org/devel/shelisp.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8028,21 +7613,20 @@
    shell-command-plus = callPackage (
      {
        elpaBuild,
@@ -4275,16 +6476,53 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7877,7 +7526,7 @@
-         url = "https://elpa.gnu.org/packages/shell-command+-2.4.2.tar";
-         sha256 = "1kjj8n3nws7dl7k3ksnfx0s0kwvqb9wzy9k42xs5s51k7xrp1l18";
+     elpaBuild {
+       pname = "shell-command-plus";
+       ename = "shell-command+";
+-      version = "2.4.2.0.20240712.91350";
++      version = "2.4.2.0.20240801.143007";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/shell-command+-2.4.2.0.20240712.91350.tar";
+-        sha256 = "11qma2a8cph3q87bma8jwb8q4vfqdqs7gmb88yw8ywil76p6jdms";
++        url = "https://elpa.gnu.org/devel/shell-command+-2.4.2.0.20240801.143007.tar";
++        sha256 = "0mhr5yki3b0px40ldk8wzwpzy5ji0l301v4wilivzii8lgaq571c";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/shell-command+.html";
+-        homepage = "https://elpa.gnu.org/packages/shell-command+.html";
++        homepage = "https://elpa.gnu.org/devel/shell-command+.html";
          license = lib.licenses.free;
-@@ -7929,7 +7578,6 @@
+       };
+     }
+@@ -8063,7 +7647,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/shell-quasiquote.html";
++        homepage = "https://elpa.gnu.org/devel/shell-quasiquote.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8084,7 +7668,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/shen-mode.html";
++        homepage = "https://elpa.gnu.org/devel/shen-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8105,7 +7689,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sisu-mode.html";
++        homepage = "https://elpa.gnu.org/devel/sisu-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8113,7 +7697,6 @@
    site-lisp = callPackage (
      {
        elpaBuild,
@@ -4292,16 +6530,55 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -7941,7 +7589,7 @@
-         url = "https://elpa.gnu.org/packages/site-lisp-0.1.2.tar";
-         sha256 = "1w27nd061y7a5qhdmij2056751wx9nwv89qx3hxcl473iz03b09l";
+@@ -8125,9 +7708,9 @@
+         url = "https://elpa.gnu.org/devel/site-lisp-0.1.2.0.20240308.82403.tar";
+         sha256 = "0c9r5pp2lr4wmpcfa8qz0xvq1vhzyhvnn14kawjarhx9p5mvgdq1";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/site-lisp.html";
+-        homepage = "https://elpa.gnu.org/packages/site-lisp.html";
++        homepage = "https://elpa.gnu.org/devel/site-lisp.html";
          license = lib.licenses.free;
-@@ -8036,7 +7684,6 @@
+       };
+     }
+@@ -8148,7 +7731,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sketch-mode.html";
++        homepage = "https://elpa.gnu.org/devel/sketch-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8170,7 +7753,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/slime-volleyball.html";
++        homepage = "https://elpa.gnu.org/devel/slime-volleyball.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8191,7 +7774,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sm-c-mode.html";
++        homepage = "https://elpa.gnu.org/devel/sm-c-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8212,7 +7795,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/smalltalk-mode.html";
++        homepage = "https://elpa.gnu.org/devel/smalltalk-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8220,7 +7803,6 @@
    smart-yank = callPackage (
      {
        elpaBuild,
@@ -4309,16 +6586,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8048,7 +7695,7 @@
-         url = "https://elpa.gnu.org/packages/smart-yank-0.1.1.tar";
-         sha256 = "08dc4c60jcjyiixyzckxk5qk6s2pl1jmrp4h1bj53ssd1kn4208m";
+@@ -8232,9 +7814,9 @@
+         url = "https://elpa.gnu.org/devel/smart-yank-0.1.1.0.20221221.82231.tar";
+         sha256 = "17w9ybfvdsnsy1vf1mg7a4428rna49i2yfifrp20srj8c0dapwzd";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/smart-yank.html";
+-        homepage = "https://elpa.gnu.org/packages/smart-yank.html";
++        homepage = "https://elpa.gnu.org/devel/smart-yank.html";
          license = lib.licenses.free;
-@@ -8059,7 +7706,6 @@
+       };
+     }
+@@ -8243,7 +7825,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -4326,9 +6606,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8071,10 +7717,7 @@
-         url = "https://elpa.gnu.org/packages/sml-mode-6.12.tar";
-         sha256 = "10zp0gi5rbjjxjzn9k6klvdms9k3yxx0qry0wa75a68sj5x2rdzh";
+@@ -8255,12 +7836,9 @@
+         url = "https://elpa.gnu.org/devel/sml-mode-6.12.0.20230411.5343.tar";
+         sha256 = "1a7n0lvrjq4xnn0cr6qwgh7l54m95mf2nxwv1rplair4r8si8y0d";
        };
 -      packageRequires = [
 -        cl-lib
@@ -4336,9 +6616,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/sml-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/sml-mode.html";
++        homepage = "https://elpa.gnu.org/devel/sml-mode.html";
          license = lib.licenses.free;
-@@ -8084,7 +7727,6 @@
+       };
+     }
+@@ -8268,7 +7846,6 @@
    so-long = callPackage (
      {
        elpaBuild,
@@ -4346,16 +6629,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8096,7 +7738,7 @@
-         url = "https://elpa.gnu.org/packages/so-long-1.1.2.tar";
-         sha256 = "01qdxlsllpj5ajixkqf7v9p95zn9qnvjdnp30v54ymj2pd0d9a32";
+@@ -8280,9 +7857,9 @@
+         url = "https://elpa.gnu.org/devel/so-long-1.1.2.0.20240102.22814.tar";
+         sha256 = "0fq1c34jlp9jc3zz4rrf9zz6mww0ydm3lh0zrfy3qgssj248ghmy";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/so-long.html";
+-        homepage = "https://elpa.gnu.org/packages/so-long.html";
++        homepage = "https://elpa.gnu.org/devel/so-long.html";
          license = lib.licenses.free;
-@@ -8107,7 +7749,6 @@
+       };
+     }
+@@ -8291,7 +7868,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -4363,9 +6649,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8119,10 +7760,7 @@
-         url = "https://elpa.gnu.org/packages/soap-client-3.2.3.tar";
-         sha256 = "1yhs661g0vqxpxqcxgsxvljmrpcqzl0y52lz6jvfilmshw7r6k2s";
+@@ -8303,12 +7879,9 @@
+         url = "https://elpa.gnu.org/devel/soap-client-3.2.3.0.20240102.22814.tar";
+         sha256 = "084svzsb2rrqxvb76qxnwdj64kn364dqgbgdpymqngihngyr88fb";
        };
 -      packageRequires = [
 -        cl-lib
@@ -4373,9 +6659,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/soap-client.html";
+-        homepage = "https://elpa.gnu.org/packages/soap-client.html";
++        homepage = "https://elpa.gnu.org/devel/soap-client.html";
          license = lib.licenses.free;
-@@ -8133,7 +7771,6 @@
+       };
+     }
+@@ -8317,7 +7890,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -4383,9 +6672,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8145,10 +7782,7 @@
-         url = "https://elpa.gnu.org/packages/sokoban-1.4.9.tar";
-         sha256 = "1l3d4al96252kdhyn4dr88ir67kay57n985w0qy8p930ncrs846v";
+@@ -8329,12 +7901,9 @@
+         url = "https://elpa.gnu.org/devel/sokoban-1.4.9.0.20220928.185052.tar";
+         sha256 = "1d3s1v81mvfjcq5bbf0338ldxgl2rymqb3vqqw7drbics4jq5fc0";
        };
 -      packageRequires = [
 -        cl-lib
@@ -4393,9 +6682,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/sokoban.html";
+-        homepage = "https://elpa.gnu.org/packages/sokoban.html";
++        homepage = "https://elpa.gnu.org/devel/sokoban.html";
          license = lib.licenses.free;
-@@ -8158,7 +7792,6 @@
+       };
+     }
+@@ -8342,7 +7911,6 @@
    sotlisp = callPackage (
      {
        elpaBuild,
@@ -4403,16 +6695,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8170,7 +7803,7 @@
-         url = "https://elpa.gnu.org/packages/sotlisp-1.6.2.tar";
-         sha256 = "0q65iwr89cwwqnc1kndf2agq5wp48a7k02qsksgaj0n6zv7i4dfn";
+@@ -8354,9 +7922,9 @@
+         url = "https://elpa.gnu.org/devel/sotlisp-1.6.2.0.20220909.50328.tar";
+         sha256 = "1g48ahiwdipk4ckynqipsfradd1qafg59s10jkbpkp3wvfmxi5sf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/sotlisp.html";
+-        homepage = "https://elpa.gnu.org/packages/sotlisp.html";
++        homepage = "https://elpa.gnu.org/devel/sotlisp.html";
          license = lib.licenses.free;
-@@ -8180,7 +7813,6 @@
+       };
+     }
+@@ -8364,21 +7932,20 @@
    spacious-padding = callPackage (
      {
        elpaBuild,
@@ -4420,16 +6715,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8192,7 +7824,7 @@
-         url = "https://elpa.gnu.org/packages/spacious-padding-0.5.0.tar";
-         sha256 = "0x5bsyd6b1d3bzrsrpf9nvw7xj5ch114m2dilq64bg8y2db3452z";
+     elpaBuild {
+       pname = "spacious-padding";
+       ename = "spacious-padding";
+-      version = "0.5.0.0.20240429.82953";
++      version = "0.5.0.0.20240801.94014";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/spacious-padding-0.5.0.0.20240429.82953.tar";
+-        sha256 = "0k5w5d9prlasvv6074nxl8782mbhhvccpkc1zjrp228frkbgfpmi";
++        url = "https://elpa.gnu.org/devel/spacious-padding-0.5.0.0.20240801.94014.tar";
++        sha256 = "0nv1gg30kwdcb0isp159ir03xh3l28yv11m9rznch48axwd1bjwp";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/spacious-padding.html";
+-        homepage = "https://elpa.gnu.org/packages/spacious-padding.html";
++        homepage = "https://elpa.gnu.org/devel/spacious-padding.html";
          license = lib.licenses.free;
-@@ -8202,7 +7834,6 @@
+       };
+     }
+@@ -8386,7 +7953,6 @@
    spinner = callPackage (
      {
        elpaBuild,
@@ -4437,16 +6742,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8214,7 +7845,7 @@
-         url = "https://elpa.gnu.org/packages/spinner-1.7.4.tar";
-         sha256 = "0lq8q62q5an8199p8pyafg5l6hdnnqi6i6sybnk60sdcqy62pa6r";
+@@ -8398,9 +7964,9 @@
+         url = "https://elpa.gnu.org/devel/spinner-1.7.4.0.20220915.94959.tar";
+         sha256 = "1110bxj7vgai0wgsqbd9917k72xmalyfy0rlwqp46azg02ljam6j";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/spinner.html";
+-        homepage = "https://elpa.gnu.org/packages/spinner.html";
++        homepage = "https://elpa.gnu.org/devel/spinner.html";
          license = lib.licenses.free;
-@@ -8245,7 +7876,6 @@
+       };
+     }
+@@ -8421,7 +7987,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sql-beeline.html";
++        homepage = "https://elpa.gnu.org/devel/sql-beeline.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8429,7 +7995,6 @@
    sql-cassandra = callPackage (
      {
        elpaBuild,
@@ -4454,16 +6771,37 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8257,7 +7887,7 @@
-         url = "https://elpa.gnu.org/packages/sql-cassandra-0.2.2.tar";
-         sha256 = "154rymq0k6869cw7sc7nhx3di5qv1ffgf8shkxc22gvkrj2s7p9b";
+@@ -8441,9 +8006,9 @@
+         url = "https://elpa.gnu.org/devel/sql-cassandra-0.2.2.0.20221221.82336.tar";
+         sha256 = "1rl2bdjyglzssm00zdfqidd9j7jzizxaq60bclqa5dsz80zsd6aq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/sql-cassandra.html";
+-        homepage = "https://elpa.gnu.org/packages/sql-cassandra.html";
++        homepage = "https://elpa.gnu.org/devel/sql-cassandra.html";
          license = lib.licenses.free;
-@@ -8289,7 +7919,6 @@
+       };
+     }
+@@ -8465,7 +8030,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sql-indent.html";
++        homepage = "https://elpa.gnu.org/devel/sql-indent.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8486,7 +8051,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/sql-smie.html";
++        homepage = "https://elpa.gnu.org/devel/sql-smie.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8494,7 +8059,6 @@
    srht = callPackage (
      {
        elpaBuild,
@@ -4471,15 +6809,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        plz,
-@@ -8304,7 +7933,6 @@
-         sha256 = "0ps49syzlaf4lxvji61y6y7r383r65v96d57hj75xkn6hvyrz74n";
+@@ -8509,12 +8073,11 @@
+         sha256 = "1fs6av8l3v4vvzxxhd20rzwrwh8dkk1d1x21jkjx8nczj2jydwb0";
        };
        packageRequires = [
 -        emacs
          plz
          transient
        ];
-@@ -8317,7 +7945,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/srht.html";
++        homepage = "https://elpa.gnu.org/devel/srht.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8522,7 +8085,6 @@
    ssh-deploy = callPackage (
      {
        elpaBuild,
@@ -4487,16 +6831,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8329,7 +7956,7 @@
-         url = "https://elpa.gnu.org/packages/ssh-deploy-3.1.16.tar";
-         sha256 = "0fb88l3270d7l808q8x16zcvjgsjbyhgifgv17syfsj0ja63x28p";
+@@ -8534,9 +8096,9 @@
+         url = "https://elpa.gnu.org/devel/ssh-deploy-3.1.16.0.20230702.92809.tar";
+         sha256 = "0zjkc1gb3hpknx8012crcbdy3w1w597qk8qajhpaijhjhispm507";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ssh-deploy.html";
+-        homepage = "https://elpa.gnu.org/packages/ssh-deploy.html";
++        homepage = "https://elpa.gnu.org/devel/ssh-deploy.html";
          license = lib.licenses.free;
-@@ -8339,19 +7966,18 @@
+       };
+     }
+@@ -8544,21 +8106,20 @@
    standard-themes = callPackage (
      {
        elpaBuild,
@@ -4507,20 +6854,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "standard-themes";
        ename = "standard-themes";
--      version = "2.0.1";
-+      version = "2.1.0";
+-      version = "2.0.1.0.20240520.83250";
++      version = "2.1.0.0.20240811.61021";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/standard-themes-2.0.1.tar";
--        sha256 = "0cyr3n9w359sa8ylcgzsvhxrk9f1rl1scb5339ci2la7zpg5vxwr";
-+        url = "https://elpa.gnu.org/packages/standard-themes-2.1.0.tar";
-+        sha256 = "0x7fphd36kwg4vfwix5rq7260xl6x6cjfwsq11rj4af30sm4hlfn";
+-        url = "https://elpa.gnu.org/devel/standard-themes-2.0.1.0.20240520.83250.tar";
+-        sha256 = "08lb47hilg5dniqxlxp773s16m0shqmglcrf1qdm48ddg05911gx";
++        url = "https://elpa.gnu.org/devel/standard-themes-2.1.0.0.20240811.61021.tar";
++        sha256 = "15p3fa8a5gqxkzkk5ldcjbzq7ja478w0w3xc4xhw4hbklzknph6n";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/standard-themes.html";
+-        homepage = "https://elpa.gnu.org/packages/standard-themes.html";
++        homepage = "https://elpa.gnu.org/devel/standard-themes.html";
          license = lib.licenses.free;
-@@ -8361,7 +7987,6 @@
+       };
+     }
+@@ -8566,7 +8127,6 @@
    stream = callPackage (
      {
        elpaBuild,
@@ -4528,16 +6878,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8373,7 +7998,7 @@
-         url = "https://elpa.gnu.org/packages/stream-2.3.0.tar";
-         sha256 = "0224hjcxvy3cxv1c3pz9j2laxld2cxqbs5sigr02fcdcb9qn7hay";
+@@ -8578,9 +8138,9 @@
+         url = "https://elpa.gnu.org/devel/stream-2.3.0.0.20230908.74447.tar";
+         sha256 = "1zfw7plnlsijs8aw5726adjwd65g1x3xs4vcs3rcc2ybv8cz886s";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/stream.html";
+-        homepage = "https://elpa.gnu.org/packages/stream.html";
++        homepage = "https://elpa.gnu.org/devel/stream.html";
          license = lib.licenses.free;
-@@ -8383,7 +8008,6 @@
+       };
+     }
+@@ -8588,7 +8148,6 @@
    substitute = callPackage (
      {
        elpaBuild,
@@ -4545,16 +6898,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8395,7 +8019,7 @@
-         url = "https://elpa.gnu.org/packages/substitute-0.3.1.tar";
-         sha256 = "0038kkn6v2w3asg9abwary2cacr9wbw90wdvq7q9wyk1818cygff";
+@@ -8600,9 +8159,9 @@
+         url = "https://elpa.gnu.org/devel/substitute-0.3.1.0.20240522.34122.tar";
+         sha256 = "02n78x82sl7i0xzpp1468i1bwm9kic2ycc9vvhymxalpiylc3iqq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/substitute.html";
+-        homepage = "https://elpa.gnu.org/packages/substitute.html";
++        homepage = "https://elpa.gnu.org/devel/substitute.html";
          license = lib.licenses.free;
-@@ -8405,7 +8029,6 @@
+       };
+     }
+@@ -8610,21 +8169,20 @@
    svg = callPackage (
      {
        elpaBuild,
@@ -4562,16 +6918,26 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8417,7 +8040,7 @@
-         url = "https://elpa.gnu.org/packages/svg-1.1.tar";
-         sha256 = "10x2rry349ibzd9awy4rg18cd376yvkzqsyq0fm4i05kq4dzqp4a";
+     elpaBuild {
+       pname = "svg";
+       ename = "svg";
+-      version = "1.1.0.20240102.22814";
++      version = "1.1.0.20240804.74716";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/svg-1.1.0.20240102.22814.tar";
+-        sha256 = "1ddz3zadwmm4am2ywwmrqj2a56kr73i45q7svjmgnljgvvs267b3";
++        url = "https://elpa.gnu.org/devel/svg-1.1.0.20240804.74716.tar";
++        sha256 = "1jgcs5x5rq4bd1ac2kyh9ylid9wp9c4sijxd1zch0yi2z67x8z62";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/svg.html";
+-        homepage = "https://elpa.gnu.org/packages/svg.html";
++        homepage = "https://elpa.gnu.org/devel/svg.html";
          license = lib.licenses.free;
-@@ -8427,7 +8050,6 @@
+       };
+     }
+@@ -8632,7 +8190,6 @@
    svg-clock = callPackage (
      {
        elpaBuild,
@@ -4579,9 +6945,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        svg,
-@@ -8440,10 +8062,7 @@
-         url = "https://elpa.gnu.org/packages/svg-clock-1.2.tar";
-         sha256 = "0r0wayb1q0dd2yi1nqa0m4jfy36lydxxa6xvvd6amgh9sy499qs8";
+@@ -8645,12 +8202,9 @@
+         url = "https://elpa.gnu.org/devel/svg-clock-1.2.0.20221221.82408.tar";
+         sha256 = "15fshgjqv3995f2339rwvjw9vyiqz2lfs9h80gkmssha7fdfw3qx";
        };
 -      packageRequires = [
 -        emacs
@@ -4589,9 +6955,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ svg ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/svg-clock.html";
+-        homepage = "https://elpa.gnu.org/packages/svg-clock.html";
++        homepage = "https://elpa.gnu.org/devel/svg-clock.html";
          license = lib.licenses.free;
-@@ -8453,7 +8072,6 @@
+       };
+     }
+@@ -8658,7 +8212,6 @@
    svg-lib = callPackage (
      {
        elpaBuild,
@@ -4599,16 +6968,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8465,7 +8083,7 @@
-         url = "https://elpa.gnu.org/packages/svg-lib-0.3.tar";
-         sha256 = "1s7n3j1yzprs9frb554c66pcrv3zss1y26y6qgndii4bbzpa7jh8";
+@@ -8670,9 +8223,9 @@
+         url = "https://elpa.gnu.org/devel/svg-lib-0.3.0.20240219.161327.tar";
+         sha256 = "1qycnhjinmn1smajsniz34kv7jkl4gycjhsl6mxxjhq0432cw2fc";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/svg-lib.html";
+-        homepage = "https://elpa.gnu.org/packages/svg-lib.html";
++        homepage = "https://elpa.gnu.org/devel/svg-lib.html";
          license = lib.licenses.free;
-@@ -8475,7 +8093,6 @@
+       };
+     }
+@@ -8680,7 +8233,6 @@
    svg-tag-mode = callPackage (
      {
        elpaBuild,
@@ -4616,9 +6988,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        svg-lib,
-@@ -8488,10 +8105,7 @@
-         url = "https://elpa.gnu.org/packages/svg-tag-mode-0.3.2.tar";
-         sha256 = "0wzcq00kbjpbwz7acn4d7jd98v5kicq3iwgf6dnmz2kflvkfwkvr";
+@@ -8693,12 +8245,9 @@
+         url = "https://elpa.gnu.org/devel/svg-tag-mode-0.3.2.0.20240624.85758.tar";
+         sha256 = "01hhdvbsrdbmaspdl1vbpsa1rxc5qxc5rhqi8yhgb711wcwghgln";
        };
 -      packageRequires = [
 -        emacs
@@ -4626,9 +6998,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ svg-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/svg-tag-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/svg-tag-mode.html";
++        homepage = "https://elpa.gnu.org/devel/svg-tag-mode.html";
          license = lib.licenses.free;
-@@ -8501,7 +8115,6 @@
+       };
+     }
+@@ -8706,7 +8255,6 @@
    swiper = callPackage (
      {
        elpaBuild,
@@ -4636,9 +7011,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        ivy,
        lib,
-@@ -8514,10 +8127,7 @@
-         url = "https://elpa.gnu.org/packages/swiper-0.14.2.tar";
-         sha256 = "1rzp78ix19ddm7fx7p4i5iybd5lw244kqvf3nrafz3r7q6hi8yds";
+@@ -8719,12 +8267,9 @@
+         url = "https://elpa.gnu.org/devel/swiper-0.14.2.0.20240520.120545.tar";
+         sha256 = "1wcxf1d3kn19yq3gk4d4fqs7p61i1rm316glzlcksny6rp2f1sma";
        };
 -      packageRequires = [
 -        emacs
@@ -4646,9 +7021,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ ivy ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/swiper.html";
+-        homepage = "https://elpa.gnu.org/packages/swiper.html";
++        homepage = "https://elpa.gnu.org/devel/swiper.html";
          license = lib.licenses.free;
-@@ -8528,7 +8138,6 @@
+       };
+     }
+@@ -8733,7 +8278,6 @@
      {
        compat,
        elpaBuild,
@@ -4656,9 +7034,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8540,10 +8149,7 @@
-         url = "https://elpa.gnu.org/packages/switchy-window-1.3.tar";
-         sha256 = "0ym5cy6czsrd15f8rgh3dad8fwn8pb2xrvhlmdikc59cc29zamrv";
+@@ -8745,12 +8289,9 @@
+         url = "https://elpa.gnu.org/devel/switchy-window-1.3.0.20230411.180529.tar";
+         sha256 = "1h3jib0qr8wj3xk3qha5yrw2vqhidnqhj4jhw2smrfk61vyfs83b";
        };
 -      packageRequires = [
 -        compat
@@ -4666,9 +7044,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/switchy-window.html";
+-        homepage = "https://elpa.gnu.org/packages/switchy-window.html";
++        homepage = "https://elpa.gnu.org/devel/switchy-window.html";
          license = lib.licenses.free;
-@@ -8553,7 +8159,6 @@
+       };
+     }
+@@ -8758,7 +8299,6 @@
    sxhkdrc-mode = callPackage (
      {
        elpaBuild,
@@ -4676,16 +7057,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8565,7 +8170,7 @@
-         url = "https://elpa.gnu.org/packages/sxhkdrc-mode-1.0.0.tar";
-         sha256 = "0gfv5l71md2ica9jfa8ynwfag3zvayc435pl91lzcz92qy5n0hlj";
+@@ -8770,9 +8310,9 @@
+         url = "https://elpa.gnu.org/devel/sxhkdrc-mode-1.0.0.0.20240117.30132.tar";
+         sha256 = "0sbp6n6j7m0q4gj2x02q2f7ncwsji5jgy6d113n6qfain5ffj0fs";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/sxhkdrc-mode.html";
+-        homepage = "https://elpa.gnu.org/packages/sxhkdrc-mode.html";
++        homepage = "https://elpa.gnu.org/devel/sxhkdrc-mode.html";
          license = lib.licenses.free;
-@@ -8575,7 +8180,6 @@
+       };
+     }
+@@ -8780,7 +8320,6 @@
    system-packages = callPackage (
      {
        elpaBuild,
@@ -4693,36 +7077,57 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8587,7 +8191,7 @@
-         url = "https://elpa.gnu.org/packages/system-packages-1.0.13.tar";
-         sha256 = "0xlbq44c7f2assp36g5z9hn5gldq76wzpcinp782whqzpgz2k4sy";
+@@ -8792,9 +8331,9 @@
+         url = "https://elpa.gnu.org/devel/system-packages-1.0.13.0.20230908.453.tar";
+         sha256 = "0qh4z6sik94hkms5nfharx2y8np2a1a2r9yrf8lw6xihdnd7bfcv";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/system-packages.html";
+-        homepage = "https://elpa.gnu.org/packages/system-packages.html";
++        homepage = "https://elpa.gnu.org/devel/system-packages.html";
          license = lib.licenses.free;
-@@ -8619,7 +8223,6 @@
+       };
+     }
+@@ -8816,7 +8355,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/systemd.html";
++        homepage = "https://elpa.gnu.org/devel/systemd.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8842,7 +8381,7 @@
+         queue
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/tNFA.html";
++        homepage = "https://elpa.gnu.org/devel/tNFA.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8850,7 +8389,6 @@
    tam = callPackage (
      {
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
-       queue,
-@@ -8632,10 +8235,7 @@
-         url = "https://elpa.gnu.org/packages/tam-0.1.tar";
-         sha256 = "16ms55cwm2cwixl03a3bbsqs159c3r3dv5kaazvsghby6c511bx8";
+     }:
+@@ -8862,9 +8400,9 @@
+         url = "https://elpa.gnu.org/devel/tam-0.1.0.20230920.103516.tar";
+         sha256 = "01w1vwb1ajmbk90c79wc0dc367sy5b5qdf471zr0xinajfv47709";
        };
--      packageRequires = [
--        emacs
--        queue
--      ];
-+      packageRequires = [ queue ];
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tam.html";
+-        homepage = "https://elpa.gnu.org/packages/tam.html";
++        homepage = "https://elpa.gnu.org/devel/tam.html";
          license = lib.licenses.free;
-@@ -8645,19 +8245,18 @@
+       };
+     }
+@@ -8872,21 +8410,20 @@
    taxy = callPackage (
      {
        elpaBuild,
@@ -4733,20 +7138,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "taxy";
        ename = "taxy";
--      version = "0.10.1";
-+      version = "0.10.2";
+-      version = "0.10.1.0.20220919.160646";
++      version = "0.10.2.0.20240816.184044";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/taxy-0.10.1.tar";
--        sha256 = "0r4kv0lqjk720p8kfah256370miqg68598jp5466sc6v9qax4wd9";
-+        url = "https://elpa.gnu.org/packages/taxy-0.10.2.tar";
-+        sha256 = "1nmlx2rvlgzvmz1h3s5yn3qnad12pn2a83gjzxf3ln79p8rv1mj6";
+-        url = "https://elpa.gnu.org/devel/taxy-0.10.1.0.20220919.160646.tar";
+-        sha256 = "0bld0sjni4ipbllrjnlwk5419454ac5s3mf6imw91z4ddk46vp18";
++        url = "https://elpa.gnu.org/devel/taxy-0.10.2.0.20240816.184044.tar";
++        sha256 = "1qsy9j5si9kkhv7vssc7cg8iypizgzfckb5bpvas0cxiv7ibfqv6";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/taxy.html";
+-        homepage = "https://elpa.gnu.org/packages/taxy.html";
++        homepage = "https://elpa.gnu.org/devel/taxy.html";
          license = lib.licenses.free;
-@@ -8667,7 +8266,6 @@
+       };
+     }
+@@ -8894,7 +8431,6 @@
    taxy-magit-section = callPackage (
      {
        elpaBuild,
@@ -4754,24 +7162,30 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        magit-section,
-@@ -8676,13 +8274,12 @@
+@@ -8903,18 +8439,17 @@
      elpaBuild {
        pname = "taxy-magit-section";
        ename = "taxy-magit-section";
--      version = "0.13";
-+      version = "0.14";
+-      version = "0.14pre0.20240703.212805";
++      version = "0.14.0.20240816.184417";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/taxy-magit-section-0.13.tar";
--        sha256 = "06sivl4rc06qr67qw2gqpw7lsaqf3j78llkrljwby7a77yzlhbrj";
-+        url = "https://elpa.gnu.org/packages/taxy-magit-section-0.14.tar";
-+        sha256 = "13xwhqlvzfkm5gpprv683r8jri6wy54bhbzg3wiw3m020hqw6ygi";
+-        url = "https://elpa.gnu.org/devel/taxy-magit-section-0.14pre0.20240703.212805.tar";
+-        sha256 = "0sdjfryyg0lgr8mry0v662j9m3kaqcap6f73s4ds81yc67y30qbg";
++        url = "https://elpa.gnu.org/devel/taxy-magit-section-0.14.0.20240816.184417.tar";
++        sha256 = "1r1akz148a9sbqcsycc8i5vdifxsamcy8qhrlq0s8fj39qcdj39m";
        };
        packageRequires = [
 -        emacs
          magit-section
          taxy
        ];
-@@ -8695,7 +8292,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/taxy-magit-section.html";
++        homepage = "https://elpa.gnu.org/devel/taxy-magit-section.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8922,7 +8457,6 @@
    temp-buffer-browse = callPackage (
      {
        elpaBuild,
@@ -4779,16 +7193,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8707,7 +8303,7 @@
-         url = "https://elpa.gnu.org/packages/temp-buffer-browse-1.5.tar";
-         sha256 = "00hbh25fj5fm9dsp8fpdk8lap3gi5jlva6f0m6kvjqnmvc06q36r";
+@@ -8934,9 +8468,9 @@
+         url = "https://elpa.gnu.org/devel/temp-buffer-browse-1.5.0.20160804.124501.tar";
+         sha256 = "0jw3fjbnbbrsz54hmg4rhcwrl0ag7h6873n2kdph3gjds29d8jxp";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/temp-buffer-browse.html";
+-        homepage = "https://elpa.gnu.org/packages/temp-buffer-browse.html";
++        homepage = "https://elpa.gnu.org/devel/temp-buffer-browse.html";
          license = lib.licenses.free;
-@@ -8718,22 +8314,18 @@
+       };
+     }
+@@ -8945,24 +8479,20 @@
      {
        compat,
        elpaBuild,
@@ -4799,13 +7216,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "tempel";
        ename = "tempel";
--      version = "1.1";
-+      version = "1.2";
+-      version = "1.1.0.20240708.212025";
++      version = "1.2.0.20240723.220630";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/tempel-1.1.tar";
--        sha256 = "01zrp3wi4nvp67wda1b5fyjfxd0akhk7aqc2nqh1sk4mjp5zpnsq";
-+        url = "https://elpa.gnu.org/packages/tempel-1.2.tar";
-+        sha256 = "0lvdd7lvdx4yf0zhrv380y5q3zvvk7gsxjgxj2c40np86c4q2q7m";
+-        url = "https://elpa.gnu.org/devel/tempel-1.1.0.20240708.212025.tar";
+-        sha256 = "0jlqq91w8rwqkd6knqlpw9218xqblfqw253406q4an820rxkzx7l";
++        url = "https://elpa.gnu.org/devel/tempel-1.2.0.20240723.220630.tar";
++        sha256 = "0a5z3lw4lf6swanvs22z2wpayclmk573gb6r9v93xwj3941dwgnk";
        };
 -      packageRequires = [
 -        compat
@@ -4813,9 +7230,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tempel.html";
+-        homepage = "https://elpa.gnu.org/packages/tempel.html";
++        homepage = "https://elpa.gnu.org/devel/tempel.html";
          license = lib.licenses.free;
-@@ -8765,7 +8357,6 @@
+       };
+     }
+@@ -8984,7 +8514,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/test-simple.html";
++        homepage = "https://elpa.gnu.org/devel/test-simple.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -8992,7 +8522,6 @@
    tex-item = callPackage (
      {
        elpaBuild,
@@ -4823,36 +7252,39 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8777,7 +8368,7 @@
-         url = "https://elpa.gnu.org/packages/tex-item-0.1.tar";
-         sha256 = "0ggbn3lk64cv6pnw97ww7vn250jchj80zx3hvkcqlccyw34x6ziy";
+@@ -9004,9 +8533,9 @@
+         url = "https://elpa.gnu.org/devel/tex-item-0.1.0.20240617.174820.tar";
+         sha256 = "17b95npakxjzc03qrsxla5jhdzhq0clwdrx57f9ck94a0fnpji3x";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tex-item.html";
+-        homepage = "https://elpa.gnu.org/packages/tex-item.html";
++        homepage = "https://elpa.gnu.org/devel/tex-item.html";
          license = lib.licenses.free;
-@@ -8788,7 +8379,6 @@
+       };
+     }
+@@ -9014,7 +8543,6 @@
+   tex-parens = callPackage (
      {
-       auctex,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
      }:
-@@ -8800,10 +8390,7 @@
-         url = "https://elpa.gnu.org/packages/tex-parens-0.4.tar";
-         sha256 = "08mj18sh32z61kjizf3y6bb0zvb6qgdhrk9q7b15bi5mllk834zd";
+@@ -9026,9 +8554,9 @@
+         url = "https://elpa.gnu.org/devel/tex-parens-0.4.0.20240630.70456.tar";
+         sha256 = "0rz6qmmmfajndq3irvrfvmjp1l3j0cfkz5fp36nabyrpj0v8g821";
        };
--      packageRequires = [
--        auctex
--        emacs
--      ];
-+      packageRequires = [ auctex ];
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tex-parens.html";
+-        homepage = "https://elpa.gnu.org/packages/tex-parens.html";
++        homepage = "https://elpa.gnu.org/devel/tex-parens.html";
          license = lib.licenses.free;
-@@ -8813,7 +8400,6 @@
+       };
+     }
+@@ -9036,7 +8564,6 @@
    theme-buffet = callPackage (
      {
        elpaBuild,
@@ -4860,16 +7292,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8825,7 +8411,7 @@
-         url = "https://elpa.gnu.org/packages/theme-buffet-0.1.2.tar";
-         sha256 = "1cfrrl41rlxdbybvxs8glkgmgkznwgpq70h58rkvwm6b5jfs8wv0";
+@@ -9048,9 +8575,9 @@
+         url = "https://elpa.gnu.org/devel/theme-buffet-0.1.2.0.20240105.165329.tar";
+         sha256 = "1p1vmyl2cdm6vk45884jhrxjgd53mdch4wfkd1hx269v76zl58pa";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/theme-buffet.html";
+-        homepage = "https://elpa.gnu.org/packages/theme-buffet.html";
++        homepage = "https://elpa.gnu.org/devel/theme-buffet.html";
          license = lib.licenses.free;
-@@ -8836,7 +8422,6 @@
+       };
+     }
+@@ -9059,7 +8586,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -4877,9 +7312,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8848,10 +8433,7 @@
-         url = "https://elpa.gnu.org/packages/timerfunctions-1.4.2.el";
-         sha256 = "122q8nv08pz1mkgilvi9qfrs7rsnc5picr7jyz2jpnvpd9qw6jw5";
+@@ -9071,12 +8597,9 @@
+         url = "https://elpa.gnu.org/devel/timerfunctions-1.4.2.0.20221221.82440.tar";
+         sha256 = "08spli0dfi882wrjcxjgk3zl4g4b5rlrvpyjmkgkzq6ix5z7w80j";
        };
 -      packageRequires = [
 -        cl-lib
@@ -4887,26 +7322,44 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/timerfunctions.html";
+-        homepage = "https://elpa.gnu.org/packages/timerfunctions.html";
++        homepage = "https://elpa.gnu.org/devel/timerfunctions.html";
          license = lib.licenses.free;
-@@ -8882,7 +8464,6 @@
-   tmr = callPackage (
+       };
+     }
+@@ -9097,7 +8620,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/tiny.html";
++        homepage = "https://elpa.gnu.org/devel/tiny.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9106,7 +8629,6 @@
      {
+       compat,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
      }:
-@@ -8894,7 +8475,7 @@
-         url = "https://elpa.gnu.org/packages/tmr-0.4.0.tar";
-         sha256 = "0vvsanjs6b9m3gxm84qr0ywwdj0378y5jkv1nzqdn980rfgfimsv";
+@@ -9118,12 +8640,9 @@
+         url = "https://elpa.gnu.org/devel/tmr-0.4.0.0.20240117.30342.tar";
+         sha256 = "0sxxc9q97b64rl4kcp0zimlvsvxmdr447vmf8a9f74pddg1djvbw";
        };
--      packageRequires = [ emacs ];
-+      packageRequires = [ ];
+-      packageRequires = [
+-        compat
+-        emacs
+-      ];
++      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tmr.html";
+-        homepage = "https://elpa.gnu.org/packages/tmr.html";
++        homepage = "https://elpa.gnu.org/devel/tmr.html";
          license = lib.licenses.free;
-@@ -8904,7 +8485,6 @@
+       };
+     }
+@@ -9131,7 +8650,6 @@
    tomelr = callPackage (
      {
        elpaBuild,
@@ -4914,15 +7367,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        map,
-@@ -8919,7 +8499,6 @@
-         sha256 = "0r2f4dl10fl75ygvbmb4vkqixy24k0z2wpr431ljzp5m29bn74kh";
+@@ -9146,12 +8664,11 @@
+         sha256 = "0vjhbz8lfhk84kgm8vd9lfn9qx60g40j7n3kx7iadk0p4842fpaa";
        };
        packageRequires = [
 -        emacs
          map
          seq
        ];
-@@ -8932,7 +8511,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/tomelr.html";
++        homepage = "https://elpa.gnu.org/devel/tomelr.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9159,7 +8676,6 @@
    topspace = callPackage (
      {
        elpaBuild,
@@ -4930,16 +7389,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8944,7 +8522,7 @@
-         url = "https://elpa.gnu.org/packages/topspace-0.3.1.tar";
-         sha256 = "0m8z2q1gdi0zfh1df5xb2v0sg1v5fysrl00fv2qqgnd61c2n0hhz";
+@@ -9171,9 +8687,9 @@
+         url = "https://elpa.gnu.org/devel/topspace-0.3.1.0.20230106.94110.tar";
+         sha256 = "179k6d4v4lw66gpb2lmf1zcz6ww1fr3ys0x992wd1r7mvlc070s8";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/topspace.html";
+-        homepage = "https://elpa.gnu.org/packages/topspace.html";
++        homepage = "https://elpa.gnu.org/devel/topspace.html";
          license = lib.licenses.free;
-@@ -8954,7 +8532,6 @@
+       };
+     }
+@@ -9181,7 +8697,6 @@
    track-changes = callPackage (
      {
        elpaBuild,
@@ -4947,16 +7409,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -8966,7 +8543,7 @@
-         url = "https://elpa.gnu.org/packages/track-changes-1.2.tar";
-         sha256 = "0al6a1xjs6p2pn6z976pnmfqz2x5xcz99b5gkdzz90ywbn7018m4";
+@@ -9193,9 +8708,9 @@
+         url = "https://elpa.gnu.org/devel/track-changes-1.2.0.20240604.221628.tar";
+         sha256 = "1pkpifyfmll01n5jiq6819l6xxr05p4v9sw4a7ij49rm2lvdkanf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/track-changes.html";
+-        homepage = "https://elpa.gnu.org/packages/track-changes.html";
++        homepage = "https://elpa.gnu.org/devel/track-changes.html";
          license = lib.licenses.free;
-@@ -8976,19 +8553,18 @@
+       };
+     }
+@@ -9203,21 +8718,20 @@
    tramp = callPackage (
      {
        elpaBuild,
@@ -4967,20 +7432,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "tramp";
        ename = "tramp";
--      version = "2.7.1";
-+      version = "2.7.1.1";
+-      version = "2.7.1.0.20240629.82953";
++      version = "2.7.1.1.0.20240730.150621";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/tramp-2.7.1.tar";
--        sha256 = "128k591219ffwbk1cifki0xx94rg6b7crh7gmhaiqfa6jylqhcg8";
-+        url = "https://elpa.gnu.org/packages/tramp-2.7.1.1.tar";
-+        sha256 = "1b14gwgfwx9n01mvbpi8q8lr9n4ik8lm580b8dvcaz456pm7bxb8";
+-        url = "https://elpa.gnu.org/devel/tramp-2.7.1.0.20240629.82953.tar";
+-        sha256 = "0kf7l5v84hqhbxzvg6xmffs8b03shd6062wjxfxy9z8y9xb6zpar";
++        url = "https://elpa.gnu.org/devel/tramp-2.7.1.1.0.20240730.150621.tar";
++        sha256 = "13abfs3a483ird3gwc49ixbxdwmayrlqnh349wm0j1hlmbciqczh";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tramp.html";
+-        homepage = "https://elpa.gnu.org/packages/tramp.html";
++        homepage = "https://elpa.gnu.org/devel/tramp.html";
          license = lib.licenses.free;
-@@ -8998,7 +8574,6 @@
+       };
+     }
+@@ -9225,7 +8739,6 @@
    tramp-nspawn = callPackage (
      {
        elpaBuild,
@@ -4988,16 +7456,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9010,7 +8585,7 @@
-         url = "https://elpa.gnu.org/packages/tramp-nspawn-1.0.1.tar";
-         sha256 = "0cy8l389s6pi135gxcygv1vna6k3gizqd33avf3wsdbnqdf2pjnc";
+@@ -9237,9 +8750,9 @@
+         url = "https://elpa.gnu.org/devel/tramp-nspawn-1.0.1.0.20220923.120957.tar";
+         sha256 = "0mpr7d5vgfwsafbmj8lqc1k563b7qnjz1zq73rl8rb2km5jxczhn";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tramp-nspawn.html";
+-        homepage = "https://elpa.gnu.org/packages/tramp-nspawn.html";
++        homepage = "https://elpa.gnu.org/devel/tramp-nspawn.html";
          license = lib.licenses.free;
-@@ -9020,7 +8595,6 @@
+       };
+     }
+@@ -9247,7 +8760,6 @@
    tramp-theme = callPackage (
      {
        elpaBuild,
@@ -5005,16 +7476,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9032,7 +8606,7 @@
-         url = "https://elpa.gnu.org/packages/tramp-theme-0.2.tar";
-         sha256 = "0dz8ndnmwc38g1gy30f3jcjqg5nzdi6721x921r4s5a8i1mx2kpm";
+@@ -9259,9 +8771,9 @@
+         url = "https://elpa.gnu.org/devel/tramp-theme-0.2.0.20221221.82451.tar";
+         sha256 = "0x7wa17f2pnhd6nv7p2m5pafqqgpfp9n773qcmyxkawi4l5bp5d3";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tramp-theme.html";
+-        homepage = "https://elpa.gnu.org/packages/tramp-theme.html";
++        homepage = "https://elpa.gnu.org/devel/tramp-theme.html";
          license = lib.licenses.free;
-@@ -9064,7 +8638,6 @@
+       };
+     }
+@@ -9282,7 +8794,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/transcribe.html";
++        homepage = "https://elpa.gnu.org/devel/transcribe.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9291,7 +8803,6 @@
      {
        compat,
        elpaBuild,
@@ -5022,17 +7505,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -9072,14 +8645,13 @@
+@@ -9299,18 +8810,17 @@
      elpaBuild {
        pname = "transient";
        ename = "transient";
--      version = "0.7.2";
-+      version = "0.7.4";
+-      version = "0.7.2.0.20240629.150812";
++      version = "0.7.4.0.20240805.123130";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/transient-0.7.2.tar";
--        sha256 = "0i68wpwxf729qxjxhafkp098wcmkqn06ka3hcqnlky2p1zl29hby";
-+        url = "https://elpa.gnu.org/packages/transient-0.7.4.tar";
-+        sha256 = "00fcrbdk7gxaa25n5j1g688mlislnyj6w4743870liavvg982z9w";
+-        url = "https://elpa.gnu.org/devel/transient-0.7.2.0.20240629.150812.tar";
+-        sha256 = "02d73zfxcbk2p5pzs5j2hv0qznj2zbjyjd6xhinpxx657w1c3zsx";
++        url = "https://elpa.gnu.org/devel/transient-0.7.4.0.20240805.123130.tar";
++        sha256 = "1bm1kv7n24bzixa2gmb6km2iacqag4l8kwrcxdf09yxwisg0a3zf";
        };
        packageRequires = [
          compat
@@ -5040,7 +7523,12 @@ index 9610c4070262..d9839c4d46e5 100644
          seq
        ];
        meta = {
-@@ -9091,7 +8663,6 @@
+-        homepage = "https://elpa.gnu.org/packages/transient.html";
++        homepage = "https://elpa.gnu.org/devel/transient.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9318,7 +8828,6 @@
    transient-cycles = callPackage (
      {
        elpaBuild,
@@ -5048,16 +7536,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9103,7 +8674,7 @@
-         url = "https://elpa.gnu.org/packages/transient-cycles-1.0.tar";
-         sha256 = "0s6cxagqxj4i3qf4kx8mdrihciz3v6ga7zw19jcv896rdhx75bx5";
+@@ -9330,9 +8839,9 @@
+         url = "https://elpa.gnu.org/devel/transient-cycles-1.0.0.20220410.130412.tar";
+         sha256 = "1rmgmlbjig866gr5jr89mv8ikvpf0p0pcgpa236nmiw3j6jsywa8";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/transient-cycles.html";
+-        homepage = "https://elpa.gnu.org/packages/transient-cycles.html";
++        homepage = "https://elpa.gnu.org/devel/transient-cycles.html";
          license = lib.licenses.free;
-@@ -9113,7 +8684,6 @@
+       };
+     }
+@@ -9340,7 +8849,6 @@
    tree-inspector = callPackage (
      {
        elpaBuild,
@@ -5065,9 +7556,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        treeview,
-@@ -9126,10 +8696,7 @@
-         url = "https://elpa.gnu.org/packages/tree-inspector-0.4.tar";
-         sha256 = "0v59kp1didml9k245m1v0s0ahh2r79cc0hp5ika93iamrdxkxaiz";
+@@ -9353,12 +8861,9 @@
+         url = "https://elpa.gnu.org/devel/tree-inspector-0.4.0.20240322.113138.tar";
+         sha256 = "15k30zdbr8cr88z00dn2jfnybrhkmp769pc361v9n4mdgapwmiap";
        };
 -      packageRequires = [
 -        emacs
@@ -5075,9 +7566,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ treeview ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/tree-inspector.html";
+-        homepage = "https://elpa.gnu.org/packages/tree-inspector.html";
++        homepage = "https://elpa.gnu.org/devel/tree-inspector.html";
          license = lib.licenses.free;
-@@ -9165,7 +8732,6 @@
+       };
+     }
+@@ -9384,7 +8889,7 @@
+         tNFA
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/trie.html";
++        homepage = "https://elpa.gnu.org/devel/trie.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9392,7 +8897,6 @@
    triples = callPackage (
      {
        elpaBuild,
@@ -5085,9 +7588,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -9178,10 +8744,7 @@
-         url = "https://elpa.gnu.org/packages/triples-0.3.5.tar";
-         sha256 = "1wvmfw8yc7nh42f1skmpxqz5f57vkhg7x2cdngpq11lqbgvypj7m";
+@@ -9405,12 +8909,9 @@
+         url = "https://elpa.gnu.org/devel/triples-0.3.5.0.20240201.233852.tar";
+         sha256 = "1hw0pgd87cack1ya76bckwjbxxyr4fd8gkp5ngkvjl8l8yhvvrpi";
        };
 -      packageRequires = [
 -        emacs
@@ -5095,9 +7598,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ seq ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/triples.html";
+-        homepage = "https://elpa.gnu.org/packages/triples.html";
++        homepage = "https://elpa.gnu.org/devel/triples.html";
          license = lib.licenses.free;
-@@ -9191,7 +8754,6 @@
+       };
+     }
+@@ -9418,7 +8919,6 @@
    typo = callPackage (
      {
        elpaBuild,
@@ -5105,16 +7611,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9203,7 +8765,7 @@
-         url = "https://elpa.gnu.org/packages/typo-1.0.1.tar";
-         sha256 = "1w4m2admlgmx7d661l70rryyxbaahfvrvhxc1b9sq41nx88bmgn1";
+@@ -9430,9 +8930,9 @@
+         url = "https://elpa.gnu.org/devel/typo-1.0.1.0.20230730.150555.tar";
+         sha256 = "0cjn2lh0949kc6c9fxknzg2fyb4p3iwic2a9md5yxpdl42j24fvw";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/typo.html";
+-        homepage = "https://elpa.gnu.org/packages/typo.html";
++        homepage = "https://elpa.gnu.org/devel/typo.html";
          license = lib.licenses.free;
-@@ -9213,7 +8775,6 @@
+       };
+     }
+@@ -9440,7 +8940,6 @@
    ulisp-repl = callPackage (
      {
        elpaBuild,
@@ -5122,16 +7631,51 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9225,7 +8786,7 @@
-         url = "https://elpa.gnu.org/packages/ulisp-repl-1.0.3.tar";
-         sha256 = "1c23d66vydfp29px2dlvgl5xg91a0rh4w4b79q8ach533nfag3ia";
+@@ -9452,9 +8951,9 @@
+         url = "https://elpa.gnu.org/devel/ulisp-repl-1.0.3.0.20230604.111559.tar";
+         sha256 = "0b6yvlwikgkkfqklrhbcs0p6y349b6700x78n77xf0kkgv7mca1i";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/ulisp-repl.html";
+-        homepage = "https://elpa.gnu.org/packages/ulisp-repl.html";
++        homepage = "https://elpa.gnu.org/devel/ulisp-repl.html";
          license = lib.licenses.free;
-@@ -9278,7 +8839,6 @@
+       };
+     }
+@@ -9462,7 +8961,6 @@
+   undo-tree = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+       queue,
+@@ -9475,12 +8973,9 @@
+         url = "https://elpa.gnu.org/devel/undo-tree-0.8.2.0.20220312.180415.tar";
+         sha256 = "1gm5108p4qv7v4dqpxkd3zb2h5w8nsz0xjbxzxpkvykqp982g030";
+       };
+-      packageRequires = [
+-        emacs
+-        queue
+-      ];
++      packageRequires = [ queue ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/undo-tree.html";
++        homepage = "https://elpa.gnu.org/devel/undo-tree.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9501,7 +8996,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/uni-confusables.html";
++        homepage = "https://elpa.gnu.org/devel/uni-confusables.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9509,7 +9004,6 @@
    uniquify-files = callPackage (
      {
        elpaBuild,
@@ -5139,16 +7683,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9290,7 +8850,7 @@
-         url = "https://elpa.gnu.org/packages/uniquify-files-1.0.4.tar";
-         sha256 = "0xw2l49xhdy5qgwja8bkiq2ibdppl45xzqlr17z92l1vfq4akpzp";
+@@ -9521,9 +9015,9 @@
+         url = "https://elpa.gnu.org/devel/uniquify-files-1.0.4.0.20221221.82507.tar";
+         sha256 = "0zn7z3y7f7hw4144ssa398455091qrg238wp9fr53l2rxpdkdkwf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/uniquify-files.html";
+-        homepage = "https://elpa.gnu.org/packages/uniquify-files.html";
++        homepage = "https://elpa.gnu.org/devel/uniquify-files.html";
          license = lib.licenses.free;
-@@ -9301,7 +8861,6 @@
+       };
+     }
+@@ -9532,7 +9026,6 @@
      {
        compat,
        elpaBuild,
@@ -5156,7 +7703,17 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        project,
-@@ -9316,7 +8875,6 @@
+@@ -9540,18 +9033,17 @@
+     elpaBuild {
+       pname = "urgrep";
+       ename = "urgrep";
+-      version = "0.5.1snapshot0.20240530.111648";
++      version = "0.5.1snapshot0.20240729.214836";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/urgrep-0.5.1snapshot0.20240530.111648.tar";
+-        sha256 = "160h7jzbkf1igaz49sp9gw30471qmw9b28h2pq9r8f1varkvy9an";
++        url = "https://elpa.gnu.org/devel/urgrep-0.5.1snapshot0.20240729.214836.tar";
++        sha256 = "008kdywxj0zpgiqbjcngs8kbj4az2liisblkcc2cifhj31427cyd";
        };
        packageRequires = [
          compat
@@ -5164,7 +7721,30 @@ index 9610c4070262..d9839c4d46e5 100644
          project
        ];
        meta = {
-@@ -9377,7 +8935,6 @@
+-        homepage = "https://elpa.gnu.org/packages/urgrep.html";
++        homepage = "https://elpa.gnu.org/devel/urgrep.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9579,7 +9071,7 @@
+         ntlm
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/url-http-ntlm.html";
++        homepage = "https://elpa.gnu.org/devel/url-http-ntlm.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9600,7 +9092,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/url-http-oauth.html";
++        homepage = "https://elpa.gnu.org/devel/url-http-oauth.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9608,7 +9100,6 @@
    url-scgi = callPackage (
      {
        elpaBuild,
@@ -5172,16 +7752,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9389,7 +8946,7 @@
-         url = "https://elpa.gnu.org/packages/url-scgi-0.9.tar";
-         sha256 = "19lvr4d2y9rd5gibaavp7ghkxmdh5zad9ynarbi2w4rjgmz5y981";
+@@ -9620,9 +9111,9 @@
+         url = "https://elpa.gnu.org/devel/url-scgi-0.9.0.20231222.161107.tar";
+         sha256 = "1dgi0r0igwsk3mx6b7mvd6xz7dmb545g2394s0wh9kkjhlkyd5b3";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/url-scgi.html";
+-        homepage = "https://elpa.gnu.org/packages/url-scgi.html";
++        homepage = "https://elpa.gnu.org/devel/url-scgi.html";
          license = lib.licenses.free;
-@@ -9400,7 +8957,6 @@
+       };
+     }
+@@ -9631,24 +9122,20 @@
      {
        bind-key,
        elpaBuild,
@@ -5189,9 +7772,16 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9412,10 +8968,7 @@
-         url = "https://elpa.gnu.org/packages/use-package-2.4.5.tar";
-         sha256 = "060bbrbmx3psv4jkn95zjyhbyfidip86sfi8975fhqcc0aagnwhp";
+     elpaBuild {
+       pname = "use-package";
+       ename = "use-package";
+-      version = "2.4.5.0.20240708.120317";
++      version = "2.4.5.0.20240804.85212";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/use-package-2.4.5.0.20240708.120317.tar";
+-        sha256 = "1kp1mh2hm6yhwchkr1vxpnnajdc378knwkmf88vky2ygnnscczy7";
++        url = "https://elpa.gnu.org/devel/use-package-2.4.5.0.20240804.85212.tar";
++        sha256 = "1i1vm2vsc9wa25lxyrfaizrnj47l5cbfaxaan3n6rc7i88zw62bx";
        };
 -      packageRequires = [
 -        bind-key
@@ -5199,9 +7789,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ bind-key ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/use-package.html";
+-        homepage = "https://elpa.gnu.org/packages/use-package.html";
++        homepage = "https://elpa.gnu.org/devel/use-package.html";
          license = lib.licenses.free;
-@@ -9426,7 +8979,6 @@
+       };
+     }
+@@ -9657,7 +9144,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -5209,7 +7802,7 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -9441,7 +8993,6 @@
+@@ -9672,11 +9158,10 @@
        };
        packageRequires = [
          cl-lib
@@ -5217,7 +7810,12 @@ index 9610c4070262..d9839c4d46e5 100644
          seq
        ];
        meta = {
-@@ -9453,7 +9004,6 @@
+-        homepage = "https://elpa.gnu.org/packages/validate.html";
++        homepage = "https://elpa.gnu.org/devel/validate.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9684,7 +9169,6 @@
    valign = callPackage (
      {
        elpaBuild,
@@ -5225,16 +7823,42 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9465,7 +9015,7 @@
-         url = "https://elpa.gnu.org/packages/valign-3.1.1.tar";
-         sha256 = "16v2mmrih0ykk4z6qmy29gajjb3v83q978gzn3y6pg8y48b2wxpb";
+@@ -9696,9 +9180,9 @@
+         url = "https://elpa.gnu.org/devel/valign-3.1.1.0.20210501.211155.tar";
+         sha256 = "1w5by0y4552c2qlm708b3523fp9sgizd0zxrwk2k1v6qwh04pa67";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/valign.html";
+-        homepage = "https://elpa.gnu.org/packages/valign.html";
++        homepage = "https://elpa.gnu.org/devel/valign.html";
          license = lib.licenses.free;
-@@ -9496,7 +9046,6 @@
+       };
+     }
+@@ -9707,7 +9191,6 @@
+     {
+       compat,
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -9719,12 +9202,9 @@
+         url = "https://elpa.gnu.org/devel/vc-backup-1.1.0.0.20220825.144758.tar";
+         sha256 = "1jd3mv5467vy3ddrrhsv6nwsmyksqls5zhnb8hjb6imrhsylprbv";
+       };
+-      packageRequires = [
+-        compat
+-        emacs
+-      ];
++      packageRequires = [ compat ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/vc-backup.html";
++        homepage = "https://elpa.gnu.org/devel/vc-backup.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9732,7 +9212,6 @@
    vc-got = callPackage (
      {
        elpaBuild,
@@ -5242,16 +7866,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9508,7 +9057,7 @@
-         url = "https://elpa.gnu.org/packages/vc-got-1.2.tar";
-         sha256 = "04m1frrnla4zc8db728280r9fbk50bgjkk4k7dizb0hawghk4r3p";
+@@ -9744,9 +9223,9 @@
+         url = "https://elpa.gnu.org/devel/vc-got-1.2.0.20230129.104658.tar";
+         sha256 = "0dwigmr1rm8a80ngx25jrqlgnbdj51db6avmyg3v7avhkyg5x455";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vc-got.html";
+-        homepage = "https://elpa.gnu.org/packages/vc-got.html";
++        homepage = "https://elpa.gnu.org/devel/vc-got.html";
          license = lib.licenses.free;
-@@ -9518,7 +9067,6 @@
+       };
+     }
+@@ -9754,7 +9233,6 @@
    vc-hgcmd = callPackage (
      {
        elpaBuild,
@@ -5259,16 +7886,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9530,7 +9078,7 @@
-         url = "https://elpa.gnu.org/packages/vc-hgcmd-1.14.1.tar";
-         sha256 = "0a8a4d9difrp2r6ac8micxn8ij96inba390324w087yxwqzkgk1g";
+@@ -9766,9 +9244,9 @@
+         url = "https://elpa.gnu.org/devel/vc-hgcmd-1.14.1.0.20230605.161947.tar";
+         sha256 = "1qrrbr7qgbsc00mrbslaa0k6n3dnighw5dq3mx1hlgz0flm623gi";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vc-hgcmd.html";
+-        homepage = "https://elpa.gnu.org/packages/vc-hgcmd.html";
++        homepage = "https://elpa.gnu.org/devel/vc-hgcmd.html";
          license = lib.licenses.free;
-@@ -9540,7 +9088,6 @@
+       };
+     }
+@@ -9776,7 +9254,6 @@
    vcard = callPackage (
      {
        elpaBuild,
@@ -5276,16 +7906,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9552,7 +9099,7 @@
-         url = "https://elpa.gnu.org/packages/vcard-0.2.2.tar";
-         sha256 = "0r56y3q2gigm8rxifly50m5h1k948y987541cqd8w207wf1b56bh";
+@@ -9788,9 +9265,9 @@
+         url = "https://elpa.gnu.org/devel/vcard-0.2.2.0.20230718.145809.tar";
+         sha256 = "14rc6glk0wyfjymiv2h5db0cxpl7j8i7h3xlm5bhvgiab00vhk6x";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vcard.html";
+-        homepage = "https://elpa.gnu.org/packages/vcard.html";
++        homepage = "https://elpa.gnu.org/devel/vcard.html";
          license = lib.licenses.free;
-@@ -9583,7 +9130,6 @@
+       };
+     }
+@@ -9811,7 +9288,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/vcl-mode.html";
++        homepage = "https://elpa.gnu.org/devel/vcl-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9819,7 +9296,6 @@
    vdiff = callPackage (
      {
        elpaBuild,
@@ -5293,9 +7935,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        hydra,
        lib,
-@@ -9596,10 +9142,7 @@
-         url = "https://elpa.gnu.org/packages/vdiff-0.2.4.tar";
-         sha256 = "0crgb32dk0yzcgvjai0b67wcbcfppc3h0ppfqgdrim1nincbwc1m";
+@@ -9832,12 +9308,9 @@
+         url = "https://elpa.gnu.org/devel/vdiff-0.2.4.0.20230620.220116.tar";
+         sha256 = "1974s441i7hvz6jly2xzndrfpp94nidhkb6gjgfk9f5lml1z17n1";
        };
 -      packageRequires = [
 -        emacs
@@ -5303,9 +7945,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ hydra ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vdiff.html";
+-        homepage = "https://elpa.gnu.org/packages/vdiff.html";
++        homepage = "https://elpa.gnu.org/devel/vdiff.html";
          license = lib.licenses.free;
-@@ -9631,22 +9174,18 @@
+       };
+     }
+@@ -9858,7 +9331,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/verilog-mode.html";
++        homepage = "https://elpa.gnu.org/devel/verilog-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9867,24 +9340,20 @@
      {
        compat,
        elpaBuild,
@@ -5316,13 +7970,13 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "vertico";
        ename = "vertico";
--      version = "1.8";
-+      version = "1.9";
+-      version = "1.8.0.20240711.185118";
++      version = "1.9.0.20240726.213105";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/vertico-1.8.tar";
--        sha256 = "0k6sfla0183vyjf2yd9sycck9nxz0x659kygxgiaip3zq7f9zkg8";
-+        url = "https://elpa.gnu.org/packages/vertico-1.9.tar";
-+        sha256 = "12aiqxsar86xlmsfzvilza10wf184nwhg218bv6bip7v51ikh37y";
+-        url = "https://elpa.gnu.org/devel/vertico-1.8.0.20240711.185118.tar";
+-        sha256 = "1wsybijh4h46swlxx7viz0wiwh5hbkh4q3a51r60flvys90cjkgz";
++        url = "https://elpa.gnu.org/devel/vertico-1.9.0.20240726.213105.tar";
++        sha256 = "1gdmn8xs5d4mma8q8zvvnqvzdblxcv2xyc3lbkjw1rjjqg5xzj2i";
        };
 -      packageRequires = [
 -        compat
@@ -5330,9 +7984,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vertico.html";
+-        homepage = "https://elpa.gnu.org/packages/vertico.html";
++        homepage = "https://elpa.gnu.org/devel/vertico.html";
          license = lib.licenses.free;
-@@ -9656,7 +9195,6 @@
+       };
+     }
+@@ -9892,7 +9361,6 @@
    vertico-posframe = callPackage (
      {
        elpaBuild,
@@ -5340,15 +7997,21 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        posframe,
-@@ -9671,7 +9209,6 @@
-         sha256 = "0ahn0b5v9xw6f1zvgv27c82kxdh4rx7n9dbp17rkkkg3dvvkdzxy";
+@@ -9907,12 +9375,11 @@
+         sha256 = "02kwhyhvcjpnq5wskhydjf0v2qbk4dfp8x4nvsxfh31jfvxqvn8k";
        };
        packageRequires = [
 -        emacs
          posframe
          vertico
        ];
-@@ -9684,7 +9221,6 @@
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/vertico-posframe.html";
++        homepage = "https://elpa.gnu.org/devel/vertico-posframe.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9920,7 +9387,6 @@
    vigenere = callPackage (
      {
        elpaBuild,
@@ -5356,16 +8019,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9696,7 +9232,7 @@
-         url = "https://elpa.gnu.org/packages/vigenere-1.0.tar";
-         sha256 = "1zlni6amznzi9w96kj7lnhfrr049crva2l8kwl5jsvyaj5fc6nq5";
+@@ -9932,9 +9398,9 @@
+         url = "https://elpa.gnu.org/devel/vigenere-1.0.0.20221221.82600.tar";
+         sha256 = "03zkmvx6cs5s0plbafb40pxs0rqx1vz12ql03zlx21h0zwgynqwf";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vigenere.html";
+-        homepage = "https://elpa.gnu.org/packages/vigenere.html";
++        homepage = "https://elpa.gnu.org/devel/vigenere.html";
          license = lib.licenses.free;
-@@ -9706,19 +9242,18 @@
+       };
+     }
+@@ -9942,21 +9408,20 @@
    visual-filename-abbrev = callPackage (
      {
        elpaBuild,
@@ -5376,20 +8042,52 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "visual-filename-abbrev";
        ename = "visual-filename-abbrev";
--      version = "1.2";
-+      version = "1.3";
+-      version = "1.2.0.20221221.82606";
++      version = "1.3.0.20240721.74720";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/visual-filename-abbrev-1.2.tar";
--        sha256 = "0vy4ar10wbdykzl47xnrfcwszjxyq2f1vhdbynfcmkcyrr40v4wm";
-+        url = "https://elpa.gnu.org/packages/visual-filename-abbrev-1.3.tar";
-+        sha256 = "0aly8lkiykcxq3yyyd3lwyc7fmjpcxjdgny0iw0mzl8nhshrqrs0";
+-        url = "https://elpa.gnu.org/devel/visual-filename-abbrev-1.2.0.20221221.82606.tar";
+-        sha256 = "1lb02jpljj2l1qkmn2pmbvw910nrpg9bsz6yfqfccyppvnmrv788";
++        url = "https://elpa.gnu.org/devel/visual-filename-abbrev-1.3.0.20240721.74720.tar";
++        sha256 = "06pl6cn2lrxjvhdjmcw0lf7hh1p4lhii86imxa2cqiciyysfxm9c";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/visual-filename-abbrev.html";
+-        homepage = "https://elpa.gnu.org/packages/visual-filename-abbrev.html";
++        homepage = "https://elpa.gnu.org/devel/visual-filename-abbrev.html";
          license = lib.licenses.free;
-@@ -9770,7 +9305,6 @@
+       };
+     }
+@@ -9977,7 +9442,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/visual-fill.html";
++        homepage = "https://elpa.gnu.org/devel/visual-fill.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -9985,7 +9450,6 @@
+   vlf = callPackage (
+     {
+       elpaBuild,
+-      emacs,
+       fetchurl,
+       lib,
+     }:
+@@ -9997,9 +9461,9 @@
+         url = "https://elpa.gnu.org/devel/vlf-1.7.2.0.20231016.224412.tar";
+         sha256 = "1smcw9x38cl7pnxdzy8ycx6g80yb5k0qd7x1520wzbp1g31dsar1";
+       };
+-      packageRequires = [ emacs ];
++      packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/vlf.html";
++        homepage = "https://elpa.gnu.org/devel/vlf.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10007,7 +9471,6 @@
    vundo = callPackage (
      {
        elpaBuild,
@@ -5397,16 +8095,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9782,7 +9316,7 @@
-         url = "https://elpa.gnu.org/packages/vundo-2.3.0.tar";
-         sha256 = "165y277fi0vp9301hy3pqgfnf160k29n8vri0zyq8a3vz3f8lqrl";
+@@ -10019,9 +9482,9 @@
+         url = "https://elpa.gnu.org/devel/vundo-2.3.0.0.20240425.211317.tar";
+         sha256 = "0dif9f3s3igpfi0r4dgzy14g8m6xf1g6lqyc0gfzf40n301iw4kz";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/vundo.html";
+-        homepage = "https://elpa.gnu.org/packages/vundo.html";
++        homepage = "https://elpa.gnu.org/devel/vundo.html";
          license = lib.licenses.free;
-@@ -9813,7 +9347,6 @@
+       };
+     }
+@@ -10042,7 +9505,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/wcheck-mode.html";
++        homepage = "https://elpa.gnu.org/devel/wcheck-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10050,7 +9513,6 @@
    wconf = callPackage (
      {
        elpaBuild,
@@ -5414,33 +8124,42 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9825,7 +9358,7 @@
-         url = "https://elpa.gnu.org/packages/wconf-0.2.1.tar";
-         sha256 = "1ci5ysn2w9hjzcsv698b6mh14qbrmvlzn4spaq4wzwl9p8672n08";
+@@ -10062,9 +9524,9 @@
+         url = "https://elpa.gnu.org/devel/wconf-0.2.1.0.20201202.220257.tar";
+         sha256 = "0nnf2jak4hjzj2m2v44ymnyvsgiyzz49nnz48j3cpiw7vpb79ibh";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/wconf.html";
+-        homepage = "https://elpa.gnu.org/packages/wconf.html";
++        homepage = "https://elpa.gnu.org/devel/wconf.html";
          license = lib.licenses.free;
-@@ -9835,7 +9368,6 @@
-   web-server = callPackage (
+       };
+     }
+@@ -10073,7 +9535,6 @@
      {
+       cl-lib ? null,
        elpaBuild,
 -      emacs,
        fetchurl,
        lib,
      }:
-@@ -9847,7 +9379,7 @@
-         url = "https://elpa.gnu.org/packages/web-server-0.1.2.tar";
-         sha256 = "0wikajm4pbffcy8clwwb5bnz67isqmcsbf9kca8rzx4svzi5j2gc";
+@@ -10085,12 +9546,9 @@
+         url = "https://elpa.gnu.org/devel/web-server-0.1.2.0.20210811.22503.tar";
+         sha256 = "1d2ij23gswvg41xgdg51m2prqn1f9lcwb2rb9rh3s9p6skj14y9b";
        };
--      packageRequires = [ emacs ];
-+      packageRequires = [ ];
+-      packageRequires = [
+-        cl-lib
+-        emacs
+-      ];
++      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/web-server.html";
+-        homepage = "https://elpa.gnu.org/packages/web-server.html";
++        homepage = "https://elpa.gnu.org/devel/web-server.html";
          license = lib.licenses.free;
-@@ -9857,7 +9389,6 @@
+       };
+     }
+@@ -10098,7 +9556,6 @@
    webfeeder = callPackage (
      {
        elpaBuild,
@@ -5448,16 +8167,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9869,7 +9400,7 @@
-         url = "https://elpa.gnu.org/packages/webfeeder-1.1.2.tar";
-         sha256 = "0418fpw2ra12n77560gh9j9ymv28d895bdhpr7x9xakvijjh705m";
+@@ -10110,9 +9567,9 @@
+         url = "https://elpa.gnu.org/devel/webfeeder-1.1.2.0.20210605.74155.tar";
+         sha256 = "1xcaycimshijmyq071i5qch3idjfl3g4sws9ig97a9hx3m5wfi53";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/webfeeder.html";
+-        homepage = "https://elpa.gnu.org/packages/webfeeder.html";
++        homepage = "https://elpa.gnu.org/devel/webfeeder.html";
          license = lib.licenses.free;
-@@ -9901,19 +9432,18 @@
+       };
+     }
+@@ -10134,7 +9591,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/websocket.html";
++        homepage = "https://elpa.gnu.org/devel/websocket.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10142,21 +9599,20 @@
    which-key = callPackage (
      {
        elpaBuild,
@@ -5468,20 +8199,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "which-key";
        ename = "which-key";
--      version = "3.6.0";
-+      version = "3.6.1";
+-      version = "3.6.0.0.20240625.112213";
++      version = "3.6.1.0.20240727.42753";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/which-key-3.6.0.tar";
--        sha256 = "1lf8q6sq0hnrspj6qy49i48az3js24ab4y0gksw4giiifiqlc5ba";
-+        url = "https://elpa.gnu.org/packages/which-key-3.6.1.tar";
-+        sha256 = "0p1vl7dnd7nsvzgsff19px9yzcw4w07qb5sb8g9r8a8slgvf3vqh";
+-        url = "https://elpa.gnu.org/devel/which-key-3.6.0.0.20240625.112213.tar";
+-        sha256 = "1shjn6bqnwr8fxccfz86dpwvyqw0crmrn7pb60dwvvjmxqfm0aj6";
++        url = "https://elpa.gnu.org/devel/which-key-3.6.1.0.20240727.42753.tar";
++        sha256 = "1db4g0yhin44lxl4hpzsnn68f8hik705a89dgq20jiyihdji5ldq";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/which-key.html";
+-        homepage = "https://elpa.gnu.org/packages/which-key.html";
++        homepage = "https://elpa.gnu.org/devel/which-key.html";
          license = lib.licenses.free;
-@@ -9923,7 +9453,6 @@
+       };
+     }
+@@ -10164,7 +9620,6 @@
    window-commander = callPackage (
      {
        elpaBuild,
@@ -5489,16 +8223,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9935,7 +9464,7 @@
-         url = "https://elpa.gnu.org/packages/window-commander-3.0.2.tar";
-         sha256 = "15345sgdmgz0vv9bk2cmffjp66i0msqj0xn2cxl7wny3bkfx8amv";
+@@ -10176,9 +9631,9 @@
+         url = "https://elpa.gnu.org/devel/window-commander-3.0.2.0.20240314.125442.tar";
+         sha256 = "082fwi8basfddwvi5yjgvdbf0f7xh58kmbvshnpim143pyxzgi9q";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/window-commander.html";
+-        homepage = "https://elpa.gnu.org/packages/window-commander.html";
++        homepage = "https://elpa.gnu.org/devel/window-commander.html";
          license = lib.licenses.free;
-@@ -9946,7 +9475,6 @@
+       };
+     }
+@@ -10187,7 +9642,6 @@
      {
        compat,
        elpaBuild,
@@ -5506,9 +8243,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9958,10 +9486,7 @@
-         url = "https://elpa.gnu.org/packages/window-tool-bar-0.2.1.tar";
-         sha256 = "06wf3kwc4sjd14ihagmahxjvk35skb28rh9yclpzbrvjqk0ss35v";
+@@ -10199,12 +9653,9 @@
+         url = "https://elpa.gnu.org/devel/window-tool-bar-0.2.1.0.20240609.122134.tar";
+         sha256 = "1xfwirfdy69c349052jx31c3ib708mwl68458lj8dar5y2cqwk0q";
        };
 -      packageRequires = [
 -        compat
@@ -5516,9 +8253,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/window-tool-bar.html";
+-        homepage = "https://elpa.gnu.org/packages/window-tool-bar.html";
++        homepage = "https://elpa.gnu.org/devel/window-tool-bar.html";
          license = lib.licenses.free;
-@@ -9971,7 +9496,6 @@
+       };
+     }
+@@ -10212,7 +9663,6 @@
    windower = callPackage (
      {
        elpaBuild,
@@ -5526,16 +8266,28 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -9983,7 +9507,7 @@
-         url = "https://elpa.gnu.org/packages/windower-0.0.1.el";
-         sha256 = "19xizbfbnzhhmhlqy20ir1a1y87bjwrq67bcawxy6nxpkwbizsv7";
+@@ -10224,9 +9674,9 @@
+         url = "https://elpa.gnu.org/devel/windower-0.0.1.0.20200212.91532.tar";
+         sha256 = "1s9kq9256x8chayqfcczxfcdb67pk6752xg7v6ixb9f3ad590ls2";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/windower.html";
+-        homepage = "https://elpa.gnu.org/packages/windower.html";
++        homepage = "https://elpa.gnu.org/devel/windower.html";
          license = lib.licenses.free;
-@@ -10014,7 +9538,6 @@
+       };
+     }
+@@ -10247,7 +9697,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/windresize.html";
++        homepage = "https://elpa.gnu.org/devel/windresize.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10255,7 +9705,6 @@
    wisi = callPackage (
      {
        elpaBuild,
@@ -5543,9 +8295,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        seq,
-@@ -10027,10 +9550,7 @@
-         url = "https://elpa.gnu.org/packages/wisi-4.3.2.tar";
-         sha256 = "0qa6nig33igv4sqk3fxzrmx889pswq10smj9c9l3phz2acqx8q92";
+@@ -10268,12 +9717,9 @@
+         url = "https://elpa.gnu.org/devel/wisi-4.3.2.0.20240313.173240.tar";
+         sha256 = "01i5r77ndxy76gby6v4j25w4pf6kmqaxagya29b9gnrnw07m8n5b";
        };
 -      packageRequires = [
 -        emacs
@@ -5553,9 +8305,12 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ seq ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/wisi.html";
+-        homepage = "https://elpa.gnu.org/packages/wisi.html";
++        homepage = "https://elpa.gnu.org/devel/wisi.html";
          license = lib.licenses.free;
-@@ -10040,7 +9560,6 @@
+       };
+     }
+@@ -10281,7 +9727,6 @@
    wisitoken-grammar-mode = callPackage (
      {
        elpaBuild,
@@ -5563,29 +8318,58 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        mmm-mode,
-@@ -10055,7 +9574,6 @@
-         sha256 = "0i0vy751ycbfp8l8ynzj6iqgvc3scllwysdchpjv4lyj0m7m3s20";
+@@ -10296,12 +9741,11 @@
+         sha256 = "0ai5s1sgy0wk8hc84w7da65p30ldk514n2h6hqa71f9ia5jbd0j8";
        };
        packageRequires = [
 -        emacs
          mmm-mode
          wisi
        ];
-@@ -10095,10 +9613,10 @@
-     elpaBuild {
-       pname = "wrap-search";
-       ename = "wrap-search";
--      version = "4.16.13";
-+      version = "4.16.19";
-       src = fetchurl {
--        url = "https://elpa.gnu.org/packages/wrap-search-4.16.13.tar";
--        sha256 = "0h5wlvmxq1rcmkhmaan3118w5480xx1gblg73lsfhxnj2xkmhrbi";
-+        url = "https://elpa.gnu.org/packages/wrap-search-4.16.19.tar";
-+        sha256 = "1qrvn5cxvd5sl18hyn979f9kany5vnypbflkhzmxas5q0n2miyfw";
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/wisitoken-grammar-mode.html";
++        homepage = "https://elpa.gnu.org/devel/wisitoken-grammar-mode.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10322,7 +9766,7 @@
        };
        packageRequires = [ ];
        meta = {
-@@ -10131,7 +9649,6 @@
+-        homepage = "https://elpa.gnu.org/packages/wpuzzle.html";
++        homepage = "https://elpa.gnu.org/devel/wpuzzle.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10336,14 +9780,14 @@
+     elpaBuild {
+       pname = "wrap-search";
+       ename = "wrap-search";
+-      version = "4.16.13.0.20240517.214404";
++      version = "4.16.19.0.20240813.40618";
+       src = fetchurl {
+-        url = "https://elpa.gnu.org/devel/wrap-search-4.16.13.0.20240517.214404.tar";
+-        sha256 = "14rk7gyab0m19z0rhrpqcfdqrdrbz9v5zw36rkn5qxzrpv6cw7hq";
++        url = "https://elpa.gnu.org/devel/wrap-search-4.16.19.0.20240813.40618.tar";
++        sha256 = "1g8c6wdwb6clrqy61n914ilk1bq1023dilfcqx98c37x8yi0wmm2";
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/wrap-search.html";
++        homepage = "https://elpa.gnu.org/devel/wrap-search.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10364,7 +9808,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/xclip.html";
++        homepage = "https://elpa.gnu.org/devel/xclip.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10372,7 +9816,6 @@
    xeft = callPackage (
      {
        elpaBuild,
@@ -5593,16 +8377,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -10143,7 +9660,7 @@
-         url = "https://elpa.gnu.org/packages/xeft-3.3.tar";
-         sha256 = "00zkhqajkkf979ccbnz076dpav2v52q44li2m4m4c6p3z0c3y255";
+@@ -10384,9 +9827,9 @@
+         url = "https://elpa.gnu.org/devel/xeft-3.3.0.20230913.220528.tar";
+         sha256 = "1zpm678nmnfs7vwirjil35nfwjkhr83f6pmn43lcdzrcz6y7nxn1";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/xeft.html";
+-        homepage = "https://elpa.gnu.org/packages/xeft.html";
++        homepage = "https://elpa.gnu.org/devel/xeft.html";
          license = lib.licenses.free;
-@@ -10154,7 +9671,6 @@
+       };
+     }
+@@ -10395,7 +9838,6 @@
      {
        compat,
        elpaBuild,
@@ -5610,9 +8397,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -10166,10 +9682,7 @@
-         url = "https://elpa.gnu.org/packages/xelb-0.20.tar";
-         sha256 = "12ikrnvik1n1fdc6ixx53d0z84v269wi463380k0i5zb6q8ncwpk";
+@@ -10407,12 +9849,9 @@
+         url = "https://elpa.gnu.org/devel/xelb-0.20.0.20240708.212415.tar";
+         sha256 = "0sv3p1q3gc9jpjvnl9pjr98kzl3i969hmqbznpby1fgdrlbinvik";
        };
 -      packageRequires = [
 -        compat
@@ -5620,9 +8407,21 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ compat ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/xelb.html";
+-        homepage = "https://elpa.gnu.org/packages/xelb.html";
++        homepage = "https://elpa.gnu.org/devel/xelb.html";
          license = lib.licenses.free;
-@@ -10205,19 +9718,18 @@
+       };
+     }
+@@ -10438,7 +9877,7 @@
+         queue
+       ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/xpm.html";
++        homepage = "https://elpa.gnu.org/devel/xpm.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10446,21 +9885,20 @@
    xr = callPackage (
      {
        elpaBuild,
@@ -5633,20 +8432,23 @@ index 9610c4070262..d9839c4d46e5 100644
      elpaBuild {
        pname = "xr";
        ename = "xr";
--      version = "1.25";
-+      version = "2.0";
+-      version = "1.25.0.20240401.74532";
++      version = "2.0.0.20240802.81742";
        src = fetchurl {
--        url = "https://elpa.gnu.org/packages/xr-1.25.tar";
--        sha256 = "0jmhcrz6mj3fwm9acwv1jj6nlnqikprjgvglr3cgxysinqh6y3xi";
-+        url = "https://elpa.gnu.org/packages/xr-2.0.tar";
-+        sha256 = "1y5pcrph6v8q06mipv3l49qhw55yvvb1nnq0817bzm25k0s3z70v";
+-        url = "https://elpa.gnu.org/devel/xr-1.25.0.20240401.74532.tar";
+-        sha256 = "0q9s706dz52mfnjhc9b5km7756zsx9ws4nlc607i1v71hhz2k3lg";
++        url = "https://elpa.gnu.org/devel/xr-2.0.0.20240802.81742.tar";
++        sha256 = "1x93v2x8zkr3s55c8r8lpimavqzcq0zjxshg5kif84gir10jgcdn";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/xr.html";
+-        homepage = "https://elpa.gnu.org/packages/xr.html";
++        homepage = "https://elpa.gnu.org/devel/xr.html";
          license = lib.licenses.free;
-@@ -10227,7 +9739,6 @@
+       };
+     }
+@@ -10468,7 +9906,6 @@
    xref = callPackage (
      {
        elpaBuild,
@@ -5654,16 +8456,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -10239,7 +9750,7 @@
-         url = "https://elpa.gnu.org/packages/xref-1.7.0.tar";
-         sha256 = "0jy49zrkqiqg9131k24y6nyjnq2am4dwwdrqmginrrwzvi3y9d24";
+@@ -10480,9 +9917,9 @@
+         url = "https://elpa.gnu.org/devel/xref-1.7.0.0.20240707.154630.tar";
+         sha256 = "1j9p82w2qf6lv7jl92ihlrixacgj4c271ncylvg97an3lx3fprh7";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/xref.html";
+-        homepage = "https://elpa.gnu.org/packages/xref.html";
++        homepage = "https://elpa.gnu.org/devel/xref.html";
          license = lib.licenses.free;
-@@ -10249,7 +9760,6 @@
+       };
+     }
+@@ -10490,7 +9927,6 @@
    xref-union = callPackage (
      {
        elpaBuild,
@@ -5671,16 +8476,19 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -10261,7 +9771,7 @@
-         url = "https://elpa.gnu.org/packages/xref-union-0.2.0.tar";
-         sha256 = "0ghhasqs0xq2i576fp97qx6x3h940kgyp76a49gj5cdmig8kyfi8";
+@@ -10502,9 +9938,9 @@
+         url = "https://elpa.gnu.org/devel/xref-union-0.2.0.0.20231225.162837.tar";
+         sha256 = "0is4r12r30drq1msa5143bgnwam1kgbf2iia30fbqv0l0rhvqd9x";
        };
 -      packageRequires = [ emacs ];
 +      packageRequires = [ ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/xref-union.html";
+-        homepage = "https://elpa.gnu.org/packages/xref-union.html";
++        homepage = "https://elpa.gnu.org/devel/xref-union.html";
          license = lib.licenses.free;
-@@ -10272,7 +9782,6 @@
+       };
+     }
+@@ -10513,7 +9949,6 @@
      {
        cl-lib ? null,
        elpaBuild,
@@ -5688,9 +8496,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
      }:
-@@ -10284,10 +9793,7 @@
-         url = "https://elpa.gnu.org/packages/yasnippet-0.14.1.tar";
-         sha256 = "0xsq0i9xv9hib5a52rv5vywq1v6gr44gjsyfmqxwffmw1a25x25g";
+@@ -10525,12 +9960,9 @@
+         url = "https://elpa.gnu.org/devel/yasnippet-0.14.1.0.20240406.91451.tar";
+         sha256 = "02nkjbn2kgq2x1kbbmqygwqzrdy48nhizsy734n3gm8fnp4p5kxp";
        };
 -      packageRequires = [
 -        cl-lib
@@ -5698,9 +8506,39 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ cl-lib ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/yasnippet.html";
+-        homepage = "https://elpa.gnu.org/packages/yasnippet.html";
++        homepage = "https://elpa.gnu.org/devel/yasnippet.html";
          license = lib.licenses.free;
-@@ -10362,7 +9868,6 @@
+       };
+     }
+@@ -10552,7 +9984,7 @@
+       };
+       packageRequires = [ yasnippet ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/yasnippet-classic-snippets.html";
++        homepage = "https://elpa.gnu.org/devel/yasnippet-classic-snippets.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10573,7 +10005,7 @@
+       };
+       packageRequires = [ ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/zones.html";
++        homepage = "https://elpa.gnu.org/devel/zones.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10595,7 +10027,7 @@
+       };
+       packageRequires = [ cl-lib ];
+       meta = {
+-        homepage = "https://elpa.gnu.org/packages/ztree.html";
++        homepage = "https://elpa.gnu.org/devel/ztree.html";
+         license = lib.licenses.free;
+       };
+     }
+@@ -10603,7 +10035,6 @@
    zuul = callPackage (
      {
        elpaBuild,
@@ -5708,9 +8546,9 @@ index 9610c4070262..d9839c4d46e5 100644
        fetchurl,
        lib,
        project,
-@@ -10375,10 +9880,7 @@
-         url = "https://elpa.gnu.org/packages/zuul-0.4.0.tar";
-         sha256 = "1mj54hm4cqidrmbxyqdjfsc3qcmjhbl0wii79bydx637dvpfvqgf";
+@@ -10616,12 +10047,9 @@
+         url = "https://elpa.gnu.org/devel/zuul-0.4.0.0.20230524.131806.tar";
+         sha256 = "1pvfi8dp5i6h7z35h91408pz8bsval35sd7dk02v0hr6znln0pvb";
        };
 -      packageRequires = [
 -        emacs
@@ -5718,5 +8556,8 @@ index 9610c4070262..d9839c4d46e5 100644
 -      ];
 +      packageRequires = [ project ];
        meta = {
-         homepage = "https://elpa.gnu.org/packages/zuul.html";
+-        homepage = "https://elpa.gnu.org/packages/zuul.html";
++        homepage = "https://elpa.gnu.org/devel/zuul.html";
          license = lib.licenses.free;
+       };
+     }

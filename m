@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "AtomicTroop" <AtomicTroop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Xen Orchestra
-Date: Mon, 19 Aug 2024 22:52:04 +0000
-Message-ID: <301991.c2297648834@nixpkgs.nixlore.dev>
-In-Reply-To: <301991@nixpkgs.nixlore.dev>
-References: <301991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
+Date: Tue, 20 Aug 2024 15:40:07 +0000
+Message-ID: <301666.c2299164036@nixpkgs.nixlore.dev>
+In-Reply-To: <301666@nixpkgs.nixlore.dev>
+References: <301666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301991#issuecomment-2297648834
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#issuecomment-2299164036
+X-GitHub-Login: AtomicTroop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, before July, Nixpkgs had Xen 4.15, which was EOL and vulnerable to a number of XSAs. I don't really see the usability of XO outside of managing a Xen host, so it doesn't make much sense for a package request for XO to be opened before Xen itself.
+What's currently pending for this one? I could definitely use this package for NES debugging, so if there's anything I can help with to move this forwards, please let me know.

@@ -1,57 +1,31 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gamemode: 1.8.1 -> 1.8.2
-Date: Tue, 20 Aug 2024 00:27:17 +0000
-Message-ID: <335950.patch.94c9be259dc7@nixpkgs.nixlore.dev>
-In-Reply-To: <335950@nixpkgs.nixlore.dev>
-References: <335950@nixpkgs.nixlore.dev>
+Subject: Re: Firefox crashes on wayland with NVIDIA due egl-wayland update and related sync issue
+Date: Tue, 20 Aug 2024 00:27:32 +0000
+Message-ID: <335791.c2297744199@nixpkgs.nixlore.dev>
+In-Reply-To: <335791@nixpkgs.nixlore.dev>
+References: <335791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335950/commits/94c9be259dc780eff78cd82a5c5e6ee7baa16296
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335791#issuecomment-2297744199
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Kira Bruneau <kira.bruneau@pm.me>
----
- pkgs/tools/games/gamemode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
-index 13a619c770c4..6744bcdb6080 100644
---- a/pkgs/tools/games/gamemode/default.nix
-+++ b/pkgs/tools/games/gamemode/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gamemode";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "FeralInteractive";
-     repo = "gamemode";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-kusb58nGxYA3U9GbZdW3hLjA3NmHc+af0VT4iGRewBw=";
-+    hash = "sha256-JkDFhFLUHlgD6RKxlxMjrSF2zQ4AWmRUQMLbWYwIZmg=";
-   };
- 
-   outputs = [ "out" "dev" "lib" "man" ];
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--libexecdir=libexec"
-   ];
- 
--  doCheck = false; # https://github.com/FeralInteractive/gamemode/issues/468
-+  doCheck = true;
-   nativeCheckInputs = [
-     appstream
-   ];
-@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = with lib; {
-     description = "Optimise Linux system performance on demand";
--    homepage = "https://github.com/FeralInteractive/gamemode";
-+    homepage = "https://feralinteractive.github.io/gamemode";
-     changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ kira-bruneau ];
+```
+firefox-unwrapped> In file included from Unified_cpp_webrender_bindings0.cpp:29:
+firefox-unwrapped> /build/firefox-129.0.1/gfx/webrender_bindings/RenderCompositorEGL.cpp:162:13: error: use of undeclared identifier 'MozContainerSurfaceLock'
+firefox-unwrapped>   162 |   UniquePtr<MozContainerSurfaceLock> lock;
+firefox-unwrapped>       |             ^
+firefox-unwrapped> /build/firefox-129.0.1/gfx/webrender_bindings/RenderCompositorEGL.cpp:164:23: error: no member named 'LockSurface' in 'mozilla::widget::GtkCompositorWidget'
+firefox-unwrapped>   164 |     lock = gtkWidget->LockSurface();
+firefox-unwrapped>       |            ~~~~~~~~~  ^
+```
+```nix
+(fetchpatch {
+  name = "nvidia-egl-wayland-compat.patch";
+  url = "https://hg.mozilla.org/mozilla-central/raw-rev/eb230ecdf8eb";
+  hash = "sha256-IaLltxf5W1WEzxvbi10wphqXVQPtBiLc2zlk38CIiz4=";
+})
+```
+The patch does not apply on any of the source builds we have. Will have to recheck tomorrow.

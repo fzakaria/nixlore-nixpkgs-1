@@ -1,17 +1,21 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chamber: 3.0.0 -> 3.0.1
-Date: Tue, 20 Aug 2024 12:30:00 +0000
-Message-ID: <336049.r2247859199@nixpkgs.nixlore.dev>
-In-Reply-To: <336049@nixpkgs.nixlore.dev>
-References: <336049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enable structuredAttrs for vimPlugins
+Date: Tue, 20 Aug 2024 12:31:46 +0000
+Message-ID: <336042.c2298745541@nixpkgs.nixlore.dev>
+In-Reply-To: <336042@nixpkgs.nixlore.dev>
+References: <336042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336049#pullrequestreview-2247859199
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336042#issuecomment-2298745541
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Should probably target staging 
+```
+4 packages failed to build:
+vimPlugins.hardhat-nvim vimPlugins.idris2-nvim vimPlugins.nvim-dap-ui vimPlugins.sg-nvim
 
-Reviewed-by: kalekseev <kalekseev@users.noreply.github.com>
+1526 packages built:
+```

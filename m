@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.74 -> 1.11.75
-Date: Tue, 20 Aug 2024 13:42:21 +0000
-Message-ID: <336058.r2248045247@nixpkgs.nixlore.dev>
-In-Reply-To: <336058@nixpkgs.nixlore.dev>
-References: <336058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-manual: fix build
+Date: Tue, 20 Aug 2024 13:51:46 +0000
+Message-ID: <336061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336058#pullrequestreview-2248045247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336061
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This was accidentally introduced in #225051.
+
+## Things done
+
+- [x] `nix-build -A nixpkgs-manual`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336061
+base-commit: bbbd473f8de5365997c923c58f98901cf7a76cce

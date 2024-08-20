@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "c0dingDom" <c0dingDom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.deployer: switch to `buildComposerProject2`
-Date: Tue, 20 Aug 2024 18:17:24 +0000
-Message-ID: <336123.merged.1724177844@nixpkgs.nixlore.dev>
-In-Reply-To: <336123@nixpkgs.nixlore.dev>
-References: <336123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 2.14.17 -> 3.0.14 (latest stable)
+Date: Tue, 20 Aug 2024 18:21:45 +0000
+Message-ID: <336120.closed.1724178105@nixpkgs.nixlore.dev>
+In-Reply-To: <336120@nixpkgs.nixlore.dev>
+References: <336120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336123
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336120
+X-GitHub-Login: c0dingDom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d13fa5a45a34e7c8be33474f58003914430bdc5a.
+Closed without merging.

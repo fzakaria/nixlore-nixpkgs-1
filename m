@@ -1,47 +1,72 @@
-From: "bglebrun" <bglebrun@users.noreply.github.com>
+From: "Benjamin LeBrun" <17264415+bglebrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Multiviewer For F1: 1.35.2 -> 1.35.4, added update script
-Date: Tue, 20 Aug 2024 05:54:16 +0000
-Message-ID: <336000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Bumped multiviewer version, added update script
+Date: Tue, 20 Aug 2024 05:54:17 +0000
+Message-ID: <336000.patch.4301e46f8804@nixpkgs.nixlore.dev>
+In-Reply-To: <336000@nixpkgs.nixlore.dev>
+References: <336000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336000/commits/4301e46f8804dcada6d5dfa3fb4a2434768ac521
 X-GitHub-Login: bglebrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/multiviewer-for-f1/default.nix      | 30 +++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336000
-base-commit: 8309290b6e93423ce86b406777d6d567dcc1d03c
+diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
+index 9078a4dc7ef9..4bd2be5c6c91 100644
+--- a/pkgs/applications/video/multiviewer-for-f1/default.nix
++++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
+@@ -20,14 +20,15 @@
+ , nspr
+ , nss
+ , pango
++, writeScript
+ , xorg
+ }:
+ let
+-  id = "180492850";
++  id = "182296295";
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "multiviewer-for-f1";
+-  version = "1.35.2";
++  version = "1.35.4";
+ 
+   src = fetchurl {
+     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
+@@ -90,6 +91,31 @@ stdenvNoCC.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = writeScript "update-multiviewer-for-f1" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl common-updater-scripts
++
++    set -eu -o pipefail
++
++    # Check download page for latest .deb
++    link=$(curl -s "https://multiviewer.app/download" `
++    | grep -Poi 'https:\/\/releases.multiviewer.app\/download\/*\d+\/multiviewer-for-f1_\d+\.\d+\.\d+_amd64.deb' `
++    | head -1)
++
++    # Pre-calculate package hash
++    hash=$(nix-prefetch-url --type sha256 $link)
++
++    # Current package version
++    version=$(echo $link | grep -Poi '(\d+\.\d+\.\d+)')
++
++    # Build ID
++    id=$(echo $link | grep -Pio '(?<=\/)(\d+)(?=\/)')
++
++    # Update ID and version in source
++    update-source-version --version-key=id "$id"
++    update-source-version ${pname} "$version" "$hash" --system=x86_64-linux
++  '';
++
+   meta = with lib; {
+     description = "Unofficial desktop client for F1 TV®";
+     homepage = "https://multiviewer.app";

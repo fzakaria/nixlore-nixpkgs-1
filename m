@@ -1,59 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [24.05] floorp: 11.13.2 -> 11.16.0
-Date: Tue, 20 Aug 2024 20:38:49 +0000
-Message-ID: <336155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] floorp-unwrapped: 11.13.2 -> 11.13.3
+Date: Tue, 20 Aug 2024 20:38:50 +0000
+Message-ID: <336155.patch.9c964dc07e8e@nixpkgs.nixlore.dev>
+In-Reply-To: <336155@nixpkgs.nixlore.dev>
+References: <336155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336155/commits/9c964dc07e8ec49604fcbde98e25ec029286fea9
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backports of:
-* https://github.com/NixOS/nixpkgs/pull/314642
-* https://github.com/NixOS/nixpkgs/pull/320114
-* https://github.com/NixOS/nixpkgs/pull/326101
-* https://github.com/NixOS/nixpkgs/pull/330737
-* https://github.com/NixOS/nixpkgs/pull/333190
-
-Flagged as security related because it appears to bump from Firefox ESR 115.12.0 to 115.15.0
-so it at least includes the fixes for https://www.mozilla.org/en-US/security/advisories/mfsa2024-34/
-
-Not tested, I do not have enough compute right now to handle a whole Firefox build :/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 15a8e38e3453f084bfac1da09c2b1f0619438ceb)
 ---
+ pkgs/applications/networking/browsers/floorp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336155
-base-commit: d747b5b3982bc2ccd1a12d4df0522a4eadcdd33a
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index 7b015bafbb0f..30c7d10fb025 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -7,7 +7,7 @@
+ 
+ ((buildMozillaMach rec {
+   pname = "floorp";
+-  packageVersion = "11.13.2";
++  packageVersion = "11.13.3";
+   applicationName = "Floorp";
+   binaryName = "floorp";
+   branding = "browser/branding/official";
+@@ -22,7 +22,7 @@
+     repo = "Floorp";
+     fetchSubmodules = true;
+     rev = "v${packageVersion}";
+-    hash = "sha256-sFtGtxk3vdR5JoZb1yiITybIfGmOYzKLb9NtbhWjBt8=";
++    hash = "sha256-9EDTVckSqv/nyDi4qjMd54I69WiqM8v6om7zQLT+pQc=";
+   };
+ 
+   extraConfigureFlags = [

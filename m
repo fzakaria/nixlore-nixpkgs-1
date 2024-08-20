@@ -1,54 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.prayer-times-calculator-offline: use fetchFromGitHub
-Date: Tue, 20 Aug 2024 00:29:50 +0000
-Message-ID: <335952.patch.59e2925fab6b@nixpkgs.nixlore.dev>
-In-Reply-To: <335952@nixpkgs.nixlore.dev>
-References: <335952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eintopf: fix frontend build
+Date: Tue, 20 Aug 2024 00:34:39 +0000
+Message-ID: <335926.c2297749599@nixpkgs.nixlore.dev>
+In-Reply-To: <335926@nixpkgs.nixlore.dev>
+References: <335926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335952/commits/59e2925fab6b4c8f0b8d0f29c94b962ec79dead9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335926#issuecomment-2297749599
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../prayer-times-calculator-offline/default.nix      | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix b/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix
-index 976620c5dc5d..dfaf77528d26 100644
---- a/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix
-+++ b/pkgs/development/python-modules/prayer-times-calculator-offline/default.nix
-@@ -1,6 +1,6 @@
- {
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   lib,
-   setuptools,
- }:
-@@ -10,10 +10,11 @@ buildPythonPackage rec {
-   version = "1.0.3";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "prayer_times_calculator_offline";
--    inherit version;
--    hash = "sha256-vmy1hYZXuDvdjjBN5YivzP+lcwfE86Z9toBzj+kyj14=";
-+  src = fetchFromGitHub {
-+    owner = "cpfair";
-+    repo = "prayer-times-calculator-offline";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-sVEdjtwxwGa354YimeaNqjqZ9yEecNXg8kk6Pafvvd4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -24,6 +25,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   meta = {
-+    changelog = "https://github.com/cpfair/prayer-times-calculator-offline/releases/tag/v${version}";
-     description = "Prayer Times Calculator - Offline";
-     homepage = "https://github.com/cpfair/prayer-times-calculator-offline";
-     license = lib.licenses.mit;
+Seems like `eintopf.info/web` is either flaky or there is something else wrong on `aarch64-linux`
+https://logs.ofborg.org/?attempt_id=660d86ed-8ae6-4378-ae26-4e23e8d3414e&key=nixos%2Fnixpkgs.335926
+```text
+2024/08/19 23:48:09 requestID=%!s(<nil>) error=event not found: id=12345
+2024/08/19 23:48:22 requestID=%!s(<nil>) error=group not found: id=12345
+2024/08/19 23:48:23 requestID=%!s(<nil>) error=place not found: id=12345
+--- FAIL: TestPlacePage (0.81s)
+    --- FAIL: TestPlacePage/FutureEvents (0.00s)
+        router_test.go:65: search: cannot open index, metadata missing
+2024/08/19 23:48:25 requestID=%!s(<nil>) error=/foo.txt not found
+2024/08/19 23:48:26 requestID=%!s(<nil>) error=/fooo not found
+2024/08/19 23:48:26 requestID=%!s(<nil>) error=/../about.go not found
+2024/08/19 23:48:28 requestID=%!s(<nil>) error=/../bar not found
+2024/08/19 23:48:28 requestID=%!s(<nil>) error=/foobar not found
+FAIL
+FAIL    eintopf.info/web        21.190s
+FAIL
+error: builder for '/nix/store/g1sa9hy1hvlfc3flxx7pabriiwa4mkm4-eintopf-0.13.16.drv' failed with exit code 1;
+```

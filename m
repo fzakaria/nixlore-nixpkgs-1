@@ -1,41 +1,71 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] commandergenius: fix cmakeFlags and makeFlags for __structuredAttrs
-Date: Tue, 20 Aug 2024 22:08:00 +0000
-Message-ID: <336178.patch.2d66a0bf73a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] irods: fix cmakeFlags for __structuredAttrs
+Date: Tue, 20 Aug 2024 22:08:01 +0000
+Message-ID: <336178.patch.e44a479b1a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <336178@nixpkgs.nixlore.dev>
 References: <336178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336178/commits/2d66a0bf73a0dd3d54d2da4cc5a6c7fc5e703f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336178/commits/e44a479b1a5c9865dbb6ed0c56440b61c3450724
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/commandergenius/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/irods/common.nix  |  8 +++-----
+ pkgs/tools/filesystems/irods/default.nix | 11 ++++++-----
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-index 568dcc7e51e1..d3549fd211f2 100644
---- a/pkgs/games/commandergenius/default.nix
-+++ b/pkgs/games/commandergenius/default.nix
-@@ -28,10 +28,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_ttf libGL boost libvorbis zlib curl python3 ];
- 
--  preConfigure = ''
--    export cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_PREFIX=$out -DSHAREDIR=$out/share"
--    export makeFlags="$makeFlags DESTDIR=$(out)"
--  '';
-+  cmakeFlags = [
+diff --git a/pkgs/tools/filesystems/irods/common.nix b/pkgs/tools/filesystems/irods/common.nix
+index 33edc0e4a05b..c2e09220a957 100644
+--- a/pkgs/tools/filesystems/irods/common.nix
++++ b/pkgs/tools/filesystems/irods/common.nix
+@@ -27,15 +27,13 @@
+     "-DCPACK_GENERATOR=TGZ"
+     "-DCMAKE_CXX_FLAGS=-I${lib.getDev libcxx}/include/c++/v1"
+     "-DPAM_LIBRARY=${pam}/lib/libpam.so"
 +    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
-+    "-DSHAREDIR=${placeholder "out"}/share"
-+  ];
++    "-DIRODS_HOME_DIRECTORY=${placeholder "out"}"
++    "-DCMAKE_INSTALL_SBINDIR=${placeholder "out"}/sbin"
+   ];
+ 
+   postPatch = ''
+     patchShebangs ./packaging ./scripts
+-    export cmakeFlags="$cmakeFlags
+-      -DCMAKE_INSTALL_PREFIX=$out
+-      -DIRODS_HOME_DIRECTORY=$out
+-      -DCMAKE_INSTALL_SBINDIR=$out/sbin
+-    "
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
+index 5db0ed453eab..beddb6959ba4 100644
+--- a/pkgs/tools/filesystems/irods/default.nix
++++ b/pkgs/tools/filesystems/irods/default.nix
+@@ -32,6 +32,12 @@ rec {
+     # fix build with recent llvm versions
+     env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-register -Wno-deprecated-declarations";
+ 
++    cmakeFlags = common.cmakeFlags or [ ] ++ [
++      "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,${placeholder "out"}/lib"
++      "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,${placeholder "out"}/lib"
++      "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,${placeholder "out"}/lib"
++    ];
 +
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+  ];
+     postPatch = common.postPatch + ''
+       patchShebangs ./test
+       substituteInPlace plugins/database/CMakeLists.txt --replace-fail "COMMAND cpp" "COMMAND ${gcc.cc}/bin/cpp"
+@@ -39,11 +45,6 @@ rec {
+       do
+         substituteInPlace $file --replace-quiet "CATCH2}/include" "CATCH2}/include/catch2"
+       done
+-      export cmakeFlags="$cmakeFlags
+-        -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,$out/lib
+-        -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,$out/lib
+-        -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,$out/lib
+-        "
  
-   nativeBuildInputs = [ cmake pkg-config ];
- 
+       substituteInPlace server/auth/CMakeLists.txt --replace-fail SETUID ""
+     '';

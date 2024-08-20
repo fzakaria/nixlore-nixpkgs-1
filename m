@@ -1,41 +1,15 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] grub2: generate manpages
-Date: Tue, 20 Aug 2024 03:59:03 +0000
-Message-ID: <335981.patch.6ef37fe5bc93@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Merge pull request #333838 from NixOS/backport-333757-to-release-24.05
+Date: Tue, 20 Aug 2024 03:59:04 +0000
+Message-ID: <335981.patch.37f368300306@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/6ef37fe5bc93f38ce91846df33f6e05238f85656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/37f368300306db9b45d1141fadc05fcb588b6438
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- This appears to add 27.8 KiB to the closure
-
-(cherry picked from commit 3ed3b4565842165f2635a32b599753024eca0eec)
----
- pkgs/tools/misc/grub/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-index d48f35915896..86722906b1fb 100644
---- a/pkgs/tools/misc/grub/default.nix
-+++ b/pkgs/tools/misc/grub/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, runCommand, fetchFromSavannah, fetchpatch, flex, bison, python3, autoconf, automake, libtool, bash
- , gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2, unifont, pkg-config
-+, help2man
- , fetchzip
- , buildPackages
- , nixosTests
-@@ -85,7 +86,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ bison flex python3 pkg-config gettext freetype autoconf automake ];
-+  nativeBuildInputs = [ bison flex python3 pkg-config gettext freetype autoconf automake help2man ];
-   buildInputs = [ ncurses libusb-compat-0_1 freetype lvm2 fuse libtool bash ]
-     ++ lib.optional doCheck qemu
-     ++ lib.optional zfsSupport zfs;
+[nixlore: commit 37f368300306db9b45d1141fadc05fcb588b6438 is a merge and has no patch of its own.]

@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] adwaita-icon-theme: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:41:49 +0000
-Message-ID: <336172.patch.ee51a0b95f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] alp: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:41:50 +0000
+Message-ID: <336172.patch.543e50898b63@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/ee51a0b95f1017ea5984b838d18c2a104f67a20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/543e50898b634ff2b6afe07f006d494f0d0894ee
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adwaita-icon-theme/package.nix | 2 +-
+ pkgs/by-name/al/alp/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ad/adwaita-icon-theme/package.nix b/pkgs/by-name/ad/adwaita-icon-theme/package.nix
-index ac39b2f70359..1ea493890bf9 100644
---- a/pkgs/by-name/ad/adwaita-icon-theme/package.nix
-+++ b/pkgs/by-name/ad/adwaita-icon-theme/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   version = "46.0";
+diff --git a/pkgs/by-name/al/alp/package.nix b/pkgs/by-name/al/alp/package.nix
+index 39f6040f9d98..1f79cd296bf9 100644
+--- a/pkgs/by-name/al/alp/package.nix
++++ b/pkgs/by-name/al/alp/package.nix
+@@ -33,7 +33,7 @@ buildGoModule rec {
+   buildPhase = ''
+     runHook preBuild
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major version}/adwaita-icon-theme-${version}.tar.xz";
-     hash = "sha256-S8tTm9ddZNo4XW+gjLqp3erOtqyOgrhbpsQRF79bpk4=";
-   };
+-    go build -o $GOPATH/bin/${pname} main.go
++    go build -o $GOPATH/bin/alp main.go
  
+     runHook postBuild
+   '';

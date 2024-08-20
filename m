@@ -1,72 +1,109 @@
 From: "Jason Odoom" <jasonodoom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.reprint: init at 0.6.0
-Date: Tue, 20 Aug 2024 06:05:27 +0000
-Message-ID: <336002.patch.fb54db155dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.dmt-core: init at 2.1.0
+Date: Tue, 20 Aug 2024 06:05:28 +0000
+Message-ID: <336002.patch.4403dedba8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <336002@nixpkgs.nixlore.dev>
 References: <336002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336002/commits/fb54db155deef7415c6cae01b4113bffc8b320b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336002/commits/4403dedba8dc4e5fec8216bf471222081acd3d67
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Jack Leightcap <30168080+jleightcap@users.noreply.github.com>
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
- .../python-modules/reprint/default.nix        | 49 +++++++++++++++++++
+ .../python-modules/dmt-core/default.nix       | 84 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/reprint/default.nix
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dmt-core/default.nix
 
-diff --git a/pkgs/development/python-modules/reprint/default.nix b/pkgs/development/python-modules/reprint/default.nix
+diff --git a/pkgs/development/python-modules/dmt-core/default.nix b/pkgs/development/python-modules/dmt-core/default.nix
 new file mode 100644
-index 000000000000..5981e3abb4b2
+index 000000000000..1a3532ec36bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/reprint/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/dmt-core/default.nix
+@@ -0,0 +1,84 @@
 +{
-+  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  colormath,
++  cycler,
++  fetchPypi,
++  h5py,
++  joblib,
++  lib,
++  more-itertools,
++  numpy,
++  pandas,
++  pint,
++  pyarrow,
++  pytest,
++  pyyaml,
++  reprint,
++  requests,
++  scikit-rf,
++  scipy,
++  semver,
 +  setuptools,
-+  colorama,
-+  six,
++  verilogae,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "reprint";
-+  version = "0.6.0";
++  pname = "dmt-core";
++  version = "2.1.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Yinzo";
-+    repo = "reprint";
-+    rev = "${version}";
-+    hash = "sha256-99FC12LcvvRRwNAxDSvWo9vRYmieL0JHSaCJqO/UGEs=";
++  src = fetchPypi {
++    inherit version;
++    pname = "DMT_core";
++    hash = "sha256-489E+uNn4NgyCwxsUMEPH/1ZuM+5uNq4zx8F88rkHMU=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "'backports.shutil_get_terminal_size', " ""
-+  '';
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
-+    colorama
-+    six
++    colormath
++    cycler
++    h5py
++    joblib
++    more-itertools
++    pandas
++    pint
++    pyarrow
++    pytest
++    pyyaml
++    requests
++    scikit-rf
++    scipy
++    setuptools
++    numpy
++    semver
 +  ];
 +
++  nativeBuildInputs = [
++    reprint
++    verilogae
++  ];
++
++  preConfigure = ''
++    export HOME=$(mktemp -d)
++  '';
++
 +  pythonImportsCheck = [
++    "DMT.core"
 +    "reprint"
++    "verilogae"
 +  ];
 +
 +  meta = {
-+    description = "Module for binding variables and refreshing multi-line output in terminal";
-+    homepage = "https://github.com/Yinzo/reprint";
-+    license = lib.licenses.asl20;
++    changelog = "https://gitlab.com/dmt-development/dmt-core/-/blob/Version_${version}/CHANGELOG?ref_type=tags";
++    description = "Tool to help modeling engineers extract model parameters, run circuit and TCAD simulations and automate infrastructure";
++    homepage = "https://gitlab.com/dmt-development/dmt-core";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [
 +      jasonodoom
 +      jleightcap
@@ -74,15 +111,15 @@ index 000000000000..5981e3abb4b2
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba510ef77cf0..5ccbaf8226a8 100644
+index 5ccbaf8226a8..b28215ab4981 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13574,6 +13574,8 @@ self: super: with self; {
+@@ -3608,6 +3608,8 @@ self: super: with self; {
  
-   reproject = callPackage ../development/python-modules/reproject { };
+   dmenu-python = callPackage ../development/python-modules/dmenu { };
  
-+  reprint = callPackage ../development/python-modules/reprint { };
++  dmt-core = callPackage ../development/python-modules/dmt-core { };
 +
-   reprshed = callPackage ../development/python-modules/reprshed { };
+   dm-control = callPackage ../development/python-modules/dm-control { };
  
-   reptor = callPackage ../development/python-modules/reptor { };
+   dm-env = callPackage ../development/python-modules/dm-env { };

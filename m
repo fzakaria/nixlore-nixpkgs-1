@@ -1,51 +1,15 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] make-startupitem: add prependExtraArgs and appendExtraArgs
-Date: Tue, 20 Aug 2024 03:58:51 +0000
-Message-ID: <335981.patch.ce608db3b2f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Merge pull request #333726 from NixOS/backport-284161-to-release-24.05
+Date: Tue, 20 Aug 2024 03:58:52 +0000
+Message-ID: <335981.patch.c96849942c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/ce608db3b2f38be043caa141d5c910e8ca6e31c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/c96849942c6d07726227f90571c22caa3f6692ba
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9de424f8727e17dc46dd6c66dafe0018c15aab6)
----
- pkgs/build-support/make-startupitem/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/make-startupitem/default.nix b/pkgs/build-support/make-startupitem/default.nix
-index 94bf07cfbbe4..f8012cca6ea9 100644
---- a/pkgs/build-support/make-startupitem/default.nix
-+++ b/pkgs/build-support/make-startupitem/default.nix
-@@ -8,6 +8,8 @@
- , after ? null
- , condition ? null
- , phase ? "2"
-+, prependExtraArgs ? []
-+, appendExtraArgs ? []
- }:
- 
- # the builder requires that
-@@ -18,10 +20,17 @@ stdenv.mkDerivation {
-   name = "autostart-${name}";
-   priority = 5;
- 
--  buildCommand = ''
-+  buildCommand = let
-+    escapeArgs = args: lib.escapeRegex (lib.escapeShellArgs args);
-+    prependArgs = lib.optionalString (prependExtraArgs != []) "${escapeArgs prependExtraArgs} ";
-+    appendArgs = lib.optionalString (appendExtraArgs != []) " ${escapeArgs appendExtraArgs}";
-+  in ''
-     mkdir -p $out/etc/xdg/autostart
-     target=${name}.desktop
-     cp ${package}/share/applications/${srcPrefix}${name}.desktop $target
-+    ${lib.optionalString (prependExtraArgs != [] || appendExtraArgs != []) ''
-+      sed -i -r "s/(Exec=)([^ ]*) (.*)/\1\2 ${prependArgs}\3${appendArgs}/" $target
-+    ''}
-     chmod +rw $target
-     echo "X-KDE-autostart-phase=${phase}" >> $target
-     ${lib.optionalString (after != null) ''echo "${after}" >> $target''}
+[nixlore: commit c96849942c6d07726227f90571c22caa3f6692ba is a merge and has no patch of its own.]

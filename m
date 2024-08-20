@@ -1,40 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/85] nzbhydra2: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 23:30:20 +0000
-Message-ID: <336195.patch.0383f08aa750@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/85] vatprism: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 23:30:21 +0000
+Message-ID: <336195.patch.20152adb48f2@nixpkgs.nixlore.dev>
 In-Reply-To: <336195@nixpkgs.nixlore.dev>
 References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/0383f08aa750fe064a13e077c2ce37b3ac11cc44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/20152adb48f23d37a4908b3e7b3c5d72dcfa0190
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nz/nzbhydra2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/va/vatprism/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
-index d02bd629f952..eef59f5bd650 100644
---- a/pkgs/by-name/nz/nzbhydra2/package.nix
-+++ b/pkgs/by-name/nz/nzbhydra2/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   version = "7.5.0";
+diff --git a/pkgs/by-name/va/vatprism/package.nix b/pkgs/by-name/va/vatprism/package.nix
+index 5995e26fefd2..c13e0b0cf082 100644
+--- a/pkgs/by-name/va/vatprism/package.nix
++++ b/pkgs/by-name/va/vatprism/package.nix
+@@ -78,7 +78,7 @@ maven.buildMavenPackage rec {
  
-   src = fetchzip {
--    url = "https://github.com/theotherp/${pname}/releases/download/v${version}/${pname}-${version}-generic.zip";
-+    url = "https://github.com/theotherp/nzbhydra2/releases/download/v${version}/nzbhydra2-${version}-generic.zip";
-     hash = "sha256-jnClKsWSdRWCxNFO9RSnjdoDjOmtv9CrOL9KyaZ8PTc=";
-     stripRoot = false;
-   };
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -d -m 755 "$out/lib/${pname}"
-+    install -d -m 755 "$out/lib/nzbhydra2"
-     cp -dpr --no-preserve=ownership "lib" "readme.md" "$out/lib/nzbhydra2"
-     install -D -m 755 "nzbhydra2wrapperPy3.py" "$out/lib/nzbhydra2/nzbhydra2wrapperPy3.py"
- 
+     # create a wrapper that will automatically set the classpath
+     # this should be the paths from the dependency derivation
+-    makeWrapper ${jdk}/bin/java $out/bin/${pname} \
++    makeWrapper ${jdk}/bin/java $out/bin/vatprism \
+         --add-flags "-jar $out/vatsim-map-${version}-fat.jar" \
+         --set JAVA_HOME ${jdk.home} \
+         --suffix LD_LIBRARY_PATH : ${libPath}

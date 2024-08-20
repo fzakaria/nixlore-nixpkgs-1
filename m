@@ -1,17 +1,15 @@
-From: "EBADBEEF" <EBADBEEF@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxtune: 5061 -> 5071
-Date: Tue, 20 Aug 2024 01:48:02 +0000
-Message-ID: <335502.r2246821198@nixpkgs.nixlore.dev>
-In-Reply-To: <335502@nixpkgs.nixlore.dev>
-References: <335502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Tue, 20 Aug 2024 04:24:23 +0000
+Message-ID: <335342.c2297938191@nixpkgs.nixlore.dev>
+In-Reply-To: <335342@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335502#pullrequestreview-2246821198
-X-GitHub-Login: EBADBEEF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2297938191
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: EBADBEEF <EBADBEEF@users.noreply.github.com>
+Managed to fix static Python in #335986.

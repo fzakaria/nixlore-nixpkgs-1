@@ -1,27 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.topojson: init at 1.9; rdp,python312Package.simplification: init
-Date: Tue, 20 Aug 2024 01:05:48 +0000
-Message-ID: <329928.rc1722558370@nixpkgs.nixlore.dev>
-In-Reply-To: <329928.rc1691836501@nixpkgs.nixlore.dev>
-References: <329928@nixpkgs.nixlore.dev> <329928.rc1691836501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
+Date: Tue, 20 Aug 2024 07:10:28 +0000
+Message-ID: <329938.r2247145589@nixpkgs.nixlore.dev>
+In-Reply-To: <329938@nixpkgs.nixlore.dev>
+References: <329938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329928#discussion_r1722558370
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#pullrequestreview-2247145589
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simplification/default.nix b/pkgs/development/python-modules/simplification/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    owner = "urschrei";
-> +    repo = "simplification";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-DgPzcpg6x7kkNfOGypbdVys5iYMyLlf+SjOE1Mr7A+A=";
-> +  };
-> +
-> +  prePatch = ''
-> +    cp ${rdp}/{include/header.h,lib/librdp.so} src/simplification
+Approved.
 
-this is only a build time requirement
+LGTM.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

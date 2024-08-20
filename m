@@ -1,27 +1,28 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
-Date: Tue, 20 Aug 2024 12:58:42 +0000
-Message-ID: <335545.rc1723270759@nixpkgs.nixlore.dev>
-In-Reply-To: <335545.rc1723156155@nixpkgs.nixlore.dev>
-References: <335545@nixpkgs.nixlore.dev> <335545.rc1723156155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: 4.3.6 -> 4.4.1
+Date: Tue, 20 Aug 2024 13:17:43 +0000
+Message-ID: <335302.c2298841067@nixpkgs.nixlore.dev>
+In-Reply-To: <335302@nixpkgs.nixlore.dev>
+References: <335302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#discussion_r1723270759
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335302#issuecomment-2298841067
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
-> @@ -0,0 +1,218 @@
-> [...]
-> +    mkdir -p $out/bin/
-> +
-> +    cat << EOF > $out/bin/streamcontroller
-> +    #!/usr/bin/env bash
-> +
-> +    # Note that the implementation of main.py assumes
-> +    # working directory to be at the root of the project's source code
-> +    cd ${src}
+Result of `nixpkgs-review pr 335302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But then we need to copy basically the whole repository from the nix-store to the nix-store? Is that intended to remove depending on the `src` derivation or why is this approach preferred?
+  10 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.php
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl

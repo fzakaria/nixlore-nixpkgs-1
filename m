@@ -1,26 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
-Date: Tue, 20 Aug 2024 09:26:19 +0000
-Message-ID: <336018.rc1722995199@nixpkgs.nixlore.dev>
-In-Reply-To: <336018.rc1722989806@nixpkgs.nixlore.dev>
-References: <336018@nixpkgs.nixlore.dev> <336018.rc1722989806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oama: init at 0.14
+Date: Tue, 20 Aug 2024 09:26:48 +0000
+Message-ID: <335989.c2298398470@nixpkgs.nixlore.dev>
+In-Reply-To: <335989@nixpkgs.nixlore.dev>
+References: <335989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1722995199
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335989#issuecomment-2298398470
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17977,8 +17978,9 @@ with pkgs;
->    electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
->    electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
->    electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
-> -  electron = electron_29;
-> -  electron-bin = electron_29-bin;
-> +  electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
-> +  electron = electron_31;
-> +  electron-bin = electron_31-bin;
+How does this look now?  I would like to add an update script before this is merged, but first wanted to get feedback on the package rewrite.
 
-I'm doing this because 29 [is EOL today](https://www.electronjs.org/docs/latest/tutorial/electron-timelines). I can revert the change if using an EOL version of electron as the default is fine on stable.
+I also managed to find a note about `mailctl` becoming `oama` in the git history, and added a link to the referenced GitHub Discussions thread with the background, which I have put in the PR description.  The redirect is because it's the same repo, just renamed.  That also means that this tool used to be published on Hackage (it's gone now, but I distinctly recall looking at the dependencies of `mailctl` from its page on Hackage), so it appears the author has moved to publishing via GitHub releases instead.

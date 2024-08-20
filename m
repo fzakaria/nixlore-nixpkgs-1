@@ -1,21 +1,51 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.aerosandbox: init at 4.2.5; python312Packages.neurafoil: init at 0.2.3
-Date: Tue, 20 Aug 2024 01:26:01 +0000
-Message-ID: <326696.r2246803312@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 01:50:00 +0000
+Message-ID: <326696.c2297811159@nixpkgs.nixlore.dev>
 In-Reply-To: <326696@nixpkgs.nixlore.dev>
 References: <326696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326696#pullrequestreview-2246803312
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326696#issuecomment-2297811159
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I guess `nativeBuildInputs = [ pytestCheckHook ];` could be added to neuralfoil.
-
-I've been able to run https://peterdsharpe.github.io/AeroSandbox/tutorial/ in jupyter-lab, so this LGTM
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Sadly the `tar` file from PyPI does not include the tests:
+```
+$ tree ~/Downloads/aerosandbox-4.2.6
+├── aerosandbox
+│   ├── aerodynamics
+│   ├── atmosphere
+│   ├── common.py
+│   ├── dynamics
+│   ├── geometry
+│   ├── __init__.py
+│   ├── library
+│   ├── modeling
+│   ├── numpy
+│   ├── optimization
+│   ├── performance
+│   ├── propulsion
+│   ├── README.md
+│   ├── structures
+│   ├── tools
+│   ├── visualization
+│   └── weights
+├── AeroSandbox.egg-info
+│   ├── dependency_links.txt
+│   ├── PKG-INFO
+│   ├── requires.txt
+│   ├── SOURCES.txt
+│   └── top_level.txt
+├── LICENSE.txt
+├── MANIFEST.in
+├── PKG-INFO
+├── README.md
+├── setup.cfg
+├── setup.py
+└── studies
+    ├── MultiBoomSparMass_v1
+    └── MultiBoomSparMass_v2
+```

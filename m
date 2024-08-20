@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qcm: 1.0.3 -> 1.0.4
-Date: Tue, 20 Aug 2024 09:40:05 +0000
-Message-ID: <336022.r2247507102@nixpkgs.nixlore.dev>
-In-Reply-To: <336022@nixpkgs.nixlore.dev>
-References: <336022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.70.0 -> 1.72.0
+Date: Tue, 20 Aug 2024 09:48:18 +0000
+Message-ID: <335973.merged.1724147298@nixpkgs.nixlore.dev>
+In-Reply-To: <335973@nixpkgs.nixlore.dev>
+References: <335973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336022#pullrequestreview-2247507102
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335973
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-optional: switch to `finalAttrs`
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 7c125753a51d950d3e8b8bece2cb0c565e5f10c2.

@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civo: 1.0.88 -> 1.0.89
-Date: Tue, 20 Aug 2024 20:21:30 +0000
-Message-ID: <334380.c2299696922@nixpkgs.nixlore.dev>
-In-Reply-To: <334380@nixpkgs.nixlore.dev>
-References: <334380@nixpkgs.nixlore.dev>
+Subject: Re: services.displayManager.defaultSession does not work with gdm when using hyprland or sway
+Date: Tue, 20 Aug 2024 20:21:33 +0000
+Message-ID: <334404.c2299696983@nixpkgs.nixlore.dev>
+In-Reply-To: <334404@nixpkgs.nixlore.dev>
+References: <334404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334380#issuecomment-2299696922
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334404#issuecomment-2299696983
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao could you trigger ofborg again?
+For me at least this happens immediately at reboot time. My hyprland packages are also system-wide and from the same nixpkgs (though I'm surprised differing mesa versions are a problem—so does GDM do something else than just exec the binary?). Moreover, Hyprland _does_ start, but so does GNOME.

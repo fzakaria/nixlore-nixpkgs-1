@@ -1,16 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 24.1.4 -> 24.1.5
-Date: Tue, 20 Aug 2024 20:04:25 +0000
-Message-ID: <335840.c2299669716@nixpkgs.nixlore.dev>
-In-Reply-To: <335840@nixpkgs.nixlore.dev>
-References: <335840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: fix crash at startup
+Date: Tue, 20 Aug 2024 20:05:17 +0000
+Message-ID: <335669.c2299671264@nixpkgs.nixlore.dev>
+In-Reply-To: <335669@nixpkgs.nixlore.dev>
+References: <335669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335840#issuecomment-2299669716
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335669#issuecomment-2299671264
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works on my system =)
-Thank you!
+>  we haven't heard from the maintainers (afaik).
+
+i am one of the package maintainers.

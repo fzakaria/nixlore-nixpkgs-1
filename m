@@ -1,28 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyjj: init at 0.3.1
-Date: Tue, 20 Aug 2024 17:36:25 +0000
-Message-ID: <335980.c2299395576@nixpkgs.nixlore.dev>
-In-Reply-To: <335980@nixpkgs.nixlore.dev>
-References: <335980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.70.0 -> 1.72.0
+Date: Tue, 20 Aug 2024 17:37:27 +0000
+Message-ID: <335973.c2299397253@nixpkgs.nixlore.dev>
+In-Reply-To: <335973@nixpkgs.nixlore.dev>
+References: <335973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335980#issuecomment-2299395576
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335973#issuecomment-2299397253
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### [Reviewed points](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#new-packages)
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set (automatically by `buildRustPackage`)
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
+I was just thinking to add it to the 24.11 release notes, but good point, there aren't any. I guess it could go on the Nix :heart: MacOS thread on the discourse, but yeah idk if there's a better place for them

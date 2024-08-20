@@ -1,17 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2024.06.26 -> 2024.08.01
-Date: Tue, 20 Aug 2024 11:46:49 +0000
-Message-ID: <336043.r2247767808@nixpkgs.nixlore.dev>
-In-Reply-To: <336043@nixpkgs.nixlore.dev>
-References: <336043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chicago95: init at 3.0.1
+Date: Tue, 20 Aug 2024 11:48:11 +0000
+Message-ID: <335968.rc1723176381@nixpkgs.nixlore.dev>
+In-Reply-To: <335968@nixpkgs.nixlore.dev>
+References: <335968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336043#pullrequestreview-2247767808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335968#discussion_r1723176381
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/themes/chicago95/default.nix b/pkgs/data/themes/chicago95/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +  gtk3,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "chicago95";
+> +  version = "v3.0.1";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+  version = "3.0.1";
+```
+`version` must start with a digit

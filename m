@@ -1,15 +1,22 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] New package ankama-launcher
-Date: Tue, 20 Aug 2024 10:01:52 +0000
-Message-ID: <336028.r2247540338@nixpkgs.nixlore.dev>
-In-Reply-To: <336028@nixpkgs.nixlore.dev>
-References: <336028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.7.4 -> 0.8.0
+Date: Tue, 20 Aug 2024 10:03:58 +0000
+Message-ID: <335960.rc1723051400@nixpkgs.nixlore.dev>
+In-Reply-To: <335960.rc1722729875@nixpkgs.nixlore.dev>
+References: <335960@nixpkgs.nixlore.dev> <335960.rc1722729875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336028#pullrequestreview-2247540338
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335960#discussion_r1723051400
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
+> @@ -77,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      homepage = "https://github.com/labwc/labwc";
+>      description = "Wayland stacking compositor, inspired by Openbox";
+> -    changelog = "https://github.com/labwc/labwc/blob/${finalAttrs.src.rev}/NEWS.md";
+
+Parametric changelogs are discouraged because the link is fragile.

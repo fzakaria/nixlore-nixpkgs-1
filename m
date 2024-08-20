@@ -1,49 +1,45 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] evolution-data-server-gtk4: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:42:17 +0000
-Message-ID: <336172.patch.9cc344f95809@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] find-billy: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:42:18 +0000
+Message-ID: <336172.patch.fa7a105dee90@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/9cc344f95809c02308a2acb9be4dcff61a80bc6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/fa7a105dee900bfa0414ca426b289fa95da3e16a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ev/evolution-data-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fi/find-billy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
-index fce52129f0ac..228e20ae0eab 100644
---- a/pkgs/by-name/ev/evolution-data-server/package.nix
-+++ b/pkgs/by-name/ev/evolution-data-server/package.nix
+diff --git a/pkgs/by-name/fi/find-billy/package.nix b/pkgs/by-name/fi/find-billy/package.nix
+index aae851fbacd5..6ff964c684e9 100644
+--- a/pkgs/by-name/fi/find-billy/package.nix
++++ b/pkgs/by-name/fi/find-billy/package.nix
+@@ -43,10 +43,10 @@ stdenv.mkDerivation rec {
+     ln -s ${godot3-export-templates}/share/godot/templates $HOME/.local/share/godot
+ 
+     mkdir -p $out/share/find-billy
+-    godot3-headless --export-pack 'Linux/X11' $out/share/${pname}/${pname}.pck
+-    makeWrapper ${godot3}/bin/godot3 $out/bin/${pname} \
++    godot3-headless --export-pack 'Linux/X11' $out/share/find-billy/find-billy.pck
++    makeWrapper ${godot3}/bin/godot3 $out/bin/find-billy \
+       --add-flags "--main-pack" \
+-      --add-flags "$out/share/${pname}/${pname}.pck"
++      --add-flags "$out/share/find-billy/find-billy.pck"
+ 
+     runHook postBuild
+   '';
 @@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
+     runHook preInstall
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/evolution-data-server-${version}.tar.xz";
-     hash = "sha256-GzaoOdscjYmAZuGb54uZWTCgovKohvFJ5PZOF1XwZPc=";
-   };
+     just build-icons
+-    install -D ${pname}.desktop -t $out/share/applications
++    install -D find-billy.desktop -t $out/share/applications
  
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
- 
-   prePatch = ''
-     substitute ${./hardcode-gsettings.patch} hardcode-gsettings.patch \
--      --subst-var-by EDS ${glib.makeSchemaPath "$out" "${pname}-${version}"} \
-+      --subst-var-by EDS ${glib.makeSchemaPath "$out" "evolution-data-server-${version}"} \
-       --subst-var-by GDS ${glib.getSchemaPath gsettings-desktop-schemas}
-     patches="$patches $PWD/hardcode-gsettings.patch"
+     runHook postInstall
    '';
-@@ -149,7 +149,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = lib.optionalString stdenv.isDarwin ''
--    ln -s $out/lib/${pname}/*.dylib $out/lib/
-+    ln -s $out/lib/evolution-data-server/*.dylib $out/lib/
-   '';
- 
-   passthru = {

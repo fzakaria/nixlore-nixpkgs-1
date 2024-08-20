@@ -1,43 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] gitui: 0.26.2 -> 0.26.3
-Date: Tue, 20 Aug 2024 03:59:16 +0000
-Message-ID: <335981.patch.88c0c3ddc95b@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] linux_testing: 6.10-rc7 -> 6.11-rc1
+Date: Tue, 20 Aug 2024 03:59:17 +0000
+Message-ID: <335981.patch.8ba21cd808b6@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/88c0c3ddc95bb34cda529bdb3ed8a67e699d0049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/8ba21cd808b64d4bdc78669dc4004db86b1fe0df
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e685d1d043eea8601881350ece7f64c0d65bd99f)
+(cherry picked from commit e6f1fbbf3351e6a35672e20b1c2080b2d712c5ad)
 ---
- pkgs/by-name/gi/gitui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitui/package.nix b/pkgs/by-name/gi/gitui/package.nix
-index de1eb48edaac..a93cad786827 100644
---- a/pkgs/by-name/gi/gitui/package.nix
-+++ b/pkgs/by-name/gi/gitui/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitui";
--  version = "0.26.2";
-+  version = "0.26.3";
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-     repo = "gitui";
-     rev = "v${version}";
--    hash = "sha256-eXkbvBdymwOUPLimv2zaJr9zqc+5LGK3hghZ2aUVWA0=";
-+    hash = "sha256-j3y+KjC+o9p2omf4bN8+XevwU7WqiaQ0sfPqHySD2ik=";
-   };
- 
--  cargoHash = "sha256-Cb3/4l7fECVfmvPIw3n1QT8CoC+Kuohtfk+huKv9Yrg=";
-+  cargoHash = "sha256-vVEo0kSghOQsH3T6ZTAzN7gIUku0n7rDbKwNmOM9GZc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 4ff1bd6a23db..e7150612fbe1 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.10-rc7",
+-        "hash": "sha256:0i29ga9lzqd4zcsbr4bbb122i8nyfhcalihnq3bgsg04dwb36s19"
++        "version": "6.11-rc1",
++        "hash": "sha256:0c9an2xlils8lk9yx883jb3li6ylj4k1jpbqp5k0z71xifa5fxb1"
+     },
+     "6.1": {
+         "version": "6.1.103",

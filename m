@@ -1,15 +1,25 @@
-From: "edmundmiller" <edmundmiller@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Zen browser
-Date: Tue, 20 Aug 2024 14:14:07 +0000
-Message-ID: <335984.c2298969986@nixpkgs.nixlore.dev>
-In-Reply-To: <335984@nixpkgs.nixlore.dev>
-References: <335984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.24.0 -> 1.25.0
+Date: Tue, 20 Aug 2024 14:17:03 +0000
+Message-ID: <336011.r2248150375@nixpkgs.nixlore.dev>
+In-Reply-To: <336011@nixpkgs.nixlore.dev>
+References: <336011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335984#issuecomment-2298969986
-X-GitHub-Login: edmundmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336011#pullrequestreview-2248150375
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a duplicate? https://github.com/NixOS/nixpkgs/issues/327982
+Approved.
+
+Result of `nixpkgs-review pr 336011` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bruno
+
+Built & tested.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

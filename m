@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-cpp: 3.0.1-unstable-2024-03-14 -> 3.0.2-unstable-2024-08-16
-Date: Tue, 20 Aug 2024 09:04:51 +0000
-Message-ID: <335917.closed.1724144691@nixpkgs.nixlore.dev>
-In-Reply-To: <335917@nixpkgs.nixlore.dev>
-References: <335917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: 2.6.4.3 -> 2.7.0 (WIP)
+Date: Tue, 20 Aug 2024 09:05:05 +0000
+Message-ID: <335824.c2298354038@nixpkgs.nixlore.dev>
+In-Reply-To: <335824@nixpkgs.nixlore.dev>
+References: <335824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335917
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335824#issuecomment-2298354038
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+1lab is handled by https://github.com/NixOS/nixpkgs/pull/336027, so AFAICT all that is left here is the changes to `pkgs/development/libraries/agda/agda-prelude/default.nix` and `pkgs/development/libraries/agda/standard-library/default.nix`.

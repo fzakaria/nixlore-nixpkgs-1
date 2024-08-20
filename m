@@ -1,21 +1,53 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: remove deprecated option "extraConfig"
-Date: Tue, 20 Aug 2024 20:51:07 +0000
-Message-ID: <335957.r2249072953@nixpkgs.nixlore.dev>
-In-Reply-To: <335957@nixpkgs.nixlore.dev>
-References: <335957@nixpkgs.nixlore.dev>
+Subject: Re: stumpwm broken since SBCL 2.4.6 -> 2.4.7
+Date: Tue, 20 Aug 2024 21:45:03 +0000
+Message-ID: <336025.c2299817775@nixpkgs.nixlore.dev>
+In-Reply-To: <336025@nixpkgs.nixlore.dev>
+References: <336025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335957#pullrequestreview-2249072953
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336025#issuecomment-2299817775
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We could pin it to 2.4.6 while waiting for upstream fix - What do you think @hraban ?
 
-Makes sense to me, I had a quick look at discourse in case anyone had popped up saying some odd configuration can't be represented, wrt deprecation. Also I can't think of any, given it's just command line flags, and we have a way of repeating command line flags (i.e. lists).
+Patch:
 
-I can't merge, and honestly I'm sadly not very active in the NixOS community/development to give good code review, but LGTM.
-
-Reviewed-by: KoviRobi <KoviRobi@users.noreply.github.com>
+```
+diff --git a/nixos/modules/services/x11/window-managers/stumpwm.nix b/nixos/modules/services/x11/window-managers/stumpwm.nix
+index fa6844e672f5..8f55fa75f876 100644
+--- a/nixos/modules/services/x11/window-managers/stumpwm.nix
++++ b/nixos/modules/services/x11/window-managers/stumpwm.nix
+@@ -15,10 +15,10 @@ in
+     services.xserver.windowManager.session = singleton {
+       name = "stumpwm";
+       start = ''
+-        ${pkgs.sbclPackages.stumpwm}/bin/stumpwm &
++        ${pkgs.sbcl_2_4_6.pkgs.stumpwm}/bin/stumpwm &
+         waitPID=$!
+       '';
+     };
+-    environment.systemPackages = [ pkgs.sbclPackages.stumpwm ];
++    environment.systemPackages = [ pkgs.sbcl_2_4_6.pkgs.stumpwm ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6d1116db509..d7585af34488 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33642,9 +33642,9 @@ with pkgs;
+ 
+   stumpish = callPackage ../applications/window-managers/stumpish { };
+ 
+-  stumpwm = sbclPackages.stumpwm;
++  stumpwm = sbcl_2_4_6.pkgs.stumpwm;
+ 
+-  stumpwm-unwrapped = sbclPackages.stumpwm-unwrapped;
++  stumpwm-unwrapped = sbcl_2_4_6.pkgs.stumpwm-unwrapped;
+ 
+   sublime = callPackage ../applications/editors/sublime/2 { };
+ 
+```

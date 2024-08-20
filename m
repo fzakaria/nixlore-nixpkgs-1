@@ -1,47 +1,440 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Windowmaker: rework
-Date: Tue, 20 Aug 2024 01:10:48 +0000
-Message-ID: <335961@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] windowmaker: "remove" dockapps
+Date: Tue, 20 Aug 2024 01:10:49 +0000
+Message-ID: <335961.patch.cf9a5c54d61c@nixpkgs.nixlore.dev>
+In-Reply-To: <335961@nixpkgs.nixlore.dev>
+References: <335961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335961/commits/cf9a5c54d61cbd14198c48354a431a7a0e8a6410
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In the next commits I will add them again in a new, cleaner framework.
 ---
+ .../wi/windowmaker/dockapps/AlsaMixer-app.nix | 47 -----------------
+ .../wi/windowmaker/dockapps/cputnik.nix       | 46 ----------------
+ .../wi/windowmaker/dockapps/default.nix       | 29 -----------
+ .../wi/windowmaker/dockapps/libdockapp.nix    | 36 -------------
+ .../wi/windowmaker/dockapps/wmCalClock.nix    | 44 ----------------
+ .../wi/windowmaker/dockapps/wmcube.nix        | 48 -----------------
+ .../wi/windowmaker/dockapps/wmsm-app.nix      | 52 -------------------
+ .../wi/windowmaker/dockapps/wmsystemtray.nix  | 40 --------------
+ pkgs/by-name/wi/windowmaker/package.nix       |  4 --
+ 9 files changed, 346 deletions(-)
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/default.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
+ delete mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335961
-base-commit: 9958dd2df86bd42d9c8de9bbf70901b42e27b750
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app.nix b/pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app.nix
+deleted file mode 100644
+index a6b78b70b244..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/AlsaMixer-app.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib
+-, stdenv
+-, alsa-lib
+-, dockapps-sources
+-, libX11
+-, libXext
+-, libXpm
+-, pkg-config
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "AlsaMixer.app";
+-
+-  inherit (dockapps-sources) version src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/AlsaMixer.app";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    libX11
+-    libXpm
+-    libXext
+-  ];
+-
+-  hardeningDisable = [ "fortify" ];
+-
+-  dontConfigure = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -D -t ${placeholder "out"}/bin/ AlsaMixer.app
+-    pushd ${placeholder "out"}/bin
+-    ln -vs AlsaMixer.app AlsaMixer
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Alsa mixer application for Windowmaker";
+-    homepage = "https://www.dockapps.net/alsamixerapp";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix b/pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix
+deleted file mode 100644
+index 0c969bf1c105..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib
+-, stdenv
+-, dockapps-sources
+-, libX11
+-, libXext
+-, libXpm
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "cputnik";
+-
+-  inherit (dockapps-sources) version src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/cputnik/src";
+-
+-  buildInputs = [
+-    libX11
+-    libXpm
+-    libXext
+-  ];
+-
+-  preBuild = ''
+-    makeFlagsArray+=(
+-      INCS="-I${libX11.dev}/include -I${libXext.dev}/include -I${libXpm.dev}/include"
+-      LIBS="-L${libX11}/lib -L${libXext}/lib -L${libXpm}/lib -lX11 -lXpm -lXext"
+-    )
+-  '';
+-
+-  hardeningDisable = [ "format" ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 -t $out/bin/ cputnik
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Calendar clock with antialiased text";
+-    homepage = "https://www.dockapps.net/wmcalclock";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/default.nix b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
+deleted file mode 100644
+index d927fd951fdf..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib, pkgs }:
+-
+-lib.makeScope pkgs.newScope (self: {
+-
+-  dockapps-sources = {
+-    pname = "dockapps-sources";
+-    version = "2023-10-11"; # Shall correspond to src.rev
+-
+-    src = pkgs.fetchFromRepoOrCz {
+-      repo = "dockapps";
+-      rev = "1bbb32008ecb58acaec9ea70e00b4ea1735408fc";
+-      hash = "sha256-BLUDe/cIIuh9mCtafbcBSDatUXSRD83FeyYhcbem5FU=";
+-    };
+-  };
+-
+-  AlsaMixer-app = self.callPackage ./AlsaMixer-app.nix { };
+-
+-  cputnik = self.callPackage ./cputnik.nix { };
+-
+-  libdockapp = self.callPackage ./libdockapp.nix { };
+-
+-  wmCalClock = self.callPackage ./wmCalClock.nix { };
+-
+-  wmcube = self.callPackage ./wmcube.nix { };
+-
+-  wmsm-app = self.callPackage ./wmsm-app.nix { };
+-
+-  wmsystemtray = self.callPackage ./wmsystemtray.nix { };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix b/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix
+deleted file mode 100644
+index 73c1571ff958..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, stdenv
+-, autoreconfHook
+-, dockapps-sources
+-, fontutil
+-, libX11
+-, libXext
+-, libXpm
+-, mkfontdir
+-, pkg-config
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libdockapp";
+-
+-  inherit (dockapps-sources) version src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/libdockapp";
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-
+-  buildInputs = [ libX11 libXext libXpm fontutil mkfontdir ];
+-
+-  # There is a bug on --with-font
+-  configureFlags = [
+-    "--with-examples=no"
+-    "--with-font=no"
+-  ];
+-
+-  meta = {
+-    description = "Library providing a framework for dockapps";
+-    homepage = "https://www.dockapps.net/libdockapp";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix
+deleted file mode 100644
+index fd46af14acc7..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib
+-, stdenv
+-, dockapps-sources
+-, libX11
+-, libXext
+-, libXpm
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "wmCalClock";
+-
+-  inherit (dockapps-sources) version src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/wmCalClock";
+-
+-  buildInputs = [
+-    libX11
+-    libXpm
+-    libXext
+-  ];
+-
+-  preBuild = ''
+-    makeFlagsArray+=(
+-      CC="cc"
+-      INCDIR="-I${libX11.dev}/include -I${libXext.dev}/include -I${libXpm.dev}/include"
+-      LIBDIR="-I${libX11}/lib -I${libXext}/lib -I${libXpm}/lib"
+-    )
+-  '';
+-
+-  preInstall = ''
+-    install -d ${placeholder "out"}/bin
+-    install -d ${placeholder "out"}/man/man1
+-  '';
+-
+-  installFlags = [ "DESTDIR=${placeholder "out"}" ];
+-
+-  meta = {
+-    description = "Calendar clock with antialiased text";
+-    homepage = "https://www.dockapps.net/wmcalclock";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
+deleted file mode 100644
+index 5aaa00e23e34..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib
+-, stdenv
+-, dockapps-sources
+-, libX11
+-, libXpm
+-, libXext
+-, libdockapp
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "wmcube";
+-
+-  inherit (dockapps-sources) version src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/wmcube/wmcube";
+-
+-  buildInputs = [
+-    libX11
+-    libXext
+-    libXpm
+-    libdockapp
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
+-
+-  preBuild = ''
+-    makeFlagsArray=(
+-      CC="${stdenv.cc.targetPrefix}cc"
+-      PREFIX="${placeholder "out"}"
+-      VERSION="${finalAttrs.version}"
+-      LIBDIR="-L${lib.getLib libX11}/lib -L${lib.getLib libXext}/lib \
+--L${lib.getLib libXpm}/lib -L${lib.getLib libdockapp}/lib"
+-      INCDIR="-I${lib.getDev libX11}/lib -I${lib.getDev libXext}/lib \
+--I${lib.getDev libXpm}/lib -I${lib.getDev libdockapp}/lib"
+-      LIBS="-lm -lXpm -lXext -lX11 -ldockapp"
+-    )
+-  '';
+-
+-  preInstall = ''
+-    mkdir -pv $out/{bin,doc/wmcube-${finalAttrs.version},share/wmcube,man/man1}
+-  '';
+-
+-  meta = {
+-    description = "System monitor for Windowmaker";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
+deleted file mode 100644
+index 36b555a81dd4..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib
+-, stdenv
+-, dockapps-sources
+-, libX11
+-, libXpm
+-, libXext
+-, libdockapp
+-}:
+-
+-stdenv.mkDerivation  (finalAttrs: {
+-  pname = "wmsm.app";
+-
+-  inherit (dockapps-sources) version src;
+-
+-  sourceRoot = "${finalAttrs.src.name}/wmsm.app/wmsm";
+-
+-  buildInputs = [
+-    libX11
+-    libXext
+-    libXpm
+-    libdockapp
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
+-
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace "PREFIX	= /usr/X11R6/bin" "" \
+-      --replace "/usr/bin/install" "install"
+-  '';
+-
+-  makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -d ${placeholder "out"}/bin
+-    runHook postInstall
+-  '';
+-
+-  installFlags = [
+-    "PREFIX=${placeholder "out"}/bin"
+-  ];
+-
+-  meta = {
+-    description = "System monitor for Windowmaker";
+-    homepage = "https://www.dockapps.net/wmsmapp";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
+deleted file mode 100644
+index 440c35ce6449..000000000000
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, libX11
+-, libXext
+-, libXfixes
+-, libXmu
+-, libXpm
+-, pkg-config
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "wmsystemtray";
+-  version = "1.4";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/wmsystemtray/wmsystemtray/wmsystemtray-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-jt70NpHp//BxAA4pFmx8GtQgwJVukGgVEGHogcisl+k=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    libX11
+-    libXext
+-    libXfixes
+-    libXmu
+-    libXpm
+-  ];
+-
+-  meta = {
+-    description = "System tray for Windowmaker";
+-    homepage = "http://wmsystemtray.sourceforge.net";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/wi/windowmaker/package.nix b/pkgs/by-name/wi/windowmaker/package.nix
+index 6c39eadeb05b..05984f472185 100644
+--- a/pkgs/by-name/wi/windowmaker/package.nix
++++ b/pkgs/by-name/wi/windowmaker/package.nix
+@@ -63,10 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-x"
+   ];
+ 
+-  passthru = {
+-    dockapps = callPackage ./dockapps { };
+-  };
+-
+   meta = {
+     homepage = "http://windowmaker.org/";
+     description = "NeXTSTEP-like window manager";

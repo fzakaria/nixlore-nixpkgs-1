@@ -1,23 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailsy: init at 5.0.0
-Date: Tue, 20 Aug 2024 08:05:02 +0000
-Message-ID: <332859.r2247262840@nixpkgs.nixlore.dev>
-In-Reply-To: <332859@nixpkgs.nixlore.dev>
-References: <332859@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Tue, 20 Aug 2024 09:15:33 +0000
+Message-ID: <332957.c2298375579@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332859#pullrequestreview-2247262840
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2298375579
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jjpe responding here to https://github.com/rust-lang/rust/issues/127343#issuecomment-2295313993, because it would be OT in the Rust thread.
 
-This looks good to me.
-
-@404Wolf Just don't forget to remove the commit to add yourself as a maintainer from your [other PR](https://github.com/NixOS/nixpkgs/pull/334700) if this one gets merged first (and vice versa), else you'd be adding yourself twice (if a merge conflict doesn't happen).
-
-That said, welcome to nixpkgs :)
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+We do not need upstream maintenance to fix this regression.  It can be fixed with a trivial downstream patch, and that's already happened in lots of cases.  An upstream fix is of course preferable, but we don't need to have any one of these packages broken indefinitely.

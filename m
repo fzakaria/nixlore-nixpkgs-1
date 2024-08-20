@@ -1,15 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] github-runner: 2.317.0 -> 2.319.0
-Date: Tue, 20 Aug 2024 19:46:34 +0000
-Message-ID: <333288.closed.1724183194@nixpkgs.nixlore.dev>
-In-Reply-To: <333288@nixpkgs.nixlore.dev>
-References: <333288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flutter_3.22.x_=E2=86=92_3.24.0?=
+Date: Tue, 20 Aug 2024 22:51:15 +0000
+Message-ID: <333197.c2299892358@nixpkgs.nixlore.dev>
+In-Reply-To: <333197@nixpkgs.nixlore.dev>
+References: <333197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333288
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333197#issuecomment-2299892358
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> how is it looking with updating the flutter version?
+
+I plan on doing that on my next day off work which will be Thursday.

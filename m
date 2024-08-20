@@ -1,64 +1,26 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/varnish: change default stateDir to /run
-Date: Tue, 20 Aug 2024 09:25:08 +0000
-Message-ID: <336032.patch.9e5316a1c58c@nixpkgs.nixlore.dev>
-In-Reply-To: <336032@nixpkgs.nixlore.dev>
-References: <336032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
+Date: Tue, 20 Aug 2024 09:26:19 +0000
+Message-ID: <336018.rc1722995199@nixpkgs.nixlore.dev>
+In-Reply-To: <336018.rc1722989806@nixpkgs.nixlore.dev>
+References: <336018@nixpkgs.nixlore.dev> <336018.rc1722989806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336032/commits/9e5316a1c58cd34dbcf1a51d80137d98aeacd906
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1722995199
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stateDir, or as varnish calls it, the workdir should always be a
-tmpfs. Otherwise, performance issues may occur. See:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17977,8 +17978,9 @@ with pkgs;
+>    electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
+>    electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
+>    electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
+> -  electron = electron_29;
+> -  electron-bin = electron_29-bin;
+> +  electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
+> +  electron = electron_31;
+> +  electron-bin = electron_31-bin;
 
-- https://varnish-cache.org/docs/trunk/reference/varnishd.html#opt-n
-
-- https://github.com/varnishcache/varnish-cache/issues/4121
----
- .../modules/services/web-servers/varnish/default.nix  | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/services/web-servers/varnish/default.nix b/nixos/modules/services/web-servers/varnish/default.nix
-index b8e7532b2e0a..5ba54f5a3865 100644
---- a/nixos/modules/services/web-servers/varnish/default.nix
-+++ b/nixos/modules/services/web-servers/varnish/default.nix
-@@ -34,10 +34,10 @@ in
- 
-       stateDir = mkOption {
-         type = types.path;
--        default = "/var/spool/varnish/${config.networking.hostName}";
--        defaultText = literalExpression ''"/var/spool/varnish/''${config.networking.hostName}"'';
-+        default = "/run/varnish/${config.networking.hostName}";
-+        defaultText = literalExpression ''"/run/varnish/''${config.networking.hostName}"'';
-         description = ''
--          Directory holding all state for Varnish to run.
-+          Directory holding all state for Varnish to run. Note that this should be a tmpfs in order to avoid performance issues and crashes.
-         '';
-       };
- 
-@@ -68,11 +68,11 @@ in
-       description = "Varnish";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--      preStart = ''
-+      preStart = mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
-         mkdir -p ${cfg.stateDir}
-         chown -R varnish:varnish ${cfg.stateDir}
-       '';
--      postStop = ''
-+      postStop = mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
-         rm -rf ${cfg.stateDir}
-       '';
-       serviceConfig = {
-@@ -83,6 +83,7 @@ in
-         RestartSec = "5s";
-         User = "varnish";
-         Group = "varnish";
-+        RuntimeDirectory = mkIf (lib.hasPrefix "/run/" cfg.stateDir) (lib.removePrefix "/run/" cfg.stateDir);
-         AmbientCapabilities = "cap_net_bind_service";
-         NoNewPrivileges = true;
-         LimitNOFILE = 131072;
+I'm doing this because 29 [is EOL today](https://www.electronjs.org/docs/latest/tutorial/electron-timelines). I can revert the change if using an EOL version of electron as the default is fine on stable.

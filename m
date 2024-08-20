@@ -1,23 +1,36 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "damiankorcz" <damiankorcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastrpc: init at 1.0.10
-Date: Sat, 12 Dec 2026 04:52:01 +0000
-Message-ID: <595228.c7644782838@nixpkgs.nixlore.dev>
-In-Reply-To: <595228@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_pcsx2_2.1.17_=E2=86=92_2.1.98?=
+Date: Tue, 20 Aug 2024 00:53:38 +0000
+Message-ID: <335956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7644782838
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335956
+X-GitHub-Login: damiankorcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, fyi this package (I wanted to package it myself but you did this first haha) will require additional patching for local inference stack and successful hardware tests, starting from fixing their udev rules with syntax errors
-https://github.com/dmfrpro/glymur-hardware/commit/3768bbf7b2c7e28cc46ea16fb4944f39d17466d5
+- Package name: pcsx2
+- Latest released version: 2.1.98
 
-Also this is still unresolved: https://github.com/qualcomm/fastrpc/issues/377#issuecomment-6448751906 - I tested on the latest BIOS 314 on my ux3607oa and it seems this firmware bug isn't fixed.
+- Current version on the unstable channel: 2.1.17
+- Current version on the stable/release channel: 1.7.5587
 
-Could you please add me (dmfrpro) as a second maintainer? I would also like to cooperate on upstreaming a lot of staff, I'm currently working on qcom-va-api  driver upstreaming with CDSP support (which fixitFoundry doesn't cover rn) and Hexagon toolchain stack (aiming for llama-cpp-hexagon package built fully from source). Ping me in case you package something related to qualcomm hardware, especially X2 Elite laptops, I will review your PRs
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-FYI: https://github.com/dmfrpro/glymur-hardware - here I maintain a downstream hardware adaptation
-FYI: https://github.com/burk3/glymur-flake - this guy packaged initial heaxgon inference stack but this needs future work as well
+**Notify maintainers**
+@AndersonTorres @hrdinka @GovanifY @matteo-pacini
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335956

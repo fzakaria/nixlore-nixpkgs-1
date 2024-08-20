@@ -1,60 +1,45 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-warp: 2024.4.133 -> 2024.6.497
-Date: Tue, 20 Aug 2024 17:37:24 +0000
-Message-ID: <336116.patch.5cce43be8f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <336116@nixpkgs.nixlore.dev>
-References: <336116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pcbnewtransition: fix Python 3.12 build
+Date: Tue, 20 Aug 2024 17:38:07 +0000
+Message-ID: <336117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336116/commits/5cce43be8f9e280261dc7c7dacb5201a2c6de9e4
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336117
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cloudflare-warp/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Before this change, pcbnewtransition couldn't build. It would fail with this issue already reported (and fixed!) upstream: https://github.com/yaqwsx/pcbnewTransition/issues/6
 
-diff --git a/pkgs/tools/networking/cloudflare-warp/default.nix b/pkgs/tools/networking/cloudflare-warp/default.nix
-index 0f6207a53e75..49dc5786ab0a 100644
---- a/pkgs/tools/networking/cloudflare-warp/default.nix
-+++ b/pkgs/tools/networking/cloudflare-warp/default.nix
-@@ -10,11 +10,13 @@
- , makeDesktopItem
- , makeWrapper
- , nftables
-+, nss
-+, openssl_3_2
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "cloudflare-warp";
--  version = "2024.4.133";
-+  version = "2024.6.497";
- 
-   suffix = {
-     aarch64-linux = "arm64";
-@@ -22,10 +24,10 @@ stdenv.mkDerivation rec {
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   src = fetchurl {
--    url = "https://pkg.cloudflareclient.com/pool/jammy/main/c/cloudflare-warp/cloudflare-warp_${version}-1_${suffix}.deb";
-+    url = "https://pkg.cloudflareclient.com/pool/noble/main/c/cloudflare-warp/cloudflare-warp_${version}-1_${suffix}.deb";
-     hash = {
--      aarch64-linux = "sha256-qua+aL4+yvpTBGCVUS1rzJX1KZ3DeaW9Bce9lYWvWOM=";
--      x86_64-linux = "sha256-xZhyYDMjcv8SLfYwclvWBqPDETbeaxiA6jFCg3Nv5gc=";
-+      aarch64-linux = "sha256-j0D1VcPCJpp0yoK6GjuKKwTVNEqKgr9+6X1AfBbsXAg=";
-+      x86_64-linux = "sha256-y+1TQ/QzzjkorSscB2+QBYR81IowKWcgSoUm1Nz9Gts=";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
-@@ -40,6 +42,8 @@ stdenv.mkDerivation rec {
-     dbus
-     gtk3
-     libpcap
-+    openssl_3_2
-+    nss
-     stdenv.cc.cc.lib
-   ];
- 
+Unfortunately, there hasn't been a release of pcbnewtransition with the fix yet, so I've opted to pull the latest commit from GitHub. I filed an issue upstream asking for a proper pypi release:
+https://github.com/yaqwsx/pcbnewTransition/issues/7.
+
+This is a blocker to get kikit building on Python 3.12: https://github.com/NixOS/nixpkgs/issues/325220
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336117
+base-commit: 08d4eb0924a7bcb352c717cd310075d906924c4d

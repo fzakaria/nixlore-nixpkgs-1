@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/85] texi2mdoc: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 23:30:04 +0000
-Message-ID: <336195.patch.2c1a46a1bf44@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/85] tmpwatch: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 23:30:05 +0000
+Message-ID: <336195.patch.bbde239d25b5@nixpkgs.nixlore.dev>
 In-Reply-To: <336195@nixpkgs.nixlore.dev>
 References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/2c1a46a1bf44a2610efdb1cf4f3bd351e8412cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/bbde239d25b5a954362e61c6d9302836f519b30a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/texi2mdoc/default.nix | 2 +-
+ pkgs/tools/misc/tmpwatch/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/texi2mdoc/default.nix b/pkgs/tools/misc/texi2mdoc/default.nix
-index 94219a004250..ed9617b0f343 100644
---- a/pkgs/tools/misc/texi2mdoc/default.nix
-+++ b/pkgs/tools/misc/texi2mdoc/default.nix
+diff --git a/pkgs/tools/misc/tmpwatch/default.nix b/pkgs/tools/misc/tmpwatch/default.nix
+index 1c545b280dd1..b5b3510dacf6 100644
+--- a/pkgs/tools/misc/tmpwatch/default.nix
++++ b/pkgs/tools/misc/tmpwatch/default.nix
 @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "0.1.2";
+   version = "2.11";
  
    src = fetchurl {
--    url = "http://mdocml.bsd.lv/texi2mdoc/snapshots/${pname}-${version}.tgz";
-+    url = "http://mdocml.bsd.lv/texi2mdoc/snapshots/texi2mdoc-${version}.tgz";
-     sha256 = "1zjb61ymwfkw6z5g0aqmsn6qpw895zdxv7fv3059gj3wqa3zsibs";
+-    url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.bz2";
++    url = "https://releases.pagure.org/tmpwatch/tmpwatch-${version}.tar.bz2";
+     sha256 = "1m5859ngwx61l1i4s6fja2avf1hyv6w170by273w8nsin89825lk";
    };
  

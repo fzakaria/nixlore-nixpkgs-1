@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: Use FreeBSD headers during noLibc build
-Date: Tue, 20 Aug 2024 02:51:56 +0000
-Message-ID: <335703.c2297864152@nixpkgs.nixlore.dev>
-In-Reply-To: <335703@nixpkgs.nixlore.dev>
-References: <335703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] powerpipe: 0.4.1 -> 0.4.2
+Date: Tue, 20 Aug 2024 02:56:40 +0000
+Message-ID: <335927.merged.1724122600@nixpkgs.nixlore.dev>
+In-Reply-To: <335927@nixpkgs.nixlore.dev>
+References: <335927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335703#issuecomment-2297864152
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335927
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds if I try building a cross on x86_64-linux, aarch64-linux causes #335730.
+Merged into release-24.05 as 311b3ee3078b6a7cdbbbf5c249d1722bc431af1a.

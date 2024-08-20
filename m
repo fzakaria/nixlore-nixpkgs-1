@@ -1,26 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Harbiinger" <Harbiinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
-Date: Tue, 20 Aug 2024 09:22:52 +0000
-Message-ID: <336018.rc1722989806@nixpkgs.nixlore.dev>
-In-Reply-To: <336018.patch.7347b30e1947@nixpkgs.nixlore.dev>
-References: <336018@nixpkgs.nixlore.dev> <336018.patch.7347b30e1947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] New package ankama-launcher
+Date: Tue, 20 Aug 2024 09:23:53 +0000
+Message-ID: <336028.c2298392393@nixpkgs.nixlore.dev>
+In-Reply-To: <336028@nixpkgs.nixlore.dev>
+References: <336028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1722989806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336028#issuecomment-2298392393
+X-GitHub-Login: Harbiinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17977,8 +17978,9 @@ with pkgs;
->    electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
->    electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
->    electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
-> -  electron = electron_29;
-> -  electron-bin = electron_29-bin;
-> +  electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
-> +  electron = electron_31;
-> +  electron-bin = electron_31-bin;
-
-Not a fan of this when backporting to stable. This will probably cause some regressions.
+```nixfmt pkgs/by-name/an/ankama-launcher/package.nix``` doesn't give me any ouput when I run it in a nix-shell.
+I don't know why it fails.

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] albert: 0.25.0 -> 0.26.0
-Date: Tue, 20 Aug 2024 07:23:18 +0000
-Message-ID: <336012.patch.708ee78a76fb@nixpkgs.nixlore.dev>
-In-Reply-To: <336012@nixpkgs.nixlore.dev>
-References: <336012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygitguardian: 1.15.2 -> 1.16.0
+Date: Tue, 20 Aug 2024 07:23:42 +0000
+Message-ID: <336008.c2298152189@nixpkgs.nixlore.dev>
+In-Reply-To: <336008@nixpkgs.nixlore.dev>
+References: <336008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336012/commits/708ee78a76fb2cae140b4f4565521050a7ae1d24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336008#issuecomment-2298152189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/albert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 336008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index ba33c8baa85b..6baa2bac220d 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "albert";
--  version = "0.25.0";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "albertlauncher";
-     repo = "albert";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-eowsQhaS9RGfsw157HahENuWUWtwkwyPNSFw135MW0c=";
-+    hash = "sha256-OdRx8fev0weXgSMEUhSm7aESN2W3BVnJpgtrlEUo+L0=";
-     fetchSubmodules = true;
-   };
- 
+  2 packages marked as broken and skipped:
+
+- ggshield
+- ggshield.dist
+
+  4 packages built:
+
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist
+- python312Packages.pygitguardian
+- python312Packages.pygitguardian.dist

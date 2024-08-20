@@ -1,49 +1,33 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nil: 2023-08-09 -> 2024-08-06
-Date: Tue, 20 Aug 2024 16:50:20 +0000
-Message-ID: <336108.patch.523a7ff741c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixVersions.nix_2_24: 2.24.2 -> 2.24.3
+Date: Tue, 20 Aug 2024 16:50:21 +0000
+Message-ID: <336108.patch.95cbb2f7fc11@nixpkgs.nixlore.dev>
 In-Reply-To: <336108@nixpkgs.nixlore.dev>
 References: <336108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336108/commits/523a7ff741c61f93f98dbb3282bd6d1120e73883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336108/commits/95cbb2f7fc1161e483a4817374096d636fb65ff4
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/oxalica/nil/compare/2023-08-09...2024-08-06
-
-Changelog: https://github.com/oxalica/nil/releases/tag/2024-08-06
 ---
- pkgs/development/tools/language-servers/nil/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/nil/default.nix b/pkgs/development/tools/language-servers/nil/default.nix
-index e62f445aa5ba..71ee69ac6199 100644
---- a/pkgs/development/tools/language-servers/nil/default.nix
-+++ b/pkgs/development/tools/language-servers/nil/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nil";
--  version = "2023-08-09";
-+  version = "2024-08-06";
- 
-   src = fetchFromGitHub {
-     owner = "oxalica";
-     repo = pname;
-     rev = version;
--    hash = "sha256-fZ8KfBMcIFO/R7xaWtB85SFeuUjb9SCH8fxYBnY8068=";
-+    hash = "sha256-DqsN/VkYVr4M0PVRQKXPPOTaind5miYZURIYqM4MxYM=";
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 4090f5e3d969..25fd9a15d246 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -185,8 +185,8 @@ in lib.makeExtensible (self: ({
    };
  
--  cargoHash = "sha256-lyKPmzuZB9rCBI9JxhxlyDtNHLia8FXGnSgV+D/dwgo=";
-+  cargoHash = "sha256-E4wmVunaX5SeBlXaLEpzMZ+IY0YVeJ1NORPo9msHr6M=";
- 
-   nativeBuildInputs = [
--    (lib.getBin nixVersions.nix_2_23)
-+    (lib.getBin nixVersions.latest)
-   ];
- 
-   env.CFG_RELEASE = version;
+   nix_2_24 = (common {
+-    version = "2.24.2";
+-    hash = "sha256-ne4/57E2hOeBIc4yIJkm5JDIPtAaRvkDPkKj7pJ5fhg=";
++    version = "2.24.3";
++    hash = "sha256-aBuGXm0UwDekCYLl7xDyw+BAJOg7728i57TbSXzPacc=";
+     self_attribute_name = "nix_2_24";
+   }).override (lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
+     # Fix the following error with the default x86_64-darwin SDK:

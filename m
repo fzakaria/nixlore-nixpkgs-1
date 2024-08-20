@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
-Date: Tue, 20 Aug 2024 11:54:45 +0000
-Message-ID: <335545.rc1723184356@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 11:54:59 +0000
+Message-ID: <335545.rc1723184733@nixpkgs.nixlore.dev>
 In-Reply-To: <335545.patch.d1d8d02beace@nixpkgs.nixlore.dev>
 References: <335545@nixpkgs.nixlore.dev> <335545.patch.d1d8d02beace@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#discussion_r1723184356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#discussion_r1723184733
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
 > @@ -0,0 +1,218 @@
 > [...]
-> +      rapidfuzz
-> +      regex
-> +      requests
-> +      requirements-parser
-> +      rich
-> +      rpyc
-> +      serpent
-> +      setproctitle
+> +      urllib3
+> +      usb-monitor
+> +      webencodings
+> +      websocket-client
+> +    ]);
+> +
+> +  meta = with lib; {
+> +    description = "An elegant Linux app for the Elgato Stream Deck with support for plugins";
 
-We surely don't need setproctitle twice
+```suggestion
+    description = "Elegant Linux app for the Elgato Stream Deck with support for plugins";
+```

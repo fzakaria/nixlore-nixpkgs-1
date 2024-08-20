@@ -1,17 +1,17 @@
-From: "dpausp" <dpausp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matomo_5: 5.0.2 -> 5.1.1
-Date: Tue, 20 Aug 2024 12:24:12 +0000
-Message-ID: <331030.r2247846208@nixpkgs.nixlore.dev>
-In-Reply-To: <331030@nixpkgs.nixlore.dev>
-References: <331030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: drop outdated aliases
+Date: Tue, 20 Aug 2024 13:11:18 +0000
+Message-ID: <331017.c2298827155@nixpkgs.nixlore.dev>
+In-Reply-To: <331017@nixpkgs.nixlore.dev>
+References: <331017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331030#pullrequestreview-2247846208
-X-GitHub-Login: dpausp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331017#issuecomment-2298827155
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: dpausp <dpausp@users.noreply.github.com>
+https://discourse.nixos.org/t/enabling-nixpkgs-config-cudasupport-leads-to-oom-during-rebuild/50624/4

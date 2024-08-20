@@ -1,24 +1,21 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lz.n: 1.4.4 -> 2.0.0
-Date: Tue, 20 Aug 2024 20:13:03 +0000
-Message-ID: <336147.c2299683897@nixpkgs.nixlore.dev>
-In-Reply-To: <336147@nixpkgs.nixlore.dev>
-References: <336147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "auth0-cli: 1.4.0 -> 1.5.0"
+Date: Tue, 20 Aug 2024 20:13:20 +0000
+Message-ID: <336150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336147#issuecomment-2299683897
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336147` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#334453
 
-  6 packages built:
+See https://github.com/NixOS/nixpkgs/pull/334453#issuecomment-2299410418
 
-- lua51Packages.lz-n
-- lua52Packages.lz-n
-- lua53Packages.lz-n
-- lua54Packages.lz-n
-- luajitPackages.lz-n
-- vimPlugins.lz-n
+Closes https://github.com/NixOS/nixpkgs/issues/336122
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336150
+base-commit: dc7379e04f7fa74da6a19364994467e94db61381

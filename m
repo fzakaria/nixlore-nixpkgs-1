@@ -1,15 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/pleroma: fix timeout
-Date: Tue, 20 Aug 2024 21:22:27 +0000
-Message-ID: <334688.c2299789199@nixpkgs.nixlore.dev>
-In-Reply-To: <334688@nixpkgs.nixlore.dev>
-References: <334688@nixpkgs.nixlore.dev>
+Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
+Date: Tue, 20 Aug 2024 22:45:09 +0000
+Message-ID: <335016.c2299885137@nixpkgs.nixlore.dev>
+In-Reply-To: <335016@nixpkgs.nixlore.dev>
+References: <335016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334688#issuecomment-2299789199
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2299885137
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pleroma
+Fixed by #335593

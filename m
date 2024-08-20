@@ -1,27 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
-Date: Tue, 20 Aug 2024 17:03:31 +0000
-Message-ID: <335593.rc1723662361@nixpkgs.nixlore.dev>
-In-Reply-To: <335593.rc1721089846@nixpkgs.nixlore.dev>
-References: <335593@nixpkgs.nixlore.dev> <335593.rc1721089846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 3.0.0 -> 3.1.0
+Date: Tue, 20 Aug 2024 19:10:28 +0000
+Message-ID: <335725.r2248872188@nixpkgs.nixlore.dev>
+In-Reply-To: <335725@nixpkgs.nixlore.dev>
+References: <335725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#discussion_r1723662361
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335725#pullrequestreview-2248872188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1121,7 +1121,13 @@ substituteAllInPlace() {
-> [...]
->  dumpVars() {
->      if [ "${noDumpEnvVars:-0}" != 1 ]; then
-> -        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
-> +        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
-> +        # so first we create the file and then write to it
-> +        # See https://github.com/NixOS/nixpkgs/issues/335016
-> +        {
-> +            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" && \
+Approved.
 
-Done, thanks.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

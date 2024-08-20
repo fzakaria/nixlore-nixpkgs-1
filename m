@@ -1,15 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to update suwayomi-server by setting package field
-Date: Tue, 20 Aug 2024 13:27:14 +0000
-Message-ID: <335933.c2298862388@nixpkgs.nixlore.dev>
-In-Reply-To: <335933@nixpkgs.nixlore.dev>
-References: <335933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uwsm: init
+Date: Tue, 20 Aug 2024 13:37:48 +0000
+Message-ID: <335625.c2298885767@nixpkgs.nixlore.dev>
+In-Reply-To: <335625@nixpkgs.nixlore.dev>
+References: <335625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335933#issuecomment-2298862388
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335625#issuecomment-2298885767
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what more information you need but, this repo has my entire nix config as it is currently https://codeberg.org/Zettexe/nixos-desktop-config
+Tested like https://github.com/JohnRTitor/nix-conf/commit/c51d90fb1d5a3a37c73aef5024015b35166aa596
+
+In `flake.nix`:
+```
+inputs.uwsm-test-nixpkgs.url = "github:NixOS/nixpkgs/refs/pull/335625/merge";
+```
+
+In `configuration.nix`:
+```nix
+  imports = [
+    "${inputs.uwsm-test-nixpkgs}/nixos/modules/programs/wayland/uwsm.nix"
+  ];
+```
+
+Display Manager (in my case GDM) should show an option Hyprland (UWSM) if configured properly.

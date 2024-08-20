@@ -1,15 +1,15 @@
-From: "abueide" <abueide@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nyxt bundled dependencies
-Date: Sun, 18 Aug 2024 01:44:31 +0000
-Message-ID: <321845.c2295057144@nixpkgs.nixlore.dev>
-In-Reply-To: <321845@nixpkgs.nixlore.dev>
-References: <321845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: accept fixed-point function argument
+Date: Tue, 20 Aug 2024 14:23:00 +0000
+Message-ID: <321791.c2298990596@nixpkgs.nixlore.dev>
+In-Reply-To: <321791@nixpkgs.nixlore.dev>
+References: <321791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845#issuecomment-2295057144
-X-GitHub-Login: abueide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321791#issuecomment-2298990596
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this able to be merged?
+@ehmry mind if I force-push this to fix the merge conflict?

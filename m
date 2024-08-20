@@ -1,27 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
-Date: Tue, 20 Aug 2024 19:35:15 +0000
-Message-ID: <336137.rc1723884847@nixpkgs.nixlore.dev>
-In-Reply-To: <336137.r2248937670@nixpkgs.nixlore.dev>
-References: <336137@nixpkgs.nixlore.dev> <336137.r2248937670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-network: init at 0.33.0
+Date: Tue, 20 Aug 2024 19:35:29 +0000
+Message-ID: <336136.rc1723885058@nixpkgs.nixlore.dev>
+In-Reply-To: <336136.patch.df2e781e36e8@nixpkgs.nixlore.dev>
+References: <336136@nixpkgs.nixlore.dev> <336136.patch.df2e781e36e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1723884847
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336136#discussion_r1723885058
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/updater/updater.py b/pkgs/development/lua-modules/updater/updater.py
-> @@ -124,7 +124,14 @@ def generate_nix(self, results: List[Tuple[LuaPlugin, str]], outfilename: str):
+> diff --git a/pkgs/development/python-modules/scikit-network/default.nix b/pkgs/development/python-modules/scikit-network/default.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> -    def get_update(self, input_file: str, outfile: str, config: FetchConfig):
-> +    def get_update(
-> +        self,
-> +        input_file: str,
-> +        outfile: str,
-> +        config: FetchConfig,
-> +        # TODO: implement support for adding/updating individual plugins
-> +        to_update: Optional[List[str]],
+> +    pluggy
+> +  ];
+> +
+> +  pythonImportscheck = [ "sknetwork" ];
+> +
+> +  meta = with lib; {
+> +    description = "Free software library in Python for machine learning on graphs";
+> +    changelog = "https://pypi.org/project/scikit-network/${version}/";
 
-Want to raise an error if this is non-`None` so that it's not frustrating that it's not working?
+Not really a changelog, I'd rather point to their [`HISTORY.rst`](https://raw.githubusercontent.com/sknetwork-team/scikit-network/master/HISTORY.rst) file, which contains a proper one.

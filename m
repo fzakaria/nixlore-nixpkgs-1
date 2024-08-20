@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] elpa: 2023.11.001 -> 2024.05.001
-Date: Tue, 20 Aug 2024 03:58:25 +0000
-Message-ID: <335981.patch.f0b5e04ac2bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] soft-serve: 0.7.4 -> 0.7.6
+Date: Tue, 20 Aug 2024 03:58:26 +0000
+Message-ID: <335981.patch.b66ada64564c@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/f0b5e04ac2bcc738f6546d9494b7c9f897a78172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/b66ada64564c15403a63a4beab1e078e41a9b89d
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b1742a2d537277954c97b93eeaa76d491180b0b5)
----
- pkgs/development/libraries/elpa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #272128
 
-diff --git a/pkgs/development/libraries/elpa/default.nix b/pkgs/development/libraries/elpa/default.nix
-index 910494e0b473..4bbf23d6717c 100644
---- a/pkgs/development/libraries/elpa/default.nix
-+++ b/pkgs/development/libraries/elpa/default.nix
-@@ -19,13 +19,13 @@ assert blas.isILP64 == scalapack.isILP64;
+(cherry picked from commit 2f84e28f6051c787c5e227ce79ff4421e0faa027)
+---
+ pkgs/servers/soft-serve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
+index c29162090811..ac3ae25012d5 100644
+--- a/pkgs/servers/soft-serve/default.nix
++++ b/pkgs/servers/soft-serve/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "elpa";
--  version = "2023.11.001";
-+  version = "2024.05.001";
+ buildGoModule rec {
+   pname = "soft-serve";
+-  version = "0.7.4";
++  version = "0.7.6";
  
-   passthru = { inherit (blas) isILP64; };
- 
-   src = fetchurl {
-     url = "https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/${version}/elpa-${version}.tar.gz";
--    sha256 = "sha256-tXvRl85nvbbiRRJOn9q4mz/a3dvTTYEu5JDVdH7npBA=";
-+    sha256 = "sha256-nK9Bo+YA4vb0zhkxvVQYUXna3pwXFVbQybQbvGlA8vY=";
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "soft-serve";
+     rev = "v${version}";
+-    hash = "sha256-sPsyZpmk0DJoM2Qn+hvv/FZZkogyi1fa7eEW68Vwf+g=";
++    hash = "sha256-Ga1RpBkEzuPTu0j+dGg2WX6E3y9hcUJTRPx6XPz4bfk=";
    };
  
-   patches = [
+-  vendorHash = "sha256-1Fy/DwCnWg8VNonRSAnm4M9EHwMUBhBxcWBoMqHPuHQ=";
++  vendorHash = "sha256-eri/GAsJgsmT73orTawCMS6o/FYCBv33yVb1qA+/LqY=";
+ 
+   doCheck = false;
+ 

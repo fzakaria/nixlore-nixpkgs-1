@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: electron_29 -> electron_30
-Date: Tue, 20 Aug 2024 11:45:12 +0000
-Message-ID: <336026.merged.1724154312@nixpkgs.nixlore.dev>
-In-Reply-To: <336026@nixpkgs.nixlore.dev>
-References: <336026@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gpt4all_2.8.0_=E2=86=92_3.2.1?=
+Date: Tue, 20 Aug 2024 11:46:03 +0000
+Message-ID: <335993.c2298659196@nixpkgs.nixlore.dev>
+In-Reply-To: <335993@nixpkgs.nixlore.dev>
+References: <335993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335993#issuecomment-2298659196
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5657803dd73ee4bcc794a72887bde6f80570796.
+haha, maybe i'll give that one a try then :) ty for all your hard work

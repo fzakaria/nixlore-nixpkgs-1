@@ -1,10 +1,12 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <bug@me.not>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/waydroid: Update service definition according to upstream
-Date: Tue, 20 Aug 2024 02:14:12 +0000
-Message-ID: <335967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/waydroid: Update service definition according to upstream
+Date: Tue, 20 Aug 2024 02:14:13 +0000
+Message-ID: <335967.patch.05313fc5b34c@nixpkgs.nixlore.dev>
+In-Reply-To: <335967@nixpkgs.nixlore.dev>
+References: <335967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335967/commits/05313fc5b34c6ceaf8ec0fa9ce9f47308baa0be5
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,34 +15,32 @@ Content-Transfer-Encoding: 8bit
 * Upstream switched the service's Type to dbus in 1.4.0
 * Enable D-Bus activation
 * Fixes #334687
-
-## Description of changes
-
-Upstream enabled D-Bus activation in 1.4.0 . We enable this in the present PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/335967
-base-commit: 9edd5ddbd2453e22d4c4820992563c7ba0930f7a
+ nixos/modules/virtualisation/waydroid.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
+index 2a2ef86f2ce3..ae4555f3a672 100644
+--- a/nixos/modules/virtualisation/waydroid.nix
++++ b/nixos/modules/virtualisation/waydroid.nix
+@@ -55,15 +55,18 @@ in
+       wantedBy = [ "multi-user.target" ];
+ 
+       serviceConfig = {
++        Type = "dbus";
++        UMask = "0022";
+         ExecStart = "${pkgs.waydroid}/bin/waydroid -w container start";
+-        ExecStop = "${pkgs.waydroid}/bin/waydroid container stop";
+-        ExecStopPost = "${pkgs.waydroid}/bin/waydroid session stop";
++        BusName = "id.waydro.Container";
+       };
+     };
+ 
+     systemd.tmpfiles.rules = [
+       "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
+     ];
++
++    services.dbus.packages = with pkgs; [ waydroid ];
+   };
+ 
+ }

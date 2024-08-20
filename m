@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] karabiner-elements: 14.13.0 -> 15.0.0, refactor and cleanup
-Date: Tue, 20 Aug 2024 15:14:54 +0000
-Message-ID: <335700.c2299110438@nixpkgs.nixlore.dev>
-In-Reply-To: <335700@nixpkgs.nixlore.dev>
-References: <335700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dsda-doom: 0.28.0 -> 0.28.1; cleanup
+Date: Tue, 20 Aug 2024 15:20:05 +0000
+Message-ID: <335766.merged.1724167205@nixpkgs.nixlore.dev>
+In-Reply-To: <335766@nixpkgs.nixlore.dev>
+References: <335766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335700#issuecomment-2299110438
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335766
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's only one formatting commit? The refactors being separate commits isn't strictly necessary but welcome. No need to change anything w.r.t. commit hygiene.
+Merged into master as a3835930be390cd330302ae64e29bd4bf5b50683.

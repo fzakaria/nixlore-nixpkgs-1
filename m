@@ -1,22 +1,17 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wezterm rendering is broken in master
-Date: Tue, 20 Aug 2024 16:10:15 +0000
-Message-ID: <336069.c2299228973@nixpkgs.nixlore.dev>
-In-Reply-To: <336069@nixpkgs.nixlore.dev>
-References: <336069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.81.0 -> 1.81.2
+Date: Tue, 20 Aug 2024 16:11:57 +0000
+Message-ID: <336079.r2248462509@nixpkgs.nixlore.dev>
+In-Reply-To: <336079@nixpkgs.nixlore.dev>
+References: <336079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336069#issuecomment-2299228973
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336079#pullrequestreview-2248462509
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the workaround doesn't work for me:
+Approved.
 
-```
-❯ wezterm
-wp_linux_drm_syncobj_surface_v1#65: error 4: explicit sync is used, but no acquire point is set
-17:09:59.440  ERROR  wezterm_gui > running message loop: error during event_q.dispatch protocol_error=Some(ProtocolError { code: 4, object_id: 65, object_interface: "wp_linux_drm_syncobj_surface_v1", message: "" }): Protocol error (os error 71); terminating
-warning: queue 0x55f988a471c0 destroyed while proxies still attached:
-```
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

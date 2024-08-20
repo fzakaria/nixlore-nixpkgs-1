@@ -1,27 +1,16 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Tue, 20 Aug 2024 07:37:43 +0000
-Message-ID: <334274.rc1722835371@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.rc1721068849@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.rc1721068849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: update s390x-unknown-linux-gnu bootstrap-files
+Date: Tue, 20 Aug 2024 08:35:00 +0000
+Message-ID: <334334.c2298291856@nixpkgs.nixlore.dev>
+In-Reply-To: <334334@nixpkgs.nixlore.dev>
+References: <334334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1722835371
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334334#issuecomment-2298291856
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +    homepage = "https://github.com/kata-containers/kata-containers";
-> +    changelog = "https://github.com/kata-containers/kata-containers/releases/tag/${version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ thomasjm ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
-
-Okay, done!
+I checked my fleet but I don't have access to a mainframe yet :)
+Didn't IBM provide some instances somewhere for opensource?

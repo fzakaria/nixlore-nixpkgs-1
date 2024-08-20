@@ -1,16 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simplify neovim plugin addition
-Date: Tue, 20 Aug 2024 09:58:52 +0000
-Message-ID: <335931.c2298463996@nixpkgs.nixlore.dev>
-In-Reply-To: <335931@nixpkgs.nixlore.dev>
-References: <335931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Games Launcher: 2.14.1 -> 2.15.1
+Date: Tue, 20 Aug 2024 10:09:11 +0000
+Message-ID: <335737.c2298484329@nixpkgs.nixlore.dev>
+In-Reply-To: <335737@nixpkgs.nixlore.dev>
+References: <335737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335931#issuecomment-2298463996
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335737#issuecomment-2298484329
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the luarocks updater (like the vim plugins updater) can accept different input and output filenames.
-So we could extract neovim plugins from luarocks-packages.csv and move them to luarocks-neovim-packages.csv. And as output it would generate an overlay directly loadable into vimPlugins. What I like about this is that it makes it easier to update neovim plugins without having to update the rest of luarocks packages, which trigger mass rebuilds (Ideally we could filter which packages to update but until someone fixes it or pays me to do it, we wont have it for a while :'()
+Result of `nixpkgs-review pr 335737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- heroic
+- heroic-unwrapped

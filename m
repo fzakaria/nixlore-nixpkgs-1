@@ -1,26 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell `shellFor`: native libraries are no longer found
-Date: Tue, 20 Aug 2024 23:24:22 +0000
-Message-ID: <335387.c2299921399@nixpkgs.nixlore.dev>
-In-Reply-To: <335387@nixpkgs.nixlore.dev>
-References: <335387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _64gram: 1.1.31 -> 1.1.34 and disable self update
+Date: Tue, 20 Aug 2024 23:57:31 +0000
+Message-ID: <335448.merged.1724198251@nixpkgs.nixlore.dev>
+In-Reply-To: <335448@nixpkgs.nixlore.dev>
+References: <335448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335387#issuecomment-2299921399
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335448
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`runCommand == runCommandNoCC`.
-
-```nix
-  # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
-  # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-runCommand
-  runCommand = name: env: runCommandWith {
-    stdenv = stdenvNoCC;
-    runLocal = false;
-    inherit name;
-    derivationArgs = env;
-  };
-```
+Merged into master as b3e99723de059787e61d322df92094b95a6d7f9a.

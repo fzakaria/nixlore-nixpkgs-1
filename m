@@ -1,52 +1,51 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] google-chrome: 127.0.6533.89 -> 127.0.6533.100
-Date: Tue, 20 Aug 2024 03:58:50 +0000
-Message-ID: <335981.patch.6b3736e9e40d@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] make-startupitem: add prependExtraArgs and appendExtraArgs
+Date: Tue, 20 Aug 2024 03:58:51 +0000
+Message-ID: <335981.patch.ce608db3b2f3@nixpkgs.nixlore.dev>
 In-Reply-To: <335981@nixpkgs.nixlore.dev>
 References: <335981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/6b3736e9e40dcfbfa0f2f6b963fc3f7278650595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335981/commits/ce608db3b2f38be043caa141d5c910e8ca6e31c2
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b47cd16eaba3f517db44769e3311c7911917d38)
+(cherry picked from commit c9de424f8727e17dc46dd6c66dafe0018c15aab6)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/build-support/make-startupitem/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index bc4f13690ab9..e6b1205f1676 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -164,11 +164,11 @@ let
+diff --git a/pkgs/build-support/make-startupitem/default.nix b/pkgs/build-support/make-startupitem/default.nix
+index 94bf07cfbbe4..f8012cca6ea9 100644
+--- a/pkgs/build-support/make-startupitem/default.nix
++++ b/pkgs/build-support/make-startupitem/default.nix
+@@ -8,6 +8,8 @@
+ , after ? null
+ , condition ? null
+ , phase ? "2"
++, prependExtraArgs ? []
++, appendExtraArgs ? []
+ }:
  
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "127.0.6533.88";
-+    version = "127.0.6533.99";
+ # the builder requires that
+@@ -18,10 +20,17 @@ stdenv.mkDerivation {
+   name = "autostart-${name}";
+   priority = 5;
  
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-0l9cidNFO0dcyzWy4nDD/OGFQDBLXx9aPVq6ioDkqK0=";
-+      hash = "sha256-pMGLSai4C/XifFkRmUoTRG/3dETGJXWhJbewtb/szVg=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -256,11 +256,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "127.0.6533.89";
-+    version = "127.0.6533.100";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/aclo5k72baz7erlbweyjruguwh2a_127.0.6533.89/GoogleChrome-127.0.6533.89.dmg";
--      hash = "sha256-YUHhHyId3MMZFuKlx/xzuGSYLi62QazCLoyl+00+mbA=";
-+      url = "http://dl.google.com/release2/chrome/knybzo7stwsgi7z5xw6krwtnym_127.0.6533.100/GoogleChrome-127.0.6533.100.dmg";
-+      hash = "sha256-slZ1FHXZqCCgWEStfnVTU4ykQBqa3H35KTVuqTXSHQs=";
-     };
- 
-     dontPatch = true;
+-  buildCommand = ''
++  buildCommand = let
++    escapeArgs = args: lib.escapeRegex (lib.escapeShellArgs args);
++    prependArgs = lib.optionalString (prependExtraArgs != []) "${escapeArgs prependExtraArgs} ";
++    appendArgs = lib.optionalString (appendExtraArgs != []) " ${escapeArgs appendExtraArgs}";
++  in ''
+     mkdir -p $out/etc/xdg/autostart
+     target=${name}.desktop
+     cp ${package}/share/applications/${srcPrefix}${name}.desktop $target
++    ${lib.optionalString (prependExtraArgs != [] || appendExtraArgs != []) ''
++      sed -i -r "s/(Exec=)([^ ]*) (.*)/\1\2 ${prependArgs}\3${appendArgs}/" $target
++    ''}
+     chmod +rw $target
+     echo "X-KDE-autostart-phase=${phase}" >> $target
+     ${lib.optionalString (after != null) ''echo "${after}" >> $target''}

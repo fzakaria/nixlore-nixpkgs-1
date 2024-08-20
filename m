@@ -1,43 +1,49 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: 111.0.5168.61 -> 113.0.5230.47
-Date: Tue, 20 Aug 2024 21:12:07 +0000
-Message-ID: <336163.patch.ea0225eebfa7@nixpkgs.nixlore.dev>
-In-Reply-To: <336163@nixpkgs.nixlore.dev>
-References: <336163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simplescreenrecorder: 0.4.4 -> 0.4.4-unstable-2024-08-13
+Date: Tue, 20 Aug 2024 21:12:12 +0000
+Message-ID: <336164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336163/commits/ea0225eebfa7df6f66061bcd8c71d9ed4a2b608a
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336164
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It bumps the underlying Chromium version from 125.0.6422.143 to 127.0.6533.120.
-It is still vulnerable to publicly known vulnerabilities but I'm
-guessing it is still an improvement...
+## Description of changes
 
-Changelog:
-https://blogs.opera.com/desktop/changelog-for-112/
-https://blogs.opera.com/desktop/changelog-for-113/
+Includes fixes for FFmpeg 7.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 36327e521994..429923f6268a 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -51,11 +51,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "111.0.5168.61";
-+  version = "113.0.5230.47";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-O2QqosmhhFk6KfiAdlpDYOsZUqGhvtwzYFi2I90Hemo=";
-+    hash = "sha256-0RQTcROUv85yE6ceLkyF09/++WrvK828h5hoN1QYpCE=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336164
+base-commit: c39578502ffa26b3ceefd7560478ed53e75d2975

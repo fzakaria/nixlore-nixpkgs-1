@@ -1,15 +1,24 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.menhir: enable override
-Date: Tue, 20 Aug 2024 12:32:29 +0000
-Message-ID: <331749.c2298746940@nixpkgs.nixlore.dev>
-In-Reply-To: <331749@nixpkgs.nixlore.dev>
-References: <331749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boundary: 0.15.4 -> 0.17.1
+Date: Tue, 20 Aug 2024 23:18:40 +0000
+Message-ID: <331913.c2299916771@nixpkgs.nixlore.dev>
+In-Reply-To: <331913@nixpkgs.nixlore.dev>
+References: <331913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331749#issuecomment-2298746940
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331913#issuecomment-2299916771
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl this is ready, updated to only keep the "allow version override of ocamlPackages.menhirLib" (for instance with dev versions) and avoid conflict with https://github.com/coq-community/coq-nix-toolbox/pull/249
+Result of `nixpkgs-review pr 331913` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- boundary
+
+The `installCheckPhase` fails on Darwin though if sandbox is enabled:
+```
+panic: open /etc/protocols: operation not permitted
+```

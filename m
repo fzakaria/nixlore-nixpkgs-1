@@ -1,31 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] regina: change `${pname}` to string literal
-Date: Tue, 20 Aug 2024 21:43:13 +0000
-Message-ID: <336172.patch.def67893ea15@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] regripper: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 21:43:14 +0000
+Message-ID: <336172.patch.0ddef90d39d2@nixpkgs.nixlore.dev>
 In-Reply-To: <336172@nixpkgs.nixlore.dev>
 References: <336172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/def67893ea1592cb551902b55cc9c5f55da5a850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336172/commits/0ddef90d39d20890a2277d0c0b5c01bec61d4eea
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/regina/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/re/regripper/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/regina/package.nix b/pkgs/by-name/re/regina/package.nix
-index f551d09dfc72..f805ffe2465f 100644
---- a/pkgs/by-name/re/regina/package.nix
-+++ b/pkgs/by-name/re/regina/package.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-   version = "3.9.6";
+diff --git a/pkgs/by-name/re/regripper/package.nix b/pkgs/by-name/re/regripper/package.nix
+index a8dc3d9828f7..a26a00a41d37 100644
+--- a/pkgs/by-name/re/regripper/package.nix
++++ b/pkgs/by-name/re/regripper/package.nix
+@@ -34,12 +34,12 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "mirror://sourceforge/regina-rexx/regina-rexx/${version}/${pname}-${version}.tar.gz";
-+    url = "mirror://sourceforge/regina-rexx/regina-rexx/${version}/regina-rexx-${version}.tar.gz";
-     hash = "sha256-7ZjHp/HVpBSLAv7xsWruSmpthljQGoDPXFAwFe8Br6U=";
-   };
+     cp -aR . "$out/share/regripper/"
  
+-    cat > "$out/bin/${pname}" << EOF
++    cat > "$out/bin/regripper" << EOF
+     #!${runtimeShell}
+     exec ${perl}/bin/perl $out/share/regripper/rip.pl "\$@"
+     EOF
+ 
+-    chmod u+x  "$out/bin/${pname}"
++    chmod u+x  "$out/bin/regripper"
+ 
+     runHook postInstall
+   '';

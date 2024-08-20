@@ -1,94 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/85] treewide: change `${pname}` to string literal, pt2
-Date: Tue, 20 Aug 2024 23:28:58 +0000
-Message-ID: <336195@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/85] aescrypt: change `${pname}` to string literal
+Date: Tue, 20 Aug 2024 23:28:59 +0000
+Message-ID: <336195.patch.86266e96ecf1@nixpkgs.nixlore.dev>
+In-Reply-To: <336195@nixpkgs.nixlore.dev>
+References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195/commits/86266e96ecf12916f4ebd39109d43c480990064b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-repeat of https://github.com/NixOS/nixpkgs/pull/336172, done with
-```shell
-#!/usr/bin/env nix-shell
-#!nix-shell --pure -i bash -p ripgrep sd jq git lix
-
-export NIXPKGS_ALLOW_UNFREE=1
-export NIXPKGS_ALLOW_INSECURE=1
-export NIXPKGS_ALLOW_BROKEN=1
-
-git restore .
-
-test -s packages.json || ( set -x;
-  time nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f ./. -qaP --json --meta --show-trace --no-allow-import-from-derivation > packages.json
-)
-
-jq <packages.json 'to_entries[] | select(.value.meta.position==null|not) | "\(.key)\t\(.value.meta.position)"' -r |
-    sed -e "s#\t$(realpath .)/#\t#" |
-    sed -e 's#:\([0-9]*\)$#\t\1#' |
-    grep --fixed-strings "$( rg -F '${pname}' pkgs/tools/misc/ -tnix -l | sort | head -n 2500 )" |
-    grep . |
-    grep -iv haskell |
-    grep -iv /top-level/ |
-    grep -iv chicken |
-    grep -iv build |
-    grep -E '/(package|default)\.nix' |
-    while read attrpath fname col; do
-        echo "$attrpath"
-        data="$(nix eval --impure  --expr 'with import ./. {}; { inherit ('"$attrpath"') pname drvPath passthru meta; drvPath2='"$attrpath"'.src.drvPath; }' --json)"
-        test -n "$data" || continue
-        pname="$(jq <<<"$data" .pname -r)"
-        test -n "$pname" || continue
-        (set -x
-            sd -F '${pname}' "$pname" "$fname"
-            sd -F ' = pname;' " = \"$pname\";" "$fname"
-        )
-        data2="$(nix eval --impure  --expr 'with import ./. {}; { inherit ('"$attrpath"') pname drvPath passthru meta; drvPath2='"$attrpath"'.src.drvPath; }' --json)"
-        if ! test "$data" = "$data2"; then
-            (set -x; git restore "$fname")
-        fi
-    done
-```
-primarily in `pkgs/tools/misc` this time around, and i selected the ones that made sense using `GIT_DIFF_OPTS=-u2000 git add --patch`.
-
-should be 0 rebuilds.
-
-Please squash merge, I spam-commit in treewides for easier handling of merge conflicts.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/aescrypt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336195
-base-commit: 81c30d31f01da9cd99f2034dedec44de080b7ffa
+diff --git a/pkgs/tools/misc/aescrypt/default.nix b/pkgs/tools/misc/aescrypt/default.nix
+index 11052cb59350..67739f575169 100644
+--- a/pkgs/tools/misc/aescrypt/default.nix
++++ b/pkgs/tools/misc/aescrypt/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   pname = "aescrypt";
+ 
+   src = fetchurl {
+-    url = "https://www.aescrypt.com/download/v3/linux/${pname}-${version}.tgz";
++    url = "https://www.aescrypt.com/download/v3/linux/aescrypt-${version}.tgz";
+     sha256 = "sha256-4uGS0LReq5dI7+Wel7ZWzFXx+utZWi93q4TUSw7AhNI=";
+   };
+ 

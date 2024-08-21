@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
-Date: Wed, 21 Aug 2024 00:25:42 +0000
-Message-ID: <336200.rc1724130676@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 00:26:16 +0000
+Message-ID: <336200.rc1724130945@nixpkgs.nixlore.dev>
 In-Reply-To: <336200.patch.9e6fc4503d53@nixpkgs.nixlore.dev>
 References: <336200@nixpkgs.nixlore.dev> <336200.patch.9e6fc4503d53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724130676
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724130945
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > +Pull request reviews that only nitpick things that are easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
 
-Another thing I've recently started doing is to simply PR my nitpicks against the contributor's branch or even just push them directly if you're a committer (most people leave the "allow maintainers to push commits" setting on in PRs).
-
-I do find it hard to "outlaw" nitpicks like this however. Sometimes, nitpicks do have merit like asking for code comments explaining patches or unusual code. You could argue that those aren't nitpicks though I guess..
+```suggestion
+Pull request reviews that only nitpick things that are stylistic in nature or easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
+```
+?

@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
-Date: Wed, 21 Aug 2024 11:13:33 +0000
-Message-ID: <335751.c2301796995@nixpkgs.nixlore.dev>
-In-Reply-To: <335751@nixpkgs.nixlore.dev>
-References: <335751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Games Launcher: 2.14.1 -> 2.15.1
+Date: Wed, 21 Aug 2024 11:56:02 +0000
+Message-ID: <335737.r2250592890@nixpkgs.nixlore.dev>
+In-Reply-To: <335737@nixpkgs.nixlore.dev>
+References: <335737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#issuecomment-2301796995
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335737#pullrequestreview-2250592890
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will look into using this once I have a bun install/config hook.
+Approved.
+
+Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>

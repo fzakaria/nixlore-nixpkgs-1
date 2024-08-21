@@ -1,27 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcursor-pro: init at 2.0.2
-Date: Wed, 21 Aug 2024 02:00:59 +0000
-Message-ID: <335188.rc1724196823@nixpkgs.nixlore.dev>
-In-Reply-To: <335188.rc1724137428@nixpkgs.nixlore.dev>
-References: <335188@nixpkgs.nixlore.dev> <335188.rc1724137428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.21.0 -> 2.22.0
+Date: Wed, 21 Aug 2024 02:22:19 +0000
+Message-ID: <335310.c2300279416@nixpkgs.nixlore.dev>
+In-Reply-To: <335310@nixpkgs.nixlore.dev>
+References: <335310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#discussion_r1724196823
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335310#issuecomment-2300279416
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcursor-pro/package.nix b/pkgs/by-name/xc/xcursor-pro/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +          Light = "sha256-irYZLu8E1VttcUXQ+7XfUKxKyT1MbesG/b03qRBubac=";
-> +          Red = "sha256-NWkWHTMbC6/AD5P19d65F3sTqxD+5ZLmtsN/5ljFMAM=";
-> +        }
-> +        .${variant};
-> +    }
-> +  ) variants;
-> +
-> +  sourceRoot = ".";
+Result of `nixpkgs-review pr 335310` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Makes sense. Feel free to resolve this particular thread.
+  1 package built:
+
+- grpc-gateway

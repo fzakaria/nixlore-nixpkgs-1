@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] azure-cli-extensions.amg: 1.3.6 -> 2.1.0
-Date: Wed, 21 Aug 2024 05:57:14 +0000
-Message-ID: <336267.patch.ba216cfe88fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] azure-cli-extensions.azure-firewall: 1.1.0 -> 1.2.0
+Date: Wed, 21 Aug 2024 05:57:15 +0000
+Message-ID: <336267.patch.6c43bf6068e3@nixpkgs.nixlore.dev>
 In-Reply-To: <336267@nixpkgs.nixlore.dev>
 References: <336267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336267/commits/ba216cfe88fecd7a5900b85f82a48fb949a96c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336267/commits/6c43bf6068e34a92339c65261b9b299011f934ee
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index dd587a7076e2..38eddc95b08a 100644
+index 38eddc95b08a..b9e57159105a 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -87,9 +87,9 @@
+@@ -143,9 +143,9 @@
    };
-   amg = mkAzExtension rec {
-     pname = "amg";
--    version = "1.3.6";
-+    version = "2.1.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/amg-${version}-py3-none-any.whl";
--    sha256 = "52fbff96d56e381e636f6b2e9f8be80ac7eef766153ba8225a183b73d2972f25";
-+    sha256 = "b28952d967b9a1e0d81dac280bdff23b44fdbb06dedd66cdf99477bdd7541d6c";
-     description = "Microsoft Azure Command-Line Tools Azure Managed Grafana Extension";
+   azure-firewall = mkAzExtension rec {
+     pname = "azure-firewall";
+-    version = "1.1.0";
++    version = "1.2.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/azure_firewall-${version}-py2.py3-none-any.whl";
+-    sha256 = "562cc396c6afa1ef996c35b7bed801b3fd9677e4c6923f1148cb09255b24d1ef";
++    sha256 = "5468cc09b8ea7918176b5e95aa3c24c7ad9b7d1b68c47d16bf522a053fd811e8";
+     description = "Manage Azure Firewall resources";
    };
-   amlfs = mkAzExtension rec {
+   azurelargeinstance = mkAzExtension rec {

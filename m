@@ -1,56 +1,44 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.transformers: 4.44.0 -> 4.44.1
-Date: Wed, 21 Aug 2024 06:54:25 +0000
-Message-ID: <336275.c2301273007@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 06:54:32 +0000
+Message-ID: <336275.c2301273203@nixpkgs.nixlore.dev>
 In-Reply-To: <336275@nixpkgs.nixlore.dev>
 References: <336275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336275#issuecomment-2301273007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336275#issuecomment-2301273203
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 336275` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   12 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- open-webui
+- open-webui.dist
 - python311Packages.haystack-ai
 - python311Packages.haystack-ai.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
 - python312Packages.haystack-ai
 - python312Packages.haystack-ai.dist
-- python312Packages.openllm
-- python312Packages.openllm.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
 
-  22 packages failed to build:
+  10 packages failed to build:
 
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
 - python311Packages.outlines
 - python311Packages.outlines.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
 - python312Packages.outlines
 - python312Packages.outlines.dist
 - python312Packages.tinygrad
 - python312Packages.tinygrad.dist
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- rclip
-- rclip.dist
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
 
@@ -62,8 +50,6 @@ Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/
 - libretranslate.dist (python312Packages.libretranslate.dist)
 - mokuro
 - mokuro.dist
-- open-webui
-- open-webui.dist
 - python311Packages.accelerate
 - python311Packages.accelerate.dist
 - python311Packages.argos-translate-files
@@ -72,8 +58,6 @@ Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/
 - python311Packages.argostranslate.dist
 - python311Packages.ctranslate2
 - python311Packages.ctranslate2.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
 - python311Packages.faster-whisper
 - python311Packages.faster-whisper.dist
 - python311Packages.gradio
@@ -92,6 +76,8 @@ Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/
 - python311Packages.manga-ocr.dist
 - python311Packages.manifest-ml
 - python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
 - python311Packages.optimum
 - python311Packages.optimum.dist
 - python311Packages.peft
@@ -110,8 +96,6 @@ Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/
 - python311Packages.translatehtml.dist
 - python311Packages.txtai
 - python311Packages.txtai.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
 - python312Packages.accelerate
 - python312Packages.accelerate.dist
 - python312Packages.argos-translate-files
@@ -130,6 +114,8 @@ Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/
 - python312Packages.manga-ocr.dist
 - python312Packages.manifest-ml
 - python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
 - python312Packages.optimum
 - python312Packages.optimum.dist
 - python312Packages.peft
@@ -144,5 +130,7 @@ Result of `nixpkgs-review pr 336275` run on x86_64-linux [1](https://github.com/
 - python312Packages.transformers.dist
 - python312Packages.translatehtml
 - python312Packages.translatehtml.dist
+- rclip
+- rclip.dist
 - wyoming-faster-whisper
 - wyoming-faster-whisper.dist

@@ -1,17 +1,25 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zutty: init at 0.16-unstable-2024-08-18
-Date: Wed, 21 Aug 2024 09:01:15 +0000
-Message-ID: <336255.c2301535453@nixpkgs.nixlore.dev>
-In-Reply-To: <336255@nixpkgs.nixlore.dev>
-References: <336255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 21 Aug 2024 09:01:36 +0000
+Message-ID: <336137.rc1724702480@nixpkgs.nixlore.dev>
+In-Reply-To: <336137.rc1724134796@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev> <336137.rc1724134796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336255#issuecomment-2301535453
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1724702480
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofBorg fails with `error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "glew-egl" at /ofborg/checkout/1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-4/pkgs/by-name/zu/zutty/package.nix:10'`
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -425,27 +443,101 @@ def generate_nix(self, _plugins, _outfile: str):
+>          """Returns nothing for now, writes directly to outfile"""
+>          raise NotImplementedError()
+>  
+> -    def get_update(self, input_file: str, outfile: str, config: FetchConfig):
+> -        cache: Cache = Cache(self.get_current_plugins(self.nixpkgs), self.cache_file)
+> +    def filter_plugins_to_update(self, plugin: PluginDesc, to_update: List[str]) -> bool:
+> +        """Function for filtering out plugins, that user doesn't want to update.
 
-I don't know what the problem is. Initially, I thought that this is because `glew-egl` is not supported on all platforms but zutty's package definition is for [linux only](https://github.com/NixOS/nixpkgs/pull/336255/files#diff-f74a8bad5debfaeb697a41681939b9ebe6704d885dbe7297a3449b4551d13b12R56) anyways.
+I am pretty sure this breaks the [Google style](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html) I used in this docstring. Though the closest rule I could find is https://docs.astral.sh/ruff/rules/no-signature/

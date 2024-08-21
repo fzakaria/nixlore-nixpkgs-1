@@ -1,50 +1,94 @@
-From: "ritiek" <ritiek@users.noreply.github.com>
+From: "Ritiek Malhotra" <ritiekmalhotra123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piano-rs: init at 0.2.0
-Date: Wed, 21 Aug 2024 21:21:02 +0000
-Message-ID: <336405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piano-rs: init at 0.2.0
+Date: Wed, 21 Aug 2024 21:21:03 +0000
+Message-ID: <336405.patch.6977c6b6c48e@nixpkgs.nixlore.dev>
+In-Reply-To: <336405@nixpkgs.nixlore.dev>
+References: <336405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336405/commits/6977c6b6c48e89c50352222fb690a66f071ef3b9
 X-GitHub-Login: ritiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a piano game which is playable in the terminal.
-https://github.com/ritiek/piano-rs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix      | 10 ++++++
+ pkgs/by-name/pi/piano-rs/package.nix | 47 ++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/pi/piano-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336405
-base-commit: 9e1f7a1fc71208ad1a904bfb150b2711bf583aaf
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5d2d0e1c0e9f..484ecc873faf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18228,6 +18228,16 @@
+       { fingerprint = "C0A7 A9BB 115B C857 4D75  EA99 BBB7 A680 1DF1 E03F"; }
+     ];
+   };
++  ritiek = {
++    name = "Ritiek Malhotra";
++    email = "ritiekmalhotra123@gmail.com";
++    matrix = "@ritiek:matrix.org";
++    github = "ritiek";
++    githubId = 20314742;
++    keys = [
++      { fingerprint = "66FF 6099 7B04 845F F4C0  CB4F EB6F C9F9 FC96 4257"; }
++    ];
++  };
+   rixed = {
+     email = "rixed-github@happyleptic.org";
+     github = "rixed";
+diff --git a/pkgs/by-name/pi/piano-rs/package.nix b/pkgs/by-name/pi/piano-rs/package.nix
+new file mode 100644
+index 000000000000..70feb3ba5cb0
+--- /dev/null
++++ b/pkgs/by-name/pi/piano-rs/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  pkg-config,
++  alsa-lib,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "piano-rs";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "ritiek";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-qZeH9xXQPIOJ87mvLahnJB3DuEgLX0EAXPvECgxNlq0=";
++  };
++
++  cargoHash = "sha256-vDqfWXeQVEnMWMjhAG/A0afff7dWMoQejDZjcVlYBMQ=";
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    alsa-lib
++  ];
++
++  postInstall = ''
++    mkdir -p "$out"/share/piano-rs
++    cp -r assets "$out"/share/piano-rs
++    wrapProgram "$out"/bin/piano-rs \
++      --set ASSETS "$out"/share/piano-rs/assets
++  '';
++
++  meta = with lib; {
++    description = "A multiplayer piano using UDP sockets that can be played using computer keyboard, in the terminal";
++    homepage = "https://github.com/ritiek/piano-rs";
++    license = licenses.mit;
++    mainProgram = "piano-rs";
++    maintainers = with maintainers; [ ritiek ];
++    platforms = platforms.unix;
++  };
++}

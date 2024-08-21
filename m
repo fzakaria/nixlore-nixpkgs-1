@@ -1,13 +1,13 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yazi: cleanup wrapper
-Date: Wed, 21 Aug 2024 14:12:59 +0000
-Message-ID: <332274.rc1725130658@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 14:51:57 +0000
+Message-ID: <332274.rc1725201783@nixpkgs.nixlore.dev>
 In-Reply-To: <332274.rc1724961732@nixpkgs.nixlore.dev>
 References: <332274@nixpkgs.nixlore.dev> <332274.rc1724961732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332274#discussion_r1725130658
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332274#discussion_r1725201783
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ],
 > +  runtimeDeps ? (ps: ps),
 
-I think it makes it easier to substitute or add a dep on top of the default deps, which as far as I can tell wasn't possible before?
+I guess it works, but it's using a pattern I've never personally observed in nixpkgs. If nixpkgs used the module system this would be a lot easier to do...

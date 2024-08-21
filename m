@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.motionblindsble: 0.1.0 -> 0.1.1
-Date: Wed, 21 Aug 2024 03:09:41 +0000
-Message-ID: <336232.patch.a2ca7b721bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <336232@nixpkgs.nixlore.dev>
-References: <336232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: use `finalAttrs`
+Date: Wed, 21 Aug 2024 03:12:13 +0000
+Message-ID: <336221.rc1724305711@nixpkgs.nixlore.dev>
+In-Reply-To: <336221.rc1724297012@nixpkgs.nixlore.dev>
+References: <336221@nixpkgs.nixlore.dev> <336221.rc1724297012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336232/commits/a2ca7b721bf867a71a706e6b6982a2bb830bc4d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336221#discussion_r1724305711
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/motionblindsble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -10,18 +10,17 @@
+> [...]
+>    inherit pname;
+>    version = "0.4.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Nexus-Mods";
+>      repo = "NexusMods.App";
+> -    rev = "v${version}";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/motionblindsble/default.nix b/pkgs/development/python-modules/motionblindsble/default.nix
-index d1708e08bee4..0b87622e4c38 100644
---- a/pkgs/development/python-modules/motionblindsble/default.nix
-+++ b/pkgs/development/python-modules/motionblindsble/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "motionblindsble";
--  version = "0.1.0";
-+  version = "0.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "LennP";
-     repo = "motionblindsble";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jWd+7jRuJ8UIIZjx8+7BNCwIo+o4mxAFB2csytmnuso=";
-+    hash = "sha256-GKCSPiwtE3O1vVFzamFkURc+V0w6u19B0vdvkpLY9ZE=";
-   };
- 
-   postPatch = ''
+> Is this a common pattern?
+
+I'm pretty new to packaging stuff, so really not the best person to ask. Just [searching the repo](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20finalAttrs.version&type=code) does bring up quite a few hits.
+
+Maybe someone like @eclairevoyant would have an opinion?
+
+> I think I might actually be surprised if overriding the version automatically changed `src`
+
+I'm not sure. I can see where you're coming from, but is it common to override the `version` without actually downloading a different `src`? What would be the use-case?
+
+Regardless, I'd like to take the time to get it right in this PR, so all feedback welcome!

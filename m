@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.transformers: 4.44.0 -> 4.44.1
-Date: Wed, 21 Aug 2024 04:45:37 +0000
-Message-ID: <336253.patch.ebe5ed4dc719@nixpkgs.nixlore.dev>
-In-Reply-To: <336253@nixpkgs.nixlore.dev>
-References: <336253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.05] nixVersions: backport 2.24.3 as nixVersions.latest
+Date: Wed, 21 Aug 2024 04:52:57 +0000
+Message-ID: <336108.c2301028009@nixpkgs.nixlore.dev>
+In-Reply-To: <336108@nixpkgs.nixlore.dev>
+References: <336108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336253/commits/ebe5ed4dc7197027198115eaeb926d2259ca7095
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336108#issuecomment-2301028009
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 336108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 13345ce1c4a6..c02a414fc5b3 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -59,7 +59,7 @@
- 
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.44.0";
-+  version = "4.44.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "transformers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-i3KKfkYvKRYrs/kiwBJdyFzMiXKwyBEeUuZcHszip3k=";
-+    hash = "sha256-CQz3rSTstHmXMIq3EGIuf1dG3WNoWHmHyLYVdRRk214=";
-   };
- 
-   build-system = [ setuptools ];
+  16 packages built:
+
+- nil
+- nixVersions.git
+- nixVersions.git.debug
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man
+- nixVersions.latest
+- nixVersions.latest.debug
+- nixVersions.latest.dev
+- nixVersions.latest.doc
+- nixVersions.latest.man
+- nixVersions.nix_2_22
+- nixVersions.nix_2_22.debug
+- nixVersions.nix_2_22.dev
+- nixVersions.nix_2_22.doc
+- nixVersions.nix_2_22.man

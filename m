@@ -1,16 +1,17 @@
-From: "Underknowledge" <Underknowledge@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] prometheus-redfish-exporter: init at 0.11.0
-Date: Wed, 21 Aug 2024 13:53:25 +0000
-Message-ID: <336321.c2302115970@nixpkgs.nixlore.dev>
-In-Reply-To: <336321@nixpkgs.nixlore.dev>
-References: <336321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.16.0 -> 1.17.0
+Date: Wed, 21 Aug 2024 13:59:17 +0000
+Message-ID: <336311.r2250896774@nixpkgs.nixlore.dev>
+In-Reply-To: <336311@nixpkgs.nixlore.dev>
+References: <336311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336321#issuecomment-2302115970
-X-GitHub-Login: Underknowledge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336311#pullrequestreview-2250896774
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-label:"8.has: package (new)"  somehow missing 
-Could this be a problem?
+Approved.
+
+Reviewed-by: kiike <kiike@users.noreply.github.com>

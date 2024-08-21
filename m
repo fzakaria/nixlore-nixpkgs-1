@@ -1,49 +1,105 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-crontab: drop
-Date: Wed, 21 Aug 2024 02:46:10 +0000
-Message-ID: <336225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-crontab: drop
+Date: Wed, 21 Aug 2024 02:46:11 +0000
+Message-ID: <336225.patch.488354257254@nixpkgs.nixlore.dev>
+In-Reply-To: <336225@nixpkgs.nixlore.dev>
+References: <336225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336225/commits/488354257254ac17f8af4837b900a8684f0ca270
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- #326513
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-crontab/default.nix | 53 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django-crontab/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336225
-base-commit: 54e4c5bf9d3057f6320adc05325bdb1829b9fae8
+diff --git a/pkgs/development/python-modules/django-crontab/default.nix b/pkgs/development/python-modules/django-crontab/default.nix
+deleted file mode 100644
+index 9322697eb3f8..000000000000
+--- a/pkgs/development/python-modules/django-crontab/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  django,
+-  setuptools,
+-  pytestCheckHook,
+-  pytest-django,
+-  mock,
+-  nose,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "django-crontab";
+-  version = "0.7.1";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "kraiz";
+-    repo = "django-crontab";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-qX+N3SMUyhMWoWluRCeOPGYKCMBnjg61P281HXHkfJk=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    django
+-    setuptools
+-  ];
+-
+-  nativeCheckInputs = [
+-    django
+-    mock
+-    nose
+-    pytestCheckHook
+-    pytest-django
+-  ];
+-
+-  # Tests currently fail with: RuntimeError: setup_test_environment() was
+-  # already called and can't be called again without first calling
+-  # teardown_test_environment()
+-  doCheck = false;
+-
+-  DJANGO_SETTINGS_MODULE = "tests.settings";
+-
+-  pythonImportsCheck = [ "django_crontab" ];
+-
+-  meta = with lib; {
+-    description = "Simple crontab powered job scheduling for Django";
+-    homepage = "https://github.com/kraiz/django-crontab";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ onny ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 56a614449c84..559311311672 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -138,6 +138,7 @@ mapAliases ({
+   django_compat = django-compat; # added 2023-07-25
+   django-compat = throw "django-compat has been removed. It provided forward/backport compat for django 1.x, which is long end of life."; # added 2023-07-26
+   django_contrib_comments = django-contrib-comments; # added 2023-07-25
++  django-crontab = throw "django-crontabe has been removed beacause it is unmaintained since 2018"; # added 2024-08-21
+   django-discover-runner = throw "django-discover-runner was removed because it is no longer maintained."; # added 2022-11-21
+   django_environ = django-environ; # added 2021-12-25
+   django_extensions = django-extensions; # added 2022-01-09
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f717a160919e..259b2b89f79a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3307,8 +3307,6 @@ self: super: with self; {
+ 
+   django-crispy-forms = callPackage ../development/python-modules/django-crispy-forms { };
+ 
+-  django-crontab = callPackage ../development/python-modules/django-crontab { };
+-
+   django-cryptography = callPackage ../development/python-modules/django-cryptography { };
+ 
+   django-csp = callPackage ../development/python-modules/django-csp { };

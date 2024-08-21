@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librenms: 24.7.0 -> 24.8.0
-Date: Tue, 20 Aug 2024 23:56:26 +0000
-Message-ID: <336041.merged.1724198186@nixpkgs.nixlore.dev>
-In-Reply-To: <336041@nixpkgs.nixlore.dev>
-References: <336041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.diffusers: 0.29.2 -> 0.30.0
+Date: Wed, 21 Aug 2024 00:05:10 +0000
+Message-ID: <336048.c2299964801@nixpkgs.nixlore.dev>
+In-Reply-To: <336048@nixpkgs.nixlore.dev>
+References: <336048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336048#issuecomment-2299964801
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ad3256a41feb2364e8b663c0d668fc5ce9b913d.
+@ofborg eval
+@ofborg build python312Packages.diffusers.tests

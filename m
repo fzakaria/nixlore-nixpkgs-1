@@ -1,15 +1,21 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ansible-compat: 24.7.0 -> 24.8.0
-Date: Wed, 21 Aug 2024 18:35:48 +0000
-Message-ID: <335849.merged.1724265348@nixpkgs.nixlore.dev>
-In-Reply-To: <335849@nixpkgs.nixlore.dev>
-References: <335849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicity: 2.2.3 -> 3.0.2
+Date: Wed, 21 Aug 2024 18:50:28 +0000
+Message-ID: <335767.c2302744523@nixpkgs.nixlore.dev>
+In-Reply-To: <335767@nixpkgs.nixlore.dev>
+References: <335767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335767#issuecomment-2302744523
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0596f41c064c9aefc73f6ad46b4581a045eae362.
+Result of `nixpkgs-review pr 335767` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- duplicity
+- duplicity.dist
+- duply

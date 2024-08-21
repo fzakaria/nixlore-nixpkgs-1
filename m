@@ -1,49 +1,52 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyprlandPlugins.hyprspace: 0-unstable-2024-06-17 -> 0-unstable-2024-08-21
-Date: Wed, 21 Aug 2024 18:11:17 +0000
-Message-ID: <336376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyprlandPlugins.hyprspace: 0-unstable-2024-06-17 -> 0-unstable-2024-08-21
+Date: Wed, 21 Aug 2024 18:11:18 +0000
+Message-ID: <336376.patch.3e6912e83b67@nixpkgs.nixlore.dev>
+In-Reply-To: <336376@nixpkgs.nixlore.dev>
+References: <336376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336376/commits/3e6912e83b67184c824218899d59f3a8ef412849
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/KZDKM/Hyprspace/commit/743ec37d02bb2b7261f28de16bf404cebfd96105
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hyprwm/hyprland-plugins/hyprspace.nix           | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336376
-base-commit: f5f24cdb5883bb4e672477a52bf2e9130c708c52
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+index 66d6fcd7506e..a084ddb4859c 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+@@ -1,26 +1,19 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   hyprland,
+   mkHyprlandPlugin,
+ }:
+ 
+ mkHyprlandPlugin hyprland {
+   pluginName = "hyprspace";
+-  version = "0-unstable-2024-06-17";
++  version = "0-unstable-2024-08-21";
+ 
+   src = fetchFromGitHub {
+     owner = "KZDKM";
+     repo = "hyprspace";
+-    rev = "2f3edb68f47a8f5d99d10b322e9a85a285f53cc7";
+-    hash = "sha256-iyj4D6c77uROAH9QdZjPd9SKnS/DuACMESqaEKnBgI8=";
+-  };
+-
+-  # Fix build for Hyprland v0.41.2+
+-  patches = fetchpatch {
+-    url = "https://github.com/KZDKM/Hyprspace/commit/edad6cf735097b7cb4406d3fc8daddd09dfa458a.patch";
+-    hash = "sha256-EVabjPymGAMPtC3Uf6lMJOInvccJhu4t09NXhXhq4RY=";
++    rev = "743ec37d02bb2b7261f28de16bf404cebfd96105";
++    hash = "sha256-w0j/3OeSrpx+S8if1M2ONBsZvJQ1hBQkdTQEiMCHy7o=";
+   };
+ 
+   dontUseCmakeConfigure = true;

@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "simonvandel" <simonvandel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edl: unstable-2022-09-07 -> 3.52.1-unstable-2024-07-05
-Date: Wed, 21 Aug 2024 17:30:01 +0000
-Message-ID: <332427.merged.1724261401@nixpkgs.nixlore.dev>
-In-Reply-To: <332427@nixpkgs.nixlore.dev>
-References: <332427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvheadend: 4.2.8 -> 4.3-unstable-2024-08-04
+Date: Wed, 21 Aug 2024 18:57:07 +0000
+Message-ID: <332259.c2302760090@nixpkgs.nixlore.dev>
+In-Reply-To: <332259@nixpkgs.nixlore.dev>
+References: <332259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332427
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332259#issuecomment-2302760090
+X-GitHub-Login: simonvandel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 308405fbe6c63888d0cb4c485bbb89e066545174.
+Hi @emilazy
+I'm sorry for not responding earlier.
+I don't use tvheadend anymore, so I am bit invested in it anymore.

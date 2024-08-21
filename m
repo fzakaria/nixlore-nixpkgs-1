@@ -1,15 +1,17 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: 0.0.9 -> 0.0.9-unstable-2024-08-15
-Date: Wed, 21 Aug 2024 22:24:56 +0000
-Message-ID: <334910.closed.1724279096@nixpkgs.nixlore.dev>
-In-Reply-To: <334910@nixpkgs.nixlore.dev>
-References: <334910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jxlpy: init at 0.9.5
+Date: Wed, 21 Aug 2024 22:42:13 +0000
+Message-ID: <334948.c2303228953@nixpkgs.nixlore.dev>
+In-Reply-To: <334948@nixpkgs.nixlore.dev>
+References: <334948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334910
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334948#issuecomment-2303228953
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4445

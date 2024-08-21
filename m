@@ -1,17 +1,18 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "bglebrun" <bglebrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: 0.0.9 -> 0.0.10
-Date: Wed, 21 Aug 2024 16:15:14 +0000
-Message-ID: <336278.c2302474149@nixpkgs.nixlore.dev>
-In-Reply-To: <336278@nixpkgs.nixlore.dev>
-References: <336278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] multiviewer-for-f1: add update script
+Date: Wed, 21 Aug 2024 16:20:33 +0000
+Message-ID: <336246.c2302486034@nixpkgs.nixlore.dev>
+In-Reply-To: <336246@nixpkgs.nixlore.dev>
+References: <336246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336278#issuecomment-2302474149
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336246#issuecomment-2302486034
+X-GitHub-Login: bglebrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for checking the darwin build!
+> Also I think you might have to change the PR name to something like
+> ```multiviewer-for-f1: add update script```
 
-Do you have an error message?
+Fixed

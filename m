@@ -1,31 +1,28 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Garbled video output after an update
-Date: Wed, 21 Aug 2024 00:11:26 +0000
-Message-ID: <334616.c2299971711@nixpkgs.nixlore.dev>
-In-Reply-To: <334616@nixpkgs.nixlore.dev>
-References: <334616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Wed, 21 Aug 2024 00:19:23 +0000
+Message-ID: <334715.rc1724127611@nixpkgs.nixlore.dev>
+In-Reply-To: <334715.patch.e411b4d397c2@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev> <334715.patch.e411b4d397c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334616#issuecomment-2299971711
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1724127611
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe SDDM is still Xorg by default and I also believe that plasma5's default is also Xorg. I therefore wrongfully assumed we're using the wayland protocol but we actually need to look into the xorg config. You posted that though which is good.
+> diff --git a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    pytest-asyncio
+> +    pytestCheckHook
+> +  ];
+> +
+> +  passthru = {
+> +    updateScript = langgraph-sdk.updateScript;
+> +  };
+> +
 
-The first thing I notice is
-
-```Nix
-  services.xserver.videoDrivers = [ "intel" "radeon" ];
+```suggestion
 ```
-
-Please unset this value and thereby use the default of `[ "modesetting" ]`.
-
-I don't know the situation with Intel but, while your gen should still be supported, the `intel` DDX is legacy and the Arch Wiki generally recommends against it. Just use the `modesetting` DDX.
-
-Next is that your Radeon PRO WX 3200 is Polaris which uses the AMDGPU kernel driver and is therefore unsupported by the legacy `radeon` DDX. You could use the `amdgpu` DDX but unless you know what niche setting only it allows you to set, you should be using modesetting for it aswell. I do so too on my AMDGPU.
-
-Please try whether you can still repro this issue with the `modesetting` DDX.
-
-Speaking of your AMDGPU: Your display(s) appear to be connected to the Intel GPU here as glxinfo exclusively shows its driver info, is that intended?

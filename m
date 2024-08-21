@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixVersions.lix_2_91: init
-Date: Wed, 21 Aug 2024 04:28:57 +0000
-Message-ID: <334269.c2300871936@nixpkgs.nixlore.dev>
-In-Reply-To: <334269@nixpkgs.nixlore.dev>
-References: <334269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappymail: 2.36.4 -> 2.37.2
+Date: Wed, 21 Aug 2024 05:06:36 +0000
+Message-ID: <334297.merged.1724216796@nixpkgs.nixlore.dev>
+In-Reply-To: <334297@nixpkgs.nixlore.dev>
+References: <334297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334269#issuecomment-2300871936
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334297
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bonus with your "fixing the darwin sandbox" content: I fixed the static build, because that was apparently easy for some reason. Sorry for all the cycles.
+Merged into master as 94b46d9ce2a381a1528244062615a701f437da76.

@@ -1,48 +1,270 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMozillaMach: prune patches, support rust-cbindgen 0.27, backport fix for explicity sync on nvidia gpus
-Date: Wed, 21 Aug 2024 09:34:09 +0000
-Message-ID: <336204.c2301602691@nixpkgs.nixlore.dev>
-In-Reply-To: <336204@nixpkgs.nixlore.dev>
-References: <336204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
+Date: Wed, 21 Aug 2024 09:36:15 +0000
+Message-ID: <336284.c2301606746@nixpkgs.nixlore.dev>
+In-Reply-To: <336284@nixpkgs.nixlore.dev>
+References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336204#issuecomment-2301602691
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2301606746
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can `nixos-rebuild` my systems on commit
-`6c28973683417f384313814cb4e308906d593929`, `codux: 15.32.0 -> 15.33.0`
-but not on
-`fb3bf1dec8573d3dd17fab205ecb88fddadc53c0`, `Merge pull request #336204 from mweinelt/firefox-patches`
+Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`nix log /nix/store/phkbrpwii0qb8x86nl765h0csw7f3na2-librewolf-unwrapped-129.0.1-1.drv`:
-```
-applying LibreWolf patch: patches/nvidia-wayland-backported-fixes-0001-Bug-1898476-Wayland-Move-MozContainerSurfaceLock-fro.patch
-The next patch would create the file widget/gtk/MozContainerSurfaceLock.cpp,
-which already exists!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-1 out of 1 hunk ignored
-The next patch would create the file widget/gtk/MozContainerSurfaceLock.h,
-which already exists!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-1 out of 1 hunk ignored
-patching file widget/gtk/MozContainerWayland.cpp
-Reversed (or previously applied) patch detected!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file widget/gtk/MozContainerWayland.cpp.rej
-patching file widget/gtk/MozContainerWayland.h
-Reversed (or previously applied) patch detected!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-2 out of 2 hunks ignored -- saving rejects to file widget/gtk/MozContainerWayland.h.rej
-patching file widget/gtk/moz.build
-Reversed (or previously applied) patch detected!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-3 out of 3 hunks ignored -- saving rejects to file widget/gtk/moz.build.rej
-```
+  56 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- piper-train
+- piper-train.dist
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.clifford
+- python311Packages.clifford.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torchcrepe
+- python311Packages.torchcrepe.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.clifford
+- python312Packages.clifford.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.numbaWithCuda
+- python312Packages.numbaWithCuda.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  178 packages failed to build:
+
+- backgroundremover
+- backgroundremover.dist
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- openai-whisper (python312Packages.openai-whisper)
+- openai-whisper.dist (python312Packages.openai-whisper.dist)
+- pianotrans
+- pianotrans.dist
+- python311Packages.apricot-select
+- python311Packages.apricot-select.dist
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.awkward
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.cppe
+- python311Packages.cppe.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.dask-glm
+- python311Packages.dask-glm.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.dscribe
+- python311Packages.dscribe.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.galois
+- python311Packages.galois.dist
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.graspologic
+- python311Packages.graspologic.dist
+- python311Packages.gumath
+- python311Packages.gumath.dist
+- python311Packages.hyppo
+- python311Packages.hyppo.dist
+- python311Packages.librosa
+- python311Packages.librosa.dist
+- python311Packages.molbar
+- python311Packages.molbar.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.numba
+- python311Packages.numba-scipy
+- python311Packages.numba-scipy.dist
+- python311Packages.numba.dist
+- python311Packages.numpy-groupies
+- python311Packages.numpy-groupies.dist
+- python311Packages.openai-whisper
+- python311Packages.openai-whisper.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.piano-transcription-inference
+- python311Packages.piano-transcription-inference.dist
+- python311Packages.pymatting
+- python311Packages.pymatting.dist
+- python311Packages.pymoo
+- python311Packages.pymoo.dist
+- python311Packages.pynndescent
+- python311Packages.pynndescent.dist
+- python311Packages.pyscf
+- python311Packages.pyscf.dist
+- python311Packages.quaternion
+- python311Packages.quaternion.dist
+- python311Packages.resampy
+- python311Packages.resampy.dist
+- python311Packages.scikit-tda
+- python311Packages.scikit-tda.dist
+- python311Packages.shap
+- python311Packages.shap.dist
+- python311Packages.sparse
+- python311Packages.sparse.dist
+- python311Packages.stumpy
+- python311Packages.stumpy.dist
+- python311Packages.timezonefinder
+- python311Packages.timezonefinder.dist
+- python311Packages.torchlibrosa
+- python311Packages.torchlibrosa.dist
+- python311Packages.trackpy
+- python311Packages.trackpy.dist
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python311Packages.umap-learn
+- python311Packages.umap-learn.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python311Packages.xarray-einstats
+- python311Packages.xarray-einstats.dist
+- python311Packages.ydata-profiling
+- python311Packages.ydata-profiling.dist
+- python312Packages.apricot-select
+- python312Packages.apricot-select.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.awkward
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.cppe
+- python312Packages.cppe.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python312Packages.galois
+- python312Packages.galois.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.graspologic
+- python312Packages.graspologic.dist
+- python312Packages.gumath
+- python312Packages.gumath.dist
+- python312Packages.hyppo
+- python312Packages.hyppo.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.numba
+- python312Packages.numba-scipy
+- python312Packages.numba-scipy.dist
+- python312Packages.numba.dist
+- python312Packages.numpy-groupies
+- python312Packages.numpy-groupies.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pymatting
+- python312Packages.pymatting.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python312Packages.pynndescent
+- python312Packages.pynndescent.dist
+- python312Packages.pyscf
+- python312Packages.pyscf.dist
+- python312Packages.quaternion
+- python312Packages.quaternion.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python312Packages.shap
+- python312Packages.shap.dist
+- python312Packages.sparse
+- python312Packages.sparse.dist
+- python312Packages.stumpy
+- python312Packages.stumpy.dist
+- python312Packages.timezonefinder
+- python312Packages.timezonefinder.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.trackpy
+- python312Packages.trackpy.dist
+- python312Packages.umap-learn
+- python312Packages.umap-learn.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python312Packages.xarray-einstats
+- python312Packages.xarray-einstats.dist
+- python312Packages.ydata-profiling
+- python312Packages.ydata-profiling.dist
+
+  12 packages built:
+
+- python311Packages.llvmlite
+- python311Packages.llvmlite.dist
+- python311Packages.miasm
+- python311Packages.miasm.dist
+- python311Packages.numpy_2
+- python311Packages.numpy_2.dist
+- python312Packages.llvmlite
+- python312Packages.llvmlite.dist
+- python312Packages.miasm
+- python312Packages.miasm.dist
+- python312Packages.numpy_2
+- python312Packages.numpy_2.dist

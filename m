@@ -1,25 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.lze: init at 1.8.4
-Date: Wed, 21 Aug 2024 15:23:58 +0000
-Message-ID: <336067.c2302367043@nixpkgs.nixlore.dev>
-In-Reply-To: <336067@nixpkgs.nixlore.dev>
-References: <336067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flake8-bugbear: 24.4.26 -> 24.8.19
+Date: Wed, 21 Aug 2024 15:29:12 +0000
+Message-ID: <336092.merged.1724254152@nixpkgs.nixlore.dev>
+In-Reply-To: <336092@nixpkgs.nixlore.dev>
+References: <336092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336067#issuecomment-2302367043
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336092
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- lua51Packages.lze
-- luaPackages.lze (lua52Packages.lze)
-- lua53Packages.lze
-- lua54Packages.lze
-- luajitPackages.lze
-- vimPlugins.lze
-- vimPluginsUpdater
+Merged into master as 3c080314d6a63dff698e943060f37ebb322c741a.

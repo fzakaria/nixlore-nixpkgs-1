@@ -1,51 +1,60 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] webcamoid: add upstream patch for FFmpeg 7
-Date: Wed, 21 Aug 2024 20:48:57 +0000
-Message-ID: <336401.patch.2a75dd13a543@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] guacamole-server: add upstream patch for FFmpeg 7
+Date: Wed, 21 Aug 2024 20:48:58 +0000
+Message-ID: <336401.patch.bc8cde207e71@nixpkgs.nixlore.dev>
 In-Reply-To: <336401@nixpkgs.nixlore.dev>
 References: <336401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336401/commits/2a75dd13a543d93a888505a0a0ea3bbda2dad3f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336401/commits/bc8cde207e71a62005b5ad0c560d3fe9b5d62e66
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/webcamoid/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/servers/guacamole-server/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
-index 799e68bf072e..15f6313c4215 100644
---- a/pkgs/applications/video/webcamoid/default.nix
-+++ b/pkgs/applications/video/webcamoid/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchFromGitHub, pkg-config, libxcb, mkDerivation, cmake
-+{ lib, fetchFromGitHub, fetchpatch2, pkg-config, libxcb, mkDerivation, cmake
- , qtbase, qtdeclarative, qtquickcontrols, qtquickcontrols2
--, ffmpeg_4, gst_all_1, libpulseaudio, alsa-lib, jack2
-+, ffmpeg_7, gst_all_1, libpulseaudio, alsa-lib, jack2
- , v4l-utils }:
- mkDerivation rec {
-   pname = "webcamoid";
-@@ -13,10 +13,18 @@ mkDerivation rec {
-     owner = "webcamoid";
+diff --git a/pkgs/servers/guacamole-server/default.nix b/pkgs/servers/guacamole-server/default.nix
+index 1b9623eab22f..0a6fa5dd89a2 100644
+--- a/pkgs/servers/guacamole-server/default.nix
++++ b/pkgs/servers/guacamole-server/default.nix
+@@ -1,11 +1,12 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch2
+ , pkg-config
+ , autoPatchelfHook
+ , autoreconfHook
+ , cairo
+-, ffmpeg_4-headless
++, ffmpeg_7-headless
+ , freerdp
+ , libjpeg_turbo
+ , libpng
+@@ -35,6 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZrUaoWkZ3I/LxE7csDXXeUZ92jZDhkZ1c8EQU0gI1yY=";
    };
  
 +  patches = [
-+    # Update mediawriterffmpeg.cpp for ffmpeg-7.0
++    # GUACAMOLE-1952: Add compatibility with FFMPEG 7.0
 +    (fetchpatch2 {
-+      url = "https://github.com/webcamoid/webcamoid/commit/b4864f13ec8c2ec93ebb5c13d9293cf9c02c93fd.patch?full_index=1";
-+      hash = "sha256-QasfVocxAzRMME03JFRfz7QQYXQGq4TSFiBsKL1g/wU=";
++      url = "https://github.com/apache/guacamole-server/commit/cc8addf9beb90305037a32f9f861a893be4cae08.patch?full_index=1";
++      hash = "sha256-VCr2/8lQHKVdsdah9gvak4MjFHO+X4ixE5+zsvwIY1I=";
 +    })
 +  ];
 +
+   NIX_CFLAGS_COMPILE = [
+     "-Wno-error=format-truncation"
+     "-Wno-error=format-overflow"
+@@ -52,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    buildInputs = [
-     libxcb
-     qtbase qtdeclarative qtquickcontrols qtquickcontrols2
--    ffmpeg_4
-+    ffmpeg_7
-     gst_all_1.gstreamer gst_all_1.gst-plugins-base
-     alsa-lib libpulseaudio jack2
-     v4l-utils
+     cairo
+-    ffmpeg_4-headless
++    ffmpeg_7-headless
+     freerdp
+     libjpeg_turbo
+     libossp_uuid

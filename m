@@ -1,117 +1,81 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.langchain-*: add langchain-standard-tests to nativeCheckInputs
-Date: Wed, 21 Aug 2024 01:54:59 +0000
-Message-ID: <336215.patch.eda964068a0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.langchain-*: remove wrong updateScripts
+Date: Wed, 21 Aug 2024 01:55:00 +0000
+Message-ID: <336215.patch.714840e400cc@nixpkgs.nixlore.dev>
 In-Reply-To: <336215@nixpkgs.nixlore.dev>
 References: <336215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336215/commits/eda964068a0a97699c931937e5c714ab1b7e62e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336215/commits/714840e400ccf8ad4dc78655b46ef3ccf27a12d3
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/langchain-aws/default.nix | 5 ++---
- .../python-modules/langchain-community/default.nix       | 9 ++-------
- .../python-modules/langchain-openai/default.nix          | 6 ++----
- 3 files changed, 6 insertions(+), 14 deletions(-)
+ .../langchain-azure-dynamic-sessions/default.nix              | 4 ----
+ .../python-modules/langchain-huggingface/default.nix          | 4 ----
+ pkgs/development/python-modules/langchain-mongodb/default.nix | 4 ----
+ pkgs/development/python-modules/langchain-openai/default.nix  | 4 ----
+ 4 files changed, 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index 29f0c2d5d644..04c27360ca35 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -8,7 +8,7 @@
-   poetry-core,
-   pytestCheckHook,
-   pytest-asyncio,
--  nix-update-script,
-+  langchain-standard-tests,
- }:
+diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+index 7fb03157345b..8dbb0ed2a725 100644
+--- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
++++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+@@ -62,10 +62,6 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -27,8 +27,6 @@ buildPythonPackage rec {
-     substituteInPlace pyproject.toml \
-       --replace-fail "--snapshot-warn-unused" "" \
-       --replace-fail "--cov=langchain_aws" ""
+   pythonImportsCheck = [ "langchain_azure_dynamic_sessions" ];
+ 
+-  passthru = {
+-    updateScript = langchain-core.updateScript;
+-  };
 -
--    ln -s ${langchain-core.src}/libs/standard-tests/langchain_standard_tests ./langchain_standard_tests
-   '';
+   meta = {
+     description = "Integration package connecting Azure Container Apps dynamic sessions and LangChain";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/azure-dynamic-sessions";
+diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
+index 6f52e35b341a..9c035c50a1d7 100644
+--- a/pkgs/development/python-modules/langchain-huggingface/default.nix
++++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
+@@ -66,10 +66,6 @@ buildPythonPackage rec {
  
-   sourceRoot = "${src.name}/libs/aws";
-@@ -42,6 +40,7 @@ buildPythonPackage rec {
-   ];
+   pythonImportsCheck = [ "langchain_huggingface" ];
  
-   nativeCheckInputs = [
-+    langchain-standard-tests
-     pytest-asyncio
-     pytestCheckHook
-   ];
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 9bb38f66f7b4..aa6e68471fa5 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -8,6 +8,7 @@
-   dataclasses-json,
-   langchain,
-   langchain-core,
-+  langchain-standard-tests,
-   langsmith,
-   httpx,
-   lark,
-@@ -43,13 +44,6 @@ buildPythonPackage rec {
- 
-   sourceRoot = "${src.name}/libs/community";
- 
--  preConfigure = ''
--    ln -s ${src}/libs/standard-tests/langchain_standard_tests ./langchain_standard_tests
+-  passthru = {
+-    updateScript = langchain-core.updateScript;
+-  };
 -
--    substituteInPlace pyproject.toml \
--      --replace-fail "path = \"../standard-tests\"" "path = \"./langchain_standard_tests\""
--  '';
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-huggingface==${version}";
+     description = "An integration package connecting Huggingface related classes and LangChain";
+diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+index 9edd6e571784..e14fe4fb0e47 100644
+--- a/pkgs/development/python-modules/langchain-mongodb/default.nix
++++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
+@@ -62,10 +62,6 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_mongodb" ];
+ 
+-  passthru = {
+-    updateScript = langchain-core.updateScript;
+-  };
 -
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-@@ -73,6 +67,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     httpx
-+    langchain-standard-tests
-     lark
-     pandas
-     pytest-asyncio
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-mongodb==${version}";
+     description = "Integration package connecting MongoDB and LangChain";
 diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 8f09f326ece8..c6720a676892 100644
+index c6720a676892..c2376cf89d88 100644
 --- a/pkgs/development/python-modules/langchain-openai/default.nix
 +++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -3,8 +3,8 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   freezegun,
--  langchain,
-   langchain-core,
-+  langchain-standard-tests,
-   openai,
-   tiktoken,
-   lark,
-@@ -38,10 +38,7 @@ buildPythonPackage rec {
-   sourceRoot = "${src.name}/libs/partners/openai";
+@@ -84,10 +84,6 @@ buildPythonPackage rec {
  
-   preConfigure = ''
--    ln -s ${src}/libs/standard-tests/langchain_standard_tests ./langchain_standard_tests
+   pythonImportsCheck = [ "langchain_openai" ];
+ 
+-  passthru = {
+-    updateScript = langchain-core.updateScript;
+-  };
 -
-     substituteInPlace pyproject.toml \
--      --replace-fail "path = \"../../standard-tests\"" "path = \"./langchain_standard_tests\"" \
-       --replace-fail "--cov=langchain_openai" ""
-   '';
- 
-@@ -55,6 +52,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     freezegun
-+    langchain-standard-tests
-     lark
-     pandas
-     pytest-asyncio
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai==${version}";
+     description = "Integration package connecting OpenAI and LangChain";

@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pict-rs_0_3: drop
-Date: Wed, 21 Aug 2024 00:20:56 +0000
-Message-ID: <336077.c2299980406@nixpkgs.nixlore.dev>
-In-Reply-To: <336077@nixpkgs.nixlore.dev>
-References: <336077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] treewide: change `${pname}` to string literal, pt2
+Date: Wed, 21 Aug 2024 00:23:20 +0000
+Message-ID: <336195.r2249327591@nixpkgs.nixlore.dev>
+In-Reply-To: <336195@nixpkgs.nixlore.dev>
+References: <336195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336077#issuecomment-2299980406
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336195#pullrequestreview-2249327591
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll wait a day or so to hear back from @marius851000 about the migration and then merge. This can’t make 0.3 more broken than it already is, so it’s only a matter of how good our migration instructions are.
+Approved.
+
+I plan on merging once OfBorg says 0.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

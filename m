@@ -1,49 +1,55 @@
-From: "pabloaul" <pabloaul@users.noreply.github.com>
+From: "Nojus" <contact@nojus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parsec-bin: 150_93b -> 150_95
-Date: Wed, 21 Aug 2024 21:47:24 +0000
-Message-ID: <336410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parsec-bin: 150_93b -> 150_95
+Date: Wed, 21 Aug 2024 21:47:25 +0000
+Message-ID: <336410.patch.638d49e1ac31@nixpkgs.nixlore.dev>
+In-Reply-To: <336410@nixpkgs.nixlore.dev>
+References: <336410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336410/commits/638d49e1ac31fd9152e0eb9ee44ad83115a6bde4
 X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-package 150_93b -> 150_95
-ffmpeg 4 -> 6 (was previously reverted from 5 to 4 due to PR #326618)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/parsec/bin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336410
-base-commit: 7ccc8a57dd79eac8b300dba6bc8930f0dadac162
+diff --git a/pkgs/applications/misc/parsec/bin.nix b/pkgs/applications/misc/parsec/bin.nix
+index 3bd2734597a3..f85e6acbd1f0 100644
+--- a/pkgs/applications/misc/parsec/bin.nix
++++ b/pkgs/applications/misc/parsec/bin.nix
+@@ -16,7 +16,7 @@
+ , libXfixes
+ , libpulseaudio
+ , libva
+-, ffmpeg_4
++, ffmpeg_6
+ , libpng
+ , libjpeg8
+ , curl
+@@ -26,11 +26,11 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "parsec-bin";
+-  version = "150_93b";
++  version = "150_95";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20240329180120/https://builds.parsec.app/package/parsec-linux.deb";
+-    sha256 = "sha256-wfsauQMubnGKGfL9c0Zee5g3nn0eEnOFalQNL3d4weE=";
++    url = "https://web.archive.org/web/20240725203323/https://builds.parsec.app/package/parsec-linux.deb";
++    sha256 = "sha256-9F56u+jYj2CClhbnGlLi65FxS1Vq00coxwu7mjVTY1w=";
+   };
+ 
+   unpackPhase = ''
+@@ -57,7 +57,7 @@ stdenvNoCC.mkDerivation {
+     alsa-lib
+     libpulseaudio
+     libva
+-    ffmpeg_4
++    ffmpeg_6
+     libpng
+     libjpeg8
+     curl

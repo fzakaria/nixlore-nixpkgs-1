@@ -1,61 +1,48 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] electricsheep: 3.0.2-2019-10-05 -> 3.0.2-unstable-2024-02-13
-Date: Wed, 21 Aug 2024 20:48:55 +0000
-Message-ID: <336401.patch.44a26807b521@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] untrunc-anthowlock: 0-unstable-2021-11-21 -> 0-unstable-2024-08-14
+Date: Wed, 21 Aug 2024 20:48:56 +0000
+Message-ID: <336401.patch.f7d69fbac6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <336401@nixpkgs.nixlore.dev>
 References: <336401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336401/commits/44a26807b5212ad61d2df0831785a01c06cf9da2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336401/commits/f7d69fbac6e23a46a0799285b7fcad87007706be
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes fixes for FFmpeg ≥ 5.
+Includes fixes for FFmpeg 7.
 ---
- pkgs/misc/screensavers/electricsheep/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/tools/video/untrunc-anthwlock/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/electricsheep/default.nix b/pkgs/misc/screensavers/electricsheep/default.nix
-index 7a6b47f8689f..a75c725c0dbc 100644
---- a/pkgs/misc/screensavers/electricsheep/default.nix
-+++ b/pkgs/misc/screensavers/electricsheep/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromGitHub
- , autoreconfHook
- , wxGTK32
--, ffmpeg_4
-+, ffmpeg_7
- , lua5_1
- , curl
- , libpng
-@@ -19,22 +19,22 @@
- , glee
- }:
+diff --git a/pkgs/tools/video/untrunc-anthwlock/default.nix b/pkgs/tools/video/untrunc-anthwlock/default.nix
+index db98232c01bc..0bdbe29d3ee9 100644
+--- a/pkgs/tools/video/untrunc-anthwlock/default.nix
++++ b/pkgs/tools/video/untrunc-anthwlock/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, ffmpeg_4, libui, unstableGitUpdater, wrapGAppsHook3 }:
++{ lib, stdenv, fetchFromGitHub, ffmpeg_7, libui, unstableGitUpdater, wrapGAppsHook3 }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "electricsheep";
--  version = "3.0.2-2019-10-05";
-+  version = "3.0.2-unstable-2024-02-13";
+ stdenv.mkDerivation {
+   pname = "untrunc-anthwlock";
+-  version = "0-unstable-2021-11-21";
++  version = "0-unstable-2024-08-14";
  
    src = fetchFromGitHub {
-     owner = "scottdraves";
--    repo = pname;
--    rev = "37ba0fd692d6581f8fe009ed11c9650cd8174123";
--    sha256 = "sha256-v/+2dxOY/p6wNAywcFHUAfsZEJw31Syu2MacN/KeyWg=";
-+    repo = "electricsheep";
-+    rev = "5fbbb684752be06ccbea41639968aa7f1cc678dd";
-+    hash = "sha256-X3EZ1/VcLEU1GkZbskWSsqQWYTnsH3pbFDvDLpdLmcU=";
+     owner = "anthwlock";
+     repo = "untrunc";
+-    rev = "d72ec324fbc29eb00b53c7dafeef09f92308962b";
+-    hash = "sha256-h+aFPhlbEM6EfCKbsJPelBY5ys7kv5K4rbK/HTHeEcw=";
++    rev = "13cafedf59369db478af537fb909f0d7fd0eb85f";
++    hash = "sha256-4GIPj8so7POEwxKZzFBoJTu76XKbGHYmXC/ILeo0dVE=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   nativeBuildInputs = [ wrapGAppsHook3 ];
  
-   buildInputs = [
-     wxGTK32
--    ffmpeg_4
-+    ffmpeg_7
-     lua5_1
-     curl
-     libpng
+-  buildInputs = [ ffmpeg_4 libui ];
++  buildInputs = [ ffmpeg_7 libui ];
+ 
+   buildPhase = ''
+     runHook preBuild

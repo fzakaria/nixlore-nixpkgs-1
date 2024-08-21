@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civo: 1.0.88 -> 1.0.89
-Date: Wed, 21 Aug 2024 02:11:04 +0000
-Message-ID: <334380.merged.1724206264@nixpkgs.nixlore.dev>
-In-Reply-To: <334380@nixpkgs.nixlore.dev>
-References: <334380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixVersions.lix_2_91: init
+Date: Wed, 21 Aug 2024 04:14:01 +0000
+Message-ID: <334269.c2300774281@nixpkgs.nixlore.dev>
+In-Reply-To: <334269@nixpkgs.nixlore.dev>
+References: <334269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334380
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334269#issuecomment-2300774281
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e4c5bf9d3057f6320adc05325bdb1829b9fae8.
+~~Going to merge this since I think it is correct now.~~ hahahaha no its broken in darwin sandbox. fffffffffffffffffffffffffff
+
+at least i know whose fault that was (me) and how to fix it.

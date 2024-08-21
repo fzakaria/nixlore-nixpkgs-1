@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.16.0 -> 1.17.0
-Date: Wed, 21 Aug 2024 11:46:59 +0000
-Message-ID: <336311.c2301855478@nixpkgs.nixlore.dev>
-In-Reply-To: <336311@nixpkgs.nixlore.dev>
-References: <336311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt2: 2.0.4 -> 2.0.5
+Date: Wed, 21 Aug 2024 11:47:52 +0000
+Message-ID: <336307.merged.1724240872@nixpkgs.nixlore.dev>
+In-Reply-To: <336307@nixpkgs.nixlore.dev>
+References: <336307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336311#issuecomment-2301855478
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336307
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
+Merged into master as 600d6198d94008c4ab2f21d3e56c57724185a1f8.

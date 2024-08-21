@@ -1,17 +1,15 @@
-From: "matusf" <matusf@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad: use python 3.12, kikit: use python 3.12
-Date: Wed, 21 Aug 2024 22:00:26 +0000
-Message-ID: <336124.r2252013743@nixpkgs.nixlore.dev>
-In-Reply-To: <336124@nixpkgs.nixlore.dev>
-References: <336124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: use unique path for devicetree blob
+Date: Wed, 21 Aug 2024 22:00:42 +0000
+Message-ID: <336263.c2303081899@nixpkgs.nixlore.dev>
+In-Reply-To: <336263@nixpkgs.nixlore.dev>
+References: <336263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336124#pullrequestreview-2252013743
-X-GitHub-Login: matusf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336263#issuecomment-2303081899
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matusf <matusf@users.noreply.github.com>
+@colemickens I realized we can use `builtins.storeDir` to detect the case where /nix/store is _not_ the store dir, allowing us to not use regex!

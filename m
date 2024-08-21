@@ -1,49 +1,78 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] {apache,caddy,nginx}: not "before" ACME certs using DNS validation
-Date: Wed, 21 Aug 2024 21:58:17 +0000
-Message-ID: <336412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/apache: not "before" ACME certs using DNS validation
+Date: Wed, 21 Aug 2024 21:58:18 +0000
+Message-ID: <336412.patch.b99d3a4f8be2@nixpkgs.nixlore.dev>
+In-Reply-To: <336412@nixpkgs.nixlore.dev>
+References: <336412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412/commits/b99d3a4f8be2b53046b2b2c4a22c72236c0d4f2d
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Relax dependency with certs that are validated via DNS challenge since we know the HTTP server is not required for that validation. This allows marking the server's service as depending on the cert.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Relax dependency with certs that are validated via DNS challenge since
+we know the HTTP server is not required for that validation.
+This allows marking the server's service as depending on the cert.
 ---
+ .../web-servers/apache-httpd/default.nix       | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336412
-base-commit: c6f1ef99d134c51556cf01db04d33074ebbbf43c
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index 46cb09959579..e64fbff00fd5 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -33,7 +33,9 @@ let
+     certName = if hostOpts.useACMEHost != null then hostOpts.useACMEHost else hostOpts.hostName;
+   }) (filter (hostOpts: hostOpts.enableACME || hostOpts.useACMEHost != null) vhosts);
+ 
+-  dependentCertNames = unique (map (hostOpts: hostOpts.certName) acmeEnabledVhosts);
++  vhostCertNames = unique (map (hostOpts: hostOpts.certName) acmeEnabledVhosts);
++  dependentCertNames = filter (cert: certs.${cert}.dnsProvider == null) vhostCertNames; # those that might depend on the HTTP server
++  independentCertNames = filter (cert: certs.${cert}.dnsProvider != null) vhostCertNames; # those that don't depend on the HTTP server
+ 
+   mkListenInfo = hostOpts:
+     if hostOpts.listen != [] then
+@@ -644,7 +646,7 @@ in
+       inherit (cfg) group user;
+       cert = config.security.acme.certs.${name};
+       groups = config.users.groups;
+-    }) dependentCertNames;
++    }) vhostCertNames;
+ 
+     warnings =
+       mapAttrsToList (name: hostOpts: ''
+@@ -747,8 +749,10 @@ in
+     systemd.services.httpd = {
+         description = "Apache HTTPD";
+         wantedBy = [ "multi-user.target" ];
+-        wants = concatLists (map (certName: [ "acme-finished-${certName}.target" ]) dependentCertNames);
+-        after = [ "network.target" ] ++ map (certName: "acme-selfsigned-${certName}.service") dependentCertNames;
++        wants = concatLists (map (certName: [ "acme-finished-${certName}.target" ]) vhostCertNames);
++        after = [ "network.target" ]
++          ++ map (certName: "acme-selfsigned-${certName}.service") vhostCertNames
++          ++ map (certName: "acme-${certName}.service") independentCertNames; # avoid loading self-signed key w/ real cert, or vice-versa
+         before = map (certName: "acme-${certName}.service") dependentCertNames;
+         restartTriggers = [ cfg.configFile ];
+ 
+@@ -789,8 +793,8 @@ in
+     # which allows the acme-finished-$cert.target to signify the successful updating
+     # of certs end-to-end.
+     systemd.services.httpd-config-reload = let
+-      sslServices = map (certName: "acme-${certName}.service") dependentCertNames;
+-      sslTargets = map (certName: "acme-finished-${certName}.target") dependentCertNames;
++      sslServices = map (certName: "acme-${certName}.service") vhostCertNames;
++      sslTargets = map (certName: "acme-finished-${certName}.target") vhostCertNames;
+     in mkIf (sslServices != []) {
+       wantedBy = sslServices ++ [ "multi-user.target" ];
+       # Before the finished targets, after the renew services.
+@@ -801,7 +805,7 @@ in
+       restartTriggers = [ cfg.configFile ];
+       # Block reloading if not all certs exist yet.
+       # Happens when config changes add new vhosts/certs.
+-      unitConfig.ConditionPathExists = map (certName: certs.${certName}.directory + "/fullchain.pem") dependentCertNames;
++      unitConfig.ConditionPathExists = map (certName: certs.${certName}.directory + "/fullchain.pem") vhostCertNames;
+       serviceConfig = {
+         Type = "oneshot";
+         TimeoutSec = 60;

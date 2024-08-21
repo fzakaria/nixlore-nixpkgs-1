@@ -1,19 +1,27 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tauon: fix build, cleanup package
-Date: Wed, 21 Aug 2024 20:05:08 +0000
-Message-ID: <336391.r2251841362@nixpkgs.nixlore.dev>
-In-Reply-To: <336391@nixpkgs.nixlore.dev>
-References: <336391@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 20:08:34 +0000
+Message-ID: <336391.rc1725696706@nixpkgs.nixlore.dev>
+In-Reply-To: <336391.patch.f66ce6a56f28@nixpkgs.nixlore.dev>
+References: <336391@nixpkgs.nixlore.dev> <336391.patch.f66ce6a56f28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#pullrequestreview-2251841362
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#discussion_r1725696706
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+> @@ -46,26 +46,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -
+> -    substituteInPlace extra/tauonmb.desktop --replace 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+> +    substituteInPlace extra/tauonmb.desktop --replace-fail 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+>    '';
+>  
+>    postBuild = ''
+> -    ./compile-phazor.sh
+> +    bash ./compile-phazor.sh
 
-Can confirm it works!
-
-Reviewed-by: nagisa <nagisa@users.noreply.github.com>
+the patchShebangs that was originally in postPatch should make this unnecessary

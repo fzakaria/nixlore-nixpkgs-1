@@ -1,15 +1,18 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.diffusers: 0.29.2 -> 0.30.0
-Date: Wed, 21 Aug 2024 07:19:56 +0000
-Message-ID: <336048.closed.1724224796@nixpkgs.nixlore.dev>
-In-Reply-To: <336048@nixpkgs.nixlore.dev>
-References: <336048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chicago95: init at 3.0.1
+Date: Wed, 21 Aug 2024 08:12:53 +0000
+Message-ID: <335968.c2301431179@nixpkgs.nixlore.dev>
+In-Reply-To: <335968@nixpkgs.nixlore.dev>
+References: <335968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336048
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335968#issuecomment-2301431179
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM!
+
+Yes, it still holds. Each logical unit changes must be made in separate commits.
+So, in the case of more complex PRs where it's likely to touch multiple part (and so separate commits), the diffs can be reviewed per commit.

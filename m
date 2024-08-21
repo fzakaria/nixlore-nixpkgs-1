@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Wed, 21 Aug 2024 13:19:48 +0000
-Message-ID: <336261.c2302043555@nixpkgs.nixlore.dev>
-In-Reply-To: <336261@nixpkgs.nixlore.dev>
-References: <336261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.10.7 -> 4.10.8
+Date: Wed, 21 Aug 2024 13:20:58 +0000
+Message-ID: <336257.merged.1724246458@nixpkgs.nixlore.dev>
+In-Reply-To: <336257@nixpkgs.nixlore.dev>
+References: <336257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2302043555
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336257
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @tie for bash wizardry and excellent reviews as well.
+Merged into master as 8cdbfd38e917317cb07e760c8efaf2d0db04b705.

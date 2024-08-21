@@ -1,17 +1,19 @@
-From: "babeuh" <babeuh@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] multiviewer-for-f1: add update script
-Date: Wed, 21 Aug 2024 14:38:51 +0000
-Message-ID: <336246.r2251006667@nixpkgs.nixlore.dev>
-In-Reply-To: <336246@nixpkgs.nixlore.dev>
-References: <336246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: avoid string-concatenating cmakeFlags
+Date: Wed, 21 Aug 2024 14:40:19 +0000
+Message-ID: <336178.r2251010883@nixpkgs.nixlore.dev>
+In-Reply-To: <336178@nixpkgs.nixlore.dev>
+References: <336178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336246#pullrequestreview-2251006667
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336178#pullrequestreview-2251010883
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: babeuh <babeuh@users.noreply.github.com>
+thanks !
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

@@ -1,50 +1,36 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "greedylambda" <greedylambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_10.evdi: 1.14.5 -> 1.14.6
-Date: Wed, 21 Aug 2024 19:34:00 +0000
-Message-ID: <336389.patch.10d2333d2cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <336389@nixpkgs.nixlore.dev>
-References: <336389@nixpkgs.nixlore.dev>
+Subject: Package request: TagStudio
+Date: Wed, 21 Aug 2024 19:35:48 +0000
+Message-ID: <336390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336389/commits/10d2333d2cb927e3da1acbc770b3ea92e3ee8833
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336390
+X-GitHub-Login: greedylambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DisplayLink/evdi/compare/refs/tags/v1.14.5...v1.14.6
+**Project description**
 
-Changelog: https://github.com/DisplayLink/evdi/releases/tag/v1.14.6
+[https://raw.githubusercontent.com/TagStudioDev/TagStudio/main/screenshot.jpg](https://github.com/TagStudioDev/TagStudio)
+
+TagStudio is a photo & file organization application with an underlying system that focuses on giving freedom and flexibility to the user. No proprietary programs or formats, no sea of sidecar files, and no complete upheaval of your filesystem structure.
+
+Very early alpha build, with major build changes likely in the future.
+
+**Metadata**
+
+* homepage URL: https://github.com/TagStudioDev/TagStudio
+* source URL: https://github.com/TagStudioDev/TagStudio
+* license: GPL-3.0
+* platforms: linux, darwin, (windows)
+
 ---
- pkgs/os-specific/linux/evdi/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index 7a7a5112374a..85897310893d 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "evdi";
--  version = "1.14.5";
-+  version = "1.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "DisplayLink";
-     repo = "evdi";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-G+zNFwKWtAFr2AapQoukjFQlFItIP5Q5m5TWuvTMY8k=";
-+    hash = "sha256-/XIWacrsB7qBqlLUwIGuDdahvt2dAwiK7dauFaYh7lU=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-@@ -37,8 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   makeFlags = kernel.makeFlags ++ [
--    # This was removed in https://github.com/DisplayLink/evdi/commit/9884501a20346ff85d8a8e3782e9ac9795013ced#diff-5d2a962cad1c08060cbab9e0bba5330ed63958b64ac04024593562cec55f176dL52
--    "CONFIG_DRM_EVDI=m"
-     "KVER=${kernel.modDirVersion}"
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336390

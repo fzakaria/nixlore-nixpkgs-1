@@ -1,15 +1,17 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Wed, 21 Aug 2024 15:17:45 +0000
-Message-ID: <334374.c2302347844@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] slskd: 0.21.1 -> 0.21.3
+Date: Wed, 21 Aug 2024 15:31:34 +0000
+Message-ID: <334090.r2251207274@nixpkgs.nixlore.dev>
+In-Reply-To: <334090@nixpkgs.nixlore.dev>
+References: <334090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2302347844
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334090#pullrequestreview-2251207274
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.
+Approved.
+
+Reviewed-by: melvyn2 <melvyn2@users.noreply.github.com>

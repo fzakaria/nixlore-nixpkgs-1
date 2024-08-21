@@ -1,17 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: 0.0.9 -> 0.0.9-unstable-2024-08-15
-Date: Wed, 21 Aug 2024 07:37:13 +0000
-Message-ID: <334910.r2249985628@nixpkgs.nixlore.dev>
-In-Reply-To: <334910@nixpkgs.nixlore.dev>
-References: <334910@nixpkgs.nixlore.dev>
+Subject: Re: aws-vault exec runs `bash` instead of `bashInteractive`
+Date: Wed, 21 Aug 2024 08:26:23 +0000
+Message-ID: <334665.c2301459879@nixpkgs.nixlore.dev>
+In-Reply-To: <334665@nixpkgs.nixlore.dev>
+References: <334665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334910#pullrequestreview-2249985628
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334665#issuecomment-2301459879
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Version [`0.0.10`](https://github.com/ulyssa/iamb/releases/tag/v0.0.10) of `iamb` has just been released, so let's bump it to that.
+not sure why but it seems to work fine now :s also the bash I see was added by wrapProgram, not patchShebangs. Closing for now. Ty for answer

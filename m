@@ -1,29 +1,29 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lapce-plugins: init
-Date: Wed, 21 Aug 2024 16:01:29 +0000
-Message-ID: <336097.rc1725351732@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 16:01:41 +0000
+Message-ID: <336097.rc1725351964@nixpkgs.nixlore.dev>
 In-Reply-To: <336097.patch.e496fb1bb91f@nixpkgs.nixlore.dev>
 References: <336097@nixpkgs.nixlore.dev> <336097.patch.e496fb1bb91f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336097#discussion_r1725351732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336097#discussion_r1725351964
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/lapce/plugins/ghishadow/tokyo-night/default.nix b/pkgs/applications/editors/lapce/plugins/ghishadow/tokyo-night/default.nix
+> diff --git a/pkgs/applications/editors/lapce/plugins/ghishadow/kanagawa/default.nix b/pkgs/applications/editors/lapce/plugins/ghishadow/kanagawa/default.nix
 > @@ -0,0 +1,14 @@
 > [...]
 > +
 > +lapce-utils.pluginFromRegistry {
 > +  author = "ghishadow";
-> +  name = "tokyo-night";
-> +  version = "0.2.0";
-> +  hash = "sha256-JTHsKph1tdHMH0jG9+hzJ+iEtXhQWH42H3CD8ih5e+A=";
+> +  name = "kanagawa";
+> +  version = "0.0.6";
+> +  hash = "sha256-LdNSPVF7tG4EbN50yU4yKENO6wPWkg9Y7qv7pcZoKSQ=";
 > +  meta = {
-> +    description = "A clean, dark Lapce theme that celebrates the lights of Downtown Tokyo at night.";
+> +    description = "dark colorscheme inspired by the colors of the famous painting by Katsushika Hokusai. (based on Neovim theme)";
 
 ```suggestion
-    description = "Clean, dark Lapce theme that celebrates the lights of Downtown Tokyo at night.";
+    description = "Dark colorscheme inspired by the colors of the famous painting by Katsushika Hokusai. (based on Neovim theme)";
 ```

@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
-Date: Wed, 21 Aug 2024 15:25:34 +0000
-Message-ID: <335464.merged.1724253934@nixpkgs.nixlore.dev>
-In-Reply-To: <335464@nixpkgs.nixlore.dev>
-References: <335464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semantic-release: 24.0.0 -> 24.1.0
+Date: Wed, 21 Aug 2024 15:35:26 +0000
+Message-ID: <335429.merged.1724254526@nixpkgs.nixlore.dev>
+In-Reply-To: <335429@nixpkgs.nixlore.dev>
+References: <335429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335429
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c34208511e972afa3efb409aaa368501223686bb.
+Merged into master as 43c745f567a080e93df130ccfbb91bf5319da38b.

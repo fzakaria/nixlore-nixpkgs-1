@@ -1,15 +1,15 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libuv (riscv64)
-Date: Tue, 13 Aug 2024 22:38:42 +0000
-Message-ID: <304666.c2287285338@nixpkgs.nixlore.dev>
-In-Reply-To: <304666@nixpkgs.nixlore.dev>
-References: <304666@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: limine
+Date: Wed, 21 Aug 2024 22:53:07 +0000
+Message-ID: <304746.c2303249334@nixpkgs.nixlore.dev>
+In-Reply-To: <304746@nixpkgs.nixlore.dev>
+References: <304746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304666#issuecomment-2287285338
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304746#issuecomment-2303249334
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the same error with an aarch64 LLVM compiler target using the cpuModel PR by Tristan.
+Here to say that this is still a problem.

@@ -1,34 +1,27 @@
-From: =?utf-8?q?Natalie_Klestrup_R=C3=B6ijezon?= <nat@nullable.se>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: fix compatibility with Rust 1.80
-Date: Wed, 21 Aug 2024 10:36:44 +0000
-Message-ID: <336302.patch.7d9c3fd5ccff@nixpkgs.nixlore.dev>
-In-Reply-To: <336302@nixpkgs.nixlore.dev>
-References: <336302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 21 Aug 2024 10:37:07 +0000
+Message-ID: <336137.rc1724832630@nixpkgs.nixlore.dev>
+In-Reply-To: <336137@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336302/commits/7d9c3fd5ccff13a2799e5679df50e87939318cb9
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1724832630
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vector/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -328,12 +328,11 @@ def load_plugins_from_csv(
+> [...]
+> -
+>  def run_nix_expr(expr, nixpkgs: str, **args):
+> -    '''
+> +    """
+>      :param expr nix expression to fetch current plugins
+>      :param nixpkgs Path towards a nixpkgs checkout
+> -    '''
+> +    """
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 129afebe3448..b5aefdec591f 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -67,6 +67,11 @@ rustPlatform.buildRustPackage {
-     ++ lib.optionals stdenv.isLinux [ rust-jemalloc-sys-unprefixed ]
-     ++ lib.optionals stdenv.isDarwin [ rust-jemalloc-sys Security libiconv coreutils CoreServices SystemConfiguration ];
- 
-+  # Rust 1.80.0 introduced the unexepcted_cfgs lint, which requires crates to allowlist custom cfg options that they inspect.
-+  # Upstream is working on fixing this in https://github.com/vectordotdev/vector/pull/20949, but silencing the lint lets us build again until then.
-+  # TODO remove when upgrading Vector
-+  RUSTFLAGS = "--allow unexpected_cfgs";
-+
-   # needed for internal protobuf c wrapper library
-   PROTOC = "${protobuf}/bin/protoc";
-   PROTOC_INCLUDE = "${protobuf}/include";
+aws this changed by the black formatter ?

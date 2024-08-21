@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.hebg: init 0.2.4
-Date: Wed, 21 Aug 2024 13:12:11 +0000
-Message-ID: <335566.rc1725031457@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 13:12:42 +0000
+Message-ID: <335566.rc1725032313@nixpkgs.nixlore.dev>
 In-Reply-To: <335566.patch.b8393db28431@nixpkgs.nixlore.dev>
 References: <335566@nixpkgs.nixlore.dev> <335566.patch.b8393db28431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335566#discussion_r1725031457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335566#discussion_r1725032313
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,59 @@
 > [...]
 > +
-> +  # Build, dev and test dependencies
-> +  git,
-> +  setuptools-scm,
-> +  pytestCheckHook,
-> +  pytest-check,
-> +  pytest-mock,
-> +  sphinx,
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-11bz+FbnaEVLiXT1eujMw8lvABlzVOeROOsdVgsyfjQ=";
+> +  };
+> +
+> +  build-system = [
+> +    git
 
-```suggestion
-```
-unused
+Do we really need git to build?

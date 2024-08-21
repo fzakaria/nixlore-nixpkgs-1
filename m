@@ -1,25 +1,31 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
-Date: Wed, 21 Aug 2024 09:01:36 +0000
-Message-ID: <336137.rc1724702480@nixpkgs.nixlore.dev>
-In-Reply-To: <336137.rc1724134796@nixpkgs.nixlore.dev>
-References: <336137@nixpkgs.nixlore.dev> <336137.rc1724134796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-network: init at 0.33.0
+Date: Wed, 21 Aug 2024 09:03:19 +0000
+Message-ID: <336136.rc1724705205@nixpkgs.nixlore.dev>
+In-Reply-To: <336136.patch.df2e781e36e8@nixpkgs.nixlore.dev>
+References: <336136@nixpkgs.nixlore.dev> <336136.patch.df2e781e36e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1724702480
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336136#discussion_r1724705205
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-> @@ -425,27 +443,101 @@ def generate_nix(self, _plugins, _outfile: str):
->          """Returns nothing for now, writes directly to outfile"""
->          raise NotImplementedError()
->  
-> -    def get_update(self, input_file: str, outfile: str, config: FetchConfig):
-> -        cache: Cache = Cache(self.get_current_plugins(self.nixpkgs), self.cache_file)
-> +    def filter_plugins_to_update(self, plugin: PluginDesc, to_update: List[str]) -> bool:
-> +        """Function for filtering out plugins, that user doesn't want to update.
+> diff --git a/pkgs/development/python-modules/scikit-network/default.nix b/pkgs/development/python-modules/scikit-network/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    pytest
+> +    nose
+> +    pluggy
+> +  ];
+> +
+> +  pythonImportscheck = [ "sknetwork" ];
 
-I am pretty sure this breaks the [Google style](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html) I used in this docstring. Though the closest rule I could find is https://docs.astral.sh/ruff/rules/no-signature/
+```suggestion
+  pythonImportsCheck = [ "sknetwork" ];
+```
+
+Also, looking at e.g. scikit-learn-extra, it seems to import-check all cythonized modules .. so maybe we should do that here? Or does `import sknetwork` load all of them anyway? Not sure tho

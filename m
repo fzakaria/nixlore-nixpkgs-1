@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pixelmatch: drop
-Date: Wed, 21 Aug 2024 00:14:25 +0000
-Message-ID: <335485.merged.1724199265@nixpkgs.nixlore.dev>
-In-Reply-To: <335485@nixpkgs.nixlore.dev>
-References: <335485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-alertmanager: init at 0.3.0
+Date: Wed, 21 Aug 2024 00:14:57 +0000
+Message-ID: <335409.c2299974753@nixpkgs.nixlore.dev>
+In-Reply-To: <335409@nixpkgs.nixlore.dev>
+References: <335409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335409#issuecomment-2299974753
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b3d3b2c294b56ed4db75abcea7da39a2259f79.
+@ofborg eval

@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: 2024.3 -> 2024.4
-Date: Wed, 21 Aug 2024 16:20:20 +0000
-Message-ID: <334917.merged.1724257220@nixpkgs.nixlore.dev>
-In-Reply-To: <334917@nixpkgs.nixlore.dev>
-References: <334917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 7.8.0 -> 7.8.1
+Date: Wed, 21 Aug 2024 16:47:11 +0000
+Message-ID: <334950.c2302537181@nixpkgs.nixlore.dev>
+In-Reply-To: <334950@nixpkgs.nixlore.dev>
+References: <334950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334917
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334950#issuecomment-2302537181
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7934c4670d9c1ee861cb2485344edd1a14e8443.
+Makes sense, I can definitely split up this PR!

@@ -1,34 +1,39 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.rx: update disable test reason
-Date: Wed, 21 Aug 2024 02:30:24 +0000
-Message-ID: <336219.patch.d8d49bea89b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.rx: drop nose dependency
+Date: Wed, 21 Aug 2024 02:30:25 +0000
+Message-ID: <336219.patch.7970d394fefa@nixpkgs.nixlore.dev>
 In-Reply-To: <336219@nixpkgs.nixlore.dev>
 References: <336219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336219/commits/d8d49bea89b5fcb3a8d6826e7bc8611b0b87db21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336219/commits/7970d394fefa42ddf2d75d14f2a3d50b41b1534c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rx/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/rx/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/rx/default.nix b/pkgs/development/python-modules/rx/default.nix
-index 9bbac4b45437..f7858037dfda 100644
+index f7858037dfda..5eeadcdd6244 100644
 --- a/pkgs/development/python-modules/rx/default.nix
 +++ b/pkgs/development/python-modules/rx/default.nix
-@@ -22,10 +22,7 @@ buildPythonPackage rec {
+@@ -3,7 +3,6 @@
+   fetchPypi,
+   buildPythonPackage,
+   pythonOlder,
+-  nose,
+ }:
  
-   nativeCheckInputs = [ nose ];
+ buildPythonPackage rec {
+@@ -20,8 +19,6 @@ buildPythonPackage rec {
+     sha256 = "b657ca2b45aa485da2f7dcfd09fac2e554f7ac51ff3c2f8f2ff962ecd963d91c";
+   };
  
--  # Some tests are nondeterministic. (`grep sleep -r tests`)
--  # test_timeout_schedule_action_cancel: https://hydra.nixos.org/build/74954646
--  # test_new_thread_scheduler_timeout: https://hydra.nixos.org/build/74949851
--  doCheck = false;
-+  doCheck = false; # PyPI tarball does not provides tests
+-  nativeCheckInputs = [ nose ];
+-
+   doCheck = false; # PyPI tarball does not provides tests
  
    pythonImportsCheck = [ "rx" ];
- 

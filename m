@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-ev: 0-unstable-2024-07-11 -> 0-unstable-2024-08-06
-Date: Wed, 21 Aug 2024 00:20:46 +0000
-Message-ID: <333378.merged.1724199646@nixpkgs.nixlore.dev>
-In-Reply-To: <333378@nixpkgs.nixlore.dev>
-References: <333378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xml-security-c: retired from Apache
+Date: Wed, 21 Aug 2024 00:51:41 +0000
+Message-ID: <333249.c2300005216@nixpkgs.nixlore.dev>
+In-Reply-To: <333249@nixpkgs.nixlore.dev>
+References: <333249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333378
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333249#issuecomment-2300005216
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa9849e0d0e6c1a94c67d4a6eb7219f66abab577.
+Result of `nixpkgs-review pr 333249` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- opensaml-cpp
+- shibboleth-sp
+- xml-security-c
+- xml-tooling-c

@@ -1,19 +1,21 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "kefniark" <kefniark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Wed, 21 Aug 2024 03:40:24 +0000
-Message-ID: <324911.c2300604050@nixpkgs.nixlore.dev>
-In-Reply-To: <324911@nixpkgs.nixlore.dev>
-References: <324911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlay: init at 0.6.0
+Date: Wed, 21 Aug 2024 06:20:42 +0000
+Message-ID: <324684.c2301221721@nixpkgs.nixlore.dev>
+In-Reply-To: <324684@nixpkgs.nixlore.dev>
+References: <324684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#issuecomment-2300604050
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324684#issuecomment-2301221721
+X-GitHub-Login: kefniark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Long story is, I have a tiny box with Intel Celeron J1800 processor that was intended to be a client of so-called "cloud desktop", and I repurposed that device as a VPN gateway server running at a different city for the past few years. It was running on top of XCP-ng, so I thought, why not try the new Xen package/module to see if it works. However, that device has an existed but broken UEFI support, so I'm testing with legacy boot.
+> @kefniark (let me know if you're interested in maintaining this).
 
-When encountering the failure, my first instinct goes, the hardware is just too crappy and I should test this on the aforementioned B360M machine to confirm if it's a regression, since I remember the legacy boot is the only option for enabling the Dom0 module before we remove that assertion blocking EFI.
+Yes sure, I'm using the tool on regular basis so I can keep updating it.
+For example, there was a version `v0.5.1` few days ago https://github.com/snyk/parlay/releases
 
-In case no one has noticed the fact that legacy boot is broken, and there might be a regression, I think I'd better bring this up. However I would also agree with @emilazy, since the support for `systemd-boot` is already beautifully implemented and the chance of encountering legacy-only hardware are relatively slim.
+Is there anything we can do to get this PR reviewed and merged?
+I feel that when the PR drift over page 50+, it's unlikely to get any attention anymore 😄

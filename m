@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
-Date: Sun, 18 Aug 2024 15:50:24 +0000
-Message-ID: <324018.rc1721007189@nixpkgs.nixlore.dev>
-In-Reply-To: <324018.patch.7f83e6f787d2@nixpkgs.nixlore.dev>
-References: <324018@nixpkgs.nixlore.dev> <324018.patch.7f83e6f787d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazarus-qt6: init at 3.4-0
+Date: Wed, 21 Aug 2024 01:27:52 +0000
+Message-ID: <324035.rc1724165018@nixpkgs.nixlore.dev>
+In-Reply-To: <324035.patch.ea0f38754d3c@nixpkgs.nixlore.dev>
+References: <324035@nixpkgs.nixlore.dev> <324035.patch.ea0f38754d3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#discussion_r1721007189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324035#discussion_r1724165018
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gepetto-viewer/package.nix b/pkgs/by-name/ge/gepetto-viewer/package.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  lib,
-> +  libsForQt5,
-> +  makeBinaryWrapper,
-> +  python3Packages,
-> +  stdenv,
-> +}:
-> +stdenv.mkDerivation {
-> +  inherit (python3Packages.gepetto-viewer-unwrapped) pname version meta;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16106,11 +16106,18 @@ with pkgs;
+>      fpc = fpc;
+>    };
+>  
+> -  lazarus-qt = libsForQt5.callPackage ../development/compilers/fpc/lazarus.nix {
 
-I don't understand why we don't combine this and the unwrapped package
+An alias for `lazarus-qt` should be added to `pkgs/top-level/aliases.nix` for backwards compatibility

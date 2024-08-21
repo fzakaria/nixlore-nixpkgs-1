@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: Add `environmentFile` option
-Date: Wed, 21 Aug 2024 16:12:23 +0000
-Message-ID: <334830.c2302467747@nixpkgs.nixlore.dev>
-In-Reply-To: <334830@nixpkgs.nixlore.dev>
-References: <334830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: 2024.3 -> 2024.4
+Date: Wed, 21 Aug 2024 16:20:14 +0000
+Message-ID: <334917.r2251323197@nixpkgs.nixlore.dev>
+In-Reply-To: <334917@nixpkgs.nixlore.dev>
+References: <334917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334830#issuecomment-2302467747
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334917#pullrequestreview-2251323197
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish I could merge this, do you mind having a look at the broken test you're trying to introduce?
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numba: fix compatibility with numpy 2.0.1
-Date: Wed, 21 Aug 2024 11:17:34 +0000
-Message-ID: <336281.merged.1724239054@nixpkgs.nixlore.dev>
-In-Reply-To: <336281@nixpkgs.nixlore.dev>
-References: <336281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler-merchant: fix wrong templates and spa dirs
+Date: Wed, 21 Aug 2024 11:18:21 +0000
+Message-ID: <336298.r2250516767@nixpkgs.nixlore.dev>
+In-Reply-To: <336298@nixpkgs.nixlore.dev>
+References: <336298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336281
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336298#pullrequestreview-2250516767
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b05f23166a6bab439c2791eeb964d2b9dd832310.
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>

@@ -1,28 +1,55 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.lze: init at 1.8.4
-Date: Wed, 21 Aug 2024 07:27:58 +0000
-Message-ID: <336067.rc1724552741@nixpkgs.nixlore.dev>
-In-Reply-To: <336067.rc1724478072@nixpkgs.nixlore.dev>
-References: <336067@nixpkgs.nixlore.dev> <336067.rc1724478072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.numba: fix compatibility with numpy 2.0.1
+Date: Wed, 21 Aug 2024 07:30:38 +0000
+Message-ID: <336281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336067#discussion_r1724552741
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336281
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -2489,6 +2489,29 @@ buildLuarocksPackage {
-> [...]
->  
-> +lze = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder }:
-> +buildLuarocksPackage {
-> +  pname = "lze";
-> +  version = "1.5.0-1";
-> +  knownRockspec = (fetchurl {
-> +    url    = "mirror://luarocks/lze-1.5.0-1.rockspec";
-> +    sha256 = "1ag7kczm71s6wfjhsahcmxxj8xizxb2xlk6fcw5lvgqvibvcv5w1";
+## Description of changes
 
-Strange, I thought the latest version of luarocks-nix output `hash`.
-But maybe I'm mistaken. Anyways, as long as this is generated using luarocks-nix from this package set, it's not an issue.
+`numba` got broken by the [latest numpy update](https://github.com/NixOS/nixpkgs/pull/329147).
+While waiting for the next release, this patch should let it build.
+
+Upstream issue: https://github.com/numba/numba/issues/9687
+Upstream PR: https://github.com/numba/numba/pull/9683
+
+cc @doronbehar
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336281
+base-commit: c374d94f1536013ca8e92341b540eba4c22f9c62

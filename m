@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "j-brn" <j-brn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-storage-azcopy: 10.25.1 -> 10.26.0
-Date: Wed, 21 Aug 2024 00:31:05 +0000
-Message-ID: <331447.merged.1724200265@nixpkgs.nixlore.dev>
-In-Reply-To: <331447@nixpkgs.nixlore.dev>
-References: <331447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kvmfr: backport security patch for potential buffer overflow & build fix for linux_6_10
+Date: Wed, 21 Aug 2024 07:45:27 +0000
+Message-ID: <331206.c2301368477@nixpkgs.nixlore.dev>
+In-Reply-To: <331206@nixpkgs.nixlore.dev>
+References: <331206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331447
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331206#issuecomment-2301368477
+X-GitHub-Login: j-brn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f75dcd59181a792ca29b338c92610447c8c1b412.
+> I am waiting for this. Any news?
+
+Just waiting for someone to merge it.  The change is ready to use, I'm already using the updated derivation with an overlay.

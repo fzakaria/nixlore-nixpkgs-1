@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_19: 19.1.0-rc2 -> 19.1.0-rc3
-Date: Wed, 21 Aug 2024 14:34:55 +0000
-Message-ID: <336228.c2302206324@nixpkgs.nixlore.dev>
-In-Reply-To: <336228@nixpkgs.nixlore.dev>
-References: <336228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
+Date: Wed, 21 Aug 2024 14:35:25 +0000
+Message-ID: <336261.c2302207607@nixpkgs.nixlore.dev>
+In-Reply-To: <336261@nixpkgs.nixlore.dev>
+References: <336261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336228#issuecomment-2302206324
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261#issuecomment-2302207607
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build llvmPackages_19.clang
+I would definitely use something else than Bash too.

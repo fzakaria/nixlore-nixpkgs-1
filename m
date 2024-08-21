@@ -1,19 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: init @ 2.1.0
-Date: Tue, 20 Aug 2024 17:27:28 +0000
-Message-ID: <318594.c2299380638@nixpkgs.nixlore.dev>
-In-Reply-To: <318594@nixpkgs.nixlore.dev>
-References: <318594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bazel=5F7_7.1.2_=E2=86=92_7.3.x?=
+Date: Wed, 21 Aug 2024 16:16:36 +0000
+Message-ID: <318833.c2302477240@nixpkgs.nixlore.dev>
+In-Reply-To: <318833@nixpkgs.nixlore.dev>
+References: <318833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318594#issuecomment-2299380638
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318833#issuecomment-2302477240
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I closed the PR because I'm sick and tired of wasting my time trying to please the code-checking gods.
-
-`package.nix` is a perfectly valid Nix expression. Regardless, I formatted it twice with two different Nix formatters and the code was still rejected. This is not the first time I've had to battle with the Nixpkgs code checking bot. I write valid Nix code. I'm not trying to paint a Nix Picasso. 
-
-Frankly, I've had enough.
+@jtszalay has very kindly helped to get the build deps to a reproducible state, and we now have what should be a working derivation (for linux).

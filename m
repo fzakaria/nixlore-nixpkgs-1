@@ -1,32 +1,31 @@
-From: "Brojan96" <Brojan96@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Ente Auth
-Date: Wed, 21 Aug 2024 08:46:52 +0000
-Message-ID: <336291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 21 Aug 2024 08:55:26 +0000
+Message-ID: <336137.c2301523340@nixpkgs.nixlore.dev>
+In-Reply-To: <336137@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336291
-X-GitHub-Login: Brojan96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#issuecomment-2301523340
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> I need to validate each URL update
 
-Ente's 2FA app. An end-to-end encrypted, cross platform and free app for storing your 2FA codes with cloud backups. Works offline. You can even use it without signing up for an account if you don't want the cloud backups or multi-device sync.
+This should be easy with `nixpkgs-review`:
 
-**Metadata**
+Result of `nixpkgs-review pr 336137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* homepage URL: [https://auth.ente.io](https://auth.ente.io)
-* source URL: [https://github.com/ente-io/ente/tree/main/auth](https://github.com/ente-io/ente/tree/main/auth)
-* license:  AGPL-3.0 license
-* platforms: linux, windows, android, ios, apple silicon macOS, web
+  3 packages built:
 
----
+- luarocks-packages-updater
+- nixpkgs-manual
+- vimPluginsUpdater
 
-Add a :+1: [reaction] to [issues you find important].
+Which means no Vim plugins were changed/removed/added. I also quickly glanced over the diff on generated.nix after the full plugin update and didn't find any plugins that were moved/removed/added (before I created the PR there were a few bugs with sorting).
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+> This deprecated.json thing is a total mess. What would cleanup look like?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/336291
+What do you mean? The file `deprecated.json` or the code for it? If the code, it is in a good state compared to other parts of the code I've seen in this file.

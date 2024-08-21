@@ -1,53 +1,173 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taler-merchant: fix wrong templates and spa dirs
-Date: Wed, 21 Aug 2024 09:48:29 +0000
-Message-ID: <336298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taler-merchant: fix wrong templates and spa dirs
+Date: Wed, 21 Aug 2024 09:48:30 +0000
+Message-ID: <336298.patch.e0832b1bd8e6@nixpkgs.nixlore.dev>
+In-Reply-To: <336298@nixpkgs.nixlore.dev>
+References: <336298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336298/commits/e0832b1bd8e6f6f5ff6cfc1f639792971f938208
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The taler-exchange package is wrongfully used when initializing the
+`templates` and `spa` directories, which results in the merchant not
+working.
 
-- The taler-exchange package is wrongfully used when initializing the `templates` and `spa` directories, which results in the merchant not working.
-
-Replacing this relative path searching with an absolute path pointing to the correct merchant directories fixes this.
-
-- Also removed `configureFlags` since `gnunet` and `taler-exchange` seem to be detected properly without being explicitly specified.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Replacing this relative path searching with an absolute path pointing to
+the correct merchant directories fixes this.
 ---
+ .../0001-add-TALER_TEMPLATING_init_path.patch | 75 +++++++++++++++++++
+ pkgs/by-name/ta/taler-exchange/package.nix    |  2 +
+ pkgs/by-name/ta/taler-merchant/package.nix    | 24 +++++-
+ 3 files changed, 97 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/ta/taler-exchange/0001-add-TALER_TEMPLATING_init_path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336298
-base-commit: c0e8cb5d87ba69221c84a897f01182b62044a34e
+diff --git a/pkgs/by-name/ta/taler-exchange/0001-add-TALER_TEMPLATING_init_path.patch b/pkgs/by-name/ta/taler-exchange/0001-add-TALER_TEMPLATING_init_path.patch
+new file mode 100644
+index 000000000000..60ea8051366e
+--- /dev/null
++++ b/pkgs/by-name/ta/taler-exchange/0001-add-TALER_TEMPLATING_init_path.patch
+@@ -0,0 +1,75 @@
++From 3ca51717bbb7643eb0629729d0680cca75ce34c8 Mon Sep 17 00:00:00 2001
++From: eljamm <fedi.jamoussi@protonmail.ch>
++Date: Wed, 14 Aug 2024 11:14:41 +0100
++Subject: [PATCH] add TALER_TEMPLATING_init_path
++
++The merchant uses `TALER_TEMPLATING_init` function from the exchange's
++headers, which makes it harder to patch in the correct directory.
++
++To circumvent this, a similar function that takes the templates path
++directly is added.
++---
++ src/include/taler_templating_lib.h |  9 +++++++++
++ src/templating/templating_api.c    | 25 +++++++++++++++++++++++++
++ 2 files changed, 34 insertions(+)
++
++diff --git a/src/include/taler_templating_lib.h b/src/include/taler_templating_lib.h
++index 6af6db715..343004ef1 100644
++--- a/src/include/taler_templating_lib.h
+++++ b/src/include/taler_templating_lib.h
++@@ -120,6 +120,16 @@ TALER_TEMPLATING_reply_error (struct MHD_Connection *connection,
++ enum GNUNET_GenericReturnValue
++ TALER_TEMPLATING_init (const char *subsystem);
++
+++/**
+++ * Preload templates from path.
+++ *
+++ * @param subsystem name of the subsystem, "merchant" or "exchange"
+++ * @param path name of the absolute template path
+++ * @return #GNUNET_OK on success
+++ */
+++enum GNUNET_GenericReturnValue
+++TALER_TEMPLATING_init_path (const char *subsystem, const char *path);
+++
++
++ /**
++  * Nicely shut down templating subsystem.
++diff --git a/src/templating/templating_api.c b/src/templating/templating_api.c
++index 88a17c682..a9afa2b70 100644
++--- a/src/templating/templating_api.c
+++++ b/src/templating/templating_api.c
++@@ -506,6 +506,31 @@ TALER_TEMPLATING_init (const char *subsystem)
++ }
++
++
+++enum GNUNET_GenericReturnValue
+++TALER_TEMPLATING_init_path (const char *subsystem, const char *path)
+++{
+++  char *dn;
+++  int ret;
+++
+++  {
+++    GNUNET_asprintf (&dn,
+++                     "%s/%s/templates/",
+++                     path,
+++                     subsystem);
+++  }
+++  ret = GNUNET_DISK_directory_scan (dn,
+++                                    &load_template,
+++                                    NULL);
+++  GNUNET_free (dn);
+++  if (-1 == ret)
+++  {
+++    GNUNET_break (0);
+++    return GNUNET_SYSERR;
+++  }
+++  return GNUNET_OK;
+++}
+++
+++
++ void
++ TALER_TEMPLATING_done (void)
++ {
++--
++2.45.2
++
+diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
+index 4bea04b1c29e..5460db04a5e4 100644
+--- a/pkgs/by-name/ta/taler-exchange/package.nix
++++ b/pkgs/by-name/ta/taler-exchange/package.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation {
+     hash = "sha256-yHRRMlqFA2OiFg0rBVzn7130wyVaxKn2dChFTPnVtbs=";
+   };
+ 
++  patches = [ ./0001-add-TALER_TEMPLATING_init_path.patch ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+diff --git a/pkgs/by-name/ta/taler-merchant/package.nix b/pkgs/by-name/ta/taler-merchant/package.nix
+index b5762464c3ab..dcc45968894f 100644
+--- a/pkgs/by-name/ta/taler-merchant/package.nix
++++ b/pkgs/by-name/ta/taler-merchant/package.nix
+@@ -8,6 +8,7 @@
+   libtool,
+   pkg-config,
+   autoreconfHook,
++  makeWrapper,
+   jq,
+ }:
+ 
+@@ -36,9 +37,20 @@ stdenv.mkDerivation {
+     ln -s ${taler-wallet-core}/spa.html $sourceRoot/contrib/
+   '';
+ 
++  # Use an absolute path for `templates` and `spa` directories, else a relative
++  # path to the `taler-exchange` package is used.
++  postPatch = ''
++    substituteInPlace src/backend/taler-merchant-httpd.c \
++      --replace-fail 'TALER_TEMPLATING_init ("merchant");' "TALER_TEMPLATING_init_path (\"merchant\", \"$out/share/taler\");"
++
++    substituteInPlace src/backend/taler-merchant-httpd_spa.c \
++      --replace-fail 'GNUNET_DISK_directory_scan (dn,' "GNUNET_DISK_directory_scan (\"$out/share/taler/merchant/spa/\","
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
++    makeWrapper
+   ];
+ 
+   buildInputs = taler-exchange.buildInputs ++ [
+@@ -59,10 +71,14 @@ stdenv.mkDerivation {
+     popd
+   '';
+ 
+-  configureFlags = [
+-    "--with-gnunet=${gnunet}"
+-    "--with-exchange=${taler-exchange}"
+-  ];
++  # NOTE: The executables that need database access fail to detect the
++  # postgresql library in `$out/lib/taler`, so we need to wrap them.
++  postInstall = ''
++    for exec in dbinit httpd webhook wirewatch depositcheck exchange; do
++      wrapProgram $out/bin/taler-merchant-$exec \
++        --prefix LD_LIBRARY_PATH : "$out/lib/taler"
++    done
++  '';
+ 
+   enableParallelBuilding = true;
+ 

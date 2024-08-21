@@ -1,55 +1,59 @@
-From: "Underknowledge" <Underknowledge@users.noreply.github.com>
+From: "Underknowledge" <Wagner.beccard+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] prometheus-redfish-exporter: init at 0.11.0
-Date: Wed, 21 Aug 2024 12:50:08 +0000
-Message-ID: <336321@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] Create redfish.nix
+Date: Wed, 21 Aug 2024 12:50:09 +0000
+Message-ID: <336321.patch.6b223d15c2ad@nixpkgs.nixlore.dev>
+In-Reply-To: <336321@nixpkgs.nixlore.dev>
+References: <336321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336321/commits/6b223d15c2ad87280ad5148d8d0507121830d6ac
 X-GitHub-Login: Underknowledge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For the sys admins out there.
-Redfish exporter that can pull hardware info out of an server.
-see:
-https://github.com/jenningsloy318/redfish_exporter
-as for settings, follows closely the ping exporter.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-
-  prometheus-redfish-exporter: init at 0.11.0
-  module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../servers/monitoring/prometheus/redfish.nix | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/redfish.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336321
-base-commit: 3c0be6ff38ccf079cb7976a571c5c865a19230a6
+diff --git a/pkgs/servers/monitoring/prometheus/redfish.nix b/pkgs/servers/monitoring/prometheus/redfish.nix
+new file mode 100644
+index 000000000000..6fbc010f3bb8
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/redfish.nix
+@@ -0,0 +1,34 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "redfish-exporter";
++  version = "0.11.0"; 
++
++  src = fetchFromGitHub {
++    owner = "jenningsloy318";
++    repo = "redfish_exporter";
++    rev = "d388474c4024d09df0f3ab0290068e9072a7cf21";
++    hash = "sha256-TkbME8rdmDvxzpK3KKk4XKS35oVGWaDVBzqiAjx+6sA==";
++  };
++
++  vendorHash = "sha256-M/5n6LFX8T0BCbM/TdA1qJN/3lNXLi/ZVlWucenp0yk=";
++  
++  ldflags = [
++    "-X 'main.Version=${version}'"
++    "-X 'main.BuildRevision=${src.rev}'"
++    "-X 'main.BuildBranch=master'"
++  ];
++
++  # Todo?
++  #   passthru.tests = { inherit (nixosTests.prometheus-exporters) redfish; };
++  # https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/prometheus-exporters.nix
++
++  meta = with lib; {
++    description = "Prometheus exporter for Redfish metrics";
++    mainProgram = "redfish_exporter";
++    homepage = "https://github.com/jenningsloy318/redfish_exporter";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ Underknowledge ];
++    platforms = platforms.linux;
++  };
++}

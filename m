@@ -1,50 +1,68 @@
 From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tauon: update substituteInPlace patches
-Date: Wed, 21 Aug 2024 19:40:45 +0000
-Message-ID: <336391.patch.a2fcb4e05cde@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tauon: remove unused depedencies and fix runtime dependency
+Date: Wed, 21 Aug 2024 19:40:46 +0000
+Message-ID: <336391.patch.b24f9173e6b7@nixpkgs.nixlore.dev>
 In-Reply-To: <336391@nixpkgs.nixlore.dev>
 References: <336391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391/commits/a2fcb4e05cde503620449cda5f38ed893781c31c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391/commits/b24f9173e6b78a9a65704e049e6eefe47fa90fa2
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+game-music-emu needs to be in LD_LIBRARY_PATH for the app to find it.
+gst-python and pylyrics are no longer used.
+tauon does have optional support for libjxl, but it's via the python
+library pyjxl and not directly with the C library.
 ---
- pkgs/applications/audio/tauon/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/tauon/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index 08cca1791ce2..9a5f5b9e6cce 100644
+index 9a5f5b9e6cce..660348fcf84d 100644
 --- a/pkgs/applications/audio/tauon/default.nix
 +++ b/pkgs/applications/audio/tauon/default.nix
-@@ -47,20 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -6,7 +6,6 @@
+   python3Packages,
+   ffmpeg,
+   flac,
+-  libjxl,
+   librsvg,
+   game-music-emu,
+   gobject-introspection,
+@@ -92,10 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+     with python3Packages;
+     [
+       beautifulsoup4
+-      gst-python
+       dbus-python
+       isounidecode
+-      libjxl
++      jxlpy
+       musicbrainzngs
+       mutagen
+       natsort
+@@ -105,7 +103,6 @@ stdenv.mkDerivation (finalAttrs: {
+       pychromecast
+       pylast
+       pygobject3
+-      pylyrics
+       pysdl2
+       requests
+       send2trash
+@@ -116,7 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-   postPatch = ''
-     substituteInPlace tauon.py \
--      --replace 'install_mode = False' 'install_mode = True' \
--      --replace 'install_directory = os.path.dirname(os.path.abspath(__file__))' 'install_directory = "${placeholder "out"}/share/tauon"'
-+      --replace-fail 'install_mode = False' 'install_mode = True' \
-+      --replace-fail 'install_directory = os.path.dirname(os.path.abspath(__file__))' 'install_directory = "${placeholder "out"}/share/tauon"'
- 
-     substituteInPlace t_modules/t_main.py \
--      --replace 'install_mode = False' 'install_mode = True' \
--      --replace 'libopenmpt.so' '${lib.getLib libopenmpt}/lib/libopenmpt.so' \
--      --replace 'lib/libphazor.so' '../../lib/libphazor.so'
-+      --replace-fail 'install_mode = False' 'install_mode = True' \
-+      --replace-fail 'libopenmpt.so' '${lib.getLib libopenmpt}/lib/libopenmpt.so'
- 
-     substituteInPlace t_modules/t_phazor.py \
--      --replace 'lib/libphazor.so' '../../lib/libphazor.so'
-+      --replace-fail 'lib/libphazor.so' '../../lib/libphazor.so'
- 
--    substituteInPlace compile-phazor.sh --replace 'gcc' '${stdenv.cc.targetPrefix}cc'
-+    substituteInPlace compile-phazor.sh --replace-fail 'gcc' '${stdenv.cc.targetPrefix}cc'
- 
--    substituteInPlace extra/tauonmb.desktop --replace 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
-+    substituteInPlace extra/tauonmb.desktop --replace-fail 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
-   '';
- 
-   postBuild = ''
+   makeWrapperArgs = [
+     "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}"
+-    "--prefix LD_LIBRARY_PATH : ${pulseaudio}/lib"
++    "--prefix LD_LIBRARY_PATH : ${
++      lib.makeLibraryPath [
++        game-music-emu
++        pulseaudio
++      ]
++    }"
+     "--prefix PYTHONPATH : $out/share/tauon"
+     "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
+   ];

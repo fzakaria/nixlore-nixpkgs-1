@@ -1,38 +1,21 @@
-From: "Kamillaova" <me@kamillaova.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] raycast: 1.81.0 -> 1.81.2
-Date: Wed, 21 Aug 2024 19:17:10 +0000
-Message-ID: <336387.patch.fa7d5c83809e@nixpkgs.nixlore.dev>
-In-Reply-To: <336387@nixpkgs.nixlore.dev>
-References: <336387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyopengltk: init at 0.0.4
+Date: Wed, 21 Aug 2024 19:18:24 +0000
+Message-ID: <336360.c2302840695@nixpkgs.nixlore.dev>
+In-Reply-To: <336360@nixpkgs.nixlore.dev>
+References: <336360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336387/commits/fa7d5c83809e1ba4487399402847178cd1a976d4
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336360#issuecomment-2302840695
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e361a53fe3635760c674ebe3d87e99d427617ee)
----
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+$ nix-build -A python3Packages.pyopengltk.passthru.tests
+/nix/store/lxgj4j0lz9dy0m8j229frqr3r5gk5ann-cube
+$ result/bin/cube
+```
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 1e737623407e..1b866a70691b 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -11,12 +11,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.81.0";
-+  version = "1.81.2";
- 
-   src = fetchurl {
-     name = "Raycast.dmg";
-     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-tyBlis+KfayGINWoxtISkG2A40lpYhAQbsEmLL0LmzI=";
-+    hash = "sha256-Yz4H71doc5QC+AX5iSmOwewuKjU9dnK5ijVzYoOedYc=";
-   };
- 
-   dontPatch = true;
+![image](https://github.com/user-attachments/assets/c7e0103c-2b8c-478d-be7b-62bc6e65a7b2)

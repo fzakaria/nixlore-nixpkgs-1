@@ -1,17 +1,27 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: fix relative path in code handling backup
-Date: Wed, 21 Aug 2024 07:31:45 +0000
-Message-ID: <335881.c2301340961@nixpkgs.nixlore.dev>
-In-Reply-To: <335881@nixpkgs.nixlore.dev>
-References: <335881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] hwinfo: several improvements
+Date: Wed, 21 Aug 2024 07:32:05 +0000
+Message-ID: <335909.rc1724559770@nixpkgs.nixlore.dev>
+In-Reply-To: <335909.patch.5e5aa9d27464@nixpkgs.nixlore.dev>
+References: <335909@nixpkgs.nixlore.dev> <335909.patch.5e5aa9d27464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335881#issuecomment-2301340961
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335909#discussion_r1724559770
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor There are merge conflicts with a previous PR that wasn't backported: https://github.com/NixOS/nixpkgs/pull/331029
+> diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
+> @@ -63,6 +59,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    passthru.tests = {
+>      version = testers.testVersion { package = finalAttrs.finalPackage; };
+> +    no-usr = testers.testEqualContents {
+> +      assertion = "There should be no /usr/ paths in the binaries";
+> +      # There is a bash script that refers to lshal, which is deprecated and not available in Nixpkgs.
+> +      # We'll allow this line, but nothing else.
+> +      expected = writeText "expected" ''
+> +        if [ -x /usr/bin/lshal ] ; then
 
-I got it resolved locally, but idk how to publish it here so that the backport can continue ?
+How does this work? It looks like an unfinished if-block?

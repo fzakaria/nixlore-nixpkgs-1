@@ -1,49 +1,158 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildMozillaMach: prune patches, support rust-cbindgen 0.27, backport fix for explicity sync on nvidia gpus
-Date: Wed, 21 Aug 2024 00:13:05 +0000
-Message-ID: <336204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildMozillaMach: prune patches
+Date: Wed, 21 Aug 2024 00:13:06 +0000
+Message-ID: <336204.patch.a7ca8656884b@nixpkgs.nixlore.dev>
+In-Reply-To: <336204@nixpkgs.nixlore.dev>
+References: <336204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336204/commits/a7ca8656884bf103b5dbab8d89b34cc53fbdd273
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See individual commits.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These do not apply to any version we carry any longer.
 ---
+ .../firefox/122.0-libvpx-mozbz1875201.patch   | 80 -------------------
+ .../networking/browsers/firefox/common.nix    | 33 +-------
+ 2 files changed, 4 insertions(+), 109 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336204
-base-commit: 4c7a1e34ddacff0c683babb1bebf94839a075af5
+diff --git a/pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch b/pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch
+deleted file mode 100644
+index 4acf0fa6a7fc..000000000000
+--- a/pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch
++++ /dev/null
+@@ -1,80 +0,0 @@
+-This patch is a rebase of https://bugzilla.mozilla.org/attachment.cgi?id=9377318
+-on top of Firefox 122.0.
+-
+-Fixes: https://bugzilla.mozilla.org/show_bug.cgi?id=1875201
+-
+-diff --git a/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build b/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build
+-index c5dabce8b0..e325905282 100644
+---- a/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build
+-+++ b/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build
+-@@ -5,6 +5,8 @@
+- 
+-   ### This moz.build was AUTOMATICALLY GENERATED from a GN config,  ###
+-   ### DO NOT edit it by hand.                                       ###
+-+if not CONFIG["MOZ_SYSTEM_LIBVPX"]:
+-+    LOCAL_INCLUDES += [ "/media/libvpx/libvpx/" ]
+- 
+- COMPILE_FLAGS["OS_INCLUDES"] = []
+- AllowCompilerWarnings()
+-@@ -25,7 +27,6 @@ LOCAL_INCLUDES += [
+-     "!/ipc/ipdl/_ipdlheaders",
+-     "!/third_party/libwebrtc/gen",
+-     "/ipc/chromium/src",
+--    "/media/libvpx/libvpx/",
+-     "/third_party/libwebrtc/",
+-     "/third_party/libwebrtc/third_party/abseil-cpp/",
+-     "/tools/profiler/public"
+-diff --git a/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build b/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build
+-index 77a6b3870b..d515bc0595 100644
+---- a/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build
+-+++ b/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build
+-@@ -5,6 +5,8 @@
+- 
+-   ### This moz.build was AUTOMATICALLY GENERATED from a GN config,  ###
+-   ### DO NOT edit it by hand.                                       ###
+-+if not CONFIG["MOZ_SYSTEM_LIBVPX"]:
+-+    LOCAL_INCLUDES += [ "/media/libvpx/libvpx/" ]
+- 
+- COMPILE_FLAGS["OS_INCLUDES"] = []
+- AllowCompilerWarnings()
+-@@ -25,7 +27,6 @@ LOCAL_INCLUDES += [
+-     "!/ipc/ipdl/_ipdlheaders",
+-     "!/third_party/libwebrtc/gen",
+-     "/ipc/chromium/src",
+--    "/media/libvpx/libvpx/",
+-     "/media/libyuv/",
+-     "/media/libyuv/libyuv/include/",
+-     "/third_party/libwebrtc/",
+-diff --git a/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build b/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build
+-index 4bece72807..5cc8d30e1a 100644
+---- a/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build
+-+++ b/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build
+-@@ -5,6 +5,8 @@
+- 
+-   ### This moz.build was AUTOMATICALLY GENERATED from a GN config,  ###
+-   ### DO NOT edit it by hand.                                       ###
+-+if not CONFIG["MOZ_SYSTEM_LIBVPX"]:
+-+    LOCAL_INCLUDES += [ "/media/libvpx/libvpx/" ]
+- 
+- COMPILE_FLAGS["OS_INCLUDES"] = []
+- AllowCompilerWarnings()
+-@@ -25,7 +27,6 @@ LOCAL_INCLUDES += [
+-     "!/ipc/ipdl/_ipdlheaders",
+-     "!/third_party/libwebrtc/gen",
+-     "/ipc/chromium/src",
+--    "/media/libvpx/libvpx/",
+-     "/media/libyuv/",
+-     "/media/libyuv/libyuv/include/",
+-     "/third_party/libwebrtc/",
+-diff --git a/third_party/libwebrtc/moz.build b/third_party/libwebrtc/moz.build
+-index 7baea55b7e..86d4f0f288 100644
+---- a/third_party/libwebrtc/moz.build
+-+++ b/third_party/libwebrtc/moz.build
+-@@ -436,7 +436,6 @@ DIRS += [
+-     "/third_party/libwebrtc/third_party/abseil-cpp/absl/types/span_gn",
+-     "/third_party/libwebrtc/third_party/abseil-cpp/absl/types/variant_gn",
+-     "/third_party/libwebrtc/third_party/abseil-cpp/absl/utility/utility_gn",
+--    "/third_party/libwebrtc/third_party/libvpx/libvpx_gn",
+-     "/third_party/libwebrtc/third_party/libyuv/libyuv_gn",
+-     "/third_party/libwebrtc/third_party/pffft/pffft_gn",
+-     "/third_party/libwebrtc/third_party/rnnoise/rnn_vad_gn",
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 4d28004a0d0d..438f0c3078d5 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -234,32 +234,10 @@ buildStdenv.mkDerivation {
+     "profilingPhase"
+   ];
+ 
+-  patches = lib.optionals (lib.versionAtLeast version "120" && lib.versionOlder version "122") [
+-    # dbus cflags regression fix
+-    # https://bugzilla.mozilla.org/show_bug.cgi?id=1864083
+-    (fetchpatch {
+-      url = "https://hg.mozilla.org/mozilla-central/raw-rev/f1f5f98290b3";
+-      hash = "sha256-5PzVNJvPNX8irCqj1H38SFDydNJZuBHx167e1TQehaI=";
+-    })
+-  ]
+-  ++ lib.optional (lib.versionAtLeast version "111") ./env_var_for_system_dir-ff111.patch
+-  ++ lib.optional (lib.versionAtLeast version "96" && lib.versionOlder version "121") ./no-buildconfig-ffx96.patch
+-  ++ lib.optional (lib.versionAtLeast version "121") ./no-buildconfig-ffx121.patch
+-  ++ lib.optionals (lib.versionAtLeast version "120" && lib.versionOlder version "120.0.1") [
+-    (fetchpatch {
+-      # Do not crash on systems without an expected statically assumed page size.
+-      # https://phabricator.services.mozilla.com/D194458
+-      name = "mozbz1866025.patch";
+-      url = "https://hg.mozilla.org/mozilla-central/raw-rev/42c80086da4468f407648f2f57a7222aab2e9951";
+-      hash = "sha256-cWOyvjIPUU1tavPRqg61xJ53XE4EJTdsFzadfVxyTyM=";
+-    })
+-  ]
+-  ++ lib.optionals (lib.versionOlder version "122") [
+-    ./bindgen-0.64-clang-18.patch
+-  ]
+-  ++ lib.optionals (lib.versionAtLeast version "122" && lib.versionOlder version "123") [
+-    ./122.0-libvpx-mozbz1875201.patch
+-  ]
++  patches = lib.optionals (lib.versionAtLeast version "111") [ ./env_var_for_system_dir-ff111.patch ]
++  ++ lib.optionals (lib.versionAtLeast version "96" && lib.versionOlder version "121") [ ./no-buildconfig-ffx96.patch ]
++  ++ lib.optionals (lib.versionAtLeast version "121") [ ./no-buildconfig-ffx121.patch ]
++  ++ lib.optionals (lib.versionOlder version "122") [ ./bindgen-0.64-clang-18.patch  ]
+   ++ lib.optionals (lib.versionOlder version "123") [
+     (fetchpatch {
+       name = "clang-18.patch";
+@@ -267,9 +245,6 @@ buildStdenv.mkDerivation {
+       hash = "sha256-2IpdSyye3VT4VB95WurnyRFtdN1lfVtYpgEiUVhfNjw=";
+     })
+   ]
+-  ++ lib.optionals (lib.versionOlder version "115.12") [
+-    ./rust-1.78.patch
+-  ]
+   ++ extraPatches;
+ 
+   postPatch = ''

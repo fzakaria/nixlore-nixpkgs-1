@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Tue, 20 Aug 2024 05:28:41 +0000
-Message-ID: <320189.closed.1724131721@nixpkgs.nixlore.dev>
-In-Reply-To: <320189@nixpkgs.nixlore.dev>
-References: <320189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmap: init at 0.36-unstable-2024-08-20
+Date: Wed, 21 Aug 2024 01:33:27 +0000
+Message-ID: <320346.c2300056251@nixpkgs.nixlore.dev>
+In-Reply-To: <320346@nixpkgs.nixlore.dev>
+References: <320346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320346#issuecomment-2300056251
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@superherointj, sorry for the delay, I think I've addressed all your points on the latest force push.

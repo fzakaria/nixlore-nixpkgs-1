@@ -1,15 +1,17 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stumpwm broken since SBCL 2.4.6 -> 2.4.7
-Date: Wed, 21 Aug 2024 08:16:43 +0000
-Message-ID: <336025.c2301440036@nixpkgs.nixlore.dev>
-In-Reply-To: <336025@nixpkgs.nixlore.dev>
-References: <336025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] librewolf-unwrapped: 129.0.1 -> 129.0.1-1
+Date: Wed, 21 Aug 2024 09:30:05 +0000
+Message-ID: <336017.r2250288017@nixpkgs.nixlore.dev>
+In-Reply-To: <336017@nixpkgs.nixlore.dev>
+References: <336017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336025#issuecomment-2301440036
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336017#pullrequestreview-2250288017
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only stumpwm and nyxt - nyxt is handled here: https://github.com/NixOS/nixpkgs/pull/321845
+Changes requested.
+
+Fails to build: #335892

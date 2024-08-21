@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
-Date: Wed, 21 Aug 2024 00:37:26 +0000
-Message-ID: <336200.rc1724136148@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 00:38:00 +0000
+Message-ID: <336200.rc1724136414@nixpkgs.nixlore.dev>
 In-Reply-To: <336200.rc1724130676@nixpkgs.nixlore.dev>
 References: <336200@nixpkgs.nixlore.dev> <336200.rc1724130676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724136148
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724136414
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +Pull request reviews that only nitpick things that are easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
 
-I usually avoid pushing to contributor forks, and sending a PR to their fork usually results in a merge commit they have to clean up.
+What I also prefer to do these days is approve the PR with a set of nitpicks. By doing this, I try to convey that I'd accept the PR as is but would prefer the nitpicks to be solved. Usually people fix them the next day and I merge but if they don't it should be merged as is a few days later. Perhaps we should establish that as a standard so that other committers can just merge when they see the latter case.
 
-Most of the time I add code `suggestion`s, sometimes if it is only stylistic issues or some poor but benign use of `pname`, I let it slide and leave it for cleanup treewides. If I discover a unrelated issue while reviewing something, prefer not to stray from the scope of the PR and rather go and fix it in a separate PR.
+I wish we had some sort of automation that would queue a merge for a week from now if nothing changes. (If the contributor made changes in the mean time, I'd get pinged and can just merge manually.)

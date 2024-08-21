@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nakato" <nakato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moar: 1.25.1 -> 1.26.0
-Date: Wed, 21 Aug 2024 00:21:41 +0000
-Message-ID: <332907.merged.1724199701@nixpkgs.nixlore.dev>
-In-Reply-To: <332907@nixpkgs.nixlore.dev>
-References: <332907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rkbin: Update license to unfreeRedistributableFirmware
+Date: Wed, 21 Aug 2024 02:03:10 +0000
+Message-ID: <332871.c2300175785@nixpkgs.nixlore.dev>
+In-Reply-To: <332871@nixpkgs.nixlore.dev>
+References: <332871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332907
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332871#issuecomment-2300175785
+X-GitHub-Login: nakato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 402614bb43966d100e4e654a0b349879a82cdc87.
+@thefossguy Are you able to do the review and merge on this PR or is there someone else that needs pinged?

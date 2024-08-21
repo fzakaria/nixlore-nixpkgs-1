@@ -1,19 +1,17 @@
-From: "pxp9" <pxp9@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Warp-taskbar crashes because GTK or does not find its files.
-Date: Wed, 21 Aug 2024 11:09:34 +0000
-Message-ID: <336280.c2301789874@nixpkgs.nixlore.dev>
-In-Reply-To: <336280@nixpkgs.nixlore.dev>
-References: <336280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numba: fix compatibility with numpy 2.0.1
+Date: Wed, 21 Aug 2024 11:17:23 +0000
+Message-ID: <336281.c2301803551@nixpkgs.nixlore.dev>
+In-Reply-To: <336281@nixpkgs.nixlore.dev>
+References: <336281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336280#issuecomment-2301789874
-X-GitHub-Login: pxp9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336281#issuecomment-2301803551
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when i try to register with warp-cli
+> Ofborg's CI error with aarch64-linux is weird... How come it didn't fail for you @GaetanLepage locally?
 
-this happens
-
-![image](https://github.com/user-attachments/assets/5a27ade5-b711-4171-add5-95629aabde6a)
+Good question... maybe it has just been flaky on hydra...

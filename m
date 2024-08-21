@@ -1,37 +1,70 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] sumo: unpin FFmpeg 4
-Date: Wed, 21 Aug 2024 20:48:46 +0000
-Message-ID: <336401.patch.f96d09865aae@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] ultrastardx: unpin FFmpeg 4
+Date: Wed, 21 Aug 2024 20:48:47 +0000
+Message-ID: <336401.patch.4d77d90c23cb@nixpkgs.nixlore.dev>
 In-Reply-To: <336401@nixpkgs.nixlore.dev>
 References: <336401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336401/commits/f96d09865aaea3913a626674d191130b0b311a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336401/commits/4d77d90c23cb64bde3b0cbc4d287f3589e2c755c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/networking/sumo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From <https://usdx.eu/news/2024/05/18/release.html>:
 
-diff --git a/pkgs/applications/science/networking/sumo/default.nix b/pkgs/applications/science/networking/sumo/default.nix
-index ad50200c1a83..4906b0b80c76 100644
---- a/pkgs/applications/science/networking/sumo/default.nix
-+++ b/pkgs/applications/science/networking/sumo/default.nix
-@@ -1,4 +1,4 @@
--{ lib, bzip2, cmake, eigen, fetchFromGitHub, ffmpeg_4, fox_1_6, gdal,
-+{ lib, bzip2, cmake, eigen, fetchFromGitHub, ffmpeg_7, fox_1_6, gdal,
-   git, gl2ps, gpp , gtest, jdk, libGL, libGLU, libX11, libjpeg,
-   libpng, libtiff, libxcrypt, openscenegraph , proj, python3,
-   python3Packages, stdenv, swig, xercesc, xorg, zlib }:
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     bzip2
-     eigen
--    ffmpeg_4
-+    ffmpeg_7
-     fox_1_6
-     gdal
-     gl2ps
+> * Support FFmpeg 7.0 #827
+---
+ pkgs/games/ultrastardx/default.nix | 24 ++----------------------
+ 1 file changed, 2 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+index ed206fd582d3..bd07544712ad 100644
+--- a/pkgs/games/ultrastardx/default.nix
++++ b/pkgs/games/ultrastardx/default.nix
+@@ -13,7 +13,7 @@
+ , SDL2_gfx
+ , SDL2_mixer
+ , SDL2_net, SDL2_ttf
+-, ffmpeg_4
++, ffmpeg_7
+ , sqlite
+ , zlib
+ , libX11
+@@ -25,7 +25,7 @@ let
+   sharedLibs = [
+     pcre portaudio freetype
+     SDL2 SDL2_image SDL2_gfx SDL2_mixer SDL2_net SDL2_ttf
+-    sqlite lua zlib libX11 libGLU libGL ffmpeg_4
++    sqlite lua zlib libX11 libGLU libGL ffmpeg_7
+   ];
+ 
+ in stdenv.mkDerivation rec {
+@@ -45,26 +45,6 @@ in stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace src/config.inc.in \
+       --subst-var-by libpcre_LIBNAME libpcre.so.1
+-
+-    # ultrastardx binds to libffmpeg (and sublibs), specifying a very restrictive
+-    # upper bounds on the minor versions of .so files.
+-    # We can assume ffmpeg_4 won’t break any major ABI compatibility, since it's
+-    # effectively EOL
+-    sed \
+-      -e 's/^  LIBAVCODEC_MAX_VERSION_MINOR.*$/  LIBAVCODEC_MAX_VERSION_MINOR = 1000;/' \
+-      -i src/lib/ffmpeg-4.0/avcodec.pas
+-    sed \
+-      -e 's/^  LIBAVFORMAT_MAX_VERSION_MINOR.*$/  LIBAVFORMAT_MAX_VERSION_MINOR = 1000;/' \
+-      -i src/lib/ffmpeg-4.0/avformat.pas
+-    sed \
+-      -e 's/^  LIBAVUTIL_MAX_VERSION_MINOR.*$/  LIBAVUTIL_MAX_VERSION_MINOR = 1000;/' \
+-      -i src/lib/ffmpeg-4.0/avutil.pas
+-    sed \
+-      -e 's/^  LIBSWRESAMPLE_MAX_VERSION_MINOR.*$/  LIBSWRESAMPLE_MAX_VERSION_MINOR = 1000;/' \
+-      -i src/lib/ffmpeg-4.0/swresample.pas
+-    sed \
+-      -e 's/^  LIBSWSCALE_MAX_VERSION_MINOR.*$/  LIBSWSCALE_MAX_VERSION_MINOR = 1000;/' \
+-      -i src/lib/ffmpeg-4.0/swscale.pas
+   '';
+ 
+   preBuild =

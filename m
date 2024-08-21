@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvheadend: 4.2.8 -> 4.3-unstable-2024-08-04
-Date: Wed, 21 Aug 2024 16:28:49 +0000
-Message-ID: <332259.c2302503392@nixpkgs.nixlore.dev>
-In-Reply-To: <332259@nixpkgs.nixlore.dev>
-References: <332259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edl: unstable-2022-09-07 -> 3.52.1-unstable-2024-07-05
+Date: Wed, 21 Aug 2024 17:30:01 +0000
+Message-ID: <332427.merged.1724261401@nixpkgs.nixlore.dev>
+In-Reply-To: <332427@nixpkgs.nixlore.dev>
+References: <332427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332259#issuecomment-2302503392
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332427
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping this. We are going to have to make a decision about the backwards‐compatibility when 4.4 comes out, and this is one of the very few remaining FFmpeg 4 dependencies that will remain after the rest of my work is merged. Please let me know what you think if you have any investment in this package at all. I worry that there is not enough maintainer attention to sustain this package and that it will end up completely bitrotten. If nobody responds in a timely fashion I will probably just open a PR to drop this package and module.
+Merged into master as 308405fbe6c63888d0cb4c485bbb89e066545174.

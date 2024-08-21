@@ -1,47 +1,57 @@
-From: "smasher164" <smasher164@users.noreply.github.com>
+From: "Akhil Indurti" <aindurti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lsp: 1.18.0 -> 1.19.0
-Date: Wed, 21 Aug 2024 23:25:07 +0000
-Message-ID: <336423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lsp: 1.18.0 -> 1.19.0
+Date: Wed, 21 Aug 2024 23:25:08 +0000
+Message-ID: <336423.patch.9e6db1b7286a@nixpkgs.nixlore.dev>
+In-Reply-To: <336423@nixpkgs.nixlore.dev>
+References: <336423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336423/commits/9e6db1b7286a9f1ab70cdbd535a9625bc0235a39
 X-GitHub-Login: smasher164
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix | 7 ++++++-
+ pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix     | 2 +-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336423
-base-commit: d5badef1e0416160298aad6dd8604eaf8b6e7e52
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+index 6ad8420fc134..c6a76fe7dd06 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+@@ -9,7 +9,7 @@
+ , ocaml
+ , version ?
+     if lib.versionAtLeast ocaml.version "4.14" then
+-      "1.18.0"
++      "1.19.0"
+     else if lib.versionAtLeast ocaml.version "4.13" then
+       "1.10.5"
+     else if lib.versionAtLeast ocaml.version "4.12" then
+@@ -19,6 +19,11 @@
+ }:
+ 
+ let params = {
++  "1.19.0" = {
++    name = "lsp";
++    minimalOCamlVersion = "4.14";
++    sha256 = "sha256-54PZ8af4nOG/TJFIqjSiKDaL0Um7zKQ96AtFkiHe5ew=";
++  };
+   "1.18.0" = {
+     name = "lsp";
+     minimalOCamlVersion = "4.14";
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+index c77d1ed40453..b58c253f6035 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+@@ -23,7 +23,7 @@
+ , ocaml
+ , version ?
+     if lib.versionAtLeast ocaml.version "4.14" then
+-      "1.18.0"
++      "1.19.0"
+     else if lib.versionAtLeast ocaml.version "4.13" then
+       "1.10.5"
+     else if lib.versionAtLeast ocaml.version "4.12" then

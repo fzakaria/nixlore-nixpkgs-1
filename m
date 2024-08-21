@@ -1,19 +1,17 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "Quince-Pie" <Quince-Pie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udev-gothic: 1.3.1 -> 2.0.0
-Date: Wed, 21 Aug 2024 13:28:12 +0000
-Message-ID: <335418.r2250811795@nixpkgs.nixlore.dev>
-In-Reply-To: <335418@nixpkgs.nixlore.dev>
-References: <335418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: use NIX_SSL_CERT_FILE as a fallback
+Date: Wed, 21 Aug 2024 13:40:31 +0000
+Message-ID: <335294.c2302090520@nixpkgs.nixlore.dev>
+In-Reply-To: <335294@nixpkgs.nixlore.dev>
+References: <335294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335418#pullrequestreview-2250811795
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335294#issuecomment-2302090520
+X-GitHub-Login: Quince-Pie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> #303307
 
-LGTM...!!
-
-Reviewed-by: haruki7049 <haruki7049@users.noreply.github.com>
+Thank you for pointing that out. I wasn't aware that there is an existing PR to resolve this issue. I apologize for not taking a better look at existing PRs.

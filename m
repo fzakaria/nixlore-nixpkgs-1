@@ -1,61 +1,82 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GGORG0" <GGORG0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basedpyright: 1.16.0 -> 1.17.0
-Date: Wed, 21 Aug 2024 11:29:58 +0000
-Message-ID: <336311.patch.fe63e80c7da1@nixpkgs.nixlore.dev>
-In-Reply-To: <336311@nixpkgs.nixlore.dev>
-References: <336311@nixpkgs.nixlore.dev>
+Subject: Build failure: bat-extras.batdiff
+Date: Wed, 21 Aug 2024 11:36:28 +0000
+Message-ID: <336312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336311/commits/fe63e80c7da13d0d008548b7d24032b20541b03d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336312
+X-GitHub-Login: GGORG0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/DetachHead/basedpyright/compare/v1.16.0...v1.17.0
+### Steps To Reproduce
 
-Changelog:
-https://github.com/DetachHead/basedpyright/releases/tag/v1.17.0
+Steps to reproduce the behavior:
+1. build *bat-extras.batdiff*
+
+### Build log
+```
+error: builder for '/nix/store/5khnbkiiys0kr98zb11m5apy7vixk930-batdiff-2024.02.12.drv' failed with exit code 2;
+       last 10 log lines:
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: checkPhase
+       > --------------------------------------------------------------------------------
+       > | Test Suite: batdiff                                                          |
+       > --------------------------------------------------------------------------------
+       > [FAIL] version              :: Mismatched STDERR snapshot.
+       >
+       > Totals:
+       >     PASS: 0 / 1
+       >     FAIL: 1 / 1
+       For full logs, run 'nix log /nix/store/5khnbkiiys0kr98zb11m5apy7vixk930-batdiff-2024.02.12.drv'.
+
+$ nix log /nix/store/5khnbkiiys0kr98zb11m5apy7vixk930-batdiff-2024.02.12.drv
+
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/5khnbkiiys0kr98zb11m5apy7vixk930-batdiff-2024.02.12.drv^*'
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/k43djnn6wrc88hkdn51l8hg48bngxqyi-bat-extras-2024.02.12
+source root is bat-extras-2024.02.12
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching script interpreter paths in bin/batdiff
+bin/batdiff: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4bj2kxdm1462fzcc>
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+--------------------------------------------------------------------------------
+| Test Suite: batdiff                                                          |
+--------------------------------------------------------------------------------
+[FAIL] version              :: Mismatched STDERR snapshot.
+
+Totals:
+    PASS: 0 / 1
+    FAIL: 1 / 1
+```
+### Notify maintainers
+
+@bbigras
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.20240809.5e0ca22`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
 ---
- pkgs/by-name/ba/basedpyright/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-index f6358d06b48b..e61571c20c22 100644
---- a/pkgs/by-name/ba/basedpyright/package.nix
-+++ b/pkgs/by-name/ba/basedpyright/package.nix
-@@ -11,13 +11,13 @@
- }:
- 
- let
--  version = "1.16.0";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "detachhead";
-     repo = "basedpyright";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-sNSMVPPHSqy4sOpM3H07R3WL8OUrQ4//baxiWSOBXP8=";
-+    hash = "sha256-GVdUxuUgnM4yr0gW+NDKYFk0Roc/U4eG/OFK8QR/vvw=";
-   };
- 
-   patchedPackageJSON = runCommand "package.json" { } ''
-@@ -47,7 +47,7 @@ let
-     pname = "pyright-internal";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/pyright-internal";
--    npmDepsHash = "sha256-jNvV1+2qKGNr0LjSCORi3A2IxJspc7/PTazcCCjeMe4=";
-+    npmDepsHash = "sha256-ODN7FRAw9pd/CnVQrnnl/hNng+byDr1Rb3EFCOT0EQI=";
-     dontNpmBuild = true;
-     # Uncomment this flag when using unreleased peer dependencies
-     # npmFlags = [ "--legacy-peer-deps" ];
-@@ -94,7 +94,7 @@ buildNpmPackage rec {
-   inherit version src;
- 
-   sourceRoot = "${src.name}/packages/pyright";
--  npmDepsHash = "sha256-n2UU1wNN+wbHsAv7pJHNJTDjEE5ZpjRxBGSVPF4ADm8=";
-+  npmDepsHash = "sha256-YdqbfA5Bb7s1iT8TzSc1fpy6QCtXfazjTQmUGsC9j2Y=";
- 
-   postPatch = ''
-     chmod +w ../../
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336312

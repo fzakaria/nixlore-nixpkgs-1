@@ -1,18 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacsPackages: updated 2024-08-20 (from overlay)
-Date: Wed, 21 Aug 2024 23:07:30 +0000
-Message-ID: <336085.c2303262396@nixpkgs.nixlore.dev>
-In-Reply-To: <336085@nixpkgs.nixlore.dev>
-References: <336085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] wasmer: add patch for CVE-2024-38358
+Date: Wed, 21 Aug 2024 23:19:08 +0000
+Message-ID: <336199.r2252296759@nixpkgs.nixlore.dev>
+In-Reply-To: <336199@nixpkgs.nixlore.dev>
+References: <336199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336085#issuecomment-2303262396
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336199#pullrequestreview-2252296759
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A thing or two, more or less related:
+Approved.
 
-1. The hashes should follow the format `hash = "<SRI>"`.
-2. Should we use the same idea of JSON dump for the other two updaters?
+LGTM
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

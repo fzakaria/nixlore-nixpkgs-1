@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad: use python 3.12, kikit: use python 3.12
-Date: Wed, 21 Aug 2024 16:21:20 +0000
-Message-ID: <336124.c2302487714@nixpkgs.nixlore.dev>
-In-Reply-To: <336124@nixpkgs.nixlore.dev>
-References: <336124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: 0.0.9 -> 0.0.10
+Date: Wed, 21 Aug 2024 16:24:43 +0000
+Message-ID: <336278.c2302495227@nixpkgs.nixlore.dev>
+In-Reply-To: <336278@nixpkgs.nixlore.dev>
+References: <336278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336124#issuecomment-2302487714
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336278#issuecomment-2302495227
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated this PR to leverage the just-released v0.4.2 of pcbnewTransition, rather than the pre-release I had to use before.
+Thank you, could you check, if adding the cocoa framework fixed the issue?

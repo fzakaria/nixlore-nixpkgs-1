@@ -1,51 +1,45 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] stdenv.mkDerivation: simplify overrideAttrs with extends and toOverlay
-Date: Wed, 21 Aug 2024 22:08:32 +0000
-Message-ID: <336414.patch.30809ccecd64@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] lib.fixedPoints.toExtension: Improve type
+Date: Wed, 21 Aug 2024 22:08:33 +0000
+Message-ID: <336414.patch.2937899befc9@nixpkgs.nixlore.dev>
 In-Reply-To: <336414@nixpkgs.nixlore.dev>
 References: <336414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414/commits/30809ccecd64b3274e029af552a6f89512c9f624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414/commits/2937899befc968859611cb721c8fd958b65ee18f
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/make-derivation.nix | 22 ++--------------------
- 1 file changed, 2 insertions(+), 20 deletions(-)
+This makes the type more informative and general - closer to how the function behaves, particularly in isolation.
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 3068ad726658..9cd22e364ea6 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -67,26 +67,8 @@ let
-       #              ^^^^
+Co-authored-by: Yueh-Shun Li <shamrocklee@posteo.net>
+---
+ lib/fixed-points.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index ecacddadb94b..13a4e8d2b118 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -463,8 +463,17 @@ rec {
+     # Type
  
-       overrideAttrs = f0:
--        let
--          f = self: super:
--            # Convert f0 to an overlay. Legacy is:
--            #   overrideAttrs (super: {})
--            # We want to introduce self. We follow the convention of overlays:
--            #   overrideAttrs (self: super: {})
--            # Which means the first parameter can be either self or super.
--            # This is surprising, but far better than the confusion that would
--            # arise from flipping an overlay's parameters in some cases.
--            let x = f0 super;
--            in
--              if builtins.isFunction x
--              then
--                # Can't reuse `x`, because `self` comes first.
--                # Looks inefficient, but `f0 super` was a cheap thunk.
--                f0 self super
--              else x;
--        in
--          makeDerivationExtensible
--            (self: let super = rattrs self; in super // (if builtins.isFunction f0 || f0?__functor then f self super else f0));
-+        makeDerivationExtensible
-+          (lib.extends (lib.toExtension f0) rattrs);
+     ```
+-    toExtension ::: (a | a -> a | a -> a -> a) -> a -> a -> a
+-    a = AttrSet & !Function
++    toExtension ::
++      b' -> Any -> Any -> b'
++    or
++    toExtension ::
++      (a -> b') -> Any -> a -> b'
++    or
++    toExtension ::
++      (a -> a -> b) -> a -> a -> b
++    where b' = ! Callable
++
++    Set a = b = b' = AttrSet & ! Callable to make toExtension return an extending function.
+     ```
  
-       finalPackage =
-         mkDerivationSimple overrideAttrs args;
+     # Examples

@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotree: 1.2.0 -> 1.4.1
-Date: Wed, 21 Aug 2024 10:41:19 +0000
-Message-ID: <336303.patch.d33349ca8507@nixpkgs.nixlore.dev>
-In-Reply-To: <336303@nixpkgs.nixlore.dev>
-References: <336303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskchampion-sync-server 0.4.1-unstable-2024-04-08 -> 0.4.1-unstable-2024-08-20
+Date: Wed, 21 Aug 2024 10:45:50 +0000
+Message-ID: <336279.c2301748038@nixpkgs.nixlore.dev>
+In-Reply-To: <336279@nixpkgs.nixlore.dev>
+References: <336279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336303/commits/d33349ca85075250cbc7a951bd169ba17a75ddf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336279#issuecomment-2301748038
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am getting a hash mismatch for the cargo deps, NixOS x86_64-linux
 
-diff --git a/pkgs/by-name/go/gotree/package.nix b/pkgs/by-name/go/gotree/package.nix
-index 62b91044bcde..bdefbb5badb5 100644
---- a/pkgs/by-name/go/gotree/package.nix
-+++ b/pkgs/by-name/go/gotree/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gotree";
--  version = "1.2.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "elbachir-one";
-     repo = "gt";
-     rev = "v${version}";
--    hash = "sha256-gyhnSx253EUx8WUIJES8rCAOI/rY7H7dwRdahkR6TBg=";
-+    hash = "sha256-sWKqfDWwMfj4shg/MxHu7Zr4WE5pxAzHHmsjU3jQY10=";
-   };
- 
-   vendorHash = null;
+```
+error: hash mismatch in fixed-output derivation '/nix/store/3ycpjahifchbw9hvhhmyq23dylrscywh-taskchampion-sync-server-0.4.1-unstable-2024-08-20-vendor.tar.gz.drv':
+         specified: sha256-11aBLUIq5bDCJWgxsm2iMMMaPR6yHEzozgae5f/swnc=
+            got:    sha256-/HfkE+R8JoNGkCCNQpE/JjGSqPHvjCPnTjOFPCFfJ7A=
+```

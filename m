@@ -1,20 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.16.0 -> 1.17.0
-Date: Wed, 21 Aug 2024 11:55:07 +0000
-Message-ID: <336311.c2301869627@nixpkgs.nixlore.dev>
-In-Reply-To: <336311@nixpkgs.nixlore.dev>
-References: <336311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpv-discord: init at 1.6.1
+Date: Wed, 21 Aug 2024 11:59:03 +0000
+Message-ID: <336301.rc1724928168@nixpkgs.nixlore.dev>
+In-Reply-To: <336301.patch.75498d7bde66@nixpkgs.nixlore.dev>
+References: <336301@nixpkgs.nixlore.dev> <336301.patch.75498d7bde66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336311#issuecomment-2301869627
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336301#discussion_r1724928168
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336311` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/mpv/scripts/mpv-discord.nix b/pkgs/applications/video/mpv/scripts/mpv-discord.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    substituteInPlace $out/share/mpv/scripts/discord.lua \
+> +      --replace-fail 'binary_path = ""' 'binary_path = "${core}/bin/mpv-discord"' \
+> +      --replace-warn 'version = "1.4.1"' 'version = "${version}"'
+> +  '';
+> +
+> +  meta = with lib; {
 
-  2 packages built:
+```suggestion
+  meta = {
+```
 
-- basedpyright
-- emacsPackages.lsp-bridge
+tracked in #292468

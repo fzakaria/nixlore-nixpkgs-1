@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3pkgs: Add missing maintainers field
-Date: Wed, 21 Aug 2024 19:41:09 +0000
-Message-ID: <334527.c2302880877@nixpkgs.nixlore.dev>
-In-Reply-To: <334527@nixpkgs.nixlore.dev>
-References: <334527@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Wed, 21 Aug 2024 20:44:06 +0000
+Message-ID: <334374.c2302980896@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334527#issuecomment-2302880877
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2302980896
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We recently removed those, so we need to reach some consensus before merging this PR.
-
-AFAIK, thoses packages never had `maintainer = [ ... ]` since they have been added to nixpkgs, I think you are confusing with the `with lib.maintainers;` statement that was removed?
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

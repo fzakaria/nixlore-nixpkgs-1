@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] FreeBSD stdenv: re-init
-Date: Wed, 21 Aug 2024 19:45:12 +0000
-Message-ID: <328582.c2302887494@nixpkgs.nixlore.dev>
-In-Reply-To: <328582@nixpkgs.nixlore.dev>
-References: <328582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemmy-ui: fix execution
+Date: Wed, 21 Aug 2024 21:52:11 +0000
+Message-ID: <328976.merged.1724277131@nixpkgs.nixlore.dev>
+In-Reply-To: <328976@nixpkgs.nixlore.dev>
+References: <328976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#issuecomment-2302887494
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328976
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rhelmot I think people might have concerns if we depend on experimental features in nix. Also the bootstrap tarball is probably not critical, it would allow to slip it in other places more easily.
+Merged into master as 133fb94cd40961bb216193fa82b3b7021c8275d5.

@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell `shellFor`: native libraries are no longer found
-Date: Wed, 21 Aug 2024 15:07:30 +0000
-Message-ID: <335387.c2302305917@nixpkgs.nixlore.dev>
-In-Reply-To: <335387@nixpkgs.nixlore.dev>
-References: <335387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] cudnn: Fix referring to deprecated alias
+Date: Wed, 21 Aug 2024 15:09:31 +0000
+Message-ID: <335400.rc1725257984@nixpkgs.nixlore.dev>
+In-Reply-To: <335400.patch.98f654ed611f@nixpkgs.nixlore.dev>
+References: <335400@nixpkgs.nixlore.dev> <335400.patch.98f654ed611f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335387#issuecomment-2302305917
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335400#discussion_r1725257984
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why wouldn't that be a clean solution? The C compiler is part of `stdenv`, so we need to make sure the environment also uses the default `stdenv` that actually has one.
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> @@ -127,6 +127,8 @@ let
+>              inherit pname;
+>              redistName = pname;
+>              inherit (shims) redistribRelease featureRelease;
+> +            # get `autoAddDriverRunpath` from pkgs instead of cudaPackages' alias to avoid warning
+> +            inherit (final.callPackage ({ pkgs }: pkgs) { }) autoAddDriverRunpath;
+
+Why such an indirect way to refer to `pkgs.autoAddDriverRunpath`?

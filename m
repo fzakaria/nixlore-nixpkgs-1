@@ -1,49 +1,58 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sasview: remove unused custom xhtml2pdf
-Date: Wed, 21 Aug 2024 02:55:38 +0000
-Message-ID: <336226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sasview: remove unused custom xhtml2pdf
+Date: Wed, 21 Aug 2024 02:55:39 +0000
+Message-ID: <336226.patch.86567a82e3d9@nixpkgs.nixlore.dev>
+In-Reply-To: <336226@nixpkgs.nixlore.dev>
+References: <336226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336226/commits/86567a82e3d92a0a5f4680a7602c43acbde99808
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- #326513
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/misc/sasview/xhtml2pdf.nix        | 33 -------------------
+ 1 file changed, 33 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/sasview/xhtml2pdf.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336226
-base-commit: 4c30668e1edb7348169407f218fa7c71a94b17f3
+diff --git a/pkgs/applications/science/misc/sasview/xhtml2pdf.nix b/pkgs/applications/science/misc/sasview/xhtml2pdf.nix
+deleted file mode 100644
+index b7ace57d74af..000000000000
+--- a/pkgs/applications/science/misc/sasview/xhtml2pdf.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{lib, fetchPypi, buildPythonPackage, html5lib, httplib2, nose, pillow, pypdf2, reportlab}:
+-
+-let
+-  #xhtml2pdf specifically requires version "1.0b10" of html5lib
+-  html5 = html5lib.overrideAttrs( oldAttrs: rec {
+-    name = "${oldAttrs.pname}-${version}";
+-    version = "1.0b10";
+-    src = oldAttrs.src.override {
+-      inherit version;
+-      sha256 = "1yd068a5c00wd0ajq0hqimv7fd82lhrw0w3s01vbhy9bbd6xapqd";
+-    };
+-  });
+-in
+-
+-buildPythonPackage rec {
+-  pname = "xhtml2pdf";
+-  version = "0.2.1";
+-
+-  buildInputs = [html5];
+-  propagatedBuildInputs = [httplib2 nose pillow pypdf2 reportlab html5];
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1n9r8zdk9gc2x539fq60bhszmd421ipj8g78zmsn3njvma1az9k1";
+-  };
+-
+-  meta = {
+-    description = "Pdf converter for the ReportLab Toolkit";
+-    homepage = "https://github.com/xhtml2pdf/xhtml2pdf";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ rprospero ];
+-  };
+-}

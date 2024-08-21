@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiolifx-themes: 0.5.1 -> 0.5.2
-Date: Wed, 21 Aug 2024 18:30:50 +0000
-Message-ID: <336296.merged.1724265050@nixpkgs.nixlore.dev>
-In-Reply-To: <336296@nixpkgs.nixlore.dev>
-References: <336296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic-client: 0-unstable-2024-08-01 -> 0-unstable-2024-08-19
+Date: Wed, 21 Aug 2024 18:36:28 +0000
+Message-ID: <336259.c2302722079@nixpkgs.nixlore.dev>
+In-Reply-To: <336259@nixpkgs.nixlore.dev>
+References: <336259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336296
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336259#issuecomment-2302722079
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e590723c5186bdad64e3cdaf9ed72cb984caa48e.
+> LGTM. Can be another PR, but while we are at it, could you change
+> 
+> ```
+>   ATTIC_DISTRIBUTOR = "attic";
+> ```
+> 
+> to `"nixpkgs"` instead?
+
+Done.

@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: 4.3.1 -> 4.4.0
-Date: Wed, 21 Aug 2024 00:23:48 +0000
-Message-ID: <332104.merged.1724199828@nixpkgs.nixlore.dev>
-In-Reply-To: <332104@nixpkgs.nixlore.dev>
-References: <332104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: 3.3.0 -> 4.0.0
+Date: Wed, 21 Aug 2024 08:25:30 +0000
+Message-ID: <332479.c2301458161@nixpkgs.nixlore.dev>
+In-Reply-To: <332479@nixpkgs.nixlore.dev>
+References: <332479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332104
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332479#issuecomment-2301458161
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d8f6b337c3fe55bbe79f9d6c6712a210edd09d.
+#333090 is merged and available on `nixos-unstable` channel so this PR can be merged now.
+
+Let's see if merge-bot can merge draft PRs:
+@NixOS/nixpkgs-merge-bot merge
+
+If not, I kidnly ask somebody to mark this as ready an merge.

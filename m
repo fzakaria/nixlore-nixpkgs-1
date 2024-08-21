@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
-Date: Wed, 21 Aug 2024 15:11:46 +0000
-Message-ID: <329938.merged.1724253106@nixpkgs.nixlore.dev>
-In-Reply-To: <329938@nixpkgs.nixlore.dev>
-References: <329938@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.spacy, python3Packages.wandb
+Date: Wed, 21 Aug 2024 18:19:20 +0000
+Message-ID: <329949.c2302694632@nixpkgs.nixlore.dev>
+In-Reply-To: <329949@nixpkgs.nixlore.dev>
+References: <329949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329949#issuecomment-2302694632
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 965ba5d53360451688afe5646c4faf23464f2e4c.
+The title is misleading - both spacy and wandb are still broken due to dependency on pathtools which doesn't support python-3.12.

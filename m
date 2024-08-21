@@ -1,23 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "NoidoDev" <NoidoDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] xen: code quality updates and generic patch deduplication
-Date: Wed, 21 Aug 2024 17:36:49 +0000
-Message-ID: <333948.rc1725472557@nixpkgs.nixlore.dev>
-In-Reply-To: <333948.rc1724143683@nixpkgs.nixlore.dev>
-References: <333948@nixpkgs.nixlore.dev> <333948.rc1724143683@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: 'lisp-modules' in the nixpkgs
+Date: Wed, 21 Aug 2024 22:34:08 +0000
+Message-ID: <334006.c2303186951@nixpkgs.nixlore.dev>
+In-Reply-To: <334006@nixpkgs.nixlore.dev>
+References: <334006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948#discussion_r1725472557
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334006#issuecomment-2303186951
+X-GitHub-Login: NoidoDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-> @@ -701,11 +705,14 @@ stdenv.mkDerivation (finalAttrs: {
->        # Development headers in $dev/include.
->        mit
->      ];
-> -    maintainers = with lib.maintainers; [ sigmasquadron ];
-> +    # This automatically removes maintainers from EOL versions of Xen, so we aren't bothered about versions we don't explictly support.
-
-Ah, then we don't need any special setup.
+I think I resolved it myself by switching back to the old repository. I thought I didn't get updates there for a while, but now I do, and the error went away.

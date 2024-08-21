@@ -1,15 +1,19 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pict-rs_0_3: drop
-Date: Wed, 21 Aug 2024 22:35:27 +0000
-Message-ID: <336077.c2303194527@nixpkgs.nixlore.dev>
-In-Reply-To: <336077@nixpkgs.nixlore.dev>
-References: <336077@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_hedgewars:_add_patch_for_FFmpeg_=E2=89=A5_6?=
+Date: Wed, 21 Aug 2024 22:50:35 +0000
+Message-ID: <336169.r2252215951@nixpkgs.nixlore.dev>
+In-Reply-To: <336169@nixpkgs.nixlore.dev>
+References: <336169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336077#issuecomment-2303194527
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336169#pullrequestreview-2252215951
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, removing the newly created folder ``sled-repo``, setting ``systemd.services.pict-rs.environment.PICTRS__OLD_DB__PATH = config.services.pict-rs.dataDir;`` and returning to 0.4, it seems to be migrating now. I’ll leave it running while I sleep.
+Approved.
+
+Nice!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

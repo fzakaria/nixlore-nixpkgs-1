@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dayblox" <dayblox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jxlpy: init at 0.9.5
-Date: Wed, 21 Aug 2024 22:42:13 +0000
-Message-ID: <334948.c2303228953@nixpkgs.nixlore.dev>
-In-Reply-To: <334948@nixpkgs.nixlore.dev>
-References: <334948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.24
+Date: Wed, 21 Aug 2024 22:48:02 +0000
+Message-ID: <334890.c2303244578@nixpkgs.nixlore.dev>
+In-Reply-To: <334890@nixpkgs.nixlore.dev>
+References: <334890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334948#issuecomment-2303228953
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334890#issuecomment-2303244578
+X-GitHub-Login: dayblox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4445
+Should we re-open it? Or even to 1.1.25

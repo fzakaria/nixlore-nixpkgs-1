@@ -1,12 +1,12 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/caddy: not "before" ACME certs using DNS validation
-Date: Wed, 21 Aug 2024 21:58:19 +0000
-Message-ID: <336412.patch.26d6294deb86@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/nginx: not "before" ACME certs using DNS validation
+Date: Wed, 21 Aug 2024 21:58:20 +0000
+Message-ID: <336412.patch.03122b43c838@nixpkgs.nixlore.dev>
 In-Reply-To: <336412@nixpkgs.nixlore.dev>
 References: <336412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412/commits/26d6294deb867f9690a60321290b9c07c7e8649b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412/commits/03122b43c8380bc8671640e5bbd1aa9fec938b5e
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,69 +16,63 @@ Relax dependency with certs that are validated via DNS challenge since
 we know the HTTP server is not required for that validation.
 This allows marking the server's service as depending on the cert.
 ---
- .../services/web-servers/caddy/default.nix    | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../services/web-servers/nginx/default.nix     | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-index 496705beff7b..a221e578f769 100644
---- a/nixos/modules/services/web-servers/caddy/default.nix
-+++ b/nixos/modules/services/web-servers/caddy/default.nix
-@@ -5,8 +5,12 @@ with lib;
- let
-   cfg = config.services.caddy;
- 
-+  certs = config.security.acme.certs;
-   virtualHosts = attrValues cfg.virtualHosts;
--  acmeVHosts = filter (hostOpts: hostOpts.useACMEHost != null) virtualHosts;
-+  acmeEnabledVhosts = filter (hostOpts: hostOpts.useACMEHost != null) virtualHosts;
-+  vhostCertNames = unique (map (hostOpts: hostOpts.useACMEHost) acmeEnabledVhosts);
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 1e43554b7818..848671c16f6f 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -7,7 +7,9 @@ let
+   inherit (config.security.acme) certs;
+   vhostsConfigs = mapAttrsToList (vhostName: vhostConfig: vhostConfig) virtualHosts;
+   acmeEnabledVhosts = filter (vhostConfig: vhostConfig.enableACME || vhostConfig.useACMEHost != null) vhostsConfigs;
+-  dependentCertNames = unique (map (hostOpts: hostOpts.certName) acmeEnabledVhosts);
++  vhostCertNames = unique (map (hostOpts: hostOpts.certName) acmeEnabledVhosts);
 +  dependentCertNames = filter (cert: certs.${cert}.dnsProvider == null) vhostCertNames; # those that might depend on the HTTP server
 +  independentCertNames = filter (cert: certs.${cert}.dnsProvider != null) vhostCertNames; # those that don't depend on the HTTP server
- 
-   mkVHostConf = hostOpts:
+   virtualHosts = mapAttrs (vhostName: vhostConfig:
      let
-@@ -51,8 +55,6 @@ let
- 
-   configPath = "/etc/${etcConfigFile}";
- 
--  acmeHosts = unique (catAttrs "useACMEHost" acmeVHosts);
--
-   mkCertOwnershipAssertion = import ../../../security/acme/mk-cert-ownership-assertion.nix;
- in
- {
-@@ -332,7 +334,7 @@ in
+       serverName = if vhostConfig.serverName != null
+@@ -1212,7 +1214,7 @@ in
        inherit (cfg) group user;
        cert = config.security.acme.certs.${name};
        groups = config.users.groups;
--    }) acmeHosts;
+-    }) dependentCertNames;
 +    }) vhostCertNames;
  
-     services.caddy.globalConfig = ''
-       ${optionalString (cfg.email != null) "email ${cfg.email}"}
-@@ -348,9 +350,10 @@ in
- 
-     systemd.packages = [ cfg.package ];
-     systemd.services.caddy = {
--      wants = map (hostOpts: "acme-finished-${hostOpts.useACMEHost}.target") acmeVHosts;
--      after = map (hostOpts: "acme-selfsigned-${hostOpts.useACMEHost}.service") acmeVHosts;
--      before = map (hostOpts: "acme-${hostOpts.useACMEHost}.service") acmeVHosts;
-+      wants = map (certName: "acme-finished-${certName}.target") vhostCertNames;
-+      after = map (certName: "acme-selfsigned-${certName}.service") vhostCertNames
-+        ++ map (certName: "acme-${certName}.service") independentCertNames; # avoid loading self-signed key w/ real cert, or vice-versa
-+      before = map (certName: "acme-${certName}.service") dependentCertNames;
- 
+     services.nginx.additionalModules = optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
+       ++ lib.optional cfg.recommendedZstdSettings pkgs.nginxModules.zstd;
+@@ -1236,8 +1238,10 @@ in
+     systemd.services.nginx = {
+       description = "Nginx Web Server";
        wantedBy = [ "multi-user.target" ];
-       startLimitIntervalSec = 14400;
-@@ -397,10 +400,10 @@ in
- 
-     security.acme.certs =
-       let
--        certCfg = map (useACMEHost: nameValuePair useACMEHost {
-+        certCfg = map (certName: nameValuePair certName {
-           group = mkDefault cfg.group;
-           reloadServices = [ "caddy.service" ];
--        }) acmeHosts;
-+        }) vhostCertNames;
-       in
-         listToAttrs certCfg;
- 
+-      wants = concatLists (map (certName: [ "acme-finished-${certName}.target" ]) dependentCertNames);
+-      after = [ "network.target" ] ++ map (certName: "acme-selfsigned-${certName}.service") dependentCertNames;
++      wants = concatLists (map (certName: [ "acme-finished-${certName}.target" ]) vhostCertNames);
++      after = [ "network.target" ]
++        ++ map (certName: "acme-selfsigned-${certName}.service") vhostCertNames
++        ++ map (certName: "acme-${certName}.service") independentCertNames; # avoid loading self-signed key w/ real cert, or vice-versa
+       # Nginx needs to be started in order to be able to request certificates
+       # (it's hosting the acme challenge after all)
+       # This fixes https://github.com/NixOS/nixpkgs/issues/81842
+@@ -1316,8 +1320,8 @@ in
+     # which allows the acme-finished-$cert.target to signify the successful updating
+     # of certs end-to-end.
+     systemd.services.nginx-config-reload = let
+-      sslServices = map (certName: "acme-${certName}.service") dependentCertNames;
+-      sslTargets = map (certName: "acme-finished-${certName}.target") dependentCertNames;
++      sslServices = map (certName: "acme-${certName}.service") vhostCertNames;
++      sslTargets = map (certName: "acme-finished-${certName}.target") vhostCertNames;
+     in mkIf (cfg.enableReload || sslServices != []) {
+       wants = optionals cfg.enableReload [ "nginx.service" ];
+       wantedBy = sslServices ++ [ "multi-user.target" ];
+@@ -1329,7 +1333,7 @@ in
+       restartTriggers = optionals cfg.enableReload [ configFile ];
+       # Block reloading if not all certs exist yet.
+       # Happens when config changes add new vhosts/certs.
+-      unitConfig.ConditionPathExists = optionals (sslServices != []) (map (certName: certs.${certName}.directory + "/fullchain.pem") dependentCertNames);
++      unitConfig.ConditionPathExists = optionals (sslServices != []) (map (certName: certs.${certName}.directory + "/fullchain.pem") vhostCertNames);
+       serviceConfig = {
+         Type = "oneshot";
+         TimeoutSec = 60;

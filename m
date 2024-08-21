@@ -1,97 +1,38 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nexusmods-app: use `finalAttrs` for recursive fixpoint
-Date: Wed, 21 Aug 2024 02:36:08 +0000
-Message-ID: <336221.patch.41fb6f1f0d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nexusmods-app: define `runtimeInputs`
+Date: Wed, 21 Aug 2024 02:36:09 +0000
+Message-ID: <336221.patch.c8c753d66d91@nixpkgs.nixlore.dev>
 In-Reply-To: <336221@nixpkgs.nixlore.dev>
 References: <336221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336221/commits/41fb6f1f0d988249d0e0c046781d4fc49b6cd13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336221/commits/c8c753d66d916412ebf06645dc198c10666a4044
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allow overriding what is added to the PATH in the wrapper.
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 27 +++++++++--------------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ pkgs/by-name/ne/nexusmods-app/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 875f17e876bb..7c6cda0b56a9 100644
+index 7c6cda0b56a9..9d4c3947d97a 100644
 --- a/pkgs/by-name/ne/nexusmods-app/package.nix
 +++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -10,18 +10,17 @@
-   libICE,
-   libSM,
-   libX11,
--  nexusmods-app,
-   runCommand,
-   pname ? "nexusmods-app",
- }:
--buildDotnetModule rec {
-+buildDotnetModule (finalAttrs: {
-   inherit pname;
-   version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "Nexus-Mods";
-     repo = "NexusMods.App";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-FzQphMhiC1g+6qmk/R1v4rq2ldy35NcaWm0RR1UlwLA=";
-   };
-@@ -55,7 +54,8 @@ buildDotnetModule rec {
+@@ -53,11 +53,13 @@ buildDotnetModule (finalAttrs: {
+   '';
  
    makeWrapperArgs = [
-     "--prefix PATH : ${lib.makeBinPath [ desktop-file-utils ]}"
--    "--set APPIMAGE ${placeholder "out"}/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
-+    # Make associating with nxm links work on Linux
-+    "--set APPIMAGE ${placeholder "out"}/bin/NexusMods.App"
+-    "--prefix PATH : ${lib.makeBinPath [ desktop-file-utils ]}"
++    "--prefix PATH : ${lib.makeBinPath finalAttrs.runtimeInputs}"
+     # Make associating with nxm links work on Linux
+     "--set APPIMAGE ${placeholder "out"}/bin/NexusMods.App"
    ];
  
++  runtimeInputs = [ desktop-file-utils ];
++
    runtimeDeps = [
-@@ -65,7 +65,7 @@ buildDotnetModule rec {
-     libX11
-   ];
- 
--  executables = [ meta.mainProgram ];
-+  executables = [ "NexusMods.App" ];
- 
-   doCheck = true;
- 
-@@ -93,15 +93,10 @@ buildDotnetModule rec {
-       let
-         runTest =
-           name: script:
--          runCommand "${pname}-test-${name}"
--            {
--              # TODO: use finalAttrs when buildDotnetModule has support
--              nativeBuildInputs = [ nexusmods-app ];
--            }
--            ''
--              ${script}
--              touch $out
--            '';
-+          runCommand "${pname}-test-${name}" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
-+            ${script}
-+            touch $out
-+          '';
-       in
-       {
-         serve = runTest "serve" ''
-@@ -123,7 +118,7 @@ buildDotnetModule rec {
-   meta = {
-     mainProgram = "NexusMods.App";
-     homepage = "https://github.com/Nexus-Mods/NexusMods.App";
--    changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/${src.rev}";
-+    changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/${finalAttrs.src.rev}";
-     license = [ lib.licenses.gpl3Plus ];
-     maintainers = with lib.maintainers; [
-       l0b0
-@@ -158,4 +153,4 @@ buildDotnetModule rec {
-       }
-     '';
-   };
--}
-+})
+     fontconfig
+     libICE

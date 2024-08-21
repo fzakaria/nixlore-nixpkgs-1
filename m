@@ -1,27 +1,33 @@
-From: "juuyokka" <juuyokka@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcursor-pro: init at 2.0.2
-Date: Wed, 21 Aug 2024 01:11:44 +0000
-Message-ID: <335188.rc1724153634@nixpkgs.nixlore.dev>
-In-Reply-To: <335188.rc1724137428@nixpkgs.nixlore.dev>
-References: <335188@nixpkgs.nixlore.dev> <335188.rc1724137428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-alertmanager: init at 0.3.0
+Date: Wed, 21 Aug 2024 01:18:57 +0000
+Message-ID: <335409.rc1724157082@nixpkgs.nixlore.dev>
+In-Reply-To: <335409.patch.ac2b5954c35a@nixpkgs.nixlore.dev>
+References: <335409@nixpkgs.nixlore.dev> <335409.patch.ac2b5954c35a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#discussion_r1724153634
-X-GitHub-Login: juuyokka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335409#discussion_r1724157082
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcursor-pro/package.nix b/pkgs/by-name/xc/xcursor-pro/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/nt/ntfy-alertmanager/package.nix b/pkgs/by-name/nt/ntfy-alertmanager/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +          Light = "sha256-irYZLu8E1VttcUXQ+7XfUKxKyT1MbesG/b03qRBubac=";
-> +          Red = "sha256-NWkWHTMbC6/AD5P19d65F3sTqxD+5ZLmtsN/5ljFMAM=";
-> +        }
-> +        .${variant};
-> +    }
-> +  ) variants;
+> +  };
 > +
-> +  sourceRoot = ".";
+> +  vendorHash = "sha256-WKImEc7FvZm/6noC2+Lz4g+ASFEuRBE8nzTEDbXaWic=";
+> +
+> +  meta = with lib; {
+> +    description = "A bridge between ntfy and Alertmanager.";
+> +    homepage = "https://git.xenrox.net/~xenrox/ntfy-alertmanager";
+> +    license = licenses.agpl3;
 
-`sourceRoot` is required when `srcs` is set. This package can have up to 3 different sources, which is parameterized as the `variants` argument.
+```suggestion
+    license = licenses.agpl3Only;
+```
+or
+```suggestion
+    license = licenses.agpl3Plus;
+```

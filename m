@@ -1,32 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
-Date: Wed, 21 Aug 2024 00:36:07 +0000
-Message-ID: <336200.rc1724135572@nixpkgs.nixlore.dev>
-In-Reply-To: <336200.patch.9e6fc4503d53@nixpkgs.nixlore.dev>
-References: <336200@nixpkgs.nixlore.dev> <336200.patch.9e6fc4503d53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 21 Aug 2024 00:36:54 +0000
+Message-ID: <336137.rc1724135915@nixpkgs.nixlore.dev>
+In-Reply-To: <336137.r2248937670@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev> <336137.r2248937670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724135572
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1724135915
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -317,6 +317,8 @@ GitHub provides reactions as a simple and quick way to provide feedback to pull
->  
->  Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
->  
-> +Pull request reviews that only nitpick things that are easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -425,27 +443,101 @@ def generate_nix(self, _plugins, _outfile: str):
+> [...]
+> +            of spaghetti code, which I don't want to write.
+> +
+> +        Arguments:
+> +            plugin: Plugin on which you decide whether to ignore or not.
+> +            to_update:
+> +                List of strings, that user passed to `--update` parameter.
+> +                By default, we assume it is a list of URIs identical to what
+> +                is in input file.
 
-> Nitpicks may however accompany blockers.
-
-This creates the weird incentive to find a blocker to justify many nitpicks.
-
-I like [C4's guideline on this](https://rfc.zeromq.org/spec/42/#24-development-process):
-
-> 14\. Maintainers SHALL NOT make value judgments on correct patches.
-> 
-> 18\. Any Contributor who has value judgments on a patch SHOULD express these via their own patches.
-
-In general I'd like to move more towards C4, which is well elaborated [here](https://hintjens.gitbooks.io/social-architecture/content/chapter4.html) (highly recommended reading).
+```suggestion
+                is in the input file.
+```

@@ -1,135 +1,55 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "1adept" <1adept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 555.58.02 -> 560.35.03
-Date: Wed, 21 Aug 2024 15:13:16 +0000
-Message-ID: <336334.c2302330631@nixpkgs.nixlore.dev>
-In-Reply-To: <336334@nixpkgs.nixlore.dev>
-References: <336334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nushell: 0.96.1 -> 0.97.1
+Date: Wed, 21 Aug 2024 15:13:43 +0000
+Message-ID: <336339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336334#issuecomment-2302330631
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336339
+X-GitHub-Login: 1adept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336334 --checkout commit` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  19 packages failed to build:
+Created an update script to update nushell and its plugins (feedback appreciated)
+Update nushell to 0.97.1 using the update script
 
-- bottles
-- bottles-unwrapped
-- gl-gsync-demo
-- gwe
-- heroic
-- libvibrant
-- mangohud
-- mangohud.doc
-- mangohud.man
-- monitor
-- nvfancontrol
-- psensor
-- tuxclocker
-- tuxclocker-nvidia-plugin
-- tuxclocker-plugins-with-unfree
-- vibrantlinux
-- xfce.xfce4-sensors-plugin
-- xpraWithNvenc
-- xpraWithNvenc.dist
+[Release notes/Changelog](https://www.nushell.sh/blog/2024-08-20-nushell_0_97_1.html)
 
-  95 packages built:
+Version 0.97.0 was "skipped". See release notes
+> Note: this was going to be version 0.97.0, but that version had to be yanked due to a last minute bug. This is still the next major version, not a patch release.
 
-- linuxKernel.packages.linux_4_19.nvidia_x11
-- linuxKernel.packages.linux_4_19.nvidia_x11.bin
-- linuxKernel.packages.linux_4_19.nvidia_x11.firmware
-- linuxKernel.packages.linux_4_19.nvidia_x11.lib32
-- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_10.nvidia_x11
-- linuxKernel.packages.linux_5_10.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11
-- linuxKernel.packages.linux_5_15.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_4.nvidia_x11
-- linuxKernel.packages.linux_5_4.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_1.nvidia_x11
-- linuxKernel.packages.linux_6_1.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_10.nvidia_x11
-- linuxKernel.packages.linux_6_10.nvidia_x11.bin
-- linuxKernel.packages.linux_6_10.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_10.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_10.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_6.nvidia_x11
-- linuxKernel.packages.linux_6_6.nvidia_x11.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11)
-- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open)
-- linuxKernel.packages.linux_latest_libre.nvidia_x11
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
-- linuxKernel.packages.linux_libre.nvidia_x11
-- linuxKernel.packages.linux_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11
-- linuxKernel.packages.linux_lqx.nvidia_x11.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11
-- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
-- linuxKernel.packages.linux_zen.nvidia_x11
-- linuxKernel.packages.linux_zen.nvidia_x11.bin
-- linuxKernel.packages.linux_zen.nvidia_x11.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336339
+base-commit: 3c080314d6a63dff698e943060f37ebb322c741a

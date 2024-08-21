@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.4.5 -> 0.5.1
-Date: Wed, 21 Aug 2024 19:34:48 +0000
-Message-ID: <335795.merged.1724268888@nixpkgs.nixlore.dev>
-In-Reply-To: <335795@nixpkgs.nixlore.dev>
-References: <335795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
+Date: Wed, 21 Aug 2024 19:54:57 +0000
+Message-ID: <335682.c2302904161@nixpkgs.nixlore.dev>
+In-Reply-To: <335682@nixpkgs.nixlore.dev>
+References: <335682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335795
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682#issuecomment-2302904161
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084aa0318bc879de87903f4ae43ca807c7117d95.
+I adjusted the style and changed the order to group all the non-conditional flags.
+
+@wolfgangwalther, what do you think about the current style?

@@ -1,20 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: StabilityMatrix
-Date: Wed, 21 Aug 2024 15:14:35 +0000
-Message-ID: <336340@nixpkgs.nixlore.dev>
+Subject: Package request: `python3Packages.pyopengltk`
+Date: Wed, 21 Aug 2024 15:19:51 +0000
+Message-ID: <336341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336340
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336341
+X-GitHub-Login: TheAwesome98-Real
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multi-Platform Package Manager for Stable Diffusion. There is an AUR package.
+**Project description**
 
-Source: https://github.com/LykosAI/StabilityMatrix
-License: AGPL-3.0
-Platforms: linux, windows, macos
+allows you to draw to an OpenGL canvas in a tk(inter) window in python 3
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/pyopengltk/
+* source URL: https://github.com/jonwright/pyopengltk
+* license: mit
+* platforms: linux, darwin, win32 (possibly others)
+
+**Additional information**
+
+i'd package this myself but i don't know how to
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/336340
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336341

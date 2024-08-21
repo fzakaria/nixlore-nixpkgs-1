@@ -1,65 +1,79 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] giza: init at 1.4.1
-Date: Wed, 21 Aug 2024 09:21:57 +0000
-Message-ID: <336295.patch.3f1e3e5ccd31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] splash: init at 3.10.3
+Date: Wed, 21 Aug 2024 09:21:58 +0000
+Message-ID: <336295.patch.30fc5dbebd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <336295@nixpkgs.nixlore.dev>
 References: <336295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336295/commits/3f1e3e5ccd312d41634867d371ccf24e9a8db4fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336295/commits/30fc5dbebd2a42a28cf8716f396a5bdf57f78eac
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/giza/package.nix | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/gi/giza/package.nix
+ pkgs/by-name/sp/splash/package.nix | 56 ++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/sp/splash/package.nix
 
-diff --git a/pkgs/by-name/gi/giza/package.nix b/pkgs/by-name/gi/giza/package.nix
+diff --git a/pkgs/by-name/sp/splash/package.nix b/pkgs/by-name/sp/splash/package.nix
 new file mode 100644
-index 000000000000..1658970c8b33
+index 000000000000..39d22a88b9d4
 --- /dev/null
-+++ b/pkgs/by-name/gi/giza/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/sp/splash/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
 +  gfortran,
++  giza,
++  hdf5,
 +  cairo,
 +  freetype,
++  versionCheckHook,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "giza";
-+  version = "1.4.1";
++  pname = "splash";
++  version = "3.10.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "danieljprice";
-+    repo = "giza";
++    repo = "splash";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-spb46IoySf6DM454adcWmqqLlzNA2HK9z29TzOCECJ4=";
++    hash = "sha256-5ieJHUWZDGgsNj7U9tbdhtDIsN+wgbs03IxVd1xM+hw=";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
 +    gfortran
 +  ];
 +
 +  buildInputs = [
++    giza
 +    cairo
 +    freetype
++    hdf5
 +  ];
++  makeFlags = [
++    "SYSTEM=gfortran"
++    "GIZA_DIR=${giza}"
++    "PREFIX=${placeholder "out"}"
++  ];
++  # Upstream's simplistic makefile doesn't even `mkdir $(PREFIX)`, so we help
++  # it:
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
 +
 +  meta = {
-+    description = "Scientific plotting library for C/Fortran";
++    description = "An interactive visualisation and plotting tool using kernel interpolation, mainly used for Smoothed Particle Hydrodynamics simulations";
 +    inherit (finalAttrs.src.meta) homepage;
-+    changelog = "${finalAttrs.src.meta.homepage}/blob/${finalAttrs.src.rev}/ChangeLog";
 +    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +    platforms = lib.platforms.all;

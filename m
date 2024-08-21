@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
-Date: Wed, 21 Aug 2024 08:03:29 +0000
-Message-ID: <336284.c2301409929@nixpkgs.nixlore.dev>
-In-Reply-To: <336284@nixpkgs.nixlore.dev>
-References: <336284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmstream: 1917 -> 1951
+Date: Wed, 21 Aug 2024 08:06:37 +0000
+Message-ID: <336262.merged.1724227597@nixpkgs.nixlore.dev>
+In-Reply-To: <336262@nixpkgs.nixlore.dev>
+References: <336262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2301409929
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336262
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixfmt issues are because https://github.com/NixOS/nixfmt/pull/224 is not released yet.
+Merged into master as ce88c3a885faa4c7ff38f3b8b80fd7b69585ee81.

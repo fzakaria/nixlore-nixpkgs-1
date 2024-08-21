@@ -1,19 +1,33 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "damiankorcz" <damiankorcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 555.58.02 -> 560.35.03
-Date: Wed, 21 Aug 2024 18:03:34 +0000
-Message-ID: <336334.c2302667517@nixpkgs.nixlore.dev>
-In-Reply-To: <336334@nixpkgs.nixlore.dev>
-References: <336334@nixpkgs.nixlore.dev>
+Subject: Package request: OptiImage
+Date: Wed, 21 Aug 2024 18:06:46 +0000
+Message-ID: <336374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336334#issuecomment-2302667517
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336374
+X-GitHub-Login: damiankorcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work fine (as fine as Nvidia can anyway).
+**Project description**
+![image](https://github.com/user-attachments/assets/47f8ff4d-cb95-4ba7-9d2b-09451946c56d)
 
-Non-blockers:
-- Electron still has graphical glitches and flickering on wlroots compositors and Hyprland. Not on Gnome or KDE, though my testing might not have been sufficient.
-- I'm still affected by #325376 and #325378 with `open = true`.
+Optimize your images with OptiImage, a useful image compressor that supports PNG, JPEG, WebP and SVG file types.
+
+**Metadata**
+
+* homepage URL: https://apps.kde.org/en-gb/optiimage/
+* source URL: https://invent.kde.org/graphics/optiimage
+* license: [GPL-3.0-or-later](https://spdx.org/licenses/preview/GPL-3.0-or-later.html)
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336374

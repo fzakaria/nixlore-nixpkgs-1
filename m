@@ -1,22 +1,31 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
-Date: Wed, 21 Aug 2024 00:31:08 +0000
-Message-ID: <336200.rc1724133181@nixpkgs.nixlore.dev>
-In-Reply-To: <336200.rc1724130945@nixpkgs.nixlore.dev>
-References: <336200@nixpkgs.nixlore.dev> <336200.rc1724130945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 21 Aug 2024 00:33:24 +0000
+Message-ID: <336137.rc1724134349@nixpkgs.nixlore.dev>
+In-Reply-To: <336137.r2248937670@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev> <336137.r2248937670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724133181
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1724134349
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -317,6 +317,8 @@ GitHub provides reactions as a simple and quick way to provide feedback to pull
->  
->  Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
->  
-> +Pull request reviews that only nitpick things that are easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -406,15 +411,28 @@ def add(self, args):
+> [...]
+> +            checksum = attr["checksum"]
+> +
+> +            # https://github.com/NixOS/nixpkgs/blob/8a335419/pkgs/applications/editors/neovim/build-neovim-plugin.nix#L36
+> +            version_split = attr["version"].split("-unstable-")
+> +            version = version_split[1] if len(version_split) > 1 else version_split[0]
+> +            date = datetime.strptime(version, "%Y-%m-%d")
+> +
+> +            pdesc = PluginDesc.load_from_string(config, attr["homePage"] + " as " + name)
 
-Perhaps "opinionated" would be a better word as we do want to allow change requests for small things that have tangible technical merit for the change at hand but not "you should use pattern x here rather than pattern y" because you prefer pattern y.
+I usually do `f` strings instead of `+`, but it's only as preference.
+
+```suggestion
+            pdesc = PluginDesc.load_from_string(config, f'{attr["homePage"]} as {name}')
+```

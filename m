@@ -1,15 +1,26 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "bun: 1.1.20 -> 1.1.24"
-Date: Wed, 21 Aug 2024 00:46:35 +0000
-Message-ID: <336205.merged.1724201195@nixpkgs.nixlore.dev>
-In-Reply-To: <336205@nixpkgs.nixlore.dev>
-References: <336205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
+Date: Wed, 21 Aug 2024 00:50:13 +0000
+Message-ID: <336200.rc1724143122@nixpkgs.nixlore.dev>
+In-Reply-To: <336200.rc1724135572@nixpkgs.nixlore.dev>
+References: <336200@nixpkgs.nixlore.dev> <336200.rc1724135572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336205
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724143122
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db49bfb6795fce7b911c38d6b61e36c356b37389.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -317,6 +317,8 @@ GitHub provides reactions as a simple and quick way to provide feedback to pull
+>  
+>  Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
+>  
+> +Pull request reviews that only nitpick things that are easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
+
+This is a great resource, i'll add it to my reading.
+
+> This creates the weird incentive to find a blocker to justify many nitpicks.
+
+Weird incentive to improve the review quality?

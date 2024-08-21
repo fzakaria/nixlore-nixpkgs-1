@@ -1,134 +1,46 @@
 From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] tauon: format with nixfmt
-Date: Wed, 21 Aug 2024 19:40:43 +0000
-Message-ID: <336391.patch.deb2f07f2290@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] tauon: fix build error
+Date: Wed, 21 Aug 2024 19:40:44 +0000
+Message-ID: <336391.patch.51afc33a1728@nixpkgs.nixlore.dev>
 In-Reply-To: <336391@nixpkgs.nixlore.dev>
 References: <336391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391/commits/deb2f07f229052312a4445f2f96a4b6731312bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391/commits/51afc33a17280bb5f0758981ad244ecb43417010
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If the interpreter path to bash after patchShebang contians the string
+'gcc', then we will end up mangaling the shebang interpreter path with
+the substituteInPlace on 'gcc' that follows the patchShebang.
+
+We can fix this by switching the order of the two, but since this script
+is only used once during compilation, it's simplier just to call bash
+directly to run the script.
 ---
- pkgs/applications/audio/tauon/default.nix | 98 ++++++++++++-----------
- 1 file changed, 51 insertions(+), 47 deletions(-)
+ pkgs/applications/audio/tauon/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index da77d6aeb5de..4f407cda357d 100644
+index 4f407cda357d..08cca1791ce2 100644
 --- a/pkgs/applications/audio/tauon/default.nix
 +++ b/pkgs/applications/audio/tauon/default.nix
-@@ -1,28 +1,29 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, python3Packages
--, ffmpeg
--, flac
--, libjxl
--, librsvg
--, game-music-emu
--, gobject-introspection
--, gtk3
--, kissfft
--, libappindicator
--, libnotify
--, libsamplerate
--, libvorbis
--, miniaudio
--, mpg123
--, libopenmpt
--, opusfile
--, wavpack
--, pango
--, pulseaudio
--, withDiscordRPC ? false
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  python3Packages,
-+  ffmpeg,
-+  flac,
-+  libjxl,
-+  librsvg,
-+  game-music-emu,
-+  gobject-introspection,
-+  gtk3,
-+  kissfft,
-+  libappindicator,
-+  libnotify,
-+  libsamplerate,
-+  libvorbis,
-+  miniaudio,
-+  mpg123,
-+  libopenmpt,
-+  opusfile,
-+  wavpack,
-+  pango,
-+  pulseaudio,
-+  withDiscordRPC ? false,
- }:
+@@ -58,15 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace t_modules/t_phazor.py \
+       --replace 'lib/libphazor.so' '../../lib/libphazor.so'
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -90,31 +91,34 @@ stdenv.mkDerivation (finalAttrs: {
-     wavpack
-   ];
+-    patchShebangs compile-phazor.sh
+-
+     substituteInPlace compile-phazor.sh --replace 'gcc' '${stdenv.cc.targetPrefix}cc'
  
--  pythonPath = with python3Packages; [
--    beautifulsoup4
--    gst-python
--    dbus-python
--    isounidecode
--    libjxl
--    musicbrainzngs
--    mutagen
--    natsort
--    pillow
--    plexapi
--    pycairo
--    pychromecast
--    pylast
--    pygobject3
--    pylyrics
--    pysdl2
--    requests
--    send2trash
--    setproctitle
--  ] ++ lib.optional withDiscordRPC pypresence
-+  pythonPath =
-+    with python3Packages;
-+    [
-+      beautifulsoup4
-+      gst-python
-+      dbus-python
-+      isounidecode
-+      libjxl
-+      musicbrainzngs
-+      mutagen
-+      natsort
-+      pillow
-+      plexapi
-+      pycairo
-+      pychromecast
-+      pylast
-+      pygobject3
-+      pylyrics
-+      pysdl2
-+      requests
-+      send2trash
-+      setproctitle
-+    ]
-+    ++ lib.optional withDiscordRPC pypresence
-     ++ lib.optional stdenv.isLinux pulsectl;
+     substituteInPlace extra/tauonmb.desktop --replace 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+   '';
  
-   makeWrapperArgs = [
--    "--prefix PATH : ${lib.makeBinPath [ffmpeg]}"
-+    "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}"
-     "--prefix LD_LIBRARY_PATH : ${pulseaudio}/lib"
-     "--prefix PYTHONPATH : $out/share/tauon"
-     "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
+   postBuild = ''
+-    ./compile-phazor.sh
++    bash ./compile-phazor.sh
+   '';
+ 
+   nativeBuildInputs = [

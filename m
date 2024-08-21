@@ -1,32 +1,53 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python312Packages.llvmlite: use --replace-fail in test_binding substitution
-Date: Wed, 21 Aug 2024 07:56:58 +0000
-Message-ID: <336284.patch.5d2d5555514a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python312Packages.numba: use a single numpy version; don't propagate it
+Date: Wed, 21 Aug 2024 07:56:59 +0000
+Message-ID: <336284.patch.3bad18825ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <336284@nixpkgs.nixlore.dev>
 References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284/commits/5d2d5555514a86929d83e40af99492434741cc98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284/commits/3bad18825ec132da9f34a41f37cc28e26084862e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llvmlite/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/numba/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llvmlite/default.nix b/pkgs/development/python-modules/llvmlite/default.nix
-index 187387f0f5b4..9fdcab6d7534 100644
---- a/pkgs/development/python-modules/llvmlite/default.nix
-+++ b/pkgs/development/python-modules/llvmlite/default.nix
-@@ -34,7 +34,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 27b34f6a3b26..1f9ce6ad767c 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -7,7 +7,6 @@
+   python,
+   buildPythonPackage,
+   setuptools,
+-  numpy,
+   numpy_2,
+   llvmlite,
+   libcxx,
+@@ -68,7 +67,6 @@ buildPythonPackage rec {
+ 
+   build-system = [
+     setuptools
+-    numpy_2
    ];
  
-   postPatch = ''
--    substituteInPlace llvmlite/tests/test_binding.py --replace "test_linux" "nope"
-+    substituteInPlace llvmlite/tests/test_binding.py \
-+      --replace-fail "test_linux" "nope"
-   '';
+   nativeBuildInputs = lib.optionals cudaSupport [
+@@ -76,10 +74,12 @@ buildPythonPackage rec {
+     cudaPackages.cuda_nvcc
+   ];
  
-   # Set directory containing llvm-config binary
+-  buildInputs = lib.optionals cudaSupport [ cudaPackages.cuda_cudart ];
++  buildInputs = [
++    # Not propagating it, because it numba can work with either numpy_2 or numpy_1
++    numpy_2
++  ] ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ];
+ 
+   dependencies = [
+-    numpy
+     llvmlite
+     setuptools
+   ] ++ lib.optionals (pythonOlder "3.9") [ importlib-metadata ];

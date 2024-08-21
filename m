@@ -1,32 +1,20 @@
-From: "Jack Wilsdon" <jack@wilsdon.me>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.19.0 -> 7.21.0
-Date: Wed, 21 Aug 2024 18:33:55 +0000
-Message-ID: <336379.patch.a06aaa8e3f72@nixpkgs.nixlore.dev>
-In-Reply-To: <336379@nixpkgs.nixlore.dev>
-References: <336379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byedpi: init at 0.13.1
+Date: Wed, 21 Aug 2024 18:35:56 +0000
+Message-ID: <336363.rc1725543200@nixpkgs.nixlore.dev>
+In-Reply-To: <336363.rc1725531358@nixpkgs.nixlore.dev>
+References: <336363@nixpkgs.nixlore.dev> <336363.rc1725531358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336379/commits/a06aaa8e3f72a9c50a08722de706ada11a1c1c1d
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336363#discussion_r1725543200
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/by/byedpi/package.nix b/pkgs/by-name/by/byedpi/package.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index f4fbeb19ae6b..e736d20fe4e4 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.19.0";
-+  version = "7.21.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-lO8GOCc/L4WO+aPR6qSn3HQlqeCB6t5pWAENRXOThdI=";
-+  hash = "sha256-mjf27BISkvN9Xsi36EXtiSkvaPEc4j/Cwjlh4gkfdsA=";
- }
+Btw I used `nixfmt-rfc-style` to format code

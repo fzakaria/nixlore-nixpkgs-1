@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2c: 1.15.0 -> 1.16.0
-Date: Wed, 21 Aug 2024 09:14:08 +0000
-Message-ID: <336220.merged.1724231648@nixpkgs.nixlore.dev>
-In-Reply-To: <336220@nixpkgs.nixlore.dev>
-References: <336220@nixpkgs.nixlore.dev>
+Subject: Re: .
+Date: Wed, 21 Aug 2024 09:15:29 +0000
+Message-ID: <336186.c2301565314@nixpkgs.nixlore.dev>
+In-Reply-To: <336186@nixpkgs.nixlore.dev>
+References: <336186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336220
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336186#issuecomment-2301565314
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91470535fe0d500ba206a92a7b336d7dd4c77b2d.
+Try it.
+```nix
+systemd.user.extraConfig = ''
+  DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
+'';
+```

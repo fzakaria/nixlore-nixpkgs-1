@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: break infinite recursion
-Date: Wed, 21 Aug 2024 16:45:31 +0000
-Message-ID: <335327.merged.1724258731@nixpkgs.nixlore.dev>
-In-Reply-To: <335327@nixpkgs.nixlore.dev>
-References: <335327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.openstep-parser: init at 2.0.1
+Date: Wed, 21 Aug 2024 17:56:44 +0000
+Message-ID: <335100.r2251536305@nixpkgs.nixlore.dev>
+In-Reply-To: <335100@nixpkgs.nixlore.dev>
+References: <335100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335327
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335100#pullrequestreview-2251536305
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 007088359e7a0b438f42387cb59c0479ba81df83.
+Approved.
+
+Looks good, thank you!
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

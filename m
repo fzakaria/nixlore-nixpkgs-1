@@ -1,28 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hebg: init 0.2.4
-Date: Wed, 21 Aug 2024 13:19:11 +0000
-Message-ID: <335566.rc1725042169@nixpkgs.nixlore.dev>
-In-Reply-To: <335566.patch.b8393db28431@nixpkgs.nixlore.dev>
-References: <335566@nixpkgs.nixlore.dev> <335566.patch.b8393db28431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.equinox: 0.11.4 -> 0.11.5
+Date: Wed, 21 Aug 2024 13:19:54 +0000
+Message-ID: <335667.c2302043782@nixpkgs.nixlore.dev>
+In-Reply-To: <335667@nixpkgs.nixlore.dev>
+References: <335667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335566#discussion_r1725042169
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335667#issuecomment-2302043782
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hebg/default.nix b/pkgs/development/python-modules/hebg/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    networkx
-> +    matplotlib
-> +    numpy
-> +    tqdm
-> +    scipy
-> +  ];
-> +
+Result of `nixpkgs-review pr 335667` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you add `pythonImportsCheck` for a smoke test?
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck-using-pythonimportscheck
+  2 packages marked as broken and skipped:
+
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+
+  4 packages built:
+
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist

@@ -1,27 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Underknowledge" <Underknowledge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.25.2 -> 2.25.3
-Date: Wed, 21 Aug 2024 13:48:53 +0000
-Message-ID: <336314.c2302107144@nixpkgs.nixlore.dev>
-In-Reply-To: <336314@nixpkgs.nixlore.dev>
-References: <336314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] prometheus-redfish-exporter: init at 0.11.0
+Date: Wed, 21 Aug 2024 13:53:25 +0000
+Message-ID: <336321.c2302115970@nixpkgs.nixlore.dev>
+In-Reply-To: <336321@nixpkgs.nixlore.dev>
+References: <336321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336314#issuecomment-2302107144
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336321#issuecomment-2302115970
+X-GitHub-Login: Underknowledge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336314` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  4 packages built:
-
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+label:"8.has: package (new)"  somehow missing 
+Could this be a problem?

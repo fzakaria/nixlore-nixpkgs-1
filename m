@@ -1,15 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.green: remove failing test
-Date: Wed, 21 Aug 2024 07:14:11 +0000
-Message-ID: <335757.merged.1724224451@nixpkgs.nixlore.dev>
-In-Reply-To: <335757@nixpkgs.nixlore.dev>
-References: <335757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: fix relative path in code handling backup
+Date: Wed, 21 Aug 2024 07:31:45 +0000
+Message-ID: <335881.c2301340961@nixpkgs.nixlore.dev>
+In-Reply-To: <335881@nixpkgs.nixlore.dev>
+References: <335881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335757
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335881#issuecomment-2301340961
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9518f8496b7be6a4c3b2306a813383d0f3aee4da.
+@bjornfor There are merge conflicts with a previous PR that wasn't backported: https://github.com/NixOS/nixpkgs/pull/331029
+
+I got it resolved locally, but idk how to publish it here so that the backport can continue ?

@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: cleanup wrapper
-Date: Wed, 21 Aug 2024 14:51:57 +0000
-Message-ID: <332274.rc1725201783@nixpkgs.nixlore.dev>
-In-Reply-To: <332274.rc1724961732@nixpkgs.nixlore.dev>
-References: <332274@nixpkgs.nixlore.dev> <332274.rc1724961732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvheadend: 4.2.8 -> 4.3-unstable-2024-08-04
+Date: Wed, 21 Aug 2024 16:28:49 +0000
+Message-ID: <332259.c2302503392@nixpkgs.nixlore.dev>
+In-Reply-To: <332259@nixpkgs.nixlore.dev>
+References: <332259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332274#discussion_r1725201783
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332259#issuecomment-2302503392
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-> @@ -4,25 +4,13 @@
-> [...]
-> -    fd
-> -    ripgrep
-> -    fzf
-> -    zoxide
-> -    imagemagick
-> -    chafa
-> -  ],
-> +  runtimeDeps ? (ps: ps),
-
-I guess it works, but it's using a pattern I've never personally observed in nixpkgs. If nixpkgs used the module system this would be a lot easier to do...
+Bumping this. We are going to have to make a decision about the backwards‐compatibility when 4.4 comes out, and this is one of the very few remaining FFmpeg 4 dependencies that will remain after the rest of my work is merged. Please let me know what you think if you have any investment in this package at all. I worry that there is not enough maintainer attention to sustain this package and that it will end up completely bitrotten. If nobody responds in a timely fashion I will probably just open a PR to drop this package and module.

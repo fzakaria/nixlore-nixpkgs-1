@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20240802.1c1899e -> 20240817.262f709
-Date: Wed, 21 Aug 2024 17:04:01 +0000
-Message-ID: <336208.merged.1724259841@nixpkgs.nixlore.dev>
-In-Reply-To: <336208@nixpkgs.nixlore.dev>
-References: <336208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: avoid string-concatenating cmakeFlags
+Date: Wed, 21 Aug 2024 17:05:42 +0000
+Message-ID: <336178.c2302570627@nixpkgs.nixlore.dev>
+In-Reply-To: <336178@nixpkgs.nixlore.dev>
+References: <336178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336208
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336178#issuecomment-2302570627
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0885b991350658bf1a6067c70dfa2ade8374a1fb.
+@ofborg build python311Packages.pymeshlab python311Packages.pymeshlab.tests python312Packages.pymeshlab python312Packages.pymeshlab.tests
+@ofborg build python311Packages.pymeshlab python311Packages.pymeshlab.tests python312Packages.rdkit python312Packages.rdkit.tests

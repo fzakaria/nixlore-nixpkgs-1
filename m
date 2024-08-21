@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dualsensectl: 0.5 -> 0.6
-Date: Wed, 21 Aug 2024 08:01:34 +0000
-Message-ID: <336274.c2301405637@nixpkgs.nixlore.dev>
-In-Reply-To: <336274@nixpkgs.nixlore.dev>
-References: <336274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
+Date: Wed, 21 Aug 2024 08:03:29 +0000
+Message-ID: <336284.c2301409929@nixpkgs.nixlore.dev>
+In-Reply-To: <336284@nixpkgs.nixlore.dev>
+References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336274#issuecomment-2301405637
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2301409929
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Nixfmt issues are because https://github.com/NixOS/nixfmt/pull/224 is not released yet.

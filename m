@@ -1,17 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 7.8.0 -> 7.8.1
-Date: Wed, 21 Aug 2024 11:39:41 +0000
-Message-ID: <334950.c2301842588@nixpkgs.nixlore.dev>
-In-Reply-To: <334950@nixpkgs.nixlore.dev>
-References: <334950@nixpkgs.nixlore.dev>
+Subject: Re: Garbled video output after an update
+Date: Wed, 21 Aug 2024 11:50:02 +0000
+Message-ID: <334616.c2301860710@nixpkgs.nixlore.dev>
+In-Reply-To: <334616@nixpkgs.nixlore.dev>
+References: <334616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334950#issuecomment-2301842588
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334616#issuecomment-2301860710
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fixes can be sent to master right away as a separate PR from the other changes. I'd argue that the jxl fix and unused dependencies can be bundled with those as well.
+Yes, changing drivers to `modesetting` solves the problem.
 
-The pipewire backend should wait until there is an upstream release tag. I don't have strong feelings one way or the other regarding discord rpc, but changing that should probably wait for the next release too.
+> Speaking of your AMDGPU: Your display(s) appear to be connected to the Intel GPU here as glxinfo exclusively shows its driver info, is that intended?
+
+Honestly I have no idea.

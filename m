@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codux: 15.32.0 -> 15.33.0
-Date: Wed, 21 Aug 2024 01:21:28 +0000
-Message-ID: <336213.patch.6c2897368341@nixpkgs.nixlore.dev>
-In-Reply-To: <336213@nixpkgs.nixlore.dev>
-References: <336213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Wed, 21 Aug 2024 01:23:45 +0000
+Message-ID: <336137.rc1724161112@nixpkgs.nixlore.dev>
+In-Reply-To: <336137.rc1723856033@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev> <336137.rc1723856033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336213/commits/6c28973683417f384313814cb4e308906d593929
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#discussion_r1724161112
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -559,6 +657,7 @@ def run(
+>          parser = self.create_parser()
+>          args = parser.parse_args()
+>          command = args.command or "update"
+> +        logging.basicConfig()
 
-diff --git a/pkgs/by-name/co/codux/package.nix b/pkgs/by-name/co/codux/package.nix
-index 3109ad9885fd..fb56f3e86573 100644
---- a/pkgs/by-name/co/codux/package.nix
-+++ b/pkgs/by-name/co/codux/package.nix
-@@ -5,11 +5,11 @@
- 
- let
-   pname = "codux";
--  version = "15.32.0";
-+  version = "15.33.0";
- 
-   src = fetchurl {
-     url = "https://github.com/wixplosives/codux-versions/releases/download/${version}/Codux-${version}.x86_64.AppImage";
--    sha256 = "sha256-Uk7QUbcYqbWgu6pKs4iiRwPJASZTDmN1Kv338ZKJQgk=";
-+    sha256 = "sha256-Fdy/Ovx8VCBe+pO/87VHVEnafJ9Ms8Pop0DOLYOHuQY=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Logging at info level is a good idea.

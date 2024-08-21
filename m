@@ -1,24 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
-Date: Wed, 21 Aug 2024 22:11:25 +0000
-Message-ID: <336414.c2303095102@nixpkgs.nixlore.dev>
-In-Reply-To: <336414@nixpkgs.nixlore.dev>
-References: <336414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.pam: remove `with lib;`
+Date: Wed, 21 Aug 2024 22:14:13 +0000
+Message-ID: <336404.rc1725816390@nixpkgs.nixlore.dev>
+In-Reply-To: <336404.patch.e32ec19edfbd@nixpkgs.nixlore.dev>
+References: <336404@nixpkgs.nixlore.dev> <336404.patch.e32ec19edfbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#issuecomment-2303095102
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336404#discussion_r1725816390
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -1168,9 +1164,9 @@ in
+>          '';
+>        };
+>  
+> -      control = mkOption {
+> +      control = lib.mkOption {
+>          default = "sufficient";
+> -        type = types.enum [ "required" "requisite" "sufficient" "optional" ];
+> +        type = lib.types.enum [ "required" "requisite" "sufficient" "lib.optional" ];
 
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  2 packages built:
-
-- disko
-- nixpkgs-manual
+this is not right

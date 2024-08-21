@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox crashes on wayland with NVIDIA due egl-wayland update and related sync issue
-Date: Wed, 21 Aug 2024 01:33:18 +0000
-Message-ID: <335791.closed.1724203998@nixpkgs.nixlore.dev>
-In-Reply-To: <335791@nixpkgs.nixlore.dev>
-References: <335791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamemode: 1.8.1 -> 1.8.2
+Date: Wed, 21 Aug 2024 02:09:06 +0000
+Message-ID: <335950.c2300203756@nixpkgs.nixlore.dev>
+In-Reply-To: <335950@nixpkgs.nixlore.dev>
+References: <335950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335791
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335950#issuecomment-2300203756
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @bbigras!
+
+The tests can also be re-enabled since https://github.com/FeralInteractive/gamemode/issues/468 was merged, and the homepage can be updated to:  https://feralinteractive.github.io/gamemode.

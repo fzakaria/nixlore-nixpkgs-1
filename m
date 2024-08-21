@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.148.1 -> 0.149.3
-Date: Wed, 21 Aug 2024 05:45:20 +0000
-Message-ID: <336135.merged.1724219120@nixpkgs.nixlore.dev>
-In-Reply-To: <336135@nixpkgs.nixlore.dev>
-References: <336135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.9.4 -> 1.9.5
+Date: Wed, 21 Aug 2024 05:46:18 +0000
+Message-ID: <336254.merged.1724219178@nixpkgs.nixlore.dev>
+In-Reply-To: <336254@nixpkgs.nixlore.dev>
+References: <336254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336135
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336254
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8294a46c6ca7884927913c44efefbd156208f74b.
+Merged into master as ad8d3bf7f5748a6b9abf4751cc5adac3c8330d39.

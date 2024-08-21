@@ -1,31 +1,22 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.entropy: build with js backend
-Date: Wed, 21 Aug 2024 00:58:36 +0000
-Message-ID: <336209.patch.0aa968f1b699@nixpkgs.nixlore.dev>
-In-Reply-To: <336209@nixpkgs.nixlore.dev>
-References: <336209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
+Date: Wed, 21 Aug 2024 01:04:53 +0000
+Message-ID: <336200.rc1724150364@nixpkgs.nixlore.dev>
+In-Reply-To: <336200.rc1724135572@nixpkgs.nixlore.dev>
+References: <336200@nixpkgs.nixlore.dev> <336200.rc1724135572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336209/commits/0aa968f1b699bcd5e92651f90743b79238987ee3
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1724150364
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -317,6 +317,8 @@ GitHub provides reactions as a simple and quick way to provide feedback to pull
+>  
+>  Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
+>  
+> +Pull request reviews that only nitpick things that are easily fixed in treewides cause unnecessary friction and are better left unposted. Nitpicks may however accompany blockers.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-index 77ce56a9124c..044a3a8f69d8 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-@@ -27,6 +27,8 @@ in
-   jsaddle = addBuildDepend self.ghcjs-base super.jsaddle;
-   jsaddle-dom = addBuildDepend self.ghcjs-base super.jsaddle-dom;
- 
-+  entropy = addBuildDepend self.ghcjs-dom super.entropy;
-+
-   reflex-dom = super.reflex-dom.override (drv: {
-     jsaddle-webkit2gtk = null;
-   });
+I have some thoughts about committer vs. contributor time and activation energy and the context switch overhead of reviewing vs. patching here that make me worry that the expectation to provide all not‐absolutely‐critical feedback as separate PRs from the reviewer will be a net drag on maintainer resources over time, but they’re not fully‐formed enough for me to express them other than by gesturing broadly at them here. (This is, admittedly, probably partly a workflow problem. But we’re stuck on GitHub for now…)

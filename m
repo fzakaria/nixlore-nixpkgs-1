@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixVersions.lix_2_91: init
-Date: Wed, 21 Aug 2024 08:50:11 +0000
-Message-ID: <334269.merged.1724230211@nixpkgs.nixlore.dev>
-In-Reply-To: <334269@nixpkgs.nixlore.dev>
-References: <334269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] slskd: 0.21.1 -> 0.21.3
+Date: Wed, 21 Aug 2024 13:06:54 +0000
+Message-ID: <334090.c2302013489@nixpkgs.nixlore.dev>
+In-Reply-To: <334090@nixpkgs.nixlore.dev>
+References: <334090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334269
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334090#issuecomment-2302013489
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6d2fb626b334e6dd3fe57814a434ee5df47369.
+@eclairevoyant looks like this is ready to merge now, though I can't mark the PR as ready myself.

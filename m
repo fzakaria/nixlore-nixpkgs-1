@@ -1,17 +1,27 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] floorp: 11.16.0 -> 11.17.5
-Date: Wed, 21 Aug 2024 07:55:53 +0000
-Message-ID: <335114.c2301391025@nixpkgs.nixlore.dev>
-In-Reply-To: <335114@nixpkgs.nixlore.dev>
-References: <335114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
+Date: Wed, 21 Aug 2024 08:41:42 +0000
+Message-ID: <335545.rc1724671989@nixpkgs.nixlore.dev>
+In-Reply-To: <335545.rc1723156155@nixpkgs.nixlore.dev>
+References: <335545@nixpkgs.nixlore.dev> <335545.rc1723156155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335114#issuecomment-2301391025
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#discussion_r1724671989
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> on aarch64-linux
+> diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
+> @@ -0,0 +1,218 @@
+> [...]
+> +    mkdir -p $out/bin/
+> +
+> +    cat << EOF > $out/bin/streamcontroller
+> +    #!/usr/bin/env bash
+> +
+> +    # Note that the implementation of main.py assumes
+> +    # working directory to be at the root of the project's source code
+> +    cd ${src}
 
-Oh, that's fun. Do you by any chance have the means to provide the derivation log? I unfortunately don't have a AArch64 box that would be even remotely capable of building.
+Done. copied to `$out`. I guess copy the whole directory is probably fine as it eventually get cleaned up?

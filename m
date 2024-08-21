@@ -1,15 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "thedaringdev" <thedaringdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlkit: add tests
-Date: Wed, 21 Aug 2024 11:42:16 +0000
-Message-ID: <331469.c2301847183@nixpkgs.nixlore.dev>
-In-Reply-To: <331469@nixpkgs.nixlore.dev>
-References: <331469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kvmfr: backport security patch for potential buffer overflow & build fix for linux_6_10
+Date: Wed, 21 Aug 2024 14:12:58 +0000
+Message-ID: <331206.c2302157490@nixpkgs.nixlore.dev>
+In-Reply-To: <331206@nixpkgs.nixlore.dev>
+References: <331206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331469#issuecomment-2301847183
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331206#issuecomment-2302157490
+X-GitHub-Login: thedaringdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is slow because it uses MLton, which is a *very* slow whole-program compiler - and completely sequential. Makefile-level parallelisation would not help.
+Waiting on this aswell

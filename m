@@ -1,15 +1,25 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "pdeva" <pdeva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.debugpy: 1.8.2 -> 1.8.5
-Date: Wed, 21 Aug 2024 01:10:13 +0000
-Message-ID: <333275.merged.1724202613@nixpkgs.nixlore.dev>
-In-Reply-To: <333275@nixpkgs.nixlore.dev>
-References: <333275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] rustc: 1.80.0 -> 1.80.1, add zlib dependency on Darwin
+Date: Wed, 21 Aug 2024 02:26:25 +0000
+Message-ID: <333387.c2300305705@nixpkgs.nixlore.dev>
+In-Reply-To: <333387@nixpkgs.nixlore.dev>
+References: <333387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333275
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333387#issuecomment-2300305705
+X-GitHub-Login: pdeva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fbd3f7141315d38083bbecccb82f745ad829e8ae.
+this is the output when installing cargo from rustup outside of nix:
+
+
+```
+$ which cargo
+/Users/pdeva/.cargo/bin/cargo
+
+$ cargo version
+cargo 1.80.1 (376290515 2024-07-16)
+
+```

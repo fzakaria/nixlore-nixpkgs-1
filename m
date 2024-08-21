@@ -1,19 +1,20 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.17.0 -> 11.18.0
-Date: Wed, 21 Aug 2024 11:43:48 +0000
-Message-ID: <336308.r2250568032@nixpkgs.nixlore.dev>
-In-Reply-To: <336308@nixpkgs.nixlore.dev>
-References: <336308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.16.0 -> 1.17.0
+Date: Wed, 21 Aug 2024 11:46:59 +0000
+Message-ID: <336311.c2301855478@nixpkgs.nixlore.dev>
+In-Reply-To: <336311@nixpkgs.nixlore.dev>
+References: <336311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336308#pullrequestreview-2250568032
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336311#issuecomment-2301855478
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 336311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
 
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+- basedpyright
+- emacsPackages.lsp-bridge

@@ -1,29 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
-Date: Wed, 21 Aug 2024 19:06:27 +0000
-Message-ID: <335682.rc1725612556@nixpkgs.nixlore.dev>
-In-Reply-To: <335682.rc1725529600@nixpkgs.nixlore.dev>
-References: <335682@nixpkgs.nixlore.dev> <335682.rc1725529600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/programs.firefox.preferencesStatus: link in doc to .preferences
+Date: Wed, 21 Aug 2024 19:19:40 +0000
+Message-ID: <335581.closed.1724267980@nixpkgs.nixlore.dev>
+In-Reply-To: <335581@nixpkgs.nixlore.dev>
+References: <335581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682#discussion_r1725612556
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335581
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
-> @@ -47,21 +27,21 @@ cmakeConfigurePhase() {
-> [...]
-> -    prependToVar cmakeFlags "-DCMAKE_AR=$(command -v $AR)"
-> -    prependToVar cmakeFlags "-DCMAKE_RANLIB=$(command -v $RANLIB)"
-> -    prependToVar cmakeFlags "-DCMAKE_STRIP=$(command -v $STRIP)"
-> +    cmakeDefaultFlags+=("-DCMAKE_CXX_COMPILER=$CXX")
-> +    cmakeDefaultFlags+=("-DCMAKE_C_COMPILER=$CC")
-> +    cmakeDefaultFlags+=("-DCMAKE_AR=$(command -v $AR)")
-> +    cmakeDefaultFlags+=("-DCMAKE_RANLIB=$(command -v $RANLIB)")
-> +    cmakeDefaultFlags+=("-DCMAKE_STRIP=$(command -v $STRIP)")
-
-> Why `cmakeDefaultFlags+=(` on every line and not the style that I proposed earlier?
-
-Thank you for reminding me. It slips off my radar.
+Closed without merging.

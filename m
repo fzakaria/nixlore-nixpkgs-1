@@ -1,13 +1,13 @@
-From: "juuyokka" <juuyokka@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xcursor-pro: init at 2.0.2
-Date: Wed, 21 Aug 2024 01:59:28 +0000
-Message-ID: <335188.rc1724194172@nixpkgs.nixlore.dev>
+Date: Wed, 21 Aug 2024 02:00:59 +0000
+Message-ID: <335188.rc1724196823@nixpkgs.nixlore.dev>
 In-Reply-To: <335188.rc1724137428@nixpkgs.nixlore.dev>
 References: <335188@nixpkgs.nixlore.dev> <335188.rc1724137428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#discussion_r1724194172
-X-GitHub-Login: juuyokka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#discussion_r1724196823
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  sourceRoot = ".";
 
-This is probably why. Your package likely only produced a single directory in `unpackPhase`, thus `sourceRoot` was not required.
-
-https://github.com/NixOS/nixpkgs/blob/fb3bf1dec8573d3dd17fab205ecb88fddadc53c0/doc/stdenv/stdenv.chapter.md?plain=1#L580
+Makes sense. Feel free to resolve this particular thread.

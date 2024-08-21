@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dapr-cli: 1.14.0 -> 1.14.1
-Date: Wed, 21 Aug 2024 18:06:56 +0000
-Message-ID: <336375.patch.da9ce5106862@nixpkgs.nixlore.dev>
-In-Reply-To: <336375@nixpkgs.nixlore.dev>
-References: <336375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.network: add support for [Network] UseDomains=
+Date: Wed, 21 Aug 2024 18:10:45 +0000
+Message-ID: <336371.rc1725514818@nixpkgs.nixlore.dev>
+In-Reply-To: <336371.patch.4b998d179f24@nixpkgs.nixlore.dev>
+References: <336371@nixpkgs.nixlore.dev> <336371.patch.4b998d179f24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336375/commits/da9ce5106862a015c697517666bfb66e2f469f02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336371#discussion_r1725514818
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dapr-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -28,6 +29,7 @@ let
+>          (assertValueOneOf "IPv6PrivacyExtensions" (boolValues ++ ["prefer-public" "kernel"]))
+>          (assertValueOneOf "IPv4Forwarding" boolValues)
+>          (assertValueOneOf "IPv6Forwarding" boolValues)
+> +        (assertValueOneOf "UseDomains" boolValues)
 
-diff --git a/pkgs/by-name/da/dapr-cli/package.nix b/pkgs/by-name/da/dapr-cli/package.nix
-index 6e4891f10eba..798e87d2877e 100644
---- a/pkgs/by-name/da/dapr-cli/package.nix
-+++ b/pkgs/by-name/da/dapr-cli/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dapr-cli";
--  version = "1.14.0";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "dapr";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-DIhedooEJTRdszl59V2lTkCBkj471ZEVEyqOFEQniSY=";
-+    sha256 = "sha256-NjGTH9aKupv/32ibqMSmPPaNA0TSq6AXjN8cjVD6r/M=";
-   };
- 
-   vendorHash = "sha256-Ec1z8Wvq8gk8dYcm10ujy7zYWR7Mus1nl21Od3SUFrU=";
+The way I understand this, it should be 
+
+```suggestion
+        (assertValueOneOf "UseDomains" (boolValues ++ ["route"]))
+```
+
+Same for the other one.

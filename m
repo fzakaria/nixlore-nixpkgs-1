@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] palemoon-bin: 33.2.1 -> 33.3.0
-Date: Wed, 21 Aug 2024 20:16:03 +0000
-Message-ID: <336140.merged.1724271363@nixpkgs.nixlore.dev>
-In-Reply-To: <336140@nixpkgs.nixlore.dev>
-References: <336140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uxsim: 1.4.0 -> 1.5.0
+Date: Wed, 21 Aug 2024 20:16:44 +0000
+Message-ID: <336127.r2251862625@nixpkgs.nixlore.dev>
+In-Reply-To: <336127@nixpkgs.nixlore.dev>
+References: <336127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336127#pullrequestreview-2251862625
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 6af579daa7405725c3127a2cde8ed7bd9487f65d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

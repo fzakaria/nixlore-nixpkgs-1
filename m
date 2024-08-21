@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amneziawg-go: init at 0.2.12
+Subject: Re: [PATCH 0/1] linuxPackages.amneziawg: init at 1.0.20240711
 Date: Wed, 21 Aug 2024 23:31:23 +0000
-Message-ID: <331574.c2303291884@nixpkgs.nixlore.dev>
-In-Reply-To: <331574@nixpkgs.nixlore.dev>
-References: <331574@nixpkgs.nixlore.dev>
+Message-ID: <331598.c2303291897@nixpkgs.nixlore.dev>
+In-Reply-To: <331598@nixpkgs.nixlore.dev>
+References: <331598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331574#issuecomment-2303291884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331598#issuecomment-2303291897
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

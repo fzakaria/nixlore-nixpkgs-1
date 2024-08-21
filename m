@@ -1,24 +1,132 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixStatic: use git and man in installCheckInputs
+Subject: [PATCH 3/3] python312Packages.scipy: cleaning + inputs sorting
 Date: Wed, 21 Aug 2024 08:39:55 +0000
-Message-ID: <336265.rc1724669256@nixpkgs.nixlore.dev>
-In-Reply-To: <336265.patch.d22a4d87f9f9@nixpkgs.nixlore.dev>
-References: <336265@nixpkgs.nixlore.dev> <336265.patch.d22a4d87f9f9@nixpkgs.nixlore.dev>
+Message-ID: <336290.patch.34123fcafb67@nixpkgs.nixlore.dev>
+In-Reply-To: <336290@nixpkgs.nixlore.dev>
+References: <336290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336265#discussion_r1724669256
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336290/commits/34123fcafb67ccc676fe5520f2ff1f31c8278ab7
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-> @@ -87,6 +87,13 @@ in
->  , pkgsi686Linux
->  , runCommand
->  }: let
-> +
-> +  # perl (dependency of git/man) doesn't build on pkgsStatic, but since it's just used for tests, we can ignore it
-> +installCheckInputs = lib.optional atLeast221
+---
+ .../python-modules/scipy/default.nix          | 70 +++++++++++--------
+ 1 file changed, 39 insertions(+), 31 deletions(-)
 
-Wouldn't `nativeInstallCheckInputs` also pick the correct versions?
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index 028771ca5dbf..5084f741c838 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -1,34 +1,41 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+   fetchurl,
+   writeText,
+-  xcbuild,
+   python,
+   buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++
++  # build-system
+   cython,
+   gfortran,
+   meson-python,
+   nukeReferences,
+-  pkg-config,
+   pythran,
+-  wheel,
++  pkg-config,
+   setuptools,
+-  hypothesis,
+-  pytest7CheckHook,
+-  pytest-xdist,
+-  numpy,
+-  pybind11,
+-  pooch,
+-  xsimd,
++  xcbuild,
++
++  # buildInputs
+   # Upstream has support for using Darwin's Accelerate package. However this
+   # requires a Darwin user to work on a nice way to do that via an override.
+   # See:
+   # https://github.com/scipy/scipy/blob/v1.14.0/scipy/meson.build#L194-L211
+   blas,
+   lapack,
++  pybind11,
++  pooch,
++  xsimd,
++
++  # dependencies
++  numpy,
++
++  # tests
++  hypothesis,
++  pytest7CheckHook,
++  pytest-xdist,
+ 
+   # Reverse dependency
+   sage,
+@@ -66,12 +73,12 @@ let
+ in
+ buildPythonPackage {
+   inherit pname version;
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "scipy";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "scipy";
++    rev = "refs/tags/v${version}";
+     hash = srcHash;
+     fetchSubmodules = true;
+   };
+@@ -95,22 +102,23 @@ buildPythonPackage {
+       --replace-fail "pybind11>=2.12.0,<2.13.0" "pybind11>=2.12.0" \
+   '';
+ 
+-  build-system = [
+-    cython
+-    gfortran
+-    meson-python
+-    nukeReferences
+-    pythran
+-    pkg-config
+-    wheel
+-    setuptools
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Minimal version required according to:
+-    # https://github.com/scipy/scipy/blob/v1.14.0/scipy/meson.build#L185-L188
+-    (xcbuild.override {
+-      sdkVer = "13.3";
+-    })
+-  ];
++  build-system =
++    [
++      cython
++      gfortran
++      meson-python
++      nukeReferences
++      pythran
++      pkg-config
++      setuptools
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      # Minimal version required according to:
++      # https://github.com/scipy/scipy/blob/v1.14.0/scipy/meson.build#L185-L188
++      (xcbuild.override {
++        sdkVer = "13.3";
++      })
++    ];
+ 
+   buildInputs = [
+     blas

@@ -1,57 +1,32 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stumpwm broken since SBCL 2.4.6 -> 2.4.7
-Date: Wed, 21 Aug 2024 01:26:34 +0000
-Message-ID: <336025.c2300038607@nixpkgs.nixlore.dev>
-In-Reply-To: <336025@nixpkgs.nixlore.dev>
-References: <336025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjj: init at 0.3.1
+Date: Wed, 21 Aug 2024 05:20:21 +0000
+Message-ID: <335980.rc1724409482@nixpkgs.nixlore.dev>
+In-Reply-To: <335980.patch.c6dccbcd780b@nixpkgs.nixlore.dev>
+References: <335980@nixpkgs.nixlore.dev> <335980.patch.c6dccbcd780b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336025#issuecomment-2300038607
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335980#discussion_r1724409482
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could pin it to 2.4.6 while waiting for upstream fix - What do you think @hraban ?
-> 
-> Patch:
-> 
-> ```
-> diff --git a/nixos/modules/services/x11/window-managers/stumpwm.nix b/nixos/modules/services/x11/window-managers/stumpwm.nix
-> index fa6844e672f5..8f55fa75f876 100644
-> --- a/nixos/modules/services/x11/window-managers/stumpwm.nix
-> +++ b/nixos/modules/services/x11/window-managers/stumpwm.nix
-> @@ -15,10 +15,10 @@ in
->      services.xserver.windowManager.session = singleton {
->        name = "stumpwm";
->        start = ''
-> -        ${pkgs.sbclPackages.stumpwm}/bin/stumpwm &
-> +        ${pkgs.sbcl_2_4_6.pkgs.stumpwm}/bin/stumpwm &
->          waitPID=$!
->        '';
->      };
-> -    environment.systemPackages = [ pkgs.sbclPackages.stumpwm ];
-> +    environment.systemPackages = [ pkgs.sbcl_2_4_6.pkgs.stumpwm ];
->    };
->  }
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> index c6d1116db509..d7585af34488 100644
-> --- a/pkgs/top-level/all-packages.nix
-> +++ b/pkgs/top-level/all-packages.nix
-> @@ -33642,9 +33642,9 @@ with pkgs;
->  
->    stumpish = callPackage ../applications/window-managers/stumpish { };
->  
-> -  stumpwm = sbclPackages.stumpwm;
-> +  stumpwm = sbcl_2_4_6.pkgs.stumpwm;
->  
-> -  stumpwm-unwrapped = sbclPackages.stumpwm-unwrapped;
-> +  stumpwm-unwrapped = sbcl_2_4_6.pkgs.stumpwm-unwrapped;
->  
->    sublime = callPackage ../applications/editors/sublime/2 { };
->  
-> ```
+> diff --git a/pkgs/by-name/la/lazyjj/package.nix b/pkgs/by-name/la/lazyjj/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  passthru.tests.version = testers.testVersion { package = lazyjj; };
+> +
+> +  meta = with lib; {
+> +    description = "TUI for Jujutsu/jj";
+> +    homepage = "https://github.com/Cretezy/lazyjj";
+> +    license = licenses.apache_2_0;
+> +    maintainers = with maintainers; [ colemickens ];
+> +    platform = platforms.unix;
 
-totally in favor of pinning stumpwm to sbcl 2.4.6. 👍
+issue: `platforms`, not `platform`.
 
-Or did you mean all of sbcl, nixpkgs wide?
+Also (sorry, that was my bad 😅), I just realised that `buildRustPackage` sets the `platforms` automatically, so you can remove it here. 
+
+```suggestion
+```

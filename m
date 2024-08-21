@@ -1,51 +1,155 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vgmstream: move to by-name
-Date: Wed, 21 Aug 2024 14:50:02 +0000
-Message-ID: <336335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vgmstream: move to by-name
+Date: Wed, 21 Aug 2024 14:50:03 +0000
+Message-ID: <336335.patch.e8ca810e1464@nixpkgs.nixlore.dev>
+In-Reply-To: <336335@nixpkgs.nixlore.dev>
+References: <336335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336335/commits/e8ca810e146413bb24dc209500f1ab1dadd4b33c
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As in title.
-
-See https://github.com/NixOS/nixpkgs/pull/336262#issuecomment-2301388818
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/vgmstream/default.nix | 54 -------------------
+ pkgs/by-name/vg/vgmstream/package.nix         | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 54 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/applications/audio/vgmstream/default.nix
+ create mode 100644 pkgs/by-name/vg/vgmstream/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336335
-base-commit: c0e8cb5d87ba69221c84a897f01182b62044a34e
+diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
+deleted file mode 100644
+index 349981a5fb64..000000000000
+--- a/pkgs/applications/audio/vgmstream/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, gtk3
+-, audacious, mpg123, ffmpeg, libvorbis, libao, jansson, speex
+-, nix-update-script
+-, buildAudaciousPlugin ? false  # only build cli by default, pkgs.audacious-plugins sets this to enable plugin support
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "vgmstream";
+-  version = "1951";
+-
+-  src = fetchFromGitHub {
+-    owner = "vgmstream";
+-    repo = "vgmstream";
+-    rev = "refs/tags/r${version}";
+-    sha256 = "sha256-Wa0FAUHdJtG+u9y3ZOt8dxRIo78lekFPghiu67KJZ9s=";
+-  };
+-
+-  passthru.updateScript = nix-update-script {
+-    attrPath = "vgmstream";
+-    extraArgs = [ "--version-regex" "r(.*)" ];
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ] ++ lib.optional buildAudaciousPlugin gtk3;
+-
+-  buildInputs = [
+-    mpg123
+-    ffmpeg
+-    libvorbis
+-    libao
+-    jansson
+-    speex
+-  ] ++ lib.optional buildAudaciousPlugin (audacious.override { audacious-plugins = null; });
+-
+-  preConfigure = ''
+-    substituteInPlace cmake/dependencies/audacious.cmake \
+-      --replace "pkg_get_variable(AUDACIOUS_PLUGIN_DIR audacious plugin_dir)" "set(AUDACIOUS_PLUGIN_DIR \"$out/lib/audacious\")"
+-  '';
+-
+-  cmakeFlags = [
+-    # It always tries to download it, no option to use the system one
+-    "-DUSE_CELT=OFF"
+-  ] ++ lib.optional (! buildAudaciousPlugin) "-DBUILD_AUDACIOUS=OFF";
+-
+-  meta = with lib; {
+-    description = "Library for playback of various streamed audio formats used in video games";
+-    homepage    = "https://vgmstream.org";
+-    maintainers = with maintainers; [ zane ];
+-    license     = with licenses; isc;
+-    platforms   = with platforms; unix;
+-  };
+-}
+diff --git a/pkgs/by-name/vg/vgmstream/package.nix b/pkgs/by-name/vg/vgmstream/package.nix
+new file mode 100644
+index 000000000000..349981a5fb64
+--- /dev/null
++++ b/pkgs/by-name/vg/vgmstream/package.nix
+@@ -0,0 +1,54 @@
++{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, gtk3
++, audacious, mpg123, ffmpeg, libvorbis, libao, jansson, speex
++, nix-update-script
++, buildAudaciousPlugin ? false  # only build cli by default, pkgs.audacious-plugins sets this to enable plugin support
++}:
++
++stdenv.mkDerivation rec {
++  pname = "vgmstream";
++  version = "1951";
++
++  src = fetchFromGitHub {
++    owner = "vgmstream";
++    repo = "vgmstream";
++    rev = "refs/tags/r${version}";
++    sha256 = "sha256-Wa0FAUHdJtG+u9y3ZOt8dxRIo78lekFPghiu67KJZ9s=";
++  };
++
++  passthru.updateScript = nix-update-script {
++    attrPath = "vgmstream";
++    extraArgs = [ "--version-regex" "r(.*)" ];
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ] ++ lib.optional buildAudaciousPlugin gtk3;
++
++  buildInputs = [
++    mpg123
++    ffmpeg
++    libvorbis
++    libao
++    jansson
++    speex
++  ] ++ lib.optional buildAudaciousPlugin (audacious.override { audacious-plugins = null; });
++
++  preConfigure = ''
++    substituteInPlace cmake/dependencies/audacious.cmake \
++      --replace "pkg_get_variable(AUDACIOUS_PLUGIN_DIR audacious plugin_dir)" "set(AUDACIOUS_PLUGIN_DIR \"$out/lib/audacious\")"
++  '';
++
++  cmakeFlags = [
++    # It always tries to download it, no option to use the system one
++    "-DUSE_CELT=OFF"
++  ] ++ lib.optional (! buildAudaciousPlugin) "-DBUILD_AUDACIOUS=OFF";
++
++  meta = with lib; {
++    description = "Library for playback of various streamed audio formats used in video games";
++    homepage    = "https://vgmstream.org";
++    maintainers = with maintainers; [ zane ];
++    license     = with licenses; isc;
++    platforms   = with platforms; unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 772e8f93a0da..782bdc6073ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39218,8 +39218,6 @@ with pkgs;
+ 
+   vhs = callPackage ../applications/misc/vhs { };
+ 
+-  vgmstream = callPackage ../applications/audio/vgmstream { };
+-
+   viddy = callPackage ../tools/misc/viddy { };
+ 
+   viennarna = callPackage ../applications/science/molecular-dynamics/viennarna { };

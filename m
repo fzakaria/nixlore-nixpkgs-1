@@ -1,48 +1,84 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Alternate more flexible code owners mechanism, soon to avoid mass pings
-Date: Wed, 21 Aug 2024 05:25:11 +0000
-Message-ID: <336261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ci: Add default.nix with exposed pkgs
+Date: Wed, 21 Aug 2024 05:25:12 +0000
+Message-ID: <336261.patch.1700d0058809@nixpkgs.nixlore.dev>
+In-Reply-To: <336261@nixpkgs.nixlore.dev>
+References: <336261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336261/commits/1700d0058809db5fa3bf64cdde79c1f417d760ea
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-These damn mass pings are annoying, let's fix it!
-
-This PR introduces an alternate mechanism of doing effectively the same as GitHub's native [CODEOWNERS feature](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), but with some significant advantages:
-- No reviews will be requested for PRs that target the wrong base branch.
-- There is no need for user/team to have write access to be requested for reviews.
-- Invalidity of the code owners file fails CI
-
-This PR still runs the native CODEOWNERS together with the alternative mechanism, so that we can run it for some time to confirm that it works correctly. Once confirmed, we'll be able to easily turn off the native CODEOWNERS and just rely on the alternate mechanism.
-
-Note that this PR depended on https://github.com/NixOS/org/issues/31
-
-## Tested
-- [x] Codeowner pings can't be avoided by changing the code owners in the same PR: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/13
-- [x] Can't set non-org members as code owners: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/14
-- [x] Reviews can be requested from people without write access: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/15
-- [x] Files without owners cause no problems: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/16
-- [x] Staging merges cause no problems: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/18
-- [x] Pings get prevented and a comment is posted when the base branch is wrong: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/21
-- [x] Can't add code owners for non-existent files: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/20
-- [x] Drafts don't trigger pings: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/22 (and the CI logs show who would be pinged)
-- [x] Undrafting triggers pings: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/23
-
+Allows reusing it in more places
 ---
+ ci/default.nix | 27 +++++++++++++++++++++++++++
+ shell.nix      | 15 ++-------------
+ 2 files changed, 29 insertions(+), 13 deletions(-)
+ create mode 100644 ci/default.nix
 
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336261
-base-commit: 51aea27321d331ffd79d1d1e75d0f31e2e29f7e0
+diff --git a/ci/default.nix b/ci/default.nix
+new file mode 100644
+index 000000000000..fb5ca04fe728
+--- /dev/null
++++ b/ci/default.nix
+@@ -0,0 +1,27 @@
++let
++  pinnedNixpkgs = builtins.fromJSON (builtins.readFile ./pinned-nixpkgs.json);
++in
++{
++  system ? builtins.currentSystem,
++
++  nixpkgs ? null,
++}:
++let
++  nixpkgs' =
++    if nixpkgs == null then
++      fetchTarball {
++        url = "https://github.com/NixOS/nixpkgs/archive/${pinnedNixpkgs.rev}.tar.gz";
++        sha256 = pinnedNixpkgs.sha256;
++      }
++    else
++      nixpkgs;
++
++  pkgs = import nixpkgs' {
++    inherit system;
++    config = { };
++    overlays = [ ];
++  };
++in
++{
++  inherit pkgs;
++}
+diff --git a/shell.nix b/shell.nix
+index 0722f4efd734..b8a9fe7df19f 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -11,23 +11,12 @@
+ #
+ #     nix-shell --arg nixpkgs ./.
+ #
+-let
+-  pinnedNixpkgs = builtins.fromJSON (builtins.readFile ci/pinned-nixpkgs.json);
+-in
+ {
+   system ? builtins.currentSystem,
+-
+-  nixpkgs ? fetchTarball {
+-    url = "https://github.com/NixOS/nixpkgs/archive/${pinnedNixpkgs.rev}.tar.gz";
+-    sha256 = pinnedNixpkgs.sha256;
+-  },
++  nixpkgs ? null,
+ }:
+ let
+-  pkgs = import nixpkgs {
+-    inherit system;
+-    config = { };
+-    overlays = [ ];
+-  };
++  inherit (import ./ci { inherit nixpkgs system; }) pkgs;
+ in
+ pkgs.mkShellNoCC {
+   packages = with pkgs; [

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
-Date: Thu, 22 Aug 2024 12:01:15 +0000
-Message-ID: <327136.rc1726923351@nixpkgs.nixlore.dev>
-In-Reply-To: <327136.patch.16f3c7ebcbf0@nixpkgs.nixlore.dev>
-References: <327136@nixpkgs.nixlore.dev> <327136.patch.16f3c7ebcbf0@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 13:47:40 +0000
+Message-ID: <327136.rc1727096580@nixpkgs.nixlore.dev>
+In-Reply-To: <327136.rc1726923351@nixpkgs.nixlore.dev>
+References: <327136@nixpkgs.nixlore.dev> <327136.rc1726923351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1726923351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1727096580
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +} // lib.optionalAttrs isDarwinDebug {
 > +  RUSTFLAGS = "-C split-debuginfo=packed " + lib.optionalString useSysroot "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
 
-```suggestion
-  RUSTFLAGS = "-C split-debuginfo=packed"
-    + lib.optionalString useSysroot " --sysroot ${sysroot} "
-    + (args.RUSTFLAGS or "");
-```
-we don't want to add a trailing space here
+Hmm, what's the difference / reasoning behind your suggestion? In the first, each uses a trailing space to make sure not to mess up the following string, but in yours we will get an error if `useSysroot` is false and `args.RUSTFLAGS` doesn't start with a space, right?

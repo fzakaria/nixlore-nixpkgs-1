@@ -1,21 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] search: init at 1.0
-Date: Thu, 22 Aug 2024 10:34:20 +0000
-Message-ID: <334362.c2304329484@nixpkgs.nixlore.dev>
-In-Reply-To: <334362@nixpkgs.nixlore.dev>
-References: <334362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.30.2 -> 1.31.0
+Date: Thu, 22 Aug 2024 11:16:44 +0000
+Message-ID: <334417.r2254233438@nixpkgs.nixlore.dev>
+In-Reply-To: <334417@nixpkgs.nixlore.dev>
+References: <334417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334362#issuecomment-2304329484
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334417#pullrequestreview-2254233438
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, it's cool that you want to package your project upstream but it does not appear to have any users outside of yourself.
-> 
-> While I'm not aware of any explicit rules regarding this, as a software distribution, we should strive to package software that a significant amount of people actually need/want. I'm also not a fan of assigning such a generic name to a package.
-> 
-> I think it'd be better to have this nix expression for building your project in your upstream repo until your project gathers a significant user base. Once that is the case, we can talk about inclusion in Nixpkgs again.
+Changes requested.
 
-That's fine. However, what is the solution to my problem? No one on the forum seems to know, and I don't wish to endlessly necrobump it.
+Pressing the hold-button here. The apiserver fails with:
+![image](https://github.com/user-attachments/assets/79a66dcb-1f44-455d-b6f3-50dc5c660404)
+
+when I run the tests locally. It looks like the tests passes on the CI, not sure why.
+
+**EDIT:** I see the tests _do_ fail on the CI as well, it just doesn't block the PR.

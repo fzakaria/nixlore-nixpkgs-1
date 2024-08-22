@@ -1,15 +1,15 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvheadend: 4.2.8 -> 4.3-unstable-2024-08-04
-Date: Thu, 22 Aug 2024 15:22:17 +0000
-Message-ID: <332259.c2304990064@nixpkgs.nixlore.dev>
-In-Reply-To: <332259@nixpkgs.nixlore.dev>
-References: <332259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.recipe-scrapers: 14.56.0 -> 15.0.0, mealie: 1.5.16 -> 1.5.19
+Date: Thu, 22 Aug 2024 15:26:34 +0000
+Message-ID: <332206.c2305009260@nixpkgs.nixlore.dev>
+In-Reply-To: <332206@nixpkgs.nixlore.dev>
+References: <332206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332259#issuecomment-2304990064
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332206#issuecomment-2305009260
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to maintain this
+@xamino I will take a look when I get home.

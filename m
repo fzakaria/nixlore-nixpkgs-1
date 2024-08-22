@@ -1,27 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libvmi: 0.12.0 -> 0.14.0-unstable-2024-08-06, libkvmi: init at 1.1.0-unstable-2023-12-13
-Date: Thu, 22 Aug 2024 14:11:08 +0000
-Message-ID: <328873.rc1727139378@nixpkgs.nixlore.dev>
-In-Reply-To: <328873.rc1727093993@nixpkgs.nixlore.dev>
-References: <328873@nixpkgs.nixlore.dev> <328873.rc1727093993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kde-material-you-colors: init at 1.9.3
+Date: Thu, 22 Aug 2024 14:37:19 +0000
+Message-ID: <328834.rc1727186032@nixpkgs.nixlore.dev>
+In-Reply-To: <328834.patch.c74138d2164a@nixpkgs.nixlore.dev>
+References: <328834@nixpkgs.nixlore.dev> <328834.patch.c74138d2164a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328873#discussion_r1727139378
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328834#discussion_r1727186032
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libkvmi/package.nix b/pkgs/by-name/li/libkvmi/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/python-modules/kde-material-you-colors/default.nix b/pkgs/development/python-modules/kde-material-you-colors/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    pkg-config
+> +  build-system = [ setuptools ];
+> +  dependencies = [
+> +    dbus-python
+> +    numpy
+> +    pillow
+> +    materialyoucolor
 > +  ];
 > +
-> +  meta = {
-> +    description = "KVM virtual machine introspection library";
-> +    homepage = "https://github.com/bitdefender/libkvmi";
-> +    license = lib.licenses.lgpl3;
-> +    platforms = lib.lists.intersectLists lib.platforms.linux lib.platforms.x86_64;
 
-Yeah, in hindsight that was probably overengineering.
+Could you enable tests?

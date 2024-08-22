@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qxmpp: 1.8.0 -> 1.8.1
-Date: Thu, 22 Aug 2024 15:40:07 +0000
-Message-ID: <336466.r2255000207@nixpkgs.nixlore.dev>
-In-Reply-To: <336466@nixpkgs.nixlore.dev>
-References: <336466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metacubexd: 1.143.0 -> 1.146.1
+Date: Thu, 22 Aug 2024 15:48:56 +0000
+Message-ID: <336536.merged.1724341736@nixpkgs.nixlore.dev>
+In-Reply-To: <336536@nixpkgs.nixlore.dev>
+References: <336536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336466#pullrequestreview-2255000207
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+Merged into master as c2f27669bd5889b0ee9045e142efb9cc39261cd4.

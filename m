@@ -1,15 +1,27 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.langmapper-nvim: init at 2024-09-19
-Date: Thu, 22 Aug 2024 14:16:36 +0000
-Message-ID: <266661.c2304789507@nixpkgs.nixlore.dev>
-In-Reply-To: <266661@nixpkgs.nixlore.dev>
-References: <266661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.themed-tabs-nvim: init at 2023-11-09
+Date: Thu, 22 Aug 2024 14:31:56 +0000
+Message-ID: <266892.r2254704581@nixpkgs.nixlore.dev>
+In-Reply-To: <266892@nixpkgs.nixlore.dev>
+References: <266892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266661#issuecomment-2304789507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266892#pullrequestreview-2254704581
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please add an entry to `generated.nix`? Just run `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater -n'` and make sure to include only the changes related to this plugin. Thanks!
+Approved.
+
+LGTM! Tested inside my nvim
+
+Result of `nixpkgs-review pr 266892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vimPlugins.themed-tabs-nvim
+
+[CC](https://github.com/NixOS/nixpkgs/pull/333817#issuecomment-2294798601) @GaetanLepage
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

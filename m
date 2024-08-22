@@ -1,49 +1,65 @@
-From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
+From: "Jan B." <git@keksgesicht.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] tuxedo-keyboard: fix compilation for kernel 6.10 and 6.11
-Date: Thu, 22 Aug 2024 22:09:43 +0000
-Message-ID: <336633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] tuxedo-keyboard: 3.2.14 -> 4.6.2
+Date: Thu, 22 Aug 2024 22:09:44 +0000
+Message-ID: <336633.patch.711913a6b88e@nixpkgs.nixlore.dev>
+In-Reply-To: <336633@nixpkgs.nixlore.dev>
+References: <336633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633/commits/711913a6b88ea198e5453db603e7c4b76e85d5fb
 X-GitHub-Login: Keksgesicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It seems like the tuxedo-keyboard has moved to GitLab a little time ago. Thus, I changed the source git the new GitLab URL and updated the version number. This also fixes a bug when compiling with Kernel 6.10.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../linux/tuxedo-keyboard/default.nix         | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336633
-base-commit: b0d81cb9c6833ef5aa10f9e9eec1907925916c03
+diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+index 23285d5e26d2..13a14747a551 100644
+--- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+@@ -1,14 +1,15 @@
+-{ lib, stdenv, fetchFromGitHub, kernel, linuxHeaders, pahole }:
++{ lib, stdenv, fetchFromGitLab, kernel, linuxHeaders, pahole }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tuxedo-keyboard-${kernel.version}";
+-  version = "3.2.14";
++  version = "4.6.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "tuxedocomputers";
+-    repo = "tuxedo-keyboard";
++  src = fetchFromGitLab {
++    group = "tuxedocomputers";
++    owner = "development/packages";
++    repo = "tuxedo-drivers";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-L3NsUUKA/snUcRWwlZidsBiTznhfulNldidEDDmNOkw=";
++    hash = "sha256-HS/KGhgFW0vO2SSFYSdseQBhAZC70eAx9JvRgR6e6qs=";
+   };
+ 
+   buildInputs = [
+@@ -23,9 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
+ 
+-    for module in clevo_acpi.ko clevo_wmi.ko tuxedo_keyboard.ko tuxedo_io/tuxedo_io.ko uniwill_wmi.ko; do
+-        mv src/$module $out/lib/modules/${kernel.modDirVersion}
+-    done
++    find src/ -type f -name '*.ko' \
++      -exec mv {} $out/lib/modules/${kernel.modDirVersion} \;
+ 
+     runHook postInstall
+   '';
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     broken = stdenv.hostPlatform.isAarch64 || (lib.versionOlder kernel.version "5.5");
+     description = "Keyboard and hardware I/O driver for TUXEDO Computers laptops";
+-    homepage = "https://github.com/tuxedocomputers/tuxedo-keyboard/";
++    homepage = "https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers";
+     license = lib.licenses.gpl3Plus;
+     longDescription = ''
+       This driver provides support for Fn keys, brightness/color/mode for most TUXEDO

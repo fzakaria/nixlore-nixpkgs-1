@@ -1,33 +1,62 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv/freebsd: rsync with --safe-links
-Date: Thu, 22 Aug 2024 07:14:21 +0000
-Message-ID: <336488.patch.90bf0c5119bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stdenv/freebsd: do not require recursive-nix
+Date: Thu, 22 Aug 2024 07:14:22 +0000
+Message-ID: <336488.patch.f3a104c11a29@nixpkgs.nixlore.dev>
 In-Reply-To: <336488@nixpkgs.nixlore.dev>
 References: <336488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336488/commits/90bf0c5119bd27b436ec8ab2dab8d689528547be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336488/commits/f3a104c11a29d6b3bdc90fcce5cf172aa5f22d5a
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This discarss links with absolute paths, which are useless for the
-bootstrap tools.
 ---
- pkgs/stdenv/freebsd/make-bootstrap-tools.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/freebsd/make-bootstrap-tools.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/stdenv/freebsd/make-bootstrap-tools.nix b/pkgs/stdenv/freebsd/make-bootstrap-tools.nix
-index fe133eb72a56..91980364167c 100644
+index 91980364167c..65ee23eb0686 100644
 --- a/pkgs/stdenv/freebsd/make-bootstrap-tools.nix
 +++ b/pkgs/stdenv/freebsd/make-bootstrap-tools.nix
-@@ -15,7 +15,7 @@
-         rm -f $base/nix-support/propagated-build-inputs
+@@ -1,18 +1,15 @@
+ { pkgs ? import ../../.. {} }:
+   let
+-    inherit (pkgs) runCommand lib;
++    inherit (pkgs) runCommand closureInfo;
+     # splicing doesn't seem to work right here
+-    inherit (pkgs.buildPackages) nix rsync;
++    inherit (pkgs.buildPackages) dumpnar rsync;
+     pack-all =
+       packCmd: name: pkgs: fixups:
+       (runCommand name {
+-        requiredSystemFeatures = [ "recursive-nix" ];
+-        nativeBuildInputs = [ nix rsync ];
++        nativeBuildInputs = [ rsync dumpnar ];
+       } ''
+         base=$PWD
+-        requisites="$(nix-store --query --requisites ${lib.concatStringsSep " " pkgs} | tac)"
+-
+-        rm -f $base/nix-support/propagated-build-inputs
++        requisites="$(cat ${closureInfo { rootPaths = pkgs; }}/store-paths)"
          for f in $requisites; do
            cd $f
--          rsync --chmod="+w" -av . $base
-+          rsync --safe-links --chmod="+w" -av . $base
+           rsync --safe-links --chmod="+w" -av . $base
+@@ -28,14 +25,14 @@
+             cat $f >>"$base/nix-support/$f"
+           done
          done
++        rm -f $base/nix-support/propagated-build-inputs
          cd $base
  
+         ${fixups}
+ 
+-        rm .nix-socket
+         ${packCmd}
+       '');
+-    nar-all = pack-all "nix-store --dump . | xz -9 -e -T $NIX_BUILD_CORES >$out";
++    nar-all = pack-all "dumpnar . | xz -9 -e -T $NIX_BUILD_CORES >$out";
+     tar-all = pack-all "XZ_OPT=\"-9 -e -T $NIX_BUILD_CORES\" tar cJf $out --hard-dereference --sort=name --numeric-owner --owner=0 --group=0 --mtime=@1 .";
+     coreutils-big = pkgs.coreutils.override { singleBinary = false; };
+     mkdir = runCommand "mkdir" { coreutils = coreutils-big; } ''

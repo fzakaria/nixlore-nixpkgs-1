@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05] zed-editor: remove package
-Date: Thu, 22 Aug 2024 16:46:35 +0000
-Message-ID: <336568.rc1727487971@nixpkgs.nixlore.dev>
-In-Reply-To: <336568.rc1727484640@nixpkgs.nixlore.dev>
-References: <336568@nixpkgs.nixlore.dev> <336568.rc1727484640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-pro: init at 0.15
+Date: Thu, 22 Aug 2024 16:47:01 +0000
+Message-ID: <336572.c2305209398@nixpkgs.nixlore.dev>
+In-Reply-To: <336572@nixpkgs.nixlore.dev>
+References: <336572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336568#discussion_r1727487971
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336572#issuecomment-2305209398
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1408,6 +1408,7 @@ mapAliases ({
->    ### Z ###
->  
->    zabbix40 = throw "'zabbix40' has been removed as it has reached end of life"; # Added 2024-01-07
-> +  zed-editor = throw "The version of 'zed-editor' previously in nixos-24.05 is outdated and should not be used (and newer versions cannot be backported as they require rust>=1.80 which is not present on this channel). Please install it from a more recent nixpkgs channel.";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You are right. Done.
+https://discourse.nixos.org/t/inclusion-of-device-firmwares-in-nixpkgs/50980/1

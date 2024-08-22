@@ -1,35 +1,57 @@
 From: "Ben Chand" <BenChand1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add benchand
-Date: Thu, 22 Aug 2024 15:01:53 +0000
-Message-ID: <336558.patch.9ebd4eebab7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] imgpkg: init at 0.43.1
+Date: Thu, 22 Aug 2024 15:01:54 +0000
+Message-ID: <336558.patch.1ab344b7e55a@nixpkgs.nixlore.dev>
 In-Reply-To: <336558@nixpkgs.nixlore.dev>
 References: <336558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336558/commits/9ebd4eebab7fceb5e702ba32ee072adb39c4f4c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336558/commits/1ab344b7e55ad3a5b3afcb563402ac4c516b6ea1
 X-GitHub-Login: BenChand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/im/imgpkg/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/im/imgpkg/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 81cba939f9bf..e45831300c00 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2514,6 +2514,12 @@
-     githubId = 6145260;
-     keys = [ { fingerprint = "804B 6CB8 AED5 61D9 3DAD  4DC5 E2F2 2C5E DF20 119D"; } ];
-   };
-+  benchand = {
-+    name = "Ben Chand";
-+    email = "BenChand1995@gmail.com";
-+    github = "BenChand";
-+    githubId = 3618457;
+diff --git a/pkgs/by-name/im/imgpkg/package.nix b/pkgs/by-name/im/imgpkg/package.nix
+new file mode 100644
+index 000000000000..66b32695c212
+--- /dev/null
++++ b/pkgs/by-name/im/imgpkg/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "imgpkg";
++  version = "0.43.1";
++
++  src = fetchFromGitHub {
++    owner = "carvel-dev";
++    repo = "imgpkg";
++    rev = "v${version}";
++    hash = "sha256-RjTVJjuzjNTZrg1VZ4NrDf1SZmS+CGzofYTBQEZNIag=";
 +  };
-   bendlas = {
-     email = "herwig@bendlas.net";
-     matrix = "@bendlas:matrix.org";
++
++  vendorHash = null;
++
++  subPackages = [ "cmd/imgpkg" ];
++
++  CGO_ENABLED = "0";
++  ldflags = [ "-X=carvel.dev/imgpkg/pkg/imgpkg/cmd.Version=${version}" ];
++
++  meta = {
++    description = "Store application configuration files in Docker/OCI registries";
++    homepage = "https://carvel.dev/imgpkg";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ benchand ];
++    mainProgram = "imgpkg";
++  };
++}

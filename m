@@ -1,61 +1,44 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Help wanted: netlify-cli: 0.14.39 -> 0.21.2
-Date: Thu, 22 Aug 2024 10:42:47 +0000
-Message-ID: <336517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP: netlify-cli: 0.14.39 -> 0.21.2
+Date: Thu, 22 Aug 2024 10:42:48 +0000
+Message-ID: <336517.patch.e13ee0cc67e7@nixpkgs.nixlore.dev>
+In-Reply-To: <336517@nixpkgs.nixlore.dev>
+References: <336517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336517/commits/e13ee0cc67e72b73f0f9666c2e3513a4c9699528
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I don't know whether this is the right approach at all. Sticking to the previously used tooling seemed like the easier thing to do, but node2nix isn't aging well.
-Perhaps https://github.com/NixOS/nixpkgs/pull/243664 should be revived instead?
-
--------
-
 This is currently stuck on TypeScript errors.
-Maybe the lock file isn't processed correctly, and we end up with the wrong versions?
+Maybe the lock file isn't processed correctly, and we end up with the
+wrong versions?
 
 Notes:
 
 - This is based on the update.sh script, which itself had to be updated
 - netlify-cli seems to use the upstream esbuild now
-- Two versions of esbuild were brought in, specifically a dependency required a newer version than the direct dependency. We can only have one version of esbuild, because we ask for it to be treated as a "system dependency", of which we can have only one. I've picked the newer version.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Two versions of esbuild were brought in, specifically a dependency
+  required a newer version than the direct dependency. We can only
+  have one version of esbuild, because we ask for it to be treated
+  as a "system dependency", of which we can have only one.
+  I've picked the newer version.
 ---
+ pkgs/development/tools/esbuild/netlify.nix    |   11 +-
+ pkgs/development/web/netlify-cli/default.nix  |   14 +-
+ pkgs/development/web/netlify-cli/generate.sh  |    2 +-
+ .../web/netlify-cli/netlify-cli.json          |    8 +-
+ .../web/netlify-cli/node-packages.nix         | 9264 ++++++++---------
+ 5 files changed, 4325 insertions(+), 4974 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 537378 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/tools/esbuild/netlify.nix b/pkgs/development/tools/esbuild/netlify.nix
+diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
+diff --git a/pkgs/development/web/netlify-cli/netlify-cli.json b/pkgs/development/web/netlify-cli/netlify-cli.json
+diff --git a/pkgs/development/web/netlify-cli/node-packages.nix b/pkgs/development/web/netlify-cli/node-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336517
-base-commit: 2c1ac92a125c86ede29e093f3521a5a38c0c234e
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e13ee0cc67e72b73f0f9666c2e3513a4c9699528.patch

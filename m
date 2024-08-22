@@ -1,36 +1,55 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixos/etc: unmount old /etc hierarchy lazily
-Date: Thu, 22 Aug 2024 10:51:26 +0000
-Message-ID: <336519.patch.dfe65ef619b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] poptop: init at 0.1.8
+Date: Thu, 22 Aug 2024 10:51:27 +0000
+Message-ID: <336519.patch.4405a20ab07d@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/dfe65ef619b80b15855a0ddc9432710db4d9e2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/4405a20ab07d0aea6caac5324c8344902b654d9f
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix errors where /etc is reported to be busy and thus cannot
-be unmounted.
-
-Another solution we can consider if this doesn't work out as we expect
-is to forcefully unmount /etc.
 ---
- nixos/modules/system/etc/etc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/po/poptop/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/po/poptop/package.nix
 
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index 69f4ab92548f..ae186467ee6b 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -279,7 +279,7 @@ in
-         ${pkgs.move-mount-beneath}/bin/move-mount --move --beneath $tmpEtcMount /etc
- 
-         # Unmount the top /etc mount to atomically reveal the new mount.
--        umount --recursive /etc
-+        umount --lazy --recursive /etc
-       fi
-     '' else ''
-       # Set up the statically computed bits of /etc.
+diff --git a/pkgs/by-name/po/poptop/package.nix b/pkgs/by-name/po/poptop/package.nix
+new file mode 100644
+index 000000000000..8796c2b16272
+--- /dev/null
++++ b/pkgs/by-name/po/poptop/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++let
++  pname = "poptop";
++  version = "0.1.8";
++in
++buildGoModule {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "bakks";
++    repo = "poptop";
++    rev = "v${version}";
++    hash = "sha256-CwJpkGNTDmtXfJx6GGz2XRU0fMeKl7I3fXm4BJ9MAQ4=";
++  };
++
++  vendorHash = "sha256-Ccvr+J+GDKnhlrlv0/kTaQYD986As7yb/h6Vyiuqjoc=";
++
++  meta = {
++    description = "Modern top command that charts system metrics like CPU load, network IO, etc in the terminal";
++    changelog = "https://github.com/bakks/poptop/releases/tag/v${version}";
++    homepage = "https://github.com/bakks/poptop";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++    mainProgram = "poptop";
++  };
++}

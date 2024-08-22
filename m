@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] aws-c-common: 0.9.23 -> 0.9.27
-Date: Thu, 22 Aug 2024 10:51:57 +0000
-Message-ID: <336519.patch.95f6e1eeab70@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python312Packages.snakemake-interface-storage-plugins: 3.2.4 -> 3.3.0
+Date: Thu, 22 Aug 2024 10:51:58 +0000
+Message-ID: <336519.patch.510f2a4dff8f@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/95f6e1eeab701e7c657e4c61eb20a8bbc5056941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/510f2a4dff8fbc58d758eeeac015ba9d141f2ba7
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
+ .../snakemake-interface-storage-plugins/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index f6d5050be3ba..c0b944feeae4 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
+index 2e3165f03c3a..e1a4d580b68f 100644
+--- a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
+@@ -11,14 +11,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "aws-c-common";
--  version = "0.9.23";
-+  version = "0.9.27";
+ buildPythonPackage rec {
+   pname = "snakemake-interface-storage-plugins";
+-  version = "3.2.4";
++  version = "3.3.0";
+   format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "awslabs";
+     owner = "snakemake";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-VN+fy1vWx8ubcsFYOW2STXFNDbmZKcjmCkv5qw2Sp2Y=";
-+    hash = "sha256-VbF+R2LB5M2luOoQ/HsAOqk/ujHSW4QJC0OTzNnu9PM=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-im+Pb8SZAq2B3hrPzs4w+flb0q+oet6kZZSQ7/7VdaU=";
++    hash = "sha256-qjQZc7DIXIPmqXq+Fjslgrq2LbjbdRS/twGsp/jrxRY=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ poetry-core ];

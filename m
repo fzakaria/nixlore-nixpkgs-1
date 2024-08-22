@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ttn-client: 1.1.0 -> 1.2.0
-Date: Thu, 22 Aug 2024 20:36:31 +0000
-Message-ID: <336463.merged.1724358991@nixpkgs.nixlore.dev>
-In-Reply-To: <336463@nixpkgs.nixlore.dev>
-References: <336463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedb-cli: 0.46.0 -> 0.47.0
+Date: Thu, 22 Aug 2024 20:37:12 +0000
+Message-ID: <336458.r2255607920@nixpkgs.nixlore.dev>
+In-Reply-To: <336458@nixpkgs.nixlore.dev>
+References: <336458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336458#pullrequestreview-2255607920
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b01aa51418cfc27680e289ee69b0a4075baf8ffa.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

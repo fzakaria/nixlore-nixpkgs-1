@@ -1,64 +1,54 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] tcludp: init at 1.0.11
-Date: Thu, 22 Aug 2024 10:51:18 +0000
-Message-ID: <336519.patch.35ad8f35516a@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] pdf4tcl: init at 0.9.4
+Date: Thu, 22 Aug 2024 10:51:19 +0000
+Message-ID: <336519.patch.585c3e34efb3@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/35ad8f35516aecee5b17c324255794647757daf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/585c3e34efb3256533e84ffcc97b65b2ecf5ab8d
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tc/tcludp/package.nix | 39 ++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/tc/tcludp/package.nix
+ pkgs/by-name/pd/pdf4tcl/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/pd/pdf4tcl/package.nix
 
-diff --git a/pkgs/by-name/tc/tcludp/package.nix b/pkgs/by-name/tc/tcludp/package.nix
+diff --git a/pkgs/by-name/pd/pdf4tcl/package.nix b/pkgs/by-name/pd/pdf4tcl/package.nix
 new file mode 100644
-index 000000000000..890b0d4366fc
+index 000000000000..94ba20ebd742
 --- /dev/null
-+++ b/pkgs/by-name/tc/tcludp/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/pd/pdf4tcl/package.nix
+@@ -0,0 +1,29 @@
 +{
 +  lib,
 +  tcl,
-+  fetchfossil,
++  fetchzip,
 +}:
 +
 +tcl.mkTclDerivation rec {
-+  pname = "tcludp";
-+  version = "1.0.11";
++  pname = "pdf4tcl";
++  version = "0.9.4";
 +
-+  src = fetchfossil {
-+    url = "https://core.tcl-lang.org/tcludp";
-+    rev = "ver_" + lib.replaceStrings [ "." ] [ "_" ] version;
-+    hash = "sha256-PckGwUqL2r5KJEet8sS4U504G63flX84EkQEkQdMifY=";
++  src = fetchzip {
++    url = "mirror://sourceforge/pdf4tcl/pdf4tcl${lib.replaceStrings [ "." ] [ "" ] version}.tar.gz";
++    hash = "sha256-lmSt0UQDfUef8S7zevAvvbeWB/vd6jLbKz7Y5A7xJm4=";
 +  };
 +
-+  # Add missing pkgIndex.tcl.in
-+  postPatch = ''
-+    test ! -e pkgIndex.tcl.in
-+    cat > pkgIndex.tcl.in <<EOF
-+    package ifneeded @PACKAGE_NAME@ @PACKAGE_VERSION@ \
-+    [list load [file join $dir @PKG_LIB_FILE@] @PACKAGE_NAME@]
-+    EOF
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/lib/pdf4tcl
++    cp -r * $out/lib/pdf4tcl/
++    runHook postInstall
 +  '';
 +
-+  # Some tests fail because of the sandbox.
-+  # However, tcltest always returns exit code 0, so this always succeeds.
-+  # https://wuhrr.wordpress.com/2013/09/13/tcltest-part-9-provides-exit-code/
-+  doInstallCheck = true;
-+
-+  installCheckTarget = "test";
-+
 +  meta = {
-+    description = "UDP socket support for Tcl";
-+    homepage = "https://core.tcl-lang.org/tcludp";
-+    license = lib.licenses.mit;
++    description = "Tcl package for generating PDF files";
++    homepage = "https://pdf4tcl.sourceforge.net/";
++    license = lib.licenses.tcltk;
 +    maintainers = with lib.maintainers; [ fgaz ];
 +  };
 +}

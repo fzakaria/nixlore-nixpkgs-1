@@ -1,15 +1,15 @@
-From: "devraza" <devraza@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bunbun: 1.3.0 -> 1.4.0
-Date: Thu, 22 Aug 2024 16:55:19 +0000
-Message-ID: <336472.c2305223534@nixpkgs.nixlore.dev>
-In-Reply-To: <336472@nixpkgs.nixlore.dev>
-References: <336472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemctl-tui: 0.3.6 -> 0.3.7 + cleaning
+Date: Thu, 22 Aug 2024 16:59:24 +0000
+Message-ID: <336554.merged.1724345964@nixpkgs.nixlore.dev>
+In-Reply-To: <336554@nixpkgs.nixlore.dev>
+References: <336554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336472#issuecomment-2305223534
-X-GitHub-Login: devraza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336554
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I've updated the `Cargo.toml` with a new tag, `v1.4.0-bump`. 👍🏼
+Merged into master as c33918d57ccb75f511dd363588b5880e489549af.

@@ -1,49 +1,53 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix nvidia container toolkit docker contamination
-Date: Thu, 22 Aug 2024 21:31:24 +0000
-Message-ID: <336626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nvidia-container-toolkit: do not shadow docker executable
+Date: Thu, 22 Aug 2024 21:31:25 +0000
+Message-ID: <336626.patch.1cd89ed3bd61@nixpkgs.nixlore.dev>
+In-Reply-To: <336626@nixpkgs.nixlore.dev>
+References: <336626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336626/commits/1cd89ed3bd61e9eb3ba4fd8ba2ac912e81044de0
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+At this time, the nvidia-container-toolkit derivation installs a
+docker executable that shadows the main one, and that is not thought
+to forward commands to the original docker command, causing issues to
+users when the `nvidia-container-toolkit` is in scope and they try to
+call to `docker`.
 
-Backport https://github.com/NixOS/nixpkgs/pull/331071
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit df2df4c3a61bb110694e00cde38d871c7761bc08)
 ---
+ pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336626
-base-commit: 71fd3c2780da27214b372f1385987d422b5d6553
+diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+index bffa785c7c20..85968548aae4 100644
+--- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
++++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+@@ -48,6 +48,8 @@ buildGoModule rec {
+ 
+   };
+ 
++  outputs = [ "out" "tools" ];
++
+   vendorHash = null;
+ 
+   patches = [
+@@ -109,7 +111,13 @@ buildGoModule rec {
+     in
+     [ "-skip" "${builtins.concatStringsSep "|" skippedTests}" ];
+ 
+-  postInstall = lib.optionalString (containerRuntimePath != null) ''
++  postInstall = ''
++    mkdir -p $tools/bin
++    mv $out/bin/{containerd,crio,docker,nvidia-toolkit,toolkit} -t $tools/bin
++
++    wrapProgram $out/bin/nvidia-container-runtime-hook \
++      --prefix PATH : ${libnvidia-container}/bin
++  '' + lib.optionalString (configTemplate != null || configTemplatePath != null) ''
+     mkdir -p $out/etc/nvidia-container-runtime
+ 
+     # nvidia-container-runtime invokes docker-runc or runc if that isn't

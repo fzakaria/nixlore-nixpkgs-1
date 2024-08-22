@@ -1,41 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05] zed-editor: remove package
-Date: Thu, 22 Aug 2024 16:56:24 +0000
-Message-ID: <336568.r2255178727@nixpkgs.nixlore.dev>
-In-Reply-To: <336568@nixpkgs.nixlore.dev>
-References: <336568@nixpkgs.nixlore.dev>
+Subject: [Tracking issue] `buildFHSEnv`-based derivations in nixpkgs often omit `version`
+Date: Thu, 22 Aug 2024 16:56:35 +0000
+Message-ID: <336576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336568#pullrequestreview-2255178727
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336576
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-LGTM
+A **lot** of `buildFHSnv`-based derivations in nixpkgs omit `version`. This is incorrect in almost all cases.
 
-```log
-❯  nix build github:nixos/nixpkgs/refs/pull/336568/merge#zed-editor   
-error:
-       … while evaluating a branch condition
-         at /nix/store/lh2clj5fl2nn0xyaa81cmrcarr5ndzqb-source/pkgs/top-level/aliases.nix:33:5:
-           32|   removeDistribute = alias: with lib;
-           33|     if isDerivation alias then
-             |     ^
-           34|       dontDistribute alias
+### Examples
 
-       … while evaluating a branch condition
-         at /nix/store/lh2clj5fl2nn0xyaa81cmrcarr5ndzqb-source/pkgs/top-level/aliases.nix:26:5:
-           25|   removeRecurseForDerivations = alias: with lib;
-           26|     if alias.recurseForDerivations or false
-             |     ^
-           27|     then removeAttrs alias [ "recurseForDerivations" ]
+https://github.com/NixOS/nixpkgs/blob/b9d225182c390ca02b1a0d068a7f12c1c838d538/pkgs/by-name/en/envision/package.nix
+https://github.com/NixOS/nixpkgs/blob/b9d225182c390ca02b1a0d068a7f12c1c838d538/pkgs/applications/misc/bottles/default.nix
+https://github.com/NixOS/nixpkgs/blob/b9d225182c390ca02b1a0d068a7f12c1c838d538/pkgs/applications/misc/lutris/fhsenv.nix
+https://github.com/NixOS/nixpkgs/blob/2d7db58c2fddcf05871e426318941146496e8992/pkgs/applications/graphics/unigine-superposition/default.nix
+https://github.com/NixOS/nixpkgs/blob/2d7db58c2fddcf05871e426318941146496e8992/pkgs/applications/graphics/unigine-superposition/default.nix
+https://github.com/NixOS/nixpkgs/blob/2d7db58c2fddcf05871e426318941146496e8992/pkgs/applications/misc/sidequest/default.nix
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+There are many more, this was just a cursory search through the first few pages of `git grep buildFHSEnv`
 
-       error: 'zed-editor' has been removed from nixos-24.05 since it was outdated (and newer versions cannot be backported as they require rust>=1.80 which is not present on this channel). Please install it from a more recent nixpkgs channel like nixos-unstable.
-```
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336576

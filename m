@@ -1,15 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra: 2024-08-20 -> 2024-08-21; nixos/hydra: use configured compression in hydra-compress-logs service
-Date: Thu, 22 Aug 2024 14:05:50 +0000
-Message-ID: <333212.c2304762958@nixpkgs.nixlore.dev>
-In-Reply-To: <333212@nixpkgs.nixlore.dev>
-References: <333212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.textual: 0.72.0 -> 0.79.0
+Date: Thu, 22 Aug 2024 14:17:57 +0000
+Message-ID: <333360.rc1727151318@nixpkgs.nixlore.dev>
+In-Reply-To: <333360.rc1719165635@nixpkgs.nixlore.dev>
+References: <333360@nixpkgs.nixlore.dev> <333360.rc1719165635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212#issuecomment-2304762958
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333360#discussion_r1727151318
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scripts in `maintainers` have references to hydra, seems like you missed those.
+> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+> @@ -39,15 +40,13 @@ buildPythonPackage rec {
+>    ] ++ markdown-it-py.optional-dependencies.plugins ++ markdown-it-py.optional-dependencies.linkify;
+>  
+>    optional-dependencies = {
+> -    syntax = [
+> -      tree-sitter
+> -      tree-sitter-languages
+> -    ];
+> +    syntax = [ tree-sitter ] ++ lib.optionals (pythonOlder "3.12") [ tree-sitter-languages ];
+
+Nice. Much cleaner solution.

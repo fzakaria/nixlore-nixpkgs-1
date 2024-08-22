@@ -1,32 +1,44 @@
-From: "Cadair" <Cadair@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Music Assistant Companion App
-Date: Thu, 22 Aug 2024 10:04:27 +0000
-Message-ID: <336511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pgvector: 0.2.4 -> 0.3.2; postgresql16Packages.pgvector: 0.6.2 -> 0.7.4
+Date: Thu, 22 Aug 2024 10:07:09 +0000
+Message-ID: <336456.c2304279251@nixpkgs.nixlore.dev>
+In-Reply-To: <336456@nixpkgs.nixlore.dev>
+References: <336456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336511
-X-GitHub-Login: Cadair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456#issuecomment-2304279251
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 336456` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The desktop companion app to the Music assistant server.
+  4 packages marked as broken and skipped:
 
-**Metadata**
+- khoj
+- khoj.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
 
-* homepage URL: https://music-assistant.io/companion-app/
-* source URL: https://github.com/music-assistant/companion
-* license: apache 2
-* platforms: linux, darwin
+  6 packages failed to build:
 
----
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.pgvector
+- python311Packages.pgvector.dist
+- python312Packages.pgvector
+- python312Packages.pgvector.dist
 
-Add a :+1: [reaction] to [issues you find important].
+  10 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/336511
+- postgresql12JitPackages.pgvector
+- postgresql12Packages.pgvector
+- postgresql13JitPackages.pgvector
+- postgresql13Packages.pgvector
+- postgresql14JitPackages.pgvector
+- postgresql14Packages.pgvector
+- postgresql15JitPackages.pgvector
+- postgresql15Packages.pgvector
+- postgresqlJitPackages.pgvector (postgresql16JitPackages.pgvector)
+- postgresqlPackages.pgvector (postgresql16Packages.pgvector)

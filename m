@@ -1,31 +1,49 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
-Date: Thu, 22 Aug 2024 23:32:14 +0000
-Message-ID: <336645.c2305915668@nixpkgs.nixlore.dev>
-In-Reply-To: <336645@nixpkgs.nixlore.dev>
-References: <336645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scopehal-apps: init at 0-unstable-2024-08-22
+Date: Thu, 22 Aug 2024 23:32:27 +0000
+Message-ID: <336646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2305915668
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  3 packages failed to build:
+Add [`ngscopeclient`](https://www.ngscopeclient.org/) and its dependency, [`ffts`](https://github.com/anthonix/ffts). As the original `ffts` repository is unmaintained I have opted to use https://github.com/ValveSoftware/ffts.
 
-- lua52Packages.tree-sitter-norg
-- lua53Packages.tree-sitter-norg
-- lua54Packages.tree-sitter-norg
+## Things done
 
-  7 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- lua51Packages.luarocks-build-treesitter-parser-cpp
-- lua51Packages.tree-sitter-norg
-- lua52Packages.luarocks-build-treesitter-parser-cpp
-- lua53Packages.luarocks-build-treesitter-parser-cpp
-- lua54Packages.luarocks-build-treesitter-parser-cpp
-- luajitPackages.luarocks-build-treesitter-parser-cpp
-- luajitPackages.tree-sitter-norg
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336646
+base-commit: a95f58cca4fa5d4ef2032d16e65f1be8ed7dfbe3

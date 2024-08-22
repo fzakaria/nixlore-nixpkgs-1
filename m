@@ -1,52 +1,93 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildDotnetModule: add `testFilters` arg
-Date: Thu, 22 Aug 2024 16:35:07 +0000
-Message-ID: <336571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildDotnetModule: add `testFilters` arg
+Date: Thu, 22 Aug 2024 16:35:08 +0000
+Message-ID: <336571.patch.1c379e3a5724@nixpkgs.nixlore.dev>
+In-Reply-To: <336571@nixpkgs.nixlore.dev>
+References: <336571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336571/commits/1c379e3a57241166b103c5c886104c2316840b7c
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **buildDotnetModule: add `testFilters` arg**
-- **nexusmods-app: use `testFilters` & `disabledTests` args**
-
-cc @corngood @NixOS/dotnet
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In addition to the existing `disabledTests`, allow defining more general
+test filters using `testFilters`.
 ---
+ doc/languages-frameworks/dotnet.section.md                | 1 +
+ pkgs/build-support/dotnet/build-dotnet-module/default.nix | 6 ++++++
+ .../dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh | 8 +++++++-
+ 3 files changed, 14 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336571
-base-commit: 6253ab74614478bdf3b7899228cde7a3a62d9bc2
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index 546b451f3117..cdacec1c3a5e 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -118,6 +118,7 @@ For more detail about managing the `deps.nix` file, see [Generating and updating
+ * `dotnet-sdk` is useful in cases where you need to change what dotnet SDK is being used. You can also set this to the result of `dotnetSdkPackages.combinePackages`, if the project uses multiple SDKs to build.
+ * `dotnet-runtime` is useful in cases where you need to change what dotnet runtime is being used. This can be either a regular dotnet runtime, or an aspnetcore.
+ * `testProjectFile` is useful in cases where the regular project file does not contain the unit tests. It gets restored and build, but not installed. You may need to regenerate your nuget lockfile after setting this. Note that if set, only tests from this project are executed.
++* `testFilters` is used to disable running unit tests based on various [filters](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-test#filter-option-details). This gets passed as: `dotnet test --filter "{}"`, with each filter being concatenated using `"&"`.
+ * `disabledTests` is used to disable running specific unit tests. This gets passed as: `dotnet test --filter "FullyQualifiedName!={}"`, to ensure compatibility with all unit test frameworks.
+ * `dotnetRestoreFlags` can be used to pass flags to `dotnet restore`.
+ * `dotnetBuildFlags` can be used to pass flags to `dotnet build`.
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index c8ad6a174ce5..418c90c64899 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -67,7 +67,12 @@ let
+       # platforms in meta.platforms which are supported by the sdk.
+       runtimeId ? null,
+ 
++      # Test filters. This gets passed to `dotnet test --filter`, concatenated using `&`.
++      # You may also use `disabledTests` to filter tests based on their name.
++      # See https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-test#filter-option-details for more details.
++      testFilters ? [ ],
+       # Tests to disable. This gets passed to `dotnet test --filter "FullyQualifiedName!={}"`, to ensure compatibility with all frameworks.
++      # You may also use `testFilters` to pass more generic filters to `dotnet test --filter`.
+       # See https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-test#filter-option-details for more details.
+       disabledTests ? [ ],
+       # The project file to run unit tests against. This is usually referenced in the regular project file, but sometimes it needs to be manually set.
+@@ -132,6 +137,7 @@ let
+       dotnetBuildType = buildType;
+       dotnetProjectFiles = projectFiles;
+       dotnetTestProjectFiles = testProjectFiles;
++      dotnetTestFilters = testFilters;
+       dotnetDisabledTests = disabledTests;
+       dotnetRuntimeIds = lib.singleton (
+         if runtimeId != null then runtimeId else systemToDotnetRid stdenvNoCC.hostPlatform.system
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+index 4dc8b5a97a1f..21ebbbe5381e 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+@@ -9,6 +9,7 @@ dotnetCheckHook() {
+         local dotnetProjectFilesArray=( "${dotnetProjectFiles[@]}" )
+         local dotnetTestProjectFilesArray=( "${dotnetTestProjectFiles[@]}" )
+         local dotnetTestFlagsArray=( "${dotnetTestFlags[@]}" )
++        local dotnetTestFiltersArray=( "${dotnetTestFilters[@]}" )
+         local dotnetDisabledTestsArray=( "${dotnetDisabledTests[@]}" )
+         local dotnetRuntimeDepsArray=( "${dotnetRuntimeDeps[@]}" )
+         local dotnetRuntimeIdsArray=( "${dotnetRuntimeIds[@]}" )
+@@ -16,6 +17,7 @@ dotnetCheckHook() {
+         local dotnetProjectFilesArray=($dotnetProjectFiles)
+         local dotnetTestProjectFilesArray=($dotnetTestProjectFiles)
+         local dotnetTestFlagsArray=($dotnetTestFlags)
++        local dotnetTestFiltersArray=($dotnetTestFilters)
+         local dotnetDisabledTestsArray=($dotnetDisabledTests)
+         local dotnetRuntimeDepsArray=($dotnetRuntimeDeps)
+         local dotnetRuntimeIdsArray=($dotnetRuntimeIds)
+@@ -23,8 +25,12 @@ dotnetCheckHook() {
+ 
+     if (( ${#dotnetDisabledTestsArray[@]} > 0 )); then
+         local disabledTestsFilters=("${dotnetDisabledTestsArray[@]/#/FullyQualifiedName!=}")
++        dotnetTestFiltersArray=( "${dotnetTestFiltersArray[@]}" "${disabledTestsFilters[@]//,/%2C}" )
++    fi
++
++    if (( ${#dotnetTestFiltersArray[@]} > 0 )); then
+         local OLDIFS="$IFS" IFS='&'
+-        dotnetTestFlagsArray+=("--filter:${disabledTestsFilters[*]//,/%2C}")
++        dotnetTestFlagsArray+=("--filter:${dotnetTestFiltersArray[*]}")
+         IFS="$OLDIFS"
+     fi
+ 

@@ -1,158 +1,128 @@
 From: "Jan B." <git@keksgesicht.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] tuxedo-drivers: init at 4.6.2
-Date: Thu, 22 Aug 2024 22:09:45 +0000
-Message-ID: <336633.patch.1790f7b4c3b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/tuxedo-drivers: init
+Date: Thu, 22 Aug 2024 22:09:46 +0000
+Message-ID: <336633.patch.4391c3883b76@nixpkgs.nixlore.dev>
 In-Reply-To: <336633@nixpkgs.nixlore.dev>
 References: <336633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633/commits/1790f7b4c3b7d01657ef7b9bb62e1071645d070c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633/commits/4391c3883b763cd3d56e1ace0ee131b097d1b618
 X-GitHub-Login: Keksgesicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/tuxedo-drivers/default.nix          | 56 +++++++++++++++++++
- .../linux/tuxedo-keyboard/default.nix         | 47 ----------------
- pkgs/top-level/linux-kernels.nix              |  3 +-
- 3 files changed, 58 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/os-specific/linux/tuxedo-drivers/default.nix
- delete mode 100644 pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+ nixos/modules/hardware/tuxedo-drivers.nix     | 35 +++++++++++++++++++
+ nixos/modules/hardware/tuxedo-keyboard.nix    | 32 -----------------
+ nixos/modules/module-list.nix                 |  2 +-
+ nixos/modules/services/hardware/tuxedo-rs.nix |  2 +-
+ 4 files changed, 37 insertions(+), 34 deletions(-)
+ create mode 100644 nixos/modules/hardware/tuxedo-drivers.nix
+ delete mode 100644 nixos/modules/hardware/tuxedo-keyboard.nix
 
-diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+diff --git a/nixos/modules/hardware/tuxedo-drivers.nix b/nixos/modules/hardware/tuxedo-drivers.nix
 new file mode 100644
-index 000000000000..ee0d6575459c
+index 000000000000..aa951782dbc0
 --- /dev/null
-+++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
-@@ -0,0 +1,56 @@
++++ b/nixos/modules/hardware/tuxedo-drivers.nix
+@@ -0,0 +1,35 @@
++{ config, lib, ... }:
++let
++  cfg = config.hardware.tuxedo-drivers;
++  tuxedo-drivers = config.boot.kernelPackages.tuxedo-drivers;
++in
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  kernel,
-+  linuxHeaders,
-+  pahole,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tuxedo-drivers-${kernel.version}";
-+  version = "4.6.2";
-+
-+  src = fetchFromGitLab {
-+    group = "tuxedocomputers";
-+    owner = "development/packages";
-+    repo = "tuxedo-drivers";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-HS/KGhgFW0vO2SSFYSdseQBhAZC70eAx9JvRgR6e6qs=";
-+  };
-+
-+  buildInputs = [
-+    pahole
-+    linuxHeaders
++  imports = [
++    (lib.mkRenamedOptionModule
++      [
++        "hardware"
++        "tuxedo-keyboard"
++      ]
++      [
++        "hardware"
++        "tuxedo-drivers"
++      ]
++    )
 +  ];
 +
-+  makeFlags = [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
-+
-+    find src/ -type f -name '*.ko' \
-+      -exec mv {} $out/lib/modules/${kernel.modDirVersion} \;
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    broken = stdenv.hostPlatform.isAarch64 || (lib.versionOlder kernel.version "5.5");
-+    description = "Keyboard and hardware I/O driver for TUXEDO Computers laptops";
-+    homepage = "https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers";
-+    license = lib.licenses.gpl3Plus;
-+    longDescription = ''
-+      Drivers for several platform devices for TUXEDO notebooks:
++  options.hardware.tuxedo-drivers = {
++    enable = lib.mkEnableOption ''
++      The tuxedo-drivers driver enables access to the following on TUXEDO notebooks:
 +      - Driver for Fn-keys
 +      - SysFS control of brightness/color/mode for most TUXEDO keyboards
 +      - Hardware I/O driver for TUXEDO Control Center
 +
-+      Can be used with the "hardware.tuxedo-drivers" NixOS module.
++      For more inforation it is best to check at the source code description: <https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers>
 +    '';
-+    maintainers = [ lib.maintainers.blanky0230 ];
-+    platforms = lib.platforms.linux;
 +  };
-+})
-diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
++
++  config = lib.mkIf cfg.enable {
++    boot.kernelModules = [ "tuxedo_keyboard" ];
++    boot.extraModulePackages = [ tuxedo-drivers ];
++  };
++}
+diff --git a/nixos/modules/hardware/tuxedo-keyboard.nix b/nixos/modules/hardware/tuxedo-keyboard.nix
 deleted file mode 100644
-index 13a14747a551..000000000000
---- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+index 01ec486fb88f..000000000000
+--- a/nixos/modules/hardware/tuxedo-keyboard.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib, stdenv, fetchFromGitLab, kernel, linuxHeaders, pahole }:
+@@ -1,32 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-let
+-  cfg = config.hardware.tuxedo-keyboard;
+-  tuxedo-keyboard = config.boot.kernelPackages.tuxedo-keyboard;
+-in
+-  {
+-    options.hardware.tuxedo-keyboard = {
+-      enable = lib.mkEnableOption ''
+-          the tuxedo-keyboard driver.
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "tuxedo-keyboard-${kernel.version}";
--  version = "4.6.2";
+-          To configure the driver, pass the options to the {option}`boot.kernelParams` configuration.
+-          There are several parameters you can change. It's best to check at the source code description which options are supported.
+-          You can find all the supported parameters at: <https://github.com/tuxedocomputers/tuxedo-keyboard#kernelparam>
 -
--  src = fetchFromGitLab {
--    group = "tuxedocomputers";
--    owner = "development/packages";
--    repo = "tuxedo-drivers";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-HS/KGhgFW0vO2SSFYSdseQBhAZC70eAx9JvRgR6e6qs=";
--  };
+-          In order to use the `custom` lighting with the maximumg brightness and a color of `0xff0a0a` one would put pass {option}`boot.kernelParams` like this:
 -
--  buildInputs = [
--    pahole
--    linuxHeaders
--  ];
+-          ```
+-          boot.kernelParams = [
+-           "tuxedo_keyboard.mode=0"
+-           "tuxedo_keyboard.brightness=255"
+-           "tuxedo_keyboard.color_left=0xff0a0a"
+-          ];
+-          ```
+-      '';
+-    };
 -
--  makeFlags = [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
--
--    find src/ -type f -name '*.ko' \
--      -exec mv {} $out/lib/modules/${kernel.modDirVersion} \;
--
--    runHook postInstall
--  '';
--
--  meta = {
--    broken = stdenv.hostPlatform.isAarch64 || (lib.versionOlder kernel.version "5.5");
--    description = "Keyboard and hardware I/O driver for TUXEDO Computers laptops";
--    homepage = "https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers";
--    license = lib.licenses.gpl3Plus;
--    longDescription = ''
--      This driver provides support for Fn keys, brightness/color/mode for most TUXEDO
--      keyboards (except white backlight-only models).
--
--      Can be used with the "hardware.tuxedo-keyboard" NixOS module.
--    '';
--    maintainers = [ lib.maintainers.blanky0230 ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 3418a7925ca4..94960c9cc01e 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -486,7 +486,7 @@ in {
+-    config = lib.mkIf cfg.enable
+-    {
+-      boot.kernelModules = ["tuxedo_keyboard"];
+-      boot.extraModulePackages = [ tuxedo-keyboard ];
+-    };
+-  }
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e84580f8f0f1..db13b2437505 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -97,7 +97,7 @@
+   ./hardware/sensor/iio.nix
+   ./hardware/steam-hardware.nix
+   ./hardware/system-76.nix
+-  ./hardware/tuxedo-keyboard.nix
++  ./hardware/tuxedo-drivers.nix
+   ./hardware/ubertooth.nix
+   ./hardware/uinput.nix
+   ./hardware/uni-sync.nix
+diff --git a/nixos/modules/services/hardware/tuxedo-rs.nix b/nixos/modules/services/hardware/tuxedo-rs.nix
+index cfdc1c64d118..4ba7825ae8a5 100644
+--- a/nixos/modules/services/hardware/tuxedo-rs.nix
++++ b/nixos/modules/services/hardware/tuxedo-rs.nix
+@@ -14,7 +14,7 @@ in
  
-     rust-out-of-tree-module = if lib.versionAtLeast kernel.version "6.7" then callPackage ../os-specific/linux/rust-out-of-tree-module { } else null;
+   config = lib.mkIf cfg.enable (lib.mkMerge [
+     {
+-      hardware.tuxedo-keyboard.enable = true;
++      hardware.tuxedo-drivers.enable = true;
  
--    tuxedo-keyboard = if lib.versionAtLeast kernel.version "4.14" then callPackage ../os-specific/linux/tuxedo-keyboard { } else null;
-+    tuxedo-drivers = if lib.versionAtLeast kernel.version "4.14" then callPackage ../os-specific/linux/tuxedo-drivers { } else null;
- 
-     jool = callPackage ../os-specific/linux/jool { };
- 
-@@ -616,6 +616,7 @@ in {
-     kvdo = throw "kvdo was removed, because it was added to mainline in kernel version 6.9"; # Added 2024-07-08
-     system76-power = lib.warn "kernelPackages.system76-power is now pkgs.system76-power" pkgs.system76-power; # Added 2024-10-16
-     system76-scheduler = lib.warn "kernelPackages.system76-scheduler is now pkgs.system76-scheduler" pkgs.system76-scheduler; # Added 2024-10-16
-+    tuxedo-keyboard = self.tuxedo-drivers; # Added 2024-09-28
-   });
- 
-   hardenedPackagesFor = kernel: overrides: packagesFor (hardenedKernelFor kernel overrides);
+       systemd = {
+         services.tailord = {

@@ -1,487 +1,340 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "jade" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lix: restore to approximately the state in master (pre 2.91)
-Date: Thu, 22 Aug 2024 20:31:42 +0000
-Message-ID: <336617.patch.7ccd11171901@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lixVersions.lix_2_91: init
+Date: Thu, 22 Aug 2024 20:31:43 +0000
+Message-ID: <336617.patch.671282f9e809@nixpkgs.nixlore.dev>
 In-Reply-To: <336617@nixpkgs.nixlore.dev>
 References: <336617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336617/commits/7ccd11171901e95081c23694505f9ef9dab727db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336617/commits/671282f9e80929aac9387752ff75d994d916d74e
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This differs in two ways from master:
-- tests.misc uses the nixos test name used in 24.05
-- the boost stuff rendered obsolete when
-  https://github.com/NixOS/nixpkgs/issues/86131 was fixed is left
-  intact, since it is not fixed in 24.05
+Original PR: #334269
 
-This does *not* differ in the accidentally disabling LTO. That's fixed
-in the 2.91 commit.
+This adds Lix 2.91.0 to nixpkgs and sets it as the default Lix release.
+This is compliant with the 24.05 stability policy because Lix 2.91 does
+not break any users (io_uring is already only partially available due to
+old kernels, nobody on github uses build-hook, and nix 2.3 is the oldest
+version of nix with security support).
 
-Seems to build on x86_64-linux.
+Blog post:
+https://lix.systems/blog/2024-08-12-lix-2.91-release/
 
-This commit is done so that we can more directly cherry-pick future lix
-versions from master by removing gratuitous divergences in the package
-that make maintenance annoying (it seems like master has experienced a
-round of nixfmt-rfc-style).
+Release notes:
+https://docs.lix.systems/manual/lix/stable/release-notes/rl-2.91.html
+
+Change-Id: I6960314bddceb7ab10e3cd6d9842d578f501fd76
+
+Co-authored-by: Atemu <git@atemu.net>
+Co-authored-by: Yureka <yureka@cyberchaos.dev>
+Co-authored-by: getchoo <48872998+getchoo@users.noreply.github.com>
+(cherry picked from commit 5b6d2fb626b334e6dd3fe57814a434ee5df47369)
 ---
- pkgs/tools/package-management/lix/common.nix  | 374 +++++++++---------
- pkgs/tools/package-management/lix/default.nix |   2 +
- .../package-management/lix/doc/default.nix    |   7 +-
- 3 files changed, 194 insertions(+), 189 deletions(-)
+ pkgs/tools/package-management/lix/common.nix  | 77 ++++++++++++-------
+ pkgs/tools/package-management/lix/default.nix | 39 ++++++++--
+ 2 files changed, 84 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
-index ffc0bde9750e..50010e1ae392 100644
+index 50010e1ae392..ca495d270a1f 100644
 --- a/pkgs/tools/package-management/lix/common.nix
 +++ b/pkgs/tools/package-management/lix/common.nix
-@@ -11,6 +11,7 @@
-     inherit hash;
-   },
-   docCargoHash ? null,
-+  docCargoLock ? null,
-   patches ? [ ],
-   maintainers ? lib.teams.lix.members,
- }@args:
-@@ -65,6 +66,12 @@ assert (hash == null) -> (src != null);
-   util-linuxMinimal,
-   xz,
-   nixosTests,
-+  lix-doc ? callPackage ./doc {
-+    inherit src;
-+    version = "${version}${suffix}";
-+    cargoHash = docCargoHash;
-+    cargoLock = docCargoLock;
-+  },
- 
-   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
-   enableStatic ? stdenv.hostPlatform.isStatic,
-@@ -78,212 +85,207 @@ assert (hash == null) -> (src != null);
-   stateDir,
-   storeDir,
+@@ -19,7 +19,6 @@ assert (hash == null) -> (src != null);
+ {
+   stdenv,
+   meson,
+-  bash,
+   bison,
+   boehmgc,
+   boost,
+@@ -27,29 +26,20 @@ assert (hash == null) -> (src != null);
+   busybox-sandbox-shell,
+   bzip2,
+   callPackage,
+-  coreutils,
+   curl,
+   cmake,
+-  docbook_xsl_ns,
+-  docbook5,
+   doxygen,
+   editline,
+   flex,
+   git,
+-  gnutar,
+   gtest,
+-  gzip,
+   jq,
+   lib,
+   libarchive,
+   libcpuid,
+-  libgit2,
+   libsodium,
+-  libxml2,
+-  libxslt,
+   lowdown,
+   lsof,
+-  man,
+   mercurial,
+   mdbook,
+   mdbook-linkcheck,
+@@ -57,8 +47,8 @@ assert (hash == null) -> (src != null);
+   ninja,
+   openssl,
+   toml11,
++  pegtl,
+   python3,
+-  perl,
+   pkg-config,
+   rapidcheck,
+   Security,
+@@ -87,6 +77,9 @@ assert (hash == null) -> (src != null);
  }:
--let
--  lix-doc = callPackage ./doc {
--    inherit src;
--    version = "${version}${suffix}";
--    cargoHash = docCargoHash;
--  };
--  self = stdenv.mkDerivation {
--    pname = "lix";
-+assert lib.assertMsg (docCargoHash != null || docCargoLock != null)
-+  "Either `lix-doc`'s cargoHash using `docCargoHash` or `lix-doc`'s `cargoLock.lockFile` using `docCargoLock` must be set!";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lix";
+ assert lib.assertMsg (docCargoHash != null || docCargoLock != null)
+   "Either `lix-doc`'s cargoHash using `docCargoHash` or `lix-doc`'s `cargoLock.lockFile` using `docCargoLock` must be set!";
++let
++  isLegacyParser = lib.versionOlder version "2.91";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lix";
  
--    version = "${version}${suffix}";
--    VERSION_SUFFIX = suffix;
-+  version = "${version}${suffix}";
-+  VERSION_SUFFIX = suffix;
+@@ -103,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals enableDocumentation [
+       "man"
+       "doc"
++      "devdoc"
+     ];
  
--    inherit src patches;
-+  inherit src patches;
+   strictDeps = true;
+@@ -110,14 +104,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs =
+     [
+       pkg-config
+-      bison
+       flex
+       jq
+       meson
+       ninja
+       cmake
+       python3
+-      doxygen
  
--    outputs =
--      [
--        "out"
--        "dev"
--      ]
--      ++ lib.optionals enableDocumentation [
--        "man"
--        "doc"
--      ];
-+  outputs =
-+    [
-+      "out"
-+      "dev"
-+    ]
+       # Tests
+       git
+@@ -125,10 +117,12 @@ stdenv.mkDerivation (finalAttrs: {
+       jq
+       lsof
+     ]
+-    ++ lib.optionals (enableDocumentation) [
++    ++ lib.optionals isLegacyParser [ bison ]
 +    ++ lib.optionals enableDocumentation [
-+      "man"
-+      "doc"
-+    ];
- 
--    strictDeps = true;
-+  strictDeps = true;
- 
--    nativeBuildInputs =
--      [
--        pkg-config
--        bison
--        flex
--        jq
--        meson
--        ninja
--        cmake
--        python3
--        doxygen
-+  nativeBuildInputs =
-+    [
-+      pkg-config
-+      bison
-+      flex
-+      jq
-+      meson
-+      ninja
-+      cmake
-+      python3
+       (lib.getBin lowdown)
+       mdbook
+       mdbook-linkcheck
 +      doxygen
+     ]
+     ++ lib.optionals stdenv.isLinux [ util-linuxMinimal ];
  
--        # Tests
--        git
--        mercurial
--        jq
--        lsof
--      ]
--      ++ lib.optionals (enableDocumentation) [
--        (lib.getBin lowdown)
--        mdbook
--        mdbook-linkcheck
--      ]
--      ++ lib.optionals stdenv.isLinux [ util-linuxMinimal ];
-+      # Tests
-+      git
-+      mercurial
-+      jq
-+      lsof
-+    ]
-+    ++ lib.optionals (enableDocumentation) [
-+      (lib.getBin lowdown)
-+      mdbook
-+      mdbook-linkcheck
-+    ]
-+    ++ lib.optionals stdenv.isLinux [ util-linuxMinimal ];
+@@ -150,6 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
+       toml11
+       lix-doc
+     ]
++    ++ lib.optionals (!isLegacyParser) [ pegtl ]
+     ++ lib.optionals stdenv.isDarwin [ Security ]
+     ++ lib.optionals (stdenv.isx86_64) [ libcpuid ]
+     ++ lib.optionals withLibseccomp [ libseccomp ]
+@@ -161,7 +156,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
--    buildInputs =
--      [
--        boost
--        brotli
--        bzip2
--        curl
--        editline
--        libsodium
--        openssl
--        sqlite
--        xz
--        gtest
--        libarchive
--        lowdown
--        rapidcheck
--        toml11
--        lix-doc
--      ]
--      ++ lib.optionals stdenv.isDarwin [ Security ]
--      ++ lib.optionals (stdenv.isx86_64) [ libcpuid ]
--      ++ lib.optionals withLibseccomp [ libseccomp ]
--      ++ lib.optionals withAWS [ aws-sdk-cpp ];
-+  buildInputs =
-+    [
-+      boost
-+      brotli
-+      bzip2
-+      curl
-+      editline
-+      libsodium
-+      openssl
-+      sqlite
-+      xz
-+      gtest
-+      libarchive
-+      lowdown
-+      rapidcheck
-+      toml11
-+      lix-doc
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [ Security ]
-+    ++ lib.optionals (stdenv.isx86_64) [ libcpuid ]
-+    ++ lib.optionals withLibseccomp [ libseccomp ]
-+    ++ lib.optionals withAWS [ aws-sdk-cpp ];
+   postPatch = ''
+-    patchShebangs --build tests
++    patchShebangs --build tests doc/manual
+   '';
  
--    propagatedBuildInputs = [
--      boehmgc
--      nlohmann_json
--    ];
-+  propagatedBuildInputs = [
-+    boehmgc
-+    nlohmann_json
-+  ];
- 
--    postPatch = ''
--      patchShebangs --build tests
--    '';
-+  postPatch = ''
-+    patchShebangs --build tests
-+  '';
- 
--    preConfigure =
--      # Copy libboost_context so we don't get all of Boost in our closure.
--      # https://github.com/NixOS/nixpkgs/issues/45462
--      lib.optionalString (!enableStatic) ''
--        mkdir -p $out/lib
--        cp -pd ${boost}/lib/{libboost_context*,libboost_thread*,libboost_system*} $out/lib
--        rm -f $out/lib/*.a
--        ${lib.optionalString stdenv.isLinux ''
--          chmod u+w $out/lib/*.so.*
--          patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib $out/lib/libboost_thread.so.*
--        ''}
--        ${lib.optionalString stdenv.hostPlatform.isDarwin ''
--          for LIB in $out/lib/*.dylib; do
--            chmod u+w $LIB
--            install_name_tool -id $LIB $LIB
--            install_name_tool -delete_rpath ${boost}/lib/ $LIB || true
--          done
--          install_name_tool -change ${boost}/lib/libboost_system.dylib $out/lib/libboost_system.dylib $out/lib/libboost_thread.dylib
--        ''}
--      '';
-+  preConfigure =
-+    # Copy libboost_context so we don't get all of Boost in our closure.
-+    # https://github.com/NixOS/nixpkgs/issues/45462
-+    lib.optionalString (!enableStatic) ''
-+      mkdir -p $out/lib
-+      cp -pd ${boost}/lib/{libboost_context*,libboost_thread*,libboost_system*} $out/lib
-+      rm -f $out/lib/*.a
-+      ${lib.optionalString stdenv.isLinux ''
-+        chmod u+w $out/lib/*.so.*
-+        patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib $out/lib/libboost_thread.so.*
-+      ''}
-+      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+        for LIB in $out/lib/*.dylib; do
-+          chmod u+w $LIB
-+          install_name_tool -id $LIB $LIB
-+          install_name_tool -delete_rpath ${boost}/lib/ $LIB || true
-+        done
-+        install_name_tool -change ${boost}/lib/libboost_system.dylib $out/lib/libboost_system.dylib $out/lib/libboost_thread.dylib
-+      ''}
-+    '';
- 
--    mesonBuildType = "release";
--    mesonFlags =
--      [
--        # LTO optimization
--        (lib.mesonBool "b_lto" (!stdenv.isDarwin))
--        (lib.mesonEnable "gc" true)
--        (lib.mesonBool "enable-tests" true)
--        (lib.mesonBool "enable-docs" enableDocumentation)
--        (lib.mesonBool "enable-embedded-sandbox-shell" (stdenv.isLinux && stdenv.hostPlatform.isStatic))
--        (lib.mesonEnable "seccomp-sandboxing" withLibseccomp)
-+  # Needed for Meson to find Boost.
-+  # https://github.com/NixOS/nixpkgs/issues/86131.
-+  env = {
-+    BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
-+    BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
-+  };
- 
--        (lib.mesonOption "store-dir" storeDir)
--        (lib.mesonOption "state-dir" stateDir)
--        (lib.mesonOption "sysconfdir" confDir)
--      ]
--      ++ lib.optionals stdenv.isLinux [
--        (lib.mesonOption "sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
--      ];
-+  mesonBuildType = "release";
-+  mesonFlags =
-+    [
-+      # LTO optimization
-+      (lib.mesonEnable "gc" true)
-+      (lib.mesonBool "enable-tests" true)
-+      (lib.mesonBool "enable-docs" enableDocumentation)
-+      (lib.mesonBool "enable-embedded-sandbox-shell" (stdenv.isLinux && stdenv.hostPlatform.isStatic))
-+      (lib.mesonEnable "seccomp-sandboxing" withLibseccomp)
- 
--    # Needed for Meson to find Boost.
--    # https://github.com/NixOS/nixpkgs/issues/86131.
--    env = {
--      BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
--      BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
--    };
-+      (lib.mesonOption "store-dir" storeDir)
-+      (lib.mesonOption "state-dir" stateDir)
-+      (lib.mesonOption "sysconfdir" confDir)
-+    ]
-+    ++ lib.optionals stdenv.isLinux [
-+      (lib.mesonOption "sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
-+    ];
- 
--    postInstall =
--      ''
--        mkdir -p $doc/nix-support
--        echo "doc manual $doc/share/doc/nix/manual" >> $doc/nix-support/hydra-build-products
--      ''
--      + lib.optionalString stdenv.hostPlatform.isStatic ''
--        mkdir -p $out/nix-support
--        echo "file binary-dist $out/bin/nix" >> $out/nix-support/hydra-build-products
--      ''
--      + lib.optionalString stdenv.isDarwin ''
--        for lib in liblixutil.dylib liblixexpr.dylib; do
--          install_name_tool \
--            -change "${lib.getLib boost}/lib/libboost_context.dylib" \
--            "$out/lib/libboost_context.dylib" \
--            "$out/lib/$lib"
--        done
--      '';
-+  postInstall =
-+    ''
-+      mkdir -p $doc/nix-support
-+      echo "doc manual $doc/share/doc/nix/manual" >> $doc/nix-support/hydra-build-products
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isStatic ''
-+      mkdir -p $out/nix-support
-+      echo "file binary-dist $out/bin/nix" >> $out/nix-support/hydra-build-products
-+    ''
-+    + lib.optionalString stdenv.isDarwin ''
-+      for lib in liblixutil.dylib liblixexpr.dylib; do
-+        install_name_tool \
-+          -change "${lib.getLib boost}/lib/libboost_context.dylib" \
-+          "$out/lib/libboost_context.dylib" \
-+          "$out/lib/$lib"
-+      done
-+    '';
- 
--    doCheck = true;
--    mesonCheckFlags = [ "--suite=check" ];
--    checkInputs = [
--      gtest
--      rapidcheck
--    ];
-+  doCheck = true;
-+  mesonCheckFlags = [ "--suite=check" ];
-+  checkInputs = [
-+    gtest
-+    rapidcheck
-+  ];
- 
--    doInstallCheck = true;
--    mesonInstallCheckFlags = [ "--suite=installcheck" ];
-+  doInstallCheck = true;
-+  mesonInstallCheckFlags = [ "--suite=installcheck" ];
- 
--    preInstallCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
--      # socket path becomes too long otherwise
--      export TMPDIR=$NIX_BUILD_TOP
--      # Prevent crashes in libcurl due to invoking Objective-C `+initialize` methods after `fork`.
--      # See http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html.
--      export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
--    '';
-+  preInstallCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # socket path becomes too long otherwise
-+    export TMPDIR=$NIX_BUILD_TOP
-+    # Prevent crashes in libcurl due to invoking Objective-C `+initialize` methods after `fork`.
-+    # See http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html.
-+    export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-+  '';
- 
--    installCheckPhase = ''
--      runHook preInstallCheck
--      flagsArray=($mesonInstallCheckFlags "''${mesonInstallCheckFlagsArray[@]}")
--      meson test --no-rebuild "''${flagsArray[@]}"
--      runHook postInstallCheck
--    '';
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    flagsArray=($mesonInstallCheckFlags "''${mesonInstallCheckFlagsArray[@]}")
-+    meson test --no-rebuild "''${flagsArray[@]}"
-+    runHook postInstallCheck
-+  '';
-+  hardeningDisable = [
-     # strictoverflow is disabled because we trap on signed overflow instead
--    hardeningDisable = [ "strictoverflow" ] ++ lib.optional stdenv.hostPlatform.isStatic "pie";
--    # hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
--    # hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
--    separateDebugInfo = stdenv.isLinux && !enableStatic;
--    enableParallelBuilding = true;
-+    "strictoverflow"
-+  ] ++ lib.optional stdenv.hostPlatform.isStatic "pie";
-+  # hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
-+  # hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
-+  separateDebugInfo = stdenv.isLinux && !enableStatic;
-+  enableParallelBuilding = true;
- 
--    passthru = {
--      inherit aws-sdk-cpp boehmgc;
--      tests = {
--        misc = nixosTests.misc.lix.passthru.override { nixPackage = self; };
--      };
-+  passthru = {
-+    inherit aws-sdk-cpp boehmgc;
-+    tests = {
-+      misc = nixosTests.misc.lix.passthru.override { nixPackage = finalAttrs.finalPackage; };
-     };
-+  };
- 
--    # point 'nix edit' and ofborg at the file that defines the attribute,
--    # not this common file.
--    pos = builtins.unsafeGetAttrPos "version" args;
--    meta = with lib; {
--      description = "Powerful package manager that makes package management reliable and reproducible";
--      longDescription = ''
--        Lix (a fork of Nix) is a powerful package manager for Linux and other Unix systems that
--        makes package management reliable and reproducible. It provides atomic
--        upgrades and rollbacks, side-by-side installation of multiple versions of
--        a package, multi-user package management and easy setup of build
--        environments.
--      '';
--      homepage = "https://lix.systems";
--      license = licenses.lgpl21Plus;
--      inherit maintainers;
--      platforms = platforms.unix;
--      outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
--      mainProgram = "nix";
--      broken = enableStatic;
--    };
-+  # point 'nix edit' and ofborg at the file that defines the attribute,
-+  # not this common file.
-+  pos = builtins.unsafeGetAttrPos "version" args;
-+  meta = with lib; {
-+    description = "Powerful package manager that makes package management reliable and reproducible";
-+    longDescription = ''
-+      Lix (a fork of Nix) is a powerful package manager for Linux and other Unix systems that
-+      makes package management reliable and reproducible. It provides atomic
-+      upgrades and rollbacks, side-by-side installation of multiple versions of
-+      a package, multi-user package management and easy setup of build
-+      environments.
-+    '';
-+    homepage = "https://lix.systems";
-+    license = licenses.lgpl21Plus;
-+    inherit maintainers;
-+    platforms = platforms.unix;
-+    outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
-+    mainProgram = "nix";
-+    broken = enableStatic;
+   preConfigure =
+@@ -192,13 +187,20 @@ stdenv.mkDerivation (finalAttrs: {
+     BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
    };
--in
--self
-+})
+ 
+-  mesonBuildType = "release";
++  # -O3 seems to anger a gcc bug and provide no performance benefit.
++  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114360
++  # We use -O2 upstream https://gerrit.lix.systems/c/lix/+/554
++  mesonBuildType = "debugoptimized";
++
+   mesonFlags =
+     [
+-      # LTO optimization
++      # Enable LTO, since it improves eval performance a fair amount
++      # LTO is disabled on static due to strange linking errors
++      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic))
+       (lib.mesonEnable "gc" true)
+       (lib.mesonBool "enable-tests" true)
+       (lib.mesonBool "enable-docs" enableDocumentation)
++      (lib.mesonEnable "internal-api-docs" enableDocumentation)
+       (lib.mesonBool "enable-embedded-sandbox-shell" (stdenv.isLinux && stdenv.hostPlatform.isStatic))
+       (lib.mesonEnable "seccomp-sandboxing" withLibseccomp)
+ 
+@@ -210,10 +212,15 @@ stdenv.mkDerivation (finalAttrs: {
+       (lib.mesonOption "sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
+     ];
+ 
++  ninjaFlags = [ "-v" ];
++
+   postInstall =
+-    ''
++    lib.optionalString enableDocumentation ''
+       mkdir -p $doc/nix-support
+       echo "doc manual $doc/share/doc/nix/manual" >> $doc/nix-support/hydra-build-products
++
++      mkdir -p $devdoc/nix-support
++      echo "devdoc internal-api $devdoc/share/doc/nix/internal-api" >> $devdoc/nix-support/hydra-build-products
+     ''
+     + lib.optionalString stdenv.hostPlatform.isStatic ''
+       mkdir -p $out/nix-support
+@@ -228,15 +235,27 @@ stdenv.mkDerivation (finalAttrs: {
+       done
+     '';
+ 
++  # This needs to run after _multioutDocs moves the docs to $doc
++  postFixup = lib.optionalString enableDocumentation ''
++    mkdir -p $devdoc/share/doc/nix
++    mv $doc/share/doc/nix/internal-api $devdoc/share/doc/nix
++  '';
++
+   doCheck = true;
+-  mesonCheckFlags = [ "--suite=check" ];
++  mesonCheckFlags = [
++    "--suite=check"
++    "--print-errorlogs"
++  ];
+   checkInputs = [
+     gtest
+     rapidcheck
+   ];
+ 
+   doInstallCheck = true;
+-  mesonInstallCheckFlags = [ "--suite=installcheck" ];
++  mesonInstallCheckFlags = [
++    "--suite=installcheck"
++    "--print-errorlogs"
++  ];
+ 
+   preInstallCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # socket path becomes too long otherwise
+@@ -255,12 +274,17 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [
+     # strictoverflow is disabled because we trap on signed overflow instead
+     "strictoverflow"
+-  ] ++ lib.optional stdenv.hostPlatform.isStatic "pie";
++  ]
++  # fortify breaks the build with lto and musl for some reason
++  ++ lib.optional stdenv.hostPlatform.isMusl "fortify";
++
+   # hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
+-  # hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
+   separateDebugInfo = stdenv.isLinux && !enableStatic;
+   enableParallelBuilding = true;
+ 
++  # Used by (1) test which has dynamic port assignment.
++  __darwinAllowLocalNetworking = true;
++
+   passthru = {
+     inherit aws-sdk-cpp boehmgc;
+     tests = {
+@@ -271,7 +295,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # point 'nix edit' and ofborg at the file that defines the attribute,
+   # not this common file.
+   pos = builtins.unsafeGetAttrPos "version" args;
+-  meta = with lib; {
++  meta = {
+     description = "Powerful package manager that makes package management reliable and reproducible";
+     longDescription = ''
+       Lix (a fork of Nix) is a powerful package manager for Linux and other Unix systems that
+@@ -281,11 +305,10 @@ stdenv.mkDerivation (finalAttrs: {
+       environments.
+     '';
+     homepage = "https://lix.systems";
+-    license = licenses.lgpl21Plus;
++    license = lib.licenses.lgpl21Plus;
+     inherit maintainers;
+-    platforms = platforms.unix;
+-    outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
++    platforms = lib.platforms.unix;
++    outputsToInstall = [ "out" ] ++ lib.optional enableDocumentation "man";
+     mainProgram = "nix";
+-    broken = enableStatic;
+   };
+ })
 diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index c3fccf531199..40e32f06a29e 100644
+index 40e32f06a29e..6cead94f5617 100644
 --- a/pkgs/tools/package-management/lix/default.nix
 +++ b/pkgs/tools/package-management/lix/default.nix
-@@ -47,6 +47,8 @@ let
+@@ -4,6 +4,7 @@
+   boehmgc,
+   callPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   Security,
+ 
+   storeDir ? "/nix/store",
+@@ -33,6 +34,9 @@ let
+         requiredSystemFeatures = [ ];
+       };
+ 
++  # Since Lix 2.91 does not use boost coroutines, it does not need boehmgc patches either.
++  needsBoehmgcPatches = version: lib.versionOlder version "2.91";
++
+   common =
+     args:
+     callPackage (import ./common.nix ({ inherit lib fetchFromGitHub; } // args)) {
+@@ -42,11 +46,11 @@ let
+         stateDir
+         confDir
+         ;
+-      boehmgc = boehmgc-nix;
++      boehmgc = if needsBoehmgcPatches args.version then boehmgc-nix else boehmgc-nix_2_3;
+       aws-sdk-cpp = aws-sdk-cpp-nix;
      };
  in
- lib.makeExtensible (self: ({
-+  buildLix = common;
-+
-   lix_2_90 = (
-     common {
-       version = "2.90.0";
-diff --git a/pkgs/tools/package-management/lix/doc/default.nix b/pkgs/tools/package-management/lix/doc/default.nix
-index a3c1d7d9ccc5..b19f3bd2a170 100644
---- a/pkgs/tools/package-management/lix/doc/default.nix
-+++ b/pkgs/tools/package-management/lix/doc/default.nix
-@@ -2,11 +2,12 @@
-   src,
-   rustPlatform,
-   version,
--  cargoHash,
-+  cargoHash ? null,
-+  cargoLock ? null
- }:
+-lib.makeExtensible (self: ({
++lib.makeExtensible (self: {
+   buildLix = common;
  
- rustPlatform.buildRustPackage {
-   pname = "lix-doc";
--  sourceRoot = "${src.name}/lix-doc";
--  inherit version src cargoHash;
-+  sourceRoot = "${src.name or src}/lix-doc";
-+  inherit version src cargoHash cargoLock;
- }
+   lix_2_90 = (
+@@ -57,6 +61,31 @@ lib.makeExtensible (self: ({
+     }
+   );
+ 
+-  latest = self.lix_2_90;
+-  stable = self.lix_2_90;
+-}))
++  lix_2_91 = (
++    common {
++      version = "2.91.0";
++      hash = "sha256-Rosl9iA9MybF5Bud4BTAQ9adbY81aGmPfV8dDBGl34s=";
++      docCargoHash = "sha256-KOn1fXF7k7c/0e5ZCNZwt3YZmjL1oi5A2mhwxQWKaUo=";
++
++      patches = [
++        # Fix meson to not use target_machine, fixing cross. This commit is in release-2.91: remove when updating to 2.91.1 (if any).
++        # https://gerrit.lix.systems/c/lix/+/1781
++        # https://git.lix.systems/lix-project/lix/commit/ca2b514e20de12b75088b06b8e0e316482516401
++        (fetchpatch {
++          url = "https://git.lix.systems/lix-project/lix/commit/ca2b514e20de12b75088b06b8e0e316482516401.patch";
++          hash = "sha256-TZauU4RIsn07xv9vZ33amrDvCLMbrtcHs1ozOTLgu98=";
++        })
++        # Fix musl builds. This commit is in release-2.91: remove when updating to 2.91.1 (if any).
++        # https://gerrit.lix.systems/c/lix/+/1823
++        # https://git.lix.systems/lix-project/lix/commit/ed51a172c69996fc6f3b7dfaa86015bff50c8ba8
++        (fetchpatch {
++          url = "https://git.lix.systems/lix-project/lix/commit/ed51a172c69996fc6f3b7dfaa86015bff50c8ba8.patch";
++          hash = "sha256-X59N+tOQ2GN17p9sXvo9OiuEexzB23ieuOvtq2sre5c=";
++        })
++      ];
++    }
++  );
++
++  latest = self.lix_2_91;
++  stable = self.lix_2_91;
++})

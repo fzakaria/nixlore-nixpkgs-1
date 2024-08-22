@@ -1,24 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixStatic: use git and man in installCheckInputs
-Date: Thu, 22 Aug 2024 04:52:36 +0000
-Message-ID: <336265.rc1726336750@nixpkgs.nixlore.dev>
-In-Reply-To: <336265.rc1724669145@nixpkgs.nixlore.dev>
-References: <336265@nixpkgs.nixlore.dev> <336265.rc1724669145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pict-rs_0_3: drop
+Date: Thu, 22 Aug 2024 06:00:46 +0000
+Message-ID: <336077.c2303848105@nixpkgs.nixlore.dev>
+In-Reply-To: <336077@nixpkgs.nixlore.dev>
+References: <336077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336265#discussion_r1726336750
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336077#issuecomment-2303848105
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-> @@ -246,6 +250,11 @@ self = stdenv.mkDerivation {
->    # See https://github.com/NixOS/nix/issues/5687
->    + lib.optionalString (atLeast25 && stdenv.isDarwin) ''
->      echo "exit 99" > tests/gc-non-blocking.sh
-> +  '' + ''
-> +    # For some reason when building nixStatic (some form of cross-compilation),
-> +    # PATH doesn't get extended correctly by installCheckInputs
-
-The comment does not relate to the following line any more.
+I think 0.4 also use PICTRS__SERVER__ADDRESS. At least it doesn’t crash with ``systemd.services.pict-rs.environment.PICTRS__SERVER__ADDR = pkgs.lib.mkForce null;``. It has migrated well (and is properly the image as expected). I have to go to work now, so won’t check more than that. I’ve now returned to 0.5.0, and it’s own migration seems to go well.

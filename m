@@ -1,55 +1,38 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] poptop: init at 0.1.8
-Date: Thu, 22 Aug 2024 10:51:27 +0000
-Message-ID: <336519.patch.4405a20ab07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] ginkgo: 2.20.0 -> 2.20.1
+Date: Thu, 22 Aug 2024 10:51:28 +0000
+Message-ID: <336519.patch.f2d1801cc4e9@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/4405a20ab07d0aea6caac5324c8344902b654d9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/f2d1801cc4e967b192f8481848557c7ba129200e
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/poptop/package.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/po/poptop/package.nix
+ pkgs/development/tools/ginkgo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/poptop/package.nix b/pkgs/by-name/po/poptop/package.nix
-new file mode 100644
-index 000000000000..8796c2b16272
---- /dev/null
-+++ b/pkgs/by-name/po/poptop/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+let
-+  pname = "poptop";
-+  version = "0.1.8";
-+in
-+buildGoModule {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "bakks";
-+    repo = "poptop";
-+    rev = "v${version}";
-+    hash = "sha256-CwJpkGNTDmtXfJx6GGz2XRU0fMeKl7I3fXm4BJ9MAQ4=";
-+  };
-+
-+  vendorHash = "sha256-Ccvr+J+GDKnhlrlv0/kTaQYD986As7yb/h6Vyiuqjoc=";
-+
-+  meta = {
-+    description = "Modern top command that charts system metrics like CPU load, network IO, etc in the terminal";
-+    changelog = "https://github.com/bakks/poptop/releases/tag/v${version}";
-+    homepage = "https://github.com/bakks/poptop";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
-+    mainProgram = "poptop";
-+  };
-+}
+diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+index 2cd8c9a0fc10..42916115601d 100644
+--- a/pkgs/development/tools/ginkgo/default.nix
++++ b/pkgs/development/tools/ginkgo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "ginkgo";
+-  version = "2.20.0";
++  version = "2.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "onsi";
+     repo = "ginkgo";
+     rev = "v${version}";
+-    sha256 = "sha256-18j9eBqFz2D3eK1uQPQgAUilJZmFbyS+0DqOjno9LTE=";
++    sha256 = "sha256-RbxqFzWJcfoRMHqQUq3it4+eqn98nUirC6a1f2EOpmk=";
+   };
+   vendorHash = "sha256-RfIkiASUEK1TBSBx/rx9UWVE8NuZssYmoTKggkj/kQE=";
+ 

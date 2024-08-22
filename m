@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_24: 2.24.2 -> 2.24.3
-Date: Thu, 22 Aug 2024 11:39:11 +0000
-Message-ID: <336076.c2304454872@nixpkgs.nixlore.dev>
-In-Reply-To: <336076@nixpkgs.nixlore.dev>
-References: <336076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-unstable: 2024-07-24 -> 2024-08-17
+Date: Thu, 22 Aug 2024 11:43:00 +0000
+Message-ID: <336102.merged.1724326980@nixpkgs.nixlore.dev>
+In-Reply-To: <336102@nixpkgs.nixlore.dev>
+References: <336102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336076#issuecomment-2304454872
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336102
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-336076-to-release-24.05 origin/release-24.05
-cd .worktree/backport-336076-to-release-24.05
-git switch --create backport-336076-to-release-24.05
-git cherry-pick -x 0669be90824575c6dde136f52032538b6ae19a69
-```
+Merged into master as 6d31119ef5cb5c7beda32bf48b83a609c609697e.

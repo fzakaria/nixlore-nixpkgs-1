@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikola Knezevic" <nikola.knezevic@imc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] sewer: 0.8.1 -> 0.8.4
-Date: Thu, 22 Aug 2024 10:51:47 +0000
-Message-ID: <336519.patch.c6c30fc42424@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] uv: 0.3.0 -> 0.3.1
+Date: Thu, 22 Aug 2024 10:51:48 +0000
+Message-ID: <336519.patch.f0e4740eed69@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/c6c30fc424246374287c59de6feb3af987e4b6e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/f0e4740eed69c7c12be4001f749ea2ed6f3c062d
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/uv/blob/refs/tags/0.3.1/CHANGELOG.md
 ---
- pkgs/tools/admin/sewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/uv/uv/Cargo.lock  | 4 ++--
+ pkgs/by-name/uv/uv/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/admin/sewer/default.nix b/pkgs/tools/admin/sewer/default.nix
-index ad1bf81ed9ce..a2d8eb2cb1b5 100644
---- a/pkgs/tools/admin/sewer/default.nix
-+++ b/pkgs/tools/admin/sewer/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
+index 8f6662462218..1a51a8e083bb 100644
+--- a/pkgs/by-name/uv/uv/Cargo.lock
++++ b/pkgs/by-name/uv/uv/Cargo.lock
+@@ -4498,7 +4498,7 @@ checksum = "81dfa00651efa65069b0b6b651f4aaa31ba9e3c3ce0137aaad053604ee7e0314"
+ 
+ [[package]]
+ name = "uv"
+-version = "0.3.0"
++version = "0.3.1"
+ dependencies = [
+  "anstream",
+  "anyhow",
+@@ -5248,7 +5248,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "uv-version"
+-version = "0.3.0"
++version = "0.3.1"
+ 
+ [[package]]
+ name = "uv-virtualenv"
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 62b1b590a4ae..160583c2b8ed 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -16,14 +16,14 @@
  
  python3Packages.buildPythonApplication rec {
-   pname = "sewer";
--  version = "0.8.1";
-+  version = "0.8.4";
+   pname = "uv";
+-  version = "0.3.0";
++  version = "0.3.1";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0s8f0w6nv8dcs5yw7rn49981b3c9mnnx4f6wzqw4zha0rpp60z22";
-+    sha256 = "sha256-a4VdbZY8pYxrXIaUHJpnLuTB928tJn4UCdnt+m8UBug=";
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5tX7PvON/n2ntwunoKU/U9zUIVxU+SPVWXelfHapqDA=";
++    hash = "sha256-mBkPoYbixrY+2dHLfkF0xJow5UIl/MNkC0dNc4ZNnlU=";
    };
  
-   propagatedBuildInputs = with python3Packages; [ pyopenssl requests tldextract ];
+   cargoDeps = rustPlatform.importCargoLock {

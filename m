@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool: unstable-2023-11-14 -> 0.1.0-unstable-2024-06-14
-Date: Wed, 21 Aug 2024 23:28:39 +0000
-Message-ID: <321943.merged.1724282919@nixpkgs.nixlore.dev>
-In-Reply-To: <321943@nixpkgs.nixlore.dev>
-References: <321943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convmv: add Darwin support, reformat & migrate to pkgs/by-name
+Date: Thu, 22 Aug 2024 02:01:47 +0000
+Message-ID: <321858.c2303534565@nixpkgs.nixlore.dev>
+In-Reply-To: <321858@nixpkgs.nixlore.dev>
+References: <321858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321943
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858#issuecomment-2303534565
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50703e0c7b195be575d965476680ffeb4946c4f1.
+@ofborg build convmv

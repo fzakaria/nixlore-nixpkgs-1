@@ -1,53 +1,58 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.pgvector: 0.2.4 -> 0.3.2; postgresql16Packages.pgvector: 0.6.2 -> 0.7.4
-Date: Thu, 22 Aug 2024 03:03:49 +0000
-Message-ID: <336456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pgvector: 0.2.4 -> 0.3.2
+Date: Thu, 22 Aug 2024 03:03:50 +0000
+Message-ID: <336456.patch.cd03867cd0f3@nixpkgs.nixlore.dev>
+In-Reply-To: <336456@nixpkgs.nixlore.dev>
+References: <336456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456/commits/cd03867cd0f339ccbbbf498961555dec59043ba2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/pgvector/pgvector-python/compare/refs/tags/v0.2.4...v0.3.2
+
 Changelog: https://github.com/pgvector/pgvector-python/blob/refs/tags/v0.3.2/CHANGELOG.md
-
-Diff: https://github.com/pgvector/pgvector/compare/v0.6.2...v0.7.4
-Changelog: https://github.com/pgvector/pgvector/raw/v0.7.4/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pgvector/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336456
-base-commit: e4c71bf47704d9f452cb03f658205621c97d5857
+diff --git a/pkgs/development/python-modules/pgvector/default.nix b/pkgs/development/python-modules/pgvector/default.nix
+index 208165e65fbc..ae91221eca80 100644
+--- a/pkgs/development/python-modules/pgvector/default.nix
++++ b/pkgs/development/python-modules/pgvector/default.nix
+@@ -13,13 +13,14 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
++  scipy,
+   sqlalchemy,
+   sqlmodel,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pgvector";
+-  version = "0.2.4";
++  version = "0.3.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -28,7 +29,7 @@ buildPythonPackage rec {
+     owner = "pgvector";
+     repo = "pgvector-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XKoaEwLW59pV4Dwis7p2L65XoO2zUEa1kXxz6Lgs2d8=";
++    hash = "sha256-8F2tNUtRgeIK/1utkbL+xF/bTlJxvhn+RxerpGMUP/k=";
+   };
+ 
+   propagatedBuildInputs = [ numpy ];
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
+     psycopg2
+     pytest-asyncio
+     pytestCheckHook
++    scipy
+     sqlalchemy
+     sqlmodel
+   ];

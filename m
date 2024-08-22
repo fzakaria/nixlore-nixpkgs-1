@@ -1,27 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
-Date: Thu, 22 Aug 2024 12:07:56 +0000
-Message-ID: <336414.rc1726932466@nixpkgs.nixlore.dev>
-In-Reply-To: <336414.rc1726619831@nixpkgs.nixlore.dev>
-References: <336414@nixpkgs.nixlore.dev> <336414.rc1726619831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.9.23 -> 1.9.24
+Date: Thu, 22 Aug 2024 12:11:10 +0000
+Message-ID: <336524.c2304514952@nixpkgs.nixlore.dev>
+In-Reply-To: <336524@nixpkgs.nixlore.dev>
+References: <336524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#discussion_r1726932466
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336524#issuecomment-2304514952
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -394,4 +394,64 @@ rec {
-> [...]
-> +    `f0`
-> +    : The function or non-function to convert to an extending function.
-> +
-> +    # Type
-> +
-> +    ```
-> +    toExtension ::: (a | a -> a | a -> a -> a) -> a -> a -> a
-> +    a = AttrSet & !Function
+Result of `nixpkgs-review pr 336524` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I now realize that `data` might be too suggestive. An attribute set _containing_ a function would be fine.
+  23 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.discover
+- libsForQt5.kinfocenter
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators

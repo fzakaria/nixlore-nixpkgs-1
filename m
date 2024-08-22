@@ -1,225 +1,215 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] lomiri.lomiri-gallery-app: init at 3.0.2
-Date: Thu, 22 Aug 2024 10:52:15 +0000
-Message-ID: <336519.patch.91421cae4c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] tests/lomiri-gallery-app: init
+Date: Thu, 22 Aug 2024 10:52:16 +0000
+Message-ID: <336519.patch.5cb1779a8451@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/91421cae4c0fa755c8a61fd25e0a4dad73e77eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/5cb1779a845161a6455edaf4f6e87160084e1532
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri-gallery-app/default.nix            | 187 ++++++++++++++++++
- pkgs/desktops/lomiri/default.nix              |   1 +
- 2 files changed, 188 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/lomiri-gallery-app.nix            | 156 ++++++++++++++++++
+ .../lomiri-gallery-app/default.nix            |   2 +
+ 3 files changed, 159 insertions(+)
+ create mode 100644 nixos/tests/lomiri-gallery-app.nix
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dfedc0ef552f..8a1512d7a266 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -546,6 +546,7 @@ in {
+   lomiri-camera-app = runTest ./lomiri-camera-app.nix;
+   lomiri-clock-app = runTest ./lomiri-clock-app.nix;
+   lomiri-filemanager-app = runTest ./lomiri-filemanager-app.nix;
++  lomiri-gallery-app = runTest ./lomiri-gallery-app.nix;
+   lomiri-system-settings = handleTest ./lomiri-system-settings.nix {};
+   lorri = handleTest ./lorri/default.nix {};
+   ly = handleTest ./ly.nix {};
+diff --git a/nixos/tests/lomiri-gallery-app.nix b/nixos/tests/lomiri-gallery-app.nix
 new file mode 100644
-index 000000000000..cdff3e2c60e7
+index 000000000000..d8cf7466656a
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-@@ -0,0 +1,187 @@
++++ b/nixos/tests/lomiri-gallery-app.nix
+@@ -0,0 +1,156 @@
++{ lib, ... }:
 +{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  fetchpatch,
-+  gitUpdater,
-+  cmake,
-+  content-hub,
-+  exiv2,
-+  imagemagick,
-+  libglvnd,
-+  libmediainfo,
-+  lomiri-thumbnailer,
-+  lomiri-ui-extras,
-+  lomiri-ui-toolkit,
-+  pkg-config,
-+  qqc2-suru-style,
-+  qtbase,
-+  qtdeclarative,
-+  qtmultimedia,
-+  qtsvg,
-+  wrapQtAppsHook,
-+}:
++  name = "lomiri-gallery-app-standalone";
++  meta.maintainers = lib.teams.lomiri.members;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lomiri-gallery-app";
-+  version = "3.0.2";
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      imports = [ ./common/x11.nix ];
 +
-+  src = fetchFromGitLab {
-+    owner = "ubports";
-+    repo = "development/apps/lomiri-gallery-app";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-nX9dTL4W0WxrwvszGd4AUIx4yUrghMM7ZMtGZLhZE/8=";
-+  };
++      services.xserver.enable = true;
 +
-+  patches = [
-+    # Remove when version > 3.0.2
-+    (fetchpatch {
-+      name = "0001-lomiri-gallery-app-Newer-Evix2-compat.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/afa019b5e9071fbafaa9afb3b4effdae6e0774c5.patch";
-+      hash = "sha256-gBc++6EQ7t3VcBZTknkIpC0bJ/P15oI+G0YoQWtjnSY=";
-+    })
++      environment = {
++        systemPackages =
++          with pkgs;
++          [
++            ffmpeg # make a video from the image
++            (imagemagick.override { ghostscriptSupport = true; }) # example image creation
++            mpv # URI dispatching for video support
++            xdotool # mouse movement
++          ]
++          ++ (with pkgs.lomiri; [
++            suru-icon-theme
++            lomiri-gallery-app
++            lomiri-thumbnailer # finds new images & generates thumbnails
++          ]);
++        variables = {
++          UITK_ICON_THEME = "suru";
++        };
++      };
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/147 merged & in release
-+    (fetchpatch {
-+      name = "0002-lomiri-gallery-app-Stop-using-qt5_use_modules.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/0149c8d422c3e0889d7d523789dc65776a52c4f9.patch";
-+      hash = "sha256-jS81F7KNbAn5J8sDDXzhXARNYAu6dEKcbNHpHp/3MaI=";
-+    })
++      i18n.supportedLocales = [ "all" ];
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/148 merged & in release
-+    (fetchpatch {
-+      name = "0003-lomiri-gallery-app-Fix-GNUInstallDirs.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/805121b362a9b486094e570053884b9ffa92b152.patch";
-+      hash = "sha256-fyAqKjZ0g7Sw7fWP1IW4SpZ+g0xi/pH6RJie1K3doP0=";
-+    })
++      fonts = {
++        packages = with pkgs; [
++          # Intended font & helps with OCR
++          ubuntu-classic
++        ];
++      };
++    };
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/149 merged & in release
-+    (fetchpatch {
-+      name = "0004-lomiri-gallery-app-Fix-icons.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/906966536363e80fe9906dee935d991955e8f842.patch";
-+      hash = "sha256-LJ+ILhokceXFUvP/G1BEBE/J1/XUAmNBxu551x0Q6nk=";
-+    })
++  enableOCR = true;
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/150 merged & in release
-+    (fetchpatch {
-+      name = "0005-lomiri-gallery-app-Add-ENABLE_WERROR.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/fe32a3453b88cc3563e53ab124f669ce307e9688.patch";
-+      hash = "sha256-nFCtY3857D5e66rIME+lj6x4exEfx9D2XGEgyWhemgI=";
-+    })
-+
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/151 merged & in release
-+    (fetchpatch {
-+      name = "0006-lomiri-gallery-app-BUILD_TESTING.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/51f3d5e643db5576b051da63c58ba3492c851e44.patch";
-+      hash = "sha256-5aGx2xfCDgq/khgkzGsvUOmTIYALjyfn6W7IR5dldr8=";
-+    })
-+    (fetchpatch {
-+      name = "0007-lomiri-gallery-app-Top-level-Qt5Test.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/c308c689c2841d71554ff6397a110d1a12016b70.patch";
-+      hash = "sha256-fXVOKjnj4EPeby9iEp3mZRqx9MLqdF8SUVEouCkyDRc=";
-+    })
-+
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/152 merged & in release
-+    (fetchpatch {
-+      name = "0008-lomiri-gallery-app-bindtextdomain.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/90a79972741ee0c5dc734dba6c42afeb3ee6a699.patch";
-+      hash = "sha256-YAmH0he5/rZYKWFyPzUFAKJuHhUTxB3q8zbLL7Spz/c=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # 0003-lomiri-gallery-app-Fix-icons.patch cannot be fully applied via patches due to binary diffs
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/149 merged & in release
-+    for size in 64x64 128x128 256x256; do
-+      rm desktop/icons/hicolor/"$size"/apps/gallery-app.png
-+      magick desktop/lomiri-gallery-app.svg -resize "$size" desktop/icons/hicolor/"$size"/apps/lomiri-gallery-app.png
-+    done
-+
-+    # Make splash path in desktop file relative
-+    substituteInPlace desktop/lomiri-gallery-app.desktop.in.in \
-+      --replace-fail 'X-Lomiri-Splash-Image=@SPLASH@' 'X-Lomiri-Splash-Image=lomiri-app-launch/splash/lomiri-gallery-app.svg'
-+
-+    # Tried to open videos via 'gio open video://', don't know how this is supposed to be set up yet
-+    # Just leave it as file:// schema, which resolves fine
-+    substituteInPlace rc/qml/MediaViewer/SingleMediaViewer.qml \
-+      --replace-fail '"file://", "video://"' '"file://", "file://"'
-+
-+    # This makes it harder to see what went wrong in the tests
-+    substituteInPlace tests/unittests/mediaobjectfactory/CMakeLists.txt \
-+      --replace-fail ' -xunitxml -o test_mediaobjectfactory.xml' ""
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    imagemagick
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    exiv2
-+    libglvnd
-+    libmediainfo
-+    qtbase
-+    qtdeclarative
-+    qtsvg
-+
-+    # QML
-+    content-hub
-+    lomiri-thumbnailer
-+    lomiri-ui-extras
-+    lomiri-ui-toolkit
-+    qqc2-suru-style
-+    qtmultimedia
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "CLICK_MODE" false)
-+    (lib.cmakeBool "INSTALL_TESTS" false)
-+    (lib.cmakeFeature "OpenGL_GL_PREFERENCE" "GLVND")
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  preCheck =
++  testScript =
 +    let
-+      listToQtVar = suffix: lib.makeSearchPathOutput "bin" suffix;
++      imageLabel = "Image";
 +    in
 +    ''
-+      export QT_PLUGIN_PATH=${
-+        listToQtVar qtbase.qtPluginPrefix [
-+          qtbase
-+          qtsvg
-+        ]
-+      }
-+      export XDG_RUNTIME_DIR=$TMP
++      machine.wait_for_x()
++
++      with subtest("lomiri gallery launches"):
++          machine.succeed("lomiri-gallery-app >&2 &")
++          machine.sleep(2)
++          machine.wait_for_text(r"(Albums|Events|Photos)")
++          machine.screenshot("lomiri-gallery_open")
++
++      machine.succeed("pkill -f lomiri-gallery-app")
++
++      machine.succeed("mkdir /root/Pictures /root/Videos")
++      # Setup example data, OCR-friendly:
++      # - White square, black text
++      # - uppercase extension
++      machine.succeed("magick -size 500x500 -background white -fill black canvas:white -pointsize 70 -annotate +100+300 '${imageLabel}' /root/Pictures/output.PNG")
++
++      # Different image formats
++      machine.succeed("magick /root/Pictures/output.PNG /root/Pictures/output.JPG")
++      machine.succeed("magick /root/Pictures/output.PNG /root/Pictures/output.BMP")
++      machine.succeed("magick /root/Pictures/output.PNG /root/Pictures/output.GIF")
++
++      # Video for dispatching
++      machine.succeed("ffmpeg -loop 1 -r 1 -i /root/Pictures/output.PNG -t 100 -pix_fmt yuv420p /root/Videos/output.MP4")
++
++      with subtest("lomiri gallery handles files"):
++          machine.succeed("lomiri-gallery-app >&2 &")
++          machine.sleep(2)
++          machine.wait_for_text(r"(Albums|Events|Photos|${imageLabel})")
++
++          machine.succeed("xdotool mousemove 30 40 click 1") # burger menu for categories
++          machine.sleep(2)
++          machine.succeed("xdotool mousemove 30 180 click 1") # photos
++          machine.sleep(2)
++          machine.wait_for_text("${imageLabel}") # should see thumbnail of at least one of them
++          machine.screenshot("lomiri-gallery_photos")
++
++          machine.succeed("xdotool mousemove 80 140 click 1") # select newest one
++          machine.sleep(2)
++          machine.succeed("xdotool mousemove 80 140 click 1") # enable top-bar
++          machine.sleep(2)
++
++          with subtest("lomiri gallery handles mp4"):
++              machine.succeed("xdotool mousemove 870 50 click 1") # open media information
++              machine.sleep(2)
++              machine.wait_for_text("MP4") # make sure we're looking at the right file
++              machine.screenshot("lomiri-gallery_mp4_info")
++              machine.send_key("esc")
++
++              machine.wait_for_text("${imageLabel}") # make sure thumbnail rendering worked
++
++              machine.succeed("xdotool mousemove 450 350 click 1") # dispatch to system's video handler
++              machine.wait_until_succeeds("pgrep -u root -f mpv") # wait for video to start
++              machine.sleep(10)
++              machine.succeed("pgrep -u root -f mpv") # should still be playing
++              machine.screenshot("lomiri-gallery_mp4_dispatch")
++
++              machine.send_key("q")
++              machine.wait_until_fails("pgrep mpv") # wait for video to stop
++
++              machine.send_key("right")
++
++          with subtest("lomiri gallery handles gif"):
++              machine.succeed("xdotool mousemove 870 50 click 1") # open media information
++              machine.sleep(2)
++              machine.wait_for_text("GIF") # make sure we're looking at the right file
++              machine.screenshot("lomiri-gallery_gif_info")
++              machine.send_key("esc")
++
++              machine.wait_for_text("${imageLabel}") # make sure media shows fine
++              machine.send_key("right")
++
++          with subtest("lomiri gallery handles bmp"):
++              machine.succeed("xdotool mousemove 840 50 click 1") # open media information (extra icon, different location)
++              machine.sleep(2)
++              machine.wait_for_text("BMP") # make sure we're looking at the right file
++              machine.screenshot("lomiri-gallery_bmp_info")
++              machine.send_key("esc")
++
++              machine.wait_for_text("${imageLabel}") # make sure media shows fine
++              machine.send_key("right")
++
++          with subtest("lomiri gallery handles jpg"):
++              machine.succeed("xdotool mousemove 840 50 click 1") # open media information (extra icon, different location)
++              machine.sleep(2)
++              machine.wait_for_text("JPG") # make sure we're looking at the right file
++              machine.screenshot("lomiri-gallery_jpg_info")
++              machine.send_key("esc")
++
++              machine.wait_for_text("${imageLabel}") # make sure media shows fine
++              machine.send_key("right")
++
++          with subtest("lomiri gallery handles png"):
++              machine.succeed("xdotool mousemove 840 50 click 1") # open media information (extra icon, different location)
++              machine.sleep(2)
++              machine.wait_for_text("PNG") # make sure we're looking at the right file
++              machine.screenshot("lomiri-gallery_png_info")
++              machine.send_key("esc")
++
++              machine.wait_for_text("${imageLabel}") # make sure media shows fine
++
++      machine.succeed("pkill -f lomiri-gallery-app")
++
++      with subtest("lomiri gallery localisation works"):
++          machine.succeed("env LANG=de_DE.UTF-8 lomiri-gallery-app >&2 &")
++          machine.wait_for_text(r"(Alben|Ereignisse|Fotos)")
++          machine.screenshot("lomiri-gallery_localised")
 +    '';
-+
-+  postInstall = ''
-+    # Link splash to splash dir
-+    mkdir -p $out/share/lomiri-app-launch/splash
-+    ln -s $out/share/{lomiri-gallery-app/lomiri-gallery-app-splash.svg,lomiri-app-launch/splash/lomiri-gallery-app.svg}
-+
-+    # Old name
-+    mv $out/share/content-hub/peers/{,lomiri-}gallery-app
-+  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-+  meta = {
-+    description = "Photo gallery application for Ubuntu Touch devices";
-+    homepage = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app";
-+    changelog = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/v${finalAttrs.version}/ChangeLog";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      cc-by-sa-30
-+    ];
-+    maintainers = lib.teams.lomiri.members;
-+    mainProgram = "lomiri-gallery-app";
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index ab8adb6d97f8..f905c77dfb53 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -18,6 +18,7 @@ let
-       lomiri-camera-app = callPackage ./applications/lomiri-camera-app { };
-       lomiri-clock-app = callPackage ./applications/lomiri-clock-app { };
-       lomiri-filemanager-app = callPackage ./applications/lomiri-filemanager-app { };
-+      lomiri-gallery-app = callPackage ./applications/lomiri-gallery-app { };
-       lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };
-       lomiri-system-settings = callPackage ./applications/lomiri-system-settings/wrapper.nix { };
-       lomiri-terminal-app = callPackage ./applications/lomiri-terminal-app { };
++}
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+index cdff3e2c60e7..deed853358b4 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitLab,
+   fetchpatch,
+   gitUpdater,
++  nixosTests,
+   cmake,
+   content-hub,
+   exiv2,
+@@ -169,6 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
++    tests.vm = nixosTests.lomiri-gallery-app;
+     updateScript = gitUpdater { rev-prefix = "v"; };
+   };
+ 

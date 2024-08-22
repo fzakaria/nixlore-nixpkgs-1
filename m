@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-dbus-proxy: 0.1.5 -> 0.1.6
-Date: Thu, 22 Aug 2024 18:08:54 +0000
-Message-ID: <336588.patch.fff80aa74081@nixpkgs.nixlore.dev>
-In-Reply-To: <336588@nixpkgs.nixlore.dev>
-References: <336588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add `testFilters` arg
+Date: Thu, 22 Aug 2024 18:26:48 +0000
+Message-ID: <336571.c2305385300@nixpkgs.nixlore.dev>
+In-Reply-To: <336571@nixpkgs.nixlore.dev>
+References: <336571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336588/commits/fff80aa7408132ae377b091c86e2e662d0230b56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336571#issuecomment-2305385300
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xdg-dbus-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Scanning through the docs: [...]
 
-diff --git a/pkgs/development/libraries/xdg-dbus-proxy/default.nix b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-index 845a8fcfdc49..ef5a3abd9730 100644
---- a/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-+++ b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-dbus-proxy";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchurl {
-     url = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/${finalAttrs.version}/xdg-dbus-proxy-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Bh3Pr4oGUOX9nVQy3+iL2nSeoNB53BNjBL/s+84GYfs=";
-+    hash = "sha256-Exv1n858fufsvF2RBtZ1D09Ze/5gmWZXMkD35JUpc6E=";
-   };
- 
-   nativeBuildInputs = [
+I mean, if we're the first ones to do it then I guess we can make our own pattern then, I was afraid that we were diverging from a given usual and familiar pattern.
+
+> > I do think it would be good to document the implicit combination of expressions with &.
+> 
+> Agreed, I'll update the inline docs and I'll also update the ref manual, which I originally neglected.
+
+Given all that has been said I'm okay with going ahead if the inline docs get updated.

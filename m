@@ -1,40 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2024.7.3 -> 2024.8.0
-Date: Thu, 22 Aug 2024 14:34:52 +0000
-Message-ID: <336551.patch.1d43162c4b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <336551@nixpkgs.nixlore.dev>
-References: <336551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oschmod: run tests and check import
+Date: Thu, 22 Aug 2024 14:36:38 +0000
+Message-ID: <336549.c2304837611@nixpkgs.nixlore.dev>
+In-Reply-To: <336549@nixpkgs.nixlore.dev>
+References: <336549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336551/commits/1d43162c4b7f7816814cab5de9b1a70c5a1aaee1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336549#issuecomment-2304837611
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2024.8.0
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 336549` at abe192b6 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index b95f6d6d9b3c..08dc73433d3d 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -21,14 +21,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2024.7.3";
-+  version = "2024.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-D81VmT2E84Q4sOzZy/98mbx69vAskpwYlwqtXNjkBvs=";
-+    hash = "sha256-OI4WjuHSnOIKDIM/8LC1E8TwJRgrhGMjmyzyTFgrIM0=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
+  3 packages built successfully:
+
+- azure-cli-extensions.ssh
+- python311Packages.oschmod
+- python312Packages.oschmod

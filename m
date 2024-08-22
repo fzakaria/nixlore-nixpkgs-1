@@ -1,52 +1,51 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] kanidm: 1.3.2 -> 1.3.3
-Date: Thu, 22 Aug 2024 12:16:14 +0000
-Message-ID: <336528.patch.f10dac3c89a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/tests/kanidm: bind certs path to fix ofborg tests
+Date: Thu, 22 Aug 2024 12:16:15 +0000
+Message-ID: <336528.patch.00abdbc62033@nixpkgs.nixlore.dev>
 In-Reply-To: <336528@nixpkgs.nixlore.dev>
 References: <336528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336528/commits/f10dac3c89a311343f41b42c917e562e382e68fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336528/commits/00abdbc62033e9717a69f453e18ece8ee8b83d3a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e78f80bc6bd9123a25d4eb2da33a816425d49712)
----
- pkgs/by-name/ka/kanidm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+provision # [    8.223448] (kanidmd)[819]: kanidm.service: Failed to set up mount namespacing: /ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/ofborg-evaluator-1/nixos/tests/common/acme/server:
+No such file or directory
 
-diff --git a/pkgs/by-name/ka/kanidm/package.nix b/pkgs/by-name/ka/kanidm/package.nix
-index 55130c470834..1f845756304f 100644
---- a/pkgs/by-name/ka/kanidm/package.nix
-+++ b/pkgs/by-name/ka/kanidm/package.nix
-@@ -20,16 +20,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "kanidm";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YFmWZlDcsSk+7EGkoK0SkAhNsrIQa55IRIVqisX3zqE=";
-+    hash = "sha256-W5G7osV4du6w/BfyY9YrDzorcLNizRsoz70RMfO2AbY=";
-   };
- 
--  cargoHash = "sha256-8ZENe576gqm+FkQPCgz6mScqdacHilARFWmfe+kDL2A=";
-+  cargoHash = "sha256-gJrzOK6vPPBgsQFkKrbMql00XSfKGjgpZhYJLTURxoI=";
- 
-   KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
- 
-@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage rec {
-       inherit (nixosTests) kanidm;
+(cherry picked from commit b93f6e4acd3a1e3fdc66ebf27c4d47a2e7fa99b6)
+---
+ nixos/tests/kanidm.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
+index 8ed9af63f1d4..58b834cb7a1f 100644
+--- a/nixos/tests/kanidm.nix
++++ b/nixos/tests/kanidm.nix
+@@ -6,6 +6,13 @@ import ./make-test-python.nix ({ pkgs, ... }:
+     testCredentials = {
+       password = "Password1_cZPEwpCWvrReripJmAZdmVIZd8HHoHcl";
      };
++
++    # copy certs to store to work around mount namespacing
++    certsPath = pkgs.runCommandNoCC "snakeoil-certs" { } ''
++      mkdir $out
++      cp ${certs."${serverDomain}".cert} $out/snakeoil.crt
++      cp ${certs."${serverDomain}".key} $out/snakeoil.key
++    '';
+   in
+   {
+     name = "kanidm";
+@@ -19,8 +26,8 @@ import ./make-test-python.nix ({ pkgs, ... }:
+           domain = serverDomain;
+           bindaddress = "[::]:443";
+           ldapbindaddress = "[::1]:636";
+-          tls_chain = certs."${serverDomain}".cert;
+-          tls_key = certs."${serverDomain}".key;
++          tls_chain = "${certsPath}/snakeoil.crt";
++          tls_key = "${certsPath}/snakeoil.key";
+         };
+       };
  
--    updateScript = nix-update-script { 
-+    updateScript = nix-update-script {
-       # avoid spurious releases and tags such as "debs"
-       extraArgs = [
-         "-vr"

@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VanDoge" <VanDoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2024-08-14 -> 2024-08-21
-Date: Thu, 22 Aug 2024 06:22:07 +0000
-Message-ID: <336478.patch.f34805513329@nixpkgs.nixlore.dev>
-In-Reply-To: <336478@nixpkgs.nixlore.dev>
-References: <336478@nixpkgs.nixlore.dev>
+Subject: Package request: jEveAssets
+Date: Thu, 22 Aug 2024 06:24:39 +0000
+Message-ID: <336479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336478/commits/f34805513329be17eee761827af1ffe119d7bb79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336479
+X-GitHub-Login: VanDoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+jEveAssets is an out-of-game asset manager for Eve-Online, written in Java
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index afa3cbad9552..0094d317fa7b 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,14 +5,14 @@
- , git, nix, nixfmt-classic, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2024-08-14";
-+  version = "2024-08-21";
-   pname = "oh-my-zsh";
- 
-   src = fetchFromGitHub {
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    rev = "9ba6daa1b5d0b60c89525d679eb30fe3ed9947de";
--    sha256 = "sha256-A3RTjtzekBH/b/OuJEIN7SM/qNsC+gAgO8RJ9/Q2huc=";
-+    rev = "ebb479e5e2395d26fc368c9b9d534e935a292740";
-+    sha256 = "sha256-+uACSlon6xraKqwZhL8xFU40b0SvkEE2GAzvm/ROun0=";
-   };
- 
-   strictDeps = true;
+jEveAssets is a wealth tracking and inventory management tool that works across multiple accounts including corporate accounts.
+
+Powerful, customizable filters allow you to drill down and analyze your data in as much detail as you like. It keeps track of sales and expenditures, industry jobs, lets you know when stock needs to be replenished, and most importantly calculates your net worth.
+
+* homepage URL: https://eve.nikr.net/jeveasset
+* source URL: https://github.com/GoldenGnu/jeveassets
+* license: GPL-2.0 license
+* platforms: linux, win
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336479

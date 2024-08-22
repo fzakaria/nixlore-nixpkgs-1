@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 2.4.9 -> 2.4.10
-Date: Thu, 22 Aug 2024 16:03:01 +0000
-Message-ID: <335497.merged.1724342581@nixpkgs.nixlore.dev>
-In-Reply-To: <335497@nixpkgs.nixlore.dev>
-References: <335497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
+Date: Thu, 22 Aug 2024 16:03:39 +0000
+Message-ID: <335464.rc1727425589@nixpkgs.nixlore.dev>
+In-Reply-To: <335464.rc1726732943@nixpkgs.nixlore.dev>
+References: <335464@nixpkgs.nixlore.dev> <335464.rc1726732943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335497
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464#discussion_r1727425589
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9242a662c6b008caf5007bde8cbbfc5abf6a2f69.
+> diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +    extraArgs = [
+> +      "--version-regex"
+> +      "yosys-([0-9].*)"
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "SymbiYosys (sby) -- Front-end for Yosys-based formal verification flows";
+
+I opened this: https://github.com/NixOS/nixpkgs/pull/336519

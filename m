@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kazv: init at 0.5.0
-Date: Thu, 22 Aug 2024 11:42:58 +0000
-Message-ID: <334844.rc1726898461@nixpkgs.nixlore.dev>
-In-Reply-To: <334844.patch.3362afaee0d5@nixpkgs.nixlore.dev>
-References: <334844@nixpkgs.nixlore.dev> <334844.patch.3362afaee0d5@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 11:48:48 +0000
+Message-ID: <334844.rc1726906344@nixpkgs.nixlore.dev>
+In-Reply-To: <334844.rc1726898461@nixpkgs.nixlore.dev>
+References: <334844@nixpkgs.nixlore.dev> <334844.rc1726898461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334844#discussion_r1726898461
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334844#discussion_r1726906344
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cmakeFlags = [
 > +    # Catch2::Catch2WithMain target isn't found
 
-Maybe because we have no catch2 in the dependencies?
+Unfortunately that's the error I get _with_ catch2

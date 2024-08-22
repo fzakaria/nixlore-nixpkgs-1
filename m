@@ -1,63 +1,28 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nexusmods-app: use `testFilters` & `disabledTests` args
-Date: Thu, 22 Aug 2024 16:35:09 +0000
-Message-ID: <336571.patch.a177c637b91c@nixpkgs.nixlore.dev>
-In-Reply-To: <336571@nixpkgs.nixlore.dev>
-References: <336571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.05] zed-editor: remove package
+Date: Thu, 22 Aug 2024 16:44:04 +0000
+Message-ID: <336568.rc1727484640@nixpkgs.nixlore.dev>
+In-Reply-To: <336568.patch.213edbbcfed0@nixpkgs.nixlore.dev>
+References: <336568@nixpkgs.nixlore.dev> <336568.patch.213edbbcfed0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336571/commits/a177c637b91c7d40531327a04dfdc3e1035d293b
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336568#discussion_r1727484640
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nexusmods-app/package.nix | 32 +++++++++++------------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1408,6 +1408,7 @@ mapAliases ({
+>    ### Z ###
+>  
+>    zabbix40 = throw "'zabbix40' has been removed as it has reached end of life"; # Added 2024-01-07
+> +  zed-editor = throw "The version of 'zed-editor' previously in nixos-24.05 is outdated and should not be used (and newer versions cannot be backported as they require rust>=1.80 which is not present on this channel). Please install it from a more recent nixpkgs channel.";
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 875f17e876bb..f8d49ce1660b 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -69,25 +69,23 @@ buildDotnetModule rec {
- 
-   doCheck = true;
- 
--  dotnetTestFlags = [
--    "--environment=USER=nobody"
--    (
--      "--filter="
--      + lib.strings.concatStringsSep "&" (
--        [
--          "Category!=Disabled"
--          "FlakeyTest!=True"
--          "RequiresNetworking!=True"
--          "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_RemoteImage"
--          "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_ImageStoredFile"
--        ]
--        ++ lib.optionals (!_7zz.meta.unfree) [
--          "FullyQualifiedName!=NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
--        ]
--      )
--    )
-+  dotnetTestFlags = [ "--environment=USER=nobody" ];
-+
-+  testFilters = [
-+    "Category!=Disabled"
-+    "FlakeyTest!=True"
-+    "RequiresNetworking!=True"
-   ];
- 
-+  disabledTests =
-+    [
-+      "NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_RemoteImage"
-+      "NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_ImageStoredFile"
-+    ]
-+    ++ lib.optionals (!_7zz.meta.unfree) [
-+      "NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
-+    ];
-+
-   passthru = {
-     tests =
-       let
+"should not be used" implies that it "could be" used, if someone wants it.
+
+Explicitly mention that `zed-editor` has been removed from nixos-24.05.
+
+```suggestion
+  zed-editor = throw "'zed-editor' has been removed from nixos-24.05 since it was outdated (and newer versions cannot be backported as they require rust>=1.80 which is not present on this channel). Please install it from a more recent nixpkgs channel like nixos-unstable.";
+```

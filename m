@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: include xcursor regardless of xwayland
-Date: Thu, 22 Aug 2024 05:32:17 +0000
-Message-ID: <336392.c2303819322@nixpkgs.nixlore.dev>
-In-Reply-To: <336392@nixpkgs.nixlore.dev>
-References: <336392@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: flashprint
+Date: Thu, 22 Aug 2024 05:34:54 +0000
+Message-ID: <336318.c2303822059@nixpkgs.nixlore.dev>
+In-Reply-To: <336318@nixpkgs.nixlore.dev>
+References: <336318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336392#issuecomment-2303819322
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336318#issuecomment-2303822059
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-336392-to-release-24.05 origin/release-24.05
-cd .worktree/backport-336392-to-release-24.05
-git switch --create backport-336392-to-release-24.05
-git cherry-pick -x 0682c789430744251b53b9d635d1abc331851464
-```
+As of 86576d96a894b hence the current HEAD (at the time of commenting: 4de4818c1ffa76d57787af936e8a23648bda6be4) builds flashprint-5.8.6. I have checked it builds locally, can you confirm on your side?

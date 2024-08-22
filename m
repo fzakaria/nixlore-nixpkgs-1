@@ -1,23 +1,32 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.tensorflow-bin: Use CUDA 12, add Jetson support
-Date: Thu, 22 Aug 2024 01:17:26 +0000
-Message-ID: <334996.rc1726018614@nixpkgs.nixlore.dev>
-In-Reply-To: <334996.rc1719817104@nixpkgs.nixlore.dev>
-References: <334996@nixpkgs.nixlore.dev> <334996.rc1719817104@nixpkgs.nixlore.dev>
+Subject: Re: leo-editor does not run
+Date: Thu, 22 Aug 2024 01:24:21 +0000
+Message-ID: <334923.c2303394765@nixpkgs.nixlore.dev>
+In-Reply-To: <334923@nixpkgs.nixlore.dev>
+References: <334923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996#discussion_r1726018614
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334923#issuecomment-2303394765
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-> @@ -51,17 +53,17 @@ let
->  in
->  buildPythonPackage {
->    pname = "tensorflow" + lib.optionalString cudaSupport "-gpu";
-> -  inherit (packages) version;
-> +  version = packages."${"version" + lib.optionalString (cudaSupport && cudaPackages.cudaFlags.isJetsonBuild) "_jetson"}";
+@leonardoce Not fixed:
+```
+~ > nix-shell -p leo-editor --run leo                                                                                                   
+fetching path input 'path:/nix/store/d9gbq853jvbccrz5g3y0irbwgc57w137-source'
+Error starting Leo!
+Please verify you've installed the required dependencies:
+https://leo-editor.github.io/leo-editor/installing.html
+Please ask for help at https://groups.google.com/g/leo-editor
 
-Done
+Traceback (most recent call last):
+  File "/nix/store/2902wng4hilllppnkhl4vzq42anwsbn3-leo-editor-6.8.1/share/leo-editor/leo/core/runLeo.py", line 45, in <module>
+    from leo.core import leoApp
+  File "/nix/store/2902wng4hilllppnkhl4vzq42anwsbn3-leo-editor-6.8.1/share/leo-editor/leo/core/leoApp.py", line 21, in <module>
+    from leo.core.leoQt import QCloseEvent
+  File "/nix/store/2902wng4hilllppnkhl4vzq42anwsbn3-leo-editor-6.8.1/share/leo-editor/leo/core/leoQt.py", line 5, in <module>
+    from PyQt6 import QtCore, QtGui, QtWidgets
+ModuleNotFoundError: No module named 'PyQt6'
+```

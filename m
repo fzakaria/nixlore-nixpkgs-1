@@ -1,54 +1,52 @@
-From: "ptdewey" <patrickdewey2002@gmail.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.darkearth-nvim: init at 2024-07-19
-Date: Thu, 22 Aug 2024 20:08:13 +0000
-Message-ID: <336614.patch.332a95405fba@nixpkgs.nixlore.dev>
-In-Reply-To: <336614@nixpkgs.nixlore.dev>
-References: <336614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] exercism: 3.4.1 -> 3.5.0
+Date: Thu, 22 Aug 2024 20:13:44 +0000
+Message-ID: <336615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336614/commits/332a95405fbab25f30cf3998c38e0cca5d399758
-X-GitHub-Login: ptdewey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336615
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+- **exercism: move to by-name**
+- **exercism: 3.4.1 -> 3.5.0**
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index cb29cd4ba663..4a25e521dbfc 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2874,6 +2874,18 @@ final: prev:
-     meta.homepage = "https://github.com/scottmckendry/cyberdream.nvim/";
-   };
- 
-+  darkearth-nvim = buildVimPlugin {
-+    pname = "darkearth-nvim";
-+    version = "2024-07-19";
-+    src = fetchFromGitHub {
-+      owner = "ptdewey";
-+      repo = "darkearth-nvim";
-+      rev = "d53cc2384d0a84889bd44361cee33019bac02c58";
-+      sha256 = "0m04m4mi8f7pzsx9d92xy20b4yw10gyqk4gmxdlr46y6byfwwlyj";
-+    };
-+    meta.homepage = "https://github.com/ptdewey/darkearth-nvim/";
-+  };
-+
-   dart-vim-plugin = buildVimPlugin {
-     pname = "dart-vim-plugin";
-     version = "2024-07-02";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 6316752ff9d7..4b0a54efb2f0 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -239,6 +239,7 @@ https://github.com/FelikZ/ctrlp-py-matcher/,,
- https://github.com/amiorin/ctrlp-z/,,
- https://github.com/ctrlpvim/ctrlp.vim/,,
- https://github.com/scottmckendry/cyberdream.nvim/,,
-+https://github.com/ptdewey/darkearth-nvim/,HEAD,
- https://github.com/dart-lang/dart-vim-plugin/,,
- https://github.com/rizzatti/dash.vim/,HEAD,
- https://github.com/glepnir/dashboard-nvim/,,
+## Description of changes
+
+https://github.com/exercism/cli/releases/tag/v3.5.0
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336615
+base-commit: 89f8fd07fb125f182ad5652eff777940e09aa5c2

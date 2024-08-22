@@ -1,56 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
-Date: Thu, 22 Aug 2024 09:51:15 +0000
-Message-ID: <336414.rc1726736328@nixpkgs.nixlore.dev>
-In-Reply-To: <336414.rc1726619831@nixpkgs.nixlore.dev>
-References: <336414@nixpkgs.nixlore.dev> <336414.rc1726619831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aranet4: 2.3.4 -> 2.4.0
+Date: Thu, 22 Aug 2024 09:51:32 +0000
+Message-ID: <336482.c2304248403@nixpkgs.nixlore.dev>
+In-Reply-To: <336482@nixpkgs.nixlore.dev>
+References: <336482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#discussion_r1726736328
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336482#issuecomment-2304248403
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -394,4 +394,64 @@ rec {
-> [...]
-> +    `f0`
-> +    : The function or non-function to convert to an extending function.
-> +
-> +    # Type
-> +
-> +    ```
-> +    toExtension ::: (a | a -> a | a -> a -> a) -> a -> a -> a
-> +    a = AttrSet & !Function
+Result of `nixpkgs-review pr 336482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good point
+  5 packages built:
 
-
-> Why are we using `c` instead of `data` here?
-
-- In the argument, in the latter `|` case, `c` could be anything, including a function.
-- `c` can be returned by the returned extension function
-  - but so can `data`!
-
-
-```suggestion
-    toExtension ::
-      (data | b -> data | a -> b -> c) ->
-        a -> b -> (data | c)
-    where data = ! Callable
-```
-
-----
-
-Do you think this is easier to read?
-
-```suggestion
-    toExtension ::
-      ( data
-      | b -> data
-      | a -> b -> c
-      ) ->
-      a -> b -> (data | c)
-    where data = ! Callable
-```
+- home-assistant-component-tests.aranet
+- python311Packages.aranet4
+- python311Packages.aranet4.dist
+- python312Packages.aranet4
+- python312Packages.aranet4.dist

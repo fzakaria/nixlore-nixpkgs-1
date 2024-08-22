@@ -1,23 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: use NIX_SSL_CERT_FILE as a fallback
-Date: Thu, 22 Aug 2024 15:57:41 +0000
-Message-ID: <335294.rc1727416236@nixpkgs.nixlore.dev>
-In-Reply-To: <335294.rc1727412894@nixpkgs.nixlore.dev>
-References: <335294@nixpkgs.nixlore.dev> <335294.rc1727412894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
+Date: Thu, 22 Aug 2024 16:01:27 +0000
+Message-ID: <335464.rc1727421947@nixpkgs.nixlore.dev>
+In-Reply-To: <335464.rc1726732943@nixpkgs.nixlore.dev>
+References: <335464@nixpkgs.nixlore.dev> <335464.rc1726732943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335294#discussion_r1727416236
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464#discussion_r1727421947
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -19,7 +19,7 @@ http_proxy=${http_proxy:-}
->  
->  # allow overwriting cacert's ca-bundle.crt with a custom one
->  # this can be done by setting NIX_GIT_SSL_CAINFO and NIX_SSL_CERT_FILE environment variables for the nix-daemon
-> -GIT_SSL_CAINFO=${NIX_GIT_SSL_CAINFO:-$GIT_SSL_CAINFO}
-> +GIT_SSL_CAINFO=${NIX_GIT_SSL_CAINFO:-${NIX_SSL_CERT_FILE:-$GIT_SSL_CAINFO}}
+> diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +    extraArgs = [
+> +      "--version-regex"
+> +      "yosys-([0-9].*)"
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "SymbiYosys (sby) -- Front-end for Yosys-based formal verification flows";
 
-In fact, I'm now curious why we would have preferred `NIX_GIT_SSL_CAINFO` over `GIT_SSL_CAINFO` as well.
+Pr welcome

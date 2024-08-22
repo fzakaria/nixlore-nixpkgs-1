@@ -1,49 +1,30 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstflint_access: 4.28.0-1 -> 4.29.0-1
-Date: Thu, 22 Aug 2024 08:53:00 +0000
-Message-ID: <336503.patch.a755db719210@nixpkgs.nixlore.dev>
-In-Reply-To: <336503@nixpkgs.nixlore.dev>
-References: <336503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
+Date: Thu, 22 Aug 2024 08:53:12 +0000
+Message-ID: <336414.rc1726638390@nixpkgs.nixlore.dev>
+In-Reply-To: <336414.patch.30809ccecd64@nixpkgs.nixlore.dev>
+References: <336414@nixpkgs.nixlore.dev> <336414.patch.30809ccecd64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336503/commits/a755db719210fd946f208180dbc643982e483717
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#discussion_r1726638390
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a small follow-up on the mstflint bump to 4.29.0-1.
-I added a reminder for this in the future.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -67,26 +67,16 @@ let
+> [...]
+> +        # Convert f0 to an overlay and use it to extend rattrs.
+> +        # Legacy is:
+> +        #   overrideAttrs (super: {})
+> +        # We want to introduce self. We follow the convention of overlays:
+> +        #   overrideAttrs (self: super: {})
+> +        # Which means the first parameter can be either self or super.
+> +        # This is surprising, but far better than the confusion that would
+> +        # arise from flipping an overlay's parameters in some cases.
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/os-specific/linux/mstflint_access/default.nix | 2 +-
- pkgs/tools/misc/mstflint/default.nix               | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+```suggestion
+```
 
-diff --git a/pkgs/os-specific/linux/mstflint_access/default.nix b/pkgs/os-specific/linux/mstflint_access/default.nix
-index 5d9a60216a54..a423f38506d6 100644
---- a/pkgs/os-specific/linux/mstflint_access/default.nix
-+++ b/pkgs/os-specific/linux/mstflint_access/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/kernel-mstflint-${version}.tar.gz";
--    hash = "sha256-bWYglHJUNCPT13N7aBdjbLPMZIk7vjvF+o9W3abDNr0=";
-+    hash = "sha256-D++AnLUEB8d9WlReY/Ewp8E2cvbapJ3QrvYySKwaszk=";
-   };
- 
-   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
-diff --git a/pkgs/tools/misc/mstflint/default.nix b/pkgs/tools/misc/mstflint/default.nix
-index b03c155ecc29..5ab999792f56 100644
---- a/pkgs/tools/misc/mstflint/default.nix
-+++ b/pkgs/tools/misc/mstflint/default.nix
-@@ -25,6 +25,8 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mstflint";
-+
-+  # if you update the version of this package, also update the input hash in mstflint_access!
-   version = "4.29.0-1";
- 
-   src = fetchurl {
+These comments of mine aren't relevant anymore.

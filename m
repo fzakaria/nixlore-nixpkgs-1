@@ -1,34 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Thu, 22 Aug 2024 18:48:50 +0000
-Message-ID: <331150.rc1727652132@nixpkgs.nixlore.dev>
-In-Reply-To: <331150.rc1727508934@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev> <331150.rc1727508934@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 19:14:59 +0000
+Message-ID: <331150.c2305460338@nixpkgs.nixlore.dev>
+In-Reply-To: <331150@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1727652132
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2305460338
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -67,6 +75,26 @@ buildDotnetModule rec {
->  
->    executables = [ meta.mainProgram ];
->  
-> +  # FIXME: should some of these go in dotnetTestFlags and/or dotnetFlags?
-> +  dotnetBuildFlags =
-> +    let
-> +      # From https://nexus-mods.github.io/NexusMods.App/developers/Contributing/#for-package-maintainers
-> +      # TODO: add DefineConstants support to buildDotnetModule
+@Sewer56 I'm looking at the build logs currently, and it seems like it's processing the XAML files:
+```
+/build/source/src/NexusMods.App.UI/Controls/Spine/Buttons/Download/SpineDownloadButtonView.axaml.cs(18,13): warning CS0618: 'ReactiveUiExtensions.BindToUi<TValue, TTarget, TTValue>(IObservable<TValue>, TTarget?, Expression<Func<TTarget, TTValue?>>, object?, IBindingTypeConverter?)' is obsolete: 'This should not be used anymore. See UI Coding Conventions for more details.' [/build/source/src/NexusMods.App.UI/NexusMods.App.UI.csproj]
+/build/source/src/NexusMods.App.UI/Controls/Spine/Buttons/Download/SpineDownloadButtonView.axaml.cs(31,13): warning CS0618: 'ReactiveUiExtensions.BindToUi<TValue, TTarget, TTValue>(IObservable<TValue>, TTarget?, Expression<Func<TTarget, TTValue?>>, object?, IBindingTypeConverter?)' is obsolete: 'This should not be used anymore. See UI Coding Conventions for more details.' [/build/source/src/NexusMods.App.UI/NexusMods.App.UI.csproj]
+/build/source/src/NexusMods.App.UI/Controls/Spine/Buttons/Download/SpineDownloadButtonView.axaml.cs(37,13): warning CS0618: 'ReactiveUiExtensions.BindToUi<TValue, TTarget, TTValue>(IObservable<TValue>, TTarget?, Expression<Func<TTarget, TTValue?>>, object?, IBindingTypeConverter?)' is obsolete: 'This should not be used anymore. See UI Coding Conventions for more details.' [/build/source/src/NexusMods.App.UI/NexusMods.App.UI.csproj]
+/build/source/src/NexusMods.App.UI/Controls/Spine/Buttons/Download/SpineDownloadButtonView.axaml.cs(42,13): warning CS0618: 'ReactiveUiExtensions.BindToUi<TValue, TTarget, TTValue>(IObservable<TValue>, TTarget?, Expression<Func<TTarget, TTValue?>>, object?, IBindingTypeConverter?)' is obsolete: 'This should not be used anymore. See UI Coding Conventions for more details.' [/build/source/src/NexusMods.App.UI/NexusMods.App.UI.csproj]
+```
+I've also found the following line in the build logs but it seems unrelated:
+```
+  dotnet "/nix/store/2919w4fqxh6yr201p30z2q2y12g4iliv-nexusmods-app-0.5.3-nuget-deps/share/nuget/packages/flatsharp.compiler/7.6.0/tools/net8.0/FlatSharp.Compiler.dll" --input "Serializers/DiskStateTreeSchema.fbs" --includes "" --output obj/Release/net8.0/ --nullable-warnings true
+```
+This is the full log if anyone would like to take a look at it: https://gist.github.com/GGG-KILLER/1cd7370246aa02b6bc27eefc694543d0
 
-> I don't think there's a need to change this now unless if there's an actual need for it, as it's been done like this already it'll just generate CI churn and problems for other packagers.
-
-I think it's still early enough in nexusmods-app's life that it shouldn't really be an issue for other downstream packagers.
-
-Some of the issues @Sewer56 encountered while investigating https://github.com/Nexus-Mods/NexusMods.App/pull/1919 sound like they stemmed from us explicitly passing `DefineConstants` on the CLI. Long-term it may be better to have custom property groups, if so.
-
-It's certainly easier to pass many `"-p:{}"` flags instead of joining a list of constants together using `"%3B"` (escaped `";"`)...
-
-But I don't want to over-blow the issue; we can work with whichever implementation upstream prefers :grinning:
+I also don't get any errors when running the program but the UI still doesn't show up:
+![image](https://github.com/user-attachments/assets/7d3d3cbc-4434-4997-848e-77383928953a)

@@ -1,22 +1,27 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pylance: 0.15.0 -> 0.16.1, python312Packages:lancedb: 0.11.0 -> 0.12.0
-Date: Thu, 22 Aug 2024 13:59:22 +0000
-Message-ID: <334408.rc1727118183@nixpkgs.nixlore.dev>
-In-Reply-To: <334408.rc1717013334@nixpkgs.nixlore.dev>
-References: <334408@nixpkgs.nixlore.dev> <334408.rc1717013334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.webassets: drop nose dependency
+Date: Thu, 22 Aug 2024 14:12:11 +0000
+Message-ID: <334483.rc1727141196@nixpkgs.nixlore.dev>
+In-Reply-To: <334483.patch.e6e41601cb00@nixpkgs.nixlore.dev>
+References: <334483@nixpkgs.nixlore.dev> <334483.patch.e6e41601cb00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334408#discussion_r1727118183
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334483#discussion_r1727141196
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-> @@ -63,6 +64,7 @@ buildPythonPackage rec {
->    dependencies = [
->      numpy
->      pyarrow
-> +    torch
+> diff --git a/pkgs/development/python-modules/webassets/default.nix b/pkgs/development/python-modules/webassets/default.nix
+> @@ -2,40 +2,66 @@
+> [...]
+> +  postPatch = ''
+> +    # Fix thread attribute "isAlive"
+> +    substituteInPlace tests/test_script.py \
+> +      --replace-fail "isAlive" "is_alive"
+> +  '';
+> +
+> +  disabledTestPaths = [
+> +    "tests/test_filters.py" # no module "distutils"
 
-Done. And hopefully done correctly.
+Did you try adding setuptools?

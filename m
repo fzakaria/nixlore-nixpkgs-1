@@ -1,57 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cups-idprt-tspl: init at 1.4.7
-Date: Thu, 22 Aug 2024 13:00:45 +0000
-Message-ID: <336532.patch.6c5627709c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cups-idprt-barcode: init at 1.2.1
+Date: Thu, 22 Aug 2024 13:00:46 +0000
+Message-ID: <336532.patch.4c7a0222623a@nixpkgs.nixlore.dev>
 In-Reply-To: <336532@nixpkgs.nixlore.dev>
 References: <336532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336532/commits/6c5627709c130eaf96a53b6bd1f7ba0ace693ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336532/commits/4c7a0222623ac8d61c4e40a3b01567c5c3408fbd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4d4fcc35fbc56b3981407296196368273e3d7a9)
+(cherry picked from commit bf98884720bd2641e28cbbb6e1df009a355b7286)
 ---
- pkgs/by-name/cu/cups-idprt-tspl/package.nix | 61 +++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/cu/cups-idprt-tspl/package.nix
+ .../by-name/cu/cups-idprt-barcode/package.nix | 52 +++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cups-idprt-barcode/package.nix
 
-diff --git a/pkgs/by-name/cu/cups-idprt-tspl/package.nix b/pkgs/by-name/cu/cups-idprt-tspl/package.nix
+diff --git a/pkgs/by-name/cu/cups-idprt-barcode/package.nix b/pkgs/by-name/cu/cups-idprt-barcode/package.nix
 new file mode 100644
-index 000000000000..60aa4c8c80d8
+index 000000000000..1f9bb0b168f9
 --- /dev/null
-+++ b/pkgs/by-name/cu/cups-idprt-tspl/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/cu/cups-idprt-barcode/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  stdenvNoCC,
 +  lib,
 +  fetchurl,
 +  autoPatchelfHook,
 +  cups,
-+  e2fsprogs,
-+  krb5,
-+  libxcrypt-legacy,
 +  unzip,
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "cups-idprt-tspl";
-+  version = "1.4.7";
++  pname = "cups-idprt-barcode";
++  version = "1.2.1";
 +
 +  src = fetchurl {
-+    name = "idprt_tspl_printer_linux_driver.zip"; # This is not the original name, but there was debate about whether rec or finalAttrs should be used, so I just renamed it
-+    url = "https://www.idprt.com/prt_v2/files/down_file/id/283/fid/668.html"; # NOTE: This is NOT an HTML page, but a ZIP file
-+    hash = "sha256-P3AKSqCh5onOv0itJayEJ6P5pmlkOwOh1OtUjg40BRw=";
++    name = "idprt_label_printer_linux_driver.zip"; # This is not the original name, but there was debate about whether rec or finalAttrs should be used, so I just renamed it
++    url = "https://www.idprt.com/prt_v2/files/down_file/id/265/fid/600.html"; # NOTE: This is NOT an HTML page, but a ZIP file
++    hash = "sha256-jp8DDaTmCgNrHCJSSz1K3xDcSB8dQm6i1pICaMrBFaQ=";
 +  };
 +
-+  buildInputs = [
-+    cups
-+    e2fsprogs
-+    krb5
-+    libxcrypt-legacy
-+  ];
++  buildInputs = [ cups ];
 +  nativeBuildInputs = [
 +    autoPatchelfHook
 +    unzip
@@ -69,13 +61,12 @@ index 000000000000..60aa4c8c80d8
 +      mkdir -p $out/share/cups/model $out/lib/cups/filter
 +      cp -r filter/${arch}/. $out/lib/cups/filter
 +      cp -r ppd/. $out/share/cups/model
-+      rm $out/share/cups/model/*.ppd~
 +      chmod +x $out/lib/cups/filter/*
 +      runHook postInstall
 +    '';
 +
 +  meta = {
-+    description = "CUPS drivers for TSPL-based iDPRT thermal label printers (SP210, SP310, SP320, SP320E, SP410, SP410BT, SP420, SP450, SP460BT)";
++    description = "CUPS drivers for iDPRT barcode printers (iD2P, iD2X, iD4P, iD4S, iE2P, iE2X, iE4P, iE4S, iT4B, iT4E, iT4P, iT4S, iT4X, iX4E, iX4L, iX4P, iX4E, iX6P)";
 +    platforms = [
 +      "x86_64-linux"
 +      "x86-linux"

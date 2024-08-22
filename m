@@ -1,51 +1,125 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] modrinth-app: 0.7.1 -> 0.8.2
-Date: Thu, 22 Aug 2024 08:18:54 +0000
-Message-ID: <336494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] modrinth-app: use `pnpm.fetchDeps`
+Date: Thu, 22 Aug 2024 08:18:55 +0000
+Message-ID: <336494.patch.c1b54d4d8638@nixpkgs.nixlore.dev>
+In-Reply-To: <336494@nixpkgs.nixlore.dev>
+References: <336494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494/commits/c1b54d4d8638baaa9fe2b21a9f5c22e5aba03188
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Biggest change is upstream moving to a monorepo with many other packages. Didn't require too many changes thankfully!
-
-~~This ends up segfaulting on launch with my machine currently though, and I can't seem to figure out why. Testing here would be appreciated to see what exactly is causing this -- I'm on nixos-unstable with NVIDIA driver 555.58.02 for reference. Will try 560 later~~ NVIDIA driver 555 and 560 seem to be broken here, probably due to a webkit or driver issue. Using NVK allows the app to launch normally
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mo/modrinth-app-unwrapped/package.nix     | 62 +++----------------
+ 1 file changed, 8 insertions(+), 54 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336494
-base-commit: f71e09a7cedaa5acbfdba8a315248c90ef4f1fd1
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+index 3d43797b9b1b..31a9296fd5e1 100644
+--- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
++++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+@@ -1,27 +1,23 @@
+ {
+   lib,
+   stdenv,
+-  stdenvNoCC,
+   fetchFromGitHub,
+   rustPlatform,
+   buildGoModule,
+   nix-update-script,
+   modrinth-app-unwrapped,
+-  cacert,
+   cargo-tauri,
+   desktop-file-utils,
+   esbuild,
+   darwin,
+-  jq,
+   libsoup,
+-  moreutils,
+   pnpm_8,
+   nodejs,
+   openssl,
+   pkg-config,
+   webkitgtk_4_0,
+ }:
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "modrinth-app-unwrapped";
+   version = "0.7.1";
+ 
+@@ -39,46 +35,17 @@ rustPlatform.buildRustPackage {
+     };
+   };
+ 
+-  pnpm-deps = stdenvNoCC.mkDerivation (finalAttrs: {
+-    pname = "${modrinth-app-unwrapped.pname}-pnpm-deps";
+-    inherit (modrinth-app-unwrapped) version src;
+-    sourceRoot = "${finalAttrs.src.name}/theseus_gui";
+-
+-    dontConfigure = true;
+-    dontBuild = true;
+-    doCheck = false;
+-
+-    nativeBuildInputs = [
+-      cacert
+-      jq
+-      moreutils
+-      pnpm_8
+-    ];
+-
+-    # https://github.com/NixOS/nixpkgs/blob/763e59ffedb5c25774387bf99bc725df5df82d10/pkgs/applications/misc/pot/default.nix#L56
+-    installPhase = ''
+-      export HOME=$(mktemp -d)
+-
+-      pnpm config set store-dir "$out"
+-      pnpm install --frozen-lockfile --ignore-script --force
+-
+-      # remove timestamp and sort json files
+-      rm -rf "$out"/v3/tmp
+-      for f in $(find "$out" -name "*.json"); do
+-        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
+-        jq --sort-keys . "$f" | sponge "$f"
+-      done
+-    '';
+-
+-    dontFixup = true;
+-    outputHashMode = "recursive";
+-    outputHash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
+-  });
++  pnpmDeps = pnpm_8.fetchDeps {
++    inherit pname version src;
++    sourceRoot = "${src.name}/theseus_gui";
++    hash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
++  };
++  pnpmRoot = "theseus_gui";
+ 
+   nativeBuildInputs = [
+     cargo-tauri.hook
+     desktop-file-utils
+-    pnpm_8
++    pnpm_8.configHook
+     nodejs
+     pkg-config
+   ];
+@@ -116,19 +83,6 @@ rustPlatform.buildRustPackage {
+     );
+   };
+ 
+-  postPatch = ''
+-    export HOME=$(mktemp -d)
+-    export STORE_PATH=$(mktemp -d)
+-
+-    pushd theseus_gui
+-    cp -rT ${modrinth-app-unwrapped.pnpm-deps} "$STORE_PATH"
+-    chmod -R +w "$STORE_PATH"
+-
+-    pnpm config set store-dir "$STORE_PATH"
+-    pnpm install --offline --frozen-lockfile --ignore-script
+-    popd
+-  '';
+-
+   postInstall =
+     lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mv "$out"/Applications/Modrinth\ App.app/Contents/MacOS/Modrinth\ App "$out"/bin/modrinth-app

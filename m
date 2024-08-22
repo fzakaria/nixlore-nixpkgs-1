@@ -1,56 +1,95 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] `netlify-cli`: use buildNpmPackage
-Date: Thu, 22 Aug 2024 12:33:44 +0000
-Message-ID: <336530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] netlify-cli: use buildNpmPackage
+Date: Thu, 22 Aug 2024 12:33:45 +0000
+Message-ID: <336530.patch.3f4ee2b16146@nixpkgs.nixlore.dev>
+In-Reply-To: <336530@nixpkgs.nixlore.dev>
+References: <336530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336530/commits/3f4ee2b16146f289e6b4a6b7f6ce991ccae1770d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A step towards updating `netlify-cli`
-
-Based on
-- https://github.com/NixOS/nixpkgs/pull/243664 by @marsam
-
-TODO
-- [ ] make tests pass
-- [ ] update the package?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/netlify-cli/default.nix | 59 ++++++++++++++------
+ pkgs/development/web/netlify-cli/test.nix    |  1 +
+ 2 files changed, 42 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336530
-base-commit: 18fb83463896dc8c91059d7df159c6bcc7b59e46
+diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+index d5b06686a88d..49d0b0333543 100644
+--- a/pkgs/development/web/netlify-cli/default.nix
++++ b/pkgs/development/web/netlify-cli/default.nix
+@@ -1,18 +1,41 @@
+-{ callPackage, fetchFromGitHub, lib, pkgs }:
+-let
+-  nodePackages = import ./composition.nix { inherit pkgs; };
+-  sourceInfo = (lib.importJSON ./netlify-cli.json);
+-in
+-  nodePackages.package.override {
+-    preRebuild = ''
+-      export ESBUILD_BINARY_PATH="${pkgs.esbuild_netlify}/bin/esbuild"
+-    '';
+-    src = fetchFromGitHub {
+-      inherit (sourceInfo) owner repo rev hash;
+-    };
+-    bypassCache = true;
+-    reconstructLock = true;
+-    passthru.tests.test = callPackage ./test.nix { };
+-    meta.maintainers = with lib.maintainers; [ roberth ];
+-    meta.mainProgram = "netlify";
+-  }
++{ lib, buildNpmPackage, callPackage, esbuild_netlify, fetchFromGitHub, python3 }:
++
++buildNpmPackage rec {
++  pname = "netlify-cli";
++  version = "15.9.0";
++
++  src = fetchFromGitHub {
++    owner = "netlify";
++    repo = "cli";
++    rev = "v${version}";
++    hash = "sha256-cfQGzsZipp0HDPqVuW8QjGo23CckmOhD79r34GaY8eY=";
++  };
++
++  postPatch = ''
++    substituteInPlace package.json --replace 'is-ci ||' 'true ||'
++  '';
++
++  npmDepsHash = "sha256-cs37SFom2fR9yuGNmyZ5QATiE2P/WiBNyqF+54VdGDQ=";
++
++  nativeBuildInputs = [
++    python3
++  ];
++
++  npmInstallFlagsArray = [
++    "--omit=dev"
++  ];
++
++  env.ESBUILD_BINARY_PATH = "${esbuild_netlify}/bin/esbuild";
++
++  dontNpmBuild = true;
++
++  passthru.tests.test = callPackage ./test.nix { };
++
++  meta = with lib; {
++    description = "Netlify Command Line Interface";
++    homepage = "https://github.com/netlify/cli";
++    changelog = "https://github.com/netlify/cli/blob/v${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/development/web/netlify-cli/test.nix b/pkgs/development/web/netlify-cli/test.nix
+index d25c6c48936b..0c59af24d3b3 100644
+--- a/pkgs/development/web/netlify-cli/test.nix
++++ b/pkgs/development/web/netlify-cli/test.nix
+@@ -18,6 +18,7 @@ runCommand "netlify-cli-test" {
+ } ''
+   mkdir home
+   export HOME=$PWD/home
++  export BROWSER=none
+ 
+   # Create a simple site
+   echo '<h1>hi</h1>' >index.html

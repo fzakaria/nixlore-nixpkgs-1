@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zierf" <zierf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: 1.15.0 -> 1.15.4
-Date: Thu, 22 Aug 2024 02:20:55 +0000
-Message-ID: <336188.c2303550214@nixpkgs.nixlore.dev>
-In-Reply-To: <336188@nixpkgs.nixlore.dev>
-References: <336188@nixpkgs.nixlore.dev>
+Subject: Re: Wezterm rendering is broken in master
+Date: Thu, 22 Aug 2024 02:38:34 +0000
+Message-ID: <336069.c2303564435@nixpkgs.nixlore.dev>
+In-Reply-To: <336069@nixpkgs.nixlore.dev>
+References: <336069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336188#issuecomment-2303550214
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336069#issuecomment-2303564435
+X-GitHub-Login: zierf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+I posted a temporary workaround using WezTerm as Flake in [WezTerm Issue #5990](https://github.com/wez/wezterm/issues/5990#issuecomment-2303556897). Then it doesn't matter if `front_end` is not set, `OpenGL` or has been switched to `WebGpu`.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-336188-to-release-24.05 origin/release-24.05
-cd .worktree/backport-336188-to-release-24.05
-git switch --create backport-336188-to-release-24.05
-git cherry-pick -x 27d5b878eabcf7e9fd88ab7e58e96916da59bf42
-```
+Credits go to [davidsierradz](https://github.com/wez/wezterm/issues/5990#issuecomment-2297743381) for figuring this out. I just described it in a little more detail.

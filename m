@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 5.2.1 -> 5.2.2
-Date: Thu, 22 Aug 2024 20:59:33 +0000
-Message-ID: <336622.patch.e5607c9d796f@nixpkgs.nixlore.dev>
-In-Reply-To: <336622@nixpkgs.nixlore.dev>
-References: <336622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] lomiri.lomiri-gallery-app: init at 3.0.2
+Date: Thu, 22 Aug 2024 21:04:12 +0000
+Message-ID: <336579.c2305633806@nixpkgs.nixlore.dev>
+In-Reply-To: <336579@nixpkgs.nixlore.dev>
+References: <336579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336622/commits/e5607c9d796fe6f9b89a21efb4e7737f0cfc3446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336579#issuecomment-2305633806
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ofborg build nixosTests.lomiri nixosTests.lomiri-camera-app
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index f1aa2196a5a6..d1103ca12f99 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -65,13 +65,13 @@ let
- in
- buildGoModule rec {
-   pname = "podman";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    hash = "sha256-xwZfCPnn81Rvk2ceLxL8Dwaw2T0oc1agjrcauHYSRvU=";
-+    hash = "sha256-48ltjGrzh74CYV6T6YDFSFC+Msui8YCG1N+c9k5Y09I=";
-   };
- 
-   patches = [
+---
+
+Explaining check failures:
+
+> Warning: Difference between 60ac12a4f89e8488f4f60bd851a94369042a5658 and original 8ef8e7fd8abadc05e92f7869541e2a03bbeaa96d may warrant inspection:
+
+Difference is due to `pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix` being `nixfmt`'d on master.
+
+> Warning: Difference between d86677556f87e20dc84f2f12647c242db808ae97 and original cb0faa488a8cb204203bee71b6d96d3c504826ff may warrant inspection:
+
+Difference is due to `ubuntu_font_family` being removed/split into `ubuntu-classic` on master.

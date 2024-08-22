@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orchard: 0.22.0 -> 0.22.1
-Date: Thu, 22 Aug 2024 03:28:57 +0000
-Message-ID: <336460.patch.ad608df0ba8e@nixpkgs.nixlore.dev>
-In-Reply-To: <336460@nixpkgs.nixlore.dev>
-References: <336460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.onnx2pytorch: init at 0.5.1
+Date: Thu, 22 Aug 2024 03:29:12 +0000
+Message-ID: <336354.rc1726186700@nixpkgs.nixlore.dev>
+In-Reply-To: <336354.patch.0a93337ee9e3@nixpkgs.nixlore.dev>
+References: <336354@nixpkgs.nixlore.dev> <336354.patch.0a93337ee9e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336460/commits/ad608df0ba8efa13b0cd99b21e7fc84c4da7e95b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336354#discussion_r1726186700
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orchard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/onnx2pytorch/default.nix b/pkgs/development/python-modules/onnx2pytorch/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pythonImportsCheck = [ "onnx2pytorch" ];
+> +
+> +  pythonRelaxDeps = [ "torchvision" ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  disabledTests = [
+> +    "test_loop_sum" # module 'numpy' has no attribute 'bool'
 
-diff --git a/pkgs/by-name/or/orchard/package.nix b/pkgs/by-name/or/orchard/package.nix
-index 9b16927a71f4..0e52c45ebdd3 100644
---- a/pkgs/by-name/or/orchard/package.nix
-+++ b/pkgs/by-name/or/orchard/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "orchard";
--  version = "0.22.0";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = version;
--    hash = "sha256-SJZJN0IDR17hRd0NBER3CCys87vCTHOVz8+PNwFNt1M=";
-+    hash = "sha256-GdcDouGL6wshCdzKZ7TAm/Ty3c8dAsWQSNRlGIUIq2Y=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-Irpqg+orQsDv9iof+tGC/Out6hIOmlf3sdHGY80zxdE=";
-+  vendorHash = "sha256-Xf/d0Zv+aSzJhE2+XtKFqhNnPZrtaNhM3IKnNb8JOTQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+This package is not maintained, but does it actually work?
+For example, this error comes from numpy 1.24, released over a year and a half ago, and it would be risky to disable it without a patch or similar.
+
+https://numpy.org/doc/stable/release/1.24.0-notes.html#expired-deprecations

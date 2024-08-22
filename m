@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.11_=E2=86=92_1.8.12?=
-Date: Thu, 22 Aug 2024 17:32:51 +0000
-Message-ID: <336437.merged.1724347971@nixpkgs.nixlore.dev>
-In-Reply-To: <336437@nixpkgs.nixlore.dev>
-References: <336437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libeufin: init at 0.11.3
+Date: Thu, 22 Aug 2024 17:45:44 +0000
+Message-ID: <336338.c2305312406@nixpkgs.nixlore.dev>
+In-Reply-To: <336338@nixpkgs.nixlore.dev>
+References: <336338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336437
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336338#issuecomment-2305312406
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a3585194796fd431880776dbe313252d1070378.
+Tried to build version [0.12.0](https://git.taler.net/libeufin.git/tag/?h=v0.12.0), but the update script is not working because it fails to resolve all dependencies.

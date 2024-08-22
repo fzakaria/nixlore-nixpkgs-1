@@ -1,70 +1,60 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libvncserver: fix generated pkg-config file
-Date: Thu, 22 Aug 2024 14:15:30 +0000
-Message-ID: <336548.patch.1a9be3890137@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] astyle: support building as a library
+Date: Thu, 22 Aug 2024 14:15:31 +0000
+Message-ID: <336548.patch.8242d3154615@nixpkgs.nixlore.dev>
 In-Reply-To: <336548@nixpkgs.nixlore.dev>
 References: <336548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336548/commits/1a9be38901373ae498f0f29dc7a4a2ca303c1e18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336548/commits/8242d3154615766ad6890abc3d35ca0c6770fdb1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This has to be a separate package, because it can't do both.
 ---
- .../libraries/libvncserver/default.nix        |  5 ++++
- .../libraries/libvncserver/pkgconfig.patch    | 28 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/libvncserver/pkgconfig.patch
+ pkgs/development/tools/misc/astyle/default.nix | 13 ++++++++++++-
+ pkgs/top-level/all-packages.nix                |  1 +
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libvncserver/default.nix b/pkgs/development/libraries/libvncserver/default.nix
-index 84e0dba1dd25..a6c78c3262fc 100644
---- a/pkgs/development/libraries/libvncserver/default.nix
-+++ b/pkgs/development/libraries/libvncserver/default.nix
-@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-kqVZeCTp+Z6BtB6nzkwmtkJ4wtmjlSQBg05lD02cVvQ=";
-   };
+diff --git a/pkgs/development/tools/misc/astyle/default.nix b/pkgs/development/tools/misc/astyle/default.nix
+index 606518ebf143..613209b3a988 100644
+--- a/pkgs/development/tools/misc/astyle/default.nix
++++ b/pkgs/development/tools/misc/astyle/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, cmake }:
++{ stdenv, lib, fetchurl, cmake, asLibrary ? false }:
  
-+  patches = [
-+    # fix generated pkg-config files
-+    ./pkgconfig.patch
+ stdenv.mkDerivation rec {
+   pname = "astyle";
+@@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  # upstream repo includes a build/ directory
++  cmakeBuildDir = "_build";
++
++  cmakeFlags = lib.optional asLibrary [
++    "-DBUILD_SHARED_LIBS=ON"
 +  ];
 +
-   nativeBuildInputs = [
-     cmake
-   ];
-diff --git a/pkgs/development/libraries/libvncserver/pkgconfig.patch b/pkgs/development/libraries/libvncserver/pkgconfig.patch
-new file mode 100644
-index 000000000000..0b98e9e0a79b
---- /dev/null
-+++ b/pkgs/development/libraries/libvncserver/pkgconfig.patch
-@@ -0,0 +1,28 @@
-+diff --git a/libvncclient.pc.cmakein b/libvncclient.pc.cmakein
-+index ceeda39d..2516e643 100644
-+--- a/libvncclient.pc.cmakein
-++++ b/libvncclient.pc.cmakein
-+@@ -1,7 +1,7 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+ exec_prefix=@CMAKE_INSTALL_PREFIX@
-+-libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@
-+-includedir=@CMAKE_INSTALL_PREFIX@/include
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
-+ 
-+ Name: LibVNCClient
-+ Description: A library for easy implementation of a VNC client.
-+diff --git a/libvncserver.pc.cmakein b/libvncserver.pc.cmakein
-+index 33ec6685..57244742 100644
-+--- a/libvncserver.pc.cmakein
-++++ b/libvncserver.pc.cmakein
-+@@ -1,7 +1,7 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+ exec_prefix=@CMAKE_INSTALL_PREFIX@
-+-libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@
-+-includedir=@CMAKE_INSTALL_PREFIX@/include
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
-+ 
-+ Name: LibVNCServer
-+ Description: A library for easy implementation of a VNC server.
++  postInstall = lib.optionalString asLibrary ''
++    install -Dm444 ../src/astyle.h $out/include/astyle.h
++  '';
++
+   meta = with lib; {
+     description = "Source code indenter, formatter, and beautifier for C, C++, C# and Java";
+     mainProgram = "astyle";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3450ec74ab5..a2093d841765 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17416,6 +17416,7 @@ with pkgs;
+   asn2quickder = python3Packages.callPackage ../development/tools/asn2quickder { };
+ 
+   astyle = callPackage ../development/tools/misc/astyle { };
++  libastyle = astyle.override { asLibrary = true; };
+ 
+   automaticcomponenttoolkit = callPackage ../development/tools/misc/automaticcomponenttoolkit { };
+ 

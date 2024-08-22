@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: drop
-Date: Thu, 22 Aug 2024 08:23:29 +0000
-Message-ID: <323821.c2304071629@nixpkgs.nixlore.dev>
-In-Reply-To: <323821@nixpkgs.nixlore.dev>
-References: <323821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Thu, 22 Aug 2024 09:06:19 +0000
+Message-ID: <323696.rc1726659506@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1692446138@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1692446138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323821#issuecomment-2304071629
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1726659506
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/li/liana/package.nix b/pkgs/by-name/li/liana/package.nix
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-323821-to-release-24.05 origin/release-24.05
-cd .worktree/backport-323821-to-release-24.05
-git switch --create backport-323821-to-release-24.05
-git cherry-pick -x 1eb0abaed0d8a5180473f0a25f0ed9e74309c840
-```
+@plebhash not sure if you saw this comment above to split this.

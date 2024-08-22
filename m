@@ -1,20 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jxlpy: init at 0.9.5
-Date: Thu, 22 Aug 2024 10:04:50 +0000
-Message-ID: <334948.c2304274783@nixpkgs.nixlore.dev>
-In-Reply-To: <334948@nixpkgs.nixlore.dev>
-References: <334948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiec61850: 1.5.3 -> 1.6.0
+Date: Thu, 22 Aug 2024 10:11:05 +0000
+Message-ID: <335039.r2254092491@nixpkgs.nixlore.dev>
+In-Reply-To: <335039@nixpkgs.nixlore.dev>
+References: <335039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334948#issuecomment-2304274783
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335039#pullrequestreview-2254092491
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334948` at 82c09b6d run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
-
-- python311Packages.jxlpy
-- python312Packages.jxlpy
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

@@ -1,51 +1,66 @@
-From: "donn" <donn@users.noreply.github.com>
+From: "Mohamed Gaber" <donn@efabless.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjodycode: fix on darwin by adding fixDarwinDylibNames
-Date: Thu, 22 Aug 2024 13:08:57 +0000
-Message-ID: <336534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjodycode: fix on darwin by adding fixDarwinDylibNames
+Date: Thu, 22 Aug 2024 13:08:58 +0000
+Message-ID: <336534.patch.bf7d18570214@nixpkgs.nixlore.dev>
+In-Reply-To: <336534@nixpkgs.nixlore.dev>
+References: <336534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336534/commits/bf7d1857021448dfa5ba3dee2b0501709b5f7c2b
 X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Packages dependent on `libjodycode` on macOS (read: `jdupes`) fail to launch because the dylib generated does not set an absolute install path. `fixDarwinDylibNames` rectifies this.
-
-## Description of changes
-
-Added `fixDarwinDylibNames` to `nativeBuildInputs` on Darwin hosts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libjodycode/default.nix         | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336534
-base-commit: 4dfe798decc582285d0d4e3ec426db524ca1b10f
+diff --git a/pkgs/development/libraries/libjodycode/default.nix b/pkgs/development/libraries/libjodycode/default.nix
+index b2ce994dc5b9..28a564c9bc91 100644
+--- a/pkgs/development/libraries/libjodycode/default.nix
++++ b/pkgs/development/libraries/libjodycode/default.nix
+@@ -3,9 +3,10 @@
+   stdenv,
+   fetchFromGitea,
+   jdupes,
++  fixDarwinDylibNames,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libjodycode";
+   version = "3.1.1";
+ 
+@@ -19,21 +20,23 @@ stdenv.mkDerivation rec {
+     domain = "codeberg.org";
+     owner = "jbruchon";
+     repo = "libjodycode";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-sVEa2gNvgRJK1Ycmv4inbViTBPQFjzcZ8XHlAdsNzOk=";
+   };
+ 
++  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++
+   env.PREFIX = placeholder "out";
+ 
+   passthru.tests = {
+     inherit jdupes;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Shared code used by several utilities written by Jody Bruchon";
+-    homepage = "https://github.com/jbruchon/libjodycode";
+-    changelog = "https://github.com/jbruchon/libjodycode/blob/${src.rev}/CHANGES.txt";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ pbsds ];
++    homepage = "https://codeberg.org/jbruchon/libjodycode";
++    changelog = "https://codeberg.org/jbruchon/libjodycode/src/branch/master/CHANGES.txt";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pbsds ];
+   };
+-}
++})

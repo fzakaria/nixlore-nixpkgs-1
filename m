@@ -1,47 +1,26 @@
 From: "pan93412" <pan93412@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.24
-Date: Thu, 22 Aug 2024 03:32:12 +0000
-Message-ID: <334890.c2303606280@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 04:00:10 +0000
+Message-ID: <334890.c2303627104@nixpkgs.nixlore.dev>
 In-Reply-To: <334890@nixpkgs.nixlore.dev>
 References: <334890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334890#issuecomment-2303606280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334890#issuecomment-2303627104
 X-GitHub-Login: pan93412
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we re-open it? Or even to 1.1.25
-
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25
-shrinking /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25/bin/bun
-checking for references to /build/ in /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25...
-patching script interpreter paths in /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25
-stripping (with command strip and flags -S -p) in  /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25/bin
-automatically fixing dependencies for ELF files
-{'append_rpaths': [],
- 'extra_args': [],
- 'ignore_missing': [],
- 'libs': [PosixPath('/nix/store/q94i3svccgqabp0c8izrn9kwxyfcn7gk-openssl-3.0.14-dev/lib'),
-          PosixPath('/nix/store/zx8h9rnqvvwl36xv3pvvy91fxnsnahl7-openssl-3.0.14-bin/lib'),
-          PosixPath('/nix/store/sgcjvcgs6rj7cqp2y136ibzs4056jzkj-openssl-3.0.14/lib')],
- 'paths': [PosixPath('/nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25')],
- 'recursive': True,
- 'runtime_dependencies': []}
-setting interpreter of /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25/bin/bun
-searching for dependencies of /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25/bin/bun
-    libc.so.6 -> found: /nix/store/kz7xglxzhad64v667wwpn8vrxhjwcbna-glibc-2.39-52/lib
-    libpthread.so.0 -> found: /nix/store/kz7xglxzhad64v667wwpn8vrxhjwcbna-glibc-2.39-52/lib
-    libdl.so.2 -> found: /nix/store/kz7xglxzhad64v667wwpn8vrxhjwcbna-glibc-2.39-52/lib
-    libm.so.6 -> found: /nix/store/kz7xglxzhad64v667wwpn8vrxhjwcbna-glibc-2.39-52/lib
-setting RPATH to: /nix/store/kz7xglxzhad64v667wwpn8vrxhjwcbna-glibc-2.39-52/lib
-auto-patchelf: 0 dependencies could not be satisfied
-rewriting symlink /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25/bin/bunx to be relative to /nix/store/zfmdy0j1q714hb2xgqdgpcw7zwm65jjc-bun-1.1.25
-Running phase: postPatchelf
-@nix {"action":"setPhase","phase":"postPatchelf"}
-/nix/store/mi0fh6mm5n693pz4c5p5p63jjs4w11mi-stdenv-linux/setup: line 1705:    82 Segmentation fault      SHELL="bash" $out/bin/bun completions $completions_dir
+(gdb) run
+Starting program: /nix/store/jd64j41kciymj76fic7xrfiswkjjb3bg-bun-1.1.25/bin/bun
+
+Program received signal SIGSEGV, Segmentation fault.
+_dl_check_map_versions (map=map@entry=0xfffff7fff350, verbose=verbose@entry=1, trace_mode=trace_mode@entry=0) at dl-version.c:263
+warning: 263	dl-version.c: No such file or directory
 ```
 
-Bun 1.1.25 have not fix their segfault issue yet :(
+https://github.com/bminor/glibc/blob/ef321e23c20eebc6d6fb4044425c00e6df27b05f/elf/dl-version.c#L263
+
+Seems like there would be something wrong in the patched ELF…

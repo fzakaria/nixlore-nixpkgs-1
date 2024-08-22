@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miracle-wm: 0.3.0 -> 0.3.2, fix build
-Date: Thu, 22 Aug 2024 02:20:02 +0000
-Message-ID: <335772.merged.1724293202@nixpkgs.nixlore.dev>
-In-Reply-To: <335772@nixpkgs.nixlore.dev>
-References: <335772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uclibc: 1.0.49 -> 1.0.50
+Date: Thu, 22 Aug 2024 02:39:31 +0000
+Message-ID: <335948.c2303565140@nixpkgs.nixlore.dev>
+In-Reply-To: <335948@nixpkgs.nixlore.dev>
+References: <335948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335772
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335948#issuecomment-2303565140
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ec5fdace62a05162c00f6d8bdb2de3bb19c1aa.
+@NixOS/nixpkgs-merge-bot merge

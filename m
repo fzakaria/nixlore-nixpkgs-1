@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-compression: 0.2.18 -> 0.2.19
-Date: Thu, 22 Aug 2024 02:31:20 +0000
-Message-ID: <336446.patch.2ac0e5c49b73@nixpkgs.nixlore.dev>
-In-Reply-To: <336446@nixpkgs.nixlore.dev>
-References: <336446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.lancedb: 0.11.0 -> 0.12.0; python312Packages.pylance: 0.15.0 -> 0.16.0
+Date: Thu, 22 Aug 2024 02:33:10 +0000
+Message-ID: <336443.c2303560243@nixpkgs.nixlore.dev>
+In-Reply-To: <336443@nixpkgs.nixlore.dev>
+References: <336443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336446/commits/2ac0e5c49b73eb535092c4f38f02a8dd24907643
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336443#issuecomment-2303560243
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-compression/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 336443` at ddf9cf97 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/aws-c-compression/default.nix b/pkgs/development/libraries/aws-c-compression/default.nix
-index e38279ff060a..cb115f531f50 100644
---- a/pkgs/development/libraries/aws-c-compression/default.nix
-+++ b/pkgs/development/libraries/aws-c-compression/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-compression";
--  version = "0.2.18";
-+  version = "0.2.19";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-compression";
-     rev = "v${version}";
--    sha256 = "sha256-Cf3MvoRWGAy+vlE59JSpTGOBl07dI4mbIaL1HIiLN/I=";
-+    sha256 = "sha256-Zr1C47YaTkMlG7r2WtAkxRfjZRuBKeTXzNIGspdLap4=";
-   };
- 
-   nativeBuildInputs = [
+  6 packages built successfully:
+
+- python311Packages.graphrag
+- python311Packages.lancedb
+- python311Packages.pylance
+- python312Packages.graphrag
+- python312Packages.lancedb
+- python312Packages.pylance
+
+--------
+
+Result of `nixpkgs-review pr 336443` at ddf9cf97 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- python311Packages.graphrag
+- python311Packages.lancedb
+- python311Packages.pylance
+- python312Packages.graphrag
+- python312Packages.lancedb
+- python312Packages.pylance

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] KDE Gear 24.08
-Date: Thu, 22 Aug 2024 15:09:23 +0000
-Message-ID: <336548.c2304929187@nixpkgs.nixlore.dev>
-In-Reply-To: <336548@nixpkgs.nixlore.dev>
-References: <336548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.05] kanidm: 1.2.3 -> 1.3.3
+Date: Thu, 22 Aug 2024 15:10:41 +0000
+Message-ID: <336528.c2304934048@nixpkgs.nixlore.dev>
+In-Reply-To: <336528@nixpkgs.nixlore.dev>
+References: <336528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336548#issuecomment-2304929187
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336528#issuecomment-2304934048
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virtscreen is broken by unrelated Python stuff.
+Yep, I've added it to the master PR too. https://github.com/NixOS/nixpkgs/pull/336445

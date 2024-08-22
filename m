@@ -1,8 +1,8 @@
 From: "zincentimeter" <zincentimeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
-Date: Thu, 22 Aug 2024 22:32:14 +0000
-Message-ID: <336638.closed.1724365934@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 22:32:42 +0000
+Message-ID: <336638.reopened.1724365962@nixpkgs.nixlore.dev>
 In-Reply-To: <336638@nixpkgs.nixlore.dev>
 References: <336638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

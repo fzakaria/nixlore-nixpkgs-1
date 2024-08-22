@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpv-playlistmanager: 0-unstable-2024-07-28 -> 0-unstable-2024-08-17
-Date: Thu, 22 Aug 2024 07:22:10 +0000
-Message-ID: <336489.patch.a8e93d404a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <336489@nixpkgs.nixlore.dev>
-References: <336489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.16.3 -> 3.17.0
+Date: Thu, 22 Aug 2024 07:28:48 +0000
+Message-ID: <336447.merged.1724311728@nixpkgs.nixlore.dev>
+In-Reply-To: <336447@nixpkgs.nixlore.dev>
+References: <336447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336489/commits/a8e93d404a6b4b9a1ce3a32f6b5656cf8bd7545c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
-index a87ede755163..481b059d7727 100644
---- a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
-@@ -8,13 +8,13 @@
- 
- buildLua rec {
-   pname = "mpv-playlistmanager";
--  version = "0-unstable-2024-07-28";
-+  version = "0-unstable-2024-08-17";
- 
-   src = fetchFromGitHub {
-     owner = "jonniek";
-     repo = "mpv-playlistmanager";
--    rev = "54ed4421f9db5df22524d37e565fe4bb2d12117e";
--    hash = "sha256-RAIyPgqDjKkKcBAzIehpqxCNkWt0Gyxvfo8ycXkjAe0=";
-+    rev = "d733d8c00cb543a646f2ce5ab5c12bef2dfd6756";
-+    hash = "sha256-Pv2+dl9QIIwOYmT4sJmPOBHed5pZLMXZaw80mT4s+WQ=";
-   };
-   passthru.updateScript = unstableGitUpdater { };
- 
+Merged into master as 4b324f9fd88b2f01ffd9bbd1f5b880372d079b95.

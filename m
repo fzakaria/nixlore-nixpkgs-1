@@ -1,36 +1,56 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nix: add nix-team to CODEOWNERS
-Date: Thu, 22 Aug 2024 10:52:00 +0000
-Message-ID: <336519.patch.17c075ff4251@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] electron_29-bin: 29.4.5 -> 29.4.6
+Date: Thu, 22 Aug 2024 10:52:01 +0000
+Message-ID: <336519.patch.b9e69fa38fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/17c075ff42514c5a6ee5760c8e658ac884ca920e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/b9e69fa38fb90c2bb8f868082148ded15990ac17
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update .github/CODEOWNERS
-
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+- Changelog: https://github.com/electron/electron/releases/tag/v29.4.6
+- Diff: https://github.com/electron/electron/compare/refs/tags/v29.4.5...v29.4.6
+- Fixes CVE-2024-6772
+- Fixes CVE-2024-6773
+- Fixes CVE-2024-6774
+- Fixes CVE-2024-6775
+- Fixes CVE-2024-6776
+- Fixes CVE-2024-6777
+- Fixes CVE-2024-6778
+- Fixes CVE-2024-6779
+- Fixes CVE-2024-6989
+- Fixes CVE-2024-6991
 ---
- .github/CODEOWNERS | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index cdd92f530988..7d9214dfe014 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -75,8 +75,8 @@
- # @raitobezarius is not "code owner", but is listed here to be notified of changes
- # pertaining to the Nix package manager.
- # i.e. no authority over those files.
--pkgs/tools/package-management/nix/                    @raitobezarius
--nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius
-+pkgs/tools/package-management/nix/                    @NixOS/nix-team @raitobezarius
-+nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobezarius
- 
- # Nixpkgs documentation
- /maintainers/scripts/db-to-md.sh @jtojnar @ryantm
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 787abe30ef57..a157fc8bef63 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -34,14 +34,14 @@
+     },
+     "29": {
+         "hashes": {
+-            "aarch64-darwin": "c4b1024ef77d3a6380541b3ae3b6cc60748ebdbeed17277cc2dc4b72944c1ddc",
+-            "aarch64-linux": "b27d87b8d0da41cab3c683ac7fa71af84492fe5f9bcd5970da0c73901d18c5f8",
+-            "armv7l-linux": "1f8681870ffda20a4f45afffd850619a55e711b3f6a033a5ac4a659540f7b339",
+-            "headers": "0yzwc2d8hfrsrpg4m7234cyvcx9ch3psx9rsywbli1avzb8rkjdi",
+-            "x86_64-darwin": "e3cf8e623049f18a0d7a7871fb5f14a9150352d7b1c5d59dca8388b3a9b42cb1",
+-            "x86_64-linux": "b81bac1ffa3b0d82837d05212e988854ca9db0350c571857e0851f34443a5ecd"
++            "aarch64-darwin": "077c7abc2c8f1117863141fb5662684fc1320823e0e0aab6c42ad97bcfcceace",
++            "aarch64-linux": "14d5b54ef561cea2ca28c55a877bc1a1a3e360ca2f9e69ab3aa719054eca8552",
++            "armv7l-linux": "9007e44a5cb5b7645455e7895d2039d3264cab2eb0ecf8dbb4295344d392ca74",
++            "headers": "0swfh30yilw6w0qi6cl6ccm3rdvdmpr5s2vaxy5bbmizc88a4jkv",
++            "x86_64-darwin": "9f367006b67a923903e27b0be72a1a578b97936ca36cd91856adf4a278076d67",
++            "x86_64-linux": "2346338e2ffa12276f5b3bc6d63ff357c39f42d260ad45f19471ef7bbf18a389"
+         },
+-        "version": "29.4.5"
++        "version": "29.4.6"
+     },
+     "30": {
+         "hashes": {

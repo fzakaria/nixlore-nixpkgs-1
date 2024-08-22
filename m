@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-unwrapped: 128.1.0esr -> 128.1.1esr
-Date: Thu, 22 Aug 2024 09:04:32 +0000
-Message-ID: <336507.patch.36e6203fb7b1@nixpkgs.nixlore.dev>
-In-Reply-To: <336507@nixpkgs.nixlore.dev>
-References: <336507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlxbf-bootimages: 4.0.3-12704 -> 4.8.0-13249
+Date: Thu, 22 Aug 2024 09:11:29 +0000
+Message-ID: <336317.merged.1724317889@nixpkgs.nixlore.dev>
+In-Reply-To: <336317@nixpkgs.nixlore.dev>
+References: <336317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336507/commits/36e6203fb7b1f46fb5fa604e27d5ae1d52140ab9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336317
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index ec18ec2bfb3e..5ca92ba4ecd5 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -60,8 +60,8 @@ in rec {
-   };
- 
-   thunderbird-128 = common {
--    version = "128.1.0esr";
--    sha512 = "cda64afee45ae20a627116f9475cc4421262db40a7efa09eeafcb6e96f8fad97e8c96e2ecf04466ac4bce99fcebe0c3ce9953fa3fc4f5a92ab6f60e122f58c9a";
-+    version = "128.1.1esr";
-+    sha512 = "91e17d63383b05a7565838c61eda3b642f1bb3b4c43ae78a8810dd6d9ba2e5f10939be17598dd5e87bdf28d6f70ff9e154e54218aaf161bd89a5a6d30b504427";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+Merged into master as 0db241a2912390c856a32ac80ce434778f33d602.

@@ -1,25 +1,18 @@
-From: "champloo" <champloo@users.noreply.github.com>
+From: "Snuupy" <Snuupy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Hyper-V fixes, and Enhanced Guest support option
-Date: Sun, 18 Aug 2024 14:16:19 +0000
-Message-ID: <300418.rc1720987223@nixpkgs.nixlore.dev>
-In-Reply-To: <300418.patch.213121951d85@nixpkgs.nixlore.dev>
-References: <300418@nixpkgs.nixlore.dev> <300418.patch.213121951d85@nixpkgs.nixlore.dev>
+Subject: Re: LibreWolf is missing some settings
+Date: Thu, 22 Aug 2024 09:17:31 +0000
+Message-ID: <300107.c2304179761@nixpkgs.nixlore.dev>
+In-Reply-To: <300107@nixpkgs.nixlore.dev>
+References: <300107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300418#discussion_r1720987223
-X-GitHub-Login: champloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300107#issuecomment-2304179761
+X-GitHub-Login: Snuupy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
-> @@ -10,6 +10,9 @@ in {
->      virtualisation.hypervGuest = {
->        enable = mkEnableOption (lib.mdDoc "Hyper-V Guest Support");
->  
-> +      enhancedSession =
+ 
+> If you want Librewolf on nix, use the flatpak. This needs to be built from the ground up as librewolf to be sure it meets the intent.
 
-```suggestion
-      enhancedSession.enable =
-```
-Should add `.enable` to make @MatthewCash's [suggested change](https://github.com/NixOS/nixpkgs/pull/300418/files#r1643678489) work or remove `.enable` from both
+I tried the flatpak but the cursor size is way too small on hidpi displays https://github.com/flathub/io.gitlab.librewolf-community/issues/121. Firefox flatpak on nixos has this issue as well.

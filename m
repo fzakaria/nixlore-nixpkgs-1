@@ -1,39 +1,34 @@
-From: "PERARD-G N." <MadMcCrow@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] hashlink: add haxelib library to output (#257628)
-Date: Thu, 22 Aug 2024 10:51:42 +0000
-Message-ID: <336519.patch.7a17a035e348@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nixos/wordpress: update .htaccess for httpd
+Date: Thu, 22 Aug 2024 10:51:43 +0000
+Message-ID: <336519.patch.a1bd79373af5@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/7a17a035e348d7ad7e427043796d2ce72b4bae62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/a1bd79373af5a99a439787ca9440c01b5f991b3b
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/interpreters/hashlink/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Update standard wordpress .htaccess content if using httpd
+according to [1] (as of 2024-06-26)
 
-diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
-index 2c8da6002894..f017e1a43c86 100644
---- a/pkgs/development/interpreters/hashlink/default.nix
-+++ b/pkgs/development/interpreters/hashlink/default.nix
-@@ -44,6 +44,15 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ getconf ];
- 
-+  # append default installPhase with library install for haxe
-+  postInstall = let
-+    haxelibPath = "$out/lib/haxe/hashlink/${lib.replaceStrings [ "." ] [ "," ] version}";
-+  in ''
-+    mkdir -p "${haxelibPath}"
-+    echo -n "${version}" > "${haxelibPath}/../.current"
-+    cp -r other/haxelib/* "${haxelibPath}"
-+  '';
-+
-   postFixup = lib.optionalString stdenv.isDarwin ''
-     install_name_tool -change libhl.dylib $out/lib/libhl.dylib $out/bin/hl
-   '';
+[1]: https://developer.wordpress.org/advanced-administration/server/web-server/httpd/
+---
+ nixos/modules/services/web-apps/wordpress.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+index 37c39608edae..ea771c358814 100644
+--- a/nixos/modules/services/web-apps/wordpress.nix
++++ b/nixos/modules/services/web-apps/wordpress.nix
+@@ -426,6 +426,7 @@ in
+             # standard wordpress .htaccess contents
+             <IfModule mod_rewrite.c>
+               RewriteEngine On
++              RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+               RewriteBase /
+               RewriteRule ^index\.php$ - [L]
+               RewriteCond %{REQUEST_FILENAME} !-f

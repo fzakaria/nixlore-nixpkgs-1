@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: use nvidia explicit sync vendored patches
-Date: Thu, 22 Aug 2024 20:02:07 +0000
-Message-ID: <336304.r2255544882@nixpkgs.nixlore.dev>
-In-Reply-To: <336304@nixpkgs.nixlore.dev>
-References: <336304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMozillaMach: prune patches, support rust-cbindgen 0.27, backport fix for explicity sync on nvidia gpus
+Date: Thu, 22 Aug 2024 20:03:05 +0000
+Message-ID: <336204.c2305534801@nixpkgs.nixlore.dev>
+In-Reply-To: <336204@nixpkgs.nixlore.dev>
+References: <336204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336304#pullrequestreview-2255544882
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336204#issuecomment-2305534801
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Since `librewolf` fails to build at `master` and `nixos-unstable`. And proposed patch fixes `librewolf` build and Librewolf works with fix. (I tested it.) I'm in favor of merging this early.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+We're yanking 115 because we have 128.

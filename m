@@ -1,34 +1,28 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: 1.7.5 -> 1.7.7; clash-verge-rev: build from source; clash-verge-rev: add bot-wxt1221 as maintainers;
-Date: Thu, 22 Aug 2024 14:09:36 +0000
-Message-ID: <335998.rc1727136450@nixpkgs.nixlore.dev>
-In-Reply-To: <335998.patch.766b1bc091de@nixpkgs.nixlore.dev>
-References: <335998@nixpkgs.nixlore.dev> <335998.patch.766b1bc091de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-cli-extensions.ssh: init at 2.0.5
+Date: Thu, 22 Aug 2024 14:11:19 +0000
+Message-ID: <335987.rc1727139710@nixpkgs.nixlore.dev>
+In-Reply-To: <335987.patch.6b4c53fe0f97@nixpkgs.nixlore.dev>
+References: <335987@nixpkgs.nixlore.dev> <335987.patch.6b4c53fe0f97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335998#discussion_r1727136450
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335987#discussion_r1727139710
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-> @@ -1,66 +1,179 @@
+> diff --git a/pkgs/development/python-modules/oschmod/default.nix b/pkgs/development/python-modules/oschmod/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
+> +  pyproject = true;
 > +
-> +  postPatch = ''
-> +    substituteInPlace ./tauri.conf.json \
-> +      --replace-fail '"distDir": "../dist",' '"distDir": "${webui}",' \
-> +      --replace-fail '"beforeBuildCommand": "pnpm run web:build"' '"beforeBuildCommand": ""'
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-vsmSFvMWFe5lOypch8rPtOS2GEwOn3HaGGMA2srpdPM=";
+> +  };
+> +  build-system = [ setuptools ];
 > +
-> +    mkdir -p ./sidecar
-> +    ln -s ${mihomo}/bin/mihomo sidecar/verge-mihomo-${rust.envVars.rustHostPlatform}
 
-I thought we should use something like
-
-```
-    substituteInPlace src/core/core.rs \
-      --replace-fail 'new_sidecar(clash_core)?' 'new(clash_core)'
-```
-
-to make clash verge find core from path so that we don't need to hardcode the core. If the user want to use a different core they don't need to rebuild the whole clash-verge.
+Could you please enable tests with `pytestCheckHook` and `pythonImportsCheck` later?
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#testing-python-packages-testing-python-packages

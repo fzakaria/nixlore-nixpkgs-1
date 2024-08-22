@@ -1,26 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_19: fix building libclc, add aliases
-Date: Thu, 22 Aug 2024 09:25:46 +0000
-Message-ID: <336465.rc1726692262@nixpkgs.nixlore.dev>
-In-Reply-To: <336465@nixpkgs.nixlore.dev>
-References: <336465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linearmouse: init at 0.10.0
+Date: Thu, 22 Aug 2024 09:26:23 +0000
+Message-ID: <336421.rc1726693321@nixpkgs.nixlore.dev>
+In-Reply-To: <336421.patch.d3d9607a3e3c@nixpkgs.nixlore.dev>
+References: <336421@nixpkgs.nixlore.dev> <336421.patch.d3d9607a3e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#discussion_r1726692262
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336421#discussion_r1726693321
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libclc/find-program.patch b/pkgs/development/compilers/llvm/common/libclc/find-program.patch
-> @@ -0,0 +1,11 @@
-> +--- a/CMakeLists.txt	2024-08-21 20:41:19.301382341 -0700
-> ++++ b/CMakeLists.txt	2024-08-21 20:41:31.098001312 -0700
-> +@@ -55,7 +55,7 @@
-> +   # Import required tools
-> +   if( NOT EXISTS ${LIBCLC_CUSTOM_LLVM_TOOLS_BINARY_DIR} )
-> +     foreach( tool IN ITEMS clang llvm-as llvm-link opt )
-> +-      find_program( LLVM_TOOL_${tool} ${tool} PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )
-> ++      find_program( LLVM_TOOL_${tool} ${tool} )
+> diff --git a/pkgs/by-name/li/linearmouse/package.nix b/pkgs/by-name/li/linearmouse/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      /usr/bin/hdiutil detach $mnt -force
+> +      rm -rf $mnt
+> +    }
+> +    trap finish EXIT
+> +
+> +    /usr/bin/hdiutil attach -nobrowse -mountpoint $mnt $src
+> +    cp -a $mnt/LinearMouse.app $PWD/
+> +  '';
 
-Can you please explain why we need this, ideally in the commit message?
+Isn't there a default hook with 7z now?

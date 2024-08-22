@@ -1,19 +1,22 @@
-From: "notpeter" <notpeter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.148.1 -> 0.149.3
-Date: Thu, 22 Aug 2024 14:33:35 +0000
-Message-ID: <336135.c2304830614@nixpkgs.nixlore.dev>
-In-Reply-To: <336135@nixpkgs.nixlore.dev>
-References: <336135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.blessings: drop
+Date: Thu, 22 Aug 2024 14:33:40 +0000
+Message-ID: <336152.rc1727179264@nixpkgs.nixlore.dev>
+In-Reply-To: <336152.patch.b02dc5f58a4b@nixpkgs.nixlore.dev>
+References: <336152@nixpkgs.nixlore.dev> <336152.patch.b02dc5f58a4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336135#issuecomment-2304830614
-X-GitHub-Login: notpeter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336152#discussion_r1727179264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Can you add the [backport release-24.05](https://github.com/NixOS/nixpkgs/labels/backport%20release-24.05) label to this PR (and PR's going forward) to get this into the `24.05` channel? 
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -327,6 +327,7 @@ mapAliases ({
+>    mrkd = throw "mrkd has been promoted to a top-level attribute name: `pkgs.mrkd`"; # added 2023-08-01
+>    multi_key_dict = multi-key-dict; # added 2023-11-05
+>    mutmut = throw "mutmut has been promoted to a top-level attribute name: `pkgs.mutmut`"; # added 2022-10-02
+> +  n3fit = throw "n3fit has been removed since it relies on a dependency that was removed"; # added 2024-08-24
 
-The current release in `24.05` is an abandoned pre-release prior to the Zed Linux launch.  This build is outdated and broken and entirely unsuitable for continued distribution.
-
-Vscode receives this treatment where [vscode in unstable](https://search.nixos.org/packages?channel=unstable&show=vscode&from=0&size=50&sort=relevance&type=packages&query=vscode) and [vscode in 24.05](https://search.nixos.org/packages?channel=24.05&show=vscode&from=0&size=50&sort=relevance&type=packages&query=vscode) are identical up-to-date versions (1.92.0 is the newest major version from July 2024).  I believe Zed should be maintained similarly.
+and here

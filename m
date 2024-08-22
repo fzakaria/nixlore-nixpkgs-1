@@ -1,57 +1,78 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [24.05 backport] nodejs changes
-Date: Thu, 22 Aug 2024 16:15:52 +0000
-Message-ID: <336570@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nodejs_18: pin to Python 3.11, fix tests with OpenSSL 3.0.14
+Date: Thu, 22 Aug 2024 16:15:53 +0000
+Message-ID: <336570.patch.20c713471050@nixpkgs.nixlore.dev>
+In-Reply-To: <336570@nixpkgs.nixlore.dev>
+References: <336570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336570/commits/20c7134710504bff8546951e33276e52145e4b33
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Generated with
-```sh
-for commit in $(git log HEAD...origin/staging --reverse --pretty=format:"%H" -- pkgs/development/web/nodejs/); do
-             echo "About to cherry-pick $commit";
-             git cherry-pick -x "$commit";
-             read -p "Press any key to resume ...";
-done
-```
-I only picked the commits that did not break the builds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7c1177c514661cdd8b9592905a234db6068f0d0c)
 ---
+ .../web/nodejs/v18-openssl-3.0.14.patch       | 24 +++++++++++++++++++
+ pkgs/development/web/nodejs/v18.nix           |  5 ++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336570
-base-commit: 75805939fd9cda5ee1f5d72de7865ca7d39cd760
+diff --git a/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
+new file mode 100644
+index 000000000000..b63fb8ad1303
+--- /dev/null
++++ b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
+@@ -0,0 +1,24 @@
++diff --git a/test/parallel/test-tls-alpn-server-client.js b/test/parallel/test-tls-alpn-server-client.js
++index 522dd34ad2..3f0ee2a0f9 100644
++--- a/test/parallel/test-tls-alpn-server-client.js
+++++ b/test/parallel/test-tls-alpn-server-client.js
++@@ -195,7 +195,8 @@ function TestALPNCallback() {
++ 
++     // Callback picks 2nd preference => undefined => ALPN rejected:
++     assert.strictEqual(results[1].server, undefined);
++-    assert.strictEqual(results[1].client.error.code, 'ECONNRESET');
+++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
+++    assert.ok(allowedErrors.includes(results[1].client.error.code), `'${results[1].client.error.code}' was not one of ${allowedErrors}.`);
++ 
++     TestBadALPNCallback();
++   });
++@@ -218,7 +219,8 @@ function TestBadALPNCallback() {
++   runTest(clientsOptions, serverOptions, function(results) {
++     // Callback returns 'http/5' => doesn't match client ALPN => error & reset
++     assert.strictEqual(results[0].server, undefined);
++-    assert.strictEqual(results[0].client.error.code, 'ECONNRESET');
+++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
+++    assert.ok(allowedErrors.includes(results[0].client.error.code), `'${results[0].client.error.code}' was not one of ${allowedErrors}.`);
++ 
++     TestALPNOptionsCallback();
++   });
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index c1c087f17357..1101fbdf725d 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python3, fetchpatch2, enableNpm ? true }:
++{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python311, fetchpatch2, enableNpm ? true }:
+ 
+ let
+   # Clang 16+ cannot build Node v18 due to -Wenum-constexpr-conversion errors.
+@@ -14,7 +14,7 @@ let
+     inherit openssl;
+     stdenv = ensureCompatibleCC pkgs;
+     buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
+-    python = python3;
++    python = python311;
+   };
+ 
+   gypPatches = callPackage ./gyp-patches.nix { } ++ [
+@@ -32,6 +32,7 @@ buildNodejs {
+     ./node-npm-build-npm-package-logic.patch
+     ./trap-handler-backport.patch
+     ./use-correct-env-in-tests.patch
++    ./v18-openssl-3.0.14.patch
+     (fetchpatch2 {
+       url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+       hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";

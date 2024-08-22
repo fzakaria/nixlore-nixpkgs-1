@@ -1,65 +1,56 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] tdom: init at 0.9.4
-Date: Thu, 22 Aug 2024 10:51:20 +0000
-Message-ID: <336519.patch.1f7f46faadeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] pyright: 1.1.376 -> 1.1.377
+Date: Thu, 22 Aug 2024 10:51:21 +0000
+Message-ID: <336519.patch.eb71ce3f99a4@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/1f7f46faadeb7708c75dfa16b4870a7070421e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/eb71ce3f99a427ef5ee7e9f0f610da6aa016025b
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/td/tdom/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/td/tdom/package.nix
+ pkgs/by-name/py/pyright/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/td/tdom/package.nix b/pkgs/by-name/td/tdom/package.nix
-new file mode 100644
-index 000000000000..3cd36bde2e03
---- /dev/null
-+++ b/pkgs/by-name/td/tdom/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  tcl,
-+  fetchzip,
-+  expat,
-+  gumbo,
-+  pkg-config,
-+}:
-+
-+tcl.mkTclDerivation rec {
-+  pname = "tdom";
-+  version = "0.9.4";
-+
-+  src = fetchzip {
-+    url = "http://tdom.org/downloads/tdom-${version}-src.tgz";
-+    hash = "sha256-7RvHzb4ae1HbJGkXCd68B23q/zhEK6ysYOnT6yeTLU8=";
-+  };
-+
-+  buildInputs = [
-+    expat
-+    gumbo
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  configureFlags = [
-+    "--enable-html5"
-+    "--with-expat=${lib.getDev expat}"
-+  ];
-+
-+  doInstallCheck = true;
-+  installCheckTarget = "test";
-+
-+  meta = {
-+    description = "XML / DOM / XPath / XSLT / HTML / JSON implementation for Tcl";
-+    homepage = "http://www.tdom.org";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ fgaz ];
-+  };
-+}
+diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
+index 555e3cab65be..5f24f8e592bc 100644
+--- a/pkgs/by-name/py/pyright/package.nix
++++ b/pkgs/by-name/py/pyright/package.nix
+@@ -1,13 +1,13 @@
+ { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
+ 
+ let
+-  version = "1.1.376";
++  version = "1.1.377";
+ 
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "pyright";
+     rev = "${version}";
+-    hash = "sha256-OxLZF2ZqAHdiXRAO+bC9e9gU05di+NufZhmN/wesm3I=";
++    hash = "sha256-OvdA3IFUdeBEU97+F9C86k6PDGOYggExj+ZoIt77PuI=";
+   };
+ 
+   patchedPackageJSON = runCommand "package.json" { } ''
+@@ -37,7 +37,7 @@ let
+     pname = "pyright-internal";
+     inherit version src;
+     sourceRoot = "${src.name}/packages/pyright-internal";
+-    npmDepsHash = "sha256-j7+uigtOnYFqHKxcnOJWaQcvGoHJ5FM3BkW6folfkuw=";
++    npmDepsHash = "sha256-nvqg0145zW+4uvgoATWqzexQVmUBmateowxd6E14Tl8=";
+     dontNpmBuild = true;
+     installPhase = ''
+       runHook preInstall
+@@ -51,7 +51,7 @@ buildNpmPackage rec {
+   inherit version src;
+ 
+   sourceRoot = "${src.name}/packages/pyright";
+-  npmDepsHash = "sha256-m66enEsj5G0jq3xTnJySIc9bS9SW6YagO00H37lIEIU=";
++  npmDepsHash = "sha256-aTBk8O6yEwOt1N/WaFOOfPZvfILZ5x7E2vm9N7+qth4=";
+ 
+   postPatch = ''
+     chmod +w ../../

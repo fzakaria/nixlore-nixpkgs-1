@@ -1,17 +1,24 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gguf: 0.6.0 -> 0.9.1
-Date: Thu, 22 Aug 2024 01:35:21 +0000
-Message-ID: <336294.r2252739934@nixpkgs.nixlore.dev>
-In-Reply-To: <336294@nixpkgs.nixlore.dev>
-References: <336294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: 1.15.0 -> 1.15.4
+Date: Thu, 22 Aug 2024 02:20:55 +0000
+Message-ID: <336188.c2303550214@nixpkgs.nixlore.dev>
+In-Reply-To: <336188@nixpkgs.nixlore.dev>
+References: <336188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336294#pullrequestreview-2252739934
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336188#issuecomment-2303550214
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: mitchmindtree <mitchmindtree@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-336188-to-release-24.05 origin/release-24.05
+cd .worktree/backport-336188-to-release-24.05
+git switch --create backport-336188-to-release-24.05
+git cherry-pick -x 27d5b878eabcf7e9fd88ab7e58e96916da59bf42
+```

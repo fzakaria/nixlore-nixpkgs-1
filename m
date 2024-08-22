@@ -1,12 +1,12 @@
 From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: fixup ZoomWebviewHost cannot launch
-Date: Thu, 22 Aug 2024 15:26:51 +0000
-Message-ID: <327271.rc1727344755@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 15:47:32 +0000
+Message-ID: <327271.rc1727399417@nixpkgs.nixlore.dev>
 In-Reply-To: <327271.patch.46877fd93276@nixpkgs.nixlore.dev>
 References: <327271@nixpkgs.nixlore.dev> <327271.patch.46877fd93276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327271#discussion_r1727344755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327271#discussion_r1727399417
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    mv $out/opt/zoom/ZoomWebviewHost $out/opt/zoom/.ZoomWebviewHost
 > +    makeWrapper $out/opt/zoom/.ZoomWebviewHost $out/opt/zoom/ZoomWebviewHost \
+> +      --prefix LD_LIBRARY_PATH ":" ${libs}
 
 ```suggestion
-    wrapProgram $out/opt/zoom/ZoomWebviewHost \
+      --prefix LD_LIBRARY_PATH ":" "${libs}:$out/opt/zoom/cef:$out/opt/zoom/Qt/lib"
 ```

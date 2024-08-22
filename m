@@ -1,53 +1,35 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Georges Dubus" <georges.dubus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] tclvfs: init at 1.4-unstable-2023-11-23
-Date: Thu, 22 Aug 2024 10:51:16 +0000
-Message-ID: <336519.patch.dace98b7fc20@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] apache-jena-fuseki: fix provided scripts
+Date: Thu, 22 Aug 2024 10:51:17 +0000
+Message-ID: <336519.patch.de57c4dbffb2@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/dace98b7fc20d0d52d2040ebf533b3e325d7f01b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/de57c4dbffb2cf1096abfa6fc16dd26ae020e740
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tc/tclvfs/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/tc/tclvfs/package.nix
+Fuseki provides a suite of utility scripts that don't need to be wrapped,
+but that are broken by the wrapping because they look at their own name.
 
-diff --git a/pkgs/by-name/tc/tclvfs/package.nix b/pkgs/by-name/tc/tclvfs/package.nix
-new file mode 100644
-index 000000000000..9ac69b5bb153
---- /dev/null
-+++ b/pkgs/by-name/tc/tclvfs/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  tcl,
-+  fetchzip,
-+}:
-+
-+tcl.mkTclDerivation {
-+  pname = "tclvfs";
-+  version = "1.4-unstable-2023-11-23";
-+
-+  src = fetchzip {
-+    url = "https://core.tcl-lang.org/tclvfs/tarball/8cdab08997fe82d8/tclvfs-8cdab08997fe82d8.tar.gz";
-+    hash = "sha256-DzZ4Puwscbr0KarMyEKeah7jDJy7cfKNBbBSh0boaUw=";
-+  };
-+
-+  meta = {
-+    description = "Tcl extension that exposes Tcl's Virtual File System (VFS) subsystem to the script level";
-+    homepage = "https://core.tcl.tk/tclvfs";
-+    license = lib.licenses.tcltk;
-+    longDescription = ''
-+      The TclVfs project aims to provide an extension to the Tcl language which
-+      allows Virtual Filesystems to be built using Tcl scripts only. It is also
-+      a repository of such Tcl-implemented filesystems (metakit, zip, ftp, tar,
-+      http, webdav, namespace, url)
-+    '';
-+    maintainers = with lib.maintainers; [ fgaz ];
-+  };
-+}
+By only wrapping the actual fuseki binaries, we fix the issue.
+---
+ pkgs/servers/nosql/apache-jena/fuseki-binary.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+index 65a5b720d468..ade900bacb60 100644
+--- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
++++ b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     cp -r . "$out"
+     chmod +x $out/fuseki
+     ln -s "$out"/{fuseki-backup,fuseki-server,fuseki} "$out/bin"
+-    for i in "$out"/bin/*; do
++    for i in "$out"/bin/fuseki*; do
+       # It is necessary to set the default $FUSEKI_BASE directory to a writable location
+       # By default it points to $FUSEKI_HOME/run which is in the nix store
+       wrapProgram "$i" \

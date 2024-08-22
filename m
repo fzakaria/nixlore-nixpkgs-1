@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] vimPlugins: add ddc.vim and related plugins
-Date: Thu, 22 Aug 2024 15:33:00 +0000
-Message-ID: <293289.rc1727367481@nixpkgs.nixlore.dev>
-In-Reply-To: <293289.patch.067065d5fb56@nixpkgs.nixlore.dev>
-References: <293289@nixpkgs.nixlore.dev> <293289.patch.067065d5fb56@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 15:50:11 +0000
+Message-ID: <293289.rc1727403865@nixpkgs.nixlore.dev>
+In-Reply-To: <293289.rc1727367481@nixpkgs.nixlore.dev>
+References: <293289@nixpkgs.nixlore.dev> <293289.rc1727367481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293289#discussion_r1727367481
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293289#discussion_r1727403865
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    dependencies = with self; [ ddc-vim ];
 > +  };
 
-This plugin also depends on pum, so this PR is blocked by #293288, right?
+Yup, I was about to comment to that effect!
+
+I also still need to update my own vim config to point at this branch and verify all is well.

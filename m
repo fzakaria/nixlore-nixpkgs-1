@@ -1,34 +1,29 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netlify-cli: Use --replace-fail
-Date: Thu, 22 Aug 2024 12:33:47 +0000
-Message-ID: <336530.patch.4defdf58a033@nixpkgs.nixlore.dev>
-In-Reply-To: <336530@nixpkgs.nixlore.dev>
-References: <336530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
+Date: Thu, 22 Aug 2024 12:37:28 +0000
+Message-ID: <336414.rc1726975984@nixpkgs.nixlore.dev>
+In-Reply-To: <336414.rc1726619831@nixpkgs.nixlore.dev>
+References: <336414@nixpkgs.nixlore.dev> <336414.rc1726619831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336530/commits/4defdf58a0335305f549ce9c12b6b5d936ea88e1
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#discussion_r1726975984
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes sure it's not effectively dead code.
+> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+> @@ -394,4 +394,64 @@ rec {
+> [...]
+> +    `f0`
+> +    : The function or non-function to convert to an extending function.
+> +
+> +    # Type
+> +
+> +    ```
+> +    toExtension ::: (a | a -> a | a -> a -> a) -> a -> a -> a
+> +    a = AttrSet & !Function
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/web/netlify-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The purpose of `toExtension` is to make `toExtension (final: prev: resultTemplate)`, `toExtension (prev: resultTemplate)`, and `toExtension result` all evaluate to `final: prev: resultTemplate`, which doesn't hold when the result is a function/callable.
 
-diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
-index a754f3c0ed7c..44571e7827a9 100644
---- a/pkgs/development/web/netlify-cli/default.nix
-+++ b/pkgs/development/web/netlify-cli/default.nix
-@@ -30,7 +30,7 @@ in buildNpmPackage rec {
-   inherit pname version src;
- 
-   postPatch = ''
--    substituteInPlace package.json --replace 'is-ci ||' 'true ||'
-+    substituteInPlace package.json --replace-fail 'is-ci ||' 'true ||'
-     rm -rf site
-     ln -s ${site} site
-   '';
+Another implementation assumption is that `(final: prev: resultTemplate)` could take `prev` without error, which suggests that the "`prev`-space" is a subset of the "`final`-space." Therefore, the `prev` type is a sub-type of `final`. They are likely to share the same type in Nix Language.

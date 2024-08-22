@@ -1,56 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pyright: 1.1.376 -> 1.1.377
-Date: Thu, 22 Aug 2024 10:51:21 +0000
-Message-ID: <336519.patch.eb71ce3f99a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] openscad-unstable: 2024-07-24 -> 2024-08-17
+Date: Thu, 22 Aug 2024 10:51:22 +0000
+Message-ID: <336519.patch.d3e3585ea350@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/eb71ce3f99a427ef5ee7e9f0f610da6aa016025b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/d3e3585ea350a183300de46bd177c080d81014ef
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyright/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
-index 555e3cab65be..5f24f8e592bc 100644
---- a/pkgs/by-name/py/pyright/package.nix
-+++ b/pkgs/by-name/py/pyright/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
- 
- let
--  version = "1.1.376";
-+  version = "1.1.377";
- 
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index b0881fe10e05..4e3237a68292 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -82,12 +82,12 @@ in
+ # clang consume much less RAM than GCC
+ clangStdenv.mkDerivation rec {
+   pname = "openscad-unstable";
+-  version = "2024-07-24";
++  version = "2024-08-17";
    src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "pyright";
-     rev = "${version}";
--    hash = "sha256-OxLZF2ZqAHdiXRAO+bC9e9gU05di+NufZhmN/wesm3I=";
-+    hash = "sha256-OvdA3IFUdeBEU97+F9C86k6PDGOYggExj+ZoIt77PuI=";
+     owner = "openscad";
+     repo = "openscad";
+-    rev = "48f4430b12c29a95ab89ffdd8307205d7189421c";
+-    hash = "sha256-A75JHmWVNlgURb5one5JFkztCrVff2RbyaDaObUp4ZY=";
++    rev = "a16ca2a670840cfecb76254967380385d4d573cb";
++    hash = "sha256-YadbrYaxxdVNejasFW0MbcYwjwTHHQbVjqen9PKEsYQ=";
+     fetchSubmodules = true;
    };
- 
-   patchedPackageJSON = runCommand "package.json" { } ''
-@@ -37,7 +37,7 @@ let
-     pname = "pyright-internal";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/pyright-internal";
--    npmDepsHash = "sha256-j7+uigtOnYFqHKxcnOJWaQcvGoHJ5FM3BkW6folfkuw=";
-+    npmDepsHash = "sha256-nvqg0145zW+4uvgoATWqzexQVmUBmateowxd6E14Tl8=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -51,7 +51,7 @@ buildNpmPackage rec {
-   inherit version src;
- 
-   sourceRoot = "${src.name}/packages/pyright";
--  npmDepsHash = "sha256-m66enEsj5G0jq3xTnJySIc9bS9SW6YagO00H37lIEIU=";
-+  npmDepsHash = "sha256-aTBk8O6yEwOt1N/WaFOOfPZvfILZ5x7E2vm9N7+qth4=";
- 
-   postPatch = ''
-     chmod +w ../../
+   patches = [ ./test.diff ];

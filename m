@@ -1,49 +1,47 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agdaPackages.agda-prelude: unstable-2023-10-04 -> unstable-2024-08-22
-Date: Thu, 22 Aug 2024 08:59:54 +0000
-Message-ID: <336504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agdaPackages.agda-prelude: unstable-2023-10-04 -> unstable-2024-08-22
+Date: Thu, 22 Aug 2024 08:59:55 +0000
+Message-ID: <336504.patch.606a1663e558@nixpkgs.nixlore.dev>
+In-Reply-To: <336504@nixpkgs.nixlore.dev>
+References: <336504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336504/commits/606a1663e55845c8c5d95d18644c15bd904a26b2
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds compatibility with Agda 2.7.0.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/agda/agda-prelude/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336504
-base-commit: 129c77de90949bd6d5c161f5619a331ab414840e
+diff --git a/pkgs/development/libraries/agda/agda-prelude/default.nix b/pkgs/development/libraries/agda/agda-prelude/default.nix
+index f2959f203a6f..661ffd71f839 100644
+--- a/pkgs/development/libraries/agda/agda-prelude/default.nix
++++ b/pkgs/development/libraries/agda/agda-prelude/default.nix
+@@ -1,14 +1,14 @@
+ { lib, mkDerivation, fetchFromGitHub }:
+ 
+ mkDerivation rec {
+-  version = "unstable-2023-10-04";
++  version = "unstable-2024-08-22";
+   pname = "agda-prelude";
+ 
+   src = fetchFromGitHub {
+     owner = "UlfNorell";
+     repo = "agda-prelude";
+-    rev = "ff3b13253612caf0784a06e2d7d0f30be16c32e4";
+-    hash = "sha256-A05uDv3fJqKncea9AL6eQa0XAskLZwAIUl1OAOVeP8I=";
++    rev = "4230566d3ae229b6a00258587651ac7bfd38d088";
++    hash = "sha256-ab+KojzRbkUTAFNH5OA78s0F5SUuXTbliai6badveg4=";
+   };
+ 
+   preConfigure = ''
+@@ -24,6 +24,5 @@ mkDerivation rec {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+     maintainers = with maintainers; [ mudri alexarice turion ];
+-    broken = true;  # currently not compatible with Agda 2.7.0
+   };
+ }

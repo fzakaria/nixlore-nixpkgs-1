@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tusooa" <tusooa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatblade: 0.4.0 -> 0.6.2
-Date: Thu, 22 Aug 2024 12:49:46 +0000
-Message-ID: <334831.merged.1724330986@nixpkgs.nixlore.dev>
-In-Reply-To: <334831@nixpkgs.nixlore.dev>
-References: <334831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kazv: init at 0.5.0
+Date: Thu, 22 Aug 2024 13:03:32 +0000
+Message-ID: <334844.rc1727017545@nixpkgs.nixlore.dev>
+In-Reply-To: <334844.rc1726898461@nixpkgs.nixlore.dev>
+References: <334844@nixpkgs.nixlore.dev> <334844.rc1726898461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334844#discussion_r1727017545
+X-GitHub-Login: tusooa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d19b041dc86d609c8b216793fe03390e2a78938e.
+> diff --git a/pkgs/by-name/li/libkazv/package.nix b/pkgs/by-name/li/libkazv/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    libmicrohttpd
+> +    olm
+> +    nlohmann_json
+> +    zug
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    # Catch2::Catch2WithMain target isn't found
+
+I don't use nix but https://github.com/XYenon/nur-packages has a packaging of kazv & libkazv, you might want to refer to that.

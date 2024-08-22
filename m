@@ -1,41 +1,127 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Pantheon updates 2024-08-22
-Date: Thu, 22 Aug 2024 15:14:54 +0000
-Message-ID: <336559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pantheon.appcenter: 7.4.0-unstable-2024-02-07 -> 8.0.0
+Date: Thu, 22 Aug 2024 15:14:55 +0000
+Message-ID: <336559.patch.fa2aacff8ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <336559@nixpkgs.nixlore.dev>
+References: <336559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336559/commits/fa2aacff8ca15903f33fba6290bd7c7baa92ecf9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/appcenter/compare/fce55d9373bfb82953191b32e276a2129ffcb8c1...8.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/336559
-base-commit: 0a4ab06664e6fc21cb02a2b471f7d80b18eeb5fe
+ .../pantheon/apps/appcenter/default.nix       | 71 +++++++++----------
+ 1 file changed, 34 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index 053a8ff4ae3b..cddec98892f4 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -1,69 +1,66 @@
+-{ lib
+-, stdenv
+-, nix-update-script
+-, appstream
+-, dbus
+-, fetchFromGitHub
+-, flatpak
+-, glib
+-, granite
+-, gtk3
+-, json-glib
+-, libgee
+-, libhandy
+-, libportal-gtk3
+-, libsoup_3
+-, libxml2
+-, meson
+-, ninja
+-, pkg-config
+-, vala
+-, polkit
+-, wrapGAppsHook3
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  sassc,
++  vala,
++  wrapGAppsHook4,
++  appstream,
++  dbus,
++  flatpak,
++  glib,
++  granite7,
++  gtk4,
++  json-glib,
++  libadwaita,
++  libgee,
++  libportal-gtk4,
++  libsoup_3,
++  libxml2,
++  polkit,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "appcenter";
+-  version = "7.4.0-unstable-2024-02-07";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+-    # Add support for AppStream 1.0.
+-    # https://github.com/elementary/appcenter/pull/2099
+-    # nixpkgs-update: no auto update
+-    rev = "fce55d9373bfb82953191b32e276a2129ffcb8c1";
+-    hash = "sha256-7VYiE1RkaqN1Yg4pFUBs6k8QjoljYFDgQ9jCTLG3uyk=";
++    rev = version;
++    hash = "sha256-j2S8E/sdtkir3lhN1yg4qOjcvxlriXpapsPuANPqhcc=";
+   };
+ 
+   nativeBuildInputs = [
+-    dbus # for pkg-config
+     meson
+     ninja
+     pkg-config
++    sassc
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     appstream
++    dbus
+     flatpak
+     glib
+-    granite
+-    gtk3
++    granite7
++    gtk4
+     json-glib
++    libadwaita
+     libgee
+-    libhandy
+-    libportal-gtk3
++    libportal-gtk4
+     libsoup_3
+     libxml2
+     polkit
+   ];
+ 
+   mesonFlags = [
+-    # We don't have a working nix packagekit backend yet.
+-    "-Dpackagekit_backend=false"
+-    "-Dubuntu_drivers_backend=false"
+     "-Dpayments=false"
+     "-Dcurated=false"
+   ];

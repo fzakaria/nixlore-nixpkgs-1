@@ -1,17 +1,15 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplctag: 2.6.1 -> 2.6.2
-Date: Thu, 22 Aug 2024 19:52:41 +0000
-Message-ID: <336538.r2255529104@nixpkgs.nixlore.dev>
-In-Reply-To: <336538@nixpkgs.nixlore.dev>
-References: <336538@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Music Assistant Companion App
+Date: Thu, 22 Aug 2024 20:01:41 +0000
+Message-ID: <336511.c2305532508@nixpkgs.nixlore.dev>
+In-Reply-To: <336511@nixpkgs.nixlore.dev>
+References: <336511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336538#pullrequestreview-2255529104
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336511#issuecomment-2305532508
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: storvik <storvik@users.noreply.github.com>
+Also relevant: [music-assistant/frontend](https://github.com/music-assistant/frontend).

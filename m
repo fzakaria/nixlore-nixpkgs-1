@@ -1,55 +1,57 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "Chris Dombroski" <cdombroski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zwave-js-ui: init at 9.27.8; nixos/zwave-js-ui: init module
-Date: Thu, 22 Aug 2024 21:05:53 +0000
-Message-ID: <336623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zwave-js-ui: init at 9.27.8
+Date: Thu, 22 Aug 2024 21:05:54 +0000
+Message-ID: <336623.patch.a322c9280a96@nixpkgs.nixlore.dev>
+In-Reply-To: <336623@nixpkgs.nixlore.dev>
+References: <336623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336623/commits/a322c9280a96012e3e759e2e4534ed6e5e2b3699
 X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves #230686
-
-zwave-js-ui is a full featured Z-Wave Control Panel and MQTT Gateway
-
-This PR incorporates both a package and a module to create a service for it if desired
-
-Second package and first module, so let me know if something needs to be changed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #230686
 ---
+ pkgs/by-name/zw/zwave-js-ui/package.nix | 31 +++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/zw/zwave-js-ui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336623
-base-commit: 0b2095fb4827f7732c9895439a6dfc954fd69a9d
+diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
+new file mode 100644
+index 000000000000..7beef4bad52c
+--- /dev/null
++++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nixosTests,
++}:
++
++buildNpmPackage rec {
++  pname = "zwave-js-ui";
++  version = "9.27.8";
++
++  src = fetchFromGitHub {
++    owner = "zwave-js";
++    repo = "zwave-js-ui";
++    tag = "v${version}";
++    hash = "sha256-6Twyzt2BMozph39GMG3JghA54LYi40c1+WfSbAAO2oM=";
++  };
++  npmDepsHash = "sha256-2cDuRCxyn/wNgZks2Qg+iwqRX8CVRz8qVYh4ZlCR55I=";
++
++  passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
++
++  meta = {
++    description = "Full featured Z-Wave Control Panel and MQTT Gateway";
++    homepage = "https://zwave-js.github.io/zwave-js-ui/";
++    license = lib.licenses.mit;
++    downloadPage = "https://github.com/zwave-js/zwave-js-ui/releases";
++    changelog = "https://github.com/zwave-js/zwave-js-ui/blob/v${version}/CHANGELOG.md";
++    mainProgram = "zwave-js-ui";
++    maintainers = with lib.maintainers; [ cdombroski ];
++  };
++}

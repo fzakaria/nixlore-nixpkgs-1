@@ -1,17 +1,22 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.30.2 -> 1.31.0
-Date: Thu, 22 Aug 2024 13:42:47 +0000
-Message-ID: <334417.c2304709379@nixpkgs.nixlore.dev>
-In-Reply-To: <334417@nixpkgs.nixlore.dev>
-References: <334417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pylance: 0.15.0 -> 0.16.1, python312Packages:lancedb: 0.11.0 -> 0.12.0
+Date: Thu, 22 Aug 2024 13:59:22 +0000
+Message-ID: <334408.rc1727118183@nixpkgs.nixlore.dev>
+In-Reply-To: <334408.rc1717013334@nixpkgs.nixlore.dev>
+References: <334408@nixpkgs.nixlore.dev> <334408.rc1717013334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334417#issuecomment-2304709379
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334408#discussion_r1727118183
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. Long discussion about what the NixOS tests should and should not cover postponed for now 😛 we can take it out-of-band if you want, when you come back, but tldr; while I agree that it would be nice with some "static" feature-gates for testing, I believe the most pragmatic approach right now is too just remove the AppArmor gate from the test, to unblock this PR.
+> diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+> @@ -63,6 +64,7 @@ buildPythonPackage rec {
+>    dependencies = [
+>      numpy
+>      pyarrow
+> +    torch
 
-I'll let others tie break 🙂
+Done. And hopefully done correctly.

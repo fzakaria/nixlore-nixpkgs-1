@@ -1,50 +1,41 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.pgvector: switch to pypa builder
-Date: Thu, 22 Aug 2024 03:03:51 +0000
-Message-ID: <336456.patch.f3db38a00916@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] postgresql16Packages.pgvector: 0.6.2 -> 0.7.4
+Date: Thu, 22 Aug 2024 03:03:52 +0000
+Message-ID: <336456.patch.c46e42c3efed@nixpkgs.nixlore.dev>
 In-Reply-To: <336456@nixpkgs.nixlore.dev>
 References: <336456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456/commits/f3db38a0091649c30214a480ceafb0e3fda567a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456/commits/c46e42c3efed752cd750f0e1b26b7ab70518266a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pgvector/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Diff: https://github.com/pgvector/pgvector/compare/v0.6.2...v0.7.4
 
-diff --git a/pkgs/development/python-modules/pgvector/default.nix b/pkgs/development/python-modules/pgvector/default.nix
-index ae91221eca80..eb09e3238eab 100644
---- a/pkgs/development/python-modules/pgvector/default.nix
-+++ b/pkgs/development/python-modules/pgvector/default.nix
-@@ -14,6 +14,7 @@
-   pytestCheckHook,
-   pythonOlder,
-   scipy,
-+  setuptools,
-   sqlalchemy,
-   sqlmodel,
- }:
-@@ -21,7 +22,7 @@
- buildPythonPackage rec {
+Changelog: https://github.com/pgvector/pgvector/raw/v0.7.4/CHANGELOG.md
+---
+ pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+index 619c5e7ab24d..21756270ab2b 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
    pname = "pgvector";
-   version = "0.3.2";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "0.6.2";
++  version = "0.7.4";
  
-   disabled = pythonOlder "3.8";
- 
-@@ -32,7 +33,9 @@ buildPythonPackage rec {
-     hash = "sha256-8F2tNUtRgeIK/1utkbL+xF/bTlJxvhn+RxerpGMUP/k=";
+   src = fetchFromGitHub {
+     owner = "pgvector";
+     repo = "pgvector";
+     rev = "v${version}";
+-    hash = "sha256-r+TpFJg6WrMn0L2B7RpmSRvw3XxpHzMRtpFWDCzLvgs=";
++    hash = "sha256-qwPaguQUdDHV8q6GDneLq5MuhVroPizpbqt7f08gKJI=";
    };
  
--  propagatedBuildInputs = [ numpy ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ numpy ];
- 
-   nativeCheckInputs = [
-     asyncpg
+   buildInputs = [ postgresql ];

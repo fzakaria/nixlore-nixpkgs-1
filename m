@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alan-groot" <alan-groot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foomatic-db: unstable-2024-05-04 -> unstable-2024-08-13
-Date: Thu, 22 Aug 2024 09:46:35 +0000
-Message-ID: <334549.merged.1724319995@nixpkgs.nixlore.dev>
-In-Reply-To: <334549@nixpkgs.nixlore.dev>
-References: <334549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.DGP4LCF: add dependencies
+Date: Thu, 22 Aug 2024 10:17:23 +0000
+Message-ID: <334367.c2304299055@nixpkgs.nixlore.dev>
+In-Reply-To: <334367@nixpkgs.nixlore.dev>
+References: <334367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334367#issuecomment-2304299055
+X-GitHub-Login: alan-groot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6890ecb57e5139c2f277bd415489b2d93d65ba0.
+Very welcome, thanks for the review!

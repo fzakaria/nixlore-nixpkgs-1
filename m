@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.12.0-unstable-2024-08-14 -> 0.12.0-unstable-2024-09-01
-Date: Thu, 22 Aug 2024 23:32:54 +0000
-Message-ID: <336648.patch.c576adae7b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <336648@nixpkgs.nixlore.dev>
-References: <336648@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] flameshot: update cmake options
+Date: Thu, 22 Aug 2024 23:32:55 +0000
+Message-ID: <336647.patch.f97875026ab7@nixpkgs.nixlore.dev>
+In-Reply-To: <336647@nixpkgs.nixlore.dev>
+References: <336647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336648/commits/c576adae7b7d4f02fd58c6c39ca26a8fcc19d5ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336647/commits/f97875026ab7e727f88644c77ad7df8858681a58
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Only enable Wayland options on Linux
+- Disable update checker
+- Add support to build with the monochrome icon
 ---
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fl/flameshot/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 5bca109ec16c..d2a772a17530 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/fl/flameshot/package.nix b/pkgs/by-name/fl/flameshot/package.nix
+index e513191a4535..287225141bfb 100644
+--- a/pkgs/by-name/fl/flameshot/package.nix
++++ b/pkgs/by-name/fl/flameshot/package.nix
+@@ -9,6 +9,7 @@
+   makeBinaryWrapper,
+   nix-update-script,
+   enableWlrSupport ? false,
++  enableMonochromeIcon ? false,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.12.0-unstable-2024-08-14";
-+  version = "0.12.0-unstable-2024-09-01";
+ stdenv.mkDerivation {
+@@ -33,10 +34,15 @@ stdenv.mkDerivation {
+     })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "d81eb557d7f2aad5e22e3633fbcd53a4d60ac5d1";
--    sha256 = "sha256-O6W2xiG5rZzD/40ytIFo4HovKq0ml0oCV6amcAQhoUs=";
-+    rev = "08a1c9f12760ee6d89db2b82e76c7d93453212db";
-+    sha256 = "sha256-bVHSiWqswum4ykVpPTt11wJSGnSjJnMT8OUvbYGFopY=";
-   };
+-  cmakeFlags = [
+-    (lib.cmakeBool "USE_WAYLAND_CLIPBOARD" true)
+-    (lib.cmakeBool "USE_WAYLAND_GRIM" enableWlrSupport)
+-  ];
++  cmakeFlags =
++    [
++      (lib.cmakeBool "DISABLE_UPDATE_CHECKER" true)
++      (lib.cmakeBool "USE_MONOCHROME_ICON" enableMonochromeIcon)
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      (lib.cmakeBool "USE_WAYLAND_CLIPBOARD" true)
++      (lib.cmakeBool "USE_WAYLAND_GRIM" enableWlrSupport)
++    ];
  
-   sourceRoot = "${src.name}/klippy";
+   nativeBuildInputs = [
+     cmake

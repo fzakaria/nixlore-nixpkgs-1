@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-auth: 0.7.23 -> 0.7.25
-Date: Thu, 22 Aug 2024 13:03:54 +0000
-Message-ID: <335399.merged.1724331834@nixpkgs.nixlore.dev>
-In-Reply-To: <335399@nixpkgs.nixlore.dev>
-References: <335399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ilcli: init at 0.3.2
+Date: Thu, 22 Aug 2024 13:10:07 +0000
+Message-ID: <335183.c2304635240@nixpkgs.nixlore.dev>
+In-Reply-To: <335183@nixpkgs.nixlore.dev>
+References: <335183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335399
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335183#issuecomment-2304635240
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5082649ae154eee029c9f879da979f2911b2011.
+> I question the significance of this project as it only has 5 stars and is dead for 4 years. Since you provided no reasoning why we want to add the library eg as a dependency for another project, I am going to close this.
+
+Required by: https://github.com/oscal-compass/compliance-trestle @SuperSandro2000

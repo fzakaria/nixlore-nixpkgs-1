@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-app-enhanced: fix infinite loading
-Date: Thu, 22 Aug 2024 11:45:32 +0000
-Message-ID: <328005.c2304466490@nixpkgs.nixlore.dev>
-In-Reply-To: <328005@nixpkgs.nixlore.dev>
-References: <328005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gradle:_8.8_=E2=86=92_8.10?=
+Date: Thu, 22 Aug 2024 13:56:17 +0000
+Message-ID: <327853.c2304740730@nixpkgs.nixlore.dev>
+In-Reply-To: <327853@nixpkgs.nixlore.dev>
+References: <327853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328005#issuecomment-2304466490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327853#issuecomment-2304740730
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The solution seems to be pretty complex. Why can't they release a new version with a fix?
+gradle 8.10 is out
+
+https://docs.gradle.org/8.10/release-notes.html

@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Thu, 22 Aug 2024 12:29:10 +0000
-Message-ID: <332612.rc1726963709@nixpkgs.nixlore.dev>
-In-Reply-To: <332612.patch.32897dce904c@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev> <332612.patch.32897dce904c@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 12:30:14 +0000
+Message-ID: <332612.rc1726965459@nixpkgs.nixlore.dev>
+In-Reply-To: <332612.patch.1fc77a5ce2a6@nixpkgs.nixlore.dev>
+References: <332612@nixpkgs.nixlore.dev> <332612.patch.1fc77a5ce2a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1726963709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1726965459
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+> @@ -1,16 +1,72 @@
+> [...]
+> +
+> +### Example Usage {#installshellfiles-installmanpage-exampleusage}
+> +
+> +```nix
+> +{
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    mv fromsea.3 delmar.3
 
-This commit can be combined with the last one
+I don't understand the purpose of this line.

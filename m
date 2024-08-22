@@ -1,27 +1,32 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Thu, 22 Aug 2024 17:02:40 +0000
-Message-ID: <331150.rc1727510670@nixpkgs.nixlore.dev>
-In-Reply-To: <331150.rc1725958031@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev> <331150.rc1725958031@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 17:24:00 +0000
+Message-ID: <331150.rc1727540642@nixpkgs.nixlore.dev>
+In-Reply-To: <331150.rc1727508934@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev> <331150.rc1727508934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1727510670
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1727540642
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -67,6 +73,25 @@ buildDotnetModule rec {
-> [...]
-> +        # Don't include upstream's 7zz binary; we use the nixpkgs version
-> +        "NEXUSMODS_APP_USE_SYSTEM_EXTRACTOR"
-> +      ];
-> +    in
-> +    [
-> +      # From https://github.com/Nexus-Mods/NexusMods.App/blob/v0.5.3/src/NexusMods.App/app.pupnet.conf#L38
-> +      "--property:Version=${version}"
-> +      "--property:TieredCompilation=true"
+> @@ -67,6 +75,26 @@ buildDotnetModule rec {
+>  
+>    executables = [ meta.mainProgram ];
+>  
+> +  # FIXME: should some of these go in dotnetTestFlags and/or dotnetFlags?
+> +  dotnetBuildFlags =
+> +    let
+> +      # From https://nexus-mods.github.io/NexusMods.App/developers/Contributing/#for-package-maintainers
+> +      # TODO: add DefineConstants support to buildDotnetModule
 
-We removed ReadyToRun because we didn't have crossgen2 support in nix before, I believe after the changes by @corngood that might've been solved though.
+> usually they use MSBuild properties which is the idiomatic way to enable and disable things in the .NET world.
+
+The upstream project is still in a somewhat "experimental" state, so perhaps they'd be willing to migrate to a more idiomatic method then.
+
+cc @Sewer56 @erri120
+
+I'm somewhat unfamiliar with dotnet, so this is a useful insight. I'll have to go read some docs :grin:

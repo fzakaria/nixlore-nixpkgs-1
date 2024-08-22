@@ -1,50 +1,97 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webfs: 1.21 -> 1.21-unstable-20210224
-Date: Thu, 22 Aug 2024 08:29:58 +0000
-Message-ID: <336497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webfs: 1.21 -> 1.21-unstable-2021-02-24
+Date: Thu, 22 Aug 2024 08:29:59 +0000
+Message-ID: <336497.patch.69af3d1aa468@nixpkgs.nixlore.dev>
+In-Reply-To: <336497@nixpkgs.nixlore.dev>
+References: <336497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336497/commits/69af3d1aa468473221e5301b5c81f8434a5e62b6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream has merged the patch we were vendoring. Also just use the mimetypes we already have in
-nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/webfs/ls.c.patch  | 13 -----------
+ pkgs/by-name/we/webfs/package.nix | 39 +++++++++++++++----------------
+ 2 files changed, 19 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/we/webfs/ls.c.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336497
-base-commit: 6d31119ef5cb5c7beda32bf48b83a609c609697e
+diff --git a/pkgs/by-name/we/webfs/ls.c.patch b/pkgs/by-name/we/webfs/ls.c.patch
+deleted file mode 100644
+index 78b83b725887..000000000000
+--- a/pkgs/by-name/we/webfs/ls.c.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-# Source: homebrew
+-# https://raw.githubusercontent.com/Homebrew/patches/0518a6d1/webfs/patch-ls.c
+---- ./ls.c.orig	Fri Oct 15 14:20:50 2004
+-+++ ./ls.c	Fri Oct 15 14:21:13 2004
+-@@ -160,7 +160,7 @@
+-     return buf;
+- }
+- 
+--#if !defined(__FreeBSD__) && !defined(__OpenBSD__)
+-+#if !defined(__FreeBSD__) && !defined(__OpenBSD__) && !defined(__APPLE__)
+- static void strmode(mode_t mode, char *dest)
+- {
+-     static const char *rwx[] = {
+diff --git a/pkgs/by-name/we/webfs/package.nix b/pkgs/by-name/we/webfs/package.nix
+index c1f4136bfbdd..e3eb19a5d349 100644
+--- a/pkgs/by-name/we/webfs/package.nix
++++ b/pkgs/by-name/we/webfs/package.nix
+@@ -1,34 +1,33 @@
+-{ lib, stdenv, fetchurl, openssl }:
+-let
+-  # Let's not pull the whole apache httpd package
+-  mime_file = fetchurl {
+-    url = "https://raw.githubusercontent.com/apache/httpd/906e419c1f703360e2e8ec077b393347f993884f/docs/conf/mime.types";
+-    sha256 = "ef972fc545cbff4c0daa2b2e6b440859693b3c10435ee90f10fa6fffad800c16";
+-  };
+-in
+-stdenv.mkDerivation rec {
++{ lib, stdenv, fetchFromGitHub, mailcap, openssl }:
++
++stdenv.mkDerivation {
+   pname = "webfs";
+-  version = "1.21";
++  version = "1.21-unstable-2021-02-24";
+ 
+-  src = fetchurl {
+-    url = "https://www.kraxel.org/releases/webfs/webfs-${version}.tar.gz";
+-    sha256 = "98c1cb93473df08e166e848e549f86402e94a2f727366925b1c54ab31064a62a";
++  src = fetchFromGitHub {
++    owner = "ourway";
++    repo = "webfsd";
++    rev = "228affae0774251c6925372d465eb4e648327879";
++    hash = "sha256-uTo9f66cOKSsIGLUj1E/ywMXT1peekb93UlFBrfkpN0=";
+   };
+ 
+-  patches = [ ./ls.c.patch ];
+-
+   buildInputs = [ openssl ];
+ 
+   makeFlags = [
+-    "mimefile=${mime_file}"
+-    "prefix=$(out)"
++    "mimefile=${placeholder "out"}/etc/mime.types"
++    "prefix=${placeholder "out"}"
++    "USE_THREADS=yes"
+   ];
+ 
++  postInstall = ''
++    install -Dm444 -t $out/etc ${mailcap}/etc/mime.types
++  '';
++
+   meta = with lib; {
+     description = "HTTP server for purely static content";
+-    homepage    = "http://linux.bytesex.org/misc/webfs.html";
+-    license     = licenses.gpl2Plus;
+-    platforms   = platforms.all;
++    homepage = "http://linux.bytesex.org/misc/webfs.html";
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ zimbatm ];
+     mainProgram = "webfsd";
+   };

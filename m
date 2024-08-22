@@ -1,60 +1,49 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka-comfy: 1.4.0 -> 2.0.0
-Date: Thu, 22 Aug 2024 18:48:35 +0000
-Message-ID: <336594.patch.f308200adfca@nixpkgs.nixlore.dev>
-In-Reply-To: <336594@nixpkgs.nixlore.dev>
-References: <336594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipqr: 1.2.0 -> 1.3.0
+Date: Thu, 22 Aug 2024 18:49:04 +0000
+Message-ID: <336595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336594/commits/f308200adfca54d9c30f387247e73cd5b0c0bafe
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336595
+X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/comfy.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/data/fonts/iosevka/comfy.nix b/pkgs/data/fonts/iosevka/comfy.nix
-index 63dfca58d544..65d44c25e9d0 100644
---- a/pkgs/data/fonts/iosevka/comfy.nix
-+++ b/pkgs/data/fonts/iosevka/comfy.nix
-@@ -20,12 +20,12 @@ let
-     "comfy-wide-motion-fixed" # Slab   | Wide    | Monospaced | No        |
-     "comfy-wide-motion-duo" # | Slab   | Wide    | Duospaced  | Yes       |
-   ];
--  version = "1.4.0";
-+  version = "2.0.0";
-   src = fetchFromGitHub {
-     owner = "protesilaos";
-     repo = "iosevka-comfy";
-     rev = version;
--    sha256 = "sha256-kfEEJ6F1/dsG9CSLWcr0QOOnQxHPgPgb4QhgFrHTklE=";
-+    sha256 = "sha256-wDcBaNXIzOQ3/LBuW3YUnx/fjtJMeI+jsxLRBlsd1M0=";
-   };
-   privateBuildPlan = src.outPath + "/private-build-plans.toml";
-   makeIosevkaFont = set:
-@@ -40,19 +40,11 @@ let
-           src = fetchFromGitHub {
-             owner = "be5invis";
-             repo = "iosevka";
--            rev = "f6e57fbf0b1242ad3069d45c815d79b9d68871a2";
--            hash = "sha256-cS3SCKzUjVXF+n0Rt5eBLzieATB7W+hwEbzh6OQrMo4=";
-+            rev = "v31.3.0";
-+            hash = "sha256-WrRxVrBJeyUwv0/DYTIHLi52+k2PilC7ay0tc5yq3Pw=";
-           };
- 
--          npmDepsHash = "sha256-c+ltdh5e3+idclYfqp0Xh9IUwoj7XYP1uzJG6+a5gFU=";
--
--          installPhase = ''
--            runHook preInstall
--            fontdir="$out/share/fonts/truetype"
--            install -d "$fontdir"
--            install "dist/$pname/ttf"/* "$fontdir"
--            runHook postInstall
--          '';
-+          npmDepsHash = "sha256-xw0GA1aIA/J5hfLQBSE+GJzXfbfWQI2k2pYdenlM9NY=";
- 
-           meta = with lib; {
-             inherit (src.meta) homepage;
+[Changelog](https://gitlab.com/imatt-foss/clipqr/-/blob/master/CHANGELOG.md?ref_type=heads)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336595
+base-commit: 6253ab74614478bdf3b7899228cde7a3a62d9bc2

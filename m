@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kubeaudit: 0.22.1 -> 0.22.2
-Date: Thu, 22 Aug 2024 02:35:32 +0000
-Message-ID: <336448.patch.aaea04e9fd5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubeaudit: refactor
+Date: Thu, 22 Aug 2024 02:35:33 +0000
+Message-ID: <336448.patch.ed069fab0819@nixpkgs.nixlore.dev>
 In-Reply-To: <336448@nixpkgs.nixlore.dev>
 References: <336448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336448/commits/aaea04e9fd5c2b3baca0514622ba6532de6ad186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336448/commits/ed069fab0819fbf43a6b38ebd61a760fe5f7bc38
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/kubeaudit/default.nix b/pkgs/tools/security/kubeaudit/default.nix
-index f1b673d2de70..8673e85c04a1 100644
+index 8673e85c04a1..0c448246f5fb 100644
 --- a/pkgs/tools/security/kubeaudit/default.nix
 +++ b/pkgs/tools/security/kubeaudit/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "kubeaudit";
--  version = "0.22.1";
-+  version = "0.22.2";
+@@ -9,7 +9,7 @@ buildGoModule rec {
  
    src = fetchFromGitHub {
      owner = "Shopify";
-     repo = pname;
+-    repo = pname;
++    repo = "kubeaudit";
      rev = "refs/tags/v${version}";
--    hash = "sha256-ebqOjnr79S1utXaTKa9Jop9GvQsoW/IBMmIeOsGuvuE=";
-+    hash = "sha256-zQAM/NtDBFJZmwJYGNuYIaxv058X0URzMByPut+18TA=";
+     hash = "sha256-zQAM/NtDBFJZmwJYGNuYIaxv058X0URzMByPut+18TA=";
    };
+@@ -25,10 +25,10 @@ buildGoModule rec {
  
-   vendorHash = "sha256-IxrAJaltg7vo3SQRC7OokSD5SM8xiX7iG8ZxKYEe9/E=";
+   meta = with lib; {
+     description = "Audit tool for Kubernetes";
+-    mainProgram = "kubeaudit";
+     homepage = "https://github.com/Shopify/kubeaudit";
+     changelog = "https://github.com/Shopify/kubeaudit/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "kubeaudit";
+   };
+ }

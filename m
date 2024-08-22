@@ -1,17 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "kai-tub" <kai-tub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simplify neovim plugin addition
-Date: Thu, 22 Aug 2024 04:35:16 +0000
-Message-ID: <335931.c2303706162@nixpkgs.nixlore.dev>
-In-Reply-To: <335931@nixpkgs.nixlore.dev>
-References: <335931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uwsm: init
+Date: Thu, 22 Aug 2024 05:41:08 +0000
+Message-ID: <335625.rc1726370756@nixpkgs.nixlore.dev>
+In-Reply-To: <335625.rc1724830564@nixpkgs.nixlore.dev>
+References: <335625@nixpkgs.nixlore.dev> <335625.rc1724830564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335931#issuecomment-2303706162
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335625#discussion_r1726370756
+X-GitHub-Login: kai-tub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm not the most familiar with the lua infrastructure in nixpkgs. I wasn't  aware that it was expected to update luarock-packages.csv when adding a neovim plugin. I know for sure the luarocks-packages.csv and vim-plugin-names lists are out of sync just because I've added new neovim plugins that won't be in that csv. 
+> diff --git a/nixos/modules/programs/wayland/uwsm.nix b/nixos/modules/programs/wayland/uwsm.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    opts:
+> +    (pkgs.writeTextFile {
+> +      name = "${opts.name}-uwsm";
+> +      text = ''
+> +        [Desktop Entry]
+> +        Name=${opts.prettyName} (UWSM)
+> +        Comment=${opts.comment}
+> +        Exec=${lib.getExe cfg.package} start -S -F -N "${opts.prettyName}" -- "${opts.binPath}"
 
-I would definitely encourage moving the neovim plugins from luarocks-packages.csv into their own file to make it more clear and if that reduces rebuilds, that's a big win. Is there a preference to using luarocks over github  / github over luarocks sources for plugins or would it be expected to maintain entries for both?
+:facepalm: Yeah, true. Sorry for the confusion.
+Without the `"` it does work for me, but if we want to add the pretty name, we need `"` or `'` due to the space. I will have to take a closer look at the sddm related bits to understand what is happening.

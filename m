@@ -1,34 +1,70 @@
-From: "Mathias Zhang" <me@zzzsy.top>
+From: "ErdiVamir" <ErdiVamir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_xanmod_latest: 6.10.6 -> 6.10.7
-Date: Thu, 22 Aug 2024 17:05:03 +0000
-Message-ID: <336581.patch.6631a2fd89dc@nixpkgs.nixlore.dev>
-In-Reply-To: <336581@nixpkgs.nixlore.dev>
-References: <336581@nixpkgs.nixlore.dev>
+Subject: Build failure: tauon
+Date: Thu, 22 Aug 2024 17:05:15 +0000
+Message-ID: <336582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336581/commits/6631a2fd89dcad3c3900462a367c957fd1400548
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336582
+X-GitHub-Login: ErdiVamir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78bac42cb3c3d67275935829193a58a4f2b75e01)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 26b3a1ad70c1..ba98279c036e 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.10.6";
--    hash = "sha256-QG0rOysVFm+yeYbVX9OHotdq9IvCF+zxceUuG1yytrc=";
-+    version = "6.10.7";
-+    hash = "sha256-I2gtxaANJBmUlko7I9x1izLTyCBMqvUW/1Qx3a0H4uU=";
-     variant = "main";
-   };
- 
+Steps to reproduce the behavior:
+1. build *tauon*
+
+### Build log
+
+```
+error: builder for '/nix/store/s5781zpvj3sgl2fszdvl4243i1w1v9gs-tauon-7.8.0.drv' failed with exit code 127;
+       last 10 log lines:
+       > substituteStream() in derivation tauon-7.8.0: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'tauon.py')
+       > substituteStream() in derivation tauon-7.8.0: WARNING: pattern lib/libphazor.so doesn't match anything in file 't_modules/t_main.py'
+       > patching script interpreter paths in compile-phazor.sh
+       > compile-phazor.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bj2kxdm1462fzcc2i2s4dn33g2angcc-bash-5.2p32/bin/bash"
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > no Makefile or custom buildPhase, doing nothing
+       > /nix/store/hix7sl0wxajb5aq14afjdvzc3w0i8b14-stdenv-linux/setup: line 226: ./compile-phazor.sh: cannot execute: required file not found
+       For full logs, run 'nix log /nix/store/s5781zpvj3sgl2fszdvl4243i1w1v9gs-tauon-7.8.0.drv'.
+error: 1 dependencies of derivation '/nix/store/gnnnhddc537bqg474ksh8452hgdk3rzp-home-manager-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/dyazhjrjn15n8i825x903sgwnqc3mfwk-home-manager-generation.drv' failed to build
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+
+@jansol 
+
+
+### Metadata
+
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.45, NixOS, 24.11 (Vicuna), 24.11.20240814.c3aa7b8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-23.11"`
+ - channels(e14): `"home-manager, nixpkgs"`
+ - nixpkgs: `/home/e14/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336582

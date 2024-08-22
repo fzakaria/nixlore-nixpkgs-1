@@ -1,19 +1,19 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.agda-prelude: unstable-2023-10-04 -> unstable-2024-08-22
-Date: Thu, 22 Aug 2024 09:46:19 +0000
-Message-ID: <336504.r2254031251@nixpkgs.nixlore.dev>
-In-Reply-To: <336504@nixpkgs.nixlore.dev>
-References: <336504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 38.27.0 -> 38.46.2
+Date: Thu, 22 Aug 2024 09:48:43 +0000
+Message-ID: <336386.c2304242953@nixpkgs.nixlore.dev>
+In-Reply-To: <336386@nixpkgs.nixlore.dev>
+References: <336386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336504#pullrequestreview-2254031251
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336386#issuecomment-2304242953
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 336386` at 2ae9b157 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Built on linux and resulting files look reasonable
+  1 package built successfully:
 
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+- renovate

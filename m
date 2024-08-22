@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pbxproj: init at 4.2.1
-Date: Thu, 22 Aug 2024 00:46:01 +0000
-Message-ID: <335001.c2303358319@nixpkgs.nixlore.dev>
-In-Reply-To: <335001@nixpkgs.nixlore.dev>
-References: <335001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.tensorflow-bin: Use CUDA 12, add Jetson support
+Date: Thu, 22 Aug 2024 01:17:14 +0000
+Message-ID: <334996.rc1726018319@nixpkgs.nixlore.dev>
+In-Reply-To: <334996.rc1719814342@nixpkgs.nixlore.dev>
+References: <334996@nixpkgs.nixlore.dev> <334996.rc1719814342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335001#issuecomment-2303358319
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996#discussion_r1726018319
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -103,6 +106,10 @@ buildPythonPackage {
+> 
+>      pushd dist
+> 
+> +    for f in tensorflow-*+nv*.whl; do
+> +      mv "$f" "$(sed -E 's/(nv[0-9]+)\.0*([0-9]+)/\1.\2/' <<< "$f")"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4447
+Done

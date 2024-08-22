@@ -1,19 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ups: change upsmon option type from str to enum
+Subject: [PATCH 0/2] python312Packages.snakemake-storage-plugin-xrootd: unstable-2023-12-16 -> 0.1.3
 Date: Thu, 22 Aug 2024 19:10:17 +0000
-Message-ID: <336599@nixpkgs.nixlore.dev>
+Message-ID: <336600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336599
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336600
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-According to `man upsd.users`, the option is 'either set to "primary" or
-"secondary"'.
+Update to a release version
 
 ## Things done
 
@@ -46,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/336599
-base-commit: 8fe18a3d271a7063bfe40dc82b419c41aa802951
+GitHub: https://github.com/NixOS/nixpkgs/pull/336600
+base-commit: 6a9d18e057c1dbd6acefa6fe094de8f3c68051a2

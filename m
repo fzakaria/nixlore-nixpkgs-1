@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Thu, 22 Aug 2024 20:06:41 +0000
-Message-ID: <331150.rc1727745648@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 21:19:21 +0000
+Message-ID: <331150.rc1727837387@nixpkgs.nixlore.dev>
 In-Reply-To: <331150.rc1725958031@nixpkgs.nixlore.dev>
 References: <331150@nixpkgs.nixlore.dev> <331150.rc1725958031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1727745648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1727837387
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +      "--property:Version=${version}"
 > +      "--property:TieredCompilation=true"
 
-Added in 0205410716648086aa4343996857bb1a3ef42cb3. I'll leave this thread unresolved until we can identify if it a) works with `dotnet build` (I can only find it documented for `dotnet publish`) and b) doesn't introduce issues related to crossgen2.
+Note @GGG-KILLER previously advised against this (https://github.com/NixOS/nixpkgs/pull/318647#discussion_r1647471954):
+> This makes it so that the code is pre-compiled to the target runtime, given that we don't add the framework's RID unless it's a self-contained build, I don't recommend setting this.
 
-See #233422
+
+
+...but the nexus folks claim it has some performance benefits.
+
+I'm not sure what is meant by _"framework's RID"_ so I'm not in a position to make an educated decision.

@@ -1,48 +1,175 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "svblsvljb" <svblsvljb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.3.14 -> 0.3.15
-Date: Thu, 22 Aug 2024 08:43:14 +0000
-Message-ID: <336499.patch.abbea1283190@nixpkgs.nixlore.dev>
-In-Reply-To: <336499@nixpkgs.nixlore.dev>
-References: <336499@nixpkgs.nixlore.dev>
+Subject: `nixos-install` fails, `Xresources-Xft` derivation fails to build (inside Docker)
+Date: Thu, 22 Aug 2024 08:43:55 +0000
+Message-ID: <336500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336499/commits/abbea128319086b49bf55b9cc9f20255e928550e
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336500
+X-GitHub-Login: svblsvljb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.3.14...v0.3.15
+Reporting this here because `nixos-install` code lives in this repository.
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.3.15/CHANGELOG.md
+I'm not sure if running `nixos-install` inside Docker is an expected use case, but the bug appears to be unrelated to Docker itself. I presume that `nixos-install` could theoretically work within a Docker container.
+
+I decided to install NixOS on a free partition while using a different Linux distribution. I did not want to shut down my system, so I followed the "install NixOS from another Linux distribution" method (referenced in the [NixOS manual](https://nixos.org/manual/nixos/stable/#sec-installing-from-other-distro)). However, I didn’t want to affect my running system at all (e.g., by installing Nix), so I tried following the manual using the `nixos/nix` Docker container.
+Here's steps I've taken:
+1. Mounted free partition as `/mnt/nixos`
+2. Ran a `nixos/nix` Docker container, passing `/mnt/nixos` to it:
+```
+docker run -v /mnt/nixos:/nixos -it nixos/nix
+```
+3. Installed NixOS install tools inside the Docker container:
+```
+nix-env -iA nixpkgs.nixos-install-tools
+```
+4. Generated NixOS config inside the Docker container:
+```
+`which nixos-generate-config` --root /nixos
+```
+5. Edited NixOS configuration from the host system
+6. Skipped adding `nixbld` user/group because they already existed in the Docker container
+7. Finally, ran `nixos-install`:
+```
+PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /nixos
+```
+This is where the bug appears...
+
+### Describe the bug
+After downloading several things, `nixos-install` fails with the following error:
+```
+Running phase: unpackPhase
+variable $src or $srcs should point to the source
+error: builder for '/nix/store/vi3lclr3adfqvlvg1x185iddj1z5xsd7-Xresources-Xft.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/jmh83l63libl6g445vxdl5ny3k3hmmni-xsession-wrapper.drv' failed to build
+building '/nix/store/lvmzvyfg6n49ng5phfj6z0sxzf7s3acs-append-initrd-secrets.drv'...
+error: 1 dependencies of derivation '/nix/store/wkfnpq5fjmnvg7hcya50dr4y26wcl58v-lightdm.conf.drv' failed to build
+copying path '/nix/store/2yam0sd1zwmsivxqzhgkb76ig2zillf3-libXfont2-2.0.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/9808z9a4drbxhz1yy8hbfwgygmwl43n5-man-db-2.11.2' to 'local'...
+error: 1 dependencies of derivation '/nix/store/np91srhd9icxmw21sfi216c953s6x9zw-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/imf0w6qqrcc3z4dijq1l4cb35gzkcmdn-nixos-system-devicedoesntmatter-23.11pre-git.drv' failed to build
+```
+It seems that the `nixos-install` log contains no other useful information, so I’m not posting it here to avoid sharing any potentially private information.
+
+### Steps To Reproduce
+The bug can be reproduced even without a free partition:
+1. Run the container, install NixOS install tools, create a directory what will represent target installation partition (instead of using a partition passed as a volume)
+```
+docker run -it /nixos/nix
+nix-env -iA nixpkgs.nixos-install-tools
+mkdir /target
+```
+2. Place my configuration.nix & hardware-configuration.nix into `/target/etc` (the bug is likely reproducible with different configurations as well)
+3. Run `nixos-install`:
+```
+PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /target
+```
+### Expected behavior
+`nixos-install` finishes without errors
+
+### Additional context
+
+  My configuration.nix```nix
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ 
+      ./hardware-configuration.nix
+    ];
+
+  swapDevices = [ { device = "/dev/nvme0n1p2"; } ];
+
+  boot.loader.systemd-boot.enable = true;
+
+  networking.hostName = "devicedoesntmatter";
+  networking.wireless.enable = true;
+
+  i18n.defaultLocale = "en_US.UTF-8";
+  console = {
+    font = "Lat2-Terminus16";
+  #  keyMap = "us";
+    useXkbConfig = true;
+  };
+
+  time.timeZone = "UTC";
+
+  services.xserver.enable = true;
+
+  services.xserver.libinput.enable = true;
+
+  users.users.u = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+  };
+
+  environment.systemPackages = with pkgs; [
+    vim
+    wget
+  ];
+
+  networking.firewall.enable = false;
+
+  system.copySystemConfiguration = true;
+
+  system.stateVersion = "23.11";
+}
+```
+  My hardware-configuration.nix
+```nix
+# Do not modify this file!  It was generated by ‘nixos-generate-config’
+# and may be overwritten by future invocations.  Please make changes
+# to /etc/nixos/configuration.nix instead.
+
+{ config, lib, pkgs, modulesPath, ... }:
+
+{
+  imports = [ ];
+
+  boot.initrd.availableKernelModules = [ "nvme" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/nvme0n1p4";
+      fsType = "ext4";
+    };
+
+  swapDevices = [ ];
+
+  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+  # (the default) this is the recommended approach. When using systemd-networkd it's
+  # still possible to use this option, but it's recommended to use it in conjunction
+  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+  networking.useDHCP = lib.mkDefault true;
+  # networking.interfaces.eth0.useDHCP = lib.mkDefault true;
+
+  # nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+}
+```
+### Notify maintainers
+
+### Metadata
+`nix-shell -p nix-info --run "nix-info -m"` from the Docker container:
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.3-gentoo-dist`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.23.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
 ---
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 4c0f0becdea5..ab25f18fff90 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -7,19 +7,19 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.3.14";
-+  version = "0.3.15";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     rev = "v${version}";
--    hash = "sha256-9qVAed+NvQrAmelaL0wzN7ReFdPKQU+U7mX5XfouHSA=";
-+    hash = "sha256-e326Dxuu9cdpPV/T4arDSBqT1agnXdV5ysrIRyhF8ws=";
-   };
- 
-   frontend = buildNpmPackage {
-     inherit pname version src;
- 
--    npmDepsHash = "sha256-exC+fyut0mmqq/30/bmKqgBS8DT/mLc2lXbO8vTg668=";
-+    npmDepsHash = "sha256-exkFrKBwTtN18pPNcFG1fYBoWASHsnCHYYVWkCFd0z0=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336500

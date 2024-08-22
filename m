@@ -1,175 +1,63 @@
-From: "svblsvljb" <svblsvljb@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixos-install` fails, `Xresources-Xft` derivation fails to build (inside Docker)
-Date: Thu, 22 Aug 2024 08:43:55 +0000
-Message-ID: <336500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqids: 0.4.1 -> 0.5.0
+Date: Thu, 22 Aug 2024 08:44:04 +0000
+Message-ID: <336501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336500
-X-GitHub-Login: svblsvljb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336501
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reporting this here because `nixos-install` code lives in this repository.
+## Description of changes
 
-I'm not sure if running `nixos-install` inside Docker is an expected use case, but the bug appears to be unrelated to Docker itself. I presume that `nixos-install` could theoretically work within a Docker container.
+https://github.com/sqids/sqids-python/blob/v0.5.0/CHANGELOG.md
+https://github.com/sqids/sqids-python/compare/v0.4.1...v0.5.0
 
-I decided to install NixOS on a free partition while using a different Linux distribution. I did not want to shut down my system, so I followed the "install NixOS from another Linux distribution" method (referenced in the [NixOS manual](https://nixos.org/manual/nixos/stable/#sec-installing-from-other-distro)). However, I didn’t want to affect my running system at all (e.g., by installing Nix), so I tried following the manual using the `nixos/nix` Docker container.
-Here's steps I've taken:
-1. Mounted free partition as `/mnt/nixos`
-2. Ran a `nixos/nix` Docker container, passing `/mnt/nixos` to it:
-```
-docker run -v /mnt/nixos:/nixos -it nixos/nix
-```
-3. Installed NixOS install tools inside the Docker container:
-```
-nix-env -iA nixpkgs.nixos-install-tools
-```
-4. Generated NixOS config inside the Docker container:
-```
-`which nixos-generate-config` --root /nixos
-```
-5. Edited NixOS configuration from the host system
-6. Skipped adding `nixbld` user/group because they already existed in the Docker container
-7. Finally, ran `nixos-install`:
-```
-PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /nixos
-```
-This is where the bug appears...
+> Speed up encoding by ~85%
 
-### Describe the bug
-After downloading several things, `nixos-install` fails with the following error:
-```
-Running phase: unpackPhase
-variable $src or $srcs should point to the source
-error: builder for '/nix/store/vi3lclr3adfqvlvg1x185iddj1z5xsd7-Xresources-Xft.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/jmh83l63libl6g445vxdl5ny3k3hmmni-xsession-wrapper.drv' failed to build
-building '/nix/store/lvmzvyfg6n49ng5phfj6z0sxzf7s3acs-append-initrd-secrets.drv'...
-error: 1 dependencies of derivation '/nix/store/wkfnpq5fjmnvg7hcya50dr4y26wcl58v-lightdm.conf.drv' failed to build
-copying path '/nix/store/2yam0sd1zwmsivxqzhgkb76ig2zillf3-libXfont2-2.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/9808z9a4drbxhz1yy8hbfwgygmwl43n5-man-db-2.11.2' to 'local'...
-error: 1 dependencies of derivation '/nix/store/np91srhd9icxmw21sfi216c953s6x9zw-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/imf0w6qqrcc3z4dijq1l4cb35gzkcmdn-nixos-system-devicedoesntmatter-23.11pre-git.drv' failed to build
-```
-It seems that the `nixos-install` log contains no other useful information, so I’m not posting it here to avoid sharing any potentially private information.
+## Things done
 
-### Steps To Reproduce
-The bug can be reproduced even without a free partition:
-1. Run the container, install NixOS install tools, create a directory what will represent target installation partition (instead of using a partition passed as a volume)
-```
-docker run -it /nixos/nix
-nix-env -iA nixpkgs.nixos-install-tools
-mkdir /target
-```
-2. Place my configuration.nix & hardware-configuration.nix into `/target/etc` (the bug is likely reproducible with different configurations as well)
-3. Run `nixos-install`:
-```
-PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /target
-```
-### Expected behavior
-`nixos-install` finishes without errors
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-
-  My configuration.nix```nix
-{ config, lib, pkgs, ... }:
-
-{
-  imports =
-    [ 
-      ./hardware-configuration.nix
-    ];
-
-  swapDevices = [ { device = "/dev/nvme0n1p2"; } ];
-
-  boot.loader.systemd-boot.enable = true;
-
-  networking.hostName = "devicedoesntmatter";
-  networking.wireless.enable = true;
-
-  i18n.defaultLocale = "en_US.UTF-8";
-  console = {
-    font = "Lat2-Terminus16";
-  #  keyMap = "us";
-    useXkbConfig = true;
-  };
-
-  time.timeZone = "UTC";
-
-  services.xserver.enable = true;
-
-  services.xserver.libinput.enable = true;
-
-  users.users.u = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-  };
-
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-  ];
-
-  networking.firewall.enable = false;
-
-  system.copySystemConfiguration = true;
-
-  system.stateVersion = "23.11";
-}
-```
-  My hardware-configuration.nix
-```nix
-# Do not modify this file!  It was generated by ‘nixos-generate-config’
-# and may be overwritten by future invocations.  Please make changes
-# to /etc/nixos/configuration.nix instead.
-
-{ config, lib, pkgs, modulesPath, ... }:
-
-{
-  imports = [ ];
-
-  boot.initrd.availableKernelModules = [ "nvme" ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
-
-  fileSystems."/" =
-    { device = "/dev/nvme0n1p4";
-      fsType = "ext4";
-    };
-
-  swapDevices = [ ];
-
-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-  # (the default) this is the recommended approach. When using systemd-networkd it's
-  # still possible to use this option, but it's recommended to use it in conjunction
-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-  networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.eth0.useDHCP = lib.mkDefault true;
-
-  # nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-}
-```
-### Notify maintainers
-
-### Metadata
-`nix-shell -p nix-info --run "nix-info -m"` from the Docker container:
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.3-gentoo-dist`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.sqids
+- python311Packages.sqids.dist
+- python312Packages.sqids
+- python312Packages.sqids.dist
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/336500
+GitHub: https://github.com/NixOS/nixpkgs/pull/336501
+base-commit: b512c3409f674b54200b80f9a4c6ca8ad7da4823

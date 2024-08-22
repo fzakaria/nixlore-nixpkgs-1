@@ -1,82 +1,38 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] nzbget: 24.1 -> 24.2
-Date: Thu, 22 Aug 2024 10:51:24 +0000
-Message-ID: <336519.patch.3942ef0a0e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] nixos/etc: wantedBy -> requiredBy for mounting overlay etc
+Date: Thu, 22 Aug 2024 10:51:25 +0000
+Message-ID: <336519.patch.173d4804998f@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/3942ef0a0e2d1568c624bccfb78c41948a9f4589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/173d4804998f9a7e3633aee0bbf3b08731979bcd
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nz/nzbget/package.nix | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+I've observed that sometimes the overlay mount unit does not get started
+when using wantedBy. requiredBy makes this relationship stricter and if
+necessary will restart the initrd-fs.target and thus ensure that when
+this target is reached /etc has alredy been mounted. This is in line
+with the description of initrd-fs.target in systemd.special:
 
-diff --git a/pkgs/by-name/nz/nzbget/package.nix b/pkgs/by-name/nz/nzbget/package.nix
-index 19323e18fc5d..165ee6dfc827 100644
---- a/pkgs/by-name/nz/nzbget/package.nix
-+++ b/pkgs/by-name/nz/nzbget/package.nix
-@@ -1,7 +1,8 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, autoreconfHook
-+, fetchpatch2
-+, cmake
- , boost
- , pkg-config
- , gnutls
-@@ -13,21 +14,30 @@
- , ncurses
- , openssl
- , zlib
-+, deterministic-uname
- , nixosTests
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nzbget";
--  version = "24.1";
-+  version = "24.2";
- 
-   src = fetchFromGitHub {
-     owner = "nzbgetcom";
-     repo = "nzbget";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HovfnTsgu07/lp/spI+iA8H7lOj0Qyrri2MOJKyMKHQ=";
-+    hash = "sha256-+iJ5n/meBrMxKHSLxL5QJ7+TI0RMfAM5n/8dwYupGoU=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  patches = [
-+    (fetchpatch2 {
-+      # status page buffer overflow fix: https://github.com/nzbgetcom/nzbget/pull/346 -- remove when version > 24.2
-+      url = "https://github.com/nzbgetcom/nzbget/commit/f89978f7479cbb0ff2f96c8632d9d2f31834e6c8.patch";
-+      hash = "sha256-9K7PGzmoZ8cvEKBm5htfw5fr1GBSddNkDC/Vi4ngRto=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
- 
-   buildInputs = [
-     boost
-@@ -42,8 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-   ];
- 
--  prePatch = ''
--    sed -i 's/AC_INIT.*/AC_INIT( nzbget, m4_esyscmd_s( echo ${finalAttrs.version} ) )/' configure.ac
-+  postPatch = ''
-+    substituteInPlace daemon/util/Util.cpp \
-+      --replace-fail "std::string(\"uname \")" "std::string(\"${lib.getExe deterministic-uname} \")"
-+  '';
-+
-+  postInstall = ''
-+    install -Dm444 nzbget.conf $out/share/nzbget/nzbget.conf
-   '';
- 
-   enableParallelBuilding = true;
+> Thus, once this target is reached the /sysroot/ hierarchy is fully set up
+---
+ nixos/modules/system/etc/etc-activation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+index f47fd771c659..ed9f50941771 100644
+--- a/nixos/modules/system/etc/etc-activation.nix
++++ b/nixos/modules/system/etc/etc-activation.nix
+@@ -64,7 +64,7 @@
+             ] ++ lib.optionals (!config.system.etc.overlay.mutable) [
+               "ro"
+             ]);
+-            wantedBy = [ "initrd-fs.target" ];
++            requiredBy = [ "initrd-fs.target" ];
+             before = [ "initrd-fs.target" ];
+             requires = lib.mkIf config.system.etc.overlay.mutable [ "rw-etc.service" ];
+             after = lib.mkIf config.system.etc.overlay.mutable [ "rw-etc.service" ];

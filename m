@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah-unwrapped: 1.37.1 -> 1.37.2
-Date: Thu, 22 Aug 2024 01:18:48 +0000
-Message-ID: <336440.patch.b86f7c24baf5@nixpkgs.nixlore.dev>
-In-Reply-To: <336440@nixpkgs.nixlore.dev>
-References: <336440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.11_=E2=86=92_1.8.12?=
+Date: Thu, 22 Aug 2024 01:36:14 +0000
+Message-ID: <336437.r2252746486@nixpkgs.nixlore.dev>
+In-Reply-To: <336437@nixpkgs.nixlore.dev>
+References: <336437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336440/commits/b86f7c24baf550a420581d47112fa976effe1397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336437#pullrequestreview-2252746486
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index ab971e5b9615..c242ab3b4ff3 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.37.1";
-+  version = "1.37.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    hash = "sha256-43p2sD6mpcoMukr7mY2GTsti4FVC7Blq0ZozuIJlC30=";
-+    hash = "sha256-ZZa/83Ut2+obDsh/t8/G6gUAfnBEohXeIQxC8yCQzHs=";
-   };
- 
-   outputs = [ "out" "man" ];
+I was just about to open the same exact PR (3914a6e83f3b23a94c068501c64605403aa5b263), but you arrived half an hour earlier.
+Compiles correctly both on x86_64 and AArch64.
+Dropped patches check out with what has been merged upstream.
+
+Reviewed-by: nessdoor <nessdoor@users.noreply.github.com>

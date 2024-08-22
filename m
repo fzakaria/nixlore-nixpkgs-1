@@ -1,55 +1,99 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
-Date: Thu, 22 Aug 2024 23:21:22 +0000
-Message-ID: <336645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
+Date: Thu, 22 Aug 2024 23:21:23 +0000
+Message-ID: <336645.patch.25628691a0a0@nixpkgs.nixlore.dev>
+In-Reply-To: <336645@nixpkgs.nixlore.dev>
+References: <336645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645/commits/25628691a0a0c3dd04aa779ce5887f18035301d6
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of change
-
-The latest tree-sitter-norg update should be fixed on darwin.
-
-@GaetanLepage I don't have a mac to run nixpkgs-review on (I'm basing this assumption on [this darwin build](https://github.com/nvim-neorocks/luarocks-build-treesitter-parser-cpp/actions/runs/10513385669)).
-Could you please run it? :pray:
-
-@teto For some reason, it only builds if the `build_dependency` is in the `propagatedBuildInputs`.
-luarocks-nix puts it in the `nativeBuildInputs`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lua-modules/generated-packages.nix        | 24 +++++++++----------
+ pkgs/development/lua-modules/overrides.nix    | 16 +++++--------
+ 2 files changed, 18 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336645
-base-commit: fc0f323d8cf0e6b18c5844c078718eb99c5c6ecc
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index ea5067dddc59..2af1bde7039b 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2089,14 +2089,14 @@ buildLuarocksPackage {
+ luarocks-build-treesitter-parser-cpp = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder, luafilesystem }:
+ buildLuarocksPackage {
+   pname = "luarocks-build-treesitter-parser-cpp";
+-  version = "2.0.0-1";
++  version = "2.0.3-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/luarocks-build-treesitter-parser-cpp-2.0.0-1.rockspec";
+-    sha256 = "13jwyg9y5n3zh55pisyms6kh8n59gwh9q9nslxkbdrb149y5wlr4";
++    url    = "mirror://luarocks/luarocks-build-treesitter-parser-cpp-2.0.3-1.rockspec";
++    sha256 = "1pn8kn1kf9ak4b7hba1nd358dh146sr993gf8r10s3ywcnihmnw0";
+   }).outPath;
+   src = fetchzip {
+-    url    = "https://github.com/nvim-neorocks/luarocks-build-treesitter-parser-cpp/archive/v2.0.0.zip";
+-    sha256 = "1rldmmimz3bhhh5yrx15wsdiymfmjyl3j8y71xz4mi4m16in470d";
++    url    = "https://github.com/nvim-neorocks/luarocks-build-treesitter-parser-cpp/archive/v2.0.3.zip";
++    sha256 = "1dcjy1vy76vszm9r1ck42w8a1xw0ls0vs9xg5wzh3wnk2d1y54m3";
+   };
+ 
+   disabled = luaOlder "5.1";
+@@ -3333,20 +3333,20 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
+-tree-sitter-norg = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luarocks-build-treesitter-parser }:
++tree-sitter-norg = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luarocks-build-treesitter-parser-cpp }:
+ buildLuarocksPackage {
+   pname = "tree-sitter-norg";
+-  version = "0.2.4-1";
++  version = "0.2.5-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/tree-sitter-norg-0.2.4-1.rockspec";
+-    sha256 = "00mgn1kmhhrink64s1yjnz78lc7qbv0f021dsvr6z3b44srhcxb9";
++    url    = "mirror://luarocks/tree-sitter-norg-0.2.5-1.rockspec";
++    sha256 = "1w3hns9n92ygc7x3wxq3pd2kjs2nfp1arxq9zda75h2alwapjink";
+   }).outPath;
+   src = fetchzip {
+-    url    = "https://github.com/nvim-neorg/tree-sitter-norg/archive/v0.2.4.zip";
+-    sha256 = "08bsk3v61r0xhracanjv25jccqv80ahipx0mv5a1slzhcyymv8kd";
++    url    = "https://github.com/nvim-neorg/tree-sitter-norg/archive/1aab69c95bd9d5e7c0e172ecbe5d29bcf5834612.zip";
++    sha256 = "12s4lvs2iw3v9hwfcql0phi8gxgpwfj3i6443f0mss5zn7f6w50g";
+   };
+ 
+-  nativeBuildInputs = [ luarocks-build-treesitter-parser ];
++  nativeBuildInputs = [ luarocks-build-treesitter-parser-cpp ];
+ 
+   meta = {
+     homepage = "https://github.com/nvim-neorg/tree-sitter-norg";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 819144c0ec59..7aff982cfd35 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -819,17 +819,13 @@ in
+   });
+ 
+   tree-sitter-norg = prev.tree-sitter-norg.overrideAttrs (oa: {
+-    nativeBuildInputs = let
+-      # HACK: luarocks-nix doesn't pick up rockspec build dependencies,
+-      # so we have to pass the correct package in here.
++    propagatedBuildInputs = let
++      # HACK: luarocks-nix puts rockspec build dependencies in the nativeBuildInputs,
++      # but that doesn't seem to work
+       lua = lib.head oa.propagatedBuildInputs;
+-    in oa.nativeBuildInputs ++ [
+-      lua.pkgs.luarocks-build-treesitter-parser
+-    ] ++ (lib.optionals stdenv.isDarwin [
+-      clang
+-      tree-sitter
+-    ]);
+-    meta.broken = (luaOlder "5.1" || stdenv.isDarwin);
++    in oa.propagatedBuildInputs ++ [
++      lua.pkgs.luarocks-build-treesitter-parser-cpp
++    ];
+   });
+ 
+   vstruct = prev.vstruct.overrideAttrs (_: {

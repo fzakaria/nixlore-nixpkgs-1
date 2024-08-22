@@ -1,34 +1,34 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Mathias Zhang" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_xanmod_latest: 6.10.5 -> 6.10.6
-Date: Thu, 22 Aug 2024 17:05:01 +0000
-Message-ID: <336581.patch.e2cc0374eaa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux_xanmod: 6.6.47 -> 6.6.48
+Date: Thu, 22 Aug 2024 17:05:02 +0000
+Message-ID: <336581.patch.d807afc5a167@nixpkgs.nixlore.dev>
 In-Reply-To: <336581@nixpkgs.nixlore.dev>
 References: <336581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336581/commits/e2cc0374eaa67173b3f67b698446f1c51860db96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336581/commits/d807afc5a16755872ab84b36f5df1814c43385ba
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 503a4acb5e8e1cc9827cbcec1b6e10e8e53d95bc)
+(cherry picked from commit aa4fea2c087e022db3c89a05b61512992f06c320)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index e19d33630530..56e072aff409 100644
+index 56e072aff409..26b3a1ad70c1 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.10.5";
--    hash = "sha256-tETGtCNNgYj1IUNuI/Am5kimFndUC4O+cZwZzlPitFA=";
-+    version = "6.10.6";
-+    hash = "sha256-QG0rOysVFm+yeYbVX9OHotdq9IvCF+zxceUuG1yytrc=";
-     variant = "main";
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.47";
+-    hash = "sha256-FF5kOUC3wIGPjf2f9pogaR51L8kdwJIpAmGc1h/LdV8=";
++    version = "6.6.48";
++    hash = "sha256-Ayuq4qKWu/wgG3wiMNrgkcc6BNSUReqileNx4vYMtak=";
+     variant = "lts";
    };
  

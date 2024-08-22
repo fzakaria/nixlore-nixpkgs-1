@@ -1,19 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: coder
-Date: Thu, 22 Aug 2024 00:59:06 +0000
-Message-ID: <266037.c2303368582@nixpkgs.nixlore.dev>
-In-Reply-To: <266037@nixpkgs.nixlore.dev>
-References: <266037@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Thu, 22 Aug 2024 23:03:22 +0000
+Message-ID: <265771.c2305889735@nixpkgs.nixlore.dev>
+In-Reply-To: <265771@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266037#issuecomment-2303368582
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#issuecomment-2305889735
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built this on Darwin without issues, but I am not sure why it is not being evaluated on Hydra anymore.
-
 ```
-[{"drvPath":"/nix/store/1vzyz4mh0npxlqnpkskvnx8mzc8xx7vg-coder-2.13.4.drv","outputs":{"out":"/nix/store/klzmxpxxd42zi65khr5ldpwbrbf7hpsm-coder-2.13.4"},"startTime":1724288168,"stopTime":1724288171}]
+rm: cannot remove '.cargo/config.toml': No such file or directory
 ```

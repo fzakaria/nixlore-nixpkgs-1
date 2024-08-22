@@ -1,49 +1,63 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Nikola Knezevic" <nikola.knezevic@imc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: 0.3.0 -> 0.3.1
-Date: Thu, 22 Aug 2024 12:12:04 +0000
-Message-ID: <336526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: 0.3.0 -> 0.3.1
+Date: Thu, 22 Aug 2024 12:12:05 +0000
+Message-ID: <336526.patch.c3190161ed4f@nixpkgs.nixlore.dev>
+In-Reply-To: <336526@nixpkgs.nixlore.dev>
+References: <336526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336526/commits/c3190161ed4f217ff32a3748809b138ea16888eb
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/astral-sh/uv/blob/refs/tags/0.3.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uv/uv/Cargo.lock  | 4 ++--
+ pkgs/by-name/uv/uv/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336526
-base-commit: 457fff4a44183b2c8f49ff78c3ee690113b73c52
+diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
+index 8f6662462218..1a51a8e083bb 100644
+--- a/pkgs/by-name/uv/uv/Cargo.lock
++++ b/pkgs/by-name/uv/uv/Cargo.lock
+@@ -4498,7 +4498,7 @@ checksum = "81dfa00651efa65069b0b6b651f4aaa31ba9e3c3ce0137aaad053604ee7e0314"
+ 
+ [[package]]
+ name = "uv"
+-version = "0.3.0"
++version = "0.3.1"
+ dependencies = [
+  "anstream",
+  "anyhow",
+@@ -5248,7 +5248,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "uv-version"
+-version = "0.3.0"
++version = "0.3.1"
+ 
+ [[package]]
+ name = "uv-virtualenv"
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 62b1b590a4ae..160583c2b8ed 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -16,14 +16,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "uv";
+-  version = "0.3.0";
++  version = "0.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5tX7PvON/n2ntwunoKU/U9zUIVxU+SPVWXelfHapqDA=";
++    hash = "sha256-mBkPoYbixrY+2dHLfkF0xJow5UIl/MNkC0dNc4ZNnlU=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

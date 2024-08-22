@@ -1,17 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.5.27 -> 2.5.29
-Date: Thu, 22 Aug 2024 01:52:15 +0000
-Message-ID: <335644.r2252835681@nixpkgs.nixlore.dev>
-In-Reply-To: <335644@nixpkgs.nixlore.dev>
-References: <335644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miracle-wm: 0.3.0 -> 0.3.2, fix build
+Date: Thu, 22 Aug 2024 02:20:02 +0000
+Message-ID: <335772.merged.1724293202@nixpkgs.nixlore.dev>
+In-Reply-To: <335772@nixpkgs.nixlore.dev>
+References: <335772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335644#pullrequestreview-2252835681
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335772
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+Merged into master as d0ec5fdace62a05162c00f6d8bdb2de3bb19c1aa.

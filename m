@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjwt: 1.17.1 -> 1.17.2
-Date: Thu, 22 Aug 2024 02:04:16 +0000
-Message-ID: <327533.merged.1724292256@nixpkgs.nixlore.dev>
-In-Reply-To: <327533@nixpkgs.nixlore.dev>
-References: <327533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages: Add a few -numpy_2 packages
+Date: Thu, 22 Aug 2024 09:18:34 +0000
+Message-ID: <327437.c2304181791@nixpkgs.nixlore.dev>
+In-Reply-To: <327437@nixpkgs.nixlore.dev>
+References: <327437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327533
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327437#issuecomment-2304181791
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d16cfaed8c1f28ec73549547a1b1c1047cb612.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/97

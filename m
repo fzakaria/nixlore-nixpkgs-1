@@ -1,86 +1,62 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] coqPackages.json: init at 0.1.3
-Date: Thu, 22 Aug 2024 13:36:02 +0000
-Message-ID: <336544.patch.74cbbbe5412a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] coqPackages.async-test: init at 0.1.0
+Date: Thu, 22 Aug 2024 13:36:03 +0000
+Message-ID: <336544.patch.67971fe7a16d@nixpkgs.nixlore.dev>
 In-Reply-To: <336544@nixpkgs.nixlore.dev>
 References: <336544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336544/commits/74cbbbe5412ae806cdce26d4773aee3e0e33ad87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336544/commits/67971fe7a16d92d02ba83cdd492f047f01779bc3
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/MenhirLib/default.nix         | 10 ++-----
- pkgs/development/coq-modules/json/default.nix | 26 +++++++++++++++++++
+ .../coq-modules/async-test/default.nix        | 24 +++++++++++++++++++
  pkgs/top-level/coq-packages.nix               |  1 +
- 3 files changed, 29 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/coq-modules/json/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/async-test/default.nix
 
-diff --git a/pkgs/development/coq-modules/MenhirLib/default.nix b/pkgs/development/coq-modules/MenhirLib/default.nix
-index 5b680c73da44..c94e0f95c49a 100644
---- a/pkgs/development/coq-modules/MenhirLib/default.nix
-+++ b/pkgs/development/coq-modules/MenhirLib/default.nix
-@@ -14,14 +14,8 @@ let
-     defaultVersion =
-       with lib.versions;
-       lib.switch coq.coq-version [
--        {
--          case = range "8.12" "8.20";
--          out = "20240715";
--        }
--        {
--          case = range "8.7" "8.11";
--          out = "20200624";
--        }
-+        { case = range "8.12" "8.20"; out = "20240715"; }
-+        { case = range "8.7" "8.11"; out = "20200624"; }
-       ] null;
-     release = {
-       "20240715".sha256 = "sha256-9CSxAIm0aEXkwF+aj8u/bqLG30y5eDNz65EnohJPjzI="; # coq 8.9 - 8.20
-diff --git a/pkgs/development/coq-modules/json/default.nix b/pkgs/development/coq-modules/json/default.nix
+diff --git a/pkgs/development/coq-modules/async-test/default.nix b/pkgs/development/coq-modules/async-test/default.nix
 new file mode 100644
-index 000000000000..6638c8b211db
+index 000000000000..9a2caf0a0016
 --- /dev/null
-+++ b/pkgs/development/coq-modules/json/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, mkCoqDerivation, coq, parsec, MenhirLib, version ? null }:
++++ b/pkgs/development/coq-modules/async-test/default.nix
+@@ -0,0 +1,24 @@
++{ lib, mkCoqDerivation, coq, itree-io, json, QuickChick, version ? null }:
 +
 +mkCoqDerivation {
-+  pname = "json";
++  pname = "async-test";
 +  owner = "liyishuai";
-+  repo = "coq-json";
++  repo = "coq-async-test";
 +  inherit version;
 +
 +  defaultVersion = let inherit (lib.versions) range; in
 +    lib.switch coq.coq-version [
-+      { case = range "8.14" "8.20"; out = "0.1.3"; }
++      { case = range "8.12" "8.20"; out = "0.1.0"; }
 +    ] null;
 +  release = {
-+    "0.1.3".sha256  = "sha256-lElAzW4IuX+BB6ngDjlyKn0MytLRfbhQanB+Lct/WR0=";
++    "0.1.0".sha256  = "sha256-0DBUS20337tpBi64mlJIWTQvIAdUvWbFCM9Sat7MEA8=";
 +  };
 +  releaseRev = v: "v${v}";
 +
-+  propagatedBuildInputs = [ parsec MenhirLib coq.ocamlPackages.menhir ];
-+
-+  buildFlags = [ "MENHIRFLAGS=--coq" "MENHIRFLAGS+=--coq-no-version-check" ];
++  propagatedBuildInputs = [ itree-io json QuickChick ];
 +
 +  meta = {
-+    description = "From JSON to Coq, and vice versa.";
-+    license = lib.licenses.bsd3;
++    description = "From interaction trees to asynchronous tests.";
++    license = lib.licenses.mpl20;
 +  };
 +}
 diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index ef7c315cca46..ad50cb242455 100644
+index ad50cb242455..e65d870f110e 100644
 --- a/pkgs/top-level/coq-packages.nix
 +++ b/pkgs/top-level/coq-packages.nix
-@@ -80,6 +80,7 @@ let
-       itauto = callPackage ../development/coq-modules/itauto { };
-       ITree = callPackage ../development/coq-modules/ITree { };
-       itree-io = callPackage ../development/coq-modules/itree-io { };
-+      json = callPackage ../development/coq-modules/json {};
-       LibHyps = callPackage ../development/coq-modules/LibHyps {};
-       ltac2 = callPackage ../development/coq-modules/ltac2 {};
-       math-classes = callPackage ../development/coq-modules/math-classes { };
+@@ -19,6 +19,7 @@ let
+ 
+       aac-tactics = callPackage ../development/coq-modules/aac-tactics {};
+       addition-chains = callPackage ../development/coq-modules/addition-chains {};
++      async-test = callPackage ../development/coq-modules/async-test {};
+       atbr = callPackage ../development/coq-modules/atbr {};
+       autosubst = callPackage ../development/coq-modules/autosubst {};
+       bignums = if lib.versionAtLeast coq.coq-version "8.6"

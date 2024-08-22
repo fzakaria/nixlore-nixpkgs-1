@@ -1,49 +1,106 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: 2.1.1 -> 2.2.0
-Date: Thu, 22 Aug 2024 00:00:14 +0000
-Message-ID: <336426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: 2.1.1 -> 2.2.0
+Date: Thu, 22 Aug 2024 00:00:15 +0000
+Message-ID: <336426.patch.ca94e8528c36@nixpkgs.nixlore.dev>
+In-Reply-To: <336426@nixpkgs.nixlore.dev>
+References: <336426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336426/commits/ca94e8528c367de289d3b475720a74fc76626f44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/music-assistant/server/releases/tag/2.2.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/music-assistant/frontend.nix  |  4 ++--
+ pkgs/by-name/mu/music-assistant/package.nix   | 17 ++---------------
+ pkgs/by-name/mu/music-assistant/providers.nix |  7 +++++--
+ 3 files changed, 9 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336426
-base-commit: 50703e0c7b195be575d965476680ffeb4946c4f1
+diff --git a/pkgs/by-name/mu/music-assistant/frontend.nix b/pkgs/by-name/mu/music-assistant/frontend.nix
+index b889fe359618..cd7c6793b5f2 100644
+--- a/pkgs/by-name/mu/music-assistant/frontend.nix
++++ b/pkgs/by-name/mu/music-assistant/frontend.nix
+@@ -6,12 +6,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "music-assistant-frontend";
+-  version = "2.7.0";
++  version = "2.8.7";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-KrloxxdqIwQ5NsxAGm28D5StHnw9LTqDDtcchD5X5Qk=";
++    hash = "sha256-L7ASmYtJja+Hy4MnGrNWIwSjvhfq2iXfWm4gGKAnEec=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index c40ccf1a6716..73845eec3bc4 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -11,19 +11,6 @@ let
+   python = python3.override {
+     self = python;
+     packageOverrides = self: super: {
+-      aiojellyfin = super.aiojellyfin.overridePythonAttrs rec {
+-        version = "0.9.2";
+-
+-        src = fetchFromGitHub {
+-          owner = "jc2k";
+-          repo = "aiojellyfin";
+-          rev = "refs/tags/v${version}";
+-          hash = "sha256-q+b1tKr46qq3PULPkCaQk2VoC1aaNxPK/E1Kj4PABfI=";
+-        };
+-
+-        doCheck = false;
+-      };
+-
+       music-assistant-frontend = self.callPackage ./frontend.nix { };
+     };
+   };
+@@ -37,14 +24,14 @@ in
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "music-assistant";
+-  version = "2.1.1";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "server";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ALsl2xfAFYejDEhR5/ZpeIxoHFgvz471tb4OP5xQAUE=";
++    hash = "sha256-GQvbkdyybJ3X09fCKwu+iZvq7UdHIMzCpYjenGg/zQA=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+index 702dadf127dd..4e50e3fcf045 100644
+--- a/pkgs/by-name/mu/music-assistant/providers.nix
++++ b/pkgs/by-name/mu/music-assistant/providers.nix
+@@ -1,7 +1,7 @@
+ # Do not edit manually, run ./update-providers.py
+ 
+ {
+-  version = "2.1.1";
++  version = "2.2.0";
+   providers = {
+     airplay = [
+     ];
+@@ -61,7 +61,10 @@
+     ];
+     soundcloud = [
+     ]; # missing soundcloudpy
+-    spotify = [
++    spotify = ps: with ps; [
++      pkce
++    ];
++    template_player_provider = [
+     ];
+     test = [
+     ];

@@ -1,25 +1,30 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.19.0 -> 7.21.0
-Date: Thu, 22 Aug 2024 09:43:24 +0000
-Message-ID: <336379.r2254023606@nixpkgs.nixlore.dev>
-In-Reply-To: <336379@nixpkgs.nixlore.dev>
-References: <336379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyopengltk: init at 0.0.4
+Date: Thu, 22 Aug 2024 09:43:36 +0000
+Message-ID: <336360.rc1726724049@nixpkgs.nixlore.dev>
+In-Reply-To: <336360.patch.9816ee4d4b43@nixpkgs.nixlore.dev>
+References: <336360@nixpkgs.nixlore.dev> <336360.patch.9816ee4d4b43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336379#pullrequestreview-2254023606
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336360#discussion_r1726724049
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyopengltk/default.nix b/pkgs/development/python-modules/pyopengltk/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    pyopengl
+> +    tkinter
+> +  ];
+> +
 
-Result of `nixpkgs-review pr 336379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Could you enable `pythonImportsCheck`?
 
-  1 package built:
-
-- signal-desktop
-
-I also did some basic testing.
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+You can see a checklist in the contribution guide.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines

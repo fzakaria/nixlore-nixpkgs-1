@@ -1,57 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-24.05] zed-editor: remove package
-Date: Thu, 22 Aug 2024 16:01:17 +0000
-Message-ID: <336568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [nixos-24.05] zed-editor: remove package
+Date: Thu, 22 Aug 2024 16:01:18 +0000
+Message-ID: <336568.patch.213edbbcfed0@nixpkgs.nixlore.dev>
+In-Reply-To: <336568@nixpkgs.nixlore.dev>
+References: <336568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336568/commits/213edbbcfed0ec4dd671736c044e92e7dee82ac5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The version of `zed` currently packaged on the `nixos-24.05` channel is not suited for use.
-It is alpha-software and has several broken features.
-Also, newer versions of `zed` cannot be backported as they require rust>=1.80 which is not present on this channel.
-
-Thus, to prevent unnecessary reports from users to upstream, I suggest that we simply deprecate the package here.
-
-Context: https://github.com/zed-industries/zed/issues/15757#issuecomment-2304760062
-
-cc @niklaskorz @jansol
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/zed-industries/zed/issues/15757#issuecomment-2305101015
 ---
+ .../manual/release-notes/rl-2405.section.md   |     2 +
+ pkgs/by-name/ze/zed-editor/Cargo.lock         | 13166 ----------------
+ pkgs/by-name/ze/zed-editor/package.nix        |   158 -
+ pkgs/top-level/aliases.nix                    |     1 +
+ 4 files changed, 3 insertions(+), 13324 deletions(-)
+ delete mode 100644 pkgs/by-name/ze/zed-editor/Cargo.lock
+ delete mode 100644 pkgs/by-name/ze/zed-editor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 310986 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+diff --git a/pkgs/by-name/ze/zed-editor/Cargo.lock b/pkgs/by-name/ze/zed-editor/Cargo.lock
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336568
-base-commit: 34a25acb7cd018e2d2b535a0018bdd22d67caf68
+The whole patch: https://github.com/NixOS/nixpkgs/commit/213edbbcfed0ec4dd671736c044e92e7dee82ac5.patch

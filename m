@@ -1,15 +1,19 @@
-From: "alex-nt" <alex-nt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gaphor: 2.8.2 -> 2.26.0
-Date: Sun, 18 Aug 2024 15:14:51 +0000
-Message-ID: <316688.c2295295851@nixpkgs.nixlore.dev>
-In-Reply-To: <316688@nixpkgs.nixlore.dev>
-References: <316688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.skops: init at 0.9.0
+Date: Thu, 22 Aug 2024 14:07:31 +0000
+Message-ID: <317010.r2254636963@nixpkgs.nixlore.dev>
+In-Reply-To: <317010@nixpkgs.nixlore.dev>
+References: <317010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316688#issuecomment-2295295851
-X-GitHub-Login: alex-nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317010#pullrequestreview-2254636963
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/335627
+Approved.
+
+LGTM
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

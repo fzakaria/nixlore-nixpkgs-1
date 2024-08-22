@@ -1,40 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-tree-sitter: init at 1.1.2
-Date: Thu, 22 Aug 2024 01:25:56 +0000
-Message-ID: <333951.rc1726041978@nixpkgs.nixlore.dev>
-In-Reply-To: <333951.rc1720071320@nixpkgs.nixlore.dev>
-References: <333951@nixpkgs.nixlore.dev> <333951.rc1720071320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.15.0 -> 5.16.0
+Date: Thu, 22 Aug 2024 09:00:40 +0000
+Message-ID: <333713.c2304145068@nixpkgs.nixlore.dev>
+In-Reply-To: <333713@nixpkgs.nixlore.dev>
+References: <333713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333951#discussion_r1726041978
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333713#issuecomment-2304145068
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kak-tree-sitter/package.nix b/pkgs/by-name/ka/kak-tree-sitter/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    hash = "sha256-wBWfSyR8LGtug/mCD0bJ4lbdN3trIA/03AnCxZoEOSA=";
-> +  };
-> +
-> +  cargoHash = "sha256-OQPUWqJAts8DbFNSsC/CmMCbuZ9TVxRTR05O7oiodKI=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # Tree-Sitter grammars are C programs that need to be compiled
+> Perhaps just me, but could someone see if you get
+> 
+> ```
+> (tidal-hifi:1020013): Gtk-WARNING **: 01:58:28.103: Could not load a pixbuf from icon theme.
+> This may indicate that pixbuf loaders or the mime database could not be found.
+> ```
 
-Hum, I am a bit skeptical about bringing a C compiler to the scope of a package.
-To me it looks more natural to let this decision to the user.
-
-Thinking in the perspective of a user of another distro like Ubuntu or Rhino, theey would install two packages: the C compiler and the kak-tree-sitter.
-Maybe a smarter user would create a metapackage for declarative package installation - https://ayats.org/blog/declarative-ubuntu - but this is a whole another topic.
-
-Point is, a typical user is expected to install both packages (plus some book-keeping like the wrapper you did).
-
-Now, back to Nixpkgs.
-
-Another problem is that we are creating an artificial dependency link here: ~if~ when tcc is updated, kak-tree-sitter will be needlessly recompiled (given that kak-tree-sitter does not use tcc as a real dependency upstream).
-
-That being said, a better solution would be creating a third package, say `kak-tree-sitter-plus-tcc`, basically a wrapper that merges both packages in a `symlinkJoin`.
-I did something like this in x16-emulator, remember me later.
+Yeah I can confirm this is happening to me as well.
+```
+(tidal-hifi:319142): Gtk-WARNING **: 01:59:47.158: Could not load a pixbuf from icon theme.
+This may indicate that pixbuf loaders or the mime database could not be found.
+[319142:0822/015947.225611:ERROR:object_proxy.cc(577)] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.FileChooser”
+[319142:0822/015947.225637:ERROR:select_file_dialog_linux_portal.cc(285)] Failed to read portal version property
+```

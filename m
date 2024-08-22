@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: 2021.11.30 -> 0.44, run tests, rename from symbiyosys
-Date: Thu, 22 Aug 2024 09:50:34 +0000
-Message-ID: <335464.c2304246514@nixpkgs.nixlore.dev>
-In-Reply-To: <335464@nixpkgs.nixlore.dev>
-References: <335464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-lsp: mark as broken
+Date: Thu, 22 Aug 2024 11:01:32 +0000
+Message-ID: <335263.c2304383974@nixpkgs.nixlore.dev>
+In-Reply-To: <335263@nixpkgs.nixlore.dev>
+References: <335263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335464#issuecomment-2304246514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335263#issuecomment-2304383974
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that PR should have been merged in this state. There are many things which should have been fixed.
+@GaetanLepage since nixpkgs is vendoring the cargo lock file anyway, why not just take the one from your upstream PR?

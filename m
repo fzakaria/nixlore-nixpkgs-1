@@ -1,32 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "zincentimeter" <zincentimeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ringboard
-Date: Thu, 22 Aug 2024 22:55:07 +0000
-Message-ID: <336643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
+Date: Thu, 22 Aug 2024 23:00:06 +0000
+Message-ID: <336638.c2305886096@nixpkgs.nixlore.dev>
+In-Reply-To: <336638@nixpkgs.nixlore.dev>
+References: <336638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336643
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336638#issuecomment-2305886096
+X-GitHub-Login: zincentimeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 336638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ringboard is a fast, efficient, and composable clipboard manager for Linux.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://github.com/SUPERCILEX/clipboard-history
-* source URL: https://github.com/SUPERCILEX/clipboard-history
-* license: Apache 2.0
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/336643
+- wemeet

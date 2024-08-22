@@ -1,51 +1,47 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] nodejs: skip tests failing in sandbox in all platforms
-Date: Thu, 22 Aug 2024 16:15:59 +0000
-Message-ID: <336570.patch.0f89c05f6e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nodejs_20: 20.15.1 -> 20.16.0
+Date: Thu, 22 Aug 2024 16:16:00 +0000
+Message-ID: <336570.patch.bac585851a19@nixpkgs.nixlore.dev>
 In-Reply-To: <336570@nixpkgs.nixlore.dev>
 References: <336570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336570/commits/0f89c05f6e5992a8cd495fba8eac9cbb582dde46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336570/commits/bac585851a19f6d5785c2246b91415f8ceb7558f
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ce685a8422 added list of tests failing on sandbox, but for some reason
-only for Darwin. We should skip those tests on all platforms otherwise
-OfBorg builds are failing.
-
-(cherry picked from commit f5846d25a1335267bc8bad633ffcbdf2109b18dc)
+(cherry picked from commit 35b556d314ff99940619f4f16920542fd5b8f972)
 ---
- pkgs/development/web/nodejs/nodejs.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/web/nodejs/v20.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index aa99d3ea837b..e2910b14a46c 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -192,11 +192,6 @@ let
-         "test-tls-cli-max-version-1.3"
-         "test-tls-client-auth"
-         "test-tls-sni-option"
--      ] ++ lib.optionals stdenv.buildPlatform.isDarwin [
--        # Disable tests that don’t work under macOS sandbox.
--        "test-macos-app-sandbox"
--        "test-os"
--        "test-os-process-priority"
-         # This is a bit weird, but for some reason fs watch tests fail with
-         # sandbox.
-         "test-fs-promises-watch"
-@@ -217,6 +212,11 @@ let
-         "test-runner-run"
-         "test-runner-watch-mode"
-         "test-watch-mode-files_watcher"
-+      ] ++ lib.optionals stdenv.buildPlatform.isDarwin [
-+        # Disable tests that don’t work under macOS sandbox.
-+        "test-macos-app-sandbox"
-+        "test-os"
-+        "test-os-process-priority"
-       ] ++ lib.optionals (stdenv.buildPlatform.isDarwin && stdenv.buildPlatform.isx86_64) [
-         # These tests fail on x86_64-darwin (even without sandbox).
-         # TODO: revisit at a later date.
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 1688eca1d2da..823fdf89da7e 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -12,21 +12,13 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "20.15.1";
+-  sha256 = "sha256-/dU6VynZNmkaKhFRBG+0iXchy4sPyir5V4I6m0D+DDQ=";
++  version = "20.16.0";
++  sha256 = "cd6c8fc3ff2606aadbc7155db6f7e77247d2d0065ac18e2f7f049095584b8b46";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch
+     ./use-correct-env-in-tests.patch
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+-      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
+-    })
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/14863e80584e579fd48c55f6373878c821c7ff7e.patch";
+-      hash = "sha256-I7Wjc7DE059a/ZyXAvAqEGvDudPjxQqtkBafckHCFzo=";
+-    })
+     (fetchpatch2 {
+       url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
+       hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";

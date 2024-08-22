@@ -1,49 +1,57 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "roblabla" <unfiltered@roblab.la>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: Enable CURL so llvm-symbolizer supports debuginfod lookups
-Date: Thu, 22 Aug 2024 14:31:48 +0000
-Message-ID: <336550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: Enable CURL so llvm-symbolizer supports debuginfod lookups
+Date: Thu, 22 Aug 2024 14:31:49 +0000
+Message-ID: <336550.patch.58966d88d8c0@nixpkgs.nixlore.dev>
+In-Reply-To: <336550@nixpkgs.nixlore.dev>
+References: <336550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336550/commits/58966d88d8c0cdcda0c5602d2faaa1dc03694263
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds LLVM_ENABLE_CURL to the llvm build, which should allow the `llvm-symbolizer` program to do  debuginfod lookups using the `--debuginfod` flag (which currently does nothing).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common/llvm/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336550
-base-commit: 7ea47b7b8a42c44ce22f0891fded50167d99bc00
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index a995c83405e9..4ed71bfbfa4c 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -17,6 +17,7 @@
+   # TODO: Can this memory corruption bug still occur?
+   # <https://github.com/llvm/llvm-project/issues/61350>
+ , enableGoldPlugin ? libbfd.hasPluginAPI
++, curl
+ , libbfd
+ , libpfm
+ , libxml2
+@@ -40,6 +41,7 @@
+   && !stdenv.hostPlatform.isAarch
+ , enablePolly ? lib.versionAtLeast release_version "14"
+ , enableTerminfo ? true
++, enableDebuginfod ? !stdenv.isDarwin && lib.versionAtLeast release_version "14"
+ }:
+ 
+ let
+@@ -120,7 +122,8 @@ stdenv.mkDerivation (rec {
+   ];
+ 
+   buildInputs = [ libxml2 libffi ]
+-    ++ optional enablePFM libpfm; # exegesis
++    ++ optional enablePFM libpfm # exegesis
++    ++ optional enableDebuginfod curl;
+ 
+   propagatedBuildInputs = (lib.optional (lib.versionAtLeast release_version "14" || stdenv.buildPlatform == stdenv.hostPlatform) ncurses)
+     ++ [ zlib ];
+@@ -399,6 +402,8 @@ stdenv.mkDerivation (rec {
+         nativeInstallFlags
+       ])
+     )
++  ] ++ optionals enableDebuginfod [
++    "-DLLVM_ENABLE_CURL=ON"
+   ];
+ 
+   postInstall = ''

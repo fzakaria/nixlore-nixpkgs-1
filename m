@@ -1,27 +1,55 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] lomiri.lomiri-gallery-app: init at 3.0.2
-Date: Thu, 22 Aug 2024 21:04:12 +0000
-Message-ID: <336579.c2305633806@nixpkgs.nixlore.dev>
-In-Reply-To: <336579@nixpkgs.nixlore.dev>
-References: <336579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zwave-js-ui: init at 9.27.8; nixos/zwave-js-ui: init module
+Date: Thu, 22 Aug 2024 21:05:53 +0000
+Message-ID: <336623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336579#issuecomment-2305633806
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336623
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.lomiri nixosTests.lomiri-camera-app
+## Description of changes
+
+Resolves #230686
+
+zwave-js-ui is a full featured Z-Wave Control Panel and MQTT Gateway
+
+This PR incorporates both a package and a module to create a service for it if desired
+
+Second package and first module, so let me know if something needs to be changed
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Explaining check failures:
+Add a :+1: [reaction] to [pull requests you find important].
 
-> Warning: Difference between 60ac12a4f89e8488f4f60bd851a94369042a5658 and original 8ef8e7fd8abadc05e92f7869541e2a03bbeaa96d may warrant inspection:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Difference is due to `pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix` being `nixfmt`'d on master.
-
-> Warning: Difference between d86677556f87e20dc84f2f12647c242db808ae97 and original cb0faa488a8cb204203bee71b6d96d3c504826ff may warrant inspection:
-
-Difference is due to `ubuntu_font_family` being removed/split into `ubuntu-classic` on master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336623
+base-commit: 0b2095fb4827f7732c9895439a6dfc954fd69a9d

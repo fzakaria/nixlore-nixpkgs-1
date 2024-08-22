@@ -1,125 +1,241 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] modrinth-app: use `pnpm.fetchDeps`
-Date: Thu, 22 Aug 2024 08:18:55 +0000
-Message-ID: <336494.patch.c1b54d4d8638@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] modrinth-app: cleanup
+Date: Thu, 22 Aug 2024 08:18:56 +0000
+Message-ID: <336494.patch.c2fd5dfb850c@nixpkgs.nixlore.dev>
 In-Reply-To: <336494@nixpkgs.nixlore.dev>
 References: <336494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494/commits/c1b54d4d8638baaa9fe2b21a9f5c22e5aba03188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336494/commits/c2fd5dfb850cfab24a47010f56baac5720d08d3f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Namely the broken recursion structure and meta-attributes in the wrapper
 ---
- .../mo/modrinth-app-unwrapped/package.nix     | 62 +++----------------
- 1 file changed, 8 insertions(+), 54 deletions(-)
+ .../mo/modrinth-app-unwrapped/package.nix     | 52 ++++++++-------
+ pkgs/by-name/mo/modrinth-app/package.nix      | 66 ++++++++++++-------
+ 2 files changed, 70 insertions(+), 48 deletions(-)
 
 diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 3d43797b9b1b..31a9296fd5e1 100644
+index 31a9296fd5e1..06c01e9fd13e 100644
 --- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
 +++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -1,27 +1,23 @@
- {
-   lib,
-   stdenv,
--  stdenvNoCC,
+@@ -4,27 +4,29 @@
    fetchFromGitHub,
    rustPlatform,
    buildGoModule,
-   nix-update-script,
-   modrinth-app-unwrapped,
--  cacert,
+-  nix-update-script,
+-  modrinth-app-unwrapped,
    cargo-tauri,
++  darwin,
    desktop-file-utils,
    esbuild,
-   darwin,
--  jq,
+-  darwin,
    libsoup,
--  moreutils,
-   pnpm_8,
+-  pnpm_8,
++  nix-update-script,
    nodejs,
    openssl,
    pkg-config,
-   webkitgtk_4_0,
- }:
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
+-  webkitgtk_4_0,
+-}:
++  pnpm_8,
++  webkitgtk_4_0, }:
++
++let
++  pnpm = pnpm_8;
++in
+ rustPlatform.buildRustPackage rec {
    pname = "modrinth-app-unwrapped";
    version = "0.7.1";
  
-@@ -39,46 +35,17 @@ rustPlatform.buildRustPackage {
+   src = fetchFromGitHub {
+     owner = "modrinth";
+-    repo = "theseus";
+-    rev = "v${modrinth-app-unwrapped.version}";
++    repo = "code";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-JWR0e2vOBvOLosr22Oo2mAlR0KAhL+261RRybhNctlM=";
+   };
+ 
+@@ -35,7 +37,7 @@ rustPlatform.buildRustPackage rec {
      };
    };
  
--  pnpm-deps = stdenvNoCC.mkDerivation (finalAttrs: {
--    pname = "${modrinth-app-unwrapped.pname}-pnpm-deps";
--    inherit (modrinth-app-unwrapped) version src;
--    sourceRoot = "${finalAttrs.src.name}/theseus_gui";
--
--    dontConfigure = true;
--    dontBuild = true;
--    doCheck = false;
--
--    nativeBuildInputs = [
--      cacert
--      jq
--      moreutils
--      pnpm_8
--    ];
--
--    # https://github.com/NixOS/nixpkgs/blob/763e59ffedb5c25774387bf99bc725df5df82d10/pkgs/applications/misc/pot/default.nix#L56
--    installPhase = ''
--      export HOME=$(mktemp -d)
--
--      pnpm config set store-dir "$out"
--      pnpm install --frozen-lockfile --ignore-script --force
--
--      # remove timestamp and sort json files
--      rm -rf "$out"/v3/tmp
--      for f in $(find "$out" -name "*.json"); do
--        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
--        jq --sort-keys . "$f" | sponge "$f"
--      done
--    '';
--
--    dontFixup = true;
--    outputHashMode = "recursive";
--    outputHash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
--  });
-+  pnpmDeps = pnpm_8.fetchDeps {
-+    inherit pname version src;
-+    sourceRoot = "${src.name}/theseus_gui";
-+    hash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
-+  };
-+  pnpmRoot = "theseus_gui";
- 
+-  pnpmDeps = pnpm_8.fetchDeps {
++  pnpmDeps = pnpm.fetchDeps {
+     inherit pname version src;
+     sourceRoot = "${src.name}/theseus_gui";
+     hash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
+@@ -45,9 +47,9 @@ rustPlatform.buildRustPackage rec {
    nativeBuildInputs = [
      cargo-tauri.hook
      desktop-file-utils
--    pnpm_8
-+    pnpm_8.configHook
+-    pnpm_8.configHook
      nodejs
      pkg-config
++    pnpm.configHook
    ];
-@@ -116,19 +83,6 @@ rustPlatform.buildRustPackage {
+ 
+   buildInputs =
+@@ -69,16 +71,21 @@ rustPlatform.buildRustPackage rec {
+   env = {
+     ESBUILD_BINARY_PATH = lib.getExe (
+       esbuild.override {
+-        buildGoModule = args: buildGoModule (args // rec {
+-          version = "0.20.2";
+-          src = fetchFromGitHub {
+-            owner = "evanw";
+-            repo = "esbuild";
+-            rev = "v${version}";
+-            hash = "sha256-h/Vqwax4B4nehRP9TaYbdixAZdb1hx373dNxNHvDrtY=";
+-          };
+-          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+-        });
++        buildGoModule =
++          args:
++          buildGoModule (
++            args
++            // rec {
++              version = "0.20.2";
++              src = fetchFromGitHub {
++                owner = "evanw";
++                repo = "esbuild";
++                rev = "refs/tags/v${version}";
++                hash = "sha256-h/Vqwax4B4nehRP9TaYbdixAZdb1hx373dNxNHvDrtY=";
++              };
++              vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++            }
++          );
+       }
      );
    };
+@@ -108,15 +115,14 @@ rustPlatform.buildRustPackage rec {
+       A unique, open source launcher that allows you to play your favorite mods,
+       and keep them up to date, all in one neat little package
+     '';
+-    mainProgram = "modrinth-app";
+     homepage = "https://modrinth.com";
+-    changelog = "https://github.com/modrinth/theseus/releases/tag/v${modrinth-app-unwrapped.version}";
++    changelog = "https://github.com/modrinth/theseus/releases/tag/v${version}";
+     license = with lib.licenses; [
+       gpl3Plus
+       unfreeRedistributable
+     ];
+     maintainers = with lib.maintainers; [ getchoo ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = with lib; platforms.linux ++ platforms.darwin;
+     # this builds on architectures like aarch64, but the launcher itself does not support them yet
+     broken = !stdenv.hostPlatform.isx86_64;
+   };
+diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
+index c92b6319d5a5..7fcae5253cc1 100644
+--- a/pkgs/by-name/mo/modrinth-app/package.nix
++++ b/pkgs/by-name/mo/modrinth-app/package.nix
+@@ -3,10 +3,8 @@
+   stdenv,
+   symlinkJoin,
+   modrinth-app-unwrapped,
+-  wrapGAppsHook3,
+   addDriverRunpath,
+   flite,
+-  glib,
+   glib-networking,
+   jdk8,
+   jdk17,
+@@ -19,8 +17,10 @@
+   libGL,
+   libpulseaudio,
+   udev,
++  wrapGAppsHook3,
+   xorg,
+ }:
++
+ symlinkJoin rec {
+   name = "${pname}-${version}";
+   pname = "modrinth-app";
+@@ -28,37 +28,41 @@ symlinkJoin rec {
  
--  postPatch = ''
--    export HOME=$(mktemp -d)
--    export STORE_PATH=$(mktemp -d)
--
--    pushd theseus_gui
--    cp -rT ${modrinth-app-unwrapped.pnpm-deps} "$STORE_PATH"
--    chmod -R +w "$STORE_PATH"
--
--    pnpm config set store-dir "$STORE_PATH"
--    pnpm install --offline --frozen-lockfile --ignore-script
--    popd
--  '';
--
-   postInstall =
-     lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mv "$out"/Applications/Modrinth\ App.app/Contents/MacOS/Modrinth\ App "$out"/bin/modrinth-app
+   paths = [ modrinth-app-unwrapped ];
+ 
+-  buildInputs = [
+-    glib
+-    glib-networking
+-  ];
++  nativeBuildInputs = [ wrapGAppsHook3 ];
++
++  buildInputs = [ glib-networking ];
++
++  runtimeDependencies = lib.optionalString stdenv.hostPlatform.isLinux (
++    lib.makeLibraryPath [
++      addDriverRunpath.driverLink
++
++      # glfw
++      libGL
++      xorg.libX11
++      xorg.libXcursor
++      xorg.libXext
++      xorg.libXrandr
++      xorg.libXxf86vm
+ 
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
+-  ];
++      # lwjgl
++      stdenv.cc.cc.lib
+ 
+-  runtimeDependencies = lib.optionalString stdenv.hostPlatform.isLinux (lib.makeLibraryPath [
+-    addDriverRunpath.driverLink
+-    flite # narrator support
++      # narrator support
++      flite
+ 
+-    udev # oshi
++      # openal
++      libpulseaudio
+ 
+-    # lwjgl
+-    libGL
+-    libpulseaudio
+-    stdenv.cc.cc.lib
+-    xorg.libX11
+-    xorg.libXcursor
+-    xorg.libXext
+-    xorg.libXxf86vm
+-    xorg.libXrandr
+-  ]);
++      # oshi
++      udev
++    ]
++  );
+ 
+   postBuild = ''
+     gappsWrapperArgs+=(
+       --prefix PATH : ${lib.makeSearchPath "bin/java" jdks}
+       ${lib.optionalString stdenv.hostPlatform.isLinux ''
+-        --prefix PATH : ${lib.makeBinPath [xorg.xrandr]}
++        --prefix PATH : ${lib.makeBinPath [ xorg.xrandr ]}
+         --set LD_LIBRARY_PATH $runtimeDependencies
+       ''}
+     )
+@@ -66,5 +70,17 @@ symlinkJoin rec {
+     wrapGAppsHook
+   '';
+ 
+-  inherit (modrinth-app-unwrapped) meta;
++  meta = {
++    inherit (modrinth-app-unwrapped.meta)
++      description
++      longDescription
++      homepage
++      changelog
++      license
++      maintainers
++      mainProgram
++      platforms
++      broken
++      ;
++  };
+ }

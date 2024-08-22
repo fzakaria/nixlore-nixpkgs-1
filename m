@@ -1,47 +1,80 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lzn-auto-require: init at 0.1.0
-Date: Thu, 22 Aug 2024 22:25:30 +0000
-Message-ID: <336637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lzn-auto-require: init at 0.1.0
+Date: Thu, 22 Aug 2024 22:25:31 +0000
+Message-ID: <336637.patch.a2aa858914ca@nixpkgs.nixlore.dev>
+In-Reply-To: <336637@nixpkgs.nixlore.dev>
+References: <336637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336637/commits/a2aa858914ca966a882a417fb2f0b183831ef520
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../editors/vim/plugins/overrides.nix         |  2 ++
+ .../lua-modules/generated-packages.nix        | 24 +++++++++++++++++++
+ 3 files changed, 27 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336637
-base-commit: 5de1564aed415bf9d0f281461babc2d101dd49ff
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 643528348ca8..8ad34173bb0d 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -104,6 +104,7 @@ luv,,,,1.48.0-2,,
+ lush.nvim,,,https://luarocks.org/dev,,,teto
+ lyaml,,,,,,lblasc
+ lz.n,,,,,,mrcjkb
++lzn-auto-require,,,,,,mrcjkb
+ magick,,,,,5.1,donovanglover
+ markdown,,,,,,
+ mediator_lua,,,,,,
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index fb98d04ee0e7..1c4368c4469c 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1004,6 +1004,8 @@
+ 
+   lz-n = neovimUtils.buildNeovimPlugin { luaAttr = "lz-n"; };
+ 
++  lzn-auto-require = neovimUtils.buildNeovimPlugin { luaAttr = "lzn-auto-require"; };
++
+   magma-nvim-goose = buildVimPlugin {
+     pname = "magma-nvim-goose";
+     version = "2023-03-13";
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index ea5067dddc59..1d94e75541a2 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2489,6 +2489,30 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++lzn-auto-require = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder, lz-n }:
++buildLuarocksPackage {
++  pname = "lzn-auto-require";
++  version = "0.1.0-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/lzn-auto-require-0.1.0-1.rockspec";
++    sha256 = "01yx40yvj6msh42cyj3vbmi3phdpiqafr0qv12yfj7garhxjidd3";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/horriblename/lzn-auto-require/archive/v0.1.0.zip";
++    sha256 = "0hkpyqw1cybrwarvxanf2drz2cbxkh77yz2qq4akhzyvidmn7ny0";
++  };
++
++  disabled = luaOlder "5.1";
++  propagatedBuildInputs = [ lz-n ];
++
++  meta = {
++    homepage = "https://github.com/horriblename/lzn-auto-require";
++    description = "Auto load optional plugins via lua modules with lz.n";
++    maintainers = with lib.maintainers; [ mrcjkb ];
++    license.fullName = "GPL-2.0";
++  };
++}) {};
++
+ magick = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl, lua }:
+ buildLuarocksPackage {
+   pname = "magick";

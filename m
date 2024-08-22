@@ -1,15 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convmv: add Darwin support, reformat & migrate to pkgs/by-name
-Date: Thu, 22 Aug 2024 02:06:48 +0000
-Message-ID: <321858.merged.1724292408@nixpkgs.nixlore.dev>
-In-Reply-To: <321858@nixpkgs.nixlore.dev>
-References: <321858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nyxt bundled dependencies
+Date: Thu, 22 Aug 2024 03:15:19 +0000
+Message-ID: <321845.rc1726179983@nixpkgs.nixlore.dev>
+In-Reply-To: <321845.patch.bab6f05d1949@nixpkgs.nixlore.dev>
+References: <321845@nixpkgs.nixlore.dev> <321845.patch.bab6f05d1949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321858
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845#discussion_r1726179983
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb4389ef1b5d222006238087b6e40313c7d6716.
+> diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
+> @@ -1,56 +1,104 @@
+> [...]
+> -, glib-networking, gsettings-desktop-schemas
+> -, xclip, wl-clipboard, notify-osd, enchant
+> +{ stdenv
+> +, lib
+> +, testers
+> +, wrapGAppsHook3
+> +, fetchzip
+> +, sbcl_2_4_6
+
+I think the convention for other packages is to just accept the bare program name, and pin it explicitly in all-packages.nix, though I may be mistaking

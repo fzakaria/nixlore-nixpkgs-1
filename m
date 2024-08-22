@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Thu, 22 Aug 2024 07:11:00 +0000
-Message-ID: <334374.c2303944321@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loopwm: added updateScript
+Date: Thu, 22 Aug 2024 07:16:08 +0000
+Message-ID: <334081.c2303952179@nixpkgs.nixlore.dev>
+In-Reply-To: <334081@nixpkgs.nixlore.dev>
+References: <334081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2303944321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334081#issuecomment-2303952179
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to [mayflower/yarn2nix-moretea](https://github.com/mayflower/yarn2nix-moretea), [nix-community/yarn2nix](https://github.com/nix-community/yarn2nix), and the pkgs/development/tools/yarn2nix-moretea directory of [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs) under the MIT license used by Nixpkgs.
+@SuperSandro2000 thanks for the feedback, simplified the script as per your suggestions - should be clearer now!

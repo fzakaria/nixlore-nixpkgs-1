@@ -1,63 +1,86 @@
-From: "Nikola Knezevic" <nikola.knezevic@imc.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] uv: 0.3.0 -> 0.3.1
-Date: Thu, 22 Aug 2024 10:51:48 +0000
-Message-ID: <336519.patch.f0e4740eed69@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] cups-idprt-tspl: init at 1.4.7
+Date: Thu, 22 Aug 2024 10:51:49 +0000
+Message-ID: <336519.patch.b97dd8222d31@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/f0e4740eed69c7c12be4001f749ea2ed6f3c062d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/b97dd8222d31a6189a0c1bc814bc84ee08ab60d9
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/uv/blob/refs/tags/0.3.1/CHANGELOG.md
 ---
- pkgs/by-name/uv/uv/Cargo.lock  | 4 ++--
- pkgs/by-name/uv/uv/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/cu/cups-idprt-tspl/package.nix | 61 +++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cups-idprt-tspl/package.nix
 
-diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
-index 8f6662462218..1a51a8e083bb 100644
---- a/pkgs/by-name/uv/uv/Cargo.lock
-+++ b/pkgs/by-name/uv/uv/Cargo.lock
-@@ -4498,7 +4498,7 @@ checksum = "81dfa00651efa65069b0b6b651f4aaa31ba9e3c3ce0137aaad053604ee7e0314"
- 
- [[package]]
- name = "uv"
--version = "0.3.0"
-+version = "0.3.1"
- dependencies = [
-  "anstream",
-  "anyhow",
-@@ -5248,7 +5248,7 @@ dependencies = [
- 
- [[package]]
- name = "uv-version"
--version = "0.3.0"
-+version = "0.3.1"
- 
- [[package]]
- name = "uv-virtualenv"
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 62b1b590a4ae..160583c2b8ed 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "uv";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5tX7PvON/n2ntwunoKU/U9zUIVxU+SPVWXelfHapqDA=";
-+    hash = "sha256-mBkPoYbixrY+2dHLfkF0xJow5UIl/MNkC0dNc4ZNnlU=";
-   };
- 
-   cargoDeps = rustPlatform.importCargoLock {
+diff --git a/pkgs/by-name/cu/cups-idprt-tspl/package.nix b/pkgs/by-name/cu/cups-idprt-tspl/package.nix
+new file mode 100644
+index 000000000000..60aa4c8c80d8
+--- /dev/null
++++ b/pkgs/by-name/cu/cups-idprt-tspl/package.nix
+@@ -0,0 +1,61 @@
++{
++  stdenvNoCC,
++  lib,
++  fetchurl,
++  autoPatchelfHook,
++  cups,
++  e2fsprogs,
++  krb5,
++  libxcrypt-legacy,
++  unzip,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "cups-idprt-tspl";
++  version = "1.4.7";
++
++  src = fetchurl {
++    name = "idprt_tspl_printer_linux_driver.zip"; # This is not the original name, but there was debate about whether rec or finalAttrs should be used, so I just renamed it
++    url = "https://www.idprt.com/prt_v2/files/down_file/id/283/fid/668.html"; # NOTE: This is NOT an HTML page, but a ZIP file
++    hash = "sha256-P3AKSqCh5onOv0itJayEJ6P5pmlkOwOh1OtUjg40BRw=";
++  };
++
++  buildInputs = [
++    cups
++    e2fsprogs
++    krb5
++    libxcrypt-legacy
++  ];
++  nativeBuildInputs = [
++    autoPatchelfHook
++    unzip
++  ];
++
++  installPhase =
++    let
++      arch = builtins.getAttr stdenvNoCC.hostPlatform.system {
++        x86_64-linux = "x64";
++        x86-linux = "x86";
++      };
++    in
++    ''
++      runHook preInstall
++      mkdir -p $out/share/cups/model $out/lib/cups/filter
++      cp -r filter/${arch}/. $out/lib/cups/filter
++      cp -r ppd/. $out/share/cups/model
++      rm $out/share/cups/model/*.ppd~
++      chmod +x $out/lib/cups/filter/*
++      runHook postInstall
++    '';
++
++  meta = {
++    description = "CUPS drivers for TSPL-based iDPRT thermal label printers (SP210, SP310, SP320, SP320E, SP410, SP410BT, SP420, SP450, SP460BT)";
++    platforms = [
++      "x86_64-linux"
++      "x86-linux"
++    ];
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++}

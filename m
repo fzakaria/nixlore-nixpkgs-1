@@ -1,63 +1,17 @@
-From: "Nikola Knezevic" <nikola.knezevic@imc.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.3.0 -> 0.3.1
-Date: Thu, 22 Aug 2024 12:12:05 +0000
-Message-ID: <336526.patch.c3190161ed4f@nixpkgs.nixlore.dev>
-In-Reply-To: <336526@nixpkgs.nixlore.dev>
-References: <336526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanidm: 1.3.2 -> 1.3.3
+Date: Thu, 22 Aug 2024 12:12:43 +0000
+Message-ID: <336445.c2304518111@nixpkgs.nixlore.dev>
+In-Reply-To: <336445@nixpkgs.nixlore.dev>
+References: <336445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336526/commits/c3190161ed4f217ff32a3748809b138ea16888eb
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336445#issuecomment-2304518111
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/uv/blob/refs/tags/0.3.1/CHANGELOG.md
----
- pkgs/by-name/uv/uv/Cargo.lock  | 4 ++--
- pkgs/by-name/uv/uv/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
-index 8f6662462218..1a51a8e083bb 100644
---- a/pkgs/by-name/uv/uv/Cargo.lock
-+++ b/pkgs/by-name/uv/uv/Cargo.lock
-@@ -4498,7 +4498,7 @@ checksum = "81dfa00651efa65069b0b6b651f4aaa31ba9e3c3ce0137aaad053604ee7e0314"
- 
- [[package]]
- name = "uv"
--version = "0.3.0"
-+version = "0.3.1"
- dependencies = [
-  "anstream",
-  "anyhow",
-@@ -5248,7 +5248,7 @@ dependencies = [
- 
- [[package]]
- name = "uv-version"
--version = "0.3.0"
-+version = "0.3.1"
- 
- [[package]]
- name = "uv-virtualenv"
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 62b1b590a4ae..160583c2b8ed 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "uv";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5tX7PvON/n2ntwunoKU/U9zUIVxU+SPVWXelfHapqDA=";
-+    hash = "sha256-mBkPoYbixrY+2dHLfkF0xJow5UIl/MNkC0dNc4ZNnlU=";
-   };
- 
-   cargoDeps = rustPlatform.importCargoLock {
+x86
+/nix/store/cd0rfcgd4y2x97f1snxyq0xfbwnyjlsx-vm-test-run-kanidm
+/nix/store/6dbsyh0kp8v80n4r6flfdwdjqa7m58wj-vm-test-run-kanidm-provisioning

@@ -1,27 +1,27 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] cups-idprt-barcode: init at 1.2.1
-Date: Thu, 22 Aug 2024 10:51:50 +0000
-Message-ID: <336519.patch.e821d863dbb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] cups-idprt-mt888: init at 1.2.0
+Date: Thu, 22 Aug 2024 10:51:51 +0000
+Message-ID: <336519.patch.c0493ad75509@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/e821d863dbb82bb1e9b6eeb46ec5c7fbaacbcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/c0493ad755098d32702eff2905c5bf1deddc721a
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/cu/cups-idprt-barcode/package.nix | 52 +++++++++++++++++++
+ pkgs/by-name/cu/cups-idprt-mt888/package.nix | 52 ++++++++++++++++++++
  1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/cu/cups-idprt-barcode/package.nix
+ create mode 100644 pkgs/by-name/cu/cups-idprt-mt888/package.nix
 
-diff --git a/pkgs/by-name/cu/cups-idprt-barcode/package.nix b/pkgs/by-name/cu/cups-idprt-barcode/package.nix
+diff --git a/pkgs/by-name/cu/cups-idprt-mt888/package.nix b/pkgs/by-name/cu/cups-idprt-mt888/package.nix
 new file mode 100644
-index 000000000000..1f9bb0b168f9
+index 000000000000..27441a467b30
 --- /dev/null
-+++ b/pkgs/by-name/cu/cups-idprt-barcode/package.nix
++++ b/pkgs/by-name/cu/cups-idprt-mt888/package.nix
 @@ -0,0 +1,52 @@
 +{
 +  stdenvNoCC,
@@ -33,13 +33,13 @@ index 000000000000..1f9bb0b168f9
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "cups-idprt-barcode";
-+  version = "1.2.1";
++  pname = "cups-idprt-mt888";
++  version = "1.2.0";
 +
 +  src = fetchurl {
-+    name = "idprt_label_printer_linux_driver.zip"; # This is not the original name, but there was debate about whether rec or finalAttrs should be used, so I just renamed it
-+    url = "https://www.idprt.com/prt_v2/files/down_file/id/265/fid/600.html"; # NOTE: This is NOT an HTML page, but a ZIP file
-+    hash = "sha256-jp8DDaTmCgNrHCJSSz1K3xDcSB8dQm6i1pICaMrBFaQ=";
++    name = "idprt_mt888_printer_linux_driver.zip";
++    url = "https://www.idprt.com/prt_v2/files/down_file/id/324/fid/780.html"; # NOTE: This is NOT an HTML page, but a ZIP file
++    hash = "sha256-fmKDRa6NOXMM6IuxRK8sjToGhdPiHO6ZdfUVvR1KKb0=";
 +  };
 +
 +  buildInputs = [ cups ];
@@ -65,7 +65,7 @@ index 000000000000..1f9bb0b168f9
 +    '';
 +
 +  meta = {
-+    description = "CUPS drivers for iDPRT barcode printers (iD2P, iD2X, iD4P, iD4S, iE2P, iE2X, iE4P, iE4S, iT4B, iT4E, iT4P, iT4S, iT4X, iX4E, iX4L, iX4P, iX4E, iX6P)";
++    description = "CUPS driver for the iDPRT MT888";
 +    platforms = [
 +      "x86_64-linux"
 +      "x86-linux"

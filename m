@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] musly: add patches for FFmpeg 7, C++17, and external deps; kissfft: build with CMake; libresample: 0.1.3 -> 0.1.4-unstable-2024-08-23
-Date: Thu, 22 Aug 2024 14:18:19 +0000
-Message-ID: <332035.rc1727151985@nixpkgs.nixlore.dev>
-In-Reply-To: <332035.rc1726497540@nixpkgs.nixlore.dev>
-References: <332035@nixpkgs.nixlore.dev> <332035.rc1726497540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitex: 0.10.2 -> 0.10.3
+Date: Thu, 22 Aug 2024 22:51:20 +0000
+Message-ID: <331996.merged.1724367080@nixpkgs.nixlore.dev>
+In-Reply-To: <331996@nixpkgs.nixlore.dev>
+References: <331996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332035#discussion_r1727151985
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331996
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kissfft/package.nix b/pkgs/by-name/ki/kissfft/package.nix
-> @@ -2,87 +2,90 @@
-> [...]
->  }:
-> -let
-> -  py = python3.withPackages (ps: with ps; [ numpy ]);
-> -  option = cond: if cond then "1" else "0";
-> -in
-> -stdenv.mkDerivation rec {
-> +
-> +assert lib.warnIf (withTools != null) "kissfft: `withTools` is unnecessary and deprecated" true;
-
-Done.
+Merged into master as 44d6eaa009e0624970da41d775a41aa33fc67f7d.

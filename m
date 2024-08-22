@@ -1,19 +1,19 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] electron_30-bin: 30.3.1 -> 30.4.0
-Date: Thu, 22 Aug 2024 10:52:02 +0000
-Message-ID: <336519.patch.70151e532e89@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] electron-source.electron_29: 29.4.5 -> 29.4.6
+Date: Thu, 22 Aug 2024 10:52:03 +0000
+Message-ID: <336519.patch.61494416b334@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/70151e532e896de63b734472813c65c2b2d7b758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/61494416b334c4455f29d85cef0d34e8155f6940
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v30.4.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v30.3.1...v30.4.0
+- Changelog: https://github.com/electron/electron/releases/tag/v29.4.6
+- Diff: https://github.com/electron/electron/compare/refs/tags/v29.4.5...v29.4.6
 - Fixes CVE-2024-6772
 - Fixes CVE-2024-6773
 - Fixes CVE-2024-6774
@@ -25,32 +25,32 @@ Content-Transfer-Encoding: 8bit
 - Fixes CVE-2024-6989
 - Fixes CVE-2024-6991
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index a157fc8bef63..89308480266e 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -45,14 +45,14 @@
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index fe876d275783..615a230aaa7d 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -47,10 +47,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-CKDvVP0S2g4CIPzMXPLe5C8rqeWvF/0gaXam8bDynuw=",
++                "hash": "sha256-NwkTCKyqn9JpRZrL8gHzqe/GJIj7Vc5y7q49bVGzV/E=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v29.4.5"
++                "rev": "v29.4.6"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -902,7 +902,7 @@
+         "electron_yarn_hash": "0w41mjfnrhmkf2qy4lk5zwhc7afkaiqypxs4379s4ay1r6zpvf6q",
+         "modules": "121",
+         "node": "20.9.0",
+-        "version": "29.4.5"
++        "version": "29.4.6"
      },
      "30": {
-         "hashes": {
--            "aarch64-darwin": "9d7b31185ef61628e6f3abda32517953518f68d9f71a8fa29f2a0a17b9d3b9bb",
--            "aarch64-linux": "5f2326631080cc4a5f6231a83e492d8d75d9ccdd3bd41f56f6a1090e790d2a2a",
--            "armv7l-linux": "ef7be229a610cee357cba2f790618b239aab82fc2b26e0645c4cf4600dffb1c4",
--            "headers": "1s6cl0am8rv262s7ycixv3rjwry0s1ssimm109fh5xn2m808swn9",
--            "x86_64-darwin": "a66dbe01006fee9319f19c16ef08d4d72ecbb79bd35fffece32b36b8afe2ea47",
--            "x86_64-linux": "94d7470d9dae2dd2376612c804068ea6514e5efe342de8946f49f93bf0ed50de"
-+            "aarch64-darwin": "2238c45a85b2c78aed00aeaf15bbfa2f64b4d13e48cc6b9bc330f24c4d214595",
-+            "aarch64-linux": "aa422122373b84f4eb8ce937937b1b6fe8fb3975c3edafb9df85f7fba449afd4",
-+            "armv7l-linux": "3643857e1eec3037ad6f07e755bffc64f033a7196307ff0386bf67c9cc3ec31e",
-+            "headers": "1zpl51g8d0j6xw4h2pw1wy6qlwgxj37x4lsj377kg27y809rf5ah",
-+            "x86_64-darwin": "6e633bf87be9f8bf46dff9733cfd0d611e018ae5df75f30735747721f91fcf43",
-+            "x86_64-linux": "b365aac23c61dc0b18002c60937c4842e814cbe6d8e6a34e4dc211774ebaec01"
-         },
--        "version": "30.3.1"
-+        "version": "30.4.0"
-     },
-     "31": {
-         "hashes": {
+         "chrome": "124.0.6367.243",

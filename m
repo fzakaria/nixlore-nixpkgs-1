@@ -1,39 +1,55 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pantheon.wingpanel-indicator-nightlight: 2.1.2 -> 2.1.3
-Date: Thu, 22 Aug 2024 15:14:58 +0000
-Message-ID: <336559.patch.22df83051963@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pantheon.wingpanel-indicator-network: 7.1.0 -> 7.1.1
+Date: Thu, 22 Aug 2024 15:14:59 +0000
+Message-ID: <336559.patch.fb105c395e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <336559@nixpkgs.nixlore.dev>
 References: <336559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336559/commits/22df830519635d3503dce5e030306a6ac65529b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336559/commits/fb105c395e0e3265bb6be276c1fb5a73a1ab8d57
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/wingpanel-indicator-nightlight/compare/2.1.2...2.1.3
+https://github.com/elementary/wingpanel-indicator-network/compare/7.1.0...7.1.1
 ---
- .../desktop/wingpanel-indicators/nightlight/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../desktop/wingpanel-indicators/network/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
-index 83138f856353..ca7459d07dfe 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
+index 1f3b40097dde..dcb30a6a2d5b 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
+@@ -10,6 +10,7 @@
+ , gtk3
+ , granite
+ , networkmanager
++, polkit
+ , libnma
+ , wingpanel
+ , libgee
+@@ -17,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-nightlight";
--  version = "2.1.2";
-+  version = "2.1.3";
+   pname = "wingpanel-indicator-network";
+-  version = "7.1.0";
++  version = "7.1.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-2ez7sDCA3cnSNaT3Oe0Mm2MbtSxmkRF/hCklThtHuq0=";
-+    sha256 = "sha256-77+JGJ0/Y9UJwOuKfJAqjNnmZfBy/YiEwCybx6yoVwM=";
+-    sha256 = "sha256-eCWse/rEuAG5YSW+/EOB/aAvikyof0KwbVtLthCGqRQ=";
++    sha256 = "sha256-B3loX1yAUQktqNztikUCOHM1DgIu48fMFFol1N4BN7A=";
    };
  
    nativeBuildInputs = [
+@@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
+     gtk3
+     libgee
+     networkmanager
++    polkit
+     libnma
+     wingpanel
+   ];

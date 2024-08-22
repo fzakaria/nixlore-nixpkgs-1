@@ -1,27 +1,15 @@
-From: "urocylus" <urocylus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-clicker: init at v0.3.1
-Date: Thu, 22 Aug 2024 13:34:44 +0000
-Message-ID: <330684.rc1727072916@nixpkgs.nixlore.dev>
-In-Reply-To: <330684.rc1726858831@nixpkgs.nixlore.dev>
-References: <330684@nixpkgs.nixlore.dev> <330684.rc1726858831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.clickhouse-driver: drop nose dependency
+Date: Thu, 22 Aug 2024 14:01:11 +0000
+Message-ID: <330959.c2304751989@nixpkgs.nixlore.dev>
+In-Reply-To: <330959@nixpkgs.nixlore.dev>
+References: <330959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330684#discussion_r1727072916
-X-GitHub-Login: urocylus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330959#issuecomment-2304751989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-clicker/package.nix b/pkgs/by-name/wl/wl-clicker/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Wayland autoclicker";
-> +    longDescription = "Script for auto clicking at incredibly high speeds - user must be a part of `input` group to run.";
-> +    homepage = "https://github.com/phonetic112/wl-clicker";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.Flameopathic ];
-> +    mainProgram = "wl-clicker";
-> +    platforms = platforms.all;
-
-okay, thank you.
+Seems like this needs a running clickhouse which is pretty out of scope to add in this PR.

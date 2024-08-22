@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet - use lib.mkDefault for GTK theme options
-Date: Thu, 22 Aug 2024 09:47:59 +0000
-Message-ID: <335889.c2304241488@nixpkgs.nixlore.dev>
-In-Reply-To: <335889@nixpkgs.nixlore.dev>
-References: <335889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Re-upgrade erofs-utils to 1.8
+Date: Thu, 22 Aug 2024 09:51:46 +0000
+Message-ID: <335929.r2254045109@nixpkgs.nixlore.dev>
+In-Reply-To: <335929@nixpkgs.nixlore.dev>
+References: <335929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335889#issuecomment-2304241488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335929#pullrequestreview-2254045109
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think users should switch to using the new `programs.regreet.{cursorTheme,font,iconTheme,theme}.*` options instead of adding `mkDefault` here.
+Approved.
 
-Why do we have explicit options for freeform modules? Those should be moved into the settings type.
+I can also confirm that the gitlab test runs on my aarch64 machine.
+
+Since the erofs-utils maintainer recommends this solution in https://github.com/NixOS/nixpkgs/issues/335611#issuecomment-2297566616 this is good to go.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

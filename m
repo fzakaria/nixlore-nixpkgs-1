@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.inotify: drop nose dependency; modernize
-Date: Thu, 22 Aug 2024 14:02:22 +0000
-Message-ID: <330776.rc1727123691@nixpkgs.nixlore.dev>
-In-Reply-To: <330776.patch.96eb0d2cba97@nixpkgs.nixlore.dev>
-References: <330776@nixpkgs.nixlore.dev> <330776.patch.96eb0d2cba97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-fuzzy: unstable-2022-11-07 -> unstable-2023-09-14
+Date: Thu, 22 Aug 2024 14:09:28 +0000
+Message-ID: <330854.c2304771899@nixpkgs.nixlore.dev>
+In-Reply-To: <330854@nixpkgs.nixlore.dev>
+References: <330854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776#discussion_r1727123691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330854#issuecomment-2304771899
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
-> @@ -2,31 +2,41 @@
-> [...]
-> -  nativeCheckInputs = [ nose ];
-> +  postPatch = ''
-> +    # First is needed because assertEquals was removed in python 3.12
-> +    # Second and third are needed because these are the opposite pair now for some reason
-> +    substituteInPlace tests/test_inotify.py \
-> +      --replace-fail "assertEquals" "assertEqual" \
-> +      --replace-fail "['IN_ISDIR', 'IN_CREATE']" "['IN_CREATE', 'IN_ISDIR']" \
-> +      --replace-fail "['IN_ISDIR', 'IN_DELETE']" "['IN_DELETE', 'IN_ISDIR']"
-
-x86_64-linux seems to be racy.
+@ofborg build python312Packages.scikit-fuzzy python312Packages.intensity-normalization

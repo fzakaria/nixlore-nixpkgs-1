@@ -1,35 +1,42 @@
 From: "Joshua Campbell" <me@joshuadcampbell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] davinci-resolve: refactor use downloadTitle instead of name
-Date: Thu, 22 Aug 2024 19:57:49 +0000
-Message-ID: <336610.patch.03a80c7ac291@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] davinci-resolve: 18.6.6 -> 19.0
+Date: Thu, 22 Aug 2024 19:57:50 +0000
+Message-ID: <336610.patch.dc9a240a0c49@nixpkgs.nixlore.dev>
 In-Reply-To: <336610@nixpkgs.nixlore.dev>
 References: <336610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336610/commits/03a80c7ac291d932e24fc67a6f80a7a673a01f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336610/commits/dc9a240a0c499399abe91d742599cca8fb25258e
 X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-downloadTitle from BlackMagic has a more consistent naming convention than name
-
-"downloadTitle": "DaVinci Resolve 19.0"
-"name": "DaVinci Resolve 19"
 ---
- pkgs/applications/video/davinci-resolve/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/davinci-resolve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 29008124761d..7424af4b9e19 100644
+index 7424af4b9e19..7bde503bd7ae 100644
 --- a/pkgs/applications/video/davinci-resolve/default.nix
 +++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -94,7 +94,7 @@ let
-         } ''
-         DOWNLOADID=$(
-           curl --silent --compressed "$DOWNLOADSURL" \
--            | jq --raw-output '.downloads[] | select(.name | test("^'"$PRODUCT $VERSION"'( Update)?$")) | .urls.Linux[0].downloadId'
-+            | jq --raw-output '.downloads[] | .urls.Linux?[]? | select(.downloadTitle | test("^'"$PRODUCT $VERSION"'( Update)?$")) | .downloadId'
-         )
-         echo "downloadid is $DOWNLOADID"
-         test -n "$DOWNLOADID"
+@@ -34,7 +34,7 @@ let
+   davinci = (
+     stdenv.mkDerivation rec {
+       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+-      version = "18.6.6";
++      version = "19.0";
+ 
+       nativeBuildInputs = [
+         (appimage-run.override { buildFHSEnv = buildFHSEnvChroot; } )
+@@ -55,8 +55,8 @@ let
+           outputHashAlgo = "sha256";
+           outputHash =
+             if studioVariant
+-            then "sha256-9iTdIjHH8uoXlVr6miyqmHuzbbpbqdJPEbPGycsccoI="
+-            else "sha256-WrIQ1FHm65MOGb5HfFl2WzXYJRlqktuZdrtzcjWp1gI=";
++            then "sha256-KxoUXHMlgWoa00GSq/DLVgyOjuv7k8aUwl20XvDRZvc="
++            else "sha256-XQP5RL/p/voQePLiBr1Hc+dBUZHW39XxDjyxKJyKXxw=";
+ 
+           impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+ 

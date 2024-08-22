@@ -1,58 +1,50 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.pgvector: 0.2.4 -> 0.3.2
-Date: Thu, 22 Aug 2024 03:03:50 +0000
-Message-ID: <336456.patch.cd03867cd0f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.pgvector: switch to pypa builder
+Date: Thu, 22 Aug 2024 03:03:51 +0000
+Message-ID: <336456.patch.f3db38a00916@nixpkgs.nixlore.dev>
 In-Reply-To: <336456@nixpkgs.nixlore.dev>
 References: <336456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456/commits/cd03867cd0f339ccbbbf498961555dec59043ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336456/commits/f3db38a0091649c30214a480ceafb0e3fda567a4
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pgvector/pgvector-python/compare/refs/tags/v0.2.4...v0.3.2
-
-Changelog: https://github.com/pgvector/pgvector-python/blob/refs/tags/v0.3.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/pgvector/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pgvector/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pgvector/default.nix b/pkgs/development/python-modules/pgvector/default.nix
-index 208165e65fbc..ae91221eca80 100644
+index ae91221eca80..eb09e3238eab 100644
 --- a/pkgs/development/python-modules/pgvector/default.nix
 +++ b/pkgs/development/python-modules/pgvector/default.nix
-@@ -13,13 +13,14 @@
-   pytest-asyncio,
+@@ -14,6 +14,7 @@
    pytestCheckHook,
    pythonOlder,
-+  scipy,
+   scipy,
++  setuptools,
    sqlalchemy,
    sqlmodel,
  }:
- 
+@@ -21,7 +22,7 @@
  buildPythonPackage rec {
    pname = "pgvector";
--  version = "0.2.4";
-+  version = "0.3.2";
-   format = "setuptools";
+   version = "0.3.2";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-     owner = "pgvector";
-     repo = "pgvector-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XKoaEwLW59pV4Dwis7p2L65XoO2zUEa1kXxz6Lgs2d8=";
-+    hash = "sha256-8F2tNUtRgeIK/1utkbL+xF/bTlJxvhn+RxerpGMUP/k=";
+ 
+@@ -32,7 +33,9 @@ buildPythonPackage rec {
+     hash = "sha256-8F2tNUtRgeIK/1utkbL+xF/bTlJxvhn+RxerpGMUP/k=";
    };
  
-   propagatedBuildInputs = [ numpy ];
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
-     psycopg2
-     pytest-asyncio
-     pytestCheckHook
-+    scipy
-     sqlalchemy
-     sqlmodel
-   ];
+-  propagatedBuildInputs = [ numpy ];
++  build-system = [ setuptools ];
++
++  dependencies = [ numpy ];
+ 
+   nativeCheckInputs = [
+     asyncpg

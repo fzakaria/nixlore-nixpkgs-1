@@ -1,53 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.lancedb: 0.11.0 -> 0.12.0; python312Packages.pylance: 0.15.0 -> 0.16.0
-Date: Thu, 22 Aug 2024 02:08:09 +0000
-Message-ID: <336443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.pylance: set buildAndTestSubdir instead of sourceRoot
+Date: Thu, 22 Aug 2024 02:08:10 +0000
+Message-ID: <336443.patch.96bbd89cf306@nixpkgs.nixlore.dev>
+In-Reply-To: <336443@nixpkgs.nixlore.dev>
+References: <336443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336443/commits/96bbd89cf30651eb84105c09ebbd0447a7188be5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/lancedb/lance/compare/refs/tags/v0.15.0...v0.16.0
-
-Changelog: https://github.com/lancedb/lancedb/releases/tag/python-v0.12.0
-
-closes https://github.com/NixOS/nixpkgs/pull/334408
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pylance/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336443
-base-commit: ed95d771ec28bbe88c532b1e4cc28588e9c54ef9
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index d0ef5931a2bb..907fd2c82bb5 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     hash = "sha256-zJ6zyS9DNhlJ1wbXHZRtNMDytF/Beh9DDHKB8S9HFwk=";
+   };
+ 
+-  sourceRoot = "${src.name}/python";
++  buildAndTestSubdir = "python";
+ 
+   cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+ 
+@@ -77,7 +77,7 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
+-    cd python/tests
++    cd python/python/tests
+   '';
+ 
+   disabledTests = [

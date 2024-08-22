@@ -1,17 +1,36 @@
-From: "srikantmarakani" <srikantmarakani@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tanglet
-Date: Thu, 22 Aug 2024 08:38:30 +0000
-Message-ID: <336498.c2304100518@nixpkgs.nixlore.dev>
-In-Reply-To: <336498@nixpkgs.nixlore.dev>
-References: <336498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
+Date: Thu, 22 Aug 2024 08:43:03 +0000
+Message-ID: <336414.rc1726619831@nixpkgs.nixlore.dev>
+In-Reply-To: <336414.patch.53a24f4a7c6e@nixpkgs.nixlore.dev>
+References: <336414@nixpkgs.nixlore.dev> <336414.patch.53a24f4a7c6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336498#issuecomment-2304100518
-X-GitHub-Login: srikantmarakani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#discussion_r1726619831
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only recently started using nixos and am not familiar with how to package anything (except maybe for the hello world program from the first few nix pills). The nixos repository is generally excellent but I found this nice game (that I do use on ubuntu quite a bit) to be missing from the nix repository and would be very grateful if somebody could package it for nix. 
+> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+> @@ -394,4 +394,64 @@ rec {
+> [...]
+> +    `f0`
+> +    : The function or non-function to convert to an extending function.
+> +
+> +    # Type
+> +
+> +    ```
+> +    toExtension ::: (a | a -> a | a -> a -> a) -> a -> a -> a
+> +    a = AttrSet & !Function
 
-I have no connection whatsoever with the author or other members of the project and am only approaching this as a user of the software.
+This is a bit more general and accurate.
+- Implementation doesn't actually care about attribute sets, and would work equally well for lists, insofar as lists work well for anything.
+- Make better use of parametric polymorphism. (`a` felt more like a "top" type, such as `Object` in Java or `unknown` in TypeScript)
+
+```suggestion
+    toExtension ::
+      (data | b -> data | a -> b -> c) ->
+        a -> b -> c
+    where data = ! Callable
+```

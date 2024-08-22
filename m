@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 1.2.2 -> 1.2.3
-Date: Thu, 22 Aug 2024 10:23:04 +0000
-Message-ID: <336514.merged.1724322184@nixpkgs.nixlore.dev>
-In-Reply-To: <336514@nixpkgs.nixlore.dev>
-References: <336514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.fixedPoints.toExtension: init
+Date: Thu, 22 Aug 2024 10:28:38 +0000
+Message-ID: <336414.rc1726796766@nixpkgs.nixlore.dev>
+In-Reply-To: <336414.rc1726619831@nixpkgs.nixlore.dev>
+References: <336414@nixpkgs.nixlore.dev> <336414.rc1726619831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336514
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336414#discussion_r1726796766
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d343a282419c0c8fa3d33ee7d884aed943ecc2ac.
+> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+> @@ -394,4 +394,64 @@ rec {
+> [...]
+> +    `f0`
+> +    : The function or non-function to convert to an extending function.
+> +
+> +    # Type
+> +
+> +    ```
+> +    toExtension ::: (a | a -> a | a -> a -> a) -> a -> a -> a
+> +    a = AttrSet & !Function
+
+I think it's reasonable to expect `c = data`, as our goal is to construct a function in the form `final: prev: dataTemplate`, and non-function data will be returned directly.
+
+Is there a counter-example in which `c != data`?

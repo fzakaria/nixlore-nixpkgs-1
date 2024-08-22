@@ -1,17 +1,23 @@
-From: "ggPeti" <ggPeti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] musly: add patches for FFmpeg 7, C++17, and external deps; kissfft: build with CMake; libresample: 0.1.3 -> 0.1.4-unstable-2024-08-23
-Date: Thu, 22 Aug 2024 09:03:28 +0000
-Message-ID: <332035.r2253923043@nixpkgs.nixlore.dev>
-In-Reply-To: <332035@nixpkgs.nixlore.dev>
-References: <332035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skypeforlinux: 8.119.0.201 -> 8.126.0.208
+Date: Thu, 22 Aug 2024 09:46:03 +0000
+Message-ID: <331733.rc1726727890@nixpkgs.nixlore.dev>
+In-Reply-To: <331733.patch.59b24c853fa5@nixpkgs.nixlore.dev>
+References: <331733@nixpkgs.nixlore.dev> <331733.patch.59b24c853fa5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332035#pullrequestreview-2253923043
-X-GitHub-Login: ggPeti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331733#discussion_r1726727890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
+> @@ -190,6 +190,7 @@ stdenv.mkDerivation {
+>      maintainers = with lib.maintainers; [
+>        panaeon
+>        jraygauthier
 
-Reviewed-by: ggPeti <ggPeti@users.noreply.github.com>
+```suggestion
+```
+those seem to be inactive

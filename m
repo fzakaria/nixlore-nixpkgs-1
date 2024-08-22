@@ -1,35 +1,45 @@
 From: "Flameopathic" <flameopathic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Flameopathic
-Date: Thu, 22 Aug 2024 13:28:39 +0000
-Message-ID: <336540.patch.59df2a841000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.huytd.nord-light: init at 0.1.1
+Date: Thu, 22 Aug 2024 13:28:40 +0000
+Message-ID: <336540.patch.137103f98dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <336540@nixpkgs.nixlore.dev>
 References: <336540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336540/commits/59df2a84100061243e469b3de2b42898614516dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336540/commits/137103f98dcca9559e189aa0748841b749d5a17a
 X-GitHub-Login: urocylus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index faeca5bde79d..8987d35cdd67 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6703,6 +6703,12 @@
-     name = "Sebastian Neubauer";
-     keys = [ { fingerprint = "2F93 661D AC17 EA98 A104  F780 ECC7 55EE 583C 1672"; } ];
-   };
-+  Flameopathic = {
-+    email = "flameopathic@gmail.com";
-+    github = "Flameopathic";
-+    githubId = 64027365;
-+    name = "Erin Pletches";
-+  };
-   flandweber = {
-     email = "finn@landweber.xyz";
-     github = "flandweber";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 3d2342d99fdb..30ffaad4c843 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2323,6 +2323,22 @@ let
+         };
+       };
+ 
++      huytd.nord-light = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "nord-light";
++          publisher = "huytd";
++          version = "0.1.1";
++          hash = "sha256-q2GG3j5j3CLGF02J7/plywKLkhUmm2Gn3MiSVmiZ+48=";
++        };
++        meta = {
++          description = "Light theme for VSCode based on the Nord color palette";
++          license = lib.licenses.mit;
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=huytd.nord-light";
++          homepage = "https://github.com/huytd/vscode-nord-light";
++          maintainers = [ lib.maintainers.Flameopathic ];
++        };
++      };
++
+       ibm.output-colorizer = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "output-colorizer";

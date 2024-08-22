@@ -1,63 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libndp: 1.8 -> 1.9
-Date: Thu, 22 Aug 2024 10:51:15 +0000
-Message-ID: <336519.patch.857984cfaaf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] tclvfs: init at 1.4-unstable-2023-11-23
+Date: Thu, 22 Aug 2024 10:51:16 +0000
+Message-ID: <336519.patch.dace98b7fc20@nixpkgs.nixlore.dev>
 In-Reply-To: <336519@nixpkgs.nixlore.dev>
 References: <336519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/857984cfaaf1cdf47a9cb8607690b9e4911fbfaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519/commits/dace98b7fc20d0d52d2040ebf533b3e325d7f01b
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it added a trivial updater.
-
-Changes: https://github.com/jpirko/libndp/compare/v1.8...v1.9
 ---
- pkgs/development/libraries/libndp/default.nix | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ pkgs/by-name/tc/tclvfs/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/tc/tclvfs/package.nix
 
-diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
-index 953b1101e709..17831d646cbc 100644
---- a/pkgs/development/libraries/libndp/default.nix
-+++ b/pkgs/development/libraries/libndp/default.nix
-@@ -1,29 +1,25 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook }:
-+{ lib, stdenv, fetchurl, autoreconfHook, gitUpdater }:
- 
- stdenv.mkDerivation rec {
-   pname = "libndp";
--  version = "1.8";
-+  version = "1.9";
- 
-   src = fetchurl {
-     url = "http://libndp.org/files/libndp-${version}.tar.gz";
--    sha256 = "sha256-iP+2buLrUn8Ub1wC9cy8OLqX0rDVfrRr+6SIghqwwCs=";
-+    hash = "sha256-qKshTgHcOpthUnaQU5VjfzkSmMhNd2UfDL8LEILdLdQ=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # https://github.com/jpirko/libndp/issues/26
--      name = "CVE-2024-5564.patch";
--      url = "https://github.com/jpirko/libndp/commit/05e4ba7b0d126eea4c04387dcf40596059ee24af.patch";
--      hash = "sha256-O7AHjCqic7iUfMbKYLGgBAU+wdR9/MDWxBWJw+CFn/c=";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
-   ];
- 
-+  passthru.updateScript = gitUpdater {
-+    url = "https://github.com/jpirko/libndp.git";
-+    rev-prefix = "v";
+diff --git a/pkgs/by-name/tc/tclvfs/package.nix b/pkgs/by-name/tc/tclvfs/package.nix
+new file mode 100644
+index 000000000000..9ac69b5bb153
+--- /dev/null
++++ b/pkgs/by-name/tc/tclvfs/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  tcl,
++  fetchzip,
++}:
++
++tcl.mkTclDerivation {
++  pname = "tclvfs";
++  version = "1.4-unstable-2023-11-23";
++
++  src = fetchzip {
++    url = "https://core.tcl-lang.org/tclvfs/tarball/8cdab08997fe82d8/tclvfs-8cdab08997fe82d8.tar.gz";
++    hash = "sha256-DzZ4Puwscbr0KarMyEKeah7jDJy7cfKNBbBSh0boaUw=";
 +  };
 +
-   meta = with lib; {
-     homepage = "http://libndp.org/";
-     description = "Library for Neighbor Discovery Protocol";
++  meta = {
++    description = "Tcl extension that exposes Tcl's Virtual File System (VFS) subsystem to the script level";
++    homepage = "https://core.tcl.tk/tclvfs";
++    license = lib.licenses.tcltk;
++    longDescription = ''
++      The TclVfs project aims to provide an extension to the Tcl language which
++      allows Virtual Filesystems to be built using Tcl scripts only. It is also
++      a repository of such Tcl-implemented filesystems (metakit, zip, ftp, tar,
++      http, webdav, namespace, url)
++    '';
++    maintainers = with lib.maintainers; [ fgaz ];
++  };
++}

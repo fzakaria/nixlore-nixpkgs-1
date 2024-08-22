@@ -1,31 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild` does not properly support subattributes
-Date: Thu, 22 Aug 2024 08:00:42 +0000
-Message-ID: <336082.c2304029174@nixpkgs.nixlore.dev>
-In-Reply-To: <336082@nixpkgs.nixlore.dev>
-References: <336082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkex: fix tests on darwin
+Date: Thu, 22 Aug 2024 08:27:28 +0000
+Message-ID: <336109.c2304078925@nixpkgs.nixlore.dev>
+In-Reply-To: <336109@nixpkgs.nixlore.dev>
+References: <336109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336082#issuecomment-2304029174
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336109#issuecomment-2304078925
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it was designed this way intentionally, matching the `packages` attribute for instance, though it has to be noted that the same argument does not apply: determining the tree structure of nested attribute sets of packages is expensive, because it requires evaluating all packages.
-For configurations, this is not expensive: `(inputs.nixpkgs.lib.nixosSystem { modules = throw "unused"; })._type or null == "configuration"` evaluates to `true`, showing that determining a leaf of the tree of configs only depends on a few files in `nixpkgs` (and not passing a non-existent argument to `nixosSystem`). Not entirely trivial, but very cheap and sufficiently robust that it's generally not a problem for commands like `nix flake show` or `check`.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-So in my opinion, this is worth considering as a feature, even if it's not a bug.
+Result of `nixpkgs-review pr 336109` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
+2 packages marked as broken and skipped:
 
+- inkscape-extensions.silhouette
+- inkscape-extensions.silhouette.dist
 
-> Might need some discussion since hostnames can have periods in them.
+9 packages built:
 
-One possibility is to preserve the meaning of `foo#bar.baz` to be the hostname `bar.baz`, and only look for nested attributes when a more explicit path syntax is used, such as
-
-`foo#group."system"`
-
-This is a valid path selection in the Nix language, but not a valid hostname, and it feels safe to assume nobody in their right mind uses config names with quotes in them (`"I'm \"confused\"" = nixosSystem ...;`).
-It also allows hostnames to be grouped:
-
-`foo#group."system.lan"`
+- inkscape-extensions.applytransforms
+- python311Packages.inkex
+- python311Packages.inkex.dist
+- python311Packages.svg2tikz
+- python311Packages.svg2tikz.dist
+- python312Packages.inkex
+- python312Packages.inkex.dist
+- svg2tikz (python312Packages.svg2tikz)
+- svg2tikz.dist (python312Packages.svg2tikz.dist)

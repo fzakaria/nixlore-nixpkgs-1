@@ -1,27 +1,24 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alphafill: init at 2.1.0; libzeep, date, mrc: init
-Date: Thu, 22 Aug 2024 21:22:42 +0000
-Message-ID: <328849.rc1727861548@nixpkgs.nixlore.dev>
-In-Reply-To: <328849.rc1726717824@nixpkgs.nixlore.dev>
-References: <328849@nixpkgs.nixlore.dev> <328849.rc1726717824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libvmi: 0.12.0 -> 0.14.0-unstable-2024-08-06, libkvmi: init at 1.1.0-unstable-2023-12-13
+Date: Thu, 22 Aug 2024 21:46:09 +0000
+Message-ID: <328873.c2305797704@nixpkgs.nixlore.dev>
+In-Reply-To: <328873@nixpkgs.nixlore.dev>
+References: <328873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849#discussion_r1727861548
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328873#issuecomment-2305797704
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libzeep/package.nix b/pkgs/by-name/li/libzeep/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mhekkel";
-> +    repo = "libzeep";
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-74mYjz/jXzEU3j1kHSvTvZcIfX9csVJKTKONAZXUMvs=";
-> +  };
-> +
-> +  prePatch = ''
+Result of `nixpkgs-review pr 328873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It allows for non-exact versions of dependencies to be used.
+  6 packages built:
+
+- libkvmi
+- libkvmi.dev
+- libkvmi.lib
+- libvmi
+- libvmi.dev
+- libvmi.lib

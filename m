@@ -1,67 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] pantheon.wingpanel-indicator-sound: 7.0.0 -> 8.0.0
-Date: Fri, 23 Aug 2024 14:16:42 +0000
-Message-ID: <336790.patch.9cb4c03866f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] nixos/pantheon: Enable switcheroo support
+Date: Fri, 23 Aug 2024 14:16:43 +0000
+Message-ID: <336790.patch.dfc226bfb156@nixpkgs.nixlore.dev>
 In-Reply-To: <336790@nixpkgs.nixlore.dev>
 References: <336790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336790/commits/9cb4c03866f6b7f9086498eada63fdbb2f47975d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336790/commits/dfc226bfb1561b8538e365a7f1a5b62bcae19294
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/wingpanel-indicator-sound/compare/7.0.0...8.0.0
+https://github.com/elementary/dock/commit/317ae5e4820ab9d61618356ac2268e0676a771d9
 ---
- .../desktop/wingpanel-indicators/sound/default.nix    | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-index 61d8ee449739..eb4133d70827 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-@@ -4,7 +4,6 @@
- , nix-update-script
- , pkg-config
- , meson
--, python3
- , ninja
- , vala
- , gnome-settings-daemon
-@@ -20,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-sound";
--  version = "7.0.0";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-gQyL8g4Y5kM9/1EDLAQYiTSZ6CxuvfQv7LBRZNcGPVk=";
-+    sha256 = "sha256-5VJnRFjyiy+CIOrwabmgWjVF4Jh0lfkhPUoGXivnbtY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +33,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    python3
-     vala
-   ];
- 
-@@ -49,11 +47,6 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 3db6d4ffa45c..a401af9b7e18 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -160,6 +160,7 @@ in
+       services.udisks2.enable = true;
+       services.upower.enable = config.powerManagement.enable;
+       services.libinput.enable = mkDefault true;
++      services.switcherooControl.enable = mkDefault true;
+       services.xserver.updateDbusEnvironment = true;
+       services.zeitgeist.enable = mkDefault true;
+       services.geoclue2.enable = mkDefault true;

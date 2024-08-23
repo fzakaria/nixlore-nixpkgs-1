@@ -1,21 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.netrw-nvim: init at 2024-03-12
-Date: Fri, 23 Aug 2024 06:29:16 +0000
-Message-ID: <302900.r2256459098@nixpkgs.nixlore.dev>
-In-Reply-To: <302900@nixpkgs.nixlore.dev>
-References: <302900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
+Date: Fri, 23 Aug 2024 11:25:35 +0000
+Message-ID: <302759.rc1728819057@nixpkgs.nixlore.dev>
+In-Reply-To: <302759.patch.4519015fd06f@nixpkgs.nixlore.dev>
+References: <302759@nixpkgs.nixlore.dev> <302759.patch.4519015fd06f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302900#pullrequestreview-2256459098
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#discussion_r1728819057
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
 
-LGTM! Thanks!
-
-[CC](https://github.com/NixOS/nixpkgs/pull/333817#issuecomment-2294798601) @GaetanLepage
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+I couldn't find any removed deps in this commit

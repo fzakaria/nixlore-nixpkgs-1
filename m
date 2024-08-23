@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] egl-wayland: 1.1.15 -> 1.1.16
-Date: Fri, 23 Aug 2024 02:37:20 +0000
-Message-ID: <336667.patch.837303500cea@nixpkgs.nixlore.dev>
-In-Reply-To: <336667@nixpkgs.nixlore.dev>
-References: <336667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove maintainer joelkoen
+Date: Fri, 23 Aug 2024 02:41:38 +0000
+Message-ID: <336649.r2256130418@nixpkgs.nixlore.dev>
+In-Reply-To: <336649@nixpkgs.nixlore.dev>
+References: <336649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336667/commits/837303500cea4e43ec3bf6c38eae3f537bc74530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336649#pullrequestreview-2256130418
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/egl-wayland/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
-index ac9c0085dbf1..8955dba436a5 100644
---- a/pkgs/development/libraries/egl-wayland/default.nix
-+++ b/pkgs/development/libraries/egl-wayland/default.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "egl-wayland";
--  version = "1.1.15";
-+  version = "1.1.16";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     owner = "Nvidia";
-     repo = pname;
-     rev = version;
--    hash = "sha256-7spfmYwJ6U97x83219/kMwdJXS2vir+U0MUnYWJOLB4=";
-+    hash = "sha256-hX1pMz0X5ABNRsa3Q7W26hNeEaEMnnFb7ID+k6H8Nwg=";
-   };
- 
-   postPatch = ''
+Sorry to see you go! Thank you for maintaining those packages.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit: 1.7.0 -> 1.7.2
-Date: Fri, 23 Aug 2024 02:01:09 +0000
-Message-ID: <334139.merged.1724378469@nixpkgs.nixlore.dev>
-In-Reply-To: <334139@nixpkgs.nixlore.dev>
-References: <334139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: useMupdf on Darwin
+Date: Fri, 23 Aug 2024 02:02:46 +0000
+Message-ID: <334542.c2306046822@nixpkgs.nixlore.dev>
+In-Reply-To: <334542@nixpkgs.nixlore.dev>
+References: <334542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334139
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334542#issuecomment-2306046822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1c79ad8df16698b33bfcfc40f8e64609cacd3fb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1921

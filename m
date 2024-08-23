@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automake117x: init 1.17
-Date: Fri, 23 Aug 2024 20:45:35 +0000
-Message-ID: <329245.rc1729498558@nixpkgs.nixlore.dev>
-In-Reply-To: <329245.rc1726737316@nixpkgs.nixlore.dev>
-References: <329245@nixpkgs.nixlore.dev> <329245.rc1726737316@nixpkgs.nixlore.dev>
+Subject: Re: gyb: crashes on startup, complains about missing python module
+Date: Fri, 23 Aug 2024 23:52:41 +0000
+Message-ID: <329225.c2307935288@nixpkgs.nixlore.dev>
+In-Reply-To: <329225@nixpkgs.nixlore.dev>
+References: <329225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329245#discussion_r1729498558
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329225#issuecomment-2307935288
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/automake/automake-1.17.x.nix b/pkgs/development/tools/misc/automake/automake-1.17.x.nix
-
-What would be a good example of a by-name package with `generic.nix` pattern?
+Sounds like this is [working as intended](https://github.com/NixOS/nixpkgs/issues/326353#issuecomment-2307913215)? 🤷

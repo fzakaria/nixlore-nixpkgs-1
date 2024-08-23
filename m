@@ -1,29 +1,17 @@
-From: "xyproto" <xyproto@users.noreply.github.com>
+From: "DylanBulfin" <DylanBulfin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
-Date: Fri, 23 Aug 2024 11:32:06 +0000
-Message-ID: <335277.rc1728826740@nixpkgs.nixlore.dev>
-In-Reply-To: <335277.rc1720508946@nixpkgs.nixlore.dev>
-References: <335277@nixpkgs.nixlore.dev> <335277.rc1720508946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.smart-open-nvim: init at 2024-06-12
+Date: Fri, 23 Aug 2024 11:33:58 +0000
+Message-ID: <335477.c2306902765@nixpkgs.nixlore.dev>
+In-Reply-To: <335477@nixpkgs.nixlore.dev>
+References: <335477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#discussion_r1728826740
-X-GitHub-Login: xyproto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335477#issuecomment-2306902765
+X-GitHub-Login: DylanBulfin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinyxxd/package.nix b/pkgs/by-name/ti/tinyxxd/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    mkdir -p $xxd/bin
-> +    ln -s $out/bin/tinyxxd $xxd/bin/xxd
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/xyproto/tinyxxd";
-> +    description = "Drop-in replacement and standalone version of the hex dump utility that comes with ViM";
-> +    license = lib.licenses.gpl2;
+> This plugin relies on `telescope-nvim` and `sqlite-lua` ([link](https://github.com/danielfalk/smart-open.nvim?tab=readme-ov-file#requirements)). Add them please as dependencies, similar to [here](https://github.com/NixOS/nixpkgs/blob/bd4f00ac7fa6b641777b5a7fb08911c456b4ed01/pkgs/applications/editors/vim/plugins/overrides.nix#L197-L199)
 
-Added credits.
-
-The dual license from ViM is not 100% clear if GPL-2.0 is `GPL-2.0-only` or `GPL-2.0-or-later`.
+Thank you for the help, for some reason I thought the override fields were for build dependencies.

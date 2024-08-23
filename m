@@ -1,21 +1,24 @@
-From: "hwspeedy" <hwspeedy@users.noreply.github.com>
+From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
-Date: Fri, 23 Aug 2024 18:06:26 +0000
-Message-ID: <323355.c2307569560@nixpkgs.nixlore.dev>
-In-Reply-To: <323355@nixpkgs.nixlore.dev>
-References: <323355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
+Date: Fri, 23 Aug 2024 20:06:55 +0000
+Message-ID: <323231.c2307740118@nixpkgs.nixlore.dev>
+In-Reply-To: <323231@nixpkgs.nixlore.dev>
+References: <323231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2307569560
-X-GitHub-Login: hwspeedy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#issuecomment-2307740118
+X-GitHub-Login: DrakeTDL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure about that - They use potential harmfull functions in kernel to gain the io/mem ranges that needs uid=0 - so it's probably more a question of not putting too much code into the kernel or lack of time to make a read only version - interrupts, dma are readonly. Device trees shows io/mem ranges readonly.
+Result of `nixpkgs-review pr 323231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The SPD modules are going towards autoloading and uses auto probe for now. The old eeprom is not loaded as that is deprecated way.
+  2 packages blacklisted:
 
-The DMI tables are to read number of dimm memory modules, no secret in DMI as far as I can see.
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-Let me know what you find out, thanx.
+  1 package built:
+
+- stash

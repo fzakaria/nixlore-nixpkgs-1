@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QTPass segfaults
-Date: Fri, 23 Aug 2024 15:32:10 +0000
-Message-ID: <336760.c2307329295@nixpkgs.nixlore.dev>
-In-Reply-To: <336760@nixpkgs.nixlore.dev>
-References: <336760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytouchlinesl: init at 0.1.0
+Date: Fri, 23 Aug 2024 15:39:10 +0000
+Message-ID: <336794.merged.1724427550@nixpkgs.nixlore.dev>
+In-Reply-To: <336794@nixpkgs.nixlore.dev>
+References: <336794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336760#issuecomment-2307329295
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336794
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't repro, please share any errors, logs, etc.
+Merged into master as a6dd641748f0271f45583894bbfcd112c7fcd15d.

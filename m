@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_sby:_Fix_description._Remove_duplicated_inp?= =?utf-8?q?uts._--replace-fail_instea=E2=80=A6?=
-Date: Fri, 23 Aug 2024 10:48:16 +0000
-Message-ID: <336519.closed.1724410096@nixpkgs.nixlore.dev>
-In-Reply-To: <336519@nixpkgs.nixlore.dev>
-References: <336519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] KDE Gear 24.08
+Date: Fri, 23 Aug 2024 10:56:46 +0000
+Message-ID: <336548.r2256957684@nixpkgs.nixlore.dev>
+In-Reply-To: <336548@nixpkgs.nixlore.dev>
+References: <336548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336519
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336548#pullrequestreview-2256957684
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+astyle seems to work fine 👍

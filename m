@@ -1,174 +1,56 @@
-From: "Leona Maroni" <dev@leona.is>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nltk-data: 5db857e -> cfe8291, cleanup
-Date: Fri, 23 Aug 2024 15:11:24 +0000
-Message-ID: <336797.patch.21df4b072b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] paperless-ngx: 2.11.4 -> 2.11.6
+Date: Fri, 23 Aug 2024 15:11:25 +0000
+Message-ID: <336797.patch.7986bdf98028@nixpkgs.nixlore.dev>
 In-Reply-To: <336797@nixpkgs.nixlore.dev>
 References: <336797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336797/commits/21df4b072b94b676c7d35e5f24af444a18d68a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336797/commits/7986bdf98028658a58d1cd8642ae3df0f9279673
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/nltk-data/default.nix | 66 +++++++++++++++++++++++++++
- pkgs/tools/text/nltk_data/default.nix | 61 -------------------------
- pkgs/top-level/all-packages.nix       |  2 +-
- 3 files changed, 67 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/tools/text/nltk-data/default.nix
- delete mode 100644 pkgs/tools/text/nltk_data/default.nix
+ pkgs/applications/office/paperless-ngx/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/text/nltk-data/default.nix b/pkgs/tools/text/nltk-data/default.nix
-new file mode 100644
-index 000000000000..a8179541c5b8
---- /dev/null
-+++ b/pkgs/tools/text/nltk-data/default.nix
-@@ -0,0 +1,66 @@
-+{ lib, newScope, fetchFromGitHub, unzip, stdenvNoCC }:
-+let
-+  base = {
-+    version = "0-unstable-2024-07-29";
-+    nativeBuildInputs = [ unzip ];
-+    dontBuild = true;
-+    meta = with lib; {
-+      description = "NLTK Data";
-+      homepage = "https://github.com/nltk/nltk_data";
-+      license = licenses.asl20;
-+      platforms = platforms.all;
-+      maintainers = with maintainers; [ happysalada ];
-+    };
-+  };
-+  makeNltkDataPackage = {pname, location, hash}:
-+    let
-+      src = fetchFromGitHub {
-+        owner = "nltk";
-+        repo = "nltk_data";
-+        rev = "cfe82914f3c2d24363687f1db3b05e8b9f687e2b";
-+        inherit hash;
-+        sparseCheckout = [ "packages/${location}/${pname}.zip" ];
-+      };
-+    in
-+    stdenvNoCC.mkDerivation (base // {
-+      inherit pname src;
-+      inherit (base) version;
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p $out
-+        unzip ${src}/packages/${location}/${pname}.zip
-+        mkdir -p $out/${location}
-+        cp -R ${pname}/ $out/${location}
-+
-+        runHook postInstall
-+      '';
-+    });
-+in
-+lib.makeScope newScope (self: {
-+  punkt = makeNltkDataPackage {
-+    pname = "punkt";
-+    location = "tokenizers";
-+    hash = "sha256-OzMkruoYbFKqzuimOXIpE5lhHz8tmSqOFoLT+fjdTVg=";
-+  };
-+  punkt_tab = makeNltkDataPackage {
-+    pname = "punkt_tab";
-+    location = "tokenizers";
-+    hash = "sha256-OzMkruoYbFKqzuimOXIpE5lhHz8tmSqOFoLT+fjdTVg=";
-+  };
-+  averaged_perceptron_tagger = makeNltkDataPackage {
-+    pname = "averaged_perceptron_tagger";
-+    location = "taggers";
-+    hash = "sha256-tl3Cn2okhBkUtTXvAmFRx72Brez6iTGRdmFTwFmpk3M=";
-+  };
-+  snowball_data = makeNltkDataPackage {
-+    pname = "snowball_data";
-+    location = "stemmers";
-+    hash = "sha256-mNefwOPVJGz9kXV3LV4DuV7FJpNir/Nwg4ujd0CogEk=";
-+  };
-+  stopwords = makeNltkDataPackage {
-+    pname = "stopwords";
-+    location = "corpora";
-+    hash = "sha256-8lMjW5YI8h6dHJ/83HVY2OYGDyKPpgkUAKPISiAKqqk=";
-+  };
-+})
-diff --git a/pkgs/tools/text/nltk_data/default.nix b/pkgs/tools/text/nltk_data/default.nix
-deleted file mode 100644
-index 6445dd8c06e2..000000000000
---- a/pkgs/tools/text/nltk_data/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{ lib, newScope, fetchFromGitHub, unzip, stdenvNoCC }:
--let
--  base = {
--    version = "unstable-2023-02-02";
--    nativeBuildInputs = [ unzip ];
--    dontBuild = true;
--    meta = with lib; {
--      description = "NLTK Data";
--      homepage = "https://github.com/nltk/nltk_data";
--      license = licenses.asl20;
--      platforms = platforms.all;
--      maintainers = with maintainers; [ happysalada ];
--    };
--  };
--  makeNltkDataPackage = {pname, location, hash}:
--    let
--      src = fetchFromGitHub {
--        owner = "nltk";
--        repo = "nltk_data";
--        rev = "5db857e6f7df11eabb5e5665836db9ec8df07e28";
--        inherit hash;
--        sparseCheckout = [ "packages/${location}/${pname}.zip" ];
--      };
--    in
--    stdenvNoCC.mkDerivation (base // {
--      inherit pname src;
--      version = base.version;
--      installPhase = ''
--        runHook preInstall
--
--        mkdir -p $out
--        unzip ${src}/packages/${location}/${pname}.zip
--        mkdir -p $out/${location}
--        cp -R ${pname}/ $out/${location}
--
--        runHook postInstall
--      '';
--    });
--in
--lib.makeScope newScope (self: {
--  punkt = makeNltkDataPackage ({
--    pname = "punkt";
--    location = "tokenizers";
--    hash = "sha256-rMkgn3xzmSJNv8//kqbPF2Xq3Gf16lgA1Wx8FPYbaQo=";
--  });
--  averaged_perceptron_tagger = makeNltkDataPackage ({
--    pname = "averaged_perceptron_tagger";
--    location = "taggers";
--    hash = "sha256-ilTs4HWPUoHxQb4kWEy3wJ6QsE/98+EQya44gtV2inw=";
--  });
--  snowball_data = makeNltkDataPackage ({
--    pname = "snowball_data";
--    location = "stemmers";
--    hash = "sha256-Y6LERPtaRbCtWmJCvMAd2xH02xdrevZBFNYvP9N4+3s=";
--  });
--  stopwords = makeNltkDataPackage ({
--    pname = "stopwords";
--    location = "corpora";
--    hash = "sha256-Rj1jnt6IDEmBbSIHHueyEvPmdE4EZ6/bJ3qehniebbk=";
--  });
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 19d719ec1825..81cf3eacae72 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5793,7 +5793,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index 2ec4fef7d678..b6c79c21c3da 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -25,13 +25,13 @@
+ }:
+ 
+ let
+-  version = "2.11.4";
++  version = "2.11.6";
+ 
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qqOTW7qgaZfNFYgVIDdwVh9KlT3Z6g8EALMOv39aRVc=";
++    hash = "sha256-RNX+KS2h9zrOK8QzeQWH55pkNPTDW4gic2HLG+XXLRg=";
    };
  
--  nltk-data = callPackage ../tools/text/nltk_data { };
-+  nltk-data = callPackage ../tools/text/nltk-data { };
+   # subpath installation is broken with uvicorn >= 0.26
+@@ -76,7 +76,7 @@ let
+       cd src-ui
+     '';
  
-   seaborn-data = callPackage ../tools/misc/seaborn-data { };
+-    npmDepsHash = "sha256-dze03mkWMA2o3v3aoPTrDtUndTdP7Tk4gvFp4nq80po=";
++    npmDepsHash = "sha256-ML1Yp3JIMbRF6kVu190ReoY7oDUtUfNkHE7dHF6YUAE=";
+ 
+     nativeBuildInputs = [
+       pkg-config
+@@ -261,7 +261,7 @@ python.pkgs.buildPythonApplication rec {
+ 
+   passthru = {
+     inherit python path frontend tesseract5;
+-    nltkData = with nltk-data; [ punkt snowball_data stopwords ];
++    nltkData = with nltk-data; [ punkt_tab snowball_data stopwords ];
+     tests = { inherit (nixosTests) paperless; };
+   };
  

@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: 4.14.4 -> 4.14.5
-Date: Fri, 23 Aug 2024 02:06:47 +0000
-Message-ID: <336003.r2256104396@nixpkgs.nixlore.dev>
-In-Reply-To: <336003@nixpkgs.nixlore.dev>
-References: <336003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 1.7.5 -> 1.7.7; clash-verge-rev: build from source; clash-verge-rev: add bot-wxt1221 as maintainers;
+Date: Fri, 23 Aug 2024 03:31:01 +0000
+Message-ID: <335998.c2306114113@nixpkgs.nixlore.dev>
+In-Reply-To: <335998@nixpkgs.nixlore.dev>
+References: <335998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336003#pullrequestreview-2256104396
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335998#issuecomment-2306114113
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog looks okay.
+@linsui Done

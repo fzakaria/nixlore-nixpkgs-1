@@ -1,37 +1,47 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nix: add nix-team to CODEOWNERS
-Date: Fri, 23 Aug 2024 09:11:10 +0000
-Message-ID: <336734.patch.0eca7472c5f1@nixpkgs.nixlore.dev>
-In-Reply-To: <336734@nixpkgs.nixlore.dev>
-References: <336734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages.rtp-nvim: 1.0.0 -> 1.1.0
+Date: Fri, 23 Aug 2024 09:12:05 +0000
+Message-ID: <336728.c2306654315@nixpkgs.nixlore.dev>
+In-Reply-To: <336728@nixpkgs.nixlore.dev>
+References: <336728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336734/commits/0eca7472c5f1aa3ac8ce6c3695f57e378c5d3caa
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336728#issuecomment-2306654315
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update .github/CODEOWNERS
+Result of `nixpkgs-review pr 336728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
-(cherry picked from commit b6c51f78845f37dc05a1cacdaf4e329c0ebe6bc5)
----
- .github/CODEOWNERS | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  29 packages built:
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 3927dd68e969..aa0fbd4bd67a 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -73,8 +73,8 @@
- # @raitobezarius is not "code owner", but is listed here to be notified of changes
- # pertaining to the Nix package manager.
- # i.e. no authority over those files.
--pkgs/tools/package-management/nix/                    @raitobezarius
--nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius
-+pkgs/tools/package-management/nix/                    @NixOS/nix-team @raitobezarius
-+nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobezarius
- 
- # Nixpkgs documentation
- /maintainers/scripts/db-to-md.sh @jtojnar @ryantm
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua52Packages.rocks-config-nvim
+- lua52Packages.rocks-dev-nvim
+- lua52Packages.rocks-git-nvim
+- lua52Packages.rocks-nvim
+- lua52Packages.rtp-nvim
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rtp-nvim
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rtp-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPluginsUpdater

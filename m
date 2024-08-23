@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyeapi: fix re-tag
-Date: Fri, 23 Aug 2024 18:43:51 +0000
-Message-ID: <336542.merged.1724438631@nixpkgs.nixlore.dev>
-In-Reply-To: <336542@nixpkgs.nixlore.dev>
-References: <336542@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: librewolf
+Date: Fri, 23 Aug 2024 19:22:25 +0000
+Message-ID: <336490.c2307682197@nixpkgs.nixlore.dev>
+In-Reply-To: <336490@nixpkgs.nixlore.dev>
+References: <336490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336542
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336490#issuecomment-2307682197
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5955d841acbe67bad61ee71bf86b0de2068b7a0f.
+These patches work for me. I built it over night.

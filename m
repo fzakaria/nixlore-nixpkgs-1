@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.72.0 -> 1.72.1
-Date: Fri, 23 Aug 2024 05:29:34 +0000
-Message-ID: <336601.r2256389917@nixpkgs.nixlore.dev>
-In-Reply-To: <336601@nixpkgs.nixlore.dev>
-References: <336601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dr-robotniks-ring-racers: init at 2.3
+Date: Fri, 23 Aug 2024 05:31:27 +0000
+Message-ID: <336691.c2306322762@nixpkgs.nixlore.dev>
+In-Reply-To: <336691@nixpkgs.nixlore.dev>
+References: <336691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336601#pullrequestreview-2256389917
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336691#issuecomment-2306322762
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Welcome to nixpkgs! I'm one of the maintainers for [`ringracers`](https://search.nixos.org/packages?channel=unstable&show=ringracers). We actually have it packaged in unstable already.

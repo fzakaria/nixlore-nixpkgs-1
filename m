@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: 3.0.117 -> 3.0.118
-Date: Fri, 23 Aug 2024 02:19:20 +0000
-Message-ID: <334279.merged.1724379560@nixpkgs.nixlore.dev>
-In-Reply-To: <334279@nixpkgs.nixlore.dev>
-References: <334279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: useMupdf on Darwin
+Date: Fri, 23 Aug 2024 02:24:02 +0000
+Message-ID: <334542.c2306065511@nixpkgs.nixlore.dev>
+In-Reply-To: <334542@nixpkgs.nixlore.dev>
+References: <334542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334279
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334542#issuecomment-2306065511
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 483208e271a1abdb2b970871c1a47a183e31b1f4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1919

@@ -1,24 +1,31 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Fri, 23 Aug 2024 09:53:32 +0000
-Message-ID: <335342.c2306731537@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 10:34:30 +0000
+Message-ID: <335342.c2306805264@nixpkgs.nixlore.dev>
 In-Reply-To: <335342@nixpkgs.nixlore.dev>
 References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2306731537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2306805264
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 335342` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package blacklisted:
 
 - nixos-install-tools
 
-  96 packages built:
+  4 packages failed to build:
+
+- nixStatic
+- nixStatic.dev
+- nixStatic.doc
+- nixStatic.man
+
+  92 packages built:
 
 - appvm
 - attic-client
@@ -75,10 +82,6 @@ Result of `nixpkgs-review pr 335342` run on x86_64-linux [1](https://github.com/
 - nix.dev
 - nix.doc
 - nix.man
-- nixStatic
-- nixStatic.dev
-- nixStatic.doc
-- nixStatic.man
 - nixci
 - nixos-anywhere
 - nixos-generators
@@ -116,3 +119,5 @@ Result of `nixpkgs-review pr 335342` run on x86_64-linux [1](https://github.com/
 - wp4nix
 - yarn2nix
 - zon2nix
+
+nixStatic is also broken on master for aarch64-linux. Will have a look at the error and decide to either fix or mark it as broken.

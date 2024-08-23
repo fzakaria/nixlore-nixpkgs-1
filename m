@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pylance: 0.15.0 -> 0.16.1, python312Packages:lancedb: 0.11.0 -> 0.12.0
-Date: Fri, 23 Aug 2024 00:07:30 +0000
-Message-ID: <334408.closed.1724371650@nixpkgs.nixlore.dev>
-In-Reply-To: <334408@nixpkgs.nixlore.dev>
-References: <334408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit: 1.7.0 -> 1.7.2
+Date: Fri, 23 Aug 2024 02:01:01 +0000
+Message-ID: <334139.r2256093719@nixpkgs.nixlore.dev>
+In-Reply-To: <334139@nixpkgs.nixlore.dev>
+References: <334139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334408
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334139#pullrequestreview-2256093719
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>

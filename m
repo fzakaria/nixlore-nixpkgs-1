@@ -1,31 +1,27 @@
-From: "Andy3153" <andy3153@protonmail.com>
+From: "ndarwincorn" <ndarwincorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filesystems: fix values with spaces or tabs in their name
-Date: Fri, 23 Aug 2024 16:41:59 +0000
-Message-ID: <336817.patch.8950469b9a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <336817@nixpkgs.nixlore.dev>
-References: <336817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.cync_lights: init at 1.0.1
+Date: Fri, 23 Aug 2024 16:42:44 +0000
+Message-ID: <336816.rc1729244363@nixpkgs.nixlore.dev>
+In-Reply-To: <336816.patch.68e88d98c194@nixpkgs.nixlore.dev>
+References: <336816@nixpkgs.nixlore.dev> <336816.patch.68e88d98c194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336817/commits/8950469b9a9bd695306c290b3dd6ba898ab641dd
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336816#discussion_r1729244363
+X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
+> @@ -1,78 +1,79 @@
+> [...]
+> +  xiaomi_gateway3 = callPackage ./xiaomi_gateway3 { };
+>  
+> -  xiaomi_miot = callPackage ./xiaomi_miot {};
+> +  xiaomi_miot = callPackage ./xiaomi_miot { };
+>  
+> -  yassi = callPackage ./yassi {};
+> +  yassi = callPackage ./yassi { };
+>  }
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index cd0ba98ef968..b528e2fd2f1e 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -186,7 +186,7 @@ let
-       isBindMount = fs: builtins.elem "bind" fs.options;
-       skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
-       # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
--      escape = string: builtins.replaceStrings [ " " "\t" ] [ "\\040" "\\011" ] string;
-+      escape = string: builtins.replaceStrings [ " " "\t" ] [ "\\x20" "\\x9" ] string;
-     in fstabFileSystems: { }: concatMapStrings (fs:
-       (if fs.device != null then escape fs.device
-          else if fs.label != null then "/dev/disk/by-label/${escape fs.label}"
+Annoying diff here is from `nixfmt` so I left the changes, but I can unformat the file and just commit the relevant change on line 14 if preferred.

@@ -1,38 +1,72 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.ffmpeg-light: remove override
-Date: Fri, 23 Aug 2024 03:19:54 +0000
-Message-ID: <336675.patch.1c607f63ca27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.opencv{,-extra}: remove overrides
+Date: Fri, 23 Aug 2024 03:19:55 +0000
+Message-ID: <336675.patch.5c05bac47f24@nixpkgs.nixlore.dev>
 In-Reply-To: <336675@nixpkgs.nixlore.dev>
 References: <336675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336675/commits/1c607f63ca279bc70709a4a0271de56ab536c12b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336675/commits/5c05bac47f2495cf0d5e5205cb1cf3a73701c23c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has been marked as broken for a year. If anyone wants to
-fix it, there is a pull request updating it to the current FFmpeg API:
-<https://github.com/acowley/ffmpeg-light/pull/72>.
+These packages have been broken since before the 24.05 release. There
+is a pull request open to update them to a newer OpenCV and get them
+working again: <https://github.com/LumiGuide/haskell-opencv/pull/157>.
 
-(cherry picked from commit 7ce990f1d22cbe89f71155026e26f758b3f18499)
+(cherry picked from commit 79872e05394ca417d45ab1cd75eed4e2e09101d9)
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../haskell-modules/configuration-common.nix          |  4 ----
+ .../development/haskell-modules/configuration-nix.nix |  3 ---
+ .../haskell-modules/patches/opencv-fix-116.patch      | 11 -----------
+ 3 files changed, 18 deletions(-)
+ delete mode 100644 pkgs/development/haskell-modules/patches/opencv-fix-116.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 478838c72090..fe50f572b38c 100644
+index fe50f572b38c..1419ab9f5ed6 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2865,10 +2865,6 @@ self: super: {
-     editedCabalFile = null;
-   }) super.true-name);
+@@ -605,10 +605,6 @@ self: super: {
+   focuslist = dontCheck super.focuslist;
+   search = dontCheck super.search;
  
--  # ffmpeg-light works against the ffmpeg-4 API, but the default ffmpeg in nixpkgs is ffmpeg-5.
--  # https://github.com/NixOS/nixpkgs/pull/220972#issuecomment-1484017192
--  ffmpeg-light = super.ffmpeg-light.override { ffmpeg = pkgs.ffmpeg_4; };
+-  # see https://github.com/LumiGuide/haskell-opencv/commit/cd613e200aa20887ded83256cf67d6903c207a60
+-  opencv = dontCheck (appendPatch ./patches/opencv-fix-116.patch super.opencv);
+-  opencv-extra = dontCheck (appendPatch ./patches/opencv-fix-116.patch super.opencv-extra);
 -
-   # 2024-08-15: primitive >=0.9 && <0.10
-   posix-api = doJailbreak super.posix-api;
+   # https://github.com/ekmett/structures/issues/3
+   structures = dontCheck super.structures;
  
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 6bb7bba1f8e9..5d668f49ba72 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -685,9 +685,6 @@ self: super: builtins.intersectAttrs super {
+   liquid-fixpoint = disableSharedExecutables super.liquid-fixpoint;
+   liquidhaskell = dontCheck (disableSharedExecutables super.liquidhaskell);
+ 
+-  # Without this override, the builds lacks pkg-config.
+-  opencv-extra = addPkgconfigDepend pkgs.opencv3 super.opencv-extra;
+-
+   # Break cyclic reference that results in an infinite recursion.
+   partial-semigroup = dontCheck super.partial-semigroup;
+   colour = dontCheck super.colour;
+diff --git a/pkgs/development/haskell-modules/patches/opencv-fix-116.patch b/pkgs/development/haskell-modules/patches/opencv-fix-116.patch
+deleted file mode 100644
+index bf89d8daf9fc..000000000000
+--- a/pkgs/development/haskell-modules/patches/opencv-fix-116.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff -ur opencv-0.0.2.1.bak/Setup.hs opencv-0.0.2.1/Setup.hs
+---- opencv-0.0.2.1.bak/Setup.hs	2018-11-10 17:18:41.355731189 +0100
+-+++ opencv-0.0.2.1/Setup.hs	2018-11-10 17:18:56.901681162 +0100
+-@@ -3,6 +3,6 @@
+- 
+- main = do
+-     args <- getArgs
+--    let args' | "configure" `elem` args = args ++ ["--with-gcc","c++", "--with-ld","c++"]
+-+    let args' | "configure" `elem` args = args ++ ["--with-gcc","c++"]
+-               | otherwise               = args
+-     defaultMainArgs args'

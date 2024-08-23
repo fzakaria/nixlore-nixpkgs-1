@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.60.2 -> 1.60.3
-Date: Fri, 23 Aug 2024 09:40:49 +0000
-Message-ID: <336690.merged.1724406049@nixpkgs.nixlore.dev>
-In-Reply-To: <336690@nixpkgs.nixlore.dev>
-References: <336690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.6.0 -> 22.7.0
+Date: Fri, 23 Aug 2024 09:41:36 +0000
+Message-ID: <336556.merged.1724406096@nixpkgs.nixlore.dev>
+In-Reply-To: <336556@nixpkgs.nixlore.dev>
+References: <336556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336556
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd86aae9a5e71407c6e849722b72ebf1e07f79da.
+Merged into staging as c455cc3170d68f05b4614c41883a7d417d1c16e0.

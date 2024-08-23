@@ -1,359 +1,40 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/36] dotnetCorePackages: split fetch-deps logic into addNuGetDeps
-Date: Fri, 23 Aug 2024 17:54:35 +0000
-Message-ID: <336824.patch.f820d2cf3c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/36] dotnet-sdk-setup-hook: remove redundant quotes
+Date: Fri, 23 Aug 2024 17:54:36 +0000
+Message-ID: <336824.patch.b01ca646709b@nixpkgs.nixlore.dev>
 In-Reply-To: <336824@nixpkgs.nixlore.dev>
 References: <336824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824/commits/f820d2cf3c1df810ba1cfe12a77018fcb5a81043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824/commits/b01ca646709b3db81f4db343d1995342119e2451
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dotnet/add-nuget-deps/default.nix         |  86 ++++++++++++
- .../dotnet/add-nuget-deps/fetch-deps.sh       |  20 +++
- .../dotnet/build-dotnet-module/default.nix    | 122 ++++++------------
- .../dotnet/build-dotnet-module/fetch-deps.sh  |  24 ----
- pkgs/development/compilers/dotnet/default.nix |   1 +
- 5 files changed, 148 insertions(+), 105 deletions(-)
- create mode 100644 pkgs/build-support/dotnet/add-nuget-deps/default.nix
- create mode 100644 pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
- delete mode 100644 pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh
+ pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-new file mode 100644
-index 000000000000..afa68b0b92b5
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-@@ -0,0 +1,86 @@
-+{
-+  writeShellScript,
-+  runtimeShell,
-+  nix,
-+  lib,
-+  substituteAll,
-+  nuget-to-nix,
-+  cacert,
-+  fetchNupkg,
-+  callPackage,
-+}:
-+
-+{
-+  nugetDeps,
-+  overrideFetchAttrs ? x: { },
-+}:
-+fnOrAttrs: finalAttrs:
-+let
-+  attrs = if builtins.isFunction fnOrAttrs then fnOrAttrs finalAttrs else fnOrAttrs;
-+
-+  deps =
-+    if (nugetDeps != null) then
-+      if lib.isDerivation nugetDeps then
-+        [ nugetDeps ]
-+      else if lib.isList nugetDeps then
-+        nugetDeps
-+      else
-+        assert (lib.isPath nugetDeps);
-+        callPackage nugetDeps { fetchNuGet = fetchNupkg; }
-+    else
-+      [ ];
-+
-+  finalPackage = finalAttrs.finalPackage;
-+
-+in
-+attrs
-+// {
-+  buildInputs = attrs.buildInputs or [ ] ++ deps;
-+
-+  passthru =
-+    attrs.passthru or { }
-+    // {
-+      nugetDeps = deps;
-+    }
-+    // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) {
-+      fetch-deps =
-+        let
-+          pkg' = finalPackage.overrideAttrs (old: {
-+            buildInputs = attrs.buildInputs or [ ];
-+            keepNugetConfig = true;
-+            dontBuild = true;
-+            doCheck = false;
-+            dontInstall = true;
-+            doInstallCheck = false;
-+            dontFixup = true;
-+            doDist = false;
-+          });
-+
-+          pkg'' = pkg'.overrideAttrs overrideFetchAttrs;
-+
-+          drv = builtins.unsafeDiscardOutputDependency pkg''.drvPath;
-+
-+          innerScript = substituteAll {
-+            src = ./fetch-deps.sh;
-+            isExecutable = true;
-+            inherit cacert;
-+            defaultDepsFile =
-+              # Wire in the depsFile such that running the script with no args
-+              # runs it agains the correct deps file by default.
-+              # Note that toString is necessary here as it results in the path at
-+              # eval time (i.e. to the file in your local Nixpkgs checkout) rather
-+              # than the Nix store path of the path after it's been imported.
-+              if lib.isPath nugetDeps && !lib.isStorePath nugetDeps then
-+                toString nugetDeps
-+              else
-+                ''$(mktemp -t "${finalAttrs.pname or finalPackage.name}-deps-XXXXXX.nix")'';
-+            nugetToNix = nuget-to-nix;
-+          };
-+
-+        in
-+        writeShellScript "${finalPackage.name}-fetch-deps" ''
-+          NIX_BUILD_SHELL="${runtimeShell}" exec ${nix}/bin/nix-shell \
-+            --pure --run 'source "${innerScript}"' "${drv}"
-+        '';
-+    };
-+}
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh b/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
-new file mode 100644
-index 000000000000..92c9ff9d6444
---- /dev/null
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
-@@ -0,0 +1,20 @@
-+set -e
-+
-+tmp=$(mktemp -d)
-+trap 'chmod -R +w "$tmp" && rm -fr "$tmp"' EXIT
-+
-+HOME=$tmp/.home
-+export TMPDIR="$tmp/.tmp"
-+mkdir "$HOME" "$TMPDIR"
-+cd "$tmp"
-+
-+export NIX_SSL_CERT_FILE=@cacert@/etc/ssl/certs/ca-bundle.crt
-+
-+genericBuild
-+
-+depsFile=$(realpath "${1:-@defaultDepsFile@}")
-+tmpFile="$tmp"/deps.nix
-+echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$tmpFile"
-+@nugetToNix@/bin/nuget-to-nix "$NUGET_PACKAGES" >> "$tmpFile"
-+mv "$tmpFile" "$depsFile"
-+echo "Succesfully wrote lockfile to $depsFile"
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index 25dd4f777c77..34bac2c03686 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -7,12 +7,10 @@
-   writeShellScript,
-   makeWrapper,
-   dotnetCorePackages,
--  fetchNupkg,
--  nuget-to-nix,
-   cacert,
-   unzip,
-   yq,
--  nix,
-+  addNuGetDeps,
- }:
- let
-   transformArgs =
-@@ -109,39 +107,9 @@ let
-         dotnetFixupHook
-         ;
+diff --git a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
+index fccf6b02aaeb..e9b150efad1f 100644
+--- a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
++++ b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
+@@ -5,7 +5,7 @@ export MSBUILDTERMINALLOGGER=false
+ declare -Ag _nugetInputs
  
--      _nugetDeps =
--        if (nugetDeps != null) then
--          if lib.isDerivation nugetDeps then
--            [ nugetDeps ]
--          else if lib.isList nugetDeps then
--            nugetDeps
--          else
--            assert (lib.isPath nugetDeps);
--            callPackage nugetDeps { fetchNuGet = fetchNupkg; }
--        else
--          [ ];
--
--      nugetDepsFile = if lib.isPath nugetDeps then nugetDeps else null;
--
-       inherit (dotnetCorePackages) systemToDotnetRid;
-     in
--    # Not all args need to be passed through to mkDerivation
--    # TODO: We should probably filter out even more attrs
--    removeAttrs args [
--      "nugetDeps"
--      "installPath"
--      "executables"
--      "projectFile"
--      "projectReferences"
--      "runtimeDeps"
--      "runtimeId"
--      "disabledTests"
--      "testProjectFile"
--      "buildType"
--      "selfContainedBuild"
--      "useDotnet"
--      "useAppHost"
--    ]
-+    args
-     // {
-       dotnetInstallPath = installPath;
-       dotnetExecutables = executables;
-@@ -167,6 +135,8 @@ let
-         dotnetFlags
-         packNupkg
-         useDotnetFromEnv
-+        nugetDeps
-+        runtimeId
-         ;
+ addNugetInputs() {
+-    if [[ -d "$1/share/nuget" ]]; then
++    if [[ -d $1/share/nuget ]]; then
+         _nugetInputs[$1]=1
+     fi
+ }
+@@ -53,7 +53,7 @@ configureNuget() {
+         fi
+     done
  
-       nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
-@@ -183,7 +153,12 @@ let
-         yq
-       ];
- 
--      buildInputs = args.buildInputs or [ ] ++ [ dotnet-sdk.packages ] ++ _nugetDeps ++ projectReferences;
-+      buildInputs =
-+        args.buildInputs or [ ]
-+        ++ [
-+          dotnet-sdk.packages
-+        ]
-+        ++ projectReferences;
- 
-       # Parse the version attr into a format acceptable for the Version msbuild property
-       # The actual version attr is saved in InformationalVersion, which accepts an arbitrary string
-@@ -223,60 +198,45 @@ let
-       # executables
-       propagatedSandboxProfile = toString dotnet-runtime.__propagatedSandboxProfile;
- 
--      passthru =
--        {
--          nugetDeps = _nugetDeps;
--        }
--        // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) {
--          fetch-deps =
--            let
--              pkg = finalAttrs.finalPackage.overrideAttrs (
--                old:
--                {
--                  buildInputs = lib.subtractLists _nugetDeps old.buildInputs;
--                  keepNugetConfig = true;
--                }
--                // lib.optionalAttrs (runtimeId == null) {
--                  dotnetRuntimeIds = map (system: systemToDotnetRid system) platforms;
--                }
--              );
--
--              drv = builtins.unsafeDiscardOutputDependency pkg.drvPath;
--
--              innerScript = substituteAll {
--                src = ./fetch-deps.sh;
--                isExecutable = true;
--                defaultDepsFile =
--                  # Wire in the nugetDeps file such that running the script with no args
--                  # runs it agains the correct deps file by default.
--                  # Note that toString is necessary here as it results in the path at
--                  # eval time (i.e. to the file in your local Nixpkgs checkout) rather
--                  # than the Nix store path of the path after it's been imported.
--                  if lib.isPath nugetDeps && !lib.isStorePath nugetDepsFile then
--                    toString nugetDepsFile
--                  else
--                    ''$(mktemp -t "${finalAttrs.pname or finalAttrs.finalPackage.name}-deps-XXXXXX.nix")'';
--                nugetToNix = (nuget-to-nix.override { inherit dotnet-sdk; });
--              };
--
--            in
--            writeShellScript "${finalAttrs.finalPackage.name}-fetch-deps" ''
--              NIX_BUILD_SHELL="${runtimeShell}" exec ${nix}/bin/nix-shell \
--                --pure --run 'source "${innerScript}"' "${drv}"
--            '';
--        }
--        // args.passthru or { };
--
-       meta = (args.meta or { }) // {
-         inherit platforms;
-       };
-     };
-+
- in
- fnOrAttrs:
- stdenvNoCC.mkDerivation (
-   finalAttrs:
-   let
--    args = if lib.isFunction fnOrAttrs then fnOrAttrs (args // finalAttrs) else fnOrAttrs;
-+    args = if lib.isFunction fnOrAttrs then fnOrAttrs (args' // finalAttrs) else fnOrAttrs;
-+    args' = transformArgs finalAttrs args;
-+    inherit (args') nugetDeps runtimeId meta;
-+    args'' = removeAttrs args' [
-+      "nugetDeps"
-+      "runtimeId"
-+      "installPath"
-+      "executables"
-+      "projectFile"
-+      "projectReferences"
-+      "runtimeDeps"
-+      "runtimeId"
-+      "disabledTests"
-+      "testProjectFile"
-+      "buildType"
-+      "selfContainedBuild"
-+      "useDotnet"
-+      "useAppHost"
-+    ];
-   in
--  transformArgs finalAttrs args
-+  if nugetDeps != null then
-+    addNuGetDeps {
-+      inherit nugetDeps;
-+      overrideFetchAttrs =
-+        a:
-+        lib.optionalAttrs ((args'.runtimeId or null) == null) {
-+          dotnetRuntimeIds = map (system: dotnetCorePackages.systemToDotnetRid system) meta.platforms;
-+        };
-+    } args'' finalAttrs
-+  else
-+    args''
- )
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh b/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh
-deleted file mode 100644
-index ff971ce1e592..000000000000
---- a/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh
-+++ /dev/null
-@@ -1,24 +0,0 @@
--set -e
--
--tmp=$(mktemp -d)
--trap 'chmod -R +w "$tmp" && rm -fr "$tmp"' EXIT
--
--HOME=$tmp/.home
--export TMPDIR="$tmp/.tmp"
--mkdir "$HOME" "$TMPDIR"
--cd "$tmp"
--
--phases="
--    ${prePhases[*]:-}
--    unpackPhase
--    patchPhase
--    ${preConfigurePhases[*]:-}
--    configurePhase
--" genericBuild
--
--depsFile=$(realpath "${1:-@defaultDepsFile@}")
--tmpFile="$tmp"/deps.nix
--echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$tmpFile"
--@nugetToNix@/bin/nuget-to-nix "$NUGET_PACKAGES" >> "$tmpFile"
--mv "$tmpFile" "$depsFile"
--echo "Succesfully wrote lockfile to $depsFile"
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 1a2fdc7f8dd1..0c6999471c48 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -56,6 +56,7 @@ makeScopeWithSplicing' {
- 
-       mkNugetSource = callPackage ../../../build-support/dotnet/make-nuget-source { };
-       mkNugetDeps = callPackage ../../../build-support/dotnet/make-nuget-deps { };
-+      addNuGetDeps = callPackage ../../../build-support/dotnet/add-nuget-deps { };
-       fetchNupkg = callPackage ../../../build-support/dotnet/fetch-nupkg { };
- 
-       dotnet_8 = recurseIntoAttrs (callPackage ./8 { bootstrapSdk = dotnet_8_0.sdk_8_0_1xx; });
+-    if [[ -n "${linkNugetPackages-}"
++    if [[ -n ${linkNugetPackages-}
+         || -f .config/dotnet-tools.json
+         || -f dotnet-tools.json
+         || -f paket.dependencies ]]; then

@@ -1,52 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] php-packages: remove unused checkXXX options from buildPecl derivations
-Date: Fri, 23 Aug 2024 07:59:58 +0000
-Message-ID: <336718.patch.755c316f384e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] Merge master into staging-next
+Date: Fri, 23 Aug 2024 07:59:59 +0000
+Message-ID: <336718.patch.6b2504df2520@nixpkgs.nixlore.dev>
 In-Reply-To: <336718@nixpkgs.nixlore.dev>
 References: <336718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/755c316f384eb6da4e95c24472dd7466b74112ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/6b2504df25204dd339d71cb645160f66a5827e31
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPecl overwrites the checkPhase like this:
-
-  checkPhase = "NO_INTERACTON=yes make test";
-
-Thus none of the checkXXX options set in nix are actually used.
----
- pkgs/development/php-packages/apcu/default.nix   | 5 -----
- pkgs/development/php-packages/xdebug/default.nix | 1 -
- 2 files changed, 6 deletions(-)
-
-diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
-index 2e8294d0345b..8a94ed44f098 100644
---- a/pkgs/development/php-packages/apcu/default.nix
-+++ b/pkgs/development/php-packages/apcu/default.nix
-@@ -38,11 +38,6 @@ buildPecl {
- 
-   buildInputs = [ pcre2 ];
-   doCheck = true;
--  checkTarget = "test";
--  checkFlagsArray = [
--    "REPORT_EXIT_STATUS=1"
--    "NO_INTERACTION=1"
--  ];
-   makeFlags = [ "phpincludedir=$(dev)/include" ];
-   outputs = [
-     "out"
-diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
-index 83e6950b0fe7..84ac38f6c4b8 100644
---- a/pkgs/development/php-packages/xdebug/default.nix
-+++ b/pkgs/development/php-packages/xdebug/default.nix
-@@ -20,7 +20,6 @@ buildPecl {
-   };
- 
-   doCheck = true;
--  checkTarget = "test";
- 
-   zendExtension = true;
- 
+[nixlore: commit 6b2504df25204dd339d71cb645160f66a5827e31 is a merge and has no patch of its own.]

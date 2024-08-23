@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyswitchbot: 0.48.1 -> 0.48.2
-Date: Fri, 23 Aug 2024 03:19:45 +0000
-Message-ID: <336674.patch.673c665d93ef@nixpkgs.nixlore.dev>
-In-Reply-To: <336674@nixpkgs.nixlore.dev>
-References: <336674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [master] haskellPackages.{ffmpeg-light,opencv{,-extra}}: remove overrides
+Date: Fri, 23 Aug 2024 03:19:53 +0000
+Message-ID: <336675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336674/commits/673c665d93efa7331d4b39b083a8135324aa3e26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336675
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index 90c45ad4ebfc..bb46fdeb5d37 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.48.1";
-+  version = "0.48.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-zJzNVwrG5R2cLN7mJY9kjji2p1jP/b3b0qU7CMOPXCE=";
-+    hash = "sha256-5hoV7tM02dLrGvZ47ReVITayLFf2ceRVXOKbNa2t9iM=";
-   };
- 
-   build-system = [ setuptools ];
+Backport of https://github.com/NixOS/nixpkgs/pull/336110. Should fix eval on `master`. Sorry about this, I didn’t do adequate checking that the references were sufficiently lazy for this to be safe when splitting up the PR.
+
+I don’t think this should cause any issues for `haskell-updates` as the commits are a verbatim match between both branches and the two packages these are overrides for are both marked as broken anyway so the overrides were dead code beforehand. If I’m wrong and this does cause any issues for `haskell-updates`, I promise I will do my best to do whatever is necessary to resolve them.
+
+The alternative, if touching these files on `master` is absolutely verboten, is to revert https://github.com/NixOS/nixpkgs/pull/336141 until the next `haskell-updates` cycle.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336675
+base-commit: 3aa46c6b250fbcd8f963e393a88d20491cd016a7

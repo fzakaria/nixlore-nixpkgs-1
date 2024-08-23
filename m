@@ -1,46 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver-bin: add webkitgkt and glib-networking for webbrowser support
-Date: Fri, 23 Aug 2024 10:14:19 +0000
-Message-ID: <336742.patch.9c9405d81a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <336742@nixpkgs.nixlore.dev>
-References: <336742@nixpkgs.nixlore.dev>
+Subject: Re: 'IPsec Settings...' button greyed out in Plasma L2TP networkmanager GUI
+Date: Fri, 23 Aug 2024 10:14:39 +0000
+Message-ID: <336660.c2306770027@nixpkgs.nixlore.dev>
+In-Reply-To: <336660@nixpkgs.nixlore.dev>
+References: <336660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336742/commits/9c9405d81a6aa7c927b540c26fd8b69c3ebcd5ec
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336660#issuecomment-2306770027
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbeaver-bin/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index d741337c78b3..ff03897cebc2 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -11,6 +11,8 @@
-   gtk3,
-   swt,
-   glib,
-+  webkitgtk,
-+  glib-networking,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -64,11 +66,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           --prefix PATH : "${openjdk17}/bin" \
-           --set JAVA_HOME "${openjdk17.home}" \
-           --prefix CLASSPATH : "$out/dbeaver/plugins/*:${swt}/jars/swt.jar" \
-+          --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
-           --prefix LD_LIBRARY_PATH : "$out/lib:${
-             lib.makeLibraryPath [
-               swt
-               gtk3
-               glib
-+              webkitgtk
-+              glib-networking
-             ]
-           }"
- 
+https://discourse.nixos.org/t/ipsec-setting-on-kde-plasma/17342/8

@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] linux: enable CONFIG_SND_HDA_CODEC_CS8409
-Date: Thu, 22 Aug 2024 21:43:32 +0000
-Message-ID: <325788.closed.1724363012@nixpkgs.nixlore.dev>
-In-Reply-To: <325788@nixpkgs.nixlore.dev>
-References: <325788@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ryujinx hangs intermittently during testing
+Date: Fri, 23 Aug 2024 00:37:14 +0000
+Message-ID: <325857.c2305969227@nixpkgs.nixlore.dev>
+In-Reply-To: <325857@nixpkgs.nixlore.dev>
+References: <325857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325788
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325857#issuecomment-2305969227
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've been experiencing the same for at least 5 months on a 5700x / 64 GiB.
+
+This is probably around the time where we disable the tests and figure out root cause afterwards.

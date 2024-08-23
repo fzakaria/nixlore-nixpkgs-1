@@ -1,15 +1,30 @@
-From: "Seppel3210" <Seppel3210@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Fri, 23 Aug 2024 00:40:23 +0000
-Message-ID: <332957.c2305971678@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spasm-ng: 2020-08-03 -> 2022-07-03
+Date: Fri, 23 Aug 2024 00:41:20 +0000
+Message-ID: <332844.rc1728076741@nixpkgs.nixlore.dev>
+In-Reply-To: <332844.patch.ecd4a41e6906@nixpkgs.nixlore.dev>
+References: <332844@nixpkgs.nixlore.dev> <332844.patch.ecd4a41e6906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2305971678
-X-GitHub-Login: Seppel3210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332844#discussion_r1728076741
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-made a pr for elan #336417
+> diff --git a/pkgs/development/compilers/spasm-ng/default.nix b/pkgs/development/compilers/spasm-ng/default.nix
+> @@ -1,25 +1,30 @@
+> [...]
+> -
+> +  # GCC is needed for Darwin
+> +  nativeBuildInputs = [ makeWrapper gcc ];
+>    buildInputs = [ gmp openssl zlib ];
+>  
+>    enableParallelBuilding = true;
+>  
+>    installPhase = ''
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+```

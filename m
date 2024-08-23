@@ -1,31 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: enable configure flag `--enable-versioned-symbols`
-Date: Fri, 23 Aug 2024 07:15:06 +0000
-Message-ID: <336712.patch.caef6dd355ad@nixpkgs.nixlore.dev>
-In-Reply-To: <336712@nixpkgs.nixlore.dev>
-References: <336712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] docs: fix Nvidia casing to be consistent across different places
+Date: Fri, 23 Aug 2024 07:16:48 +0000
+Message-ID: <336574.r2256534189@nixpkgs.nixlore.dev>
+In-Reply-To: <336574@nixpkgs.nixlore.dev>
+References: <336574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336712/commits/caef6dd355ad6cc584a5e316c545808e7636b185
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336574#pullrequestreview-2256534189
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This flag enable versioned symbols in CURL shared library.
----
- pkgs/tools/networking/curl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 1ac724a08bc3..cc850b0d7b0c 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -120,6 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   configureFlags = [
-+      "--enable-versioned-symbols"
-       # Build without manual
-       "--disable-manual"
-       (lib.enableFeature c-aresSupport "ares")
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

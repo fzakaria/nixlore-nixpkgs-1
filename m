@@ -1,51 +1,98 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aiohttp: 3.10.3 -> 3.10.5
-Date: Fri, 23 Aug 2024 02:24:52 +0000
-Message-ID: <336664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aiohttp: 3.10.3 -> 3.10.5
+Date: Fri, 23 Aug 2024 02:24:53 +0000
+Message-ID: <336664.patch.6b2530d2416b@nixpkgs.nixlore.dev>
+In-Reply-To: <336664@nixpkgs.nixlore.dev>
+References: <336664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336664/commits/6b2530d2416b7611a0200bc61ff7b499eb8369b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/aio-libs/aiohttp/blob/v3.10.5/CHANGES.rst
-
-## Description of changes
-
-Required for home-assistant 2024.9.0.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aiohttp/default.nix        | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336664
-base-commit: ca5230ce0b5a0b75f11aeec9c61103c477b5ea6e
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index c96f0b1384e7..75db6b645291 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -5,12 +5,16 @@
+   pythonOlder,
+   fetchFromGitHub,
+   substituteAll,
+-  llhttp,
+   python,
+-  # build_requires
++
++  # build-system
+   cython,
+   setuptools,
+-  # install_requires
++
++  # native dependencies
++  llhttp,
++
++  # dependencies
+   aiohappyeyeballs,
+   attrs,
+   multidict,
+@@ -20,12 +24,14 @@
+   aiosignal,
+   aiodns,
+   brotli,
+-  # tests_require
++
++  # tests
+   freezegun,
+   gunicorn,
+   proxy-py,
++  pytest-cov-stub,
+   pytest-mock,
+-  pytest7CheckHook,
++  pytestCheckHook,
+   python-on-whales,
+   re-assert,
+   trustme,
+@@ -33,7 +39,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.10.3";
++  version = "3.10.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -42,7 +48,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3dWd/IcCiPI3Ral6ULEUzOEOLkcdWVreDn7EI6eEy2k=";
++    hash = "sha256-HN2TJ8hVbClakV3ldTOn3wbrhCuf2Qn9EjWCSlSyJpw=";
+   };
+ 
+   patches = [
+@@ -54,8 +60,6 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
+-    sed -i '/--cov/d' setup.cfg
+-
+     rm -r vendor
+     patchShebangs tools
+     touch .git  # tools/gen.py uses .git to find the project root
+@@ -92,8 +96,9 @@ buildPythonPackage rec {
+     freezegun
+     gunicorn
+     proxy-py
++    pytest-cov-stub
+     pytest-mock
+-    pytest7CheckHook
++    pytestCheckHook
+     python-on-whales
+     re-assert
+     trustme

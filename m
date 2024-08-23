@@ -1,13 +1,13 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mdbook-d2: unstable-2023-03-30 -> 0.3.0
-Date: Fri, 23 Aug 2024 20:46:14 +0000
-Message-ID: <333011.rc1729499108@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 21:33:09 +0000
+Message-ID: <333011.rc1729536750@nixpkgs.nixlore.dev>
 In-Reply-To: <333011.rc1726954552@nixpkgs.nixlore.dev>
 References: <333011@nixpkgs.nixlore.dev> <333011.rc1726954552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011#discussion_r1729499108
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011#discussion_r1729536750
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  cargoHash = "sha256-xc00/FOQtAg2u8bZxaTbk8+gX7r+q9O8DKgWchPnOJc=";
 > +  doCheck = false;
 
-Hi
-should i add it now or i can wait until i want to make a pull request for a newer version?
-actually there is a newer 0.3.1 version but it's not different enough to make a pull pull request for now
+If you can remember in the future why the test was disabled.
+
+We usually don't really hold back version updates because they didn't change enough. Quick and simple PR.

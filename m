@@ -1,19 +1,22 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: simplify neovim plugin addition
-Date: Fri, 23 Aug 2024 11:54:55 +0000
-Message-ID: <335931.c2306937512@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 12:23:49 +0000
+Message-ID: <335931.c2306983442@nixpkgs.nixlore.dev>
 In-Reply-To: <335931@nixpkgs.nixlore.dev>
 References: <335931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335931#issuecomment-2306937512
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335931#issuecomment-2306983442
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is building a Neovim plugin using `buildVimPlugin` different from building it with `buildNeovimPlugin`?
+@PerchunPak 
 
-> I wasn't aware that it was expected to update luarock-packages.csv when adding a neovim plugin.
+> How is building a Neovim plugin using buildVimPlugin different from building it with buildNeovimPlugin?
 
-@khaneliman, don't worry, there is a ton of Neovim plugins in `vim-plugin-names`
+There are many Neovim plugins which exist as luarocks packages; which has the benefit that it's the plugins, not the users, who declare dependencies and build instructions.
+
+`buildNeovimPlugin` lets you reuse the luarocks package, including its dependencies;
+`buildVimPlugin` doesn't.

@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: librewolf
-Date: Fri, 23 Aug 2024 19:22:25 +0000
-Message-ID: <336490.c2307682197@nixpkgs.nixlore.dev>
-In-Reply-To: <336490@nixpkgs.nixlore.dev>
-References: <336490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 2.1.17 -> 2.1.102
+Date: Fri, 23 Aug 2024 19:49:26 +0000
+Message-ID: <336420.c2307718160@nixpkgs.nixlore.dev>
+In-Reply-To: <336420@nixpkgs.nixlore.dev>
+References: <336420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336490#issuecomment-2307682197
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336420#issuecomment-2307718160
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These patches work for me. I built it over night.
+Result of `nixpkgs-review pr 336420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pcsx2

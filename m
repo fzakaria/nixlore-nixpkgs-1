@@ -1,25 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
-Date: Fri, 23 Aug 2024 18:49:01 +0000
-Message-ID: <336824.rc1729389556@nixpkgs.nixlore.dev>
-In-Reply-To: <336824.patch.b1685747a798@nixpkgs.nixlore.dev>
-References: <336824@nixpkgs.nixlore.dev> <336824.patch.b1685747a798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-linkplay: 0.0.8 -> 0.0.9
+Date: Fri, 23 Aug 2024 18:49:33 +0000
+Message-ID: <336834.merged.1724438973@nixpkgs.nixlore.dev>
+In-Reply-To: <336834@nixpkgs.nixlore.dev>
+References: <336834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#discussion_r1729389556
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336834
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-> @@ -73,22 +71,23 @@ dotnetInstallHook() {
->                     -p:ContinuousIntegrationBuild=true \
->                     -p:Deterministic=true \
->                     -p:OverwriteReadOnlyFiles=true \
-> -                   --output "$pkgs" \
-> +                   --output "$out/share/nuget/source" \
->                     --configuration "$dotnetBuildType" \
-> -                   --no-build \
-
-Won't removing the no-build here make the packages (possibly) be built again when we publish them even though we don't want it?
+Merged into master as 2ea9bad57dd0fce46ef243481b6334957d5d02be.

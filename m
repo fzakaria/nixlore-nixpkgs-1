@@ -1,48 +1,62 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saucectl: init at 0.183.0
-Date: Fri, 23 Aug 2024 09:50:48 +0000
-Message-ID: <336737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saucectl: init at 0.183.0
+Date: Fri, 23 Aug 2024 09:50:49 +0000
+Message-ID: <336737.patch.ce1776c9f26b@nixpkgs.nixlore.dev>
+In-Reply-To: <336737@nixpkgs.nixlore.dev>
+References: <336737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336737/commits/ce1776c9f26b3a23bb9d7b5c9d0cdd57785223ab
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes  #336700
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/saucectl/package.nix | 37 ++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/sa/saucectl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336737
-base-commit: cea145942d86da8a4747f1a9fb53ad2e58b2ed70
+diff --git a/pkgs/by-name/sa/saucectl/package.nix b/pkgs/by-name/sa/saucectl/package.nix
+new file mode 100644
+index 000000000000..27e05a807c48
+--- /dev/null
++++ b/pkgs/by-name/sa/saucectl/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++let
++  pname = "saucectl";
++  version = "0.183.0";
++in
++buildGoModule {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "saucelabs";
++    repo = "saucectl";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-43X+GBm0pasSSwBB8Q2V8Vr2SjFInHaNMvUNVqD0/pI=";
++  };
++
++  ldflags = [
++    "-X github.com/saucelabs/saucectl/internal/version.Version=${version}"
++    "-X github.com/saucelabs/saucectl/internal/version.GitCommit=${version}"
++  ];
++
++  vendorHash = "sha256-SQveLJzicQSCBwfV3eZyXkArO1wLly1cCvol9PbeEV0=";
++
++  checkFlags = [ "-skip=^TestNewRequestWithContext$" ];
++
++  meta = {
++    description = "Command line interface for the Sauce Labs platform";
++    changelog = "https://github.com/saucelabs/saucectl/releases/tag/v${version}";
++    homepage = "https://github.com/saucelabs/saucectl";
++    license = lib.licenses.apsl20;
++    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++    mainProgram = "saucectl";
++  };
++}

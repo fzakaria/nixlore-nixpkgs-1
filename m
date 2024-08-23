@@ -1,31 +1,44 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] rl-2411.section.md: fix typo
-Date: Fri, 23 Aug 2024 07:58:54 +0000
-Message-ID: <336718.patch.b485499dd713@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] vim: 9.1.0595 -> 9.1.0679
+Date: Fri, 23 Aug 2024 07:58:55 +0000
+Message-ID: <336718.patch.ee1d23853f5f@nixpkgs.nixlore.dev>
 In-Reply-To: <336718@nixpkgs.nixlore.dev>
 References: <336718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/b485499dd713c0599c57c937be518e66eac91f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/ee1d23853f5fd73ddeb48091346b4e700a26d10e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes CVE-2024-43374 (https://github.com/vim/vim/security/advisories/GHSA-2w8m-443v-cgvw),
+CVE-2024-41957 (https://github.com/vim/vim/security/advisories/GHSA-f9cr-gv85-hcr4) and
+CVE-2024-41965 (https://github.com/vim/vim/security/advisories/GHSA-46pw-v7qw-xc2f).
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 5b3888d72c75..92f7e67e7f48 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -330,7 +330,7 @@
+https://github.com/vim/vim/compare/v9.1.0595...v9.1.0679
+---
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 50857ed1592b..a54ad6321339 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "9.1.0595";
++  version = "9.1.0679";
  
- - The `vendorHash` of Go packages built with `buildGoModule` can now be overridden with `overrideAttrs`.
-   `goModules`, `modRoot`, `vendorHash`, `deleteVendor`, and `proxyVendor` are now passed as derivation attributes.
--  `goModules` and `vendorHash` are no longer placed t under `passthru`.
-+  `goModules` and `vendorHash` are no longer placed under `passthru`.
+   outputs = [ "out" "xxd" ];
  
- - `hareHook` has been added as the language framework for Hare. From now on, it,
-   not the `hare` package, should be added to `nativeBuildInputs` when building
+@@ -8,7 +8,7 @@ rec {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    hash = "sha256-v8xVP1WuvE9XdQl1LDIq3pjaKyqPWM0fsFKcpIwPbNA=";
++    hash = "sha256-o8GQfHw7KNjDx4zrCfZXyViS9WGiYD3tzS8inq0xqh0=";
+   };
+ 
+   enableParallelBuilding = true;

@@ -1,40 +1,31 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] luaPackages.rtp-nvim: enable tests
-Date: Fri, 23 Aug 2024 08:43:20 +0000
-Message-ID: <336728.patch.d0f655a74232@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.rtp-nvim: init at 1.1.0
+Date: Fri, 23 Aug 2024 08:43:21 +0000
+Message-ID: <336728.patch.2ac41cd4cff9@nixpkgs.nixlore.dev>
 In-Reply-To: <336728@nixpkgs.nixlore.dev>
 References: <336728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336728/commits/d0f655a7423208f30a60085f0e5d1d66b23cb097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336728/commits/2ac41cd4cff964e820378a186c03d8b6f3af1265
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/overrides.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 819144c0ec59..43eb1bd8e6b7 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -744,6 +744,17 @@ in
-     };
-   })) {};
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index fb98d04ee0e7..96d9e925390f 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1401,6 +1401,8 @@
+     dependencies = with self; [ nvim-lspconfig ];
+   };
  
-+  rtp-nvim  = prev.rtp-nvim.overrideAttrs(oa: {
-+    doCheck = lua.luaversion == "5.1";
-+    nativeCheckInputs = [ final.nlua final.busted ];
-+    checkPhase = ''
-+      runHook preCheck
-+      export HOME=$(mktemp -d)
-+      busted --lua=nlua
-+      runHook postCheck
-+      '';
-+  });
++  rtp-nvim = neovimUtils.buildNeovimPlugin { luaAttr = "rtp-nvim"; };
 +
-   rustaceanvim  = prev.rustaceanvim.overrideAttrs(oa: {
-     doCheck = lua.luaversion == "5.1";
-     nativeCheckInputs = [ final.nlua final.busted ];
+   rustaceanvim = neovimUtils.buildNeovimPlugin { luaAttr = "rustaceanvim"; };
+ 
+   sg-nvim = super.sg-nvim.overrideAttrs (old:

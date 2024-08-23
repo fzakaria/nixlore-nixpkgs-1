@@ -1,49 +1,141 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] containerlab: 0.56.0 -> 0.57.0
-Date: Fri, 23 Aug 2024 03:27:19 +0000
-Message-ID: <336679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] containerlab: move to by-name
+Date: Fri, 23 Aug 2024 03:27:20 +0000
+Message-ID: <336679.patch.9377b40c509b@nixpkgs.nixlore.dev>
+In-Reply-To: <336679@nixpkgs.nixlore.dev>
+References: <336679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336679/commits/9377b40c509bddf7ad2c1ee7ae51fcf4a76501af
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/srl-labs/containerlab/releases/tag/v0.57.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/containerlab/package.nix      | 47 +++++++++++++++++++
+ .../tools/networking/containerlab/default.nix | 47 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/co/containerlab/package.nix
+ delete mode 100644 pkgs/tools/networking/containerlab/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336679
-base-commit: 606621e1900564940caaebf289f12909f29fc424
+diff --git a/pkgs/by-name/co/containerlab/package.nix b/pkgs/by-name/co/containerlab/package.nix
+new file mode 100644
+index 000000000000..b0b639c8d718
+--- /dev/null
++++ b/pkgs/by-name/co/containerlab/package.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "containerlab";
++  version = "0.56.0";
++
++  src = fetchFromGitHub {
++    owner = "srl-labs";
++    repo = "containerlab";
++    rev = "v${version}";
++    hash = "sha256-7jQvfEplGIwTtIAOBc6R5OfcxPQuEbBnzBoAI9mE+7E=";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  vendorHash = "sha256-SPxpi9jG3Xtit9JOAv0xWd89qWJZXeIjMwoNTkVeDgk=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X" "github.com/srl-labs/containerlab/cmd.version=${version}"
++    "-X" "github.com/srl-labs/containerlab/cmd.commit=${src.rev}"
++    "-X" "github.com/srl-labs/containerlab/cmd.date=1970-01-01T00:00:00Z"
++  ];
++
++  postInstall = ''
++    local INSTALL="$out/bin/containerlab"
++    installShellCompletion --cmd containerlab \
++      --bash <($out/bin/containerlab completion bash) \
++      --fish <($out/bin/containerlab completion fish) \
++      --zsh <($out/bin/containerlab completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Container-based networking lab";
++    homepage = "https://containerlab.dev/";
++    changelog = "https://github.com/srl-labs/containerlab/releases/tag/${src.rev}";
++    license = licenses.bsd3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ aaronjheng ];
++    mainProgram = "containerlab";
++  };
++}
+diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
+deleted file mode 100644
+index b0b639c8d718..000000000000
+--- a/pkgs/tools/networking/containerlab/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-}:
+-
+-buildGoModule rec {
+-  pname = "containerlab";
+-  version = "0.56.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "srl-labs";
+-    repo = "containerlab";
+-    rev = "v${version}";
+-    hash = "sha256-7jQvfEplGIwTtIAOBc6R5OfcxPQuEbBnzBoAI9mE+7E=";
+-  };
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  vendorHash = "sha256-SPxpi9jG3Xtit9JOAv0xWd89qWJZXeIjMwoNTkVeDgk=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X" "github.com/srl-labs/containerlab/cmd.version=${version}"
+-    "-X" "github.com/srl-labs/containerlab/cmd.commit=${src.rev}"
+-    "-X" "github.com/srl-labs/containerlab/cmd.date=1970-01-01T00:00:00Z"
+-  ];
+-
+-  postInstall = ''
+-    local INSTALL="$out/bin/containerlab"
+-    installShellCompletion --cmd containerlab \
+-      --bash <($out/bin/containerlab completion bash) \
+-      --fish <($out/bin/containerlab completion fish) \
+-      --zsh <($out/bin/containerlab completion zsh)
+-  '';
+-
+-  meta = with lib; {
+-    description = "Container-based networking lab";
+-    homepage = "https://containerlab.dev/";
+-    changelog = "https://github.com/srl-labs/containerlab/releases/tag/${src.rev}";
+-    license = licenses.bsd3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ aaronjheng ];
+-    mainProgram = "containerlab";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea869ed21a37..92d9cb16efef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -525,8 +525,6 @@ with pkgs;
+ 
+   conserver = callPackage ../tools/misc/conserver { };
+ 
+-  containerlab = callPackage ../tools/networking/containerlab { };
+-
+   coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
+ 
+   confetty = callPackage ../applications/misc/confetty { };

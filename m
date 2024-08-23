@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sesh: 1.2.0 -> 2.0.2
-Date: Fri, 23 Aug 2024 02:46:25 +0000
-Message-ID: <336668.patch.9a1c987cc6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <336668@nixpkgs.nixlore.dev>
-References: <336668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.10.3 -> 3.10.5
+Date: Fri, 23 Aug 2024 02:52:01 +0000
+Message-ID: <336664.c2306086297@nixpkgs.nixlore.dev>
+In-Reply-To: <336664@nixpkgs.nixlore.dev>
+References: <336664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336668/commits/9a1c987cc6fcec2bab379478b1ca37aa53ed16d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336664#issuecomment-2306086297
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sesh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Required for home-assistant 2024.9.0.
 
-diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index 4460337967c1..8e5f95eb91de 100644
---- a/pkgs/by-name/se/sesh/package.nix
-+++ b/pkgs/by-name/se/sesh/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "sesh";
--  version = "1.2.0";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "joshmedeski";
-     repo = "sesh";
-     rev = "v${version}";
--    hash = "sha256-nihyctFnDRLiDgHeXfn/q4G5IVEAOxh9MqFcsInK9UI=";
-+    hash = "sha256-oOr2jJAJuddyIPp9z7ottHFUDSpSyc5+PiNYyVD6Alg=";
-   };
- 
--  vendorHash = "sha256-zt1/gE4bVj+3yr9n0kT2FMYMEmiooy3k1lQ77rN6sTk=";
-+  vendorHash = "sha256-a45P6yt93l0CnL5mrOotQmE/1r0unjoToXqSJ+spimg=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Actually required or can we just relax the version constraint?

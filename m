@@ -1,27 +1,15 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] vimPlugins: add ddc.vim and related plugins
-Date: Fri, 23 Aug 2024 18:23:27 +0000
-Message-ID: <293289.rc1729361523@nixpkgs.nixlore.dev>
-In-Reply-To: <293289.rc1727367481@nixpkgs.nixlore.dev>
-References: <293289@nixpkgs.nixlore.dev> <293289.rc1727367481@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 18:27:07 +0000
+Message-ID: <293289.c2307598982@nixpkgs.nixlore.dev>
+In-Reply-To: <293289@nixpkgs.nixlore.dev>
+References: <293289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293289#discussion_r1729361523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293289#issuecomment-2307598982
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -533,6 +533,30 @@
-> [...]
-> +
-> +  ddc-ui-native = super.ddc-ui-native.overrideAttrs {
-> +    dependencies = with self; [ ddc-vim ];
-> +  };
-> +
-> +  ddc-ui-pum = super.ddc-ui-pum.overrideAttrs {
-> +    dependencies = with self; [ ddc-vim ];
-> +  };
-
-Done, I've added `pum-vim` here as well!
+Now that the `pum-vim` PR merged, I've updated `ddc-ui-pum` to have that dependency; as far as I know, this is good to go!

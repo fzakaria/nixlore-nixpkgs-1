@@ -1,49 +1,31 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiseunpacker: init at 1.3.3
-Date: Fri, 23 Aug 2024 05:41:20 +0000
-Message-ID: <336611.rc1728393979@nixpkgs.nixlore.dev>
-In-Reply-To: <336611.rc1727745127@nixpkgs.nixlore.dev>
-References: <336611@nixpkgs.nixlore.dev> <336611.rc1727745127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
+Date: Fri, 23 Aug 2024 05:43:50 +0000
+Message-ID: <336645.c2306334110@nixpkgs.nixlore.dev>
+In-Reply-To: <336645@nixpkgs.nixlore.dev>
+References: <336645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1728393979
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2306334110
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
-> @@ -52,7 +52,26 @@ lib.makeOverridable(
-> [...]
-> +              done
-> +            }
-> +
-> +            traverseRename
-> +          '';
->            installPhase = ''
-> +            runHook preInstall
-> +
+Result of `nixpkgs-review pr 336645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If I drop this change and rebuild I get:
-```
-CSC : error CS0006: Metadata file '/nix/store/c6728sp915jhl489f9k91jxhvcabh1sc-WiseUnpacker-1.3.3-nuget-deps/share/nuget/packages/system.valuetuple/4.5.0/ref/portable-net40+sl4+win8+wp8/System.ValueTuple.dll' could not be found [/build/source/WiseUnpacker/WiseUnpacker.csproj::TargetFramework=net40]
-CSC : error CS0006: Metadata file '/nix/store/c6728sp915jhl489f9k91jxhvcabh1sc-WiseUnpacker-1.3.3-nuget-deps/share/nuget/packages/system.valuetuple/4.5.0/ref/portable-net40+sl4+win8+wp8/System.ValueTuple.dll' could not be found [/build/source/WiseUnpacker/WiseUnpacker.csproj::TargetFramework=net452]
-```
+  3 packages failed to build:
 
-When I look in the folder the right path shows up it's just URL encoded:
-```
-$ ls -l /nix/store/c6728sp915jhl489f9k91jxhvcabh1sc-WiseUnpacker-1.3.3-nuget-deps/share/nuget/packages/system.valuetuple/4.5.0/ref/
-total 48
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 MonoAndroid10
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 MonoTouch10
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 net461
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 net47
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 netcoreapp2.0
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 netstandard2.0
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 portable-net40%2Bsl4%2Bwin8%2Bwp8
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 uap10.0.16299
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 xamarinios10
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 xamarinmac20
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 xamarintvos10
-dr-xr-xr-x 2 root root 4096 Jan  1  1970 xamarinwatchos10
-```
+- luaPackages.tree-sitter-norg (lua52Packages.tree-sitter-norg)
+- lua53Packages.tree-sitter-norg
+- lua54Packages.tree-sitter-norg
+
+  7 packages built:
+
+- lua51Packages.luarocks-build-treesitter-parser-cpp
+- lua51Packages.tree-sitter-norg
+- luaPackages.luarocks-build-treesitter-parser-cpp (lua52Packages.luarocks-build-treesitter-parser-cpp)
+- lua53Packages.luarocks-build-treesitter-parser-cpp
+- lua54Packages.luarocks-build-treesitter-parser-cpp
+- luajitPackages.luarocks-build-treesitter-parser-cpp
+- luajitPackages.tree-sitter-norg

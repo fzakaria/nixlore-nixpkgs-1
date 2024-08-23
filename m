@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: add section about replaced/stubbed/avoided packages
-Date: Fri, 23 Aug 2024 14:20:59 +0000
-Message-ID: <336775.rc1729059829@nixpkgs.nixlore.dev>
-In-Reply-To: <336775.patch.7af1facfb9b7@nixpkgs.nixlore.dev>
-References: <336775@nixpkgs.nixlore.dev> <336775.patch.7af1facfb9b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: fix darwin build
+Date: Fri, 23 Aug 2024 14:21:13 +0000
+Message-ID: <336786.c2307198584@nixpkgs.nixlore.dev>
+In-Reply-To: <336786@nixpkgs.nixlore.dev>
+References: <336786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336775#discussion_r1729059829
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336786#issuecomment-2307198584
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -2021,9 +2021,22 @@ The following rules are desired to be respected:
-> [...]
-> +
-> +Some dependencies do not make sense inside a nix build and should be completely avoided or replaced by a stub.
-> +Below you find a listing of the most common ones.
-> +
-> +| Package | Replacement | Reason |
-> +|---------|-------------|--------|
-> +| cmake | cmake (stub) | The package normally downloads cmake from the internet. The stub provides our cmake with the usual setup hook. |
-> +| ninja | ninja (stub) | The package normally downloads ninja from the internet. The stub provides our cmake with the usual setup hook. |
-
-This seems more like an implementation detail than actionable advice for package authors, right?
+I'm also curious on why this work on Linux - is `setuptools` implicit there?

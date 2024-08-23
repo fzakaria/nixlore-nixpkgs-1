@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [24.05] bitwarden-desktop: 2024.4.1 -> 2024.6.4
-Date: Fri, 23 Aug 2024 02:53:59 +0000
-Message-ID: <335898.merged.1724381639@nixpkgs.nixlore.dev>
-In-Reply-To: <335898@nixpkgs.nixlore.dev>
-References: <335898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTest.nix-upgrade: init
+Date: Fri, 23 Aug 2024 04:28:40 +0000
+Message-ID: <335672.rc1728330494@nixpkgs.nixlore.dev>
+In-Reply-To: <335672.rc1726973225@nixpkgs.nixlore.dev>
+References: <335672@nixpkgs.nixlore.dev> <335672.rc1726973225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335898
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335672#discussion_r1728330494
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 29e8e22b42ccac12d49fa4bf9e89c8adf2e87b9d.
+> diff --git a/nixos/tests/nix/upgrade.nix b/nixos/tests/nix/upgrade.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +
+> +  nodes.machine =
+> +    { lib, modulesPath, ... }:
+> +    {
+> +      imports = [ nixos-module ];
+> +
+> +      virtualisation.memorySize = 9192;
+> +      virtualisation.cores = 4;
+
+Not really, it helped when I was iterating to do the full eval + build inside the QEMU. Removing...

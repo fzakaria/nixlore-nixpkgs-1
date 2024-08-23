@@ -1,15 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nix-perl: fix build for 2.24
-Date: Fri, 23 Aug 2024 09:13:46 +0000
-Message-ID: <336717.merged.1724404426@nixpkgs.nixlore.dev>
-In-Reply-To: <336717@nixpkgs.nixlore.dev>
-References: <336717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
+Date: Fri, 23 Aug 2024 09:18:50 +0000
+Message-ID: <336645.c2306666271@nixpkgs.nixlore.dev>
+In-Reply-To: <336645@nixpkgs.nixlore.dev>
+References: <336645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336717
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2306666271
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 87e3197ad25b80bc2cef798ccb4b7c20b8f360da.
+Result of `nixpkgs-review pr 336645` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- lua51Packages.luarocks-build-treesitter-parser-cpp
+- lua51Packages.tree-sitter-norg
+- luaPackages.luarocks-build-treesitter-parser-cpp (lua52Packages.luarocks-build-treesitter-parser-cpp)
+- luaPackages.tree-sitter-norg (lua52Packages.tree-sitter-norg)
+- lua53Packages.luarocks-build-treesitter-parser-cpp
+- lua53Packages.tree-sitter-norg
+- lua54Packages.luarocks-build-treesitter-parser-cpp
+- lua54Packages.tree-sitter-norg
+- luajitPackages.luarocks-build-treesitter-parser-cpp
+- luajitPackages.tree-sitter-norg

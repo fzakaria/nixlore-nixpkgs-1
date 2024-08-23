@@ -1,59 +1,40 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] openssh: use krb5 dev output
-Date: Fri, 23 Aug 2024 07:59:06 +0000
-Message-ID: <336718.patch.e6f8f04f9e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] libgssglue: use krb5 lib output
+Date: Fri, 23 Aug 2024 07:59:07 +0000
+Message-ID: <336718.patch.5f5c2e1f038f@nixpkgs.nixlore.dev>
 In-Reply-To: <336718@nixpkgs.nixlore.dev>
 References: <336718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/e6f8f04f9e0e03fe13c61fc3c38f76eabc8f2ca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/5f5c2e1f038f795accf9e712951f3ef1169712c2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/openssh/common.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libgssglue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 17e228b041f3..6445aa4840ee 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -24,7 +24,7 @@
- , etcDir ? null
- , withKerberos ? false
- , withLdns ? true
--, libkrb5
-+, krb5
- , libfido2
- , libxcrypt
- , hostname
-@@ -60,15 +60,15 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/libgssglue/default.nix b/pkgs/development/libraries/libgssglue/default.nix
+index ef9b3d282156..b11c9e3600a5 100644
+--- a/pkgs/development/libraries/libgssglue/default.nix
++++ b/pkgs/development/libraries/libgssglue/default.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitLab,
+   autoreconfHook,
+-  libkrb5,
++  krb5,
+ }:
  
-   strictDeps = true;
-   nativeBuildInputs = [ autoreconfHook pkg-config ]
--    # This is not the same as the libkrb5 from the inputs! pkgs.libkrb5 is
-+    # This is not the same as the krb5 from the inputs! pkgs.krb5 is
-     # needed here to access krb5-config in order to cross compile. See:
-     # https://github.com/NixOS/nixpkgs/pull/107606
--    ++ lib.optional withKerberos pkgs.libkrb5
-+    ++ lib.optional withKerberos pkgs.krb5
-     ++ extraNativeBuildInputs;
-   buildInputs = [ zlib libedit ]
-     ++ [ (if linkOpenssl then openssl else libxcrypt) ]
-     ++ lib.optional withFIDO libfido2
--    ++ lib.optional withKerberos libkrb5
-+    ++ lib.optional withKerberos krb5
-     ++ lib.optional withLdns ldns
-     ++ lib.optional withPAM pam;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     mkdir -p $out/etc
+     cat <<EOF > $out/etc/gssapi_mech.conf
+-    ${libkrb5}/lib/libgssapi_krb5.so mechglue_internal_krb5_init
++    ${lib.getLib krb5}/lib/libgssapi_krb5.so mechglue_internal_krb5_init
+     EOF
+   '';
  
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.enableFeature dsaKeysSupport "dsa-keys")
-   ] ++ lib.optional (etcDir != null) "--sysconfdir=${etcDir}"
-     ++ lib.optional withFIDO "--with-security-key-builtin=yes"
--    ++ lib.optional withKerberos (assert libkrb5 != null; "--with-kerberos5=${libkrb5}")
-+    ++ lib.optional withKerberos (assert krb5 != null; "--with-kerberos5=${lib.getDev krb5}")
-     ++ lib.optional stdenv.isDarwin "--disable-libutil"
-     ++ lib.optional (!linkOpenssl) "--without-openssl"
-     ++ lib.optional withLdns "--with-ldns"

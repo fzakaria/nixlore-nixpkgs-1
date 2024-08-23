@@ -1,15 +1,15 @@
-From: "louis030195" <louis030195@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen-pipe: init at 0.1.48
-Date: Fri, 23 Aug 2024 06:44:34 +0000
-Message-ID: <332076.c2306401826@nixpkgs.nixlore.dev>
-In-Reply-To: <332076@nixpkgs.nixlore.dev>
-References: <332076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.recipe-scrapers: 14.56.0 -> 15.0.0, mealie: 1.5.16 -> 1.5.19
+Date: Fri, 23 Aug 2024 09:08:00 +0000
+Message-ID: <332206.c2306647109@nixpkgs.nixlore.dev>
+In-Reply-To: <332206@nixpkgs.nixlore.dev>
+References: <332206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332076#issuecomment-2306401826
-X-GitHub-Login: louis030195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332206#issuecomment-2306647109
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dit7ya hey btw we moved repo to https://github.com/mediar-ai/screenpipe - hope it's not breaking anything
+@poperigby that it _should_ have one, though maybe it does but requires internet and got skipped in the sandbox. We _do_ run testsuites when building packages.

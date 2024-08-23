@@ -1,21 +1,29 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR #321550 causes bugs with nix and markdown grammars
-Date: Fri, 23 Aug 2024 14:50:32 +0000
-Message-ID: <332580.c2307253021@nixpkgs.nixlore.dev>
-In-Reply-To: <332580@nixpkgs.nixlore.dev>
-References: <332580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-d2: unstable-2023-03-30 -> 0.3.0
+Date: Fri, 23 Aug 2024 20:46:14 +0000
+Message-ID: <333011.rc1729499108@nixpkgs.nixlore.dev>
+In-Reply-To: <333011.rc1726954552@nixpkgs.nixlore.dev>
+References: <333011@nixpkgs.nixlore.dev> <333011.rc1726954552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332580#issuecomment-2307253021
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011#discussion_r1729499108
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and im not mentioning nixCats just to mention it.
+> diff --git a/pkgs/by-name/md/mdbook-d2/package.nix b/pkgs/by-name/md/mdbook-d2/package.nix
+> @@ -7,16 +7,17 @@
+> [...]
+> -    hash = "sha256-cmmOmJHARIBCQQEsffnBh4nc2XEDPBzLPcCrOwfTKS8=";
+> +    rev = "v${version}";
+> +    hash = "sha256-IkMydlmUQrZbOZYzQFxzROhdwlcO0H6MzQo42fBEYQE=";
+>    };
+>  
+> -  cargoHash = "sha256-ACwEWK5upeRLo7HU+1kKunecnEeZm0ufUaQjJkXM/4I=";
+> +  cargoHash = "sha256-xc00/FOQtAg2u8bZxaTbk8+gX7r+q9O8DKgWchPnOJc=";
+> +  doCheck = false;
 
-I was saying what I tried, because the result of its output is functionally identical to how nixpkgs was before that patch, and that is how I found out.
-
-I suppose I should have said, before the patch and after the patch, but thats not what I tested at first or how I found out.
-
-Heres an even more minimal example below, 1 file, 52 lines
+Hi
+should i add it now or i can wait until i want to make a pull request for a newer version?
+actually there is a newer 0.3.1 version but it's not different enough to make a pull pull request for now

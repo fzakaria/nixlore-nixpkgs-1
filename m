@@ -1,48 +1,147 @@
-From: "nikolaiser" <nikolaiser@users.noreply.github.com>
+From: "nikolaiser" <mail@nikolaiser.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scala-next: Init at 3.5.1
-Date: Fri, 23 Aug 2024 09:21:08 +0000
-Message-ID: <336735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scala-next: Init at 3.5.1
+Date: Fri, 23 Aug 2024 09:21:09 +0000
+Message-ID: <336735.patch.a03eab619f78@nixpkgs.nixlore.dev>
+In-Reply-To: <336735@nixpkgs.nixlore.dev>
+References: <336735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735/commits/a03eab619f7861b7ca8db2a2fb1b45da6b26db51
 X-GitHub-Login: nikolaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This change allows to use the latest non-LTS scala version which is currently 3.5.1. Since 3.5.1 now ships with the `scala-cli` I needed to modify the `preFixup` attribute.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change allows to use the latest non-LTS scala version
 ---
+ pkgs/by-name/sc/scala-next/package.nix       | 10 ++++
+ pkgs/development/compilers/scala/bare.nix    | 49 ++++++++++++--------
+ pkgs/development/compilers/scala/default.nix | 20 ++++++--
+ 3 files changed, 57 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/by-name/sc/scala-next/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336735
-base-commit: e9116281e1aab39bbd1452c43eb9bbd1fddcec4a
+diff --git a/pkgs/by-name/sc/scala-next/package.nix b/pkgs/by-name/sc/scala-next/package.nix
+new file mode 100644
+index 000000000000..edbe49945f1a
+--- /dev/null
++++ b/pkgs/by-name/sc/scala-next/package.nix
+@@ -0,0 +1,10 @@
++{ scala, fetchurl }:
++
++scala.bare.overrideAttrs (oldAttrs: {
++  version = "3.5.1";
++  pname = "scala-next";
++  src = fetchurl {
++    inherit (oldAttrs.src) url;
++    hash = "sha256-pRfoCXFVnnEh3zyB9HbUZK3qrQ94Gq3iXX2fWGS/l9o=";
++  };
++})
+diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
+index bbbb573f2f5a..684537e160c7 100644
+--- a/pkgs/development/compilers/scala/bare.nix
++++ b/pkgs/development/compilers/scala/bare.nix
+@@ -1,15 +1,25 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre, ncurses }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  makeWrapper,
++  jre,
++  ncurses,
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "3.3.3";
+   pname = "scala-bare";
+ 
+   src = fetchurl {
+-    url = "https://github.com/lampepfl/dotty/releases/download/${version}/scala3-${version}.tar.gz";
++    url = "https://github.com/scala/scala3/releases/download/${finalAttrs.version}/scala3-${finalAttrs.version}.tar.gz";
+     hash = "sha256-61lAETEvqkEqr5pbDltFkh+Qvp+EnCDilXN9X67NFNE=";
+   };
+ 
+-  propagatedBuildInputs = [ jre ncurses.dev ] ;
++  propagatedBuildInputs = [
++    jre
++    ncurses.dev
++  ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+@@ -20,23 +30,24 @@ stdenv.mkDerivation rec {
+   # Use preFixup instead of fixupPhase
+   # because we want the default fixupPhase as well
+   preFixup = ''
+-        bin_files=$(find $out/bin -type f ! -name common)
+-        for f in $bin_files ; do
+-          wrapProgram $f --set JAVA_HOME ${jre} --prefix PATH : '${ncurses.dev}/bin'
+-        done
++    bin_files=$(find $out/bin -type f ! -name "*common*" ! -name "scala-cli.jar")
++    for f in $bin_files ; do
++      wrapProgram $f --set JAVA_HOME ${jre} --prefix PATH : '${ncurses.dev}/bin'
++    done
+   '';
+ 
+   meta = with lib; {
+-    description = "Research platform for new language concepts and compiler technologies for Scala";
+-    longDescription = ''
+-       Dotty is a platform to try out new language concepts and compiler technologies for Scala.
+-       The focus is mainly on simplification. We remove extraneous syntax (e.g. no XML literals),
+-       and try to boil down Scala’s types into a smaller set of more fundamental constructs.
+-       The theory behind these constructs is researched in DOT, a calculus for dependent object types.
+-    '';
+-    homepage = "http://dotty.epfl.ch/";
+-    license = licenses.bsd3;
++    description = "The Scala 3 compiler, also known as Dotty";
++    homepage = "https://scala-lang.org/";
++    license = licenses.asl20;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ karolchmist virusdave kashw2 ];
++    maintainers = with maintainers; [
++      karolchmist
++      virusdave
++      kashw2
++      natsukagami
++      hamzaremmal
++      dottybot
++    ];
+   };
+-}
++})
+diff --git a/pkgs/development/compilers/scala/default.nix b/pkgs/development/compilers/scala/default.nix
+index 2ad68ffec3b3..8d27707dff7f 100644
+--- a/pkgs/development/compilers/scala/default.nix
++++ b/pkgs/development/compilers/scala/default.nix
+@@ -1,8 +1,19 @@
+-{ stdenv, fetchurl, makeWrapper, jre, callPackage }:
++{
++  stdenv,
++  fetchurl,
++  makeWrapper,
++  jre,
++  callPackage,
++}:
+ 
+ let
+   bare = callPackage ./bare.nix {
+-    inherit stdenv fetchurl makeWrapper jre;
++    inherit
++      stdenv
++      fetchurl
++      makeWrapper
++      jre
++      ;
+   };
+ in
+ 
+@@ -21,4 +32,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   inherit (bare) meta;
+-} // { inherit bare; }
++}
++// {
++  inherit bare;
++}

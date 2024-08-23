@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.quantile-forest: 1.3.8 -> 1.3.9
-Date: Fri, 23 Aug 2024 18:37:50 +0000
-Message-ID: <336835.patch.9a114baff8c7@nixpkgs.nixlore.dev>
-In-Reply-To: <336835@nixpkgs.nixlore.dev>
-References: <336835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
+Date: Fri, 23 Aug 2024 18:42:48 +0000
+Message-ID: <336824.rc1729383572@nixpkgs.nixlore.dev>
+In-Reply-To: <336824.patch.b1685747a798@nixpkgs.nixlore.dev>
+References: <336824@nixpkgs.nixlore.dev> <336824.patch.b1685747a798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336835/commits/9a114baff8c7c13d4ff78c52ea9536bada379580
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#discussion_r1729383572
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quantile-forest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -45,6 +45,7 @@ let
+>        # If unset, all executables in the projects root will get installed. This may cause bloat!
+>        executables ? null,
+>        # Packs a project as a `nupkg`, and installs it to `$out/share`. If set to `true`, the derivation can be used as a dependency for another dotnet project by adding it to `projectReferences`.
+> +      dontPublish ? false,
 
-diff --git a/pkgs/development/python-modules/quantile-forest/default.nix b/pkgs/development/python-modules/quantile-forest/default.nix
-index 3f2e4979f192..544171a28e57 100644
---- a/pkgs/development/python-modules/quantile-forest/default.nix
-+++ b/pkgs/development/python-modules/quantile-forest/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "quantile-forest";
--  version = "1.3.8";
-+  version = "1.3.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zillow";
-     repo = "quantile-forest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/BY34xxEWpmUcbITBUX2nGZ8ZOjKDPwiA6Vui0CvsBc=";
-+    hash = "sha256-uvfY17ADyuLc3zx2Z2uEKOijqiuefiN2uSh0j+ZOz4w=";
-   };
- 
-   build-system = [
+1. Inline doc refers to the option below
+2. I think a better name would be `skipPublish`, but up to you

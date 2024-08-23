@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] KDE Gear 24.08
-Date: Fri, 23 Aug 2024 06:56:25 +0000
-Message-ID: <336548.merged.1724396185@nixpkgs.nixlore.dev>
-In-Reply-To: <336548@nixpkgs.nixlore.dev>
-References: <336548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemctl-tui: 0.3.6 -> 0.3.7 + cleaning
+Date: Fri, 23 Aug 2024 07:02:14 +0000
+Message-ID: <336554.rc1728474183@nixpkgs.nixlore.dev>
+In-Reply-To: <336554.rc1727679460@nixpkgs.nixlore.dev>
+References: <336554@nixpkgs.nixlore.dev> <336554.rc1727679460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336548
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336554#discussion_r1728474183
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8227d33e640683931af60099f4a5f9ce920fd3d5.
+> diff --git a/pkgs/by-name/sy/systemctl-tui/package.nix b/pkgs/by-name/sy/systemctl-tui/package.nix
+> @@ -1,30 +1,38 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchCrate,
+> +  stdenv,
+> +  darwin,
+> +  nix-update-script,
+> +  testers,
+> +  systemctl-tui,
+
+My mistake, I think we can use `finalAttrs.finalPackage` when using `finalAttrs`.

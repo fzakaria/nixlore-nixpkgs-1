@@ -1,45 +1,17 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.68.141 -> 1.69.153
-Date: Fri, 23 Aug 2024 05:47:02 +0000
-Message-ID: <336696.patch.aebb91e709e6@nixpkgs.nixlore.dev>
-In-Reply-To: <336696@nixpkgs.nixlore.dev>
-References: <336696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.peskcolor-vim: remove
+Date: Fri, 23 Aug 2024 05:49:13 +0000
+Message-ID: <336589.c2306339182@nixpkgs.nixlore.dev>
+In-Reply-To: <336589@nixpkgs.nixlore.dev>
+References: <336589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336696/commits/aebb91e709e6cb261b85af18e4523b7f48fa7219
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336589#issuecomment-2306339182
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-69-153/564512
----
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+If repo moves, GitHub does a redirect and it gets automatically handled by the update script. This looks like someone's personal color scheme, so no users (hopefully) will depend on it.
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 3632352383b2..e73772ce4155 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.68.141";
-+        version = "1.69.153";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-3Zd1H67rFDar/68ilcxPuAQOllh8SMm//9+h+m1MKes=";
-+        hash = "sha256-4j5Byts8mawq3Z7pgVhtujE+RR/uOb5MIC4iip0GtEw=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.68.141";
-+        version = "1.69.153";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-soSwRj8acXA2KDgCpcFZh2AFEVX43ZI7IpmvXKv5mFo=";
-+        hash = "sha256-a5Hg7DoasbTQ7NOcx6XZ9zQosT5Y+TgQW5XCyYmIZDw=";
-         platform = "x86_64-linux";
-       }
-     else
+By grepping `git log pkgs/applications/editors/vim/plugins`, it looks like only two plugins were moved to `overrides.nix` this way (bc791d55e06190169a023ebb9620f0c5a7790a48, 559dbaaaa5e18c83a9f26ded374e9c05d253ded8) and 2 more plugins were just dropped (1ee0d7545655, d87bfc99ceb9). I would rather drop this plugin completely, so doing that.

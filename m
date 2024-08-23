@@ -1,17 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tvheadend,antennas}: drop
-Date: Fri, 23 Aug 2024 05:12:14 +0000
-Message-ID: <336395.c2306305684@nixpkgs.nixlore.dev>
-In-Reply-To: <336395@nixpkgs.nixlore.dev>
-References: <336395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyeapi: fix re-tag
+Date: Fri, 23 Aug 2024 06:32:57 +0000
+Message-ID: <336542.c2306387748@nixpkgs.nixlore.dev>
+In-Reply-To: <336542@nixpkgs.nixlore.dev>
+References: <336542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336395#issuecomment-2306305684
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336542#issuecomment-2306387748
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the response all the same!
+Result of `nixpkgs-review pr 336542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I’m currently waiting on a reply to https://github.com/NixOS/nixpkgs/pull/332259#issuecomment-2305196447 in the other PR from @oneingan that I hope will let us figure out a sustainable path forward for the package and module. I’ll probably merge this in a few days if I don’t hear back so that it’s not blocking FFmpeg 4 clean‐ups; the package and module can always be re‐added a later date once we figure out maintenance and what to do with them.
+  15 packages built:
+
+- napalm
+- napalm.dist
+- peering-manager
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.pyeapi
+- python311Packages.pyeapi.dist
+- python312Packages.napalm
+- python312Packages.napalm-hp-procurve
+- python312Packages.napalm-hp-procurve.dist
+- python312Packages.napalm.dist
+- python312Packages.pyeapi
+- python312Packages.pyeapi.dist

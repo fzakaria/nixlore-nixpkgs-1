@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.207.0 -> 0.208.0
-Date: Fri, 23 Aug 2024 03:47:20 +0000
-Message-ID: <334755.r2256172371@nixpkgs.nixlore.dev>
-In-Reply-To: <334755@nixpkgs.nixlore.dev>
-References: <334755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] linux_6_8,linux_6_9: remove
+Date: Fri, 23 Aug 2024 07:03:57 +0000
+Message-ID: <334640.c2306429819@nixpkgs.nixlore.dev>
+In-Reply-To: <334640@nixpkgs.nixlore.dev>
+References: <334640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334755#pullrequestreview-2256172371
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334640#issuecomment-2306429819
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Sorry, I didn't add one myself cause I didn't know that removing old kernels was common practice so I was just using 6_9 until a fix came from upstream, I will make a ticket linking the discussion in freedesktop.

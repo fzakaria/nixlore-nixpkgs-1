@@ -1,21 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "hwspeedy" <hwspeedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
-Date: Fri, 23 Aug 2024 17:54:21 +0000
-Message-ID: <323355.c2307551789@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 18:06:26 +0000
+Message-ID: <323355.c2307569560@nixpkgs.nixlore.dev>
 In-Reply-To: <323355@nixpkgs.nixlore.dev>
 References: <323355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2307551789
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2307569560
+X-GitHub-Login: hwspeedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3. Service is not enabled and started
-> 
-> 4. Service does not work correctly - it should modprobe 3 SPD modules (Does not happen). Should put a read of /proc/iomem and /proc/ioports into /tmp/ - they are empty - size=0.
+I am not sure about that - They use potential harmfull functions in kernel to gain the io/mem ranges that needs uid=0 - so it's probably more a question of not putting too much code into the kernel or lack of time to make a read only version - interrupts, dma are readonly. Device trees shows io/mem ranges readonly.
 
-I looked at the service and I'm not sure that's something I'd like to run on a multi-user system, without first learning more about the info it exposes. (I guess the files are only readable by root for a reason?)
+The SPD modules are going towards autoloading and uses auto probe for now. The old eeprom is not loaded as that is deprecated way.
 
-Anyway, fixing (and enabling) the service happens at the NixOS level, not at the package level, so I don't think it's a blocker for packaging hardinfo2.
+The DMI tables are to read number of dimm memory modules, no secret in DMI as far as I can see.
+
+Let me know what you find out, thanx.

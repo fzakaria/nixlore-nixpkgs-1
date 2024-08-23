@@ -1,27 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oama: init at 0.14
-Date: Fri, 23 Aug 2024 23:06:45 +0000
-Message-ID: <335989.rc1729591908@nixpkgs.nixlore.dev>
-In-Reply-To: <335989.rc1729589772@nixpkgs.nixlore.dev>
-References: <335989@nixpkgs.nixlore.dev> <335989.rc1729589772@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: compsize
+Date: Fri, 23 Aug 2024 23:22:44 +0000
+Message-ID: <336006.c2307919152@nixpkgs.nixlore.dev>
+In-Reply-To: <336006@nixpkgs.nixlore.dev>
+References: <336006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335989#discussion_r1729591908
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336006#issuecomment-2307919152
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oa/oama/update.sh b/pkgs/by-name/oa/oama/update.sh
-> @@ -0,0 +1,21 @@
-> [...]
-> +set -euo pipefail
-> +
-> +# This is the directory of this update.sh script.
-> +script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-> +derivation_file="${script_dir}/generated-package.nix"
-> +latest_version="$(curl --silent https://api.github.com/repos/pdobsan/oama/releases/latest | jq --raw-output '.tag_name')"
-> +
-> +echo "Updating nixfmt-rfc-style to version ${latest_version}."
-
-Oops!
+Here's the corresponding compsize upstream bug: https://github.com/kilobyte/compsize/issues/52

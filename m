@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix webstorm vmoptions
-Date: Fri, 23 Aug 2024 12:24:50 +0000
-Message-ID: <329707.merged.1724415890@nixpkgs.nixlore.dev>
-In-Reply-To: <329707@nixpkgs.nixlore.dev>
-References: <329707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
+Date: Fri, 23 Aug 2024 13:05:57 +0000
+Message-ID: <329721.rc1728939942@nixpkgs.nixlore.dev>
+In-Reply-To: <329721.rc1712951994@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev> <329721.rc1712951994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329707
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1728939942
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 601f5026a0079cbc906fcf789c4f9f433055bd57.
+> diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
+> @@ -0,0 +1,175 @@
+> [...]
+> +  withExt2 ? lib.meta.availableOn stdenv.hostPlatform e2fsprogs,
+> +  e2fsprogs,
+> +  withAcl ? lib.meta.availableOn stdenv.hostPlatform acl,
+> +  acl,
+> +  withBzip2 ? true,
+> +  bzip2,
+> +  withLzma ? true,
+> +  xz, # lzma
+
+Removed feature flags. Optional dependencies can be overridden with `null`.

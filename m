@@ -1,16 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nap-nvim: init at 2023-11-13
-Date: Thu, 22 Aug 2024 14:45:53 +0000
-Message-ID: <286482.c2304858632@nixpkgs.nixlore.dev>
-In-Reply-To: <286482@nixpkgs.nixlore.dev>
-References: <286482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rust-rover: 2023.3 EAP -> 2023.3 EAP
+Date: Fri, 23 Aug 2024 12:35:31 +0000
+Message-ID: <286073.c2307002293@nixpkgs.nixlore.dev>
+In-Reply-To: <286073@nixpkgs.nixlore.dev>
+References: <286073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286482#issuecomment-2304858632
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286073#issuecomment-2307002293
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please add an entry to `generated.nix`? Just run `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater -n'
-` and make sure to include only the changes related to this plugin. Thanks!
+Thanks for the PR! As mentioned, meanwhile there was another PR updating to a even newer version.

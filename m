@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.microsoft-kiota-authentication-azure: 1.0.0 -> 1.1.0
-Date: Fri, 23 Aug 2024 06:42:13 +0000
-Message-ID: <336453.merged.1724395333@nixpkgs.nixlore.dev>
-In-Reply-To: <336453@nixpkgs.nixlore.dev>
-References: <336453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: 3.1.1 -> 3.1.1-unstable-2024-08-02
+Date: Fri, 23 Aug 2024 06:48:20 +0000
+Message-ID: <336417.c2306408695@nixpkgs.nixlore.dev>
+In-Reply-To: <336417@nixpkgs.nixlore.dev>
+References: <336417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336453
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336417#issuecomment-2306408695
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe43c82fdd139d1e5687ebf5333fe41cdcb8dd1d.
+Thanks for your first contribution!

@@ -1,35 +1,124 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudaPackages_12_4: init at 12.4.0
-Date: Fri, 23 Aug 2024 08:30:24 +0000
-Message-ID: <335749.c2306578845@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 08:33:57 +0000
+Message-ID: <335749.c2306585352@nixpkgs.nixlore.dev>
 In-Reply-To: <335749@nixpkgs.nixlore.dev>
 References: <335749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335749#issuecomment-2306578845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335749#issuecomment-2306585352
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 335749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages marked as broken and skipped:
+  101 packages marked as broken and skipped:
 
 - colmapWithCuda
+- cudaPackages.cudnn_7_4
+- cudaPackages.cudnn_7_4.dev
+- cudaPackages.cudnn_7_4.lib
+- cudaPackages.cudnn_7_4.static
+- cudaPackages.cudnn_7_6
+- cudaPackages.cudnn_7_6.dev
+- cudaPackages.cudnn_7_6.lib
+- cudaPackages.cudnn_7_6.static
+- cudaPackages.cudnn_8_0
+- cudaPackages.cudnn_8_0.dev
+- cudaPackages.cudnn_8_0.lib
+- cudaPackages.cudnn_8_0.static
+- cudaPackages.cudnn_8_1
+- cudaPackages.cudnn_8_1.dev
+- cudaPackages.cudnn_8_1.lib
+- cudaPackages.cudnn_8_1.static
+- cudaPackages.cudnn_8_2
+- cudaPackages.cudnn_8_2.dev
+- cudaPackages.cudnn_8_2.lib
+- cudaPackages.cudnn_8_2.static
+- cudaPackages.cudnn_8_3
+- cudaPackages.cudnn_8_3.dev
+- cudaPackages.cudnn_8_3.lib
+- cudaPackages.cudnn_8_3.static
+- cudaPackages.cudnn_8_4
+- cudaPackages.cudnn_8_4.dev
+- cudaPackages.cudnn_8_4.lib
+- cudaPackages.cudnn_8_4.static
+- cudaPackages.cudnn_8_5
+- cudaPackages.cudnn_8_5.dev
+- cudaPackages.cudnn_8_5.lib
+- cudaPackages.cudnn_8_5.static
+- cudaPackages.cudnn_8_6
+- cudaPackages.cudnn_8_6.dev
+- cudaPackages.cudnn_8_6.lib
+- cudaPackages.cudnn_8_6.static
+- cudaPackages.cudnn_8_7
+- cudaPackages.cudnn_8_7.dev
+- cudaPackages.cudnn_8_7.lib
+- cudaPackages.cudnn_8_7.static
+- cudaPackages.cudnn_8_8
+- cudaPackages.cudnn_8_8.dev
+- cudaPackages.cudnn_8_8.lib
+- cudaPackages.cudnn_8_8.static
+- cudaPackages.cudnn_8_9
+- cudaPackages.cudnn_8_9.dev
+- cudaPackages.cudnn_8_9.lib
+- cudaPackages.cudnn_8_9.static
 - cudaPackages.nccl-tests
 - cudaPackages.nvidia_driver
 - cudaPackages.nvidia_driver.bin
 - cudaPackages.nvidia_driver.lib
-- dcgm
-- prometheus-dcgm-exporter
+- cudaPackages.tensorrt
+- cudaPackages.tensorrt.bin
+- cudaPackages.tensorrt.dev
+- cudaPackages.tensorrt.lib
+- cudaPackages.tensorrt.python
+- cudaPackages.tensorrt.sample
+- cudaPackages.tensorrt.static
+- cudaPackages.tensorrt_8_0
+- cudaPackages.tensorrt_8_0.bin
+- cudaPackages.tensorrt_8_0.dev
+- cudaPackages.tensorrt_8_0.lib
+- cudaPackages.tensorrt_8_0.python
+- cudaPackages.tensorrt_8_0.sample
+- cudaPackages.tensorrt_8_0.static
+- cudaPackages.tensorrt_8_2
+- cudaPackages.tensorrt_8_2.bin
+- cudaPackages.tensorrt_8_2.dev
+- cudaPackages.tensorrt_8_2.lib
+- cudaPackages.tensorrt_8_2.python
+- cudaPackages.tensorrt_8_2.sample
+- cudaPackages.tensorrt_8_2.static
+- cudaPackages.tensorrt_8_4
+- cudaPackages.tensorrt_8_4.bin
+- cudaPackages.tensorrt_8_4.dev
+- cudaPackages.tensorrt_8_4.lib
+- cudaPackages.tensorrt_8_4.python
+- cudaPackages.tensorrt_8_4.sample
+- cudaPackages.tensorrt_8_4.static
+- cudaPackages.tensorrt_8_5
+- cudaPackages.tensorrt_8_5.bin
+- cudaPackages.tensorrt_8_5.dev
+- cudaPackages.tensorrt_8_5.lib
+- cudaPackages.tensorrt_8_5.python
+- cudaPackages.tensorrt_8_5.sample
+- cudaPackages.tensorrt_8_5.static
+- cudaPackages.tensorrt_8_6
+- cudaPackages.tensorrt_8_6.bin
+- cudaPackages.tensorrt_8_6.dev
+- cudaPackages.tensorrt_8_6.lib
+- cudaPackages.tensorrt_8_6.python
+- cudaPackages.tensorrt_8_6.sample
+- cudaPackages.tensorrt_8_6.static
+- katagoTensorRT
 - python311Packages.openllm
 - python311Packages.openllm.dist
 - python312Packages.openllm
 - python312Packages.openllm.dist
 - truecrack-cuda
 
-  34 packages failed to build:
+  33 packages failed to build:
 
 - cudaPackages.cutensor_1_3
 - cudaPackages.cutensor_1_3.dev
@@ -43,30 +132,29 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - cudaPackages.cutensor_1_5.dev
 - cudaPackages.cutensor_1_5.lib
 - cudaPackages.cutensor_1_5.static
-- cudaPackages.libcudla
+- cudaPackages.fabricmanager
+- cudaPackages.fabricmanager.bin
+- cudaPackages.fabricmanager.dev
+- cudaPackages.fabricmanager.lib
+- cudaPackages.imex
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_compute.bin
 - cudaPackages.nsight_systems
 - cudaPackages.nsight_systems.bin
-- opensplatWithCuda
+- dcgm
+- katagoWithCuda
+- mathematica-cuda
+- mathematica-webdoc-cuda
+- prometheus-dcgm-exporter
 - python311Packages.bitsandbytes
 - python311Packages.bitsandbytes.dist
 - python311Packages.tiny-cuda-nn
-- python311Packages.torchWithCuda
-- python311Packages.torchWithCuda.cxxdev
-- python311Packages.torchWithCuda.dev
-- python311Packages.torchWithCuda.dist
-- python311Packages.torchWithCuda.lib
 - python312Packages.bitsandbytes
 - python312Packages.bitsandbytes.dist
 - python312Packages.tiny-cuda-nn
-- python312Packages.torchWithCuda
-- python312Packages.torchWithCuda.cxxdev
-- python312Packages.torchWithCuda.dev
-- python312Packages.torchWithCuda.dist
-- python312Packages.torchWithCuda.lib
-- tiny-cuda-nn
 - xgboostWithCuda
 
-  153 packages built:
+  180 packages built:
 
 - cudaPackages.backendStdenv
 - cudaPackages.cuda_cccl
@@ -82,13 +170,17 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - cudaPackages.cuda_cupti.dev
 - cudaPackages.cuda_cupti.lib
 - cudaPackages.cuda_cupti.sample
+- cudaPackages.cuda_cupti.static
 - cudaPackages.cuda_cuxxfilt
 - cudaPackages.cuda_cuxxfilt.bin
 - cudaPackages.cuda_cuxxfilt.dev
 - cudaPackages.cuda_cuxxfilt.static
+- cudaPackages.cuda_demo_suite
 - cudaPackages.cuda_documentation
 - cudaPackages.cuda_gdb
 - cudaPackages.cuda_gdb.bin
+- cudaPackages.cuda_nsight
+- cudaPackages.cuda_nsight.bin
 - cudaPackages.cuda_nvcc
 - cudaPackages.cuda_nvcc.static
 - cudaPackages.cuda_nvdisasm
@@ -97,6 +189,9 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - cudaPackages.cuda_nvml_dev.dev
 - cudaPackages.cuda_nvml_dev.lib
 - cudaPackages.cuda_nvml_dev.static
+- cudaPackages.cuda_nvprof
+- cudaPackages.cuda_nvprof.bin
+- cudaPackages.cuda_nvprof.lib
 - cudaPackages.cuda_nvprune
 - cudaPackages.cuda_nvprune.bin
 - cudaPackages.cuda_nvrtc
@@ -106,10 +201,23 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - cudaPackages.cuda_nvtx
 - cudaPackages.cuda_nvtx.dev
 - cudaPackages.cuda_nvtx.lib
+- cudaPackages.cuda_nvvp
+- cudaPackages.cuda_nvvp.bin
+- cudaPackages.cuda_opencl
+- cudaPackages.cuda_opencl.dev
+- cudaPackages.cuda_opencl.lib
 - cudaPackages.cuda_profiler_api
 - cudaPackages.cuda_profiler_api.dev
 - cudaPackages.cuda_sanitizer_api
 - cudaPackages.cuda_sanitizer_api.bin
+- cudatoolkit (cudaPackages.cudatoolkit)
+- cudaPackages.cudatoolkit-legacy-runfile
+- cudaPackages.cudatoolkit-legacy-runfile.doc
+- cudaPackages.cudatoolkit-legacy-runfile.lib
+- cudaPackages.cudnn (cudaPackages.cudnn_9_3)
+- cudaPackages.cudnn.dev (cudaPackages.cudnn_9_3.dev)
+- cudaPackages.cudnn.lib (cudaPackages.cudnn_9_3.lib)
+- cudaPackages.cudnn.static (cudaPackages.cudnn_9_3.static)
 - cudaPackages.cutensor (cudaPackages.cutensor_2_0)
 - cudaPackages.cutensor.dev (cudaPackages.cutensor_2_0.dev)
 - cudaPackages.cutensor.lib (cudaPackages.cutensor_2_0.lib)
@@ -122,11 +230,6 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - cudaPackages.cutensor_1_7.dev
 - cudaPackages.cutensor_1_7.lib
 - cudaPackages.cutensor_1_7.static
-- cudaPackages.fabricmanager
-- cudaPackages.fabricmanager.bin
-- cudaPackages.fabricmanager.dev
-- cudaPackages.fabricmanager.lib
-- cudaPackages.imex
 - cudaPackages.libcublas
 - cudaPackages.libcublas.dev
 - cudaPackages.libcublas.lib
@@ -171,13 +274,13 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - cudaPackages.libnvjpeg.static
 - cudaPackages.nccl
 - cudaPackages.nccl.dev
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_compute.bin
 - cudaPackages.nvidia_fs
 - cudaPackages.saxpy (tests.cuda.cudaPackages.saxpy ,tests.cuda.cudaPackages_12.saxpy)
+- cudaPackages.setupCudaHook
 - faissWithCuda
 - faissWithCuda.demos
 - faissWithCuda.dist
+- gpt4all-cuda
 - gpu-burn
 - gromacsCudaMpi
 - gromacsCudaMpi.dev
@@ -191,33 +294,45 @@ Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com
 - nvtopPackages.full
 - nvtopPackages.nvidia
 - ollama-cuda
+- opensplatWithCuda
 - python311Packages.encodec
 - python311Packages.encodec.dist
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
 - python311Packages.numbaWithCuda
 - python311Packages.numbaWithCuda.dist
 - python311Packages.pycuda
 - python311Packages.pycuda.dist
 - python311Packages.pyrealsense2WithCuda
 - python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.torchWithCuda
+- python311Packages.torchWithCuda.cxxdev
+- python311Packages.torchWithCuda.dev
+- python311Packages.torchWithCuda.dist
+- python311Packages.torchWithCuda.lib
 - python311Packages.torchaudio-bin
 - python311Packages.torchaudio-bin.dist
 - python311Packages.torchvision-bin
 - python311Packages.torchvision-bin.dist
+- python311Packages.triton-bin
+- python311Packages.triton-bin.dist
 - python311Packages.triton-cuda
 - python311Packages.triton-cuda.dist
-- python312Packages.encodec
-- python312Packages.encodec.dist
+- python312Packages.jaxlibWithCuda
+- python312Packages.jaxlibWithCuda.dist
 - python312Packages.numbaWithCuda
 - python312Packages.numbaWithCuda.dist
 - python312Packages.pycuda
 - python312Packages.pycuda.dist
 - python312Packages.pyrealsense2WithCuda
 - python312Packages.pyrealsense2WithCuda.dev
-- python312Packages.torchaudio-bin
-- python312Packages.torchaudio-bin.dist
-- python312Packages.torchvision-bin
-- python312Packages.torchvision-bin.dist
+- python312Packages.torchWithCuda
+- python312Packages.torchWithCuda.cxxdev
+- python312Packages.torchWithCuda.dev
+- python312Packages.torchWithCuda.dist
+- python312Packages.torchWithCuda.lib
 - python312Packages.triton-cuda
 - python312Packages.triton-cuda.dist
+- tiny-cuda-nn
 - xpraWithNvenc
 - xpraWithNvenc.dist

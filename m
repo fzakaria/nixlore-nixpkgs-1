@@ -1,63 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.multicore-magic: init at 2.3.0
-Date: Fri, 23 Aug 2024 11:03:48 +0000
-Message-ID: <336746.patch.8272d0634214@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.backoff: init at 0.1.0
+Date: Fri, 23 Aug 2024 11:03:49 +0000
+Message-ID: <336746.patch.f5ff5683a6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <336746@nixpkgs.nixlore.dev>
 References: <336746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336746/commits/8272d063421493198e3c74a7492d09b938ea0ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336746/commits/f5ff5683a6f5a33338fbeb1e9bf6ec97a1fdd269
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/multicore-magic/default.nix | 24 +++++++++++++++++++
+ .../ocaml-modules/backoff/default.nix         | 24 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/multicore-magic/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/backoff/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/multicore-magic/default.nix b/pkgs/development/ocaml-modules/multicore-magic/default.nix
+diff --git a/pkgs/development/ocaml-modules/backoff/default.nix b/pkgs/development/ocaml-modules/backoff/default.nix
 new file mode 100644
-index 000000000000..3082eece19cf
+index 000000000000..5f8f7a12d79b
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/multicore-magic/default.nix
++++ b/pkgs/development/ocaml-modules/backoff/default.nix
 @@ -0,0 +1,24 @@
-+{ lib, buildDunePackage, fetchurl
-+, alcotest, domain_shims
-+}:
++{ lib, buildDunePackage, fetchurl, alcotest}:
 +
 +buildDunePackage rec {
-+  pname = "multicore-magic";
-+  version = "2.3.0";
++  pname = "backoff";
++  version = "0.1.0";
 +
 +  src = fetchurl {
-+    url = "https://github.com/ocaml-multicore/multicore-magic/releases/download/${version}/multicore-magic-${version}.tbz";
-+    hash = "sha256-r50UqLOd2DoTz0CEXHpJMHX0fty+mGiAKTdtykgnzu4=";
++    url = "https://github.com/ocaml-multicore/backoff/releases/download/${version}/backoff-${version}.tbz";
++    hash = "sha256-EaSseCKekNE03gaNiqh5Y11r8TF9XulR9AZboPWMIwA=";
 +  };
 +
 +  doCheck = true;
 +
-+  checkInputs = [ alcotest domain_shims ];
++  checkInputs = [ alcotest ];
 +
 +  meta = {
-+    description = "Low-level multicore utilities for OCaml";
++    description = "Exponential backoff mechanism for OCaml";
++    homepage = "https://github.com/ocaml-multicore/backoff";
 +    license = lib.licenses.isc;
-+    homepage = "https://github.com/ocaml-multicore/multicore-magic";
 +    maintainers = [ lib.maintainers.vbgl ];
 +  };
++
++  minimalOCamlVersion = "4.13";
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8fb8986dd9b0..d550e02e42df 100644
+index d550e02e42df..d7509a7efa9f 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1199,6 +1199,8 @@ let
+@@ -64,6 +64,8 @@ let
  
-     mtime =  callPackage ../development/ocaml-modules/mtime { };
+     b0 = callPackage ../development/ocaml-modules/b0 { };
  
-+    multicore-magic =  callPackage ../development/ocaml-modules/multicore-magic { };
++    backoff = callPackage ../development/ocaml-modules/backoff { };
 +
-     multipart-form-data =  callPackage ../development/ocaml-modules/multipart-form-data { };
+     bap = janeStreet_0_15.bap;
  
-     mustache =  callPackage ../development/ocaml-modules/mustache { };
+     base64 = callPackage ../development/ocaml-modules/base64 { };

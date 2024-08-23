@@ -1,17 +1,20 @@
-From: "xyproto" <xyproto@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
-Date: Fri, 23 Aug 2024 11:05:51 +0000
-Message-ID: <335277.c2306856400@nixpkgs.nixlore.dev>
-In-Reply-To: <335277@nixpkgs.nixlore.dev>
-References: <335277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.comment-box-nvim: init at v1.0.2
+Date: Fri, 23 Aug 2024 11:07:15 +0000
+Message-ID: <335126.c2306858479@nixpkgs.nixlore.dev>
+In-Reply-To: <335126@nixpkgs.nixlore.dev>
+References: <335126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#issuecomment-2306856400
-X-GitHub-Login: xyproto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335126#issuecomment-2306858479
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added `tinyxxd.1` (man page), `AUTHORS.md` (list of all previous and current contributors to xxd + tinyxxd), clarified that the license is currently only GPL2 (but a dual X11-MIT / GPL2 license might be possible in the future), clarified symlinking/replacing xxd in the `README.md`.
+Result of `nixpkgs-review pr 335126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I also made a [new release](https://github.com/xyproto/tinyxxd/releases/tag/v1.3.4) of tinyxxd, that includes the new files.
+  2 packages built:
+
+- vimPlugins.comment-box-nvim
+- vimPluginsUpdater

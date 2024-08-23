@@ -1,15 +1,16 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.recipe-scrapers: 14.56.0 -> 15.0.0, mealie: 1.5.16 -> 1.5.19
-Date: Fri, 23 Aug 2024 09:08:00 +0000
-Message-ID: <332206.c2306647109@nixpkgs.nixlore.dev>
-In-Reply-To: <332206@nixpkgs.nixlore.dev>
-References: <332206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.33.0 -> 1.39-unstable-2024-08-22
+Date: Fri, 23 Aug 2024 10:35:35 +0000
+Message-ID: <332299.c2306807091@nixpkgs.nixlore.dev>
+In-Reply-To: <332299@nixpkgs.nixlore.dev>
+References: <332299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332206#issuecomment-2306647109
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332299#issuecomment-2306807091
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@poperigby that it _should_ have one, though maybe it does but requires internet and got skipped in the sandbox. We _do_ run testsuites when building packages.
+@donovanglover 
+How long does the prep take?

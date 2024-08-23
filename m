@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-authentication-service: 0.9.0 -> 0.10.0
-Date: Fri, 23 Aug 2024 23:20:34 +0000
-Message-ID: <336333.closed.1724455234@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 23:20:36 +0000
+Message-ID: <336333.reopened.1724455236@nixpkgs.nixlore.dev>
 In-Reply-To: <336333@nixpkgs.nixlore.dev>
 References: <336333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

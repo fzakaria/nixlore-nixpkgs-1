@@ -1,47 +1,79 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support epic_games_store component
-Date: Fri, 23 Aug 2024 19:52:01 +0000
-Message-ID: <336852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.epicstore-api: init at 0.1.8
+Date: Fri, 23 Aug 2024 19:52:02 +0000
+Message-ID: <336852.patch.017aa7d34e52@nixpkgs.nixlore.dev>
+In-Reply-To: <336852@nixpkgs.nixlore.dev>
+References: <336852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336852/commits/017aa7d34e52ffb8d4a97160d4f91669a999f0d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/epicstore-api/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/epicstore-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336852
-base-commit: f036f60f371694a59a2d7a08e4dff6bae15dff6e
+diff --git a/pkgs/development/python-modules/epicstore-api/default.nix b/pkgs/development/python-modules/epicstore-api/default.nix
+new file mode 100644
+index 000000000000..43d6faec34d9
+--- /dev/null
++++ b/pkgs/development/python-modules/epicstore-api/default.nix
+@@ -0,0 +1,40 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  requests,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "epicstore-api";
++  version = "0.1.8";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "SD4RK";
++    repo = "epicstore_api";
++    rev = "refs/tags/v_${version}";
++    hash = "sha256-AF2yNb06GShdaMS74pGFdHeM4U6ULdMCPzCyh8gSck0=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
++
++  pythonImportsCheck = [ "epicstore_api" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # tests directory exists but contains no test cases
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/SD4RK/epicstore_api/releases/tag/v_${version}";
++    description = "Epic Games Store Web API Wrapper written in Python";
++    homepage = "https://github.com/SD4RK/epicstore_api";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8581a44ace36..1feb92427f0f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3996,6 +3996,8 @@ self: super: with self; {
+ 
+   ephemeral-port-reserve = callPackage ../development/python-modules/ephemeral-port-reserve { };
+ 
++  epicstore-api = callPackage ../development/python-modules/epicstore-api { };
++
+   epion = callPackage ../development/python-modules/epion { };
+ 
+   epitran = callPackage ../development/python-modules/epitran { };

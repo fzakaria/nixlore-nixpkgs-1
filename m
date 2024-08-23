@@ -1,51 +1,108 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] so: update and adopt
-Date: Fri, 23 Aug 2024 21:36:17 +0000
-Message-ID: <336874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] so: migrate to by-name
+Date: Fri, 23 Aug 2024 21:36:18 +0000
+Message-ID: <336874.patch.d17985f4e8ac@nixpkgs.nixlore.dev>
+In-Reply-To: <336874@nixpkgs.nixlore.dev>
+References: <336874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336874/commits/d17985f4e8acae94eb78435b43a877db65fa0247
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/336844
-
-Pinging @mredaelli
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/so/package.nix        | 31 +++++++++++++++++++++++++++
+ pkgs/development/tools/so/default.nix | 28 ------------------------
+ pkgs/top-level/all-packages.nix       |  4 ----
+ 3 files changed, 31 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/so/so/package.nix
+ delete mode 100644 pkgs/development/tools/so/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336874
-base-commit: c44dada67c37b2cf299abaed23a01d912de60991
+diff --git a/pkgs/by-name/so/so/package.nix b/pkgs/by-name/so/so/package.nix
+new file mode 100644
+index 000000000000..1cdc4dc6efa9
+--- /dev/null
++++ b/pkgs/by-name/so/so/package.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, libiconv, darwin }:
++
++let
++  inherit (darwin.apple_sdk.frameworks) Security;
++in
++rustPlatform.buildRustPackage rec {
++  pname = "so";
++  version = "0.4.9";
++
++  src = fetchFromGitHub {
++    owner = "samtay";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-4IZNOclQj3ZLE6WRddn99CrV8OoyfkRBXnA4oEyMxv8=";
++  };
++
++  cargoHash = "sha256-hHXA/n/HQeBaD4QZ2b6Okw66poBRwNTpQWF0qBhLp/o=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
++    libiconv Security
++  ];
++
++  meta = with lib; {
++    description = "TUI interface to the StackExchange network";
++    mainProgram = "so";
++    homepage = "https://github.com/samtay/so";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mredaelli ];
++  };
++}
+diff --git a/pkgs/development/tools/so/default.nix b/pkgs/development/tools/so/default.nix
+deleted file mode 100644
+index 30563875a22c..000000000000
+--- a/pkgs/development/tools/so/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, libiconv, Security }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "so";
+-  version = "0.4.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "samtay";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-4IZNOclQj3ZLE6WRddn99CrV8OoyfkRBXnA4oEyMxv8=";
+-  };
+-
+-  cargoHash = "sha256-hHXA/n/HQeBaD4QZ2b6Okw66poBRwNTpQWF0qBhLp/o=";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
+-    libiconv Security
+-  ];
+-
+-  meta = with lib; {
+-    description = "TUI interface to the StackExchange network";
+-    mainProgram = "so";
+-    homepage = "https://github.com/samtay/so";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mredaelli ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 851354af31df..0d1461909ef6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12678,10 +12678,6 @@ with pkgs;
+ 
+   snort = callPackage ../applications/networking/ids/snort { };
+ 
+-  so = callPackage ../development/tools/so {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   soapui = callPackage ../applications/networking/soapui {
+     jdk = if stdenv.isDarwin
+       then (jdk11.override { enableJavaFX = true; })

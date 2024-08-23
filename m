@@ -1,12 +1,12 @@
 From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tauon: fix build, cleanup package
-Date: Fri, 23 Aug 2024 17:08:05 +0000
-Message-ID: <336391.rc1729276112@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 17:38:31 +0000
+Message-ID: <336391.rc1729313229@nixpkgs.nixlore.dev>
 In-Reply-To: <336391.rc1725696706@nixpkgs.nixlore.dev>
 References: <336391@nixpkgs.nixlore.dev> <336391.rc1725696706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#discussion_r1729276112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#discussion_r1729313229
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    ./compile-phazor.sh
 > +    bash ./compile-phazor.sh
 
-~~Sorry I was talking about the replacement of gcc in that comment, since that's the actual issue.~~
+Nevermind, I see the actual issue! The correct path the shebang to be set to is `/nix/store/4bj2kxdm1462fzcc2i2s4dn33g2angcc-bash-5.2p32/bin/bash` as mentioned in the debug log, but it's actually set to `/nix/store/4bj2kxdm1462fzcc2i2s4dn33g2ancc-bash-5.2p32/bin/bash`, which is missing a `g`!
 
-nevermind, i'm not sure what im talking about, obviously targetPrefix is empty..
-
-I don't understand though, what's wrong with the patched shebang? Isn't that path exactly the same as the `bash` that's in PATH?
+That's because it's getting matched by our replacement of `gcc` with `cc`!! so it's just a weird coincidence that the bash path has the string `gcc` as a part of it....

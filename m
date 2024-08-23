@@ -1,24 +1,19 @@
-From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
-Date: Fri, 23 Aug 2024 20:06:55 +0000
-Message-ID: <323231.c2307740118@nixpkgs.nixlore.dev>
-In-Reply-To: <323231@nixpkgs.nixlore.dev>
-References: <323231@nixpkgs.nixlore.dev>
+Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
+Date: Fri, 23 Aug 2024 22:55:02 +0000
+Message-ID: <323355.c2307902506@nixpkgs.nixlore.dev>
+In-Reply-To: <323355@nixpkgs.nixlore.dev>
+References: <323355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#issuecomment-2307740118
-X-GitHub-Login: DrakeTDL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2307902506
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@bjornfor Rebased and updated the pr with your diff (using latest commit)
 
-  2 packages blacklisted:
+Without `wrapGAppsHook`, I get `No GSettings schemas are installed on the system` at startup.
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- stash
+![image](https://github.com/user-attachments/assets/1af092b3-43e8-4e4d-b464-de0ef217eca9)

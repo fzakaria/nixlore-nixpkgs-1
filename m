@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tauon: fix build, cleanup package
-Date: Fri, 23 Aug 2024 17:06:12 +0000
-Message-ID: <336391.rc1729274111@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 17:08:05 +0000
+Message-ID: <336391.rc1729276112@nixpkgs.nixlore.dev>
 In-Reply-To: <336391.rc1725696706@nixpkgs.nixlore.dev>
 References: <336391@nixpkgs.nixlore.dev> <336391.rc1725696706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#discussion_r1729274111
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#discussion_r1729276112
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    ./compile-phazor.sh
 > +    bash ./compile-phazor.sh
 
-`patchShebangs` is needed since this particular script hardcodes `#!/bin/bash` which never exists on NixOS. If it was using one of the POSIX-compliant shebangs (`#!/bin/sh` or `#!/usr/bin/env bash`) then it would not be needed.
+~~Sorry I was talking about the replacement of gcc in that comment, since that's the actual issue.~~
+
+nevermind, i'm not sure what im talking about, obviously targetPrefix is empty..
+
+I don't understand though, what's wrong with the patched shebang? Isn't that path exactly the same as the `bash` that's in PATH?

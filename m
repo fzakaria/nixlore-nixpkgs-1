@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.gemfileparser2: 0.9.3 -> 0.9.4
-Date: Fri, 23 Aug 2024 23:05:26 +0000
-Message-ID: <336349.c2307908870@nixpkgs.nixlore.dev>
-In-Reply-To: <336349@nixpkgs.nixlore.dev>
-References: <336349@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Music Assistant Companion App
+Date: Fri, 23 Aug 2024 23:07:42 +0000
+Message-ID: <336511.c2307910351@nixpkgs.nixlore.dev>
+In-Reply-To: <336511@nixpkgs.nixlore.dev>
+References: <336511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336349#issuecomment-2307908870
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336511#issuecomment-2307910351
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.homepage` should be updated.
+cc @mweinelt

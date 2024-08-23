@@ -1,46 +1,22 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.215.0 -> 1.216.0
-Date: Fri, 23 Aug 2024 19:11:43 +0000
-Message-ID: <336840.patch.b16887e0d1ee@nixpkgs.nixlore.dev>
-In-Reply-To: <336840@nixpkgs.nixlore.dev>
-References: <336840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
+Date: Fri, 23 Aug 2024 19:14:20 +0000
+Message-ID: <336824.rc1729415416@nixpkgs.nixlore.dev>
+In-Reply-To: <336824.rc1729383572@nixpkgs.nixlore.dev>
+References: <336824@nixpkgs.nixlore.dev> <336824.rc1729383572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336840/commits/b16887e0d1ee6f8dcfa1efbcd510444b53accd75
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#discussion_r1729415416
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6de81bad4a71063126c7f434578880f52e7db6fb)
----
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -45,6 +45,7 @@ let
+>        # If unset, all executables in the projects root will get installed. This may cause bloat!
+>        executables ? null,
+>        # Packs a project as a `nupkg`, and installs it to `$out/share`. If set to `true`, the derivation can be used as a dependency for another dotnet project by adding it to `projectReferences`.
+> +      dontPublish ? false,
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index aada6a3e1fb1..36e4337a7abb 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.215.0";
-+  version = "1.216.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-a6r1GQ5p1JHk/4Aprg6ZhxBgJzRSsDvDDFru64o3uBU=";
-+    hash = "sha256-HgeiZo/wXLKYwTQv/gcKHNz3p9jfp/8OYSrum3TPI2Q=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-VKhTDl1M8aQKqdpGSEhhfKJhSsnD256/XCCkIPeUMPc=";
-+  cargoHash = "sha256-KS/mg3OZHCyb6IKmbED18xPCblYk0euzdqz7fJl0plI=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
+This was meant to be along the lines of `dontUnpack/Build/Install`.

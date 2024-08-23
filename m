@@ -1,20 +1,223 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTest.nix-upgrade: init
-Date: Fri, 23 Aug 2024 07:40:04 +0000
-Message-ID: <335672.c2306486541@nixpkgs.nixlore.dev>
-In-Reply-To: <335672@nixpkgs.nixlore.dev>
-References: <335672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages_12_4: init at 12.4.0
+Date: Fri, 23 Aug 2024 08:30:24 +0000
+Message-ID: <335749.c2306578845@nixpkgs.nixlore.dev>
+In-Reply-To: <335749@nixpkgs.nixlore.dev>
+References: <335749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335672#issuecomment-2306486541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335749#issuecomment-2306578845
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The NixOS upgrade does not use nixos-rebuild switch due to the cost+annoyance of the instantiation needing
-> > system.includeBuildDependencies.
-> 
-> You could technically list statically the dependencies required like installer tests does it, if you really wanted to test it this way.
+Result of `nixpkgs-review pr 335749` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I did this in the past in other projects but it is a bit brittle because it can change over time depending on what you rebuild. It's ok if the installer tests do this, but here we don't need to test this part as well as we are mainly interested in nix database state.
+  12 packages marked as broken and skipped:
+
+- colmapWithCuda
+- cudaPackages.nccl-tests
+- cudaPackages.nvidia_driver
+- cudaPackages.nvidia_driver.bin
+- cudaPackages.nvidia_driver.lib
+- dcgm
+- prometheus-dcgm-exporter
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python312Packages.openllm
+- python312Packages.openllm.dist
+- truecrack-cuda
+
+  34 packages failed to build:
+
+- cudaPackages.cutensor_1_3
+- cudaPackages.cutensor_1_3.dev
+- cudaPackages.cutensor_1_3.lib
+- cudaPackages.cutensor_1_3.static
+- cudaPackages.cutensor_1_4
+- cudaPackages.cutensor_1_4.dev
+- cudaPackages.cutensor_1_4.lib
+- cudaPackages.cutensor_1_4.static
+- cudaPackages.cutensor_1_5
+- cudaPackages.cutensor_1_5.dev
+- cudaPackages.cutensor_1_5.lib
+- cudaPackages.cutensor_1_5.static
+- cudaPackages.libcudla
+- cudaPackages.nsight_systems
+- cudaPackages.nsight_systems.bin
+- opensplatWithCuda
+- python311Packages.bitsandbytes
+- python311Packages.bitsandbytes.dist
+- python311Packages.tiny-cuda-nn
+- python311Packages.torchWithCuda
+- python311Packages.torchWithCuda.cxxdev
+- python311Packages.torchWithCuda.dev
+- python311Packages.torchWithCuda.dist
+- python311Packages.torchWithCuda.lib
+- python312Packages.bitsandbytes
+- python312Packages.bitsandbytes.dist
+- python312Packages.tiny-cuda-nn
+- python312Packages.torchWithCuda
+- python312Packages.torchWithCuda.cxxdev
+- python312Packages.torchWithCuda.dev
+- python312Packages.torchWithCuda.dist
+- python312Packages.torchWithCuda.lib
+- tiny-cuda-nn
+- xgboostWithCuda
+
+  153 packages built:
+
+- cudaPackages.backendStdenv
+- cudaPackages.cuda_cccl
+- cudaPackages.cuda_cccl.dev
+- cudaPackages.cuda_cudart
+- cudaPackages.cuda_cudart.dev
+- cudaPackages.cuda_cudart.lib
+- cudaPackages.cuda_cudart.static
+- cudaPackages.cuda_cudart.stubs
+- cudaPackages.cuda_cuobjdump
+- cudaPackages.cuda_cuobjdump.bin
+- cudaPackages.cuda_cupti
+- cudaPackages.cuda_cupti.dev
+- cudaPackages.cuda_cupti.lib
+- cudaPackages.cuda_cupti.sample
+- cudaPackages.cuda_cuxxfilt
+- cudaPackages.cuda_cuxxfilt.bin
+- cudaPackages.cuda_cuxxfilt.dev
+- cudaPackages.cuda_cuxxfilt.static
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb
+- cudaPackages.cuda_gdb.bin
+- cudaPackages.cuda_nvcc
+- cudaPackages.cuda_nvcc.static
+- cudaPackages.cuda_nvdisasm
+- cudaPackages.cuda_nvdisasm.bin
+- cudaPackages.cuda_nvml_dev
+- cudaPackages.cuda_nvml_dev.dev
+- cudaPackages.cuda_nvml_dev.lib
+- cudaPackages.cuda_nvml_dev.static
+- cudaPackages.cuda_nvprune
+- cudaPackages.cuda_nvprune.bin
+- cudaPackages.cuda_nvrtc
+- cudaPackages.cuda_nvrtc.dev
+- cudaPackages.cuda_nvrtc.lib
+- cudaPackages.cuda_nvrtc.static
+- cudaPackages.cuda_nvtx
+- cudaPackages.cuda_nvtx.dev
+- cudaPackages.cuda_nvtx.lib
+- cudaPackages.cuda_profiler_api
+- cudaPackages.cuda_profiler_api.dev
+- cudaPackages.cuda_sanitizer_api
+- cudaPackages.cuda_sanitizer_api.bin
+- cudaPackages.cutensor (cudaPackages.cutensor_2_0)
+- cudaPackages.cutensor.dev (cudaPackages.cutensor_2_0.dev)
+- cudaPackages.cutensor.lib (cudaPackages.cutensor_2_0.lib)
+- cudaPackages.cutensor.static (cudaPackages.cutensor_2_0.static)
+- cudaPackages.cutensor_1_6
+- cudaPackages.cutensor_1_6.dev
+- cudaPackages.cutensor_1_6.lib
+- cudaPackages.cutensor_1_6.static
+- cudaPackages.cutensor_1_7
+- cudaPackages.cutensor_1_7.dev
+- cudaPackages.cutensor_1_7.lib
+- cudaPackages.cutensor_1_7.static
+- cudaPackages.fabricmanager
+- cudaPackages.fabricmanager.bin
+- cudaPackages.fabricmanager.dev
+- cudaPackages.fabricmanager.lib
+- cudaPackages.imex
+- cudaPackages.libcublas
+- cudaPackages.libcublas.dev
+- cudaPackages.libcublas.lib
+- cudaPackages.libcublas.static
+- cudaPackages.libcufft
+- cudaPackages.libcufft.dev
+- cudaPackages.libcufft.lib
+- cudaPackages.libcufft.static
+- cudaPackages.libcufile
+- cudaPackages.libcufile.dev
+- cudaPackages.libcufile.lib
+- cudaPackages.libcufile.static
+- cudaPackages.libcurand
+- cudaPackages.libcurand.dev
+- cudaPackages.libcurand.lib
+- cudaPackages.libcurand.static
+- cudaPackages.libcusolver
+- cudaPackages.libcusolver.dev
+- cudaPackages.libcusolver.lib
+- cudaPackages.libcusolver.static
+- cudaPackages.libcusparse
+- cudaPackages.libcusparse.dev
+- cudaPackages.libcusparse.lib
+- cudaPackages.libcusparse.static
+- cudaPackages.libnpp
+- cudaPackages.libnpp.dev
+- cudaPackages.libnpp.lib
+- cudaPackages.libnpp.static
+- cudaPackages.libnvfatbin
+- cudaPackages.libnvfatbin.dev
+- cudaPackages.libnvfatbin.lib
+- cudaPackages.libnvfatbin.static
+- cudaPackages.libnvidia_nscq
+- cudaPackages.libnvidia_nscq.lib
+- cudaPackages.libnvjitlink
+- cudaPackages.libnvjitlink.dev
+- cudaPackages.libnvjitlink.lib
+- cudaPackages.libnvjitlink.static
+- cudaPackages.libnvjpeg
+- cudaPackages.libnvjpeg.dev
+- cudaPackages.libnvjpeg.lib
+- cudaPackages.libnvjpeg.static
+- cudaPackages.nccl
+- cudaPackages.nccl.dev
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_compute.bin
+- cudaPackages.nvidia_fs
+- cudaPackages.saxpy (tests.cuda.cudaPackages.saxpy ,tests.cuda.cudaPackages_12.saxpy)
+- faissWithCuda
+- faissWithCuda.demos
+- faissWithCuda.dist
+- gpu-burn
+- gromacsCudaMpi
+- gromacsCudaMpi.dev
+- gromacsCudaMpi.man
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- magma-cuda
+- magma-cuda-static
+- magma-cuda-static.test
+- magma-cuda.test
+- nvtopPackages.full
+- nvtopPackages.nvidia
+- ollama-cuda
+- python311Packages.encodec
+- python311Packages.encodec.dist
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.torchaudio-bin
+- python311Packages.torchaudio-bin.dist
+- python311Packages.torchvision-bin
+- python311Packages.torchvision-bin.dist
+- python311Packages.triton-cuda
+- python311Packages.triton-cuda.dist
+- python312Packages.encodec
+- python312Packages.encodec.dist
+- python312Packages.numbaWithCuda
+- python312Packages.numbaWithCuda.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python312Packages.triton-cuda
+- python312Packages.triton-cuda.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist

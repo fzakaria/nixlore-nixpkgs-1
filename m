@@ -1,62 +1,76 @@
-From: "phaer" <hello@phaer.org>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etebase-server: drop python override, pydantic_1..
-Date: Fri, 23 Aug 2024 08:13:33 +0000
-Message-ID: <336721.patch.f3e32cf5fcb3@nixpkgs.nixlore.dev>
-In-Reply-To: <336721@nixpkgs.nixlore.dev>
-References: <336721@nixpkgs.nixlore.dev>
+Subject: python311Packages.pyopencl seems broken
+Date: Fri, 23 Aug 2024 08:13:56 +0000
+Message-ID: <336722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336721/commits/f3e32cf5fcb30723b3f4e9b2c0aadaff6d27cdaa
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336722
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...upstream has updated its requirements in the latest
-release and it now only works with current pydantic.
----
- pkgs/servers/etebase/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-index dc13d441b850..e9503ecfe167 100644
---- a/pkgs/servers/etebase/default.nix
-+++ b/pkgs/servers/etebase/default.nix
-@@ -7,15 +7,7 @@
- , nixosTests
- }:
- 
--let
--  python = python3.override {
--    self = python;
--    packageOverrides = self: super: {
--      pydantic = super.pydantic_1;
--    };
--  };
--in
--python.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "etebase-server";
-   version = "0.14.2";
- 
-@@ -30,7 +22,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   doCheck = false;
- 
--  propagatedBuildInputs = with python.pkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     aiofiles
-     django_4
-     fastapi
-@@ -56,9 +48,9 @@ python.pkgs.buildPythonApplication rec {
-   '';
- 
-   passthru.updateScript = nix-update-script {};
--  passthru.python = python;
-+  passthru.python = python3;
-   # PYTHONPATH of all dependencies used by the package
--  passthru.pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
-+  passthru.pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-   passthru.tests = {
-     nixosTest = nixosTests.etebase-server;
-   };
+The pyopencl library module that is installed is nonfunctional. While `import pyopencl` works, importing submodules like `import pyopencl.array` doesn't, and the `pyopencl` package that gets imported doesn't seem to have any pertinent fields. The directory tree in the store also looks very suspiciously empty:
+```
+$ tree /nix/store/spr4lbijfq9hllzz4qggw2z0v43y4bi2-python3.11-pyopencl-2024.2.6
+/nix/store/spr4lbijfq9hllzz4qggw2z0v43y4bi2-python3.11-pyopencl-2024.2.6
+├── lib
+│   └── python3.11
+│       └── site-packages
+│           ├── pyopencl
+│           │   └── _cl.cpython-311-x86_64-linux-gnu.so
+│           └── pyopencl-2024.2.6.dist-info
+│               ├── licenses
+│               │   └── LICENSE
+│               ├── METADATA
+│               ├── RECORD
+│               └── WHEEL
+└── nix-support
+    └── propagated-build-inputs
+```
+I don't know exactly what it's supposed to contain, but the older versions of this derivation in my store are full of `.pyc` files.
+
+### Steps To Reproduce
+```
+$ nix-shell -p python311Packages.pyopencl
+$ python
+Python 3.11.9 (main, Apr  2 2024, 08:25:04) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pyopencl.array
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'pyopencl.array'
+>>>
+```
+### Expected behavior
+
+`import pyopencl.array` should work.
+
+### Notify maintainers
+
+@mweinelt (a bit arbitrary as the last one to touch the derivation).
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.3, NixOS, 24.11 (Vicuna), 24.11pre666839.c3aa7b8938b1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos"`
+ - channels(athas): `"nixos-21.11pre302501.b59c06dc92f, nixos-19.09-19.09.2522.75f4ba05c63"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336722

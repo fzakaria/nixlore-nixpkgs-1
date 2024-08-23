@@ -1,15 +1,15 @@
-From: "srikantmarakani" <srikantmarakani@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tanglet
-Date: Fri, 23 Aug 2024 07:59:56 +0000
-Message-ID: <336498.c2306517635@nixpkgs.nixlore.dev>
-In-Reply-To: <336498@nixpkgs.nixlore.dev>
-References: <336498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: use nvidia explicit sync vendored patches
+Date: Fri, 23 Aug 2024 08:29:51 +0000
+Message-ID: <336304.merged.1724401791@nixpkgs.nixlore.dev>
+In-Reply-To: <336304@nixpkgs.nixlore.dev>
+References: <336304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336498#issuecomment-2306517635
-X-GitHub-Login: srikantmarakani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336304
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fast response and work to package the game!
+Merged into master as dd5e392f8a92a6c8fefa4b4032c50f5b45ee5fe0.

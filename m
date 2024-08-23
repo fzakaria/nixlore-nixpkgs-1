@@ -1,48 +1,110 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "Roland Coeurjoly" <rolandcoeurjoly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sby: refactor
-Date: Fri, 23 Aug 2024 10:54:17 +0000
-Message-ID: <336745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sby: Fix description. Remove duplicated inputs. --replace-fail instead of --replace. Be specific about which files patchShebangs is applied to. Run hooks in installPhase. Use btor2tools as input now that is updated
+Date: Fri, 23 Aug 2024 10:54:18 +0000
+Message-ID: <336745.patch.ca007776dd61@nixpkgs.nixlore.dev>
+In-Reply-To: <336745@nixpkgs.nixlore.dev>
+References: <336745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336745/commits/ca007776dd61f50caa8ec421d8a9bd88f60fc2fb
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix description. Remove duplicated inputs. --replace-fail instead of --replace. Be specific about which files patchShebangs is applied to. Run hooks in installPhase. Use btor2tools as input now that is updated
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sb/sby/package.nix | 41 ++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336745
-base-commit: 87f0efcadc6089cbfd82992dd78d42f3ec2750fb
+diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+index a7cad6dac143..a3cfb4be0ac3 100644
+--- a/pkgs/by-name/sb/sby/package.nix
++++ b/pkgs/by-name/sb/sby/package.nix
+@@ -9,6 +9,7 @@
+   boolector,
+   z3,
+   aiger,
++  btor2tools,
+   python3Packages,
+   nix-update-script,
+ }:
+@@ -36,49 +37,53 @@ stdenv.mkDerivation rec {
+     yices
+     z3
+     aiger
++    btor2tools
+   ];
+ 
+-  patchPhase = ''
+-    patchShebangs .
++  postPatch = ''
++    patchShebangs docs/source/conf.py \
++      docs/source/conf.diff \
++      tests/autotune/*.sh \
++      tests/keepgoing/*.sh \
++      tests/junit/*.sh
+ 
+     # Fix up Yosys imports
+     substituteInPlace sbysrc/sby.py \
+-      --replace "##yosys-sys-path##" \
++      --replace-fail "##yosys-sys-path##" \
+                 "sys.path += [p + \"/share/yosys/python3/\" for p in [\"$out\", \"${yosys}\"]]"
+ 
+     # Fix various executable references
+     substituteInPlace sbysrc/sby_core.py \
+-      --replace '"/usr/bin/env", "bash"' '"${bash}/bin/bash"' \
+-      --replace ', "btormc"'             ', "${boolector}/bin/btormc"' \
+-      --replace ', "aigbmc"'             ', "${aiger}/bin/aigbmc"'
++      --replace-fail '"/usr/bin/env", "bash"' '"${bash}/bin/bash"' \
++      --replace-fail ', "btormc"'             ', "${boolector}/bin/btormc"' \
++      --replace-fail ', "aigbmc"'             ', "${aiger}/bin/aigbmc"'
+ 
+     substituteInPlace sbysrc/sby_core.py \
+-      --replace '##yosys-program-prefix##' '"${yosys}/bin/"'
++      --replace-fail '##yosys-program-prefix##' '"${yosys}/bin/"'
+ 
+     substituteInPlace sbysrc/sby.py \
+-      --replace '/usr/bin/env python3' '${pythonEnv}/bin/python'
++      --replace-fail '/usr/bin/env python3' '${pythonEnv}/bin/python'
++    substituteInPlace sbysrc/sby_autotune.py \
++      --replace-fail '["btorsim", "--vcd"]' '["${btor2tools}/bin/btorsim", "--vcd"]'
++    substituteInPlace tests/make/required_tools.py \
++      --replace-fail '["btorsim", "--vcd"]' '["${btor2tools}/bin/btorsim", "--vcd"]'
+   '';
+ 
+-  buildPhase = "true";
++  dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin $out/share/yosys/python3
+ 
+     cp sbysrc/sby_*.py $out/share/yosys/python3/
+     cp sbysrc/sby.py $out/bin/sby
+ 
+     chmod +x $out/bin/sby
++    runHook postInstall
+   '';
+ 
+   doCheck = true;
+-  nativeCheckInputs = [
+-    pythonEnv
+-    yosys
+-    boolector
+-    yices
+-    z3
+-    aiger
+-  ];
++
+   checkPhase = ''
+     runHook preCheck
+     make test
+@@ -93,7 +98,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = {
+-    description = "SymbiYosys (sby) -- Front-end for Yosys-based formal verification flows";
++    description = "SymbiYosys, a front-end for Yosys-based formal verification flows";
+     homepage = "https://symbiyosys.readthedocs.io/";
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [

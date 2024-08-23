@@ -1,30 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jaxlib: fetchAttrs reproducibility
-Date: Thu, 22 Aug 2024 16:38:40 +0000
-Message-ID: <323681.c2305195169@nixpkgs.nixlore.dev>
-In-Reply-To: <323681@nixpkgs.nixlore.dev>
-References: <323681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
+Date: Fri, 23 Aug 2024 20:59:31 +0000
+Message-ID: <324018.c2307803091@nixpkgs.nixlore.dev>
+In-Reply-To: <324018@nixpkgs.nixlore.dev>
+References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323681#issuecomment-2305195169
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#issuecomment-2307803091
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok yes it is the hash, and I'd assume it is the same unpinned URL issue. I can backport the change in a few days unless someone else does it first
-```
-ss@ubuntu:~$ nix build github:NixOS/nixpkgs/staging-next-24.05#python3Packages.jaxlib-build -j0
-error: build of '/nix/store/azrkbn4fp2lr67lm7mg34dc917b3hjwj-bazel-build-jaxlib-0.4.28-deps.tar.gz.drv' on 'ssh://someone@aarch64.nixos.community' failed: hash mismatch in fixed-output derivation '/nix/store/azrkbn4fp2lr67lm7mg34dc917b3hjwj-bazel-build-jaxlib-0.4.28-deps.tar.gz.drv':
-         specified: sha256-P5JEmJljN1DeRA0dNkzyosKzRnJH+5SD2aWdV5JsoiY=
-            got:    sha256-8HEKP0ttuaY+Et45+AzIbHCXj97OeMzq5m5sJPF3h2Y=
-```
-Side note, I could build `jaxlib-build.src` directly somehow:
-```
-ss@ubuntu:~$ nix build github:NixOS/nixpkgs/staging-next-24.05#python3Packages.jaxlib-build.src -j0
-error:
-       … while evaluating the flake output attribute 'legacyPackages.aarch64-linux.python3Packages.jaxlib-build.src'
+@SuperSandro2000 : thanks for the review ! It makes more sense now.
 
-       error: string '/nix/store/kv5apk05w01g67r4cfxd2vs2k3dvrgxp-bazel-build-jaxlib-0.4.28/jaxlib-0.4.28-cp311-cp311-manylinux2014_aarch64.whl' has context with the output 'out' from derivation '/nix/store/rksyil5dgyi5s83mgiwv40ynnialjg90-bazel-build-jaxlib-0.4.28.drv', but the string is not the right placeholder for this derivation output. It should be '/nix/store/kv5apk05w01g67r4cfxd2vs2k3dvrgxp-bazel-build-jaxlib-0.4.28'
-ss@ubuntu:~$ nix build github:NixOS/nixpkgs/staging-next-24.05#python3Packages.jaxlib-build -j0
-```
+it is now required to set an environment variable for gepetto-viewer to find its gepetto-viewer-corba plugin, but I guess this is fine. I've updated the flake in OP with this.
+
+But I got a very very strange error: on aarch64-darwin, the Qt hook did not want to work until I found https://github.com/NixOS/nixpkgs/pull/138334 and added `export LC_ALL=C`. And I don't think it was the case 2 weeks ago :/

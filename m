@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.scikit-hep-testdata: 0.4.46 -> 0.4.47
-Date: Fri, 23 Aug 2024 19:45:55 +0000
-Message-ID: <336850.patch.9666a67a56db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.scikit-hep-testdata: refactor
+Date: Fri, 23 Aug 2024 19:45:56 +0000
+Message-ID: <336850.patch.327fa4cf3840@nixpkgs.nixlore.dev>
 In-Reply-To: <336850@nixpkgs.nixlore.dev>
 References: <336850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336850/commits/9666a67a56db3fc94872bb8967feb210e2bec48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336850/commits/327fa4cf3840760b618224d204df304cb90f7ce9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/scikit-hep-testdata/default.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index 12d798ab0238..bef27da3daec 100644
+index bef27da3daec..9b71e49368e1 100644
 --- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
 +++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -12,7 +12,7 @@
- 
+@@ -13,20 +13,20 @@
  buildPythonPackage rec {
    pname = "scikit-hep-testdata";
--  version = "0.4.46";
-+  version = "0.4.47";
-   format = "pyproject";
+   version = "0.4.47";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "scikit-hep";
-     repo = pname;
+-    repo = pname;
++    repo = "scikit-hep-testdata";
      rev = "refs/tags/v${version}";
--    hash = "sha256-lihStYseIthw74kMSDHYpYaLCJGIKlx4gb0VqQu8tc4=";
-+    hash = "sha256-YCzqAe+TVNbPrHPxD/OjxkjmYCb5pZO0+l68xUJp72w=";
+     hash = "sha256-YCzqAe+TVNbPrHPxD/OjxkjmYCb5pZO0+l68xUJp72w=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pyyaml
+     requests
+   ] ++ lib.optionals (!pythonAtLeast "3.9") [ importlib-resources ];

@@ -1,54 +1,240 @@
 From: "zimward" <96021122+zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pid-fan-controller: init at 0.1.1
-Date: Fri, 23 Aug 2024 19:41:29 +0000
-Message-ID: <336849.patch.eb333540bcd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pid-fan-controller: init
+Date: Fri, 23 Aug 2024 19:41:30 +0000
+Message-ID: <336849.patch.16ca4e3f447f@nixpkgs.nixlore.dev>
 In-Reply-To: <336849@nixpkgs.nixlore.dev>
 References: <336849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336849/commits/eb333540bcd7a079de378036f06ccc37132bfe32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336849/commits/16ca4e3f447f53259593047297cdbb39a24bb38b
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/pi/pid-fan-controller/package.nix | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/pi/pid-fan-controller/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/hardware/pid-fan-controller.nix  | 188 ++++++++++++++++++
+ .../by-name/pi/pid-fan-controller/package.nix |   2 +-
+ 3 files changed, 190 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/hardware/pid-fan-controller.nix
 
-diff --git a/pkgs/by-name/pi/pid-fan-controller/package.nix b/pkgs/by-name/pi/pid-fan-controller/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bf9b3db4b967..851ed02519a8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -601,6 +601,7 @@
+   ./services/hardware/nvidia-optimus.nix
+   ./services/hardware/openrgb.nix
+   ./services/hardware/pcscd.nix
++  ./services/hardware/pid-fan-controller.nix
+   ./services/hardware/pommed.nix
+   ./services/hardware/power-profiles-daemon.nix
+   ./services/hardware/rasdaemon.nix
+diff --git a/nixos/modules/services/hardware/pid-fan-controller.nix b/nixos/modules/services/hardware/pid-fan-controller.nix
 new file mode 100644
-index 000000000000..055cebe64921
+index 000000000000..a90e515868d4
 --- /dev/null
-+++ b/pkgs/by-name/pi/pid-fan-controller/package.nix
-@@ -0,0 +1,29 @@
++++ b/nixos/modules/services/hardware/pid-fan-controller.nix
+@@ -0,0 +1,188 @@
 +{
-+  rustPlatform,
-+  fetchFromGitHub,
 +  lib,
++  config,
++  pkgs,
++  ...
 +}:
 +let
-+  version = "0.1.1";
++  cfg = config.services.pid-fan-controller;
++  heatSource = {
++    options = {
++      name = lib.mkOption {
++        type = lib.types.uniq lib.types.nonEmptyStr;
++        description = "Name of the heat source.";
++      };
++      wildcardPath = lib.mkOption {
++        type = lib.types.nonEmptyStr;
++        description = ''
++          Path of the heat source's `hwmon` `temp_input` file.
++          This path can contain multiple wildcards, but has to resolve to
++          exactly one result.
++        '';
++      };
++      pidParams = {
++        setPoint = lib.mkOption {
++          type = lib.types.ints.unsigned;
++          description = "Set point of the controller in °C.";
++        };
++        P = lib.mkOption {
++          description = "K_p of PID controller.";
++          type = lib.types.float;
++        };
++        I = lib.mkOption {
++          description = "K_i of PID controller.";
++          type = lib.types.float;
++        };
++        D = lib.mkOption {
++          description = "K_d of PID controller.";
++          type = lib.types.float;
++        };
++      };
++    };
++  };
++
++  fan = {
++    options = {
++      wildcardPath = lib.mkOption {
++        type = lib.types.str;
++        description = ''
++          Wildcard path of the `hwmon` `pwm` file.
++          If the fans are not to be found in `/sys/class/hwmon/hwmon*` the corresponding
++          kernel module (like `nct6775`) needs to be added to `boot.kernelModules`.
++          See the [`hwmon` Documentation](https://www.kernel.org/doc/html/latest/hwmon/index.html).
++        '';
++      };
++      minPwm = lib.mkOption {
++        default = 0;
++        type = lib.types.ints.u8;
++        description = "Minimum PWM value.";
++      };
++      maxPwm = lib.mkOption {
++        default = 255;
++        type = lib.types.ints.u8;
++        description = "Maximum PWM value.";
++      };
++      cutoff = lib.mkOption {
++        default = false;
++        type = lib.types.bool;
++        description = "Whether to stop the fan when `minPwm` is reached.";
++      };
++      heatPressureSrcs = lib.mkOption {
++        type = lib.types.nonEmptyListOf lib.types.str;
++        description = "Heat pressure sources affected by the fan.";
++      };
++    };
++  };
 +in
-+rustPlatform.buildRustPackage {
-+  pname = "pid-fan-controller";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "zimward";
-+    repo = "pid-fan-controller";
-+    rev = version;
-+    hash = "sha256-ALR9Qa0AhcGyc3+7x5CEG/72+bJzhaEoIvQNL+QjldY=";
++{
++  options.services.pid-fan-controller = {
++    enable = lib.mkEnableOption "the PID fan controller, which controls the configured fans by running a closed-loop PID control loop";
++    package = lib.mkPackageOption pkgs "pid-fan-controller" { };
++    settings = {
++      interval = lib.mkOption {
++        default = 500;
++        type = lib.types.int;
++        description = "Interval between controller cycles in milliseconds.";
++      };
++      heatSources = lib.mkOption {
++        type = lib.types.listOf (lib.types.submodule heatSource);
++        description = "List of heat sources to be monitored.";
++        example = ''
++          [
++            {
++              name = "cpu";
++              wildcardPath = "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon*/temp1_input";
++              pidParams = {
++                setPoint = 60;
++                P = -5.0e-3;
++                I = -2.0e-3;
++                D = -6.0e-3;
++              };
++            }
++          ];
++        '';
++      };
++      fans = lib.mkOption {
++        type = lib.types.listOf (lib.types.submodule fan);
++        description = "List of fans to be controlled.";
++        example = ''
++          [
++            {
++              wildcardPath = "/sys/devices/platform/nct6775.2592/hwmon/hwmon*/pwm1";
++              minPwm = 60;
++              maxPwm = 255;
++              heatPressureSrcs = [
++                "cpu"
++                "gpu"
++              ];
++            }
++          ];
++        '';
++      };
++    };
 +  };
-+  cargoHash = "sha256-u1Y1k1I5gRzpDHhRJZCCtMTwAvtCaIy3uXQTvmtEx5w=";
++  config = lib.mkIf cfg.enable {
++    #map camel cased attrs into snake case for config
++    environment.etc."pid-fan-settings.json".text = builtins.toJSON {
++      interval = cfg.settings.interval;
++      heat_srcs = map (heatSrc: {
++        name = heatSrc.name;
++        wildcard_path = heatSrc.wildcardPath;
++        PID_params = {
++          set_point = heatSrc.pidParams.setPoint;
++          P = heatSrc.pidParams.P;
++          I = heatSrc.pidParams.I;
++          D = heatSrc.pidParams.D;
++        };
++      }) cfg.settings.heatSources;
++      fans = map (fan: {
++        wildcard_path = fan.wildcardPath;
++        min_pwm = fan.minPwm;
++        max_pwm = fan.maxPwm;
++        cutoff = fan.cutoff;
++        heat_pressure_srcs = fan.heatPressureSrcs;
++      }) cfg.settings.fans;
++    };
 +
-+  meta = {
-+    description = "Service to provide closed-loop PID fan control";
-+    homepage = "https://github.com/zimward/pid-fan-controller";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ zimward ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "pid-fan-controller";
++    systemd.services.pid-fan-controller = {
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = [ (lib.getExe cfg.package) ];
++        ExecStopPost = [ "${lib.getExe cfg.package} disable" ];
++        Restart = "always";
++        #This service needs to run as root to write to /sys.
++        #therefore it should operate with the least amount of privileges needed
++        ProtectHome = "yes";
++        #strict is not possible as it needs /sys
++        ProtectSystem = "full";
++        ProtectProc = "invisible";
++        PrivateNetwork = "yes";
++        NoNewPrivileges = "yes";
++        MemoryDenyWriteExecute = "yes";
++        RestrictNamespaces = "~user pid net uts mnt";
++        ProtectKernelModules = "yes";
++        RestrictRealtime = "yes";
++        SystemCallFilter = "@system-service";
++        CapabilityBoundingSet = "~CAP_KILL CAP_WAKE_ALARM CAP_IPC_LOC CAP_BPF CAP_LINUX_IMMUTABLE CAP_BLOCK_SUSPEND CAP_MKNOD";
++      };
++      # restart unit if config changed
++      restartTriggers = [ config.environment.etc."pid-fan-settings.json".source ];
++    };
++    #sleep hook to restart the service as it breaks otherwise
++    systemd.services.pid-fan-controller-sleep = {
++      before = [ "sleep.target" ];
++      wantedBy = [ "sleep.target" ];
++      unitConfig = {
++        StopWhenUnneeded = "yes";
++      };
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        ExecStart = [ "systemctl stop pid-fan-controller.service" ];
++        ExecStop = [ "systemctl restart pid-fan-controller.service" ];
++      };
++    };
 +  };
++  meta.maintainers = with lib.maintainers; [ zimward ];
 +}
+diff --git a/pkgs/by-name/pi/pid-fan-controller/package.nix b/pkgs/by-name/pi/pid-fan-controller/package.nix
+index 055cebe64921..12cfdc626b57 100644
+--- a/pkgs/by-name/pi/pid-fan-controller/package.nix
++++ b/pkgs/by-name/pi/pid-fan-controller/package.nix
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage {
+     rev = version;
+     hash = "sha256-ALR9Qa0AhcGyc3+7x5CEG/72+bJzhaEoIvQNL+QjldY=";
+   };
+-  cargoHash = "sha256-u1Y1k1I5gRzpDHhRJZCCtMTwAvtCaIy3uXQTvmtEx5w=";
++  cargoHash = "sha256-Y57VSheI94b43SwNCDdFvcNxzkA16KObBvzZ6ywYAyU=";
+ 
+   meta = {
+     description = "Service to provide closed-loop PID fan control";

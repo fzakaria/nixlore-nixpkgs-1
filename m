@@ -1,17 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Mon, 19 Aug 2024 21:45:09 +0000
-Message-ID: <302759.c2297511922@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.netrw-nvim: init at 2024-03-12
+Date: Fri, 23 Aug 2024 06:29:04 +0000
+Message-ID: <302900.c2306383172@nixpkgs.nixlore.dev>
+In-Reply-To: <302900@nixpkgs.nixlore.dev>
+References: <302900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2297511922
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302900#issuecomment-2306383172
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @phaer yes I am interested in merging this. I want to test it first, most likely next monday. Could you rebase to fix the conflict please ?
+Result of `nixpkgs-review pr 302900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for rebasing. I am sorry it takes so long. Playwright is something I help with on the side and before merging the PR, I would like to test it on our infrastructure, which needs a patch in staging-next. Once my patch reaches nixos-unstable, I  can check this with our playwright code and if all goes well I will merge. So this may take a few more days. Other nixpkgs contributors may merge it before me. I will rebase if need be so you dont spend more time on this.
+  1 package built:
+
+- vimPlugins.netrw-nvim

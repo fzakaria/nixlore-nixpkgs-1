@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumppad: 0.13.1 -> 0.13.2
-Date: Fri, 23 Aug 2024 19:23:14 +0000
-Message-ID: <336776.merged.1724440994@nixpkgs.nixlore.dev>
-In-Reply-To: <336776@nixpkgs.nixlore.dev>
-References: <336776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-asyncio: 0.23.8 -> 0.24.0
+Date: Fri, 23 Aug 2024 19:23:48 +0000
+Message-ID: <336640.c2307684002@nixpkgs.nixlore.dev>
+In-Reply-To: <336640@nixpkgs.nixlore.dev>
+References: <336640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336776
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336640#issuecomment-2307684002
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ba7360a589b15f6200241c367bc9791d664df5c.
+@ofborg build python3.pkgs.aioesphomeapi python3.pkgs.bleak

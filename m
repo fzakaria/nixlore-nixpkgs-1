@@ -1,17 +1,21 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alphafill: init at 2.1.0; libzeep, date, mrc: init
-Date: Thu, 22 Aug 2024 22:14:37 +0000
-Message-ID: <328849.rc1727984492@nixpkgs.nixlore.dev>
-In-Reply-To: <328849.rc1726717224@nixpkgs.nixlore.dev>
-References: <328849@nixpkgs.nixlore.dev> <328849.rc1726717224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csvtk: init at 0.30.0
+Date: Fri, 23 Aug 2024 01:28:22 +0000
+Message-ID: <328866.c2306008677@nixpkgs.nixlore.dev>
+In-Reply-To: <328866@nixpkgs.nixlore.dev>
+References: <328866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849#discussion_r1727984492
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328866#issuecomment-2306008677
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/date/package.nix b/pkgs/by-name/da/date/package.nix
+Result of `nixpkgs-review pr 328866` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Given how popular the library appears to be, I'd be fine keeping it as `date`. If you feel that it has to be changed, perhaps `libdate` might work better.
+  1 package built:
+
+- csvtk
+
+Runs on Darwin.

@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-version: 3.6.7 -> 3.6.8
-Date: Fri, 23 Aug 2024 13:31:44 +0000
-Message-ID: <336779.patch.e76eb726088f@nixpkgs.nixlore.dev>
-In-Reply-To: <336779@nixpkgs.nixlore.dev>
-References: <336779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.3.1 -> 0.3.2
+Date: Fri, 23 Aug 2024 13:33:11 +0000
+Message-ID: <336756.c2307106485@nixpkgs.nixlore.dev>
+In-Reply-To: <336756@nixpkgs.nixlore.dev>
+References: <336756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336779/commits/e76eb726088f65fd19cce0244b26e3d67c9a726c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336756#issuecomment-2307106485
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocaml-version/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 336756` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-version/default.nix b/pkgs/development/ocaml-modules/ocaml-version/default.nix
-index a60b02e4f3c3..c475cc7a97d0 100644
---- a/pkgs/development/ocaml-modules/ocaml-version/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-version/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "ocaml-version";
--  version = "3.6.7";
-+  version = "3.6.8";
- 
-   src = fetchurl {
-     url = "https://github.com/ocurrent/ocaml-version/releases/download/v${version}/ocaml-version-${version}.tbz";
--    hash = "sha256-1Q/9W2adM+2w2InEdqcd5IiNkACNWDNgONIQztKPgQw=";
-+    hash = "sha256-mCIeXsvpea/iFuJkvearu6wr804qFPCcH4WOaUKYC9k=";
-   };
- 
-   checkInputs = [ alcotest ];
+  2 packages failed to build:
+
+- hatch
+- hatch.dist
+
+  4 packages built:
+
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)
+
+**EDIT:**
+Looks like the tests are failing for hatch, maybe due to logging changes in this recent version? uv itself looks fine, not sure if I should approve this though ahah.
+```
+       > FAILED tests/cli/run/test_run.py::test_dependency_hash_checking - AssertionError: assert 'Checking dependencies\n' == 'Checking dep...ependen...
+       > FAILED tests/cli/env/test_create.py::test_sync_dependencies_uv - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+       > FAILED tests/cli/run/test_run.py::test_install_python_specific - RuntimeError: generator didn't stop after throw()
+       > FAILED tests/cli/run/test_run.py::test_install_python_max_compatible - RuntimeError: generator didn't stop after throw()
+       > FAILED tests/cli/env/test_create.py::test_sync_dependencies_pip - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+       > FAILED tests/cli/run/test_run.py::test_update_python_specific - RuntimeError: generator didn't stop after throw()
+       > FAILED tests/cli/env/test_create.py::test_features - AssertionError: assert 1 == 2
+       > FAILED tests/cli/env/test_create.py::test_sync_dynamic_dependencies - AssertionError: assert 3 == 4
+       > FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+       > FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies_from_tool_config - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep.
+```

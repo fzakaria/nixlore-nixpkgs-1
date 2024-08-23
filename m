@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcio: 1.6.1 -> 1.6.2
-Date: Fri, 23 Aug 2024 14:32:46 +0000
-Message-ID: <336738.merged.1724423566@nixpkgs.nixlore.dev>
-In-Reply-To: <336738@nixpkgs.nixlore.dev>
-References: <336738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: use electron_31
+Date: Fri, 23 Aug 2024 14:35:31 +0000
+Message-ID: <336655.c2307225260@nixpkgs.nixlore.dev>
+In-Reply-To: <336655@nixpkgs.nixlore.dev>
+References: <336655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336738
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336655#issuecomment-2307225260
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5e130e4370dbc83cc91cd0ff71a7200eb817bdd.
+Result of `nixpkgs-review pr 336655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- feishin

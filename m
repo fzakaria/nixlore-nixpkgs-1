@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add initrd support
-Date: Mon, 19 Aug 2024 09:54:42 +0000
-Message-ID: <307528.merged.1724061282@nixpkgs.nixlore.dev>
-In-Reply-To: <307528@nixpkgs.nixlore.dev>
-References: <307528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-dotenv: init at 2024-04-23
+Date: Fri, 23 Aug 2024 06:46:15 +0000
+Message-ID: <307352.c2306404454@nixpkgs.nixlore.dev>
+In-Reply-To: <307352@nixpkgs.nixlore.dev>
+References: <307352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307528
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307352#issuecomment-2306404454
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a810476adeb5d6507da9d00713ff326a50d81df.
+Hi @SergioRibera,
+
+This plugin relies on `nvim-cmp`. Would it be possible to add them as dependencies, similar to [here](https://github.com/NixOS/nixpkgs/blob/bd4f00ac7fa6b641777b5a7fb08911c456b4ed01/pkgs/applications/editors/vim/plugins/overrides.nix#L197-L199)?

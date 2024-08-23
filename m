@@ -1,28 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
-Date: Fri, 23 Aug 2024 09:19:23 +0000
-Message-ID: <336645.c2306667333@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 09:19:27 +0000
+Message-ID: <336645.r2256774313@nixpkgs.nixlore.dev>
 In-Reply-To: <336645@nixpkgs.nixlore.dev>
 References: <336645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2306667333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#pullrequestreview-2256774313
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336645` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
+LGTM, thanks @mrcjkb !
 
-- lua51Packages.luarocks-build-treesitter-parser-cpp
-- lua51Packages.tree-sitter-norg
-- luaPackages.luarocks-build-treesitter-parser-cpp (lua52Packages.luarocks-build-treesitter-parser-cpp)
-- luaPackages.tree-sitter-norg (lua52Packages.tree-sitter-norg)
-- lua53Packages.luarocks-build-treesitter-parser-cpp
-- lua53Packages.tree-sitter-norg
-- lua54Packages.luarocks-build-treesitter-parser-cpp
-- lua54Packages.tree-sitter-norg
-- luajitPackages.luarocks-build-treesitter-parser-cpp
-- luajitPackages.tree-sitter-norg
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

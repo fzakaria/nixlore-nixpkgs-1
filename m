@@ -1,39 +1,45 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wiseunpacker: init at 1.3.3
-Date: Fri, 23 Aug 2024 17:23:08 +0000
-Message-ID: <336611.rc1729294720@nixpkgs.nixlore.dev>
-In-Reply-To: <336611.rc1727745127@nixpkgs.nixlore.dev>
-References: <336611@nixpkgs.nixlore.dev> <336611.rc1727745127@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 17:34:01 +0000
+Message-ID: <336611.rc1729308560@nixpkgs.nixlore.dev>
+In-Reply-To: <336611.rc1727969527@nixpkgs.nixlore.dev>
+References: <336611@nixpkgs.nixlore.dev> <336611.rc1727969527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1729294720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1729308560
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
-> @@ -52,7 +52,26 @@ lib.makeOverridable(
+> diff --git a/pkgs/tools/archivers/wiseunpacker/default.nix b/pkgs/tools/archivers/wiseunpacker/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +              done
-> +            }
+> +    rev = version;
+> +    sha256 = "sha256-APbfo2D/p733AwNNByu5MvC9LA8WW4mAzq6t2w/YNrs=";
+> +  };
 > +
-> +            traverseRename
-> +          '';
->            installPhase = ''
-> +            runHook preInstall
+> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> +  dotnet-runtime = dotnetCorePackages.runtime_8_0;
 > +
+> +  dotnetInstallFlags = [ "-f net8.0" ];
 
-Could we:
+I just tried it, and I was able to fetch-deps without errors.  It failed during publish without `-f`, but I found that you can do: `-p:TargetFramework=net8.0` (singular), and it makes publish happy:
 
-- put this in `unpackPhase`
-- give it a more specific name like `unescapeNupkgPaths`
-- make the replacement logic more robust
+```
+diff --git a/pkgs/by-name/wi/wiseunpacker/package.nix b/pkgs/by-name/wi/wiseunpacker/package.nix
+index ef0584fe3463..f5d42fa68f9f 100644
+--- a/pkgs/by-name/wi/wiseunpacker/package.nix
++++ b/pkgs/by-name/wi/wiseunpacker/package.nix
+@@ -21,7 +21,7 @@ buildDotnetModule rec {
+   dotnet-sdk = dotnetCorePackages.sdk_8_0;
+   dotnet-runtime = dotnetCorePackages.runtime_8_0;
+ 
+-  dotnetInstallFlags = [ "-f net8.0" ];
++  dotnetFlags = [ "-p:TargetFramework=net8.0" ];
+ 
+   # Rename to something sensible
+   postFixup = ''
+```
 
-I'm thinking something like:
-
-`(e=${e/\\/\\\\} && echo -e ${e//%/\\x})`
-
-It's only really old versions of the nuget client (before https://github.com/NuGet/NuGet.Client/pull/1855) that escaped the files like this, but the client still supports unescaping them, so we should too, when pulling binary packages.  We also unpack .nupkg files in other places, but they will all be packed with recent versions of the client.
-
-Even with recent tools, filenames will be mangled if you intentionally put a file like `foo%2B` in a package.
+This also removes almost all of the dependencies, including the one with the uri escaped paths.

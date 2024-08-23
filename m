@@ -1,92 +1,15 @@
-From: "oberth-effect" <stepan.venclik@gmail.com>
+From: "Jahn16" <Jahn16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python312Packages.nexusformat: init at 1.0.6
-Date: Fri, 23 Aug 2024 00:52:16 +0000
-Message-ID: <336654.patch.c9da362b459e@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge pull request #336357 from pedohorse/houdini_20-5-278_20-5-332
+Date: Fri, 23 Aug 2024 00:52:17 +0000
+Message-ID: <336654.patch.0e7fb381a5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <336654@nixpkgs.nixlore.dev>
 References: <336654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336654/commits/c9da362b459e2dad99fc076d1ccf2b233fea3eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336654/commits/0e7fb381a5fa889471d107ae8d8d7eaf309b7088
 X-GitHub-Login: Jahn16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nexusformat/default.nix    | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/nexusformat/default.nix
-
-diff --git a/pkgs/development/python-modules/nexusformat/default.nix b/pkgs/development/python-modules/nexusformat/default.nix
-new file mode 100644
-index 000000000000..7a9ea2e698be
---- /dev/null
-+++ b/pkgs/development/python-modules/nexusformat/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # tests
-+  pytestCheckHook,
-+
-+  # dependencies
-+  h5py,
-+  hdf5plugin,
-+  numpy,
-+  scipy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nexusformat";
-+  version = "1.0.6";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-UxU3PA/2r/uamdysbfC0L2JinHgfkXhssHIo2hf3zlA=";
-+  };
-+
-+  pyproject = true;
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    h5py
-+    hdf5plugin
-+    numpy
-+    scipy
-+  ];
-+
-+  pythonImportsCheck = [ "nexusformat.nexus" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = with lib; {
-+    description = "Python API to open, create, and manipulate NeXus data written in the HDF5 format";
-+    homepage = "https://github.com/nexpy/nexusformat";
-+    changelog = "https://github.com/nexpy/nexusformat/releases/tag/${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ oberth-effect ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 72faea20cfe6..3c854cbea0b4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9122,6 +9122,8 @@ self: super: with self; {
- 
-   nextdns = callPackage ../development/python-modules/nextdns { };
- 
-+  nexusformat = callPackage ../development/python-modules/nexusformat { };
-+
-   nfcpy = callPackage ../development/python-modules/nfcpy { };
- 
-   nftables = callPackage ../os-specific/linux/nftables/python.nix {
+[nixlore: commit 0e7fb381a5fa889471d107ae8d8d7eaf309b7088 is a merge and has no patch of its own.]

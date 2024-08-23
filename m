@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
-Date: Fri, 23 Aug 2024 05:43:50 +0000
-Message-ID: <336645.c2306334110@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 05:44:16 +0000
+Message-ID: <336645.c2306334487@nixpkgs.nixlore.dev>
 In-Reply-To: <336645@nixpkgs.nixlore.dev>
 References: <336645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2306334110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2306334487
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 336645` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages failed to build:
 

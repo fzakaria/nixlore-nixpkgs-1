@@ -1,31 +1,36 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/36] addNuGetDeps: print name of package being fetched
-Date: Fri, 23 Aug 2024 17:55:03 +0000
-Message-ID: <336824.patch.f5e9dd4201a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/36] fetchNupkg: conservatively set sourceProvenance
+Date: Fri, 23 Aug 2024 17:55:04 +0000
+Message-ID: <336824.patch.be577a25f468@nixpkgs.nixlore.dev>
 In-Reply-To: <336824@nixpkgs.nixlore.dev>
 References: <336824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824/commits/f5e9dd4201a889711388fb1d4f8d50db3871153d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824/commits/be577a25f468db75c2927d65e6d16473dc25c3e2
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/dotnet/add-nuget-deps/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/dotnet/fetch-nupkg/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-index 2b5e28e2f6b1..613acc8132ac 100644
---- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-@@ -83,6 +83,8 @@ attrs
-         writeShellScript "${finalPackage.name}-fetch-deps" ''
-           set -eu
+diff --git a/pkgs/build-support/dotnet/fetch-nupkg/default.nix b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
+index abe3d22177ac..517afde5c828 100644
+--- a/pkgs/build-support/dotnet/fetch-nupkg/default.nix
++++ b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
+@@ -74,6 +74,13 @@ let
+     '';
  
-+          echo 'fetching dependencies for' ${lib.escapeShellArg finalPackage.name} >&2
+     createInstallableNugetSource = installable;
 +
-           export TMPDIR
-           TMPDIR=$(mktemp -d -t fetch-deps-${finalPackage.name}.XXXXXX)
-           trap 'chmod -R +w "$TMPDIR" && rm -fr "$TMPDIR"' EXIT
++    meta = {
++      sourceProvenance = with lib.sourceTypes; [
++        binaryBytecode
++        binaryNativeCode
++      ];
++    };
+   };
+ in
+ overrides.${pname} or lib.id package

@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskchampion-sync-server 0.4.1-unstable-2024-04-08 -> 0.4.1-unstable-2024-08-20
-Date: Fri, 23 Aug 2024 23:10:49 +0000
-Message-ID: <336279.merged.1724454649@nixpkgs.nixlore.dev>
-In-Reply-To: <336279@nixpkgs.nixlore.dev>
-References: <336279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyproject-api: 1.6.1 -> 1.7.1
+Date: Fri, 23 Aug 2024 23:14:46 +0000
+Message-ID: <336282.r2258207748@nixpkgs.nixlore.dev>
+In-Reply-To: <336282@nixpkgs.nixlore.dev>
+References: <336282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336279
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336282#pullrequestreview-2258207748
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34eb1f3f28245aaa76174c2e692dc5cd5607c7f5.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

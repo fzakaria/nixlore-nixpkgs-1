@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlist: 1.0.9 -> 1.1.0
-Date: Fri, 23 Aug 2024 06:42:29 +0000
-Message-ID: <336702.c2306399303@nixpkgs.nixlore.dev>
-In-Reply-To: <336702@nixpkgs.nixlore.dev>
-References: <336702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.23.6 -> 1.23.7
+Date: Fri, 23 Aug 2024 06:46:48 +0000
+Message-ID: <336680.r2256484856@nixpkgs.nixlore.dev>
+In-Reply-To: <336680@nixpkgs.nixlore.dev>
+References: <336680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336702#issuecomment-2306399303
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336680#pullrequestreview-2256484856
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336702` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Changes look good and executable works.
 
-- cloudlist
+Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>

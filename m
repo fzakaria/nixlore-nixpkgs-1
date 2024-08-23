@@ -1,25 +1,15 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashprog: 1.1 -> 1.2
-Date: Fri, 23 Aug 2024 18:00:43 +0000
-Message-ID: <336203.r2257806848@nixpkgs.nixlore.dev>
-In-Reply-To: <336203@nixpkgs.nixlore.dev>
-References: <336203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dae: 0.7.0 -> 0.7.1
+Date: Fri, 23 Aug 2024 19:35:54 +0000
+Message-ID: <336286.merged.1724441754@nixpkgs.nixlore.dev>
+In-Reply-To: <336286@nixpkgs.nixlore.dev>
+References: <336286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336203#pullrequestreview-2257806848
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336286
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of `nixpkgs-review pr 336203` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flashprog
-
-Reviewed-by: funkeleinhorn <funkeleinhorn@users.noreply.github.com>
+Merged into master as d3353b074b81ca3a54ecc5bd1192f9362017dbbf.

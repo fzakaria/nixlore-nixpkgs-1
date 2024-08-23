@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
-Date: Fri, 23 Aug 2024 22:07:52 +0000
-Message-ID: <336018.rc1729559683@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 22:15:24 +0000
+Message-ID: <336018.rc1729564321@nixpkgs.nixlore.dev>
 In-Reply-To: <336018.rc1722989806@nixpkgs.nixlore.dev>
 References: <336018@nixpkgs.nixlore.dev> <336018.rc1722989806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1729559683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1729564321
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  electron = electron_31;
 > +  electron-bin = electron_31-bin;
 
-Then we probably need to bump a handful of packages depending on electron with breaking changes.
+The alternative is `knownVulnerabilities`.

@@ -1,19 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antares: 0.7.24 -> 0.7.28
-Date: Thu, 22 Aug 2024 23:45:49 +0000
-Message-ID: <335924.c2305926973@nixpkgs.nixlore.dev>
-In-Reply-To: <335924@nixpkgs.nixlore.dev>
-References: <335924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gsd: 3.3.0 -> 3.3.1
+Date: Fri, 23 Aug 2024 01:23:29 +0000
+Message-ID: <335844.c2306005064@nixpkgs.nixlore.dev>
+In-Reply-To: <335844@nixpkgs.nixlore.dev>
+References: <335844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335924#issuecomment-2305926973
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335844#issuecomment-2306005064
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`antares` is currently at version `0.7.24` in nixpkgs and as such a few versions behind.
+Result of `nixpkgs-review pr 335844` at b0691b65 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/antares-sql/antares/releases/tag/v0.7.25 bumped `electron` from `29` to `30`.
+  6 packages built successfully:
 
-So I'd suggest updating the package itself to its latest version, at the time of writing https://github.com/antares-sql/antares/releases/tag/v0.7.28, first :)
+- python311Packages.freud
+- python311Packages.gsd
+- python311Packages.mdtraj
+- python312Packages.freud
+- python312Packages.gsd
+- python312Packages.mdtraj

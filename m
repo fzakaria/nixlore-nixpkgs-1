@@ -1,43 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.7.0 -> 1.7.1
-Date: Fri, 23 Aug 2024 20:42:42 +0000
-Message-ID: <336862.patch.19770f0097f4@nixpkgs.nixlore.dev>
-In-Reply-To: <336862@nixpkgs.nixlore.dev>
-References: <336862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.cync_lights: init at 1.0.1
+Date: Fri, 23 Aug 2024 20:43:27 +0000
+Message-ID: <336816.rc1729496485@nixpkgs.nixlore.dev>
+In-Reply-To: <336816.patch.68e88d98c194@nixpkgs.nixlore.dev>
+References: <336816@nixpkgs.nixlore.dev> <336816.patch.68e88d98c194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336862/commits/19770f0097f4436c2b3147ad0f489ce08e84463a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336816#discussion_r1729496485
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/PyO3/maturin/releases/tag/v1.7.1
----
- pkgs/by-name/ma/maturin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/cync_lights/default.nix b/pkgs/servers/home-assistant/custom-components/cync_lights/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  dependencies = [ ];
+> +
+> +  meta = with lib; {
+> +    changelog = "https://github.com/nikshriv/cync_lights/commits/main/";
+> +    description = "Home Assistant Integration for controlling Cync switches, plugs, and bulbs";
+> +    homepage = "https://github.com/nikshriv/cync_lights";
+> +    maintainers = with maintainers; [ ndarwincorn ];
+> +    license = licenses.unlicensed;
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index d075c1882bb9..91ed83ea9715 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-SjINeNtCbyMp3U+Op7ey+8lV7FYxLVpmO5g1a01ouBs=";
-+    hash = "sha256-kFhY2ixZZrSA/YxLCQDLPjLqNWQI3zl5V1MLTPqQH60=";
-   };
- 
--  cargoHash = "sha256-xJafCgpCeihyORj3gIVUus74vu9h3N1xuyKvkxSqYK4=";
-+  cargoHash = "sha256-ik6kFS66umiHf0M1fE+6++zpZF4gJrN9LQ2l+vi9SSY=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+That is not a valid license, and upstream has no license, so copyright likely applies. Please clarify the situation with upstream.

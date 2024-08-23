@@ -1,12 +1,12 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clj-kondo: 2024.05.24 -> 2024.08.01
-Date: Fri, 23 Aug 2024 01:53:58 +0000
-Message-ID: <331519.r2256080312@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 02:03:22 +0000
+Message-ID: <331519.r2256098037@nixpkgs.nixlore.dev>
 In-Reply-To: <331519@nixpkgs.nixlore.dev>
 References: <331519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331519#pullrequestreview-2256080312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331519#pullrequestreview-2256098037
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

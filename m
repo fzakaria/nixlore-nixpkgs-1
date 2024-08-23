@@ -1,59 +1,41 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinygo: repair hydra build
-Date: Fri, 23 Aug 2024 22:22:49 +0000
-Message-ID: <336882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinygo: repair hydra build
+Date: Fri, 23 Aug 2024 22:22:50 +0000
+Message-ID: <336882.patch.2c5d31957364@nixpkgs.nixlore.dev>
+In-Reply-To: <336882@nixpkgs.nixlore.dev>
+References: <336882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336882/commits/2c5d31957364ab18abcd0ac7b51a09a66401f8a2
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is my attempt at making the hydra build of tinygo possible again.  We remove two folders, which are, to my knowledge not referenced in the build.
-
-Related and more information:
-
-  - #334717
-
-Link to most recent hydra build of tinygo:
-
-https://hydra.nixos.org/build/269974015
-
-Closes #334717
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+by removing directories from the source, that are not referenced in
+the build.
 ---
+ pkgs/development/compilers/tinygo/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336882
-base-commit: 67602af1d270803422a53bec44a96c6985b102e5
+diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
+index 38f75608b3c7..751da950005d 100644
+--- a/pkgs/development/compilers/tinygo/default.nix
++++ b/pkgs/development/compilers/tinygo/default.nix
+@@ -34,8 +34,15 @@ buildGoModule rec {
+     owner = "tinygo-org";
+     repo = "tinygo";
+     rev = "v${version}";
+-    hash = "sha256-zoXruGoWitx6kietF3HKTYCtUrXp5SOrf2FEGgVPzkQ=";
++    hash = "sha256-ehXkYOMQz6zEmofK+3ajwxLK9vIRZava/F3Ki5jTzYo=";
+     fetchSubmodules = true;
++    # The public hydra server on `hydra.nixos.org` is configured with
++    # `max_output_size` of 3GB. The purpose of this `postFetch` step
++    # is to stay below that limit and save 4.1GiB and 428MiB in output
++    # size respectively. These folders are not referenced in tinygo.
++    postFetch = ''
++      rm -r $out/lib/cmsis-svd/data/{SiliconLabs,Freescale}
++    '';
+   };
+ 
+   vendorHash = "sha256-rJ8AfJkIpxDkk+9Tf7ORnn7ueJB1kjJUBiLMDV5tias=";

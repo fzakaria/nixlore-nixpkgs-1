@@ -1,15 +1,16 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2024.06.26 -> 2024.08.01
-Date: Fri, 23 Aug 2024 20:10:51 +0000
-Message-ID: <336043.merged.1724443851@nixpkgs.nixlore.dev>
-In-Reply-To: <336043@nixpkgs.nixlore.dev>
-References: <336043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oama: init at 0.14
+Date: Fri, 23 Aug 2024 21:42:22 +0000
+Message-ID: <335989.c2307847155@nixpkgs.nixlore.dev>
+In-Reply-To: <335989@nixpkgs.nixlore.dev>
+References: <335989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336043
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335989#issuecomment-2307847155
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3451a339deea30d1d285dee83a094a7ff9e1e81d.
+Added an update script and used it to regenerate the `generated-package.nix` file.  The formatting PR check is complaining about the generated file because I am not running the output of `cabal2nix` through the formatter in the update script, based on @maralorn's earlier comment.
+> However for cabal2nix generated files I think we should figure out how to opt-out of filtering.

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
-Date: Thu, 22 Aug 2024 08:57:36 +0000
-Message-ID: <317786.c2304138962@nixpkgs.nixlore.dev>
-In-Reply-To: <317786@nixpkgs.nixlore.dev>
-References: <317786@nixpkgs.nixlore.dev>
+Subject: Re: Add `pnpmInstallHook`?
+Date: Fri, 23 Aug 2024 13:39:07 +0000
+Message-ID: <317927.c2307117974@nixpkgs.nixlore.dev>
+In-Reply-To: <317927@nixpkgs.nixlore.dev>
+References: <317927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#issuecomment-2304138962
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317927#issuecomment-2307117974
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At a glance the patch looks like something worth trying to upstream.
+Also a hook would be much better as adding a builder doesn't give you the modifications from buildNpmPackage or something an example is at #335751

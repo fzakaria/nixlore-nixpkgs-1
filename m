@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gigahawk" <Gigahawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.149.3 -> 0.149.5
-Date: Fri, 23 Aug 2024 05:38:43 +0000
-Message-ID: <336607.closed.1724391523@nixpkgs.nixlore.dev>
-In-Reply-To: <336607@nixpkgs.nixlore.dev>
-References: <336607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiseunpacker: init at 1.3.3
+Date: Fri, 23 Aug 2024 05:38:54 +0000
+Message-ID: <336611.rc1728391859@nixpkgs.nixlore.dev>
+In-Reply-To: <336611.rc1727968599@nixpkgs.nixlore.dev>
+References: <336611@nixpkgs.nixlore.dev> <336611.rc1727968599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336607
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1728391859
+X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/archivers/wiseunpacker/default.nix b/pkgs/tools/archivers/wiseunpacker/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  # Rename to something sensible
+> +  postFixup = ''
+> +    mv "$out/bin/Test" "$out/bin/WiseUnpacker"
+> +  '';
+> +
+> +  nugetDeps = ./deps.nix;
+> +
+> +  projectFile = "Test/Test.csproj";
+
+WiseUnpacker is technically a C# library, and comes with a test project that's just a CLI tool which exposes the basic functionality of extracting files out of a Wise packed installer. I don't think it would make sense to use the main project file since it's just a library with no executable.

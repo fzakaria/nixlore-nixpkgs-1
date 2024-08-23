@@ -1,19 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-dbus-proxy: 0.1.5 -> 0.1.6
-Date: Fri, 23 Aug 2024 08:45:20 +0000
-Message-ID: <336588.r2256706284@nixpkgs.nixlore.dev>
-In-Reply-To: <336588@nixpkgs.nixlore.dev>
-References: <336588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] otel-desktop-viewer: fix build on darwin
+Date: Fri, 23 Aug 2024 08:52:07 +0000
+Message-ID: <336636.c2306618268@nixpkgs.nixlore.dev>
+In-Reply-To: <336636@nixpkgs.nixlore.dev>
+References: <336636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336588#pullrequestreview-2256706284
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336636#issuecomment-2306618268
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes and changelog look okay.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Thanks @abl ! As it only happens on Darwin aarch64, I recommend to apply this patch only on this system. Can you please update your PR to restrict the application of this patch on Darwin aarch64 system even if does not have any effects on other systems.
+I also recommend to make a pull request on the otel-desktop-viewer to push this change.

@@ -1,97 +1,31 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/36] addNuGetDeps: fix fetch-deps output path handling
-Date: Fri, 23 Aug 2024 17:55:07 +0000
-Message-ID: <336824.patch.424bbc430e1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/36] doc/languages-frameworks/dotnet: improve documenation of fetch-deps
+Date: Fri, 23 Aug 2024 17:55:08 +0000
+Message-ID: <336824.patch.d8bd63a129e0@nixpkgs.nixlore.dev>
 In-Reply-To: <336824@nixpkgs.nixlore.dev>
 References: <336824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824/commits/424bbc430e1dbde07878ccf85733f0d7671b2773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824/commits/d8bd63a129e07d44f0068bcddf017f7221faccbb
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dotnet/add-nuget-deps/default.nix         | 31 +++++++++++--------
- .../dotnet/add-nuget-deps/fetch-deps.sh       |  6 ++--
- 2 files changed, 20 insertions(+), 17 deletions(-)
+ doc/languages-frameworks/dotnet.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-index 613acc8132ac..bf3df815af8a 100644
---- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-@@ -66,27 +66,32 @@ attrs
-             src = ./fetch-deps.sh;
-             isExecutable = true;
-             inherit cacert;
--            defaultDepsFile =
--              # Wire in the depsFile such that running the script with no args
--              # runs it agains the correct deps file by default.
--              # Note that toString is necessary here as it results in the path at
--              # eval time (i.e. to the file in your local Nixpkgs checkout) rather
--              # than the Nix store path of the path after it's been imported.
--              if lib.isPath nugetDeps && !lib.isStorePath nugetDeps then
--                toString nugetDeps
--              else
--                ''$(mktemp -t "${finalAttrs.pname or finalPackage.name}-deps-XXXXXX.nix")'';
-             nugetToNix = nuget-to-nix;
-           };
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index 2cbb7ea45d98..d9e0cbe16351 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -219,7 +219,7 @@ buildDotnetGlobalTool {
+ ## Generating and updating NuGet dependencies {#generating-and-updating-nuget-dependencies}
  
-+          defaultDepsFile =
-+            # Wire in the depsFile such that running the script with no args
-+            # runs it agains the correct deps file by default.
-+            # Note that toString is necessary here as it results in the path at
-+            # eval time (i.e. to the file in your local Nixpkgs checkout) rather
-+            # than the Nix store path of the path after it's been imported.
-+            if lib.isPath nugetDeps && !lib.isStorePath nugetDeps then
-+              toString nugetDeps
-+            else
-+              ''$(mktemp -t "${finalAttrs.pname or finalPackage.name}-deps-XXXXXX.nix")'';
-+
-         in
-         writeShellScript "${finalPackage.name}-fetch-deps" ''
-           set -eu
+ When writing a new expression, you can use the generated `fetch-deps` script to initialise the lockfile.
+-After creating a blank `deps.nix` and pointing `nugetDeps` to it,
++After setting `nugetDeps` to the desired location of the lockfile (e.g. `./deps.nix`),
+ build the script with `nix-build -A package.fetch-deps` and then run the result.
+ (When the root attr is your package, it's simply `nix-build -A fetch-deps`.)
  
-           echo 'fetching dependencies for' ${lib.escapeShellArg finalPackage.name} >&2
- 
-+          # this needs to be before TMPDIR is changed, so the output isn't deleted
-+          # if it uses mktemp
-+          depsFile=$(realpath "''${1:-${lib.escapeShellArg defaultDepsFile}}")
-+
-           export TMPDIR
--          TMPDIR=$(mktemp -d -t fetch-deps-${finalPackage.name}.XXXXXX)
-+          TMPDIR=$(mktemp -d -t fetch-deps-${lib.escapeShellArg finalPackage.name}.XXXXXX)
-           trap 'chmod -R +w "$TMPDIR" && rm -fr "$TMPDIR"' EXIT
- 
-           export NUGET_HTTP_CACHE_PATH=''${NUGET_HTTP_CACHE_PATH-~/.local/share/NuGet/v3-cache}
-@@ -96,8 +101,8 @@ attrs
- 
-           cd "$TMPDIR"
- 
--          NIX_BUILD_SHELL="${runtimeShell}" ${nix}/bin/nix-shell \
--            --pure --keep NUGET_HTTP_CACHE_PATH --run 'source "${innerScript}"' "${drv}"
-+          NIX_BUILD_SHELL=${lib.escapeShellArg runtimeShell} ${nix}/bin/nix-shell \
-+            --pure --keep NUGET_HTTP_CACHE_PATH --run 'source '${lib.escapeShellArg innerScript}' '"''${depsFile@Q}" "${drv}"
-         '';
-     };
- }
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh b/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
-index 287d808532df..af560b96fcd5 100644
---- a/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
-@@ -2,12 +2,10 @@ set -e
- 
- genericBuild
- 
--depsFile=$(realpath "${1:-@defaultDepsFile@}")
--
- (
-     echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n"
-     @nugetToNix@/bin/nuget-to-nix "${NUGET_PACKAGES%/}"
- ) > deps.nix
- 
--mv deps.nix "$depsFile"
--echo "Succesfully wrote lockfile to $depsFile"
-+mv deps.nix "$1"
-+echo "Succesfully wrote lockfile to $1"

@@ -1,49 +1,103 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] densify: init at 0.3.2
-Date: Fri, 23 Aug 2024 07:08:00 +0000
-Message-ID: <336711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] densify: init at 0.3.2
+Date: Fri, 23 Aug 2024 07:08:01 +0000
+Message-ID: <336711.patch.080dbd66d403@nixpkgs.nixlore.dev>
+In-Reply-To: <336711@nixpkgs.nixlore.dev>
+References: <336711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336711/commits/080dbd66d4037f381b050973f6a72f21ec656614
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging [Densify](https://github.com/hkdb/Densify),  a GTK+ GUI application written in Python that simplifies compressing PDF files with Ghostscript
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/densify/package.nix | 78 +++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100755 pkgs/by-name/de/densify/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336711
-base-commit: e980094f363c9bfa5c402a08296f1d74e2476259
+diff --git a/pkgs/by-name/de/densify/package.nix b/pkgs/by-name/de/densify/package.nix
+new file mode 100755
+index 000000000000..0b2e1c314371
+--- /dev/null
++++ b/pkgs/by-name/de/densify/package.nix
+@@ -0,0 +1,78 @@
++{
++  fetchFromGitHub,
++  lib,
++  python3Packages,
++  python3,
++  gtk3,
++  gobject-introspection,
++  wrapGAppsHook3,
++  xorg,
++  gnugrep,
++  ghostscript,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "densify";
++  version = "0.3.2";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "hkdb";
++    repo = "Densify";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-giFFy8HiSmnOqFKLyrPD1kTry8hMQxotEgD/u2FEMRY=";
++  };
++
++  postPatch = ''
++    # Fix fail loading program icon from runtime path
++    substituteInPlace densify \
++      --replace-fail "/icon.png" "/../share/densify/icon.png"
++  '';
++
++  dependencies = with python3Packages; [ pygobject3 ];
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [ gtk3 ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : "${
++        lib.makeBinPath [
++          ghostscript
++          gnugrep
++          xorg.xrandr
++        ]
++      }"
++    )
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 -t $out/bin densify
++    install -Dm644 -t $out/share/applications densify.desktop
++    install -Dm644 -t $out/share/densify desktop-icon.png icon.png
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    substituteInPlace $out/share/applications/densify.desktop \
++      --replace-fail "/opt/Densify/densify" "densify" \
++      --replace-fail "Path=/opt/Densify/" "Path=$out/bin/" \
++      --replace-fail "/opt/Densify/desktop-icon.png" "$out/share/densify/desktop-icon.png"
++  '';
++
++  meta = {
++    description = "Compress PDF files with Ghostscript";
++    homepage = "https://github.com/hkdb/Densify";
++    changelog = "https://github.com/hkdb/Densify/blob/${src.rev}/README.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ onny ];
++    platforms = lib.platforms.all;
++  };
++}

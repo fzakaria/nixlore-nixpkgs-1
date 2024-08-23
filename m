@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-autosync: 1.0.3 -> 1.2.0
-Date: Fri, 23 Aug 2024 11:50:21 +0000
-Message-ID: <336587.r2257046302@nixpkgs.nixlore.dev>
-In-Reply-To: <336587@nixpkgs.nixlore.dev>
-References: <336587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sby: refactor
+Date: Fri, 23 Aug 2024 11:56:47 +0000
+Message-ID: <336745.r2257057243@nixpkgs.nixlore.dev>
+In-Reply-To: <336745@nixpkgs.nixlore.dev>
+References: <336745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336587#pullrequestreview-2257046302
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336745#pullrequestreview-2257057243
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Thank you for fixing this up, diff LGTM, and a nixpkgs-review is on the way. I have a plane to catch now
+
+Please shorten the title, a simple `sby: refactor` is okay. Details go in the commit body
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

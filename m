@@ -1,43 +1,43 @@
 From: "hwspeedy" <hwspeedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
-Date: Fri, 23 Aug 2024 11:25:52 +0000
-Message-ID: <323355.c2306889008@nixpkgs.nixlore.dev>
+Date: Fri, 23 Aug 2024 11:33:36 +0000
+Message-ID: <323355.c2306902185@nixpkgs.nixlore.dev>
 In-Reply-To: <323355@nixpkgs.nixlore.dev>
 References: <323355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2306889008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2306902185
 X-GitHub-Login: hwspeedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch for missing theme:
+**SUCCESS**
 
-```
-diff --git a/shell/callbacks.c b/shell/callbacks.c
-index 07900e9..0d8a7af 100644
---- a/shell/callbacks.c
-+++ b/shell/callbacks.c
-@@ -145,7 +145,7 @@ void cb_disable_theme()
- {
-     Shell *shell = shell_get_main_shell();
-     // *shelltree=shell->tree;
--    char theme_st[200];
-+    char theme_st[400];
-     GKeyFile *key_file = g_key_file_new();
- #if GTK_CHECK_VERSION(3, 0, 0)
-     GtkCssProvider *provider;
-@@ -185,9 +185,9 @@ void cb_disable_theme()
- #if GTK_CHECK_VERSION(3, 0, 0)
-     if(params.theme>0){//enable
-        if(params.darkmode){
--          sprintf(theme_st,"window.background {background-image: url(\"/usr/share/hardinfo2/pixmaps/bg%d_dark.jpg\"); background-repeat: no-repeat; background-size:100%% 100%%; }",params.theme);
-+          sprintf(theme_st,"window.background {background-image: url(\"%s/pixmaps/bg%d_dark.jpg\"); background-repeat: no-repeat; background-size:100%% 100%%; }",params.path_data,params.theme);
-        }else{
--           sprintf(theme_st,"window.background {background-image: url(\"/usr/share/hardinfo2/pixmaps/bg%d_light.jpg\"); background-repeat: no-repeat; background-size:100%% 100%%; }",params.theme);
-+          sprintf(theme_st,"window.background {background-image: url(\"%s/pixmaps/bg%d_light.jpg\"); background-repeat: no-repeat; background-size:100%% 100%%; }",params.path_data,params.theme);
-        }
-        gtk_css_provider_load_from_data(provider, theme_st, -1, NULL);
-        if(shell->window) gtk_style_context_add_provider(gtk_widget_get_style_context(shell->window), GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-```
+**The following patches are added to hardinfo2 master/Next Release:**
+1. PACKAGING fix for distros without /etc/os-release
+https://github.com/hardinfo2/hardinfo2/commit/bd5ef6c6eca0a8ff5b53987a765d331c46a5b84e
+
+2. FIX Disabled binreloc for all distros
+https://github.com/hardinfo2/hardinfo2/commit/cf3bda721086b1d865d9874cff26da408e0e67d0
+
+3. FIX Added NixOS distro detection
+https://github.com/hardinfo2/hardinfo2/commit/93795c46b3dee6218d3ddeec3312dc768c57ac41
+
+4. FIX hardcoded theme datadirs fixed
+https://github.com/hardinfo2/hardinfo2/commit/96d27e70fa410408a0740bde1172dc15668e8c13
+
+**Seams working fine now**
+
+
+@bjornfor @Sigmanificient 
+
+1. Please continue work on submitting the nix file for 2.1.11 thanx
+   Note 4 patches for 2.1.11 are in the previous messages. Here is a package for all: 
+[nix_hardinfo2.tgz](https://github.com/user-attachments/files/16728161/nix_hardinfo2.tgz)
+
+
+2. Please if you could also help getting nix ready for next release with service and QT5 OpenGL.
+How do I add QT5 build requirements to nix file: libqt5opengl5-dev qtbase5-dev, that are needed for next stable/master repo (rev="refs/heads/master")?
+
+/hwspeedy

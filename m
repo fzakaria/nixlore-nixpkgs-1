@@ -1,26 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [24.05] electron_31: init at 31.4.0, electron: bump default version to v31, element-desktop: use electron_31
-Date: Fri, 23 Aug 2024 22:15:24 +0000
-Message-ID: <336018.rc1729564321@nixpkgs.nixlore.dev>
-In-Reply-To: <336018.rc1722989806@nixpkgs.nixlore.dev>
-References: <336018@nixpkgs.nixlore.dev> <336018.rc1722989806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oama: init at 0.14
+Date: Fri, 23 Aug 2024 23:02:14 +0000
+Message-ID: <335989.rc1729589772@nixpkgs.nixlore.dev>
+In-Reply-To: <335989.patch.62fa341dba29@nixpkgs.nixlore.dev>
+References: <335989@nixpkgs.nixlore.dev> <335989.patch.62fa341dba29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336018#discussion_r1729564321
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335989#discussion_r1729589772
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17977,8 +17978,9 @@ with pkgs;
->    electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
->    electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
->    electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
-> -  electron = electron_29;
-> -  electron-bin = electron_29-bin;
-> +  electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
-> +  electron = electron_31;
-> +  electron-bin = electron_31-bin;
+> diff --git a/pkgs/by-name/oa/oama/update.sh b/pkgs/by-name/oa/oama/update.sh
+> @@ -0,0 +1,21 @@
+> [...]
+> +set -euo pipefail
+> +
+> +# This is the directory of this update.sh script.
+> +script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+> +derivation_file="${script_dir}/generated-package.nix"
+> +latest_version="$(curl --silent https://api.github.com/repos/pdobsan/oama/releases/latest | jq --raw-output '.tag_name')"
+> +
+> +echo "Updating nixfmt-rfc-style to version ${latest_version}."
 
-The alternative is `knownVulnerabilities`.
+```suggestion
+echo "Updating oama to version ${latest_version}."
+```

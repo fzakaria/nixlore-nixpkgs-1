@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] liburing: 2.6 -> 2.7
-Date: Fri, 23 Aug 2024 07:59:11 +0000
-Message-ID: <336718.patch.cfe0e8e874f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Merge pull request #313819 from fabaff/exceptiongroup-bump
+Date: Fri, 23 Aug 2024 07:59:12 +0000
+Message-ID: <336718.patch.c9f09d06a606@nixpkgs.nixlore.dev>
 In-Reply-To: <336718@nixpkgs.nixlore.dev>
 References: <336718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/cfe0e8e874f609c71d8511eb6a8c9d53f884aee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/c9f09d06a606569f2a71535cc1240072b4b13807
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liburing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-index 95df981d02e7..c35df57b6052 100644
---- a/pkgs/development/libraries/liburing/default.nix
-+++ b/pkgs/development/libraries/liburing/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liburing";
--  version = "2.6";
-+  version = "2.7";
- 
-   src = fetchFromGitHub {
-     owner = "axboe";
-     repo = "liburing";
-     rev = "refs/tags/liburing-${version}";
--    hash = "sha256-UOhnFT4UKZmPchKxew3vYeKH2oETDVylE1RmJ2hnLq0=";
-+    hash = "sha256-WhNlO2opPM7v4LOLWpmzPv31++zmn5Hmb6Su9IQBDH8=";
-   };
- 
-   separateDebugInfo = true;
+[nixlore: commit c9f09d06a606569f2a71535cc1240072b4b13807 is a merge and has no patch of its own.]

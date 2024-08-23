@@ -1,40 +1,56 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Pantheon updates 2024-08-23 (wingpanel-quick-settings 1.0.0)
-Date: Fri, 23 Aug 2024 14:16:36 +0000
-Message-ID: <336790@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] pantheon.elementary-session-settings: 6.0.0-unstable-2024-03-29 -> 8.0.0
+Date: Fri, 23 Aug 2024 14:16:37 +0000
+Message-ID: <336790.patch.1ff7e2808623@nixpkgs.nixlore.dev>
+In-Reply-To: <336790@nixpkgs.nixlore.dev>
+References: <336790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336790/commits/1ff7e28086233e3ddf0be3a24d046eb148c987d8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/session-settings/compare/53bf57e5b32936befc3003a0f99c5b3a69349c76...8.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/336790
-base-commit: 52c9ed3273b31473c7c49d06146ccff52d038456
+ .../desktop/elementary-session-settings/default.nix   | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
+index e85540b27ae5..9c67c245c8ae 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , nix-update-script
+ , desktop-file-utils
++, gettext
+ , pkg-config
+ , writeScript
+ , gnome-keyring
+@@ -91,20 +92,18 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-session-settings";
+-  version = "6.0.0-unstable-2024-03-29";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "session-settings";
+-    # For systemd managed gnome-session support.
+-    # https://github.com/NixOS/nixpkgs/issues/228946
+-    # nixpkgs-update: no auto update
+-    rev = "53bf57e5b32936befc3003a0f99c5b3a69349c76";
+-    sha256 = "sha256-TX9V6gZiuPEKSHQoSD4+5QptuqEvuErCJ8OF2KFRf9k=";
++    rev = version;
++    sha256 = "sha256-CtArMzM6eukH/Ob0W/U4xh2vvqm17m3T0w7lhcRid74=";
+   };
+ 
+   nativeBuildInputs = [
+     desktop-file-utils
++    gettext
+     meson
+     ninja
+     pkg-config

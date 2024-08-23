@@ -1,21 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
-Date: Fri, 23 Aug 2024 20:30:02 +0000
-Message-ID: <335682.r2258053610@nixpkgs.nixlore.dev>
-In-Reply-To: <335682@nixpkgs.nixlore.dev>
-References: <335682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nginx: 1.26.1 -> 1.26.2, nginxMainline: 1.27.0 -> 1.27.1
+Date: Fri, 23 Aug 2024 20:48:36 +0000
+Message-ID: <335635.r2258080739@nixpkgs.nixlore.dev>
+In-Reply-To: <335635@nixpkgs.nixlore.dev>
+References: <335635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682#pullrequestreview-2258053610
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335635#pullrequestreview-2258080739
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-First two commits LGTM. Only eye-balled the changes, did not build anything with it.
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass.
 
-Last commit I can't say much about the usefulness, but it shouldn't do any harm.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>

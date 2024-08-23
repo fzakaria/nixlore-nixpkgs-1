@@ -1,27 +1,17 @@
-From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.dbus: init at 0.10.0
-Date: Fri, 23 Aug 2024 02:46:56 +0000
-Message-ID: <333053.rc1728175582@nixpkgs.nixlore.dev>
-In-Reply-To: <333053.rc1726712255@nixpkgs.nixlore.dev>
-References: <333053@nixpkgs.nixlore.dev> <333053.rc1726712255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.40.8 -> 1.42.0
+Date: Fri, 23 Aug 2024 06:49:15 +0000
+Message-ID: <332797.r2256489112@nixpkgs.nixlore.dev>
+In-Reply-To: <332797@nixpkgs.nixlore.dev>
+References: <332797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333053#discussion_r1728175582
-X-GitHub-Login: DarkKronicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332797#pullrequestreview-2256489112
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-> @@ -1,10 +1,21 @@
-> [...]
-> +  IOKit,
-> +  CoreFoundation,
-> +  Foundation,
-> +  Security,
-> +  dbus,
-> +}:
-> +lib.makeScope newScope (
-> +  self: with self; {
+Approved.
 
-That worked, had to add `callPackage` as well. Thanks for the review!
+Reviewed-by: drupol <drupol@users.noreply.github.com>

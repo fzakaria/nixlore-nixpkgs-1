@@ -1,41 +1,31 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] stdenv: concatTo: fall back to old behaviour for "*Array" variables
-Date: Fri, 23 Aug 2024 07:58:44 +0000
-Message-ID: <336718.patch.ebf6790c393f@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] sudo: amend the concatTo warning (configureFlagsArray)
+Date: Fri, 23 Aug 2024 07:58:45 +0000
+Message-ID: <336718.patch.f974fa11e7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <336718@nixpkgs.nixlore.dev>
 References: <336718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/ebf6790c393f4e89eede6d8049c95dc738734bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718/commits/f974fa11e7e55f7e419492d472e1522d25ebdaf7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes e.g. the `sudo` build failure
 ---
- pkgs/stdenv/generic/setup.sh | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/tools/security/sudo/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index ea61ec7509ce..ef645e4e513e 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -400,8 +400,15 @@ concatTo() {
-                 -a*)
-                     targetref+=( "${nameref[@]}" ) ;;
-                 *)
--                    # shellcheck disable=SC2206
--                    targetref+=( ${nameref-} ) ;;
-+                    if [[ "$name" = *"Array" ]]; then
-+                        nixErrorLog "concatTo(): $name is not declared as array, treating as a singleton. This will become an error in future"
-+                        # Reproduces https://github.com/NixOS/nixpkgs/pull/318614/files#diff-7c7ca80928136cfc73a02d5b28350bd900e331d6d304857053ffc9f7beaad576L359
-+                        targetref+=( ${nameref+"${nameref[@]}"} )
-+                    else
-+                        # shellcheck disable=SC2206
-+                        targetref+=( ${nameref-} )
-+                    fi
-+                    ;;
-             esac
-         fi
-     done
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index c5dcc5f864a0..885fcc51aa48 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # e.g. links to man pages, value constraints etc.
+   version = "1.9.15p5";
+ 
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/sudo-${finalAttrs.version}.tar.gz";
+     hash = "sha256-VY0QuaGZH7O5+n+nsH7EQFt677WzywsIcdvIHjqI5Vg=";

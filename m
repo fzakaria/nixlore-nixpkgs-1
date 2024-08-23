@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-mapkubeapis: 0.5.0 -> 0.5.1
-Date: Fri, 23 Aug 2024 19:29:19 +0000
-Message-ID: <336810.merged.1724441359@nixpkgs.nixlore.dev>
-In-Reply-To: <336810@nixpkgs.nixlore.dev>
-References: <336810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.67 -> 550.40.70
+Date: Fri, 23 Aug 2024 19:29:34 +0000
+Message-ID: <336808.r2257970646@nixpkgs.nixlore.dev>
+In-Reply-To: <336808@nixpkgs.nixlore.dev>
+References: <336808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336808#pullrequestreview-2257970646
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89bc2d0b43d2db152c8c5a3513021a10fbd001be.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

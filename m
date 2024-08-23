@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifm-web: init at 4.0.2
-Date: Fri, 23 Aug 2024 23:07:30 +0000
-Message-ID: <334559.merged.1724454450@nixpkgs.nixlore.dev>
-In-Reply-To: <334559@nixpkgs.nixlore.dev>
-References: <334559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pwntools: 4.12.0 -> 4.13.0
+Date: Fri, 23 Aug 2024 23:25:53 +0000
+Message-ID: <334965.merged.1724455553@nixpkgs.nixlore.dev>
+In-Reply-To: <334965@nixpkgs.nixlore.dev>
+References: <334965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334965
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38f701636c9aeac3f5fc31560c3f50f56a20a7a.
+Merged into master as 36504ba490b2591e15dfcab4258298ffaba7f959.

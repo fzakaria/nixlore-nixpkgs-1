@@ -1,17 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: 8.10 -> 8.11
-Date: Fri, 23 Aug 2024 18:41:13 +0000
-Message-ID: <336720.r2257872320@nixpkgs.nixlore.dev>
-In-Reply-To: <336720@nixpkgs.nixlore.dev>
-References: <336720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.115 -> 9.2.116
+Date: Fri, 23 Aug 2024 18:42:08 +0000
+Message-ID: <336705.merged.1724438528@nixpkgs.nixlore.dev>
+In-Reply-To: <336705@nixpkgs.nixlore.dev>
+References: <336705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336720#pullrequestreview-2257872320
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336705
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stv0g <stv0g@users.noreply.github.com>
+Merged into master as 2cfcbb8fcd3d39c628675bd1810da5b3cb86451c.

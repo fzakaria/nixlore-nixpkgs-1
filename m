@@ -1,21 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: refactor
-Date: Fri, 23 Aug 2024 11:56:47 +0000
-Message-ID: <336745.r2257057243@nixpkgs.nixlore.dev>
-In-Reply-To: <336745@nixpkgs.nixlore.dev>
-References: <336745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgpkg: init at 0.43.1
+Date: Fri, 23 Aug 2024 11:56:55 +0000
+Message-ID: <336558.rc1728854332@nixpkgs.nixlore.dev>
+In-Reply-To: <336558.patch.1ab344b7e55a@nixpkgs.nixlore.dev>
+References: <336558@nixpkgs.nixlore.dev> <336558.patch.1ab344b7e55a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336745#pullrequestreview-2257057243
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336558#discussion_r1728854332
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/im/imgpkg/package.nix b/pkgs/by-name/im/imgpkg/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  ldflags = [ "-X=carvel.dev/imgpkg/pkg/imgpkg/cmd.Version=${version}" ];
+> +
+> +  meta = {
+> +    description = "Store application configuration files in Docker/OCI registries";
+> +    homepage = "https://carvel.dev/imgpkg";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ benchand ];
+> +    mainProgram = "imgpkg";
 
-Thank you for fixing this up, diff LGTM, and a nixpkgs-review is on the way. I have a plane to catch now
-
-Please shorten the title, a simple `sby: refactor` is okay. Details go in the commit body
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+```suggestion
+    mainProgram = "imgpkg";
+    platforms = <either [ "singleton-platform" ] or lib.platforms.listOfPlatforms>;
+```

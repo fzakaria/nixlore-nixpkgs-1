@@ -1,50 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.qcs-sdk-python: 0.19.2 -> 0.19.3
-Date: Fri, 23 Aug 2024 20:50:49 +0000
-Message-ID: <336864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.qcs-sdk-python: 0.19.2 -> 0.19.3
+Date: Fri, 23 Aug 2024 20:50:50 +0000
+Message-ID: <336864.patch.30ca6491712b@nixpkgs.nixlore.dev>
+In-Reply-To: <336864@nixpkgs.nixlore.dev>
+References: <336864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336864/commits/30ca6491712b813398b7a885c0dadba1e4c89db7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/rigetti/qcs-sdk-rust/compare/python/v0.19.2...python/v0.19.3
 
 Changelog: https://github.com/rigetti/qcs-sdk-rust/blob/python/v0.19.3/crates/python/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/qcs-sdk-python/Cargo.lock | 8 ++++----
+ .../development/python-modules/qcs-sdk-python/default.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336864
-base-commit: 668e3549d298024673dc9eff5a6d4b663c464e9c
+diff --git a/pkgs/development/python-modules/qcs-sdk-python/Cargo.lock b/pkgs/development/python-modules/qcs-sdk-python/Cargo.lock
+index 2a513d4d66c9..2309fd0205f3 100644
+--- a/pkgs/development/python-modules/qcs-sdk-python/Cargo.lock
++++ b/pkgs/development/python-modules/qcs-sdk-python/Cargo.lock
+@@ -311,9 +311,9 @@ checksum = "5ce89b21cab1437276d2650d57e971f9d548a2d9037cc231abdc0562b97498ce"
+ 
+ [[package]]
+ name = "bytemuck"
+-version = "1.16.1"
++version = "1.16.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b236fc92302c97ed75b38da1f4917b5cdda4984745740f153a5d3059e48d725e"
++checksum = "102087e286b4677862ea56cf8fc58bb2cdfa8725c40ffb80fe3a008eb7f2fc83"
+ 
+ [[package]]
+ name = "byteorder"
+@@ -2674,7 +2674,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "qcs"
+-version = "0.23.1"
++version = "0.23.2"
+ dependencies = [
+  "assert2",
+  "async-trait",
+@@ -2815,7 +2815,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "qcs-sdk-python"
+-version = "0.19.2"
++version = "0.19.3"
+ dependencies = [
+  "async-trait",
+  "numpy",
+diff --git a/pkgs/development/python-modules/qcs-sdk-python/default.nix b/pkgs/development/python-modules/qcs-sdk-python/default.nix
+index 968bac2a9f9e..b0d4808f9e0c 100644
+--- a/pkgs/development/python-modules/qcs-sdk-python/default.nix
++++ b/pkgs/development/python-modules/qcs-sdk-python/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "qcs-sdk-python";
+-  version = "0.19.2";
++  version = "0.19.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "rigetti";
+     repo = "qcs-sdk-rust";
+     rev = "python/v${version}";
+-    hash = "sha256-5PQLFGZmQDpX3IUwQOZhIgSbMhW+PACdH+7ztBHN20A=";
++    hash = "sha256-TyXUkuiYdz6Z6s96DD33QdEuI0ch4hRjUGWahEBpkX4=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

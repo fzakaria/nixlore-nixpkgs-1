@@ -1,31 +1,25 @@
-From: "Shaurya Shubham" <me@shauryashubham.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update nix.gc.dates description to be more precise
-Date: Fri, 23 Aug 2024 13:50:12 +0000
-Message-ID: <336783.patch.df29c82a134a@nixpkgs.nixlore.dev>
-In-Reply-To: <336783@nixpkgs.nixlore.dev>
-References: <336783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] petsc: removed default unfree dependencies
+Date: Fri, 23 Aug 2024 13:51:42 +0000
+Message-ID: <336781.c2307144568@nixpkgs.nixlore.dev>
+In-Reply-To: <336781@nixpkgs.nixlore.dev>
+References: <336781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336783/commits/df29c82a134afedf93d794526104b2ddce46d5f1
-X-GitHub-Login: coolshaurya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336781#issuecomment-2307144568
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nix-gc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 336781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
-index 9caca5d74079..69b25d6ae648 100644
---- a/nixos/modules/services/misc/nix-gc.nix
-+++ b/nixos/modules/services/misc/nix-gc.nix
-@@ -26,7 +26,7 @@ in
-           How often or when garbage collection is performed. For most desktop and server systems
-           a sufficient garbage collection is once a week.
- 
--          The format is described in
-+          This value must be a calendar event in the format specified by
-           {manpage}`systemd.time(7)`.
-         '';
-       };
+  7 packages built:
+
+- getdp
+- petsc
+- precice
+- python311Packages.pyprecice
+- python311Packages.pyprecice.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist

@@ -1,28 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: update + unbreak on darwin
-Date: Fri, 23 Aug 2024 07:43:23 +0000
-Message-ID: <336645.c2306492025@nixpkgs.nixlore.dev>
-In-Reply-To: <336645@nixpkgs.nixlore.dev>
-References: <336645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: 0.10.2 -> 0.11.2
+Date: Fri, 23 Aug 2024 07:44:14 +0000
+Message-ID: <336687.r2256585267@nixpkgs.nixlore.dev>
+In-Reply-To: <336687@nixpkgs.nixlore.dev>
+References: <336687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336645#issuecomment-2306492025
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336687#pullrequestreview-2256585267
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
-
-- lua51Packages.luarocks-build-treesitter-parser-cpp
-- lua51Packages.tree-sitter-norg
-- lua52Packages.luarocks-build-treesitter-parser-cpp
-- lua52Packages.tree-sitter-norg
-- lua53Packages.luarocks-build-treesitter-parser-cpp
-- lua53Packages.tree-sitter-norg
-- lua54Packages.luarocks-build-treesitter-parser-cpp
-- lua54Packages.tree-sitter-norg
-- luajitPackages.luarocks-build-treesitter-parser-cpp
-- luajitPackages.tree-sitter-norg
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

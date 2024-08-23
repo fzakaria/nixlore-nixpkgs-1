@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manga-tui: init at 0.2.0
-Date: Fri, 23 Aug 2024 22:35:16 +0000
-Message-ID: <334706.c2307889805@nixpkgs.nixlore.dev>
-In-Reply-To: <334706@nixpkgs.nixlore.dev>
-References: <334706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifm-web: init at 4.0.2
+Date: Fri, 23 Aug 2024 23:06:48 +0000
+Message-ID: <334559.c2307909772@nixpkgs.nixlore.dev>
+In-Reply-To: <334559@nixpkgs.nixlore.dev>
+References: <334559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334706#issuecomment-2307889805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559#issuecomment-2307909772
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have no way to avoid the lock files at this point, so what shell we do? When we have one we are going to slowly drop them
+Result of `nixpkgs-review pr 334559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- ifm-web

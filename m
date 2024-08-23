@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_image: fix build with clang 16
-Date: Fri, 23 Aug 2024 11:51:40 +0000
-Message-ID: <329809.c2306932673@nixpkgs.nixlore.dev>
-In-Reply-To: <329809@nixpkgs.nixlore.dev>
-References: <329809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix webstorm vmoptions
+Date: Fri, 23 Aug 2024 12:24:44 +0000
+Message-ID: <329707.r2257106074@nixpkgs.nixlore.dev>
+In-Reply-To: <329707@nixpkgs.nixlore.dev>
+References: <329707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329809#issuecomment-2306932673
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329707#pullrequestreview-2257106074
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rookie question - would this go into `staging`, given the somewhat high number of rebuilds?
+Approved.
+
+unfortunately this is correct :c thanks!
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,51 +1,178 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [release-24.05] buildkite-agent: 3.59.0 -> 3.77.0
-Date: Fri, 23 Aug 2024 11:41:48 +0000
-Message-ID: <336755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildkite-agent: move to by-name
+Date: Fri, 23 Aug 2024 11:41:49 +0000
+Message-ID: <336755.patch.e3fa245e259b@nixpkgs.nixlore.dev>
+In-Reply-To: <336755@nixpkgs.nixlore.dev>
+References: <336755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336755/commits/e3fa245e259b627523ebe1f5ebd94e7f7aafec54
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This contains the bumps of buildkite-agent to 3.77.0, without the workaround we temporarily introduced in  129558261d9f1fb92c99f93ef259c698bc93db20, as that behaviour got reverted in 3.77.0.
-
-It includes a fix for the occasionally occuring `open /dev/pts/0: permission denied` bug by upstream downgrading the `pty` library buildkite-agent was using (https://github.com/buildkite/agent/issues/2790).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7d7fd84248b387be5f21e07b3db0548e0d021505)
 ---
+ pkgs/by-name/bu/buildkite-agent/package.nix   | 65 +++++++++++++++++++
+ .../buildkite-agent/default.nix               | 65 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 65 insertions(+), 67 deletions(-)
+ create mode 100644 pkgs/by-name/bu/buildkite-agent/package.nix
+ delete mode 100644 pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336755
-base-commit: 87e3197ad25b80bc2cef798ccb4b7c20b8f360da
+diff --git a/pkgs/by-name/bu/buildkite-agent/package.nix b/pkgs/by-name/bu/buildkite-agent/package.nix
+new file mode 100644
+index 000000000000..9189c5963824
+--- /dev/null
++++ b/pkgs/by-name/bu/buildkite-agent/package.nix
+@@ -0,0 +1,65 @@
++{ fetchFromGitHub
++, lib
++, buildGoModule
++, makeWrapper
++, coreutils
++, git
++, openssh
++, bash
++, gnused
++, gnugrep
++, gitUpdater
++, nixosTests
++}:
++buildGoModule rec {
++  pname = "buildkite-agent";
++  version = "3.59.0";
++
++  src = fetchFromGitHub {
++    owner = "buildkite";
++    repo = "agent";
++    rev = "v${version}";
++    sha256 = "sha256-pYaxjXoNn6MOE2oHUSKrBzP5oKhtfJwSHFCkcpkyzas=";
++  };
++
++  vendorHash = "sha256-JSuam9Tn+ZekfLrj78tBncH7Q2aP4CaUgaaDkJ/azEw=";
++
++  postPatch = ''
++    substituteInPlace clicommand/agent_start.go --replace /bin/bash ${bash}/bin/bash
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  doCheck = false;
++
++  postInstall = ''
++    # Fix binary name
++    mv $out/bin/{agent,buildkite-agent}
++
++    # These are runtime dependencies
++    wrapProgram $out/bin/buildkite-agent \
++      --prefix PATH : '${lib.makeBinPath [ openssh git coreutils gnused gnugrep ]}'
++  '';
++
++  passthru = {
++    tests.smoke-test = nixosTests.buildkite-agents;
++    updateScript = gitUpdater {
++      rev-prefix = "v";
++    };
++  };
++
++  meta = with lib; {
++    description = "Build runner for buildkite.com";
++    longDescription = ''
++      The buildkite-agent is a small, reliable, and cross-platform build runner
++      that makes it easy to run automated builds on your own infrastructure.
++      It’s main responsibilities are polling buildkite.com for work, running
++      build jobs, reporting back the status code and output log of the job,
++      and uploading the job's artifacts.
++    '';
++    homepage = "https://buildkite.com/docs/agent";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pawelpacana zimbatm jsoo1 techknowlogick ];
++    platforms = with platforms; unix ++ darwin;
++  };
++}
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+deleted file mode 100644
+index 9189c5963824..000000000000
+--- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{ fetchFromGitHub
+-, lib
+-, buildGoModule
+-, makeWrapper
+-, coreutils
+-, git
+-, openssh
+-, bash
+-, gnused
+-, gnugrep
+-, gitUpdater
+-, nixosTests
+-}:
+-buildGoModule rec {
+-  pname = "buildkite-agent";
+-  version = "3.59.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "buildkite";
+-    repo = "agent";
+-    rev = "v${version}";
+-    sha256 = "sha256-pYaxjXoNn6MOE2oHUSKrBzP5oKhtfJwSHFCkcpkyzas=";
+-  };
+-
+-  vendorHash = "sha256-JSuam9Tn+ZekfLrj78tBncH7Q2aP4CaUgaaDkJ/azEw=";
+-
+-  postPatch = ''
+-    substituteInPlace clicommand/agent_start.go --replace /bin/bash ${bash}/bin/bash
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  doCheck = false;
+-
+-  postInstall = ''
+-    # Fix binary name
+-    mv $out/bin/{agent,buildkite-agent}
+-
+-    # These are runtime dependencies
+-    wrapProgram $out/bin/buildkite-agent \
+-      --prefix PATH : '${lib.makeBinPath [ openssh git coreutils gnused gnugrep ]}'
+-  '';
+-
+-  passthru = {
+-    tests.smoke-test = nixosTests.buildkite-agents;
+-    updateScript = gitUpdater {
+-      rev-prefix = "v";
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "Build runner for buildkite.com";
+-    longDescription = ''
+-      The buildkite-agent is a small, reliable, and cross-platform build runner
+-      that makes it easy to run automated builds on your own infrastructure.
+-      It’s main responsibilities are polling buildkite.com for work, running
+-      build jobs, reporting back the status code and output log of the job,
+-      and uploading the job's artifacts.
+-    '';
+-    homepage = "https://buildkite.com/docs/agent";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ pawelpacana zimbatm jsoo1 techknowlogick ];
+-    platforms = with platforms; unix ++ darwin;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f54fce79166d..e177daea387e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18202,8 +18202,6 @@ with pkgs;
+ 
+   bpkg = callPackage ../development/tools/build-managers/build2/bpkg.nix { };
+ 
+-  buildkite-agent = callPackage ../development/tools/continuous-integration/buildkite-agent { };
+-
+   buildkite-agent-metrics = callPackage ../servers/monitoring/buildkite-agent-metrics { };
+ 
+   buildkite-cli = callPackage ../development/tools/continuous-integration/buildkite-cli { };

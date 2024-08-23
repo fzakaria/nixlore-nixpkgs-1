@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rsareth" <rsareth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wp-cli: fix wrapper environment
-Date: Fri, 23 Aug 2024 02:54:20 +0000
-Message-ID: <331050.c2306087940@nixpkgs.nixlore.dev>
-In-Reply-To: <331050@nixpkgs.nixlore.dev>
-References: <331050@nixpkgs.nixlore.dev>
+Subject: Re: AWS SSM agent can not get instance credentials when any docker container is running
+Date: Fri, 23 Aug 2024 06:29:24 +0000
+Message-ID: <330622.c2306383580@nixpkgs.nixlore.dev>
+In-Reply-To: <330622@nixpkgs.nixlore.dev>
+References: <330622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331050#issuecomment-2306087940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330622#issuecomment-2306383580
+X-GitHub-Login: rsareth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I found this https://forums.docker.com/t/how-to-prevent-docker-from-creating-virtual-interface-on-wrong-private-network/124552/6 and it seems that is at OS level on the networking configuration.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1921
+The workaround is in there: https://github.com/NixOS/nixpkgs/issues/109389#issue-786213418
+I just added this as mentionned in the issue:
+```nix
+{
+  networking.dhcpcd.denyInterfaces = [ "veth*" ];
+}
+```

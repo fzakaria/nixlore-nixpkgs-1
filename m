@@ -1,17 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komac: 2.2.1 -> 2.5.0 + add HeitorAugustoLN as a maintainer
-Date: Fri, 23 Aug 2024 16:52:55 +0000
-Message-ID: <329482.r2257675947@nixpkgs.nixlore.dev>
-In-Reply-To: <329482@nixpkgs.nixlore.dev>
-References: <329482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automake117x: init 1.17
+Date: Fri, 23 Aug 2024 20:45:35 +0000
+Message-ID: <329245.rc1729498558@nixpkgs.nixlore.dev>
+In-Reply-To: <329245.rc1726737316@nixpkgs.nixlore.dev>
+References: <329245@nixpkgs.nixlore.dev> <329245.rc1726737316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329482#pullrequestreview-2257675947
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329245#discussion_r1729498558
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/automake/automake-1.17.x.nix b/pkgs/development/tools/misc/automake/automake-1.17.x.nix
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+What would be a good example of a by-name package with `generic.nix` pattern?

@@ -1,49 +1,54 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glide-media-player: 0.6.3 -> 0.6.5
-Date: Fri, 23 Aug 2024 16:30:27 +0000
-Message-ID: <336814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glide-media-player: 0.6.3 -> 0.6.5
+Date: Fri, 23 Aug 2024 16:30:28 +0000
+Message-ID: <336814.patch.15966c246729@nixpkgs.nixlore.dev>
+In-Reply-To: <336814@nixpkgs.nixlore.dev>
+References: <336814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336814/commits/15966c246729a8c2b3deb80a3f13e712e40e158e
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update, mostly for rust 1.80  breakage.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gl/glide-media-player/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336814
-base-commit: d87e96e5cd2dbe3bde2bc422b5b064eac06299f0
+diff --git a/pkgs/by-name/gl/glide-media-player/package.nix b/pkgs/by-name/gl/glide-media-player/package.nix
+index a4ea3311444f..eca436d68591 100644
+--- a/pkgs/by-name/gl/glide-media-player/package.nix
++++ b/pkgs/by-name/gl/glide-media-player/package.nix
+@@ -17,26 +17,26 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "glide-media-player";
+-  version = "0.6.3";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "philn";
+     repo = "glide";
+     rev = version;
+-    hash = "sha256-rWWMMuA41uFWazIJBVLxzaCrR5X5tI4x+GXXYkfeqz8=";
++    hash = "sha256-gmBXUj6LxC7VDH/ni8neYivysagqcbI/UCUq9Ly3D24=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-Kvdbo5tkhwsah9W7Y5zqpoA3bVHfmjGj7Cjsqxkljls=";
++    hash = "sha256-u41H746/nPX2PmpyweUp4Y9k+XIruazgMdU6B4ig708=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace scripts/meson_post_install.py \
+       --replace-warn "gtk-update-icon-cache" "gtk4-update-icon-cache"
+-    substituteInPlace data/net.baseart.Glide.desktop \
+-      --replace-warn "Icon=net.baseart.Glide.svg" "Icon=net.baseart.Glide"
++    substituteInPlace data/net.base_art.Glide.desktop \
++      --replace-warn "Icon=net.base_art.Glide.svg" "Icon=net.baseart.Glide"
+     patchShebangs --build \
+       scripts/meson_post_install.py \
+       build-aux/cargo-build.py

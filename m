@@ -1,27 +1,27 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemctl-tui: 0.3.6 -> 0.3.7 + cleaning
-Date: Fri, 23 Aug 2024 16:55:09 +0000
-Message-ID: <336554.rc1729259838@nixpkgs.nixlore.dev>
-In-Reply-To: <336554.rc1727679460@nixpkgs.nixlore.dev>
-References: <336554@nixpkgs.nixlore.dev> <336554.rc1727679460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tauon: fix build, cleanup package
+Date: Fri, 23 Aug 2024 17:06:12 +0000
+Message-ID: <336391.rc1729274111@nixpkgs.nixlore.dev>
+In-Reply-To: <336391.rc1725696706@nixpkgs.nixlore.dev>
+References: <336391@nixpkgs.nixlore.dev> <336391.rc1725696706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336554#discussion_r1729259838
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336391#discussion_r1729274111
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/systemctl-tui/package.nix b/pkgs/by-name/sy/systemctl-tui/package.nix
-> @@ -1,30 +1,38 @@
+> diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+> @@ -46,26 +46,21 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  lib,
-> +  rustPlatform,
-> +  fetchCrate,
-> +  stdenv,
-> +  darwin,
-> +  nix-update-script,
-> +  testers,
-> +  systemctl-tui,
+> -
+> -    substituteInPlace extra/tauonmb.desktop --replace 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+> +    substituteInPlace extra/tauonmb.desktop --replace-fail 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+>    '';
+>  
+>    postBuild = ''
+> -    ./compile-phazor.sh
+> +    bash ./compile-phazor.sh
 
-It's not a big deal. I was just trying to better understand. Thanks!
+`patchShebangs` is needed since this particular script hardcodes `#!/bin/bash` which never exists on NixOS. If it was using one of the POSIX-compliant shebangs (`#!/bin/sh` or `#!/usr/bin/env bash`) then it would not be needed.

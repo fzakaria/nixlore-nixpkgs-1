@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05] zed-editor: remove package
-Date: Fri, 23 Aug 2024 13:16:30 +0000
-Message-ID: <336568.merged.1724418990@nixpkgs.nixlore.dev>
-In-Reply-To: <336568@nixpkgs.nixlore.dev>
-References: <336568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rojo: 7.4.3 -> 7.4.4
+Date: Fri, 23 Aug 2024 13:17:31 +0000
+Message-ID: <336685.r2257219469@nixpkgs.nixlore.dev>
+In-Reply-To: <336685@nixpkgs.nixlore.dev>
+References: <336685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336568
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336685#pullrequestreview-2257219469
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 05e1e2736eb197df64ef984d1ffe402e2a0f8496.
+Approved.
+
+LGTM
+
+Reviewed-by: wackbyte <wackbyte@users.noreply.github.com>

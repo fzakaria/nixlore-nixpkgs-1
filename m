@@ -1,50 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.115 -> 9.2.116
-Date: Fri, 23 Aug 2024 07:46:34 +0000
-Message-ID: <336705.c2306496873@nixpkgs.nixlore.dev>
-In-Reply-To: <336705@nixpkgs.nixlore.dev>
-References: <336705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nix-perl: fix build for 2.24
+Date: Fri, 23 Aug 2024 07:48:24 +0000
+Message-ID: <336717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336705#issuecomment-2306496873
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336717
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #336260.
 
-  32 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336717
+base-commit: c0d0fcabeef66fe41c89622cd52351c1926c3e1b

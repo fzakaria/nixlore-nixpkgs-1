@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] nginx: 1.26.1 -> 1.26.2, nginxMainline: 1.27.0 -> 1.27.1
-Date: Fri, 23 Aug 2024 20:48:45 +0000
-Message-ID: <335635.merged.1724446125@nixpkgs.nixlore.dev>
-In-Reply-To: <335635@nixpkgs.nixlore.dev>
-References: <335635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lsd: 1.1.2 -> 1.1.3
+Date: Fri, 23 Aug 2024 22:12:47 +0000
+Message-ID: <335862.merged.1724451167@nixpkgs.nixlore.dev>
+In-Reply-To: <335862@nixpkgs.nixlore.dev>
+References: <335862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335635
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335862
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 43b394aa9f470b20f0e0cb22f8200b8455d92034.
+Merged into master as baa811b7974966e90e08a560fe082cf2c04a9b25.

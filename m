@@ -1,31 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] clang-uml: remove CMAKE_BUILD_TYPE from cmakeFlags
-Date: Fri, 23 Aug 2024 20:04:43 +0000
-Message-ID: <336854.patch.81cd98b0b50d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] rsgain: remove CMAKE_BUILD_TYPE from cmakeFlags
+Date: Fri, 23 Aug 2024 20:04:44 +0000
+Message-ID: <336854.patch.71402a672f19@nixpkgs.nixlore.dev>
 In-Reply-To: <336854@nixpkgs.nixlore.dev>
 References: <336854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336854/commits/81cd98b0b50d16a210cf3b7e119ea939c2f7c128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336854/commits/71402a672f19385ad9cb2eb22c6a5834a9ca770a
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clang-uml/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/rs/rsgain/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clang-uml/package.nix b/pkgs/by-name/cl/clang-uml/package.nix
-index ec1f03499619..6bc82b7c07bf 100644
---- a/pkgs/by-name/cl/clang-uml/package.nix
-+++ b/pkgs/by-name/cl/clang-uml/package.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     yaml-cpp
-   ];
+diff --git a/pkgs/by-name/rs/rsgain/package.nix b/pkgs/by-name/rs/rsgain/package.nix
+index 2a8fa32ec554..16ba4252dd71 100644
+--- a/pkgs/by-name/rs/rsgain/package.nix
++++ b/pkgs/by-name/rs/rsgain/package.nix
+@@ -22,8 +22,6 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-kTvIMsRI99U2ovkN5pC4OUS/bJWpRYSuRcvObvQRnbQ=";
+     };
  
--  cmakeFlags = if debug then [ "-DCMAKE_BUILD_TYPE=Debug" ] else [ ];
-+  cmakeBuildType = if debug then "Debug" else "Release";
- 
-   clang = if enableLibcxx then llvmPackages.libcxxClang else llvmPackages.clang;
+-    cmakeFlags = ["-DCMAKE_BUILD_TYPE='Release'"];
+-
+     nativeBuildInputs = [pkg-config cmake];
+     buildInputs = [libebur128 taglib ffmpeg inih fmt zlib];
  

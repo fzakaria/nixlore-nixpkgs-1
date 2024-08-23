@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: drop upstreamed patch
-Date: Fri, 23 Aug 2024 07:48:58 +0000
-Message-ID: <336699.merged.1724399338@nixpkgs.nixlore.dev>
-In-Reply-To: <336699@nixpkgs.nixlore.dev>
-References: <336699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.ghc910: overrides for cabal-install and haskell-language-server.
+Date: Fri, 23 Aug 2024 07:58:22 +0000
+Message-ID: <336630.rc1728546615@nixpkgs.nixlore.dev>
+In-Reply-To: <336630.rc1728000043@nixpkgs.nixlore.dev>
+References: <336630@nixpkgs.nixlore.dev> <336630.rc1728000043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336699
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336630#discussion_r1728546615
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 51de4777a60027ffff514ff5e7dd50c805d573ea.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -14,7 +16,7 @@ self: super: {
+>    base = null;
+>    binary = null;
+>    bytestring = null;
+> -  Cabal = null;
+> +  Cabal = doDistribute self.Cabal_3_12_1_0; # GHC ships with Cabal 3.12.0.0, but there is no corresponding cabal-install
+
+I changed this line to refer to `self.ghc.version "9.10.2"`.

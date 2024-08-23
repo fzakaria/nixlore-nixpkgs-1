@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sgiath" <sgiath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cshatag: 2.1.0 -> 2.2.0
-Date: Fri, 23 Aug 2024 12:36:40 +0000
-Message-ID: <336765.patch.d01560ac29c3@nixpkgs.nixlore.dev>
-In-Reply-To: <336765@nixpkgs.nixlore.dev>
-References: <336765@nixpkgs.nixlore.dev>
+Subject: RNS python package does not recognize dependencies
+Date: Fri, 23 Aug 2024 12:38:33 +0000
+Message-ID: <336766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336765/commits/d01560ac29c32a2bfe3cf3284cc3a6569f75c855
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336766
+X-GitHub-Login: sgiath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cshatag/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I want to use binaries from [RNS package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/rns/default.nix). I am able to install it and run it but once I get to the part of the program that requires `serial` ([pyserial package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pyserial/default.nix) ) it fails with this error:
+```
+[12:33:03] Flashing RNode firmware to device on /dev/ttyACM0
+Pyserial is not installed for /nix/store/04gg5w1s662l329a8kh9xcwyp0k64v5a-python3-3.12.4/bin/python3.12. Check the README for installation instructions.
+Traceback (most recent call last):
+  File "/home/sgiath/.config/rnodeconf/update/1.72/esptool.py", line 27, in <module>
+    import serial
+ModuleNotFoundError: No module named 'serial'
+[12:33:03] Error from flasher (1) while writing.
+```
+But I can see `pyserial` listed as dependency, so I am not sure what is going on.
 
-diff --git a/pkgs/os-specific/linux/cshatag/default.nix b/pkgs/os-specific/linux/cshatag/default.nix
-index 09bea7ebdd3a..c160b5ab31b6 100644
---- a/pkgs/os-specific/linux/cshatag/default.nix
-+++ b/pkgs/os-specific/linux/cshatag/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cshatag";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Ez8zGVX10A7xuggkh3n7w/qzda8f4t6EgSc9l6SPEZQ=";
-+    sha256 = "sha256-j9qIHvQNpT282WoWEUWw9tgmvIXqwfzjnxufTvVJPYI=";
-   };
- 
--  vendorHash = "sha256-QTnwltsoyUbH4vob5go1KBrb9gwxaaPNW3S4sxVls3k=";
-+  vendorHash = "sha256-OYMnZub4Yi11uMHzL1O5l6/J1md6ORS5cWm9K4yP92Q=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `pkgs.python312Packages.rns` to your packages
+2. Run `rnodeconf --autoinstall` and select correct values for your device
+3. Once it downloads the firmware and tries to flash it, it will fail with the error above
+
+### Expected behavior
+`pyserial` is recognized as installed dependency
+
+### Notify maintainers
+
+@fabaff
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.5-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240821.c374d94`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/j8pbrsb3nybdap3hhg9kw0ffqd4rlbx6-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336766

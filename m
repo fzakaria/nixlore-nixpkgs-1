@@ -1,49 +1,50 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [release-24.05]: backport nix code owner
-Date: Fri, 23 Aug 2024 09:11:07 +0000
-Message-ID: <336734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nix: remove myself (ma27) from maintainer team
+Date: Fri, 23 Aug 2024 09:11:08 +0000
+Message-ID: <336734.patch.0ddd6ce4a909@nixpkgs.nixlore.dev>
+In-Reply-To: <336734@nixpkgs.nixlore.dev>
+References: <336734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336734/commits/0ddd6ce4a909a0121079a714c53751424c5f905c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Using Lix now 🍦
 
-So that the nix core team also get notified about backports.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7baa30273606555eb5f66876e05fc36f1ea072cb)
 ---
+ .github/CODEOWNERS                           | 4 ++--
+ pkgs/tools/package-management/nix/common.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336734
-base-commit: 154ff7330e48a35a1ef1476343e56e94b17de05e
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index ea3d88678851..a505397ffc07 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -70,8 +70,8 @@
+ /nixos/lib/make-disk-image.nix                 @raitobezarius
+ 
+ # Nix, the package manager
+-pkgs/tools/package-management/nix/                    @raitobezarius @ma27
+-nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
++pkgs/tools/package-management/nix/                    @raitobezarius
++nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius
+ 
+ # Nixpkgs documentation
+ /maintainers/scripts/db-to-md.sh @jtojnar @ryantm
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index 74287df14275..42f2fbffd5e4 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -5,7 +5,7 @@
+ , hash ? null
+ , src ? fetchFromGitHub { owner = "NixOS"; repo = "nix"; rev = version; inherit hash; }
+ , patches ? [ ]
+-, maintainers ? with lib.maintainers; [ eelco lovesegfault artturin ma27 ]
++, maintainers ? with lib.maintainers; [ eelco lovesegfault artturin ]
+ , self_attribute_name
+ }@args:
+ assert (hash == null) -> (src != null);

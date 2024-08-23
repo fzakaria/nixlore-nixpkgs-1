@@ -1,19 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update leptosfmt v0.1.18 -> v0.1.30
-Date: Fri, 23 Aug 2024 02:35:49 +0000
-Message-ID: <333046.c2306074524@nixpkgs.nixlore.dev>
-In-Reply-To: <333046@nixpkgs.nixlore.dev>
-References: <333046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.dbus: init at 0.10.0
+Date: Fri, 23 Aug 2024 02:46:56 +0000
+Message-ID: <333053.rc1728175582@nixpkgs.nixlore.dev>
+In-Reply-To: <333053.rc1726712255@nixpkgs.nixlore.dev>
+References: <333053@nixpkgs.nixlore.dev> <333053.rc1726712255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333046#issuecomment-2306074524
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333053#discussion_r1728175582
+X-GitHub-Login: DarkKronicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333046` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+> @@ -1,10 +1,21 @@
+> [...]
+> +  IOKit,
+> +  CoreFoundation,
+> +  Foundation,
+> +  Security,
+> +  dbus,
+> +}:
+> +lib.makeScope newScope (
+> +  self: with self; {
 
-  1 package built:
-
-- leptosfmt
+That worked, had to add `callPackage` as well. Thanks for the review!

@@ -1,23 +1,29 @@
-From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.ghc910: overrides for cabal-install and haskell-language-server.
+Subject: [PATCH 000/100] staging-next 2024-08-23
 Date: Fri, 23 Aug 2024 07:58:22 +0000
-Message-ID: <336630.rc1728546615@nixpkgs.nixlore.dev>
-In-Reply-To: <336630.rc1728000043@nixpkgs.nixlore.dev>
-References: <336630@nixpkgs.nixlore.dev> <336630.rc1728000043@nixpkgs.nixlore.dev>
+Message-ID: <336718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336630#discussion_r1728546615
-X-GitHub-Login: SamirTalwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336718
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -14,7 +16,7 @@ self: super: {
->    base = null;
->    binary = null;
->    bytestring = null;
-> -  Cabal = null;
-> +  Cabal = doDistribute self.Cabal_3_12_1_0; # GHC ships with Cabal 3.12.0.0, but there is no corresponding cabal-install
+##### Helpful links
 
-I changed this line to refer to `self.ghc.version "9.10.2"`.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/332764
+##### Mass breakages
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336718
+base-commit: 47375cbe598f702ee6900274647b0f5b9f2ee909

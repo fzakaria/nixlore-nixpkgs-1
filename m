@@ -1,61 +1,56 @@
-From: "oluceps" <i@oluceps.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] materialgram: init at 5.4.1.1
-Date: Fri, 23 Aug 2024 00:51:51 +0000
-Message-ID: <336654.patch.9e2357e0dfc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] pyright: 1.1.376 -> 1.1.377
+Date: Fri, 23 Aug 2024 00:51:52 +0000
+Message-ID: <336654.patch.dc868e06afb1@nixpkgs.nixlore.dev>
 In-Reply-To: <336654@nixpkgs.nixlore.dev>
 References: <336654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336654/commits/9e2357e0dfc40f560375632875955fa9db4deb71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336654/commits/dc868e06afb12d5e6971228ed43daecb6fe3de1d
 X-GitHub-Login: Jahn16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: duvetfall <gh@myxa.me>
-Co-authored-by: Kamilla 'ova <me@kamillaova.dev>
 ---
- pkgs/by-name/ma/materialgram/package.nix | 34 ++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ma/materialgram/package.nix
+ pkgs/by-name/py/pyright/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-new file mode 100644
-index 000000000000..8ecbc725601f
---- /dev/null
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  telegram-desktop,
-+  lib,
-+  fetchFromGitHub,
-+}:
-+telegram-desktop.overrideAttrs (
-+  finalAttrs: previousAttrs: {
-+    pname = "materialgram";
-+    version = "5.4.1.1";
-+
-+    src = fetchFromGitHub {
-+      owner = "kukuruzka165";
-+      repo = "materialgram";
-+      rev = "refs/tags/v${finalAttrs.version}";
-+      fetchSubmodules = true;
-+      hash = "sha256-enA/8mIXcRTPGyZFgZ5Wg4fWq4fD4rtjH7bm/32FZaE";
-+    };
-+
-+    meta = previousAttrs.meta // {
-+      description = "Telegram Desktop fork with material icons and some improvements";
-+      longDescription = ''
-+        Telegram Desktop fork with Material Design and other improvements,
-+        which is based on the Telegram API and the MTProto secure protocol.
-+      '';
-+      homepage = "https://kukuruzka165.github.io/materialgram/";
-+      changelog = "https://github.com/kukuruzka165/materialgram/releases/tag/v${finalAttrs.version}";
-+      maintainers = with lib.maintainers; [
-+        oluceps
-+        aleksana
-+      ];
-+      mainProgram = "materialgram";
-+    };
-+  }
-+)
+diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
+index 555e3cab65be..5f24f8e592bc 100644
+--- a/pkgs/by-name/py/pyright/package.nix
++++ b/pkgs/by-name/py/pyright/package.nix
+@@ -1,13 +1,13 @@
+ { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
+ 
+ let
+-  version = "1.1.376";
++  version = "1.1.377";
+ 
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "pyright";
+     rev = "${version}";
+-    hash = "sha256-OxLZF2ZqAHdiXRAO+bC9e9gU05di+NufZhmN/wesm3I=";
++    hash = "sha256-OvdA3IFUdeBEU97+F9C86k6PDGOYggExj+ZoIt77PuI=";
+   };
+ 
+   patchedPackageJSON = runCommand "package.json" { } ''
+@@ -37,7 +37,7 @@ let
+     pname = "pyright-internal";
+     inherit version src;
+     sourceRoot = "${src.name}/packages/pyright-internal";
+-    npmDepsHash = "sha256-j7+uigtOnYFqHKxcnOJWaQcvGoHJ5FM3BkW6folfkuw=";
++    npmDepsHash = "sha256-nvqg0145zW+4uvgoATWqzexQVmUBmateowxd6E14Tl8=";
+     dontNpmBuild = true;
+     installPhase = ''
+       runHook preInstall
+@@ -51,7 +51,7 @@ buildNpmPackage rec {
+   inherit version src;
+ 
+   sourceRoot = "${src.name}/packages/pyright";
+-  npmDepsHash = "sha256-m66enEsj5G0jq3xTnJySIc9bS9SW6YagO00H37lIEIU=";
++  npmDepsHash = "sha256-aTBk8O6yEwOt1N/WaFOOfPZvfILZ5x7E2vm9N7+qth4=";
+ 
+   postPatch = ''
+     chmod +w ../../

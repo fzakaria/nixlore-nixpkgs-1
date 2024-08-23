@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tokei: 12.1.2 -> 13.0.0-alpha.4
-Date: Fri, 23 Aug 2024 05:59:40 +0000
-Message-ID: <336118.c2306349372@nixpkgs.nixlore.dev>
-In-Reply-To: <336118@nixpkgs.nixlore.dev>
-References: <336118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pluginupdate.py: add support for adding/updating individual plugins
+Date: Fri, 23 Aug 2024 07:33:04 +0000
+Message-ID: <336137.c2306474397@nixpkgs.nixlore.dev>
+In-Reply-To: <336137@nixpkgs.nixlore.dev>
+References: <336137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336118#issuecomment-2306349372
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336137#issuecomment-2306474397
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken: https://github.com/XAMPPRocky/tokei/issues/1145#issuecomment-2306329950.
+I am reviewing (and merging with the help of GaetanLepage) all `vimPlugins.*` PRs, so conflicts here are probably to stay until merge (they are not worth solving, if next merged PR will break them again + I will need to ensure sorting is correct right before merge)

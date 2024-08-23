@@ -1,15 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: use nvidia explicit sync vendored patches
-Date: Fri, 23 Aug 2024 08:29:51 +0000
-Message-ID: <336304.merged.1724401791@nixpkgs.nixlore.dev>
-In-Reply-To: <336304@nixpkgs.nixlore.dev>
-References: <336304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 23.0.1 -> 24.0.0
+Date: Fri, 23 Aug 2024 08:49:16 +0000
+Message-ID: <336377.r2256713893@nixpkgs.nixlore.dev>
+In-Reply-To: <336377@nixpkgs.nixlore.dev>
+References: <336377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336304
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336377#pullrequestreview-2256713893
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd5e392f8a92a6c8fefa4b4032c50f5b45ee5fe0.
+Approved.
+
+Change looks good, I executed some of my modules with no issue.
+
+Result of `nixpkgs-review pr 336377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- wasmtime
+- wasmtime.dev
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

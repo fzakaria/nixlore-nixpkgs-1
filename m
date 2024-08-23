@@ -1,21 +1,31 @@
-From: "hwspeedy" <hwspeedy@users.noreply.github.com>
+From: "raceordie690" <raceordie690@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
-Date: Fri, 23 Aug 2024 17:22:06 +0000
-Message-ID: <323355.c2307505089@nixpkgs.nixlore.dev>
-In-Reply-To: <323355@nixpkgs.nixlore.dev>
-References: <323355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] viber: 16.1.0.37 -> 21.8.0.11
+Date: Fri, 23 Aug 2024 17:36:33 +0000
+Message-ID: <323215.c2307526476@nixpkgs.nixlore.dev>
+In-Reply-To: <323215@nixpkgs.nixlore.dev>
+References: <323215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2307505089
-X-GitHub-Login: hwspeedy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323215#issuecomment-2307526476
+X-GitHub-Login: raceordie690
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2) 
-Okay, NixOS is something new for me - with sandboxing apps. Really demanding for my poor brain after 1 days use of NixOS :)
+This seems to still be broken.  **What's the work around?**  I've tried creating the following override but it doesn't override anything.... 
 
-"GPU OpenGL Drawing" test in hardinfo2 program is working! (Bottom)
-But you cannot call the program directly in store - not working - and fine...
+```
+  nixpkgs.overlays = [
+    ( final: previous: {
+      viber = final.unstable.viber.overrideAttrs (oldAttrs: {
+        src = final.fetchurl {
+          url = "https://web.archive.org/web/20240114085219/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
+          sha256 = "sha256-RrObmN21QOm5nk0R2avgCH0ulrfiUIo2PnyYWvQaGVw"; # same hash as original commit in this PR https://github.com/NixO
+S/nixpkgs/pull/323215
+        };
+      });
+    })
+  ];
+```
 
-So 2 is closed.
+Robert

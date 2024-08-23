@@ -1,33 +1,62 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "camerondugan" <camerondugan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic: 0.7.0-unstable-2024-08-10 -> 0.8.0
-Date: Fri, 23 Aug 2024 21:29:34 +0000
-Message-ID: <336799.c2307834906@nixpkgs.nixlore.dev>
-In-Reply-To: <336799@nixpkgs.nixlore.dev>
-References: <336799@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fastcompmgr
+Date: Fri, 23 Aug 2024 21:33:02 +0000
+Message-ID: <336772.c2307838361@nixpkgs.nixlore.dev>
+In-Reply-To: <336772@nixpkgs.nixlore.dev>
+References: <336772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336799#issuecomment-2307834906
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336772#issuecomment-2307838361
+X-GitHub-Login: camerondugan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR builds for me on `x86_64-linux` as is and I wouldn't have opened this PR if it wouldn't.
-Additionally to `x86_64-linux`, ofborg is also able to successfully build this on `aarch64-linux`.
+Hey, I was able to get it to build with this config, I'm a complete newbie so guidance is greatly appreciated.
 
-On what architecture are you experiencing the build issues you are describing?
-Can you share logs?
+fastcompmgr.nix
+```nix
+{ 
+  stdenv,
+  fetchFromGitHub,
+  xorg,
+  pkgs,
+}:
+stdenv.mkDerivation {
+  pname = "fastcompmgr";
+  version = "0.3";
+  src = fetchFromGitHub {
+    owner  = "tycho-kirchner";
+    repo = "fastcompmgr";
+    rev = "v0.3";
+    sha256 = "sha256-UKX0gjhbbXSXfyw/NGA31vTOfgd4kdnxO7lIs+mkgFs=";
+  };
 
-Also I don't really understand the issue with the `Cargo.lock` referring to itself, `rustic-rs`, as `0.7.0-dev` while `Cargo.toml` reads `0.8.0`.
+  nativeBuildInputs = [ pkgs.pkg-config ];
 
-For embedding version information, e.g. used by `rustic --version`, the value from `Cargo.toml` is used.
+  buildInputs = [ 
+    xorg.libX11
+    xorg.libXcomposite
+    xorg.libXdamage
+    xorg.libXfixes
+    xorg.libXrender
+  ];
 
-```shell
-# result/bin/rustic --version
-rustic 0.8.0
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/bin
+    cp fastcompmgr $out/bin
+    runHook postInstall
+  '';
+}
 ```
-
-I might be missing something here as well, so if you find the time, I would highly appreciate it if you can shed some light on what the issue with that is.
-
-And finally, rather than vendoring the whole `Cargo.lock`, I would patch the single line.
-But only if this turn out to be an issue.
+and in my default.nix:
+```nix
+let
+  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-unstable";
+  pkgs = import nixpkgs { config = {}; overlays = []; };
+in
+{
+  fastcompmgr = pkgs.callPackage ./fastcompmgr.nix { };
+}
+```

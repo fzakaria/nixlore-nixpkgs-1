@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Cronie: a new cron
-Date: Fri, 23 Aug 2024 19:13:17 +0000
-Message-ID: <336670.merged.1724440397@nixpkgs.nixlore.dev>
-In-Reply-To: <336670@nixpkgs.nixlore.dev>
-References: <336670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rojo: 7.4.3 -> 7.4.4
+Date: Fri, 23 Aug 2024 19:13:55 +0000
+Message-ID: <336685.r2257946803@nixpkgs.nixlore.dev>
+In-Reply-To: <336685@nixpkgs.nixlore.dev>
+References: <336685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336670
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336685#pullrequestreview-2257946803
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48614c893c1a5393345f8bda6f0500e86d193826.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

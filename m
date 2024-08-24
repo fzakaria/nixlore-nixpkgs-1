@@ -1,45 +1,35 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] delta: 0.18.0 -> 0.18.1
-Date: Sat, 24 Aug 2024 17:26:16 +0000
-Message-ID: <337055.patch.18c54c4743f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Back out "bats-extras: disable test to fix bat-extras.batdiff build"
+Date: Sat, 24 Aug 2024 17:26:17 +0000
+Message-ID: <337055.patch.1b92a4b9e9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <337055@nixpkgs.nixlore.dev>
 References: <337055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337055/commits/18c54c4743f3a040a3d406cfa5f3e95842337432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337055/commits/1b92a4b9e9b8994178892ff79dda8be9befc52c3
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dandavison/delta/compare/refs/tags/0.18.0...0.18.1
-Changelog: https://github.com/dandavison/delta/releases/tag/0.18.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+This backs out commit 7d37cb86ad40448057e1f05b0e6ee88c47753f20.
 ---
- pkgs/applications/version-management/delta/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/bat-extras/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/delta/default.nix b/pkgs/applications/version-management/delta/default.nix
-index 8e1bd0b2517d..64bc41ce6a18 100644
---- a/pkgs/applications/version-management/delta/default.nix
-+++ b/pkgs/applications/version-management/delta/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = "delta";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1UOVRAceZ4QlwrHWqN7YI2bMyuhwLnxJWpfyaHNNLYg=";
-+    hash = "sha256-9hi3efHzJV9jKJPSkyBaRO7hCYT17QPhw9pP/GwkMdo=";
-   };
- 
--  cargoHash = "sha256-/h7djtaTm799gjNrC6vKulwwuvrTHjlsEXbK2lDH+rc=";
-+  cargoHash = "sha256-aQaqQApoPlm/VhGs11RI9+Fk8s2czuJbOreSr3fEX+g=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
+index 00ef24a19e43..1c3a805367f2 100644
+--- a/pkgs/tools/misc/bat-extras/default.nix
++++ b/pkgs/tools/misc/bat-extras/default.nix
+@@ -68,11 +68,6 @@ let
+         echo "Couldn't find any library test suites"
+         exit 1
+       }
+-
+-      # Skip the batdiff test because it's broken
+-      # https://github.com/eth-p/bat-extras/issues/126
+-      sed -i '/test:version/a skip "batdiff test is broken."' test/suite/batdiff.sh
+-
+       ./test.sh --compiled $(printf -- "--suite %q\n" "''${!test_suites[@]}")
+       runHook postCheck
+     '';

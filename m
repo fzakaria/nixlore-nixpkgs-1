@@ -2,14 +2,14 @@ From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: disable build on hydra
 Date: Sat, 24 Aug 2024 20:48:17 +0000
-Message-ID: <334717.c2308533279@nixpkgs.nixlore.dev>
+Message-ID: <334717.closed.1724532497@nixpkgs.nixlore.dev>
 In-Reply-To: <334717@nixpkgs.nixlore.dev>
 References: <334717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334717#issuecomment-2308533279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334717
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #336882
+Closed without merging.

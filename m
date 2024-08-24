@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mesonEmulatorHook:_don=E2=80=99t_use_`lib.escap?= =?utf-8?q?eShellArg`?=
-Date: Sat, 24 Aug 2024 15:52:56 +0000
-Message-ID: <336890.c2308437487@nixpkgs.nixlore.dev>
-In-Reply-To: <336890@nixpkgs.nixlore.dev>
-References: <336890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: fix build on darwin in staging-next
+Date: Sat, 24 Aug 2024 15:53:30 +0000
+Message-ID: <337028.c2308437615@nixpkgs.nixlore.dev>
+In-Reply-To: <337028@nixpkgs.nixlore.dev>
+References: <337028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336890#issuecomment-2308437487
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337028#issuecomment-2308437615
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merge pull request #336890 from emilazy/push-xmwppmokytwn
-
-Nit: uh, I hate GitHub's default merge messages.  Not a very useful line IMHO.
+See https://discourse.nixos.org/t/on-the-future-of-darwin-sdks-or-how-you-can-stop-worrying-and-put-the-sdk-in-build-inputs/50574 :) SDKs will include all the frameworks and overriding the version will just be a matter of `buildInputs = [ apple-sdk_12 ];`. Very excited for that.

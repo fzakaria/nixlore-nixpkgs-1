@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gigahawk" <Gigahawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lz.n: 2.0.0 -> 2.2.0
-Date: Sat, 24 Aug 2024 20:41:17 +0000
-Message-ID: <336719.merged.1724532077@nixpkgs.nixlore.dev>
-In-Reply-To: <336719@nixpkgs.nixlore.dev>
-References: <336719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiseunpacker: init at 1.3.3
+Date: Sat, 24 Aug 2024 21:11:35 +0000
+Message-ID: <336611.rc1730134965@nixpkgs.nixlore.dev>
+In-Reply-To: <336611.rc1730028265@nixpkgs.nixlore.dev>
+References: <336611@nixpkgs.nixlore.dev> <336611.rc1730028265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336719
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611#discussion_r1730134965
+X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15790e1877c8879452383d594dcdfc047b4fa6e3.
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -41,6 +41,22 @@ lib.makeOverridable(
+>            unpackPhase = ''
+>              unzip -nq $src
+>              chmod -R +rw .
+> +
+> +            function unescapeNupkgPaths () {
+
+Sounds good, I'll move it to a new PR

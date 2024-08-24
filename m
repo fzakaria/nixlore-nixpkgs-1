@@ -1,38 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uproot: 5.3.10 -> 5.3.11
-Date: Sat, 24 Aug 2024 23:15:14 +0000
-Message-ID: <337107.c2308569539@nixpkgs.nixlore.dev>
-In-Reply-To: <337107@nixpkgs.nixlore.dev>
-References: <337107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove mention of key type
+Date: Sat, 24 Aug 2024 23:15:28 +0000
+Message-ID: <337083.r2259018845@nixpkgs.nixlore.dev>
+In-Reply-To: <337083@nixpkgs.nixlore.dev>
+References: <337083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337107#issuecomment-2308569539
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337083#pullrequestreview-2259018845
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337107` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  20 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

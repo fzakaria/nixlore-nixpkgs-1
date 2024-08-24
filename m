@@ -1,160 +1,163 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.openllm-core: remove
-Date: Sat, 24 Aug 2024 02:48:00 +0000
-Message-ID: <336924.patch.fedcafe70554@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.bentoml: 1.2.18 -> 1.3.3
+Date: Sat, 24 Aug 2024 02:48:01 +0000
+Message-ID: <336924.patch.569142683bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <336924@nixpkgs.nixlore.dev>
 References: <336924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336924/commits/fedcafe70554ce2286890dab0a016a6c7a03d6a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336924/commits/569142683bc2eaf0d8a83fc6c82ceeb3d68ea8cf
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openllm-core has been removed, since it is abandoned due to a change in
-philosophy
----
- .../python-modules/openllm-core/default.nix   | 106 ------------------
- pkgs/top-level/python-aliases.nix             |   1 +
- pkgs/top-level/python-packages.nix            |   2 -
- 3 files changed, 1 insertion(+), 108 deletions(-)
- delete mode 100644 pkgs/development/python-modules/openllm-core/default.nix
+Diff: https://github.com/bentoml/BentoML/compare/refs/tags/v1.2.18...v1.3.3
 
-diff --git a/pkgs/development/python-modules/openllm-core/default.nix b/pkgs/development/python-modules/openllm-core/default.nix
-deleted file mode 100644
-index 1da77dee3242..000000000000
---- a/pkgs/development/python-modules/openllm-core/default.nix
-+++ /dev/null
-@@ -1,106 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pythonOlder,
--  accelerate,
--  attrs,
--  bitsandbytes,
--  bentoml,
--  cattrs,
--  click-option-group,
--  datasets,
--  deepmerge,
--  hatch-fancy-pypi-readme,
--  hatch-vcs,
--  hatchling,
--  inflection,
--  mypy-extensions,
--  orjson,
--  peft,
+Changelog: https://github.com/bentoml/BentoML/releases/tag/v1.3.3
+---
+ .../python-modules/bentoml/default.nix        | 48 ++++++++++---------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bentoml/default.nix b/pkgs/development/python-modules/bentoml/default.nix
+index 828021217c41..f7d480485c69 100644
+--- a/pkgs/development/python-modules/bentoml/default.nix
++++ b/pkgs/development/python-modules/bentoml/default.nix
+@@ -7,6 +7,7 @@
+   hatchling,
+   hatch-vcs,
+   aiohttp,
++  aiosqlite,
+   attrs,
+   cattrs,
+   circus,
+@@ -15,25 +16,38 @@
+   cloudpickle,
+   deepmerge,
+   fs,
++  fs-s3fs,
++  grpcio,
++  grpcio-channelz,
++  grpcio-health-checking,
++  grpcio-reflection,
+   httpx,
+   httpx-ws,
+   inflection,
++  inquirerpy,
+   jinja2,
+   numpy,
+   nvidia-ml-py,
+   opentelemetry-api,
++  opentelemetry-exporter-otlp,
++  opentelemetry-exporter-otlp-proto-http,
+   opentelemetry-instrumentation,
+   opentelemetry-instrumentation-aiohttp-client,
+   opentelemetry-instrumentation-asgi,
++  opentelemetry-instrumentation-grpc,
+   opentelemetry-sdk,
+   opentelemetry-semantic-conventions,
+   opentelemetry-util-http,
+   packaging,
++  pandas,
+   pathspec,
++  pillow,
+   pip-requirements-parser,
+-  pip-tools,
+   prometheus-client,
++  protobuf,
+   psutil,
++  pyarrow,
++  pydantic,
+   python-dateutil,
+   python-json-logger,
+   python-multipart,
+@@ -44,25 +58,10 @@
+   starlette,
+   tomli,
+   tomli-w,
++  tritonclient,
++  uv,
+   uvicorn,
+   watchfiles,
+-  fs-s3fs,
+-  grpcio,
+-  grpcio-health-checking,
+-  opentelemetry-instrumentation-grpc,
+-  protobuf,
+-  grpcio-channelz,
+-  grpcio-reflection,
+-  pillow,
 -  pydantic,
--  transformers,
--  typing-extensions,
--}:
--
--buildPythonPackage rec {
--  pname = "openllm-core";
--  version = "0.5.7";
--  pyproject = true;
--
--  disabled = pythonOlder "3.8";
--
--  src = fetchFromGitHub {
--    owner = "bentoml";
--    repo = "OpenLLM";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-sEZLszzoo39WUnziHGp7zWNO0YaqkXeXAoIxvyhw42w=";
--  };
--
--  sourceRoot = "${src.name}/openllm-core";
--
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "hatch-vcs==" "hatch-vcs>=" \
--      --replace-fail "hatchling==" "hatchling>=" \
--      --replace-fail "hatch-fancy-pypi-readme==" "hatch-fancy-pypi-readme>="
--  '';
--
--  pythonRelaxDeps = [ "cattrs" ];
--
--  build-system = [
--    hatch-fancy-pypi-readme
--    hatch-vcs
--    hatchling
--  ];
--
--  dependencies = [
--    attrs
--    cattrs
--    pydantic
--    # not listed in pyproject.toml, but required at runtime
--    click-option-group
--    deepmerge
--    inflection
--    mypy-extensions
--    orjson
--    typing-extensions
--  ];
--
--  optional-dependencies = {
--    vllm = [
--      # vllm
--    ];
--    bentoml = [ bentoml ];
--    fine-tune = [
--      accelerate
--      bitsandbytes
--      datasets
--      peft
--      transformers
--      # trl
--    ] ++ transformers.optional-dependencies.torch ++ transformers.optional-dependencies.tokenizers;
--    full =
--      with optional-dependencies;
--      (
--        vllm
--        # use absolute path to disambiguate with derivbation argument
--        ++ optional-dependencies.bentoml
--        ++ fine-tune
--      );
--  };
--
--  # there is no tests
--  doCheck = false;
--
--  pythonImportsCheck = [ "openllm_core" ];
--
--  meta = with lib; {
--    description = "Core components for OpenLLM";
--    homepage = "https://github.com/bentoml/OpenLLM/tree/main/openllm-core";
--    changelog = "https://github.com/bentoml/OpenLLM/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ natsukium ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 659ab91600d3..7d7be6829f7a 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -355,6 +355,7 @@ mapAliases ({
-   openapi-schema-pydantic = throw "openapi-schema-pydantic has been removed, since it is no longer maintained"; # added 2023-10-30
-   opencv3 = throw "opencv3 has been removed as it is obsolete"; # added 2023-10-12
-   openllm-client = throw "openllm-client has been removed, since it is abandoned due to a change in philosophy"; # added 2024-08-24
-+  openllm-core = throw "openllm-core has been removed, since it is abandoned due to a change in philosophy"; # added 2024-08-24
-   opsdroid_get_image_size = opsdroid-get-image-size; # added 2023-10-16
-   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
-   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 334c3966315f..78bc9c313130 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4653,8 +4653,6 @@ self: super: with self; {
+-  pandas,
+-  pyarrow,
+-  opentelemetry-exporter-otlp-proto-http,
+-  # https://pypi.org/project/opentelemetry-exporter-jaeger-proto-grpc/
+-  # , opentelemetry-exporter-jaeger # support for this exporter ends in july 2023
+-  opentelemetry-exporter-otlp,
+-  # , opentelemetry-exporter-zipkin
+-  tritonclient,
+   # native check inputs
+   pytestCheckHook,
+   pytest-xdist,
+@@ -75,7 +74,7 @@
+ }:
  
-   openllm = callPackage ../development/python-modules/openllm { };
+ let
+-  version = "1.2.18";
++  version = "1.3.3";
+   aws = [ fs-s3fs ];
+   grpc = [
+     grpcio
+@@ -90,7 +89,10 @@ let
+   ];
+   grpc-reflection = grpc ++ [ grpcio-reflection ];
+   grpc-channelz = grpc ++ [ grpcio-channelz ];
+-  monitor-otlp = [ opentelemetry-exporter-otlp-proto-http ];
++  monitor-otlp = [
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-instrumentation-grpc
++  ];
+   # tracing-jaeger = [ opentelemetry-exporter-jaeger ];
+   tracing-otlp = [ opentelemetry-exporter-otlp ];
+   # tracing-zipkin = [ opentelemetry-exporter-zipkin ];
+@@ -126,7 +128,7 @@ buildPythonPackage {
+     owner = "bentoml";
+     repo = "BentoML";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-giZteSikwS9YEcVMPCC9h2khbBgvUPRW1biAyixO13Y=";
++    hash = "sha256-PjmXPSPukLJ+iCpBdUynhcWCfFqplmdsgj0LYpodE/c=";
+   };
  
--  openllm-core = callPackage ../development/python-modules/openllm-core { };
--
-   openstep-parser = callPackage ../development/python-modules/openstep-parser { };
+   pythonRelaxDeps = [
+@@ -148,6 +150,7 @@ buildPythonPackage {
  
-   openstep-plist = callPackage ../development/python-modules/openstep-plist { };
+   dependencies = [
+     aiohttp
++    aiosqlite
+     attrs
+     cattrs
+     circus
+@@ -159,6 +162,7 @@ buildPythonPackage {
+     httpx
+     httpx-ws
+     inflection
++    inquirerpy
+     jinja2
+     numpy
+     nvidia-ml-py
+@@ -172,7 +176,6 @@ buildPythonPackage {
+     packaging
+     pathspec
+     pip-requirements-parser
+-    pip-tools
+     prometheus-client
+     psutil
+     pydantic
+@@ -185,6 +188,7 @@ buildPythonPackage {
+     simple-di
+     starlette
+     tomli-w
++    uv
+     uvicorn
+     watchfiles
+   ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];

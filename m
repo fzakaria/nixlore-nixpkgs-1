@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2: 1.6.0 -> 1.7.0
-Date: Sat, 24 Aug 2024 15:15:31 +0000
-Message-ID: <337026.r2258760529@nixpkgs.nixlore.dev>
-In-Reply-To: <337026@nixpkgs.nixlore.dev>
-References: <337026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqld: 0.17.2 -> 0.24.18
+Date: Sat, 24 Aug 2024 15:15:38 +0000
+Message-ID: <336887.c2308427198@nixpkgs.nixlore.dev>
+In-Reply-To: <336887@nixpkgs.nixlore.dev>
+References: <336887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337026#pullrequestreview-2258760529
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336887#issuecomment-2308427198
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+@alyssais Hopefully this resolves the issues

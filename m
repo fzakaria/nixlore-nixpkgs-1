@@ -1,44 +1,53 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "coolshaurya" <coolshaurya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tkey-ssh-agent: add testVersion test
-Date: Sat, 24 Aug 2024 04:12:07 +0000
-Message-ID: <336939.patch.9a9bc42675e4@nixpkgs.nixlore.dev>
-In-Reply-To: <336939@nixpkgs.nixlore.dev>
-References: <336939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update nix.gc.dates description to be more precise
+Date: Sat, 24 Aug 2024 04:12:37 +0000
+Message-ID: <336940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336939/commits/9a9bc42675e485b4112f6a22c1ab905828259ede
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336940
+X-GitHub-Login: coolshaurya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tk/tkey-ssh-agent/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/tk/tkey-ssh-agent/package.nix b/pkgs/by-name/tk/tkey-ssh-agent/package.nix
-index 22084de6986b..99362f922532 100644
---- a/pkgs/by-name/tk/tkey-ssh-agent/package.nix
-+++ b/pkgs/by-name/tk/tkey-ssh-agent/package.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildGoModule, gitUpdater }:
-+{ lib, fetchFromGitHub, buildGoModule, gitUpdater, testers, tkey-ssh-agent }:
- 
- buildGoModule rec {
-   pname = "tkey-ssh-agent";
-@@ -17,7 +17,14 @@ buildGoModule rec {
-     "cmd/tkey-ssh-agent"
-   ];
- 
--  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+    tests = {
-+      tkey-ssh-agent-version = testers.testVersion {
-+        package = tkey-ssh-agent;
-+      };
-+    };
-+  };
- 
-   meta = with lib; {
-     description = "SSH Agent for TKey, the flexible open hardware/software USB security key";
+Update nix.gc.dates description to be more precise as it is unclear that the field must be calendar event specifically and not a time span or a timestamp.
+
+Fixed version of  #336783.
+
+## Things done
+
+(no testing done as it's just a documentation update)
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336940
+base-commit: 96b1f3bd995d7470cdad224706425e56e2efc5a3

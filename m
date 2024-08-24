@@ -1,55 +1,45 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/39] python312Packages.pyosf: modernize
-Date: Sat, 24 Aug 2024 00:37:15 +0000
-Message-ID: <336899.patch.50fd60c9f54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/39] python312Packages.pyosohotwaterapi: modernize
+Date: Sat, 24 Aug 2024 00:37:16 +0000
+Message-ID: <336899.patch.e61286763b58@nixpkgs.nixlore.dev>
 In-Reply-To: <336899@nixpkgs.nixlore.dev>
 References: <336899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/50fd60c9f54dfc7d68b6b20ed9a5cb2470ac566a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/e61286763b58b97a15c5ee6d13fb0e4205434bde
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyosf/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/pyosohotwaterapi/default.nix       | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyosf/default.nix b/pkgs/development/python-modules/pyosf/default.nix
-index 17cb05240118..be9f9d10153b 100644
---- a/pkgs/development/python-modules/pyosf/default.nix
-+++ b/pkgs/development/python-modules/pyosf/default.nix
-@@ -3,13 +3,14 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
-+  setuptools,
-   requests,
- }:
+diff --git a/pkgs/development/python-modules/pyosohotwaterapi/default.nix b/pkgs/development/python-modules/pyosohotwaterapi/default.nix
+index 137c587b6cbb..f2af54a279bc 100644
+--- a/pkgs/development/python-modules/pyosohotwaterapi/default.nix
++++ b/pkgs/development/python-modules/pyosohotwaterapi/default.nix
+@@ -25,18 +25,15 @@ buildPythonPackage rec {
+     hash = "sha256-7FLGmmndrFqSl4oC8QFIYNlFJPr+xbiZG5ZRt4vx8+s=";
+   };
  
- buildPythonPackage rec {
-   pname = "pyosf";
-   version = "1.0.5";
--  format = "setuptools";
-+  pyproject = true;
+-  postPatch = ''
+-    # https://github.com/osohotwateriot/apyosohotwaterapi/pull/3
+-    substituteInPlace requirements.txt \
+-      --replace "pre-commit" ""
+-  '';
++  # https://github.com/osohotwateriot/apyosohotwaterapi/pull/3
++  pythonRemoveDeps = [ "pre-commit" ];
  
-   disabled = pythonOlder "3.7";
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     unasync
+   ];
  
-@@ -22,12 +23,14 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "'pytest-runner', " ""
-+      --replace-fail "'pytest-runner', " ""
-   '';
- 
-   preBuild = "export HOME=$TMP";
- 
--  propagatedBuildInputs = [ requests ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ requests ];
- 
-   # Tests require network access
-   doCheck = false;
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     loguru
+     numpy

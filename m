@@ -1,56 +1,33 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/39] python312Packages.pytest-pylint: modernize
+Subject: [PATCH 1/1] kops: 1.29.2 -> 1.30.1
 Date: Sat, 24 Aug 2024 00:37:20 +0000
-Message-ID: <336899.patch.5f4c4aa31b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <336899@nixpkgs.nixlore.dev>
-References: <336899@nixpkgs.nixlore.dev>
+Message-ID: <336900.patch.b48ee6f5b652@nixpkgs.nixlore.dev>
+In-Reply-To: <336900@nixpkgs.nixlore.dev>
+References: <336900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/5f4c4aa31b1ca57fb84dbfdbb7aa73578a4967b5
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336900/commits/b48ee6f5b652442cca2e97b8879fecac7b89a8f0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pytest-pylint/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-pylint/default.nix b/pkgs/development/python-modules/pytest-pylint/default.nix
-index 7a9903def54c..5df06f4dbc35 100644
---- a/pkgs/development/python-modules/pytest-pylint/default.nix
-+++ b/pkgs/development/python-modules/pytest-pylint/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pylint,
-   pytest,
-   pytestCheckHook,
-@@ -12,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "pytest-pylint";
-   version = "0.21.0";
--  format = "setuptools";
-+  pyproject = true;
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 79dcfd2a9fc1..f1e5b9457c68 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -68,8 +68,8 @@ rec {
+   };
  
-   disabled = pythonOlder "3.7";
- 
-@@ -23,12 +24,14 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "pytest-runner" ""
-+      --replace-fail "pytest-runner" ""
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pylint
-     toml
-   ];
+   kops_1_29 = mkKops rec {
+-    version = "1.29.2";
+-    sha256 = "sha256-SRj0x9N+yfTG/UL/hu1ds46Zt6d5SUYU0PA9lPHO6jQ=";
++    version = "1.30.1";
++    sha256 = "sha256-aj2OnjkXlBEH830RoJiAlhiFfS1zjVoX38PrsgAaB7A=";
+     rev = "v${version}";
+   };
+ }

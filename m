@@ -1,58 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/39] python312Packages.semaphore-bot: modernize
-Date: Sat, 24 Aug 2024 00:37:33 +0000
-Message-ID: <336899.patch.9a435661ae65@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/39] python312Packages.skyfield: modernize
+Date: Sat, 24 Aug 2024 00:37:34 +0000
+Message-ID: <336899.patch.ff0052fbb0fa@nixpkgs.nixlore.dev>
 In-Reply-To: <336899@nixpkgs.nixlore.dev>
 References: <336899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/9a435661ae65aa067767c8c20e9bb7d819f7369e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/ff0052fbb0fa8567a57f48af2383073fa2ff2317
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/semaphore-bot/default.nix      | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/skyfield/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/semaphore-bot/default.nix b/pkgs/development/python-modules/semaphore-bot/default.nix
-index e16714bcab37..e69a920bc8ea 100644
---- a/pkgs/development/python-modules/semaphore-bot/default.nix
-+++ b/pkgs/development/python-modules/semaphore-bot/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/development/python-modules/skyfield/default.nix b/pkgs/development/python-modules/skyfield/default.nix
+index c55422a969b5..d4d6fa3f1b96 100644
+--- a/pkgs/development/python-modules/skyfield/default.nix
++++ b/pkgs/development/python-modules/skyfield/default.nix
+@@ -3,6 +3,7 @@
    buildPythonPackage,
-   fetchPypi,
+   pythonOlder,
+   fetchFromGitHub,
 +  setuptools,
-   python-dateutil,
-   attrs,
-   anyio,
-@@ -10,18 +11,22 @@
+   certifi,
+   numpy,
+   sgp4,
+@@ -16,7 +17,7 @@
  buildPythonPackage rec {
-   pname = "semaphore-bot";
-   version = "0.17.0";
+   pname = "skyfield";
+   version = "1.45";
 -  format = "setuptools";
 +  pyproject = true;
  
-   src = fetchPypi {
-     inherit version pname;
-     hash = "sha256-3zb6+HdOB6+YrVRcmIHsokFKUOlFmKCoVNllvM+aOXQ=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "anyio>=3.5.0,<=3.6.2" "anyio"
--  '';
-+  pythonRelaxDeps = [
-+    "anyio"
-+    "attrs"
-+    "python-dateutil"
-+  ];
-+
-+  build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "skyfielders";
+@@ -29,10 +30,12 @@ buildPythonPackage rec {
+   # https://github.com/skyfielders/python-skyfield/issues/582#issuecomment-822033858
+   postPatch = ''
+     substituteInPlace skyfield/tests/test_planetarylib.py \
+-      --replace "if IS_32_BIT" "if True"
++      --replace-fail "if IS_32_BIT" "if True"
+   '';
  
 -  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
 +  dependencies = [
-     anyio
-     attrs
-     python-dateutil
+     certifi
+     numpy
+     sgp4

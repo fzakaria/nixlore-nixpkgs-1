@@ -1,163 +1,213 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.bentoml: 1.2.18 -> 1.3.3
-Date: Sat, 24 Aug 2024 02:48:01 +0000
-Message-ID: <336924.patch.569142683bc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] openllm: move to top-level
+Date: Sat, 24 Aug 2024 02:48:02 +0000
+Message-ID: <336924.patch.77707d800f2f@nixpkgs.nixlore.dev>
 In-Reply-To: <336924@nixpkgs.nixlore.dev>
 References: <336924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336924/commits/569142683bc2eaf0d8a83fc6c82ceeb3d68ea8cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336924/commits/77707d800f2f37f2ab075c6c7439891f5d897f56
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bentoml/BentoML/compare/refs/tags/v1.2.18...v1.3.3
-
-Changelog: https://github.com/bentoml/BentoML/releases/tag/v1.3.3
 ---
- .../python-modules/bentoml/default.nix        | 48 ++++++++++---------
- 1 file changed, 26 insertions(+), 22 deletions(-)
+ pkgs/by-name/op/openllm/package.nix           | 76 ++++++++++++++++++
+ .../python-modules/openllm/default.nix        | 77 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 77 insertions(+), 79 deletions(-)
+ create mode 100644 pkgs/by-name/op/openllm/package.nix
+ delete mode 100644 pkgs/development/python-modules/openllm/default.nix
 
-diff --git a/pkgs/development/python-modules/bentoml/default.nix b/pkgs/development/python-modules/bentoml/default.nix
-index 828021217c41..f7d480485c69 100644
---- a/pkgs/development/python-modules/bentoml/default.nix
-+++ b/pkgs/development/python-modules/bentoml/default.nix
-@@ -7,6 +7,7 @@
-   hatchling,
-   hatch-vcs,
-   aiohttp,
-+  aiosqlite,
-   attrs,
-   cattrs,
-   circus,
-@@ -15,25 +16,38 @@
-   cloudpickle,
-   deepmerge,
-   fs,
-+  fs-s3fs,
-+  grpcio,
-+  grpcio-channelz,
-+  grpcio-health-checking,
-+  grpcio-reflection,
-   httpx,
-   httpx-ws,
-   inflection,
-+  inquirerpy,
-   jinja2,
-   numpy,
-   nvidia-ml-py,
-   opentelemetry-api,
-+  opentelemetry-exporter-otlp,
-+  opentelemetry-exporter-otlp-proto-http,
-   opentelemetry-instrumentation,
-   opentelemetry-instrumentation-aiohttp-client,
-   opentelemetry-instrumentation-asgi,
-+  opentelemetry-instrumentation-grpc,
-   opentelemetry-sdk,
-   opentelemetry-semantic-conventions,
-   opentelemetry-util-http,
-   packaging,
-+  pandas,
-   pathspec,
-+  pillow,
-   pip-requirements-parser,
--  pip-tools,
-   prometheus-client,
-+  protobuf,
-   psutil,
-+  pyarrow,
-+  pydantic,
-   python-dateutil,
-   python-json-logger,
-   python-multipart,
-@@ -44,25 +58,10 @@
-   starlette,
-   tomli,
-   tomli-w,
-+  tritonclient,
-+  uv,
-   uvicorn,
-   watchfiles,
--  fs-s3fs,
--  grpcio,
--  grpcio-health-checking,
--  opentelemetry-instrumentation-grpc,
--  protobuf,
--  grpcio-channelz,
--  grpcio-reflection,
--  pillow,
--  pydantic,
--  pandas,
--  pyarrow,
--  opentelemetry-exporter-otlp-proto-http,
--  # https://pypi.org/project/opentelemetry-exporter-jaeger-proto-grpc/
--  # , opentelemetry-exporter-jaeger # support for this exporter ends in july 2023
--  opentelemetry-exporter-otlp,
--  # , opentelemetry-exporter-zipkin
--  tritonclient,
-   # native check inputs
-   pytestCheckHook,
-   pytest-xdist,
-@@ -75,7 +74,7 @@
- }:
- 
- let
--  version = "1.2.18";
-+  version = "1.3.3";
-   aws = [ fs-s3fs ];
-   grpc = [
-     grpcio
-@@ -90,7 +89,10 @@ let
-   ];
-   grpc-reflection = grpc ++ [ grpcio-reflection ];
-   grpc-channelz = grpc ++ [ grpcio-channelz ];
--  monitor-otlp = [ opentelemetry-exporter-otlp-proto-http ];
-+  monitor-otlp = [
-+    opentelemetry-exporter-otlp-proto-http
-+    opentelemetry-instrumentation-grpc
+diff --git a/pkgs/by-name/op/openllm/package.nix b/pkgs/by-name/op/openllm/package.nix
+new file mode 100644
+index 000000000000..f25286d4608b
+--- /dev/null
++++ b/pkgs/by-name/op/openllm/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3,
++}:
++let
++  python = python3.override {
++    self = python;
++    packageOverrides = _: super: {
++      cattrs = super.cattrs.overridePythonAttrs (oldAttrs: rec {
++        version = "23.1.2";
++        build-system = [ super.poetry-core ];
++        src = oldAttrs.src.override {
++          rev = "refs/tags/v${version}";
++          hash = "sha256-YO4Clbo5fmXbysxwwM2qCHJwO5KwDC05VctRVFruJcw=";
++        };
++      });
++    };
++  };
++in
++
++python.pkgs.buildPythonApplication rec {
++  pname = "openllm";
++  version = "0.6.10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bentoml";
++    repo = "openllm";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-4KIpe6KjbBDDUj0IjzSccxjgZyBoaUVIQJYk1+W01Vo=";
++  };
++
++  pythonRemoveDeps = [
++    "pathlib"
++    "pip-requirements-parser"
 +  ];
-   # tracing-jaeger = [ opentelemetry-exporter-jaeger ];
-   tracing-otlp = [ opentelemetry-exporter-otlp ];
-   # tracing-zipkin = [ opentelemetry-exporter-zipkin ];
-@@ -126,7 +128,7 @@ buildPythonPackage {
-     owner = "bentoml";
-     repo = "BentoML";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-giZteSikwS9YEcVMPCC9h2khbBgvUPRW1biAyixO13Y=";
-+    hash = "sha256-PjmXPSPukLJ+iCpBdUynhcWCfFqplmdsgj0LYpodE/c=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -148,6 +150,7 @@ buildPythonPackage {
- 
-   dependencies = [
-     aiohttp
-+    aiosqlite
-     attrs
-     cattrs
-     circus
-@@ -159,6 +162,7 @@ buildPythonPackage {
-     httpx
-     httpx-ws
-     inflection
-+    inquirerpy
-     jinja2
-     numpy
-     nvidia-ml-py
-@@ -172,7 +176,6 @@ buildPythonPackage {
-     packaging
-     pathspec
-     pip-requirements-parser
--    pip-tools
-     prometheus-client
-     psutil
-     pydantic
-@@ -185,6 +188,7 @@ buildPythonPackage {
-     simple-di
-     starlette
-     tomli-w
++
++  pythonRelaxDeps = [ "openai" ];
++
++  build-system = with python.pkgs; [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = with python.pkgs; [
++    accelerate
++    bentoml
++    dulwich
++    nvidia-ml-py
++    openai
++    psutil
++    pyaml
++    questionary
++    tabulate
++    typer
 +    uv
-     uvicorn
-     watchfiles
-   ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
++  ];
++
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "openllm" ];
++
++  meta = with lib; {
++    description = "Run any open-source LLMs, such as Llama 3.1, Gemma, as OpenAI compatible API endpoint in the cloud";
++    homepage = "https://github.com/bentoml/OpenLLM";
++    changelog = "https://github.com/bentoml/OpenLLM/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [
++      happysalada
++      natsukium
++    ];
++    mainProgram = "openllm";
++  };
++}
+diff --git a/pkgs/development/python-modules/openllm/default.nix b/pkgs/development/python-modules/openllm/default.nix
+deleted file mode 100644
+index 2703284c50b7..000000000000
+--- a/pkgs/development/python-modules/openllm/default.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  hatch-vcs,
+-  hatchling,
+-  pythonOlder,
+-  accelerate,
+-  bentoml,
+-  dulwich,
+-  nvidia-ml-py,
+-  openai,
+-  psutil,
+-  pyaml,
+-  questionary,
+-  tabulate,
+-  typer,
+-  uv,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "openllm";
+-  version = "0.6.10";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "bentoml";
+-    repo = "openllm";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-4KIpe6KjbBDDUj0IjzSccxjgZyBoaUVIQJYk1+W01Vo=";
+-  };
+-
+-  pythonRemoveDeps = [
+-    "pathlib"
+-    "pip-requirements-parser"
+-  ];
+-
+-  pythonRelaxDeps = [ "openai" ];
+-
+-  build-system = [
+-    hatch-vcs
+-    hatchling
+-  ];
+-
+-  dependencies = [
+-    accelerate
+-    bentoml
+-    dulwich
+-    nvidia-ml-py
+-    openai
+-    psutil
+-    pyaml
+-    questionary
+-    tabulate
+-    typer
+-    uv
+-  ];
+-
+-  # no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "openllm" ];
+-
+-  meta = with lib; {
+-    description = "Run any open-source LLMs, such as Llama 3.1, Gemma, as OpenAI compatible API endpoint in the cloud";
+-    homepage = "https://github.com/bentoml/OpenLLM";
+-    changelog = "https://github.com/bentoml/OpenLLM/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      happysalada
+-      natsukium
+-    ];
+-    mainProgram = "openllm";
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 7d7be6829f7a..da0bc901b89a 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -354,6 +354,7 @@ mapAliases ({
+   openai-triton-no-cuda = triton-no-cuda; # added 2024-07-18
+   openapi-schema-pydantic = throw "openapi-schema-pydantic has been removed, since it is no longer maintained"; # added 2023-10-30
+   opencv3 = throw "opencv3 has been removed as it is obsolete"; # added 2023-10-12
++  openllm = throw "openllm has moved to pkgs.openllm"; # added 2021-12-31
+   openllm-client = throw "openllm-client has been removed, since it is abandoned due to a change in philosophy"; # added 2024-08-24
+   openllm-core = throw "openllm-core has been removed, since it is abandoned due to a change in philosophy"; # added 2024-08-24
+   opsdroid_get_image_size = opsdroid-get-image-size; # added 2023-10-16
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78bc9c313130..74f685c8bc01 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4651,8 +4651,6 @@ self: super: with self; {
+ 
+   oelint-parser = callPackage ../development/python-modules/oelint-parser { };
+ 
+-  openllm = callPackage ../development/python-modules/openllm { };
+-
+   openstep-parser = callPackage ../development/python-modules/openstep-parser { };
+ 
+   openstep-plist = callPackage ../development/python-modules/openstep-plist { };

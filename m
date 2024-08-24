@@ -1,51 +1,36 @@
-From: "meator" <meator@users.noreply.github.com>
+From: "meator" <meator.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hxtools: init at 2023122
-Date: Sat, 24 Aug 2024 13:54:24 +0000
-Message-ID: <337016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add meator
+Date: Sat, 24 Aug 2024 13:54:25 +0000
+Message-ID: <337016.patch.705286d25d72@nixpkgs.nixlore.dev>
+In-Reply-To: <337016@nixpkgs.nixlore.dev>
+References: <337016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016/commits/705286d25d7222f34cc74cd8c689a5a47a2e9760
 X-GitHub-Login: meator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`hxtools` is an accumulated tool collection of J.Engelhardt: https://inai.de/projects/hxtools/
-
-This is my first Nix package by the way. I was curious about Nix for some time now, so I wanted to try to package something. I'm open to all feedback.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [-] Tested basic functionality of all binary files (usually in `./result/bin/`) _(tested most binaries)_
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337016
-base-commit: 00c100c0233f62507d1aba488427ec243c2f7f6d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 25802a260cff..d95e70f446ed 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13161,6 +13161,13 @@
+     githubId = 191622;
+     name = "Denys Pavlov";
+   };
++  meator = {
++    email = "meator.dev@gmail.com";
++    github = "meator";
++    githubId = 67633081;
++    name = "meator";
++    keys = [ { fingerprint = "7B0F 58A5 E0F1 A2EA 1157  8A73 1A14 CB34 64CB E5BF"; } ];
++  };
+   meditans = {
+     email = "meditans@gmail.com";
+     github = "meditans";

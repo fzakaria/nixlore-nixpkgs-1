@@ -1,47 +1,48 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphqurl: add updateScript and testVersion
-Date: Sat, 24 Aug 2024 05:43:11 +0000
-Message-ID: <336950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphqurl: add updateScript and testVersion
+Date: Sat, 24 Aug 2024 05:43:12 +0000
+Message-ID: <336950.patch.ed11dd9dbbfd@nixpkgs.nixlore.dev>
+In-Reply-To: <336950@nixpkgs.nixlore.dev>
+References: <336950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336950/commits/ed11dd9dbbfdb60db10b2680f3b11a74ce5ac3e0
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/graphqurl/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336950
-base-commit: efaabf9a4054d08766f03436efdc98b5c4b4771a
+diff --git a/pkgs/by-name/gr/graphqurl/package.nix b/pkgs/by-name/gr/graphqurl/package.nix
+index 779f8b3c3f8a..706d6d011371 100644
+--- a/pkgs/by-name/gr/graphqurl/package.nix
++++ b/pkgs/by-name/gr/graphqurl/package.nix
+@@ -2,6 +2,9 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  nix-update-script,
++  testers,
++  graphqurl,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -19,6 +22,15 @@ buildNpmPackage rec {
+ 
+   dontNpmBuild = true;
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      graphqurl-version = testers.testVersion {
++        package = graphqurl;
++      };
++    };
++  };
++
+   meta = {
+     description = "CLI and JS library for making GraphQL queries";
+     homepage = "https://github.com/hasura/graphqurl";

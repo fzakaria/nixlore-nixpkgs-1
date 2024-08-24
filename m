@@ -1,26 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_19: fix building libclc, add aliases
-Date: Sat, 24 Aug 2024 13:41:58 +0000
-Message-ID: <336465.rc1729991836@nixpkgs.nixlore.dev>
-In-Reply-To: <336465.rc1726692262@nixpkgs.nixlore.dev>
-References: <336465@nixpkgs.nixlore.dev> <336465.rc1726692262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {tvheadend,antennas}: drop
+Date: Sat, 24 Aug 2024 15:38:58 +0000
+Message-ID: <336395.c2308433801@nixpkgs.nixlore.dev>
+In-Reply-To: <336395@nixpkgs.nixlore.dev>
+References: <336395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#discussion_r1729991836
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336395#issuecomment-2308433801
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libclc/find-program.patch b/pkgs/development/compilers/llvm/common/libclc/find-program.patch
-> @@ -0,0 +1,11 @@
-> +--- a/CMakeLists.txt	2024-08-21 20:41:19.301382341 -0700
-> ++++ b/CMakeLists.txt	2024-08-21 20:41:31.098001312 -0700
-> +@@ -55,7 +55,7 @@
-> +   # Import required tools
-> +   if( NOT EXISTS ${LIBCLC_CUSTOM_LLVM_TOOLS_BINARY_DIR} )
-> +     foreach( tool IN ITEMS clang llvm-as llvm-link opt )
-> +-      find_program( LLVM_TOOL_${tool} ${tool} PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )
-> ++      find_program( LLVM_TOOL_${tool} ${tool} )
+Thanks for the response, @Gooxey. Overlaying your own package should continue to work even after this PR, although you’d have to copy the NixOS module into your configuration if you use that. I packaged the Git version in https://github.com/NixOS/nixpkgs/pull/332259; if you managed to recreate that with an overlay I’d say you’re qualified to maintain it, but obviously there’s no obligation to :)
 
-If there's a mechanism, but it doesn't work, is that something that we should be fixing upstream?
+Honestly, I would be happy to just merge the update I wrote and leave the package without a maintainer for now, which I assume would make things easier for you in general, but I need someone who knows the software well enough to explain what the backwards incompatibility compared to 4.2 is and how difficult migration would be for users. If you can comment on that it’d be very helpful, as the upstream warnings about “no direct upgrade path from v4.2 to v4.3/v4.4” and the comment in https://github.com/NixOS/nixpkgs/pull/168620 saying “Updating to latest master (aka v4.3) will break configs of most people using v4.2” concern me that it would break as many people’s setups as just removing it for being unmaintained would.

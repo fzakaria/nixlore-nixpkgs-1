@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioopenexchangerates: 0.6.1 -> 0.6.2
-Date: Sat, 24 Aug 2024 23:11:27 +0000
-Message-ID: <337117.patch.efa67770f0f8@nixpkgs.nixlore.dev>
-In-Reply-To: <337117@nixpkgs.nixlore.dev>
-References: <337117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-nix-format: Mention who to ping for trouble
+Date: Sat, 24 Aug 2024 23:14:35 +0000
+Message-ID: <337118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337117/commits/efa67770f0f8fdbce239246a162d686b76726a6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337118
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioopenexchangerates/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/aioopenexchangerates/default.nix b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-index b851a4f70fb0..bb6227377203 100644
---- a/pkgs/development/python-modules/aioopenexchangerates/default.nix
-+++ b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioopenexchangerates";
--  version = "0.6.1";
-+  version = "0.6.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aioopenexchangerates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4MKx2wbveuT8YwQKo4HsFUaTpt2KInLtIvMWFxZCFmE=";
-+    hash = "sha256-XsNeIUgHFPatGAhxcwtfSXUi+0sCQf9E6GH5C8OrpJg=";
-   };
- 
-   pythonRelaxDeps = [ "pydantic" ];
+The formatting team can't be looking through all PRs to see if anybody is struggling.
+
+Similar to https://github.com/NixOS/nixpkgs/pull/337120
+
+Ping @NixOS/nix-formatting 
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337118
+base-commit: 444e5781247145a0dfbae42474fc1194f18d0db7

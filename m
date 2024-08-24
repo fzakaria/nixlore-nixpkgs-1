@@ -1,45 +1,17 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php84.extensions.redis: Fix build
-Date: Sat, 24 Aug 2024 01:46:53 +0000
-Message-ID: <336912.patch.c858bafe2e00@nixpkgs.nixlore.dev>
-In-Reply-To: <336912@nixpkgs.nixlore.dev>
-References: <336912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] signal-desktop: 7.19.0 -> 7.21.0
+Date: Sat, 24 Aug 2024 01:48:27 +0000
+Message-ID: <336826.r2258285865@nixpkgs.nixlore.dev>
+In-Reply-To: <336826@nixpkgs.nixlore.dev>
+References: <336826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336912/commits/c858bafe2e0049a95d41b4b1d130d95e17df96dd
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336826#pullrequestreview-2258285865
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/redis/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/php-packages/redis/default.nix b/pkgs/development/php-packages/redis/default.nix
-index b5219da07da3..f36568aaed17 100644
---- a/pkgs/development/php-packages/redis/default.nix
-+++ b/pkgs/development/php-packages/redis/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   php,
-   fetchFromGitHub,
-+  fetchpatch,
- }:
- 
- let
-@@ -19,6 +20,14 @@ buildPecl {
-     hash = "sha256-Ie31zak6Rqxm2+jGXWg6KN4czHe9e+190jZRQ5VoB+M=";
-   };
- 
-+  patches = [
-+    # Fix build with PHP 8.4.
-+    (fetchpatch {
-+      url = "https://github.com/phpredis/phpredis/commit/a51215ce2b22bcd1f506780c35b6833471e0b8cb.patch";
-+      hash = "sha256-DoGPMyuI/IZdF+8jG5faoyG2aM+WDz0obH6S7HoOMX8=";
-+    })
-+  ];
-+
-   internalDeps = with php.extensions; [ session ];
- 
-   meta = with lib; {
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

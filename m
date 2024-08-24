@@ -1,137 +1,77 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] dhcpcd: disable privsep by default
-Date: Sat, 24 Aug 2024 10:31:39 +0000
-Message-ID: <336988.patch.a432668acf9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/dhcpcd: remove ntpd workaround
+Date: Sat, 24 Aug 2024 10:31:40 +0000
+Message-ID: <336988.patch.aff5d1d52322@nixpkgs.nixlore.dev>
 In-Reply-To: <336988@nixpkgs.nixlore.dev>
 References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988/commits/a432668acf9db69fb9123034a56f81eb4d437b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988/commits/aff5d1d523225d86027dbebfb95c321d7760a1fa
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The priviledge separation mode has several downsides:
-
-  - it's incompatible with alternative memory allocators, including
-    graphene-hardened;
-
-  - it needs an unreleased patch to fix a crash;
-
-  - it results in none less than 6 subprocesses running at any time,
-    increasing the memory usage;
-
-  - the privileged process (albeit not doing any networking related
-    tasks) is still running as root, so it has complete access to the
-    system.
-
-Let's disable this by default and instead run dhcpcd as an unpriviledge
-user with only the necessary capabilities.
+This workaround for NTP daemons has been there for 12 years and is most
+likely not needed anymore.
 ---
- nixos/modules/services/networking/dhcpcd.nix | 16 ----------------
- nixos/tests/chrony.nix                       |  2 --
- nixos/tests/hardened.nix                     |  5 -----
- pkgs/tools/networking/dhcpcd/default.nix     | 19 ++++---------------
- 4 files changed, 4 insertions(+), 38 deletions(-)
+ nixos/modules/services/networking/dhcpcd.nix | 25 ++------------------
+ 1 file changed, 2 insertions(+), 23 deletions(-)
 
 diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 9b3269e965f5..97b9680ed951 100644
+index 97b9680ed951..502289d8820a 100644
 --- a/nixos/modules/services/networking/dhcpcd.nix
 +++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -206,22 +206,6 @@ in
+@@ -10,8 +10,6 @@ let
+   enableDHCP = config.networking.dhcpcd.enable &&
+         (config.networking.useDHCP || lib.any (i: i.useDHCP == true) interfaces);
  
-   config = lib.mkIf enableDHCP {
- 
--    assertions = [ {
--      # dhcpcd doesn't start properly with malloc ∉ [ libc scudo ]
--      # see https://github.com/NixOS/nixpkgs/issues/151696
--      assertion =
--        dhcpcd.enablePrivSep
--          -> lib.elem config.environment.memoryAllocator.provider [ "libc" "scudo" ];
--      message = ''
--        dhcpcd with privilege separation is incompatible with chosen system malloc.
--          Currently only the `libc` and `scudo` allocators are known to work.
--          To disable dhcpcd's privilege separation, overlay Nixpkgs and override dhcpcd
--          to set `enablePrivSep = false`.
--      '';
--    } ];
+-  enableNTPService = (config.services.ntp.enable || config.services.ntpd-rs.enable || config.services.openntpd.enable || config.services.chrony.enable);
 -
--    environment.etc."dhcpcd.conf".source = dhcpcdConf;
+   # Don't start dhcpcd on explicitly configured interfaces or on
+   # interfaces that are part of a bridge, bond or sit device.
+   ignoredInterfaces =
+@@ -88,23 +86,6 @@ let
+       ${cfg.extraConfig}
+     '';
+ 
+-  exitHook = pkgs.writeText "dhcpcd.exit-hook" ''
+-    ${lib.optionalString enableNTPService ''
+-      if [ "$reason" = BOUND -o "$reason" = REBOOT ]; then
+-        # Restart ntpd. We need to restart it to make sure that it will actually do something:
+-        # if ntpd cannot resolve the server hostnames in its config file, then it will never do
+-        # anything ever again ("couldn't resolve ..., giving up on it"), so we silently lose
+-        # time synchronisation. This also applies to openntpd.
+-        ${lib.optionalString config.services.ntp.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd.service || true"}
+-        ${lib.optionalString config.services.ntpd-rs.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd-rs.service || true"}
+-        ${lib.optionalString config.services.openntpd.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart openntpd.service || true"}
+-        ${lib.optionalString config.services.chrony.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart chronyd.service || true"}
+-      fi
+-    ''}
 -
-     systemd.services.dhcpcd = let
-       cfgN = config.networking;
-       hasDefaultGatewaySet = (cfgN.defaultGateway != null && cfgN.defaultGateway.address != "")
-diff --git a/nixos/tests/chrony.nix b/nixos/tests/chrony.nix
-index 2dcc363728be..9582ab14bb8f 100644
---- a/nixos/tests/chrony.nix
-+++ b/nixos/tests/chrony.nix
-@@ -13,8 +13,6 @@ import ./make-test-python.nix ({ lib, ... }:
-       specialisation.hardened.configuration = {
-         services.chrony.enableMemoryLocking = true;
-         environment.memoryAllocator.provider = "graphene-hardened";
--        # dhcpcd privsep is incompatible with graphene-hardened
--        networking.useNetworkd = true;
-       };
-     };
-   };
-diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
-index e38834961e13..0c43e3523dac 100644
---- a/nixos/tests/hardened.nix
-+++ b/nixos/tests/hardened.nix
-@@ -11,11 +11,6 @@ import ./make-test-python.nix ({ pkgs, ... } : {
-       imports = [ ../modules/profiles/hardened.nix ];
-       environment.memoryAllocator.provider = "graphene-hardened";
-       nix.settings.sandbox = false;
--      nixpkgs.overlays = [
--        (final: super: {
--          dhcpcd = super.dhcpcd.override { enablePrivSep = false; };
--        })
--      ];
-       virtualisation.emptyDiskImages = [ 4096 ];
-       boot.initrd.postDeviceCommands = ''
-         ${pkgs.dosfstools}/bin/mkfs.vfat -n EFISYS /dev/vdb
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 6221034dc285..368319195df2 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -7,7 +7,6 @@
- , runtimeShellPackage
- , runtimeShell
- , nixosTests
--, enablePrivSep ? true
- }:
+-    ${cfg.runHook}
+-  '';
+-
+ in
  
- stdenv.mkDerivation rec {
-@@ -38,17 +37,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
--  ]
--  ++ (
--    if ! enablePrivSep
--    then [ "--disable-privsep" ]
--    else [
--      "--enable-privsep"
--      # dhcpcd disables privsep if it can't find the default user,
--      # so we explicitly specify a user.
--      "--privsepuser=dhcpcd"
--    ]
--  );
-+    "--disable-privsep"
-+  ];
+ {
+@@ -217,7 +198,7 @@ in
+         wants = [ "network.target" ];
+         before = [ "network-online.target" ];
  
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-        restartTriggers = lib.optional (enableNTPService || cfg.runHook != "") [ exitHook ];
++        restartTriggers = [ cfg.runHook ];
  
-@@ -59,9 +49,8 @@ stdenv.mkDerivation rec {
-   # Check that the udev plugin got built.
-   postInstall = lib.optionalString (udev != null && stdenv.isLinux) "[ -e ${placeholder "out"}/lib/dhcpcd/dev/udev.so ]";
+         # Stopping dhcpcd during a reconfiguration is undesirable
+         # because it brings down the network interfaces configured by
+@@ -246,9 +227,7 @@ in
  
--  passthru = {
--    inherit enablePrivSep;
--    tests = { inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf; };
-+  passthru.tests = {
-+    inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf;
-   };
+     environment.systemPackages = [ dhcpcd ];
  
-   meta = with lib; {
+-    environment.etc."dhcpcd.exit-hook" = lib.mkIf (enableNTPService || cfg.runHook != "") {
+-      source = exitHook;
+-    };
++    environment.etc."dhcpcd.exit-hook".text = cfg.runHook;
+ 
+     powerManagement.resumeCommands = lib.mkIf config.systemd.services.dhcpcd.enable
+       ''

@@ -1,15 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 404 Error using `vimPluginsUpdater` due to `andsild/peskcolor.vim`
-Date: Sat, 24 Aug 2024 09:29:19 +0000
-Message-ID: <336856.closed.1724491759@nixpkgs.nixlore.dev>
-In-Reply-To: <336856@nixpkgs.nixlore.dev>
-References: <336856@nixpkgs.nixlore.dev>
+Subject: Package request: mpvScripts.autosub
+Date: Sat, 24 Aug 2024 09:47:42 +0000
+Message-ID: <336986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336856
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336986
+X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Project description**
+
+[Automatic subtitle downloading for MPV](https://github.com/davidde/mpv-autosub)
+
+**Metadata**
+
+* homepage URL: https://github.com/davidde/mpv-autosub
+* source URL: https://github.com/davidde/mpv-autosub
+* license: MIT
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336986

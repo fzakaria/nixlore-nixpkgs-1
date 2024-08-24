@@ -1,71 +1,28 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openvswitch: 3.3.0 -> 3.4.0
-Date: Sat, 24 Aug 2024 12:44:56 +0000
-Message-ID: <337006.patch.c2c1aaa22a04@nixpkgs.nixlore.dev>
-In-Reply-To: <337006@nixpkgs.nixlore.dev>
-References: <337006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
+Date: Sat, 24 Aug 2024 12:47:35 +0000
+Message-ID: <336994.c2308382986@nixpkgs.nixlore.dev>
+In-Reply-To: <336994@nixpkgs.nixlore.dev>
+References: <336994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337006/commits/c2c1aaa22a04501a12effb8043e2e20f3e8899ef
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#issuecomment-2308382986
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvswitch/ovs/blob/v3.4.0/NEWS
----
- pkgs/by-name/op/openvswitch/package.nix              |  7 ++-----
- .../op/openvswitch/patches/fix-python313.patch       | 12 ------------
- 2 files changed, 2 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/by-name/op/openvswitch/patches/fix-python313.patch
+> Can take a look into
+> 
+> ```
+> ERROR:  Error installing /nix/store/8ms1n7ms7acp8xqcsg7bdqv8bsjbjd8k-pg-1.2.3.gem:
+>         ERROR: Failed to build gem native extension.
+> 
+>     current directory: /nix/store/zv1lgkq0aza3zap1xzry95cd53973nam-ruby3.3-pg-1.2.3/lib/ruby/gems/3.3.0/gems/pg-1.2.3/ext
+> /nix/store/r0ypxm1x0jf2v1837j7kcz56kjsc7rkp-ruby-3.3.4/bin/ruby extconf.rb --with-pg-config\=/nix/store/674zd30h0laaraw77a1c4pw0av55hd08-postgresql-16.4-dev/bin/pg_config
+> Using config values from /nix/store/674zd30h0laaraw77a1c4pw0av55hd08-postgresql-16.4-dev/bin/pg_config
+> ```
+> 
+> from `/nix/store/v325dyz38dcqrpk58h20sq43xabyykpr-ruby3.3-pg-1.2.3.drv` (while building `zammod`) now.
 
-diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index 63b0e0eb232c..4502031120c0 100644
---- a/pkgs/by-name/op/openvswitch/package.nix
-+++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   kernel = lib.optional (_kernel != null) _kernel.dev;
- 
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     owner = "openvswitch";
-     repo = "ovs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZO5qECVpsJ4lqFbGqD4eokHzkBQ3mawDVUBNdva76lo=";
-+    hash = "sha256-oe6RnSEaK/mFPzTLfsyyd7wijKbv2/tlNUlXZYrb+ko=";
-   };
- 
-   outputs = [
-@@ -50,9 +50,6 @@ stdenv.mkDerivation rec {
-   patches = [
-     # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
-     ./patches/disable-bash-arg-completion-test.patch
--
--    # https://github.com/openvswitch/ovs/commit/9185793e75435d890f18d391eaaeab0ade6f1415
--    ./patches/fix-python313.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/op/openvswitch/patches/fix-python313.patch b/pkgs/by-name/op/openvswitch/patches/fix-python313.patch
-deleted file mode 100644
-index 0b68c0560d51..000000000000
---- a/pkgs/by-name/op/openvswitch/patches/fix-python313.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/tests/vlog.at b/tests/vlog.at
--index 785014956e7..efe91479a63 100644
----- a/tests/vlog.at
--+++ b/tests/vlog.at
--@@ -8,6 +8,7 @@ AT_CHECK([$PYTHON3 $srcdir/test-vlog.py --log-file log_file \
-- 
-- AT_CHECK([sed -e 's/.*-.*-.*T..:..:..Z |//' \
-- -e 's/File ".*", line [[0-9]][[0-9]]*,/File <name>, line <number>,/' \
--+-e '/\^\+/d' \
-- stderr_log], [0], [dnl
--   0  | module_0 | EMER | emergency
--   1  | module_0 | ERR | error
+I already confirmed that this happened before #294504 already. The error changes after the PR, because pg_config can't be found, but then goes back to that original error. So the change here is good, but I guess it would still be worth to look at this. Could be related to upgrading libpq from 15 to 16.

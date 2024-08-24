@@ -1,24 +1,27 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "BenChand" <BenChand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] petsc: removed default unfree dependencies
-Date: Sat, 24 Aug 2024 12:03:34 +0000
-Message-ID: <336781.rc1729948989@nixpkgs.nixlore.dev>
-In-Reply-To: <336781.rc1729234564@nixpkgs.nixlore.dev>
-References: <336781@nixpkgs.nixlore.dev> <336781.rc1729234564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgpkg: init at 0.43.1
+Date: Sat, 24 Aug 2024 12:05:25 +0000
+Message-ID: <336558.rc1729949187@nixpkgs.nixlore.dev>
+In-Reply-To: <336558.rc1728854332@nixpkgs.nixlore.dev>
+References: <336558@nixpkgs.nixlore.dev> <336558.rc1728854332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336781#discussion_r1729948989
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336558#discussion_r1729949187
+X-GitHub-Login: BenChand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/getdp/default.nix b/pkgs/applications/science/math/getdp/default.nix
-> @@ -1,14 +1,15 @@
->  { lib, stdenv, fetchurl, cmake, gfortran, blas, lapack, mpi, petsc, python3 }:
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +  mpiSupport = petsc.passthru.mpiSupport;
-> +in stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/im/imgpkg/package.nix b/pkgs/by-name/im/imgpkg/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  ldflags = [ "-X=carvel.dev/imgpkg/pkg/imgpkg/cmd.Version=${version}" ];
+> +
+> +  meta = {
+> +    description = "Store application configuration files in Docker/OCI registries";
+> +    homepage = "https://carvel.dev/imgpkg";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ benchand ];
+> +    mainProgram = "imgpkg";
 
-No, `mpiSupport` should normally be tied to the respective flag in PETSc. Having PETSc with MPI (the default in nixpkgs) and `mpiSupport = false` in getDP leads to build error.
+Added platforms for linux and darwin

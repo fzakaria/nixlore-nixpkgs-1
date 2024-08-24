@@ -1,15 +1,17 @@
-From: "flurie" <flurie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_bazel=5F7_7.1.2_=E2=86=92_7.3.x?=
-Date: Wed, 21 Aug 2024 16:16:36 +0000
-Message-ID: <318833.c2302477240@nixpkgs.nixlore.dev>
-In-Reply-To: <318833@nixpkgs.nixlore.dev>
-References: <318833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: init @ 2.1.0
+Date: Sat, 24 Aug 2024 17:26:47 +0000
+Message-ID: <318594.c2308464096@nixpkgs.nixlore.dev>
+In-Reply-To: <318594@nixpkgs.nixlore.dev>
+References: <318594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318833#issuecomment-2302477240
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318594#issuecomment-2308464096
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtszalay has very kindly helped to get the build deps to a reproducible state, and we now have what should be a working derivation (for linux).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/complaints-about-the-adoption-of-the-autoformatter-rfc-166/51012/31

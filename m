@@ -1,32 +1,15 @@
-From: "Tygo-van-den-Hurk" <Tygo-van-den-Hurk@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Zen Browser
-Date: Sat, 24 Aug 2024 07:11:03 +0000
-Message-ID: <336965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.opentelemetry-instrumentation-grpc: fix build
+Date: Sat, 24 Aug 2024 07:11:28 +0000
+Message-ID: <336903.merged.1724483488@nixpkgs.nixlore.dev>
+In-Reply-To: <336903@nixpkgs.nixlore.dev>
+References: <336903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336965
-X-GitHub-Login: Tygo-van-den-Hurk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336903
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> Zen Browser is a privacy-focused browser built for speed and security. It offers features like multitasking with split views, workspaces, and a compact mode for smaller screens. Zen Browser aims to provide a browsing experience that prioritizes user experience and privacy.
-
-It’s an opensource alternative to the [Arc Browser](https://arc.net/).
-
-**Metadata**
-* homepage URL: https://www.zen-browser.app/
-* source URL: https://github.com/zen-browser/desktop
-* license: MLP-2.0
-* platforms: Linux, Mac, and Windows
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/336965
+Merged into master as cbdb728e6fdcccd7e403c1fe562a9506b8280ef5.

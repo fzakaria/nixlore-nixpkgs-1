@@ -1,49 +1,151 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] scs: 3.2.3 -> 3.2.7
-Date: Sat, 24 Aug 2024 14:57:10 +0000
-Message-ID: <337025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] scs: move to pkgs/by-name
+Date: Sat, 24 Aug 2024 14:57:11 +0000
+Message-ID: <337025.patch.6c54bbc79aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <337025@nixpkgs.nixlore.dev>
+References: <337025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337025/commits/6c54bbc79aa78b57d4ec4e531b8fbb69d6f807d3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/cvxgrp/scs/releases/tag/3.2.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scs/package.nix               | 52 +++++++++++++++++++
+ .../libraries/science/math/scs/default.nix    | 52 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 52 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/sc/scs/package.nix
+ delete mode 100644 pkgs/development/libraries/science/math/scs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337025
-base-commit: eb0e6df0cdd2641ec0651cd9802ff4cff3b3e915
+diff --git a/pkgs/by-name/sc/scs/package.nix b/pkgs/by-name/sc/scs/package.nix
+new file mode 100644
+index 000000000000..087f4787a53b
+--- /dev/null
++++ b/pkgs/by-name/sc/scs/package.nix
+@@ -0,0 +1,52 @@
++{ lib, stdenv, fetchFromGitHub, blas, lapack, gfortran, fixDarwinDylibNames }:
++
++assert (!blas.isILP64) && (!lapack.isILP64);
++
++stdenv.mkDerivation rec {
++  pname = "scs";
++  version = "3.2.3";
++
++  src = fetchFromGitHub {
++    owner = "cvxgrp";
++    repo = "scs";
++    rev = version;
++    sha256 = "sha256-0g0r3DNgkPZgag0qtz79Wk3Cre1I2yaabFi3OgUzgfc=";
++  };
++
++  # Actually link and add libgfortran to the rpath
++  postPatch = ''
++    substituteInPlace scs.mk \
++      --replace "#-lgfortran" "-lgfortran" \
++      --replace "gcc" "cc"
++  '';
++
++  nativeBuildInputs = lib.optional stdenv.isDarwin fixDarwinDylibNames;
++
++  buildInputs = [ blas lapack gfortran.cc.lib ];
++
++  doCheck = true;
++
++  # Test demo requires passing data and seed; numbers chosen arbitrarily.
++  postCheck = ''
++    ./out/demo_socp_indirect 42 0.42 0.42 42
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/lib
++    cp -r include $out/
++    cp out/*.a out/*.so out/*.dylib $out/lib/
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Splitting Conic Solver";
++    longDescription = ''
++      Numerical optimization package for solving large-scale convex cone problems
++    '';
++    homepage = "https://github.com/cvxgrp/scs";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = [ maintainers.bhipple ];
++  };
++}
+diff --git a/pkgs/development/libraries/science/math/scs/default.nix b/pkgs/development/libraries/science/math/scs/default.nix
+deleted file mode 100644
+index 087f4787a53b..000000000000
+--- a/pkgs/development/libraries/science/math/scs/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, blas, lapack, gfortran, fixDarwinDylibNames }:
+-
+-assert (!blas.isILP64) && (!lapack.isILP64);
+-
+-stdenv.mkDerivation rec {
+-  pname = "scs";
+-  version = "3.2.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "cvxgrp";
+-    repo = "scs";
+-    rev = version;
+-    sha256 = "sha256-0g0r3DNgkPZgag0qtz79Wk3Cre1I2yaabFi3OgUzgfc=";
+-  };
+-
+-  # Actually link and add libgfortran to the rpath
+-  postPatch = ''
+-    substituteInPlace scs.mk \
+-      --replace "#-lgfortran" "-lgfortran" \
+-      --replace "gcc" "cc"
+-  '';
+-
+-  nativeBuildInputs = lib.optional stdenv.isDarwin fixDarwinDylibNames;
+-
+-  buildInputs = [ blas lapack gfortran.cc.lib ];
+-
+-  doCheck = true;
+-
+-  # Test demo requires passing data and seed; numbers chosen arbitrarily.
+-  postCheck = ''
+-    ./out/demo_socp_indirect 42 0.42 0.42 42
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/lib
+-    cp -r include $out/
+-    cp out/*.a out/*.so out/*.dylib $out/lib/
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Splitting Conic Solver";
+-    longDescription = ''
+-      Numerical optimization package for solving large-scale convex cone problems
+-    '';
+-    homepage = "https://github.com/cvxgrp/scs";
+-    license = licenses.mit;
+-    platforms = platforms.all;
+-    maintainers = [ maintainers.bhipple ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff352964cc01..3f3741a71ad7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37184,8 +37184,6 @@ with pkgs;
+ 
+   QuadProgpp = callPackage ../development/libraries/science/math/QuadProgpp { };
+ 
+-  scs = callPackage ../development/libraries/science/math/scs { };
+-
+   sage = callPackage ../applications/science/math/sage { };
+   sageWithDoc = sage.override { withDoc = true; };
+ 

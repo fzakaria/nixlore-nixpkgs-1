@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resources: 1.5.1 -> 1.6.0
-Date: Sat, 24 Aug 2024 17:12:49 +0000
-Message-ID: <336860.c2308460333@nixpkgs.nixlore.dev>
-In-Reply-To: <336860@nixpkgs.nixlore.dev>
-References: <336860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marge-bot: fix tests
+Date: Sat, 24 Aug 2024 17:20:14 +0000
+Message-ID: <337004.r2258794961@nixpkgs.nixlore.dev>
+In-Reply-To: <337004@nixpkgs.nixlore.dev>
+References: <337004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336860#issuecomment-2308460333
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337004#pullrequestreview-2258794961
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

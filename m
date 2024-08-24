@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.apt: init at 2.8.0
-Date: Sat, 24 Aug 2024 15:35:50 +0000
-Message-ID: <337023.merged.1724513750@nixpkgs.nixlore.dev>
-In-Reply-To: <337023@nixpkgs.nixlore.dev>
-References: <337023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: fix build on darwin in staging-next
+Date: Sat, 24 Aug 2024 15:35:51 +0000
+Message-ID: <337028.c2308433028@nixpkgs.nixlore.dev>
+In-Reply-To: <337028@nixpkgs.nixlore.dev>
+References: <337028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337023
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337028#issuecomment-2308433028
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eb6256bc6197962cd0c1a0dcbc2b25736d88868.
+Interesting, did not know that, thanks for the info.

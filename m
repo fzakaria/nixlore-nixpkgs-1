@@ -1,42 +1,34 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Codeleiche" <Codeleiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: add updateScript
-Date: Sat, 24 Aug 2024 03:58:47 +0000
-Message-ID: <336935.patch.1b03e7d8e524@nixpkgs.nixlore.dev>
-In-Reply-To: <336935@nixpkgs.nixlore.dev>
-References: <336935@nixpkgs.nixlore.dev>
+Subject: Package request: frePPLe
+Date: Sat, 24 Aug 2024 04:00:21 +0000
+Message-ID: <336936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336935/commits/1b03e7d8e5249f39972ec944e74e3be61411fac9
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336936
+X-GitHub-Login: Codeleiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index 898c26b11d68..5735cd2132f7 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -3,6 +3,7 @@
- , buildGoModule
- , fetchFromGitHub
- , callPackage
-+, gitUpdater
- }:
- 
- buildGoModule rec {
-@@ -70,7 +71,10 @@ buildGoModule rec {
- 
-   doCheck = !stdenv.isDarwin;
- 
--  passthru.tests.simple = callPackage ./tests.nix { inherit version; };
-+  passthru = {
-+    tests.simple = callPackage ./tests.nix { inherit version; };
-+    updateScript = gitUpdater { };
-+  };
- 
-   meta = with lib; {
-     description = "Cloudflare Tunnel daemon, Cloudflare Access toolkit, and DNS-over-HTTPS client";
+FrePPLe is an advanced open-source supply chain planning solution that intigrates with common  ERP Solutions.
+
+I never packaged so I don't know where to start. Any help is welcome.
+
+**Metadata**
+
+* homepage URL: https://frepple.com/
+* source URL: https://github.com/frePPLe/frepple
+* license: MIT and commercial
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/336936

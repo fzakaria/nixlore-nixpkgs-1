@@ -1,73 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.python-datemath: refactor
-Date: Sat, 24 Aug 2024 07:05:29 +0000
-Message-ID: <336963.patch.01eaff8de4f3@nixpkgs.nixlore.dev>
-In-Reply-To: <336963@nixpkgs.nixlore.dev>
-References: <336963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ollama: 0.3.5 -> 0.3.8
+Date: Sat, 24 Aug 2024 07:07:38 +0000
+Message-ID: <336964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336963/commits/01eaff8de4f30fcc1f781cad0d53fe35ee0d1feb
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336964
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-datemath/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+Diff: https://github.com/ollama/ollama/compare/v0.3.5...v0.3.8
 
-diff --git a/pkgs/development/python-modules/python-datemath/default.nix b/pkgs/development/python-modules/python-datemath/default.nix
-index dbe968a8f01f..44b05d8fa72d 100644
---- a/pkgs/development/python-modules/python-datemath/default.nix
-+++ b/pkgs/development/python-modules/python-datemath/default.nix
-@@ -4,32 +4,34 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
--  pythonOlder,
--  pytestCheckHook,
-   freezegun,
-+  pytestCheckHook,
-+  pythonOlder,
-   pytz,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "python-datemath";
-   version = "3.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "nickmaccarthy";
--    repo = pname;
-+    repo = "python-datemath";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-BL+F2oHM49QiwV1/rjXz3wLp+EaTfmc5tAdlsGKq8ag=";
-   };
- 
--  dependencies = [ arrow ];
-+  build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  dependencies = [ arrow ];
- 
--  checkInputs = [
-+  nativeCheckInputs = [
-     freezegun
-+    pytestCheckHook
-     pytz
-   ];
- 
-@@ -40,7 +42,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module to emulate the date math used in SOLR and Elasticsearch";
-     homepage = "https://github.com/nickmaccarthy/python-datemath";
--     changelog = "https://github.com/nickmaccarthy/python-datemath/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/nickmaccarthy/python-datemath/blob/v${version}/CHANGELOG.md";
-     license = with lib.licenses; [ asl20 ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
+Changelog: https://github.com/ollama/ollama/releases/tag/v0.3.8
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336964
+base-commit: 1e2ad80181a1cde5132cedb8b49fa55dd0e98565

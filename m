@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php81: replace local patch with an official commit
-Date: Sat, 24 Aug 2024 12:51:39 +0000
-Message-ID: <337001.rc1729957252@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 12:53:58 +0000
+Message-ID: <337001.rc1729957539@nixpkgs.nixlore.dev>
 In-Reply-To: <337001.rc1729955756@nixpkgs.nixlore.dev>
 References: <337001@nixpkgs.nixlore.dev> <337001.rc1729955756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337001#discussion_r1729957252
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337001#discussion_r1729957539
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        (fetchpatch {
 >          url = "https://github.com/php/php-src/commit/9b4f6b09d58a4e54ee60443bf9a8b166852c03e0.patch";
 
-https://github.com/php/php-src/commit/9b4f6b09d58a4e54ee60443bf9a8b166852c03e0
-
-> This commit does not belong to any branch on this repository, and may belong to a fork outside of the repository.
+Right..

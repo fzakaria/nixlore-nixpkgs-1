@@ -1,10 +1,12 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.3.5 -> 0.3.8
-Date: Sat, 24 Aug 2024 07:07:38 +0000
-Message-ID: <336964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: 0.3.5 -> 0.3.8
+Date: Sat, 24 Aug 2024 07:07:39 +0000
+Message-ID: <336964.patch.9c1eff8077cd@nixpkgs.nixlore.dev>
+In-Reply-To: <336964@nixpkgs.nixlore.dev>
+References: <336964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336964/commits/9c1eff8077cde5e4e25c4890eccd72a1f9cf64af
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,63 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ollama/ollama/compare/v0.3.5...v0.3.8
 
 Changelog: https://github.com/ollama/ollama/releases/tag/v0.3.8
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ol/ollama/disable-lib-check.patch | 10 ----------
+ pkgs/by-name/ol/ollama/package.nix             |  8 ++------
+ 2 files changed, 2 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/by-name/ol/ollama/disable-lib-check.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336964
-base-commit: 1e2ad80181a1cde5132cedb8b49fa55dd0e98565
+diff --git a/pkgs/by-name/ol/ollama/disable-lib-check.patch b/pkgs/by-name/ol/ollama/disable-lib-check.patch
+deleted file mode 100644
+index 8ce5fcb04e25..000000000000
+--- a/pkgs/by-name/ol/ollama/disable-lib-check.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/llm/generate/gen_linux.sh
+-+++ b/llm/generate/gen_linux.sh
+-@@ -245,7 +245,6 @@
+-     if [ $(cat "${BUILD_DIR}/bin/deps.txt" | wc -l ) -lt 8 ] ; then
+-         cat "${BUILD_DIR}/bin/deps.txt"
+-         echo "ERROR: deps file short"
+--        exit 1
+-     fi
+-     compress
+- fi
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 87a9a0af891a..f3e4fbe6e2f4 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -40,13 +40,13 @@ assert builtins.elem acceleration [
+ let
+   pname = "ollama";
+   # don't forget to invalidate all hashes each update
+-  version = "0.3.5";
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     rev = "v${version}";
+-    hash = "sha256-2lPOkpZ9AmgDFoIHKi+Im1AwXnTxSY3LLtyui1ep3Dw=";
++    hash = "sha256-T7xOImZ1tdTA0JNHqQXYFBVV/78l/HOhn7TpyxsaPoQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -63,7 +63,6 @@ let
+     (preparePatch "05-default-pretokenizer.diff" "sha256-PQ0DgfzycUQ8t6S6/yjsMHHx/nFJ0w8AH6afv5Po89w=")
+     (preparePatch "06-embeddings.diff" "sha256-lqg2SI0OapD9LCoAG6MJW6HIHXEmCTv7P75rE9yq/Mo=")
+     (preparePatch "07-clip-unicode.diff" "sha256-1qMJoXhDewxsqPbmi+/7xILQfGaybZDyXc5eH0winL8=")
+-    (preparePatch "08-pooling.diff" "sha256-7meKWbr06lbVrtxau0AU9BwJ88Z9svwtDXhmHI+hYBk=")
+     (preparePatch "09-lora.diff" "sha256-tNtI3WHHjBq+PJZGJCBsXHa15dlNJeJm+IiaUbFC0LE=")
+     (preparePatch "11-phi3-sliding-window.diff" "sha256-VbcR4SLa9UXoh8Jq/bPVBerxfg68JZyWALRs7fz7hEs=")
+   ];
+@@ -179,9 +178,6 @@ goBuild (
+       # this also disables necessary patches contained in `ollama/llm/patches/`
+       # those patches are added to `llamacppPatches`, and reapplied here in the patch phase
+       ./disable-git.patch
+-      # disable a check that unnecessarily exits compilation during rocm builds
+-      # since `rocmPath` is in `LD_LIBRARY_PATH`, ollama uses rocm correctly
+-      ./disable-lib-check.patch
+     ] ++ llamacppPatches;
+     postPatch = ''
+       # replace inaccurate version number with actual release version

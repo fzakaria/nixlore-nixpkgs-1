@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqld: 0.17.2 -> 0.24.18
-Date: Sat, 24 Aug 2024 15:47:00 +0000
-Message-ID: <336887.r2258770219@nixpkgs.nixlore.dev>
-In-Reply-To: <336887@nixpkgs.nixlore.dev>
-References: <336887@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mesonEmulatorHook:_don=E2=80=99t_use_`lib.escap?= =?utf-8?q?eShellArg`?=
+Date: Sat, 24 Aug 2024 15:52:56 +0000
+Message-ID: <336890.c2308437487@nixpkgs.nixlore.dev>
+In-Reply-To: <336890@nixpkgs.nixlore.dev>
+References: <336890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336887#pullrequestreview-2258770219
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336890#issuecomment-2308437487
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Merge pull request #336890 from emilazy/push-xmwppmokytwn
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Nit: uh, I hate GitHub's default merge messages.  Not a very useful line IMHO.

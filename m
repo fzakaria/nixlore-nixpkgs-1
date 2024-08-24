@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Pantheon updates 2024-08-24 (switchboard 8.0.0)
-Date: Sat, 24 Aug 2024 13:36:25 +0000
-Message-ID: <336934.c2308398175@nixpkgs.nixlore.dev>
-In-Reply-To: <336934@nixpkgs.nixlore.dev>
-References: <336934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coursera-dl: depends on distutils
+Date: Sat, 24 Aug 2024 13:38:31 +0000
+Message-ID: <336913.merged.1724506711@nixpkgs.nixlore.dev>
+In-Reply-To: <336913@nixpkgs.nixlore.dev>
+References: <336913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934#issuecomment-2308398175
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336913
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Merged into master as eae26f8e9e18aa2fd37e40b861352dafb6f1419c.

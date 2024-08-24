@@ -1,49 +1,39 @@
-From: "galexrt" <galexrt@users.noreply.github.com>
+From: "Alexander Trost" <galexrt@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flat-remix-gtk: 20220627 -> 20240730
-Date: Sat, 24 Aug 2024 12:57:43 +0000
-Message-ID: <337009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flat-remix-gtk: 20220627 -> 20240730
+Date: Sat, 24 Aug 2024 12:57:44 +0000
+Message-ID: <337009.patch.a6dd104efedc@nixpkgs.nixlore.dev>
+In-Reply-To: <337009@nixpkgs.nixlore.dev>
+References: <337009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337009/commits/a6dd104efedc4ee9568136b5d0a8435e2e3de941
 X-GitHub-Login: galexrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated the version, [upstream changes](https://github.com/daniruiz/flat-remix-gtk/compare/20220627...20240730)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Alexander Trost <galexrt@googlemail.com>
 ---
+ pkgs/data/themes/flat-remix-gtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337009
-base-commit: 492877a74ddf4ec04549f6d75697928a7eb658ab
+diff --git a/pkgs/data/themes/flat-remix-gtk/default.nix b/pkgs/data/themes/flat-remix-gtk/default.nix
+index a569a3758357..4fb37d2cba86 100644
+--- a/pkgs/data/themes/flat-remix-gtk/default.nix
++++ b/pkgs/data/themes/flat-remix-gtk/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flat-remix-gtk";
+-  version = "20220627";
++  version = "20240730";
+ 
+   src = fetchFromGitHub {
+     owner = "daniruiz";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-z/ILu8UPbyEN/ejsxZ3CII3y3dI04ZNa1i6nyjKFis8=";
++    sha256 = "sha256-EWe84bLG14RkCNbHp0S5FbUQ5/Ye/KbCk3gPTsGg9oQ=";
+   };
+ 
+   dontBuild = true;

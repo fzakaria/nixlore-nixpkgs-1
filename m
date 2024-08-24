@@ -1,58 +1,48 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "maskudo" <maskudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `systemd-boot` doesn't understand option `reboot-for-bitlocker`.
-Date: Sat, 24 Aug 2024 16:08:02 +0000
-Message-ID: <337038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picom: 11.2 -> 12-rc2
+Date: Sat, 24 Aug 2024 16:10:06 +0000
+Message-ID: <337039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337038
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337039
+X-GitHub-Login: maskudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Changelog: https://github.com/yshui/picom/blob/next/CHANGELOG.md#v12-rc2-2024-aug-17
 
-Introduced into master via #253260, and backported to 24.05 via #332702, a new option was added to the `systemd-boot` module.
+## Things done
 
-I have tried to enable this, but `systemd-boot `does not understand the option..
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Update to NixOS 24.05
-2. Enable `rebootForBitlocker` in the relevant module.
-3. Run `sudo nixos-rebuld`
-
-### Expected behavior
-
-I expected the option to be accepted.
-
-### Additional context
-
-Logs:
-```shell
-$ sudo nixos-rebuild boot
-
-building the system configuration... /boot/efi/NIXOS/loader/loader.conf:3: Unknown line 'reboot-for-bitlocker', ignoring.
-```
-Please ignore `/boot/efi/NIXOS` - it's just the ESP, but mounted in a different place.
-
-### Notify maintainers
-
-cc: @thblt
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Could not run, command hanged.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/337038
+GitHub: https://github.com/NixOS/nixpkgs/pull/337039
+base-commit: afad26c9fcecf1c226323861c4187c7a5ba0bf93

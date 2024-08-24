@@ -1,76 +1,173 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.uproot: 5.3.10 -> 5.3.11
-Date: Sat, 24 Aug 2024 22:43:18 +0000
-Message-ID: <337107.patch.fd034b758ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <337107@nixpkgs.nixlore.dev>
-References: <337107@nixpkgs.nixlore.dev>
+Subject: Type checking is broken when using `oneOf`
+Date: Sat, 24 Aug 2024 22:45:41 +0000
+Message-ID: <337108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337107/commits/fd034b758ed6afd9e0a7d4e936edb1bb51ca92bc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337108
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/refs/tags/v5.3.10...v5.3.11
+### Describe the bug
 
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.3.11
+The module system's type-checking is broken when using `oneOf`.
+
+### Steps To Reproduce
+
+Save this as `flake.nix`:
+```
+{
+  description = "nix-type-repro";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-24.05";
+  };
+  outputs =
+    { self
+    , nixpkgs
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+      };
+    in
+    {
+      packages.${system}.default = pkgs.nixosTest {
+        name = "repro-test";
+        nodes.machine = {
+          imports = [
+            ({ lib, config, ... }: {
+              config.system.checks = [ pkgs.runCommand "repro" { } "echo ${builtins.toString config.example}" ];
+              options.example = lib.mkOption {
+                description = "repro issue";
+                type = lib.types.oneOf
+                  [
+                    (lib.types.submodule {
+                      options = {
+                        foo = lib.mkOption { };
+                      };
+                    })
+                    (lib.types.submodule {
+                      options = {
+                        bar = lib.mkOption { };
+                      };
+                    })
+                  ];
+              };
+            })
+          ];
+          example = {
+            bar = "hi";
+          };
+        };
+        testScript = ''
+          machine.start()
+          machine.wait_for_unit("multi-user.target")
+        '';
+      };
+    };
+}
+```
+This was the original incorrect repro, the correct one is edited-in above ^
+```
+{
+  description = "nix-type-repro";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-24.05";
+  };
+  outputs =
+    { self
+    , nixpkgs
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+      };
+    in
+    {
+      packages.${system}.default = pkgs.nixosTest {
+        name = "repro-test";
+        nodes.machine = {
+          imports = [
+            ({ lib, config, ... }: {                                                                            
+              config.system.checks = [ pkgs.runCommand "repro" { } "echo ${builtins.toString config.example}" ];
+              options.example = lib.mkOption {
+                description = "repro issue";            
+                type = lib.types.oneOf
+                  [                       
+                    lib.types.int
+                    (lib.types.submodule {   
+                      bar = lib.mkOption { };
+                    })                       
+                  ];                        
+              };                            
+            })      
+          ];         
+          example = {
+            bar = "hi";
+          };           
+        };             
+        testScript = ''  
+          machine.start()                                                                                                         
+          machine.wait_for_unit("multi-user.target")                                                                              
+        '';                                                                                                                       
+      };                                                                                                                          
+    };                                                                                                                            
+}
+```
+Then run `nix build`.
+
+This shows:
+```
+$ nix build
+error:
+       … while evaluating the attribute 'drvPath'
+
+         at /nix/store/5z81la6av4j0ckp0w1949lxiwjyyykks-source/lib/customisation.nix:365:7:
+
+          364|     in commonAttrs // {
+          365|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          366|       outPath = assert condition; drv.outPath;
+
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: The option `nodes.machine.example.bar' does not exist. Definition values:
+       - In `makeTest parameters': "hi"
+
+       However there are no options defined in `nodes.machine.example'. Are you sure you've
+       declared your options properly? This can happen if you e.g. declared your options in `types.submodule'
+       under `config' rather than `options'.
+
+```
+### Expected behavior
+
+Succesful evaluation
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.44, NixOS, 24.05 (Uakari), 24.05.20240810.a781ff3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/61502m9h1jl40j7sxbcyjdm6qi1k7x97-source`
+```
 ---
- .../python-modules/uproot/default.nix           | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index c4c5175b3f98..1a5bd07a01be 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -1,15 +1,21 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-   pythonOlder,
--  awkward,
--  cramjam,
-+  fetchFromGitHub,
-+
-+  # build-system
-   hatch-vcs,
-   hatchling,
-+
-+  # dependencies
-+  awkward,
-+  cramjam,
-   numpy,
-   fsspec,
-   packaging,
-+
-+  # checks
-   pandas,
-   pytestCheckHook,
-   pytest-timeout,
-@@ -20,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "5.3.10";
-+  version = "5.3.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -29,7 +35,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2cTa6AaN4BMJuzLhU9G4e0yl1kqyxblLWsSaIOHYS+o=";
-+    hash = "sha256-MQdSUB9m1BNg+/ybdNrho0V+LlNKavmFdBdBKLhHt2w=";
-   };
- 
-   build-system = [
-@@ -87,6 +93,7 @@ buildPythonPackage rec {
-     # Cyclic dependency with dask-awkward
-     "test_dask_duplicated_keys"
-     "test_decompression_executor_for_dask"
-+    "test_decompression_threadpool_executor_for_dask"
-   ];
- 
-   disabledTestPaths = [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337108

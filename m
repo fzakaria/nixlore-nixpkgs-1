@@ -1,17 +1,19 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.3.1 -> 0.3.2
-Date: Sat, 24 Aug 2024 09:57:14 +0000
-Message-ID: <336756.c2308290671@nixpkgs.nixlore.dev>
-In-Reply-To: <336756@nixpkgs.nixlore.dev>
-References: <336756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 2.1.2 -> 2.2.0
+Date: Sat, 24 Aug 2024 10:04:56 +0000
+Message-ID: <336564.r2258629408@nixpkgs.nixlore.dev>
+In-Reply-To: <336564@nixpkgs.nixlore.dev>
+References: <336564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336756#issuecomment-2308290671
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336564#pullrequestreview-2258629408
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Version 0.3.3 is already out. 😄
+Approved.
 
-Yeah, saw it this morning. Will update the pr in the evening.
+Thanks!
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

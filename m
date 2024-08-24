@@ -1,31 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] python312Packages.python-redis-lock: modernize
-Date: Sat, 24 Aug 2024 00:37:22 +0000
-Message-ID: <336899.patch.1fe9dc27f34d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] python312Packages.python-tds: modernize
+Date: Sat, 24 Aug 2024 00:37:23 +0000
+Message-ID: <336899.patch.d3bfca5b7b44@nixpkgs.nixlore.dev>
 In-Reply-To: <336899@nixpkgs.nixlore.dev>
 References: <336899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/1fe9dc27f34d214aeec51e9e9c7c8cb187b16429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/d3bfca5b7b44c7a01361371e1fa53391cefdd1e4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-redis-lock/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/python-tds/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
-index bca7ec7225d3..e50bbeff87ce 100644
---- a/pkgs/development/python-modules/python-redis-lock/default.nix
-+++ b/pkgs/development/python-modules/python-redis-lock/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   # Fix django tests
+diff --git a/pkgs/development/python-modules/python-tds/default.nix b/pkgs/development/python-modules/python-tds/default.nix
+index 5a2e8e70da6c..f4775b8e1798 100644
+--- a/pkgs/development/python-modules/python-tds/default.nix
++++ b/pkgs/development/python-modules/python-tds/default.nix
+@@ -26,12 +26,12 @@ buildPythonPackage rec {
+ 
    postPatch = ''
-     substituteInPlace tests/test_project/settings.py \
--      --replace "USE_L10N = True" ""
-+      --replace-fail "USE_L10N = True" ""
+     substituteInPlace setup.py \
+-      --replace "version.get_git_version()" '"${version}"'
++      --replace-fail "version.get_git_version()" '"${version}"'
    '';
  
-   patches = [
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ six ];
++  dependencies = [ six ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

@@ -1,31 +1,38 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/check-nix-format: Mention who to ping for trouble
-Date: Sat, 24 Aug 2024 23:14:36 +0000
-Message-ID: <337118.patch.e120425bb231@nixpkgs.nixlore.dev>
-In-Reply-To: <337118@nixpkgs.nixlore.dev>
-References: <337118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uproot: 5.3.10 -> 5.3.11
+Date: Sat, 24 Aug 2024 23:15:14 +0000
+Message-ID: <337107.c2308569539@nixpkgs.nixlore.dev>
+In-Reply-To: <337107@nixpkgs.nixlore.dev>
+References: <337107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337118/commits/e120425bb231c7b954cea3bbb469b113d651ae0e
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337107#issuecomment-2308569539
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The formatting team can't be looking through all PRs to see if anybody
-is struggling.
----
- .github/workflows/check-nix-format.yml | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 337107` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-index 96a1a0971555..22ad83ba953b 100644
---- a/.github/workflows/check-nix-format.yml
-+++ b/.github/workflows/check-nix-format.yml
-@@ -85,5 +85,6 @@ jobs:
-             echo "Some new/changed Nix files are not properly formatted"
-             echo "Please go to the Nixpkgs root directory, run \`nix-shell\`, then:"
-             echo "nixfmt ${unformattedFiles[*]@Q}"
-+            echo "If you're having trouble, please ping @NixOS/nix-formatting"
-             exit 1
-           fi
+  20 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist

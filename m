@@ -1,59 +1,102 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/tests/networking: test nameservers via DHCP
-Date: Sat, 24 Aug 2024 10:31:41 +0000
-Message-ID: <336988.patch.bad5251e874b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/dhcpcd: harden and run as unprivileged user
+Date: Sat, 24 Aug 2024 10:31:42 +0000
+Message-ID: <336988.patch.b447fd58c792@nixpkgs.nixlore.dev>
 In-Reply-To: <336988@nixpkgs.nixlore.dev>
 References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988/commits/bad5251e874bec27438cb8a613ec87e845ed437e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988/commits/b447fd58c7921b4c331760c6eebfad8d8188a19c
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/networking/networkd-and-scripted.nix | 4 ++++
- nixos/tests/networking/networkmanager.nix        | 1 +
- nixos/tests/networking/router.nix                | 1 +
- 3 files changed, 6 insertions(+)
+ nixos/modules/services/networking/dhcpcd.nix | 52 ++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-index 777c00f74e22..6b8ed50a2f19 100644
---- a/nixos/tests/networking/networkd-and-scripted.nix
-+++ b/nixos/tests/networking/networkd-and-scripted.nix
-@@ -132,6 +132,10 @@ let
-               client.wait_until_succeeds("ip addr show dev enp2s0 | grep -q '192.168.2'")
-               client.wait_until_succeeds("ip addr show dev enp2s0 | grep -q 'fd00:1234:5678:2:'")
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index 502289d8820a..572801876eab 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -10,6 +10,8 @@ let
+   enableDHCP = config.networking.dhcpcd.enable &&
+         (config.networking.useDHCP || lib.any (i: i.useDHCP == true) interfaces);
  
-+          with subtest("Wait until we have received the nameservers"):
-+              client.wait_until_succeeds("grep -q 2001:db8::1 /etc/resolv.conf")
-+              client.wait_until_succeeds("grep -q 192.168.2.1 /etc/resolv.conf")
++  useResolvConf = config.networking.resolvconf.enable;
 +
-           with subtest("Test vlan 1"):
-               client.wait_until_succeeds("ping -c 1 192.168.1.1")
-               client.wait_until_succeeds("ping -c 1 fd00:1234:5678:1::1")
-diff --git a/nixos/tests/networking/networkmanager.nix b/nixos/tests/networking/networkmanager.nix
-index bd989408df8a..70d28fe96380 100644
---- a/nixos/tests/networking/networkmanager.nix
-+++ b/nixos/tests/networking/networkmanager.nix
-@@ -121,6 +121,7 @@ let
-         static.wait_for_unit("NetworkManager.service")
- 
-         dynamic.wait_until_succeeds("cat /etc/resolv.conf | grep -q '192.168.1.1'")
-+        dynamic.wait_until_succeeds("cat /etc/resolv.conf | grep -q '2001:db8::1'")
-         static.wait_until_succeeds("cat /etc/resolv.conf | grep -q '10.10.10.10'")
-         static.wait_until_fails("cat /etc/resolv.conf | grep -q '192.168.1.1'")
+   # Don't start dhcpcd on explicitly configured interfaces or on
+   # interfaces that are part of a bridge, bond or sit device.
+   ignoredInterfaces =
+@@ -162,6 +164,19 @@ in
+       description = ''
+          Shell code that will be run after all other hooks. See
+          `man dhcpcd-run-hooks` for details on what is possible.
++
++         ::: {.note}
++         To use sudo or similar tools in your script you may have to set:
++
++             systemd.services.dhcpcd.serviceConfig.NoNewPrivileges = false;
++
++         In addition, as most of the filesystem is inaccessible to dhcpcd
++         by default, you may want to define some exceptions, e.g.
++
++             systemd.services.dhcpcd.serviceConfig.ReadOnlyPaths = [
++               "/run/user/1000/bus"  # to send desktop notifications
++             ];
++         :::
        '';
-diff --git a/nixos/tests/networking/router.nix b/nixos/tests/networking/router.nix
-index e0ad7fa01591..fab21c9e7862 100644
---- a/nixos/tests/networking/router.nix
-+++ b/nixos/tests/networking/router.nix
-@@ -72,6 +72,7 @@
-           AdvSendAdvert on;
-           AdvManagedFlag on;
-           AdvOtherConfigFlag on;
-+          RDNSS 2001:db8::1 {};
+     };
  
-           prefix fd00:1234:5678:${toString n}::/64 {
-             AdvAutonomous off;
+@@ -212,13 +227,50 @@ in
+         serviceConfig =
+           { Type = "forking";
+             PIDFile = "/run/dhcpcd/pid";
++            SupplementaryGroups = lib.optional useResolvConf "resolvconf";
++            User = "dhcpcd";
++            Group = "dhcpcd";
++            StateDirectory = "dhcpcd";
+             RuntimeDirectory = "dhcpcd";
+             ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${lib.optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
+             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
+             Restart = "always";
++            AmbientCapabilities = [ "CAP_NET_ADMIN" "CAP_NET_RAW" "CAP_NET_BIND_SERVICE" ];
++            ReadWritePaths = [ "/proc/sys/net/ipv6" ]
++              ++ lib.optionals useResolvConf [ "/etc/resolv.conf" "/run/resolvconf" ];
++            DeviceAllow = "";
++            LockPersonality = true;
++            MemoryDenyWriteExecute = true;
++            NoNewPrivileges = lib.mkDefault true;  # may be disabled for sudo in runHook
++            PrivateDevices = true;
++            PrivateMounts = true;
++            PrivateTmp = true;
++            PrivateUsers = false;
++            ProtectClock = true;
++            ProtectControlGroups = true;
++            ProtectHome = "tmpfs";  # allow exceptions to be added to ReadOnlyPaths, etc.
++            ProtectHostname = true;
++            ProtectKernelLogs = true;
++            ProtectKernelModules = true;
++            ProtectKernelTunables = true;
++            ProtectSystem = "strict";
++            RemoveIPC = true;
++            RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" "AF_PACKET" ];
++            RestrictNamespaces = true;
++            RestrictRealtime = true;
++            RestrictSUIDSGID = true;
++            SystemCallFilter = [
++              "@system-service"
++              "~@aio" "~@chown" "~@keyring" "~@memlock"
++            ];
++            SystemCallArchitectures = "native";
+           };
+       };
+ 
++    # Note: the service could run with `DynamicUser`, however that makes
++    # impossible (for no good reason, see systemd issue #20495) to disable
++    # `NoNewPrivileges` or `ProtectHome`, which users may want to in order
++    # to run certain scripts in `networking.dhcpcd.runHook`.
+     users.users.dhcpcd = {
+       isSystemUser = true;
+       group = "dhcpcd";

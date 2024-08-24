@@ -1,53 +1,107 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ayatana-indicator-bluetooth: init at 24.5.0
-Date: Sat, 24 Aug 2024 09:21:57 +0000
-Message-ID: <336982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ayatana-indicator-bluetooth: init at 24.5.0
+Date: Sat, 24 Aug 2024 09:21:58 +0000
+Message-ID: <336982.patch.613f2d5124c8@nixpkgs.nixlore.dev>
+In-Reply-To: <336982@nixpkgs.nixlore.dev>
+References: <336982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336982/commits/613f2d5124c8f7c185f30e183a8c6bfe45436f70
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards https://github.com/NixOS/nixpkgs/issues/99090.
-
-[Ayatana Indicator Bluetooth](https://github.com/AyatanaIndicators/ayatana-indicator-bluetooth), for showing & changing bluetooth settings.
-
-![image](https://github.com/user-attachments/assets/58255165-0251-4771-8acd-89d2b16dcd46)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ayatana-indicator-bluetooth/package.nix   | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/ay/ayatana-indicator-bluetooth/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336982
-base-commit: 6b80565dadd10c9e90ebbab16cc7ec700f6960f6
+diff --git a/pkgs/by-name/ay/ayatana-indicator-bluetooth/package.nix b/pkgs/by-name/ay/ayatana-indicator-bluetooth/package.nix
+new file mode 100644
+index 000000000000..59039f4f47e6
+--- /dev/null
++++ b/pkgs/by-name/ay/ayatana-indicator-bluetooth/package.nix
+@@ -0,0 +1,82 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  cmake,
++  gettext,
++  glib,
++  gobject-introspection,
++  intltool,
++  libayatana-common,
++  lomiri,
++  pkg-config,
++  systemd,
++  vala,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ayatana-indicator-bluetooth";
++  version = "24.5.0";
++
++  src = fetchFromGitHub {
++    owner = "AyatanaIndicators";
++    repo = "ayatana-indicator-bluetooth";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-EreOhrlWbSZtwazsvwWsPji2iLfQxr2LbjCI13Hrb28=";
++  };
++
++  postPatch = ''
++    substituteInPlace data/CMakeLists.txt \
++      --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})' \
++      --replace-fail '/etc' "\''${CMAKE_INSTALL_SYSCONFDIR}"
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    gettext
++    gobject-introspection
++    intltool
++    pkg-config
++    vala
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    lomiri.cmake-extras
++    glib
++    libayatana-common
++    systemd
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
++    (lib.cmakeBool "GSETTINGS_COMPILE" true)
++  ];
++
++  passthru = {
++    ayatana-indicators = {
++      ayatana-indicator-bluetooth = [
++        "ayatana"
++        "lomiri"
++      ];
++    };
++    updateScript = gitUpdater { };
++  };
++
++  meta = {
++    description = "Ayatana System Indicator for Bluetooth Management";
++    longDescription = ''
++      This Ayatana Indicator exposes bluetooth functionality via the system
++      indicator API and provides fast user controls for Bluetooth devices.
++    '';
++    homepage = "https://github.com/AyatanaIndicators/ayatana-indicator-bluetooth";
++    changelog = "https://github.com/AyatanaIndicators/ayatana-indicator-bluetooth/blob/${finalAttrs.version}/ChangeLog";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.linux;
++  };
++})

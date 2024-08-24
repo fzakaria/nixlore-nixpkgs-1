@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 24.8.5 -> 24.8.6
-Date: Sat, 24 Aug 2024 13:17:05 +0000
-Message-ID: <336920.c2308392962@nixpkgs.nixlore.dev>
-In-Reply-To: <336920@nixpkgs.nixlore.dev>
-References: <336920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
+Date: Sat, 24 Aug 2024 13:17:26 +0000
+Message-ID: <336994.c2308393058@nixpkgs.nixlore.dev>
+In-Reply-To: <336994@nixpkgs.nixlore.dev>
+References: <336994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336920#issuecomment-2308392962
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#issuecomment-2308393058
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Botan2_INCLUDE_DIRS` is set, I would assume the same for `Botan2_FullLibraryPath`, but maybe `Botan2_LDFLAGS_OTHER` should have been `Botan2_LDFLAGS`?
+I grepped for `grep -r '${postgresql' .` to get all direct references to the postgresql package and went through all of them. Everything that seemed to need a fix is in here, all the remaining references should be ok as is.
 
-https://cmake.org/cmake/help/latest/module/FindPkgConfig.html
+Except for `pgmodeler` (which will still build a while on darwin), I confirmed that all touched packages are in the same state as before #294504. Breaking in the same way, when they were before or passing, when they were before.
+
+This is ready from my side.

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hexacera" <hexacera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.safety: 3.2.5 -> 3.2.6
-Date: Sat, 24 Aug 2024 04:27:53 +0000
-Message-ID: <336632.merged.1724473673@nixpkgs.nixlore.dev>
-In-Reply-To: <336632@nixpkgs.nixlore.dev>
-References: <336632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 2.1.2 -> 2.2.0
+Date: Sat, 24 Aug 2024 04:32:00 +0000
+Message-ID: <336564.c2308073655@nixpkgs.nixlore.dev>
+In-Reply-To: <336564@nixpkgs.nixlore.dev>
+References: <336564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336632
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336564#issuecomment-2308073655
+X-GitHub-Login: hexacera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e4dbebc2950cf435eb0b6447828ea076021082f.
+Thanks @jopejoe1 ! I have switched target to staging.

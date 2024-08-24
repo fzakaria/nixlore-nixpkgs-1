@@ -1,19 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: 0.10.2 -> 0.11.2
-Date: Sat, 24 Aug 2024 12:53:43 +0000
-Message-ID: <336687.r2258693268@nixpkgs.nixlore.dev>
-In-Reply-To: <336687@nixpkgs.nixlore.dev>
-References: <336687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixStatic: use git and man in installCheckInputs
+Date: Sat, 24 Aug 2024 13:00:54 +0000
+Message-ID: <336724.r2258699589@nixpkgs.nixlore.dev>
+In-Reply-To: <336724@nixpkgs.nixlore.dev>
+References: <336724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336687#pullrequestreview-2258693268
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336724#pullrequestreview-2258699589
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Working well. let's merge
-
-Reviewed-by: honnip <honnip@users.noreply.github.com>
+Reviewed-by: tobim <tobim@users.noreply.github.com>

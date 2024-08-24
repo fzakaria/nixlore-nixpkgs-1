@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Sat, 24 Aug 2024 02:03:46 +0000
-Message-ID: <332612.rc1729658356@nixpkgs.nixlore.dev>
-In-Reply-To: <332612.rc1726965459@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev> <332612.rc1726965459@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 02:08:46 +0000
+Message-ID: <332612.rc1729659469@nixpkgs.nixlore.dev>
+In-Reply-To: <332612.rc1715980748@nixpkgs.nixlore.dev>
+References: <332612@nixpkgs.nixlore.dev> <332612.rc1715980748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1729658356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1729659469
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
-> @@ -1,16 +1,72 @@
+> diff --git a/pkgs/by-name/in/installShellFiles/package.nix b/pkgs/by-name/in/installShellFiles/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
+> +}:
 > +
-> +### Example Usage {#installshellfiles-installmanpage-exampleusage}
+> +# Documentation can be found at:
+> +# - doc/hooks/installShellFiles.section.md at the root of Nixpkgs repo
+> +# - setup-hook.sh (with usage examples)
 > +
-> +```nix
-> +{
-> +  nativeBuildInputs = [ installShellFiles ];
-> +  postInstall = ''
-> +    mv fromsea.3 delmar.3
+> +let
+> +  setupHook = makeSetupHook { name = "install-shell-files"; } (
 
-I will comment.
+I will try to reproduce it.

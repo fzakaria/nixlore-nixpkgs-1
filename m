@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiomisc: 17.5.25 -> 17.5.26
-Date: Sat, 24 Aug 2024 16:15:53 +0000
-Message-ID: <334790.merged.1724516153@nixpkgs.nixlore.dev>
-In-Reply-To: <334790@nixpkgs.nixlore.dev>
-References: <334790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: disable build on hydra
+Date: Sat, 24 Aug 2024 20:47:07 +0000
+Message-ID: <334717.c2308533002@nixpkgs.nixlore.dev>
+In-Reply-To: <334717@nixpkgs.nixlore.dev>
+References: <334717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334790
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334717#issuecomment-2308533002
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48e253d2280db8662fcc57dc20f12fff2eaf5c99.
+> I have an alternative approach to this by repairing the hydra build here:
+> 
+>     * [tinygo: repair hydra build #336882](https://github.com/NixOS/nixpkgs/pull/336882)
+
+If `tinygo` builds/works fine then it seems to be a much better way.
+Will close this for now.

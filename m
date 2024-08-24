@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.middleclass: build from lua package; vimPlugins.{animation,windows}-nvim: fix deps
-Date: Fri, 23 Aug 2024 15:46:06 +0000
-Message-ID: <312311.merged.1724427966@nixpkgs.nixlore.dev>
-In-Reply-To: <312311@nixpkgs.nixlore.dev>
-References: <312311@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dde-grand-search
+Date: Sat, 24 Aug 2024 05:43:36 +0000
+Message-ID: <312548.c2308139886@nixpkgs.nixlore.dev>
+In-Reply-To: <312548@nixpkgs.nixlore.dev>
+References: <312548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312311
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312548#issuecomment-2308139886
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f40abe5b6b377b55b7ab6b1b149b5385515f328.
+Has packaged in https://github.com/NixOS/nixpkgs/pull/310778

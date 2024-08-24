@@ -1,22 +1,17 @@
 From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_thunderbird-bin-unwrapped:_115.13.0_=E2=86=92_1?= =?utf-8?q?28.1.0esr?=
-Date: Sat, 24 Aug 2024 07:25:30 +0000
-Message-ID: <336105.rc1729789177@nixpkgs.nixlore.dev>
-In-Reply-To: <336105.rc1729788734@nixpkgs.nixlore.dev>
-References: <336105@nixpkgs.nixlore.dev> <336105.rc1729788734@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 07:26:46 +0000
+Message-ID: <336105.c2308165171@nixpkgs.nixlore.dev>
+In-Reply-To: <336105@nixpkgs.nixlore.dev>
+References: <336105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336105#discussion_r1729789177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336105#issuecomment-2308165171
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-> @@ -12,6 +12,7 @@
->  , baseName ? "firefox"
->  , basePath ? "pkgs/applications/networking/browsers/firefox-bin"
->  , baseUrl
-> +, versionPrefix ? ""
+> Running `thunderbird` results in `Segmentation fault`.
 
-Fixed.
+It works for me, but I am running it on top of Debian. I don't have yet a desktop with NixOS to test.

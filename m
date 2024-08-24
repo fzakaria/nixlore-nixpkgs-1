@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: 0.18.0 -> 0.18.1
-Date: Sat, 24 Aug 2024 21:04:24 +0000
-Message-ID: <337042.merged.1724533464@nixpkgs.nixlore.dev>
-In-Reply-To: <337042@nixpkgs.nixlore.dev>
-References: <337042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptoverif: 2.09 -> 2.10
+Date: Sat, 24 Aug 2024 21:32:35 +0000
+Message-ID: <337000.r2258980183@nixpkgs.nixlore.dev>
+In-Reply-To: <337000@nixpkgs.nixlore.dev>
+References: <337000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337042
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337000#pullrequestreview-2258980183
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a44a9a2c3d742b7d19a514fe25a47aab89d72972.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

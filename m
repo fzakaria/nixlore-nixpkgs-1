@@ -1,66 +1,81 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] pantheon.switchboard-plug-applications: 7.0.1 -> 8.0.0
-Date: Sat, 24 Aug 2024 03:55:24 +0000
-Message-ID: <336934.patch.244192dee3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] pantheon.switchboard-plug-bluetooth: 2.3.6 -> 8.0.0
+Date: Sat, 24 Aug 2024 03:55:25 +0000
+Message-ID: <336934.patch.b65cfc99d956@nixpkgs.nixlore.dev>
 In-Reply-To: <336934@nixpkgs.nixlore.dev>
 References: <336934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/244192dee3b00b5023df0b193b31bb8fd0ad8d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/b65cfc99d956fe39a69bc28986f6f3b6c6929f26
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-applications/compare/7.0.1...8.0.0
+https://github.com/elementary/switchboard-plug-bluetooth/compare/2.3.6...8.0.0
 ---
- .../switchboard-plugs/applications/default.nix   | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../switchboard-plugs/bluetooth/default.nix   | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-index 79b1548c27f6..6842a72f8731 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-@@ -6,23 +6,23 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+index e6e33d0494f0..bfe1dd1586c1 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+@@ -1,15 +1,15 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , meson
  , ninja
  , pkg-config
  , vala
 +, libadwaita
  , libgee
--, libhandy
 -, granite
 -, gtk3
 +, granite7
 +, gtk4
+ , bluez
  , switchboard
- , flatpak
- }:
+ , wingpanel-indicator-bluetooth
+@@ -17,24 +17,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-applications";
--  version = "7.0.1";
+   pname = "switchboard-plug-bluetooth";
+-  version = "2.3.6";
 +  version = "8.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-r2JKiTewsLQSZPriC0w72CFevRQXytrFcO2VfA9BKHA=";
-+    sha256 = "sha256-dExMuPZJl/l7lRIY8kkmuRcQaPS39VBfE0dRrINLWx8=";
+-    sha256 = "0n9fhi9g0ww341bjk6lpc5ppnl7qj9b3d63j9a7iqnap57bgks9y";
++    sha256 = "sha256-A55VCyQi+LBe3hxKp/xsVtXyPHuLPaCOi78Zv6MiwIw=";
    };
  
+-  patches = [
+-    # Upstream code not respecting our localedir
+-    # https://github.com/elementary/switchboard-plug-bluetooth/pull/182
+-    (fetchpatch {
+-      url = "https://github.com/elementary/switchboard-plug-bluetooth/commit/031dd5660b4bcb0bb4e82ebe6d8bcdaa1791c385.patch";
+-      sha256 = "1g01ad6md7pqp1fx00avbra8yfnr8ipg8y6zhfg35fgjakj4aags";
+-    })
+-  ];
+-
    nativeBuildInputs = [
-@@ -34,10 +34,10 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+@@ -44,8 +35,9 @@ stdenv.mkDerivation rec {
  
    buildInputs = [
-     flatpak
+     bluez
 -    granite
 -    gtk3
 +    granite7
 +    gtk4
 +    libadwaita
      libgee
--    libhandy
      switchboard
-   ];
- 
+     wingpanel-indicator-bluetooth # settings schema

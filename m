@@ -1,19 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 3.5.0 -> 3.5.1
-Date: Sat, 24 Aug 2024 20:06:12 +0000
-Message-ID: <337018.r2258942986@nixpkgs.nixlore.dev>
-In-Reply-To: <337018@nixpkgs.nixlore.dev>
-References: <337018@nixpkgs.nixlore.dev>
+Subject: Re: Graylog rootPasswordSha2 never works, no login possible
+Date: Sat, 24 Aug 2024 20:06:28 +0000
+Message-ID: <336972.c2308523054@nixpkgs.nixlore.dev>
+In-Reply-To: <336972@nixpkgs.nixlore.dev>
+References: <336972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337018#pullrequestreview-2258942986
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336972#issuecomment-2308523054
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey @TonyBostonTB!
 
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Unfortunately, the current module implementation only supports passing secrets as strings (which results in them being written to the Nix store).
+Support for defining Graylog secrets using a file-based approach is on my to-do list, but I have been unable to address it due to other commitments.
+You are welcome to open an PR with which I'll help you as much as I can.
+Otherwise, I hope I manage to spend some time on this :soon:.

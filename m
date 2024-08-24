@@ -1,73 +1,151 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] esp-idf: init at v5.3
-Date: Sat, 24 Aug 2024 11:26:30 +0000
-Message-ID: <336992@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] python3Packages.idf-component-manager: init at 2.0.0
+Date: Sat, 24 Aug 2024 11:26:31 +0000
+Message-ID: <336992.patch.3e59da589c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <336992@nixpkgs.nixlore.dev>
+References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/3e59da589c5c37aa5cf7c2ee276494ca2df6556c
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This add the https://github.com/espressif/esp-idf framework.
-
-For now, this get binaries for the required "tools" (mostly forks of stdenv stuff for xtensa/riscv32). Their sources seem available, but build instructions are not clear enough for me. This can be improved once something like #144452 is merged.
-
-## Things done
-
-Tested with
-```nix
-pkgs.mkShell {
-  IDF_PATH = "${pkgs.esp-idf}";
-  IDF_PYTHON_ENV_PATH = "${pkgs.esp-idf}/venv";
-  IDF_PYTHON_CHECK_CONSTRAINTS = "no";
-  packages = [ pkgs.esp-idf ];
-  shellHook = "source ${pkgs.esp-idf}/export.sh";
-};
-```
-on eg:
-```bash
-cp -r $IDF_PATH/examples/get-started/hello_world/* .
-chmod -R u+w .
-idf.py build  # compile for esp32 xtensa target
-idf.py qemu monitor  # run that in qemu
-idf.py set-target esp32-c3
-idf.py build  # compile for esp32-c3 riscv32 target
-idf.py qemu monitor  # run that in qemu
-idf.py flash  # flash it on a real esp32-c3 dev kit
-idf.py monitor  # check the output of that chip
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../idf-component-manager/default.nix         | 112 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/development/python-modules/idf-component-manager/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336992
-base-commit: 8ad8ca31cf18dbe6de98225c0f5c6ab6fa3dcba3
+diff --git a/pkgs/development/python-modules/idf-component-manager/default.nix b/pkgs/development/python-modules/idf-component-manager/default.nix
+new file mode 100644
+index 000000000000..6c9c0c9bac23
+--- /dev/null
++++ b/pkgs/development/python-modules/idf-component-manager/default.nix
+@@ -0,0 +1,112 @@
++{
++  buildPythonPackage,
++  lib,
++  fetchFromGitHub,
++  setuptools,
++  click,
++  colorama,
++  git,
++  jinja2,
++  jsonref,
++  jsonschema,
++  pexpect,
++  pydantic,
++  pydantic-core,
++  pydantic-settings,
++  pyparsing,
++  pytest,
++  pytestCheckHook,
++  pytest-cov,
++  pytest-mock,
++  pyyaml,
++  requests,
++  requests-file,
++  requests-mock,
++  requests-toolbelt,
++  sphinx,
++  sphinxHook,
++  sphinx-click,
++  sphinx-collapse,
++  sphinx-copybutton,
++  sphinx-rtd-theme,
++  sphinx-tabs,
++  stdenv,
++  tqdm,
++  typing-extensions,
++  vcrpy,
++}:
++
++buildPythonPackage rec {
++  pname = "idf-component-manager";
++  version = "2.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "espressif";
++    repo = "idf-component-manager";
++    rev = "v${version}";
++    hash = "sha256-kfUIy+xjbHoZjMNFWfgwe+84TEvY8905tJSDUJn50Gs=";
++  };
++
++  build-system = [ setuptools ];
++
++  propagatedBuildInputs = [
++    click
++    colorama
++    jsonref
++    pydantic
++    pydantic-core
++    pydantic-settings
++    pyparsing
++    pyyaml
++    requests
++    requests-file
++    requests-toolbelt
++    tqdm
++    typing-extensions
++  ];
++
++  sphinxRoot = "docs/en";
++  nativeBuildInputs = [
++    sphinx
++    sphinxHook
++    sphinx-click
++    sphinx-collapse
++    sphinx-copybutton
++    sphinx-rtd-theme
++    sphinx-tabs
++  ];
++
++  checkInputs = [
++    jinja2
++    jsonschema
++    pexpect
++    pytest
++    pytest-cov
++    pytest-mock
++    requests-mock
++    vcrpy
++  ];
++
++  nativeCheckInputs = lib.optionals stdenv.isLinux [
++    git
++    pytestCheckHook
++  ];
++
++  preCheck = "export XDG_CACHE_HOME=$(mktemp -d)";
++  # Tries to get https://components.espressif.com/api/tokens/current
++  disabledTests = [ "test_no_registry_token_error" ];
++  # bin/compote is not yet in PATH
++  disabledTestPaths = [ "tests/cli/test_compote.py" ];
++
++  pythonImportsCheck = [ "idf_component_manager" ];
++
++  meta = {
++    description = "Tool for installing ESP-IDF components";
++    homepage = "https://github.com/espressif/idf-component-manager";
++    changelog = "https://github.com/espressif/idf-component-manager/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nim65s ];
++    mainProgram = "compote";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a826cd6129c6..4a1da13277d0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5902,6 +5902,8 @@ self: super: with self; {
+ 
+   identify = callPackage ../development/python-modules/identify { };
+ 
++  idf-component-manager = callPackage ../development/python-modules/idf-component-manager { };
++
+   idna = callPackage ../development/python-modules/idna { };
+ 
+   idna-ssl = callPackage ../development/python-modules/idna-ssl { };

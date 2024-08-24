@@ -1,15 +1,27 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Fri, 23 Aug 2024 23:11:42 +0000
-Message-ID: <332957.reopened.1724454702@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
+Date: Sat, 24 Aug 2024 02:03:46 +0000
+Message-ID: <332612.rc1729658356@nixpkgs.nixlore.dev>
+In-Reply-To: <332612.rc1726965459@nixpkgs.nixlore.dev>
+References: <332612@nixpkgs.nixlore.dev> <332612.rc1726965459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1729658356
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+> @@ -1,16 +1,72 @@
+> [...]
+> +
+> +### Example Usage {#installshellfiles-installmanpage-exampleusage}
+> +
+> +```nix
+> +{
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    mv fromsea.3 delmar.3
+
+I will comment.

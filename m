@@ -1,30 +1,47 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
-Date: Sat, 24 Aug 2024 13:04:27 +0000
-Message-ID: <334903.c2308389399@nixpkgs.nixlore.dev>
-In-Reply-To: <334903@nixpkgs.nixlore.dev>
-References: <334903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiomisc: 17.5.25 -> 17.5.26
+Date: Sat, 24 Aug 2024 16:15:22 +0000
+Message-ID: <334790.c2308444129@nixpkgs.nixlore.dev>
+In-Reply-To: <334790@nixpkgs.nixlore.dev>
+References: <334790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903#issuecomment-2308389399
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334790#issuecomment-2308444129
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I prefer a separate service even if it's not strictly necessary since it can be restarted by `nixos-rebuild` independently of `ollama.service`. Thus it can immediately begin downloading any new models whenever `loadModels` is changed without having to restart `ollama.service` as well.
+Result of `nixpkgs-review pr 334790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I like being able to experiment with new models on the fly, not having to restart the main service -> I totally agree on that.
+  29 packages built:
 
-This PR solves the previously discussed issue 👍
-Even if it might be possible to create a better "nixified" solution for the issue, I really like it for now:
-It quickly fixes a problem without being overly complicated.
-
-Not pulling the models through the nix build also has it's advantages:
-* my models folder is ~80GB large
-* I don't want to download those models when building my systems on our CI/CD server
-* quicker build / pulling models in the background
-
-Since the downloads are heavily bottlenecked by a single thread, creating multiple jobs greatly improves the total download time.
-
-Thank you for the fix! 👍
+- home-assistant-component-tests.velbus
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.aiomisc
+- python311Packages.aiomisc-pytest
+- python311Packages.aiomisc-pytest.dist
+- python311Packages.aiomisc.dist
+- python311Packages.aiormq
+- python311Packages.aiormq.dist
+- python311Packages.caio
+- python311Packages.caio.dist
+- python311Packages.velbus-aio
+- python311Packages.velbus-aio.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiofile
+- python312Packages.aiofile.dist
+- python312Packages.aiomisc
+- python312Packages.aiomisc-pytest
+- python312Packages.aiomisc-pytest.dist
+- python312Packages.aiomisc.dist
+- python312Packages.aiormq
+- python312Packages.aiormq.dist
+- python312Packages.caio
+- python312Packages.caio.dist
+- python312Packages.velbus-aio
+- python312Packages.velbus-aio.dist

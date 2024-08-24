@@ -1,193 +1,143 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lomiri.lomiri-docviewer-app: init at 3.0.4
-Date: Sat, 24 Aug 2024 21:28:12 +0000
-Message-ID: <337094.patch.de8cf8018c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tests/lomiri-docviewer-app: init
+Date: Sat, 24 Aug 2024 21:28:13 +0000
+Message-ID: <337094.patch.531655d3bf5d@nixpkgs.nixlore.dev>
 In-Reply-To: <337094@nixpkgs.nixlore.dev>
 References: <337094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337094/commits/de8cf8018c525690b1c43bed82fdd9adf2df9b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337094/commits/531655d3bf5d1b55f0e57e4fc137fc8936acd203
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri-docviewer-app/default.nix          | 155 ++++++++++++++++++
- pkgs/desktops/lomiri/default.nix              |   1 +
- 2 files changed, 156 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/lomiri-docviewer-app.nix          | 84 +++++++++++++++++++
+ .../lomiri-docviewer-app/default.nix          |  2 +
+ 3 files changed, 87 insertions(+)
+ create mode 100644 nixos/tests/lomiri-docviewer-app.nix
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fb5d04f440b5..14740b3ecbdc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -545,6 +545,7 @@ in {
+   lomiri-calculator-app = runTest ./lomiri-calculator-app.nix;
+   lomiri-camera-app = runTest ./lomiri-camera-app.nix;
+   lomiri-clock-app = runTest ./lomiri-clock-app.nix;
++  lomiri-docviewer-app = runTest ./lomiri-docviewer-app.nix;
+   lomiri-filemanager-app = runTest ./lomiri-filemanager-app.nix;
+   lomiri-gallery-app = runTest ./lomiri-gallery-app.nix;
+   lomiri-system-settings = handleTest ./lomiri-system-settings.nix {};
+diff --git a/nixos/tests/lomiri-docviewer-app.nix b/nixos/tests/lomiri-docviewer-app.nix
 new file mode 100644
-index 000000000000..9fb8cebe4e94
+index 000000000000..c21a121f6c02
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
-@@ -0,0 +1,155 @@
++++ b/nixos/tests/lomiri-docviewer-app.nix
+@@ -0,0 +1,84 @@
++{ lib, ... }:
++let
++  exampleText = "Lorem ipsum dolor sit amet";
++in
 +{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  fetchpatch,
-+  fetchpatch2,
-+  gitUpdater,
-+  cmake,
-+  content-hub,
-+  gettext,
-+  libreoffice,
-+  libreoffice-unwrapped,
-+  lomiri-ui-toolkit,
-+  pkg-config,
-+  poppler,
-+  qtbase,
-+  qtdeclarative,
-+  qtsystems,
-+  wrapQtAppsHook,
-+}:
++  name = "lomiri-docviewer-app-standalone";
++  meta.maintainers = lib.teams.lomiri.members;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lomiri-docviewer-app";
-+  version = "3.0.4";
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      imports = [ ./common/x11.nix ];
 +
-+  src = fetchFromGitLab {
-+    owner = "ubports";
-+    repo = "development/apps/lomiri-docviewer-app";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-xUBE+eSAfG2yMlE/DI+6JHQx+3HiNwtSTv/P4YOAE7Y=";
-+  };
++      services.xserver.enable = true;
 +
-+  patches = [
-+    # Remove when version > 3.0.4
-+    (fetchpatch {
-+      name = "0001-lomiri-docviewer-app-Set-gettext-domain.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/8dc2c911817c45451ff341e4ae4b841bcc134945.patch";
-+      hash = "sha256-vP6MYl7qhJzkgtnVelMMIbc0ZkHxC1s3abUXJ2zVi4w=";
-+    })
-+    (fetchpatch {
-+      name = "0002-lomiri-docviewer-app-Install-splash-file.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/ef20bbdd5e80040bf11273a5fc2964400086fdc9.patch";
-+      hash = "sha256-ylPFn53PJRyyzhN1SxtmNFMFeDsV9UxyQhAqULA5PJM=";
-+    })
++      environment = {
++        etc."docviewer-sampletext.txt".text = exampleText;
++        systemPackages =
++          with pkgs;
++          [
++            libreoffice # txt -> odf to test LibreOfficeKit integration
++          ]
++          ++ (with pkgs.lomiri; [
++            suru-icon-theme
++            lomiri-docviewer-app
++          ]);
++        variables = {
++          UITK_ICON_THEME = "suru";
++        };
++      };
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/72 merged & in release
-+    (fetchpatch {
-+      name = "1001-lomiri-docviewer-app-Stop-using-qt5_use_modules.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/120c81dd71356f2e06ef5c44d114b665236a7382.patch";
-+      hash = "sha256-4VCw90qYnQ/o67ndp9o8h+wUl2IUpmVGb9xyY55AMIQ=";
-+    })
-+    (fetchpatch {
-+      name = "1002-lomiri-docviewer-app-Move-Qt-find_package-to-top-level.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/43ee96a3a33b7a8f04e95f434982bcc60ba4b257.patch";
-+      hash = "sha256-3LggdNo4Yak4SVAD/4/mMCl8PjZy1dIx9i5hKHM5fJU=";
-+    })
++      i18n.supportedLocales = [ "all" ];
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/73 merged & in release
-+    (fetchpatch {
-+      name = "1011-lomiri-docviewer-app-Call-i18n-bindtextdomain.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/67599a841917304f76ffa1167a217718542a8b46.patch";
-+      hash = "sha256-nbi3qX14kWtFcXrxAD41IeybDIRTNfUdRgSP1vDI/Hs=";
-+    })
++      fonts = {
++        packages = with pkgs; [
++          # Intended font & helps with OCR
++          ubuntu-classic
++        ];
++      };
++    };
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/74 merged & in release
-+    (fetchpatch {
-+      name = "1021-lomiri-docviewer-app-Use-GNUInstallDirs-more-better.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/40a860a118077c05692002db694be77ea62dc5b3.patch";
-+      hash = "sha256-/zhpIdqZ7WsU4tx4/AZs5w8kEopjH2boiHdHaJk5RXk=";
-+    })
++  enableOCR = true;
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/75 merged & in release
-+    (fetchpatch {
-+      name = "1031-lomiri-docviewer-app-Use-BUILD_TESTING.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/6f1eb739a3e0bf0ba847f94f8ea8411e0a385c2d.patch";
-+      hash = "sha256-yVuYG+1JGo/I4TVRZ3UQeO/TJ8GiFO5BJ9Bs7glK7hg=";
-+    })
++  testScript = ''
++    machine.wait_for_x()
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/76 merged & in release
-+    # fetchpatch2 because there's a file rename
-+    (fetchpatch2 {
-+      name = "1041-lomiri-docviewer-app-Configurable-LibreOffice-path.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/6e1aee99b31b88a90b07f3c5fcf6340c54ce9aaa.patch";
-+      hash = "sha256-KdHyKXM0hMMIFkuDn5JZJOEuitWAXT2QQOuR+1AolP0=";
-+    })
++    with subtest("lomiri docviewer launches"):
++        machine.succeed("lomiri-docviewer-app >&2 &")
++        machine.wait_for_text("No documents")
++        machine.screenshot("lomiri-docviewer_open")
 +
-+    # Remove when https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/merge_requests/77 merged & in release
-+    (fetchpatch {
-+      name = "1051-lomiri-docviewer-app-Install-content-hub-lomiri-url-dispatcher-files.patch";
-+      url = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/commit/98f5ab9d51ba05e8c3ed1991c0b67d3922b5ba90.patch";
-+      hash = "sha256-JA26ga1CNOdbis87lSzqbUbs94Oc1vlxraXZxx3dsu8=";
-+    })
-+  ];
++    machine.succeed("pkill -f lomiri-docviewer-app")
 +
-+  postPatch = ''
-+    substituteInPlace cmake/modules/Click.cmake \
-+      --replace-fail 'qmake -query QT_INSTALL_QML' "echo $out/${qtbase.qtQmlPrefix}"
++    # Setup different document types
++    machine.succeed("soffice --convert-to odt --outdir /root/ /etc/docviewer-sampletext.txt")
++    machine.succeed("soffice --convert-to pdf --outdir /root/ /etc/docviewer-sampletext.txt")
 +
-+    # We don't want absolute paths in desktop files
-+    substituteInPlace data/CMakeLists.txt \
-+      --replace-fail 'ICON "''${DATA_DIR}/''${ICON_FILE}"' 'ICON lomiri-docviewer-app' \
-+      --replace-fail 'SPLASH "''${DATA_DIR}/''${SPLASH_FILE}"' 'SPLASH "lomiri-app-launch/splash/lomiri-docviewer-app.svg"'
++    with subtest("lomiri docviewer txt works"):
++        machine.succeed("lomiri-docviewer-app /etc/docviewer-sampletext.txt >&2 &")
++        machine.wait_for_text("${exampleText}")
++        machine.screenshot("lomiri-docviewer_txt")
++
++    machine.succeed("pkill -f lomiri-docviewer-app")
++
++    with subtest("lomiri docviewer odt works"):
++        machine.succeed("lomiri-docviewer-app /root/docviewer-sampletext.odt >&2 &")
++        machine.wait_for_text("${exampleText}")
++        machine.screenshot("lomiri-docviewer_odt")
++
++    machine.succeed("pkill -f lomiri-docviewer-app")
++
++    with subtest("lomiri docviewer pdf works"):
++        machine.succeed("lomiri-docviewer-app /root/docviewer-sampletext.pdf >&2 &")
++        machine.wait_for_text("${exampleText}")
++        machine.screenshot("lomiri-docviewer_pdf")
++
++    machine.succeed("pkill -f lomiri-docviewer-app")
++
++    with subtest("lomiri docviewer localisation works"):
++        machine.succeed("env LANG=de_DE.UTF-8 lomiri-docviewer-app >&2 &")
++        machine.wait_for_text("Keine Dokumente")
++        machine.screenshot("lomiri-docviewer_localised")
 +  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gettext
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    libreoffice-unwrapped # LibreOfficeKit
-+    poppler
-+    qtbase
-+    qtdeclarative
-+
-+    # QML
-+    content-hub
-+    lomiri-ui-toolkit
-+    qtsystems
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "INSTALL_TESTS" false)
-+    (lib.cmakeBool "CLICK_MODE" false)
-+    (lib.cmakeFeature "LIBREOFFICE_PREFIX" "${libreoffice-unwrapped}")
-+  ];
-+
-+  # Only autopilot tests we can't run
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mkdir -p $out/share/{icons/hicolor/scalable/apps,lomiri-app-launch/splash}
-+
-+    ln -s $out/share/{lomiri-docviewer-app/docviewer-app.svg,icons/hicolor/scalable/apps/lomiri-docviewer-app.svg}
-+    ln -s $out/share/{lomiri-docviewer-app/docviewer-app-splash.svg,lomiri-app-launch/splash/lomiri-docviewer-app.svg}
-+  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-+  meta = {
-+    description = "Document Viewer application for Ubuntu Touch devices";
-+    homepage = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app";
-+    changelog = "https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/blob/v${finalAttrs.version}/ChangeLog";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = lib.teams.lomiri.members;
-+    mainProgram = "lomiri-docviewer-app";
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index f905c77dfb53..8e5dbd2ff9ef 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -17,6 +17,7 @@ let
-       lomiri-calculator-app = callPackage ./applications/lomiri-calculator-app { };
-       lomiri-camera-app = callPackage ./applications/lomiri-camera-app { };
-       lomiri-clock-app = callPackage ./applications/lomiri-clock-app { };
-+      lomiri-docviewer-app = callPackage ./applications/lomiri-docviewer-app { };
-       lomiri-filemanager-app = callPackage ./applications/lomiri-filemanager-app { };
-       lomiri-gallery-app = callPackage ./applications/lomiri-gallery-app { };
-       lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };
++}
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
+index 9fb8cebe4e94..2618553236f2 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-docviewer-app/default.nix
+@@ -5,6 +5,7 @@
+   fetchpatch,
+   fetchpatch2,
+   gitUpdater,
++  nixosTests,
+   cmake,
+   content-hub,
+   gettext,
+@@ -140,6 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
++    tests.vm = nixosTests.lomiri-docviewer-app;
+     updateScript = gitUpdater { rev-prefix = "v"; };
+   };
+ 

@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyopencl: 2024.2.6 -> 2024.2.7
-Date: Sat, 24 Aug 2024 00:26:57 +0000
-Message-ID: <336885.rc1729628198@nixpkgs.nixlore.dev>
-In-Reply-To: <336885.rc1729625703@nixpkgs.nixlore.dev>
-References: <336885@nixpkgs.nixlore.dev> <336885.rc1729625703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.scikit-build-core: 0.9.6 -> 0.10.5; python312Packages.nanobind: use tensorflow-bin
+Date: Sat, 24 Aug 2024 00:28:15 +0000
+Message-ID: <336897.rc1729628628@nixpkgs.nixlore.dev>
+In-Reply-To: <336897.patch.53158decf52c@nixpkgs.nixlore.dev>
+References: <336897@nixpkgs.nixlore.dev> <336897.patch.53158decf52c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336885#discussion_r1729628198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336897#discussion_r1729628628
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-> @@ -12,43 +12,39 @@
+> diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
+> @@ -23,62 +30,55 @@
 > [...]
-> -  nativeBuildInputs = [
 > +  build-system = [
->      cmake
->      nanobind
->      ninja
->      numpy
-> -    oldest-supported-numpy
->      pathspec
+>      hatch-vcs
+>      hatchling
+>    ];
+>  
+> -  propagatedBuildInputs =
+> -    [ packaging ]
+> +  dontUseCmakeConfigure = true;
 
-I'll rebase once your PR is merged.
+What pulls in cmake?

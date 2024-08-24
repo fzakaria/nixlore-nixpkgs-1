@@ -1,53 +1,115 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.open-clip-torch: 2.24.0 -> 2.26.1
-Date: Sat, 24 Aug 2024 22:19:50 +0000
-Message-ID: <337105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.open-clip-torch: 2.24.0 -> 2.26.1
+Date: Sat, 24 Aug 2024 22:19:51 +0000
+Message-ID: <337105.patch.fc7ee62b3233@nixpkgs.nixlore.dev>
+In-Reply-To: <337105@nixpkgs.nixlore.dev>
+References: <337105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337105/commits/fc7ee62b32334529125e770e97353c4277da2377
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR fixes this currently broken package.
-
-Changelog: https://github.com/mlfoundations/open_clip/releases/tag/v2.26.1
-
-cc @iynaix
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/mlfoundations/open_clip/compare/refs/tags/v2.24.0...v2.26.1
 ---
+ .../open-clip-torch/default.nix               | 46 +++++++++++--------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337105
-base-commit: 73229d9065feb17af428c4ff5876becd027ac039
+diff --git a/pkgs/development/python-modules/open-clip-torch/default.nix b/pkgs/development/python-modules/open-clip-torch/default.nix
+index 7efac863326c..dc3bf4d78591 100644
+--- a/pkgs/development/python-modules/open-clip-torch/default.nix
++++ b/pkgs/development/python-modules/open-clip-torch/default.nix
+@@ -1,43 +1,46 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+-  braceexpand,
++  fetchFromGitHub,
++
++  # build-system
++  pdm-backend,
++
++  # dependencies
+   ftfy,
+   huggingface-hub,
+-  pandas,
+   protobuf,
+-  pytestCheckHook,
+   regex,
+   sentencepiece,
+   timm,
+   torch,
+   torchvision,
+   tqdm,
++
++  # checks
++  pytestCheckHook,
++  braceexpand,
++  pandas,
+   transformers,
+-  setuptools,
+   webdataset,
+-  wheel,
+-  fetchFromGitHub,
++
++  stdenv,
+ }:
+ buildPythonPackage rec {
+   pname = "open-clip-torch";
+-  version = "2.24.0";
++  version = "2.26.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mlfoundations";
+     repo = "open_clip";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ugbXnXiOY9FrNvr8ZxnAgZO/SLCVoXbRgupi8cUwflU=";
++    hash = "sha256-XjPOsGet8VNzwEwzz14f1nF3XOgpkb4OERIc6VrDDZ8=";
+   };
+ 
+-  nativeBuildInputs = [
+-    setuptools
+-    wheel
+-  ];
++  build-system = [ pdm-backend ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     ftfy
+     huggingface-hub
+     protobuf
+@@ -59,7 +62,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "open_clip" ];
+ 
+-  disabledTestPaths = lib.optionals (stdenv.isAarch64 || stdenv.isDarwin) [ "tests/test_wds.py" ];
++  # -> On Darwin:
++  # AttributeError: Can't pickle local object 'build_params.<locals>.<lambda>'
++  # -> On Linux:
++  # KeyError: Caught KeyError in DataLoader worker process 0
++  disabledTestPaths = [ "tests/test_wds.py" ];
+ 
+   disabledTests =
+     [
+@@ -79,11 +86,14 @@ buildPythonPackage rec {
+       "test_training_clip_with_jit"
+     ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open source implementation of CLIP";
+     homepage = "https://github.com/mlfoundations/open_clip";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ iynaix ];
++    changelog = "https://github.com/mlfoundations/open_clip/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ iynaix ];
+     mainProgram = "open-clip";
++    # Segfaults during pythonImportsCheck phase
++    broken = stdenv.hostPlatform.system == "x86_64-darwin";
+   };
+ }

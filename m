@@ -1,60 +1,72 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/39] python312Packages.yowsup: modernize
-Date: Sat, 24 Aug 2024 00:37:46 +0000
-Message-ID: <336899.patch.17ee29bd65f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/39] python312Packages.zeversolarlocal: modernize
+Date: Sat, 24 Aug 2024 00:37:47 +0000
+Message-ID: <336899.patch.ef99fd7d5066@nixpkgs.nixlore.dev>
 In-Reply-To: <336899@nixpkgs.nixlore.dev>
 References: <336899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/17ee29bd65f66b1c4cf4005094910d8f6b16da88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/ef99fd7d50668be0a35f09dd955b3c66075a83a4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yowsup/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/zeversolarlocal/default.nix    | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yowsup/default.nix b/pkgs/development/python-modules/yowsup/default.nix
-index b95a996f7683..06612b963230 100644
---- a/pkgs/development/python-modules/yowsup/default.nix
-+++ b/pkgs/development/python-modules/yowsup/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/development/python-modules/zeversolarlocal/default.nix b/pkgs/development/python-modules/zeversolarlocal/default.nix
+index 58b756108a2f..b4c5db9ec61a 100644
+--- a/pkgs/development/python-modules/zeversolarlocal/default.nix
++++ b/pkgs/development/python-modules/zeversolarlocal/default.nix
+@@ -7,6 +7,7 @@
+   dos2unix,
+   httpx,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytest-mock,
+   pytestCheckHook,
    pythonOlder,
-   isPy3k,
-   fetchFromGitHub,
-+  setuptools,
-   appdirs,
-   consonance,
-   protobuf,
-@@ -16,7 +17,7 @@
+@@ -15,24 +16,25 @@
  buildPythonPackage rec {
-   pname = "yowsup";
-   version = "3.3.0";
--  format = "setuptools";
+   pname = "zeversolarlocal";
+   version = "1.1.0";
+-  format = "pyproject";
 +  pyproject = true;
  
-   # The Python 2.x support of this package is incompatible with `six==1.11`:
-   # https://github.com/tgalal/yowsup/issues/2416#issuecomment-365113486
-@@ -29,15 +30,14 @@ buildPythonPackage rec {
-     sha256 = "1pz0r1gif15lhzdsam8gg3jm6zsskiv2yiwlhaif5rl7lv3p0v7q";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ExZy5k5RE7k+D0lGmuIkGWrWQ+m24K2oqbUEg4BAVuY=";
++    hash = "sha256-ExZy5k5RE7k+D0lGmuIkGWrWQ+m24K2oqbUEg4BAVuY=";
    };
  
+-  nativeBuildInputs = [
++  build-system = [
+     flit-core
+     dos2unix
+   ];
+ 
+-  propagatedBuildInputs = [ httpx ];
++  dependencies = [ httpx ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-cov-stub
+     pytest-mock
+     pytestCheckHook
+   ];
+@@ -51,11 +53,6 @@ buildPythonPackage rec {
+     })
+   ];
+ 
 -  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "argparse" "" \
--      --replace "==" ">=" \
+-    substituteInPlace pyproject.toml \
+-      --replace "--cov zeversolarlocal --cov-report xml:cov.xml --cov-report term-missing -vv" ""
 -  '';
-+  pythonRelaxDeps = true;
-+  pythonRemoveDeps = [ "argparse" ];
-+
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     appdirs
-     consonance
-     protobuf
+-
+   disabledTests = [
+     # Test requires network access
+     "test_httpx_timeout"

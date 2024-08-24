@@ -1,48 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] python312Packages.pyweatherflowrest: modernize
-Date: Sat, 24 Aug 2024 00:37:26 +0000
-Message-ID: <336899.patch.0bf7908b1dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] python312Packages.qualysclient: modernize
+Date: Sat, 24 Aug 2024 00:37:27 +0000
+Message-ID: <336899.patch.767565198280@nixpkgs.nixlore.dev>
 In-Reply-To: <336899@nixpkgs.nixlore.dev>
 References: <336899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/0bf7908b1dbc2df66cbb4b6c7bb7001d0356f7a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/7675651982806ef5f7fa1b61efb91c3d5659f2df
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyweatherflowrest/default.nix      | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/qualysclient/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyweatherflowrest/default.nix b/pkgs/development/python-modules/pyweatherflowrest/default.nix
-index 3ae2b78132ef..44d0ab267280 100644
---- a/pkgs/development/python-modules/pyweatherflowrest/default.nix
-+++ b/pkgs/development/python-modules/pyweatherflowrest/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/qualysclient/default.nix b/pkgs/development/python-modules/qualysclient/default.nix
+index 39c3c47e67be..e8ada185d51a 100644
+--- a/pkgs/development/python-modules/qualysclient/default.nix
++++ b/pkgs/development/python-modules/qualysclient/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
++  setuptools,
+   certifi,
+   charset-normalizer,
+   fetchFromGitHub,
+@@ -17,7 +18,7 @@
  buildPythonPackage rec {
-   pname = "pyweatherflowrest";
-   version = "1.0.11";
--  format = "pyproject";
+   pname = "qualysclient";
+   version = "0.0.4.8.3";
+-  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
-@@ -21,14 +21,9 @@ buildPythonPackage rec {
-     hash = "sha256-l1V3HgzqnnoY6sWHwfgBtcIR782RwKhekY2qOLrUMNY=";
-   };
+@@ -30,10 +31,12 @@ buildPythonPackage rec {
  
--  nativeBuildInputs = [ setuptools ];
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "version=__version__," 'version="${version}",'
++      --replace-fail "version=__version__," 'version="${version}",'
+   '';
+ 
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ aiohttp ];
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "--cov=pyweatherflowrest --cov-append" ""
--  '';
-+  dependencies = [ aiohttp ];
- 
-   # Module has no tests. test.py is a demo script
-   doCheck = false;
++
++  dependencies = [
+     certifi
+     charset-normalizer
+     idna

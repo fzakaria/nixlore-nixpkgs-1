@@ -1,63 +1,82 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] openocd-esp32: init at 0.12.0-esp32-20240318
-Date: Sat, 24 Aug 2024 11:26:46 +0000
-Message-ID: <336992.patch.844fb46aa8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] qemu-riscv32: init at 8.2.0-20240122
+Date: Sat, 24 Aug 2024 11:26:47 +0000
+Message-ID: <336992.patch.8168eb890c52@nixpkgs.nixlore.dev>
 In-Reply-To: <336992@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/844fb46aa8c9b8a90d995e441fb07057cf9da7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/8168eb890c52f8f88796bb84143ff27a21a604ad
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/es/esp-idf/openocd-esp32.nix | 24 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/es/esp-idf/openocd-esp32.nix
+ pkgs/by-name/es/esp-idf/qemu-riscv32.nix | 43 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/es/esp-idf/qemu-riscv32.nix
 
-diff --git a/pkgs/by-name/es/esp-idf/openocd-esp32.nix b/pkgs/by-name/es/esp-idf/openocd-esp32.nix
+diff --git a/pkgs/by-name/es/esp-idf/qemu-riscv32.nix b/pkgs/by-name/es/esp-idf/qemu-riscv32.nix
 new file mode 100644
-index 000000000000..d73ebea5cd7c
+index 000000000000..51a5e8ada57b
 --- /dev/null
-+++ b/pkgs/by-name/es/esp-idf/openocd-esp32.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/by-name/es/esp-idf/qemu-riscv32.nix
+@@ -0,0 +1,43 @@
 +{
 +  autoPatchelfHook,
 +  fetchurl,
++  glib,
 +  lib,
-+  libusb1,
++  libgcrypt,
++  libslirp,
 +  libz,
++  SDL2,
 +  sourceInfo ?
-+    (builtins.fromJSON (builtins.readFile ./source-info.json)).tools.${stdenvNoCC.system}.openocd-esp32,
-+  stdenvNoCC,
-+  systemd,
++    (builtins.fromJSON (builtins.readFile ./source-info.json)).tools.${stdenv.system}.qemu-riscv32,
++  stdenv,
 +}:
-+stdenvNoCC.mkDerivation {
++stdenv.mkDerivation {
 +  inherit (sourceInfo) pname version;
 +  src = fetchurl { inherit (sourceInfo) name url sha256; };
 +
 +  dontBuild = true;
 +  installPhase = "cp -R . $out";
 +
-+  nativeBuildInputs = lib.optional stdenvNoCC.isLinux autoPatchelfHook;
-+  buildInputs = lib.optional stdenvNoCC.isLinux systemd ++ [
-+    libusb1
++  preFixup = lib.optionalString stdenv.isDarwin ''
++    install_name_tool \
++      -change \
++        /opt/homebrew/opt/libgcrypt/lib/libgcrypt.20.dylib \
++        ${lib.getLib libgcrypt}/lib/libgcrypt.20.dylib \
++      -change \
++        /opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib \
++        ${lib.getLib SDL2}/lib/libSDL2-2.0.0.dylib \
++      -change \
++        /opt/homebrew/opt/libslirp/lib/libslirp.0.dylib \
++        ${lib.getLib libslirp}/lib/libslirp.0.dylib \
++      $out/bin/qemu-system-riscv32
++  '';
++
++  nativeBuildInputs = lib.optional stdenv.isLinux autoPatchelfHook;
++  buildInputs = [
++    glib
++    libgcrypt
++    libslirp
 +    libz
++    SDL2
 +  ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1cc60d579113..c9cd8b8ae593 100644
+index c9cd8b8ae593..c465e3ece19c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18595,6 +18595,8 @@ with pkgs;
+@@ -32969,6 +32969,8 @@ with pkgs;
+     userOnly = true;
+   };
  
-   openocd = callPackage ../development/embedded/openocd { };
- 
-+  openocd-esp32 = callPackage ../by-name/es/esp-idf/openocd-esp32.nix { };
++  qemu-riscv32 = callPackage ../by-name/es/esp-idf/qemu-riscv32.nix { };
 +
-   openocd-rp2040 = openocd.overrideAttrs (old: {
-     pname = "openocd-rp2040";
-     src = fetchFromGitHub {
+   canokey-qemu = callPackage ../applications/virtualization/qemu/canokey-qemu.nix { };
+ 
+   wrapQemuBinfmtP = callPackage ../applications/virtualization/qemu/binfmt-p-wrapper.nix { };

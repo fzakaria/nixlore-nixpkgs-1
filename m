@@ -1,27 +1,27 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] pantheon.switchboard-plug-bluetooth: 2.3.6 -> 8.0.0
-Date: Sat, 24 Aug 2024 03:55:25 +0000
-Message-ID: <336934.patch.b65cfc99d956@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] pantheon.switchboard-plug-datetime: 2.2.0 -> 8.0.0
+Date: Sat, 24 Aug 2024 03:55:26 +0000
+Message-ID: <336934.patch.63923e68c773@nixpkgs.nixlore.dev>
 In-Reply-To: <336934@nixpkgs.nixlore.dev>
 References: <336934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/b65cfc99d956fe39a69bc28986f6f3b6c6929f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/63923e68c773081c61071dc3e146402111ae848f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-bluetooth/compare/2.3.6...8.0.0
+https://github.com/elementary/switchboard-plug-datetime/compare/2.2.0...8.0.0
 ---
- .../switchboard-plugs/bluetooth/default.nix   | 24 +++++++------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+ .../switchboard-plugs/datetime/default.nix    | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
-index e6e33d0494f0..bfe1dd1586c1 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
-@@ -1,15 +1,15 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+index abb6cfdfe62e..5b874aca3d86 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+@@ -1,16 +1,16 @@
  { lib
  , stdenv
  , fetchFromGitHub
@@ -29,6 +29,7 @@ index e6e33d0494f0..bfe1dd1586c1 100644
  , nix-update-script
  , meson
  , ninja
+ , substituteAll
  , pkg-config
  , vala
 +, libadwaita
@@ -37,40 +38,42 @@ index e6e33d0494f0..bfe1dd1586c1 100644
 -, gtk3
 +, granite7
 +, gtk4
- , bluez
+ , libxml2
  , switchboard
- , wingpanel-indicator-bluetooth
-@@ -17,24 +17,15 @@
+ , tzdata
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-bluetooth";
--  version = "2.3.6";
+   pname = "switchboard-plug-datetime";
+-  version = "2.2.0";
 +  version = "8.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "0n9fhi9g0ww341bjk6lpc5ppnl7qj9b3d63j9a7iqnap57bgks9y";
-+    sha256 = "sha256-A55VCyQi+LBe3hxKp/xsVtXyPHuLPaCOi78Zv6MiwIw=";
+-    sha256 = "10rqhxsqbl1xnz5n84d7m39c3vb71k153989xvyc55djia1wjx96";
++    sha256 = "sha256-PE1ig8p9H4MfipIpN3ubXAJNzLwGVW89adn+SF3rEuQ=";
    };
  
--  patches = [
+   patches = [
+@@ -32,12 +32,6 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       tzdata = tzdata;
+     })
 -    # Upstream code not respecting our localedir
--    # https://github.com/elementary/switchboard-plug-bluetooth/pull/182
+-    # https://github.com/elementary/switchboard-plug-datetime/pull/100
 -    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-bluetooth/commit/031dd5660b4bcb0bb4e82ebe6d8bcdaa1791c385.patch";
--      sha256 = "1g01ad6md7pqp1fx00avbra8yfnr8ipg8y6zhfg35fgjakj4aags";
+-      url = "https://github.com/elementary/switchboard-plug-datetime/commit/a90639ed4f185f50d4ae448cd9503203dc24b3f4.patch";
+-      sha256 = "0dz0s02ccnds62dqil44k652pc5icka2rfhcx0a5bj1wi5sifnp7";
 -    })
--  ];
--
+   ];
+ 
    nativeBuildInputs = [
-     meson
-     ninja
-@@ -44,8 +35,9 @@ stdenv.mkDerivation rec {
+@@ -49,8 +43,9 @@ stdenv.mkDerivation rec {
+   ];
  
    buildInputs = [
-     bluez
 -    granite
 -    gtk3
 +    granite7
@@ -78,4 +81,4 @@ index e6e33d0494f0..bfe1dd1586c1 100644
 +    libadwaita
      libgee
      switchboard
-     wingpanel-indicator-bluetooth # settings schema
+   ];

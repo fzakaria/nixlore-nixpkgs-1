@@ -1,53 +1,32 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.hypopg: 1.4.0 -> 1.4.1
-Date: Sat, 24 Aug 2024 05:12:30 +0000
-Message-ID: <336947.patch.c64122f97dd9@nixpkgs.nixlore.dev>
-In-Reply-To: <336947@nixpkgs.nixlore.dev>
-References: <336947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: 24.8.5 -> 24.8.6
+Date: Sat, 24 Aug 2024 05:23:01 +0000
+Message-ID: <336920.c2308124361@nixpkgs.nixlore.dev>
+In-Reply-To: <336920@nixpkgs.nixlore.dev>
+References: <336920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336947/commits/c64122f97dd90f2bd54a7ef6753f95e0868227b3
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336920#issuecomment-2308124361
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/hypopg.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/hypopg.nix b/pkgs/servers/sql/postgresql/ext/hypopg.nix
-index 62f2e9263e76..534a21bb6d69 100644
---- a/pkgs/servers/sql/postgresql/ext/hypopg.nix
-+++ b/pkgs/servers/sql/postgresql/ext/hypopg.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, postgresql }:
-+{ lib, stdenv, fetchFromGitHub, postgresql, gitUpdater }:
- 
- stdenv.mkDerivation rec {
-   pname = "hypopg";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "HypoPG";
-     repo = "hypopg";
-     rev = version;
--    hash = "sha256-YzQnkQi9BlDryUySnWHWeTanhgfVUXjHjOqj+nQucCY=";
-+    hash = "sha256-88uKPSnITRZ2VkelI56jZ9GWazG/Rn39QlyHKJKSKMM=";
-   };
- 
-   buildInputs = [ postgresql ];
-@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
-     install -D -t $out/share/postgresql/extension *.sql
-   '';
- 
-+  passthru = {
-+    updateScript = gitUpdater {
-+      ignoredVersions = "beta";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Hypothetical Indexes for PostgreSQL";
-     homepage = "https://hypopg.readthedocs.io";
+ qownnotes build failed on aarch64-linux : https://logs.ofborg.org/?key=nixos/nixpkgs.336920&attempt_id=c693886f-dc78-4abe-9dd6-4578f5a5cdd4
+```
+-- Found WrapAtomic: TRUE
+-- Checking for module 'botan-2'
+--   Found botan-2, version 2.19.5
+-- Found Botan2: botan-2 (found version "2.19.5")
+Botan2_INCLUDE_DIRS /nix/store/xqixjxhp2pk8zsm3p4hvbl3v0yzj4608-botan-2.19.5-dev/include/botan-2
+CMake Error at cmake/FindBotan2.cmake:42 (set_target_properties):
+  set_target_properties called with incorrect number of arguments.
+Call Stack (most recent call first):
+  libraries/botan/CMakeLists.txt:21 (find_package)
+Non-debug build configuration detected
+CMake Deprecation Warning at libraries/qhotkey/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+```

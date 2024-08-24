@@ -1,24 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.3.1 -> 0.3.3
-Date: Sat, 24 Aug 2024 16:04:33 +0000
-Message-ID: <336996.c2308440551@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 16:05:56 +0000
+Message-ID: <336996.merged.1724515556@nixpkgs.nixlore.dev>
 In-Reply-To: <336996@nixpkgs.nixlore.dev>
 References: <336996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336996#issuecomment-2308440551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336996
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336996` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- hatch
-- hatch.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+Merged into master as 6a637e98c6621486c33a9cc2bc1891074761fbde.

@@ -1,39 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lxtask: add update script
-Date: Sat, 24 Aug 2024 19:34:02 +0000
-Message-ID: <337075.patch.d881cf7d62de@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxtask: 0.1.10 -> 0.1.11
+Date: Sat, 24 Aug 2024 19:34:03 +0000
+Message-ID: <337075.patch.576d12cf79dd@nixpkgs.nixlore.dev>
 In-Reply-To: <337075@nixpkgs.nixlore.dev>
 References: <337075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337075/commits/d881cf7d62ded69b494df997b522e4801dccee12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337075/commits/576d12cf79ddde36df6fcc338f7d670bb99a4617
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxde/core/lxtask/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/desktops/lxde/core/lxtask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/desktops/lxde/core/lxtask/default.nix b/pkgs/desktops/lxde/core/lxtask/default.nix
-index 555ecca7b030..004d1986fb05 100644
+index 004d1986fb05..b29581dfe5fa 100644
 --- a/pkgs/desktops/lxde/core/lxtask/default.nix
 +++ b/pkgs/desktops/lxde/core/lxtask/default.nix
-@@ -6,6 +6,7 @@
- , intltool
- , libintl
- , pkg-config
-+, gitUpdater
- }:
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation rec {
-@@ -32,6 +33,8 @@ stdenv.mkDerivation rec {
+   pname = "lxtask";
+-  version = "0.1.10";
++  version = "0.1.11";
  
-   configureFlags = [ "--enable-gtk3" ];
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = "lxtask";
+     rev = version;
+-    hash = "sha256-8NCtcEioyaRs4bTWjv0NLu6+kgP/Z68baV2v+oW9hdo=";
++    hash = "sha256-KPne7eWzOOSZjHlam3e6HifNk2Sx1vWnQYkXDFZGop0=";
+   };
  
-+  passthru.updateScript = gitUpdater { };
-+
-   meta = with lib; {
-     homepage = "http://lxde.sourceforge.net/";
-     description = "Lightweight and desktop independent task manager";
+   nativeBuildInputs = [

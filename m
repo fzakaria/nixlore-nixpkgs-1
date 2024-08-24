@@ -1,40 +1,87 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] Pantheon updates 2024-08-24 (switchboard 8.0.0)
-Date: Sat, 24 Aug 2024 03:55:21 +0000
-Message-ID: <336934@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] pantheon.switchboard: 6.0.2 -> 8.0.0
+Date: Sat, 24 Aug 2024 03:55:22 +0000
+Message-ID: <336934.patch.2b45e18cb07b@nixpkgs.nixlore.dev>
+In-Reply-To: <336934@nixpkgs.nixlore.dev>
+References: <336934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/2b45e18cb07b1b5333af4168428257c9372c822e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/switchboard/compare/6.0.2...8.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/336934
-base-commit: 0ed8c50a9807201f4ff5495002f6bb7f466da535
+ .../pantheon/apps/switchboard/default.nix     | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard/default.nix
+index a8a0c34853dc..28881c12d63b 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard/default.nix
+@@ -6,23 +6,25 @@
+ , meson
+ , python3
+ , ninja
++, sassc
+ , vala
+-, gtk3
++, glib
++, gtk4
++, libadwaita
+ , libgee
+-, libhandy
+-, granite
+-, wrapGAppsHook3
++, granite7
++, wrapGAppsHook4
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard";
+-  version = "6.0.2";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-2c+anQ17lrdFy+cbjoYY94EFxYUcS+4mZrwbrLohfUg=";
++    sha256 = "sha256-qSqZQcE/g9oOHI8OAxMACSIFXrJMgSFLraAbTHjggLY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,15 +32,18 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     python3
++    sassc
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+-  buildInputs = [
+-    granite
+-    gtk3
++  propagatedBuildInputs = [
++    # Required by switchboard-3.pc.
++    glib
++    granite7
++    gtk4
++    libadwaita
+     libgee
+-    libhandy
+   ];
+ 
+   patches = [
+@@ -60,6 +65,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
+-    mainProgram = "io.elementary.switchboard";
++    mainProgram = "io.elementary.settings";
+   };
+ }

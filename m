@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaylock: 1.7.2 -> 1.8.0
-Date: Sat, 24 Aug 2024 02:53:06 +0000
-Message-ID: <336925.patch.ab91193111ae@nixpkgs.nixlore.dev>
-In-Reply-To: <336925@nixpkgs.nixlore.dev>
-References: <336925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.openllm: 0.5.7 -> 0.6.10; python312Packages.bentoml: 1.2.18 -> 1.3.3
+Date: Sat, 24 Aug 2024 02:54:30 +0000
+Message-ID: <336924.c2308008882@nixpkgs.nixlore.dev>
+In-Reply-To: <336924@nixpkgs.nixlore.dev>
+References: <336924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336925/commits/ab91193111aeb9dd587fb4162ec69af048c470a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336924#issuecomment-2308008882
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swaylock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 336924` at 9655d459 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/sw/swaylock/package.nix b/pkgs/by-name/sw/swaylock/package.nix
-index 0ba3b727c949..f76f7cdbf0b4 100644
---- a/pkgs/by-name/sw/swaylock/package.nix
-+++ b/pkgs/by-name/sw/swaylock/package.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swaylock";
--  version = "1.7.2";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swaylock";
-     rev = "v${version}";
--    hash = "sha256-ZsOLDqmkyhel8QAezdVZ51utruJrBZWqaZ7NzimXWQ4=";
-+    hash = "sha256-1+AXxw1gH0SKAxUa0JIhSzMbSmsfmBPCBY5IKaYtldg=";
-   };
- 
-   strictDeps = true;
+  3 packages marked as broken and skipped:
+
+- openllm
+- python311Packages.bentoml
+- python312Packages.bentoml
+
+--------
+
+Result of `nixpkgs-review pr 336924` at 77707d80 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+--------
+
+Result of `nixpkgs-review pr 336924` at 77707d80 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.bentoml
+- python312Packages.bentoml
+
+  1 package built successfully:
+
+- openllm

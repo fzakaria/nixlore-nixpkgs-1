@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: 1.4.0 -> 1.5.0
-Date: Sat, 24 Aug 2024 15:16:37 +0000
-Message-ID: <337031.r2258760687@nixpkgs.nixlore.dev>
-In-Reply-To: <337031@nixpkgs.nixlore.dev>
-References: <337031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: 24.8.5 -> 24.8.6
+Date: Sat, 24 Aug 2024 15:19:30 +0000
+Message-ID: <336920.c2308428347@nixpkgs.nixlore.dev>
+In-Reply-To: <336920@nixpkgs.nixlore.dev>
+References: <336920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337031#pullrequestreview-2258760687
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336920#issuecomment-2308428347
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Do you care to create a pull request to be tested in the next release?

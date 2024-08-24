@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: enable tests
-Date: Sat, 24 Aug 2024 20:23:49 +0000
-Message-ID: <335614.merged.1724531029@nixpkgs.nixlore.dev>
-In-Reply-To: <335614@nixpkgs.nixlore.dev>
-References: <335614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTest.nix-upgrade: init
+Date: Sat, 24 Aug 2024 20:52:32 +0000
+Message-ID: <335672.c2308534456@nixpkgs.nixlore.dev>
+In-Reply-To: <335672@nixpkgs.nixlore.dev>
+References: <335672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335614
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335672#issuecomment-2308534456
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ace13532a2560e5053703e465bca5cd9d52b859d.
+> a few changes
+
+[diff](https://github.com/NixOS/nixpkgs/compare/c0f47f3e51537fc7e21d8fb9b407a1f4ed78227e..33b5aab88f6084ca14b3884ef533f54fdb043796?ws=1&w=1)
+
+diff lgtm

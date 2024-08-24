@@ -1,15 +1,17 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hxtools: init at 2023122
-Date: Sat, 24 Aug 2024 15:27:25 +0000
-Message-ID: <337016.r2258765037@nixpkgs.nixlore.dev>
-In-Reply-To: <337016@nixpkgs.nixlore.dev>
-References: <337016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
+Date: Sat, 24 Aug 2024 15:27:36 +0000
+Message-ID: <336994.r2258765115@nixpkgs.nixlore.dev>
+In-Reply-To: <336994@nixpkgs.nixlore.dev>
+References: <336994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016#pullrequestreview-2258765037
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#pullrequestreview-2258765115
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,28 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: 2.8.2 -> 2.26.0
-Date: Fri, 23 Aug 2024 23:58:46 +0000
-Message-ID: <335627.rc1729617550@nixpkgs.nixlore.dev>
-In-Reply-To: <335627.patch.29014765300b@nixpkgs.nixlore.dev>
-References: <335627@nixpkgs.nixlore.dev> <335627.patch.29014765300b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] containers.*.config.nixpkgs: use `host.pkgs.stdenv.hostPlatform`
+Date: Sat, 24 Aug 2024 02:42:20 +0000
+Message-ID: <335660.c2308005006@nixpkgs.nixlore.dev>
+In-Reply-To: <335660@nixpkgs.nixlore.dev>
+References: <335660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627#discussion_r1729617550
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335660#issuecomment-2308005006
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-> @@ -4,51 +4,68 @@
-> [...]
->    };
->  
-> +  pythonRelaxDeps = [ "defusedxml" ];
-> +
->    nativeBuildInputs = [
->      copyDesktopItems
->      gobject-introspection
->      poetry-core
-
-```suggestion
-```
+It looks like the tests pass on Linux.  I'm not sure if they're supposed to pass on Darwin

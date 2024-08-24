@@ -1,70 +1,63 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] pantheon.switchboard-plug-sound: 2.3.3 -> 8.0.0
-Date: Sat, 24 Aug 2024 03:55:38 +0000
-Message-ID: <336934.patch.3cd72025a722@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] pantheon.switchboard-plug-wacom: 1.0.1 -> 8.0.0
+Date: Sat, 24 Aug 2024 03:55:39 +0000
+Message-ID: <336934.patch.cd10d479df52@nixpkgs.nixlore.dev>
 In-Reply-To: <336934@nixpkgs.nixlore.dev>
 References: <336934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/3cd72025a72276719c53b5ac977ad336cb9a17fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/cd10d479df521f80c9e3d73acae9facca7cfaf29
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-sound/compare/2.3.3...8.0.0
+https://github.com/elementary/switchboard-plug-wacom/compare/1.0.1...8.0.0
 ---
- .../apps/switchboard-plugs/sound/default.nix  | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../apps/switchboard-plugs/wacom/default.nix       | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-index c5b221e82ebb..423102152da4 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-@@ -6,24 +6,24 @@
- , ninja
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
+index 92befc5913fa..67088c38635c 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
+@@ -7,8 +7,9 @@
  , pkg-config
  , vala
-+, libadwaita
-+, libcanberra
- , libgee
--, libhandy
+ , glib
 -, granite
 -, gtk3
 +, granite7
 +, gtk4
- , pulseaudio
--, libcanberra-gtk3
- , switchboard
- }:
++, libadwaita
+ , libgee
+ , libgudev
+ , libwacom
+@@ -18,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-sound";
--  version = "2.3.3";
+   pname = "switchboard-plug-wacom";
+-  version = "1.0.1";
 +  version = "8.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-JXt/S+vNzuRaRC0DMX13Lxv+OoAPRQmSLv9fsvnkWY4=";
-+    sha256 = "sha256-e7XjiqOxa0UtqUOfbsUiF497sOPgQd+lc93ARearXTw=";
+-    sha256 = "sha256-+E+MTIi2Dvv7TvzYEzudeIqlDcP8VP61eBh/PQz9SWI=";
++    sha256 = "sha256-Ct+1n/GmrS9xi8QIJDWKfwNL1kvNz3o+0tsxLZtwjmI=";
    };
  
    nativeBuildInputs = [
-@@ -34,11 +34,11 @@ stdenv.mkDerivation rec {
-   ];
+@@ -36,8 +37,9 @@ stdenv.mkDerivation rec {
  
    buildInputs = [
+     glib
 -    granite
 -    gtk3
--    libcanberra-gtk3
 +    granite7
 +    gtk4
 +    libadwaita
-+    libcanberra
      libgee
--    libhandy
-     pulseaudio
-     switchboard
-   ];
+     libgudev
+     libwacom

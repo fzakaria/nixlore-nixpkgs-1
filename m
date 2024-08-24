@@ -1,25 +1,51 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "QaidVoid" <QaidVoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: update to latest
-Date: Sat, 24 Aug 2024 02:55:43 +0000
-Message-ID: <336926.patch.81213480897e@nixpkgs.nixlore.dev>
-In-Reply-To: <336926@nixpkgs.nixlore.dev>
-References: <336926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sig: init at 0.1.3
+Date: Sat, 24 Aug 2024 02:55:51 +0000
+Message-ID: <336927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336926/commits/81213480897ef71cca20f030628e6ba7ddec90e4
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336927
+X-GitHub-Login: QaidVoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Description of changes
+
+Adds [sig](https://github.com/ynqa/sig)
+
+sig allows users to interactively search through (streaming) data, updating results in real-time.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../node-packages/node-packages.nix           | 9351 +++++++----------
- pkgs/development/node-packages/overrides.nix  |    8 +-
- 2 files changed, 3547 insertions(+), 5812 deletions(-)
 
-[nixlore: this patch is 813624 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [pull requests you find important].
 
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/81213480897ef71cca20f030628e6ba7ddec90e4.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/336927
+base-commit: 3c82d2b912e80961daac880641b194de68e50d8f

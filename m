@@ -1,17 +1,24 @@
-From: "fmarl" <fmarl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2024-08-12 -> 0-unstable-2024-08-17
-Date: Sat, 24 Aug 2024 14:43:06 +0000
-Message-ID: <336997.r2258752839@nixpkgs.nixlore.dev>
-In-Reply-To: <336997@nixpkgs.nixlore.dev>
-References: <336997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.3.1 -> 0.3.3
+Date: Sat, 24 Aug 2024 14:43:24 +0000
+Message-ID: <336996.c2308417553@nixpkgs.nixlore.dev>
+In-Reply-To: <336996@nixpkgs.nixlore.dev>
+References: <336996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336997#pullrequestreview-2258752839
-X-GitHub-Login: fmarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336996#issuecomment-2308417553
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 336996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fmarl <fmarl@users.noreply.github.com>
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

@@ -1,39 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2024-08-05 -> 2024-08-24
-Date: Sat, 24 Aug 2024 15:08:41 +0000
-Message-ID: <337029.patch.4611b00b29de@nixpkgs.nixlore.dev>
-In-Reply-To: <337029@nixpkgs.nixlore.dev>
-References: <337029@nixpkgs.nixlore.dev>
+Subject: buildDotnetModule buildInputs depend on dotnet runtime packages for every possible platform
+Date: Sat, 24 Aug 2024 15:10:53 +0000
+Message-ID: <337030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337029/commits/4611b00b29def7916c78d4cfaefe80041d428262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337030
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2024-08-05...2024-08-24
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Hello :wave:
+[This line](https://github.com/NixOS/nixpkgs/blob/771c5644e82f5cfba6673771f7dab77c5c46995f/pkgs/build-support/dotnet/build-dotnet-module/default.nix#L161) makes buildDotnetModule include every package from SDK [runtime-collection](https://github.com/NixOS/nixpkgs/blob/771c5644e82f5cfba6673771f7dab77c5c46995f/pkgs/development/compilers/dotnet/versions/6.0.nix) into build-time closure. Basically, each time I want to tweak or update existing dotnet package, nix-build floods my terminal with a download list of stuff  for platforms like macOS, win32, musl-linux and what not, even though I only care about linux-x64 platform.
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 203bc6fc6e7d..816e3c462d29 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2024-08-05";
-+  version = "2024-08-24";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-LXbcFX0yTtnZWyDr0O8d1U4CX/FrjmAqHzoDNAQiqLY=";
-+    hash = "sha256-Ga80kO/60pbjdoBirgNXJECpx6ylDyd5d/5gHUZ5ong=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I wonder what's a motivation behind this unconditional dependence? For one particular package I'm working on right now, removal of sdk runtime packages doesn't make a difference, it builds just fine. Probably that's because its deps.nix was already containing reference to Microsoft.NETCore.App.Runtime.linux-x64 . Searching for the 'Microsoft.NETCore.App.Runtime.linux-x64' inside nixpkgs also reveals several packages whose deps.nix contain explicit ref to a runtime. I wonder, maybe we can remove this runtime-collection from buildInputs altogether or hide it behind some flag?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to tweak any dotnet-based package in nixpkgs
+
+### Expected behavior
+nix-build should only download dotnet runtime packages for platforms that I build my dotnet package for.
+
+### Notify maintainers
+
+@NixOS/dotnet
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.8.12, NixOS, 24.11 (Vicuna), 24.11pre657537.5ad6a14c6bf0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"home-manager, master.tar.gz, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337030

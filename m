@@ -1,64 +1,58 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/39] python312Packages.scrapy-fake-useragent: modernize
-Date: Sat, 24 Aug 2024 00:37:32 +0000
-Message-ID: <336899.patch.1373e907d535@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/39] python312Packages.semaphore-bot: modernize
+Date: Sat, 24 Aug 2024 00:37:33 +0000
+Message-ID: <336899.patch.9a435661ae65@nixpkgs.nixlore.dev>
 In-Reply-To: <336899@nixpkgs.nixlore.dev>
 References: <336899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/1373e907d5351e7e9637948cbb999ef4bf52edad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336899/commits/9a435661ae65aa067767c8c20e9bb7d819f7369e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scrapy-fake-useragent/default.nix  | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/semaphore-bot/default.nix      | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
-index ddb8416598b2..36163e8a0c91 100644
---- a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
-+++ b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
-@@ -1,9 +1,11 @@
- {
+diff --git a/pkgs/development/python-modules/semaphore-bot/default.nix b/pkgs/development/python-modules/semaphore-bot/default.nix
+index e16714bcab37..e69a920bc8ea 100644
+--- a/pkgs/development/python-modules/semaphore-bot/default.nix
++++ b/pkgs/development/python-modules/semaphore-bot/default.nix
+@@ -2,6 +2,7 @@
    lib,
    buildPythonPackage,
+   fetchPypi,
 +  setuptools,
-   fake-useragent,
-   faker,
-   fetchFromGitHub,
-+  pytest-cov-stub,
-   pytest-mock,
-   pytestCheckHook,
-   pythonOlder,
-@@ -13,7 +15,7 @@
+   python-dateutil,
+   attrs,
+   anyio,
+@@ -10,18 +11,22 @@
  buildPythonPackage rec {
-   pname = "scrapy-fake-useragent";
-   version = "1.4.4";
+   pname = "semaphore-bot";
+   version = "0.17.0";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   src = fetchPypi {
+     inherit version pname;
+     hash = "sha256-3zb6+HdOB6+YrVRcmIHsokFKUOlFmKCoVNllvM+aOXQ=";
+   };
  
-@@ -27,15 +29,18 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace " --cov=scrapy_fake_useragent --cov-report=term --cov-report=html --fulltrace" ""
-+      --replace-fail " --fulltrace" ""
-   '';
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "anyio>=3.5.0,<=3.6.2" "anyio"
+-  '';
++  pythonRelaxDeps = [
++    "anyio"
++    "attrs"
++    "python-dateutil"
++  ];
++
++  build-system = [ setuptools ];
  
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
 +  dependencies = [
-     fake-useragent
-     faker
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-cov-stub
-     pytest-mock
-     pytestCheckHook
-     scrapy
+     anyio
+     attrs
+     python-dateutil

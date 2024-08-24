@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mautrix-whatsapp: automatic appservice registration option, pull login_shared_secret_map setting from env file
-Date: Thu, 22 Aug 2024 12:14:51 +0000
-Message-ID: <311681.merged.1724328891@nixpkgs.nixlore.dev>
-In-Reply-To: <311681@nixpkgs.nixlore.dev>
-References: <311681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lx-music-sync-server: init at 2.1.2, nixos/lx-music-sync-server: init module
+Date: Sat, 24 Aug 2024 07:59:08 +0000
+Message-ID: <311637.closed.1724486348@nixpkgs.nixlore.dev>
+In-Reply-To: <311637@nixpkgs.nixlore.dev>
+References: <311637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311637
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06855f1cd823555f1b79f0bf8be1f96f91556739.
+Closed without merging.

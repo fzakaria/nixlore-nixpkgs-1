@@ -1,41 +1,27 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mawk: add update script
-Date: Sat, 24 Aug 2024 14:00:57 +0000
-Message-ID: <337017.patch.bca63da59402@nixpkgs.nixlore.dev>
-In-Reply-To: <337017@nixpkgs.nixlore.dev>
-References: <337017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqld: 0.17.2 -> 0.24.18
+Date: Sat, 24 Aug 2024 14:06:50 +0000
+Message-ID: <336887.rc1729997465@nixpkgs.nixlore.dev>
+In-Reply-To: <336887.rc1729995841@nixpkgs.nixlore.dev>
+References: <336887@nixpkgs.nixlore.dev> <336887.rc1729995841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337017/commits/bca63da59402d10ba33ec8be14759f86cf6e5835
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336887#discussion_r1729997465
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mawk/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/servers/sql/sqld/default.nix b/pkgs/servers/sql/sqld/default.nix
+> @@ -1,35 +1,45 @@
+> [...]
+> +      "hyper-rustls-0.24.1" = "sha256-dYN42bnbY+4+etmimrnoyzmrKvCZ05fYr1qLQFvzRTk=";
+> +      "rheaper-0.2.0" = "sha256-u5z6J1nmUbIQjDDqqdkT0axNBOvwbFBYghYW/r1rDHc=";
+> +      "s3s-0.10.1-dev" = "sha256-y4DZnRsQzRNsCIp6vrppZkfXSP50LCHWYrKRoIHYPik=";
+>      };
+>    };
+>  
+>    nativeBuildInputs = [
+> +    cmake
 
-diff --git a/pkgs/by-name/ma/mawk/package.nix b/pkgs/by-name/ma/mawk/package.nix
-index f189ba5f035c..482d6940c7c8 100644
---- a/pkgs/by-name/ma/mawk/package.nix
-+++ b/pkgs/by-name/ma/mawk/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPackages,
-+  directoryListingUpdater,
-   fetchurl,
-   stdenv,
-   testers,
-@@ -25,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
-       package = finalAttrs.finalPackage;
-       command = "mawk -W version";
-     };
-+    updateScript = directoryListingUpdater {
-+      inherit (finalAttrs) pname version;
-+      url = "https://invisible-island.net/archives/mawk/";
-+    };
-   };
- 
-   meta = {
+It's the only way I could get it to build. I'm probably out of my depth here then.

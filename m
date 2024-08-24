@@ -1,15 +1,23 @@
-From: "ptdewey" <ptdewey@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.darkearth-nvim: init at 2024-07-19
-Date: Sat, 24 Aug 2024 18:01:21 +0000
-Message-ID: <336614.c2308475656@nixpkgs.nixlore.dev>
-In-Reply-To: <336614@nixpkgs.nixlore.dev>
-References: <336614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmInstallHook: extract nodejsInstall{Manuals,Executables}
+Date: Sat, 24 Aug 2024 18:27:41 +0000
+Message-ID: <336644.rc1730075546@nixpkgs.nixlore.dev>
+In-Reply-To: <336644.patch.80a2825733fc@nixpkgs.nixlore.dev>
+References: <336644@nixpkgs.nixlore.dev> <336644.patch.80a2825733fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336614#issuecomment-2308475656
-X-GitHub-Login: ptdewey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336644#discussion_r1730075546
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I got everything squared away now, sorry for the issues and thanks for your help.
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/default.nix b/pkgs/build-support/node/build-npm-package/hooks/default.nix
+> @@ -9,7 +9,7 @@
+>  , installShellFiles
+>  }:
+>  
+> -{
+> +rec {
+
+It'd be nice to avoid this... In general I feel the need to put all of these hooks straight in top-level, and not inside the `npmHooks` attribute set.

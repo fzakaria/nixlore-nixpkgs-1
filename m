@@ -1,27 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.scikit-build-core: 0.9.6 -> 0.10.5; python312Packages.nanobind: use tensorflow-bin
-Date: Sat, 24 Aug 2024 01:08:56 +0000
-Message-ID: <336897.rc1729641905@nixpkgs.nixlore.dev>
-In-Reply-To: <336897.rc1729628628@nixpkgs.nixlore.dev>
-References: <336897@nixpkgs.nixlore.dev> <336897.rc1729628628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.opentelemetry-instrumentation-grpc: fix build
+Date: Sat, 24 Aug 2024 01:09:32 +0000
+Message-ID: <336903.c2307970859@nixpkgs.nixlore.dev>
+In-Reply-To: <336903@nixpkgs.nixlore.dev>
+References: <336903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336897#discussion_r1729641905
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336903#issuecomment-2307970859
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-> @@ -23,62 +30,55 @@
-> [...]
-> +  build-system = [
->      hatch-vcs
->      hatchling
->    ];
->  
-> -  propagatedBuildInputs =
-> -    [ packaging ]
-> +  dontUseCmakeConfigure = true;
+Result of `nixpkgs-review pr 336903` at 89764642 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, the configure hook would get executed. Moving below nativeCheckInputs.
+  2 packages built successfully:
+
+- python311Packages.opentelemetry-instrumentation-grpc
+- python312Packages.opentelemetry-instrumentation-grpc
+
+--------
+
+Result of `nixpkgs-review pr 336903` at 89764642 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python311Packages.bentoml
+- python311Packages.openllm
+- python312Packages.bentoml
+- python312Packages.openllm
+
+  2 packages built successfully:
+
+- python311Packages.opentelemetry-instrumentation-grpc
+- python312Packages.opentelemetry-instrumentation-grpc

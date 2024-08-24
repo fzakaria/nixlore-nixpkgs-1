@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib/licenses: some corrections
-Date: Sat, 24 Aug 2024 10:39:24 +0000
-Message-ID: <333915.r2258662863@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 10:39:30 +0000
+Message-ID: <333915.merged.1724495970@nixpkgs.nixlore.dev>
 In-Reply-To: <333915@nixpkgs.nixlore.dev>
 References: <333915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915#pullrequestreview-2258662863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 771c5644e82f5cfba6673771f7dab77c5c46995f.

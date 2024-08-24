@@ -1,17 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.21.2.4649 -> 1.22.0.4670
-Date: Sat, 24 Aug 2024 21:32:34 +0000
-Message-ID: <334020.r2258980179@nixpkgs.nixlore.dev>
-In-Reply-To: <334020@nixpkgs.nixlore.dev>
-References: <334020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.meta.licensesSpdx: mapping from SPDX ID to compatible licenses
+Date: Sat, 24 Aug 2024 22:45:49 +0000
+Message-ID: <333953.c2308562951@nixpkgs.nixlore.dev>
+In-Reply-To: <333953@nixpkgs.nixlore.dev>
+References: <333953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334020#pullrequestreview-2258980179
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333953#issuecomment-2308562951
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why the groupBy? when would there be duplicate licenses? (if this is a general concern, maybe it should be added as an assert to licenses itself?)
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Nice, that's a good idea!

@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.notdeft: fix build
-Date: Sat, 24 Aug 2024 03:01:54 +0000
-Message-ID: <336866.merged.1724468514@nixpkgs.nixlore.dev>
-In-Reply-To: <336866@nixpkgs.nixlore.dev>
-References: <336866@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: surrealdb-1.5.4
+Date: Sat, 24 Aug 2024 03:02:14 +0000
+Message-ID: <336907.c2308011434@nixpkgs.nixlore.dev>
+In-Reply-To: <336907@nixpkgs.nixlore.dev>
+References: <336907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336866
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336907#issuecomment-2308011434
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 90d5ff7424e99fdb7c47177636efdd7ee5bb31b2.
+fixed by https://github.com/NixOS/nixpkgs/pull/336144

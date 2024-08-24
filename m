@@ -1,27 +1,15 @@
-From: "meator" <meator@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hxtools: init at 2023122
-Date: Sat, 24 Aug 2024 17:22:55 +0000
-Message-ID: <337016.rc1730046536@nixpkgs.nixlore.dev>
-In-Reply-To: <337016.rc1730046446@nixpkgs.nixlore.dev>
-References: <337016@nixpkgs.nixlore.dev> <337016.rc1730046446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.timm: 1.0.8 -> 1.0.9
+Date: Sat, 24 Aug 2024 17:23:22 +0000
+Message-ID: <336923.c2308463174@nixpkgs.nixlore.dev>
+In-Reply-To: <336923@nixpkgs.nixlore.dev>
+References: <336923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016#discussion_r1730046536
-X-GitHub-Login: meator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336923#issuecomment-2308463174
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hx/hxtools/package.nix b/pkgs/by-name/hx/hxtools/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +      mit
-> +      bsd2Patent
-> +      lgpl21Plus
-> +      gpl2Plus
-> +    ];
-> +    maintainers = with maintainers; [ meator ];
-> +    platforms = platforms.all;
-> +  };
-
-Why?
+Closing in favour of duplicate #337032

@@ -1,46 +1,15 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.11.0_=E2=86=92_5.11.1?=
-Date: Sat, 24 Aug 2024 00:16:56 +0000
-Message-ID: <336895.patch.05440aa73b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <336895@nixpkgs.nixlore.dev>
-References: <336895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdm-settings: fix eval
+Date: Sat, 24 Aug 2024 00:17:35 +0000
+Message-ID: <336893.merged.1724458655@nixpkgs.nixlore.dev>
+In-Reply-To: <336893@nixpkgs.nixlore.dev>
+References: <336893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336895/commits/05440aa73b5add33e2871a63269d42fe2a43b09d
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336893
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- .../networking/instant-messengers/zulip/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-index f7bb1ea099ca..850883cbe289 100644
---- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-@@ -5,11 +5,11 @@
- 
- let
-   pname = "zulip";
--  version = "5.11.0";
-+  version = "5.11.1";
- 
-   src = fetchurl {
-     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
--    hash = "sha256-snxeMgcLFMYDEsog7Xqeybw8GkU4kPqHMds1174bPd0=";
-+    hash = "sha256-t5qBm5+kTdeRMvcHpNbS5mp184UG/IqgJrtj7Ntcbb0=";
-     name="${pname}-${version}.AppImage";
-   };
- 
-@@ -27,7 +27,7 @@ in appimageTools.wrapType2 {
-     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/zulip.png \
-       $out/share/icons/hicolor/512x512/apps/zulip.png
-     substituteInPlace $out/share/applications/zulip.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-   '';
- 
-   meta = with lib; {
+Merged into master as a2f47ce51ce3b17fcdcb5e5142c8e82069814978.

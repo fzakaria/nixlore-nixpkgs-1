@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: use unique path for devicetree blob
-Date: Sat, 24 Aug 2024 19:54:14 +0000
-Message-ID: <336263.c2308520052@nixpkgs.nixlore.dev>
-In-Reply-To: <336263@nixpkgs.nixlore.dev>
-References: <336263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
+Date: Sat, 24 Aug 2024 20:38:49 +0000
+Message-ID: <336284.c2308530888@nixpkgs.nixlore.dev>
+In-Reply-To: <336284@nixpkgs.nixlore.dev>
+References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336263#issuecomment-2308520052
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2308530888
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There was also a bit of concern about the mixing of `pathlib` and `os.path`
-
-I changed to remove `pathlib` for now to remain consistent with the rest of the script
+https://github.com/ofborg build python312Packages.numba.passthru.tests.withSandbox

@@ -1,103 +1,48 @@
-From: "Tubo" <Tubo@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fcitx5 shows blank emoji on Plasma6
-Date: Sat, 24 Aug 2024 11:01:23 +0000
-Message-ID: <336989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hiawatha: fix build
+Date: Sat, 24 Aug 2024 11:12:55 +0000
+Message-ID: <336990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336989
-X-GitHub-Login: Tubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336990
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
+https://hydra.nixos.org/build/269376050
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-0. Install all the relevant fonts.
-1. Install any input method on Fcitx5 such as Pinyin or Rime using my config as below (default for plasma6)
-2. Make sure `waylandFrontend` is `true` so *_IM_MODULE are unset as per Fcitx for wayland documentation
-3. Type something that prompts an emoji, for example, type "a"
+## Things done
 
-Strangely, if I set `waylandFrontend` to `false`, and `virtual keyboards` to `None` in Settings, then text emoji show correctly.
-
-### Expected behavior
-Input panel shows an emoji.
-
-### Screenshots
-![image](https://github.com/user-attachments/assets/13eff203-ac47-433f-8e18-9b18178dc2fa)
-
-### Additional context
-My relevant config:
-```
-i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5.waylandFrontend = true;
-    fcitx5.addons = with pkgs; [
-      fcitx5-rime
-      fcitx5-pinyin-zhwiki
-      kdePackages.fcitx5-with-addons
-      kdePackages.fcitx5-chinese-addons
-    ];
-  };
-
-fonts = {
-    enableDefaultPackages = true;
-    packages = with pkgs; [
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
-      noto-fonts-color-emoji
-      noto-fonts-monochrome-emoji
-      noto-fonts-emoji-blob-bin
-    ];
-    fontconfig.defaultFonts = {
-      monospace = [
-        "Hack Nerd Font"
-        "Noto Sans Mono CJK SC"
-        "Noto Color Emoji"
-      ];
-
-      sansSerif = [
-        "Noto Sans"
-        "Noto Sans CJK SC"
-        "Noto Color Emoji"
-      ];
-
-      serif = [
-        "Noto Serif"
-        "Noto Serif CJK SC"
-        "Noto Color Emoji"
-      ];
-    };
-  };
-```
-
-### Notify maintainers
-@poscat0x04 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.46, NixOS, 24.11 (Vicuna), 24.11pre668759.8a3354191c0d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/336989
+GitHub: https://github.com/NixOS/nixpkgs/pull/336990
+base-commit: 771c5644e82f5cfba6673771f7dab77c5c46995f

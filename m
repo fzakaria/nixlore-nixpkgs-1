@@ -1,15 +1,29 @@
-From: "SitAAAx" <SitAAAx@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protoc-gen-tonic: 0.4.0 -> 0.4.1, protoc-gen-prost: 0.3.1 -> 0.4.0, protoc-gen-prost-serde: 0.3.0 -> 0.3.1, protoc-gen-prost-crate: 0.4.0 -> 0.4.1
-Date: Sat, 24 Aug 2024 09:11:07 +0000
-Message-ID: <336979.c2308241554@nixpkgs.nixlore.dev>
-In-Reply-To: <336979@nixpkgs.nixlore.dev>
-References: <336979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymanopt: 2.2.0 -> 2.2.0-unstable-2024-07-10
+Date: Sat, 24 Aug 2024 09:16:25 +0000
+Message-ID: <336807.rc1729852148@nixpkgs.nixlore.dev>
+In-Reply-To: <336807.patch.7c796f844574@nixpkgs.nixlore.dev>
+References: <336807@nixpkgs.nixlore.dev> <336807.patch.7c796f844574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336979#issuecomment-2308241554
-X-GitHub-Login: SitAAAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336807#discussion_r1729852148
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felschr Saw, too late, that you added `nix-update-script`. So if this request gets superseded automatically, then this request can be closed/rejected anytime.
+> diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
+> @@ -8,20 +8,28 @@
+> [...]
+> +  setuptools-scm,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pymanopt";
+> -  version = "2.2.0";
+> -  format = "setuptools";
+> +  version = "2.2.0.post20240710";
+
+This should be `N-unstable-YYYY-MM-DD` if you are pinning a specific rev instead of a git tag. 
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming

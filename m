@@ -1,82 +1,72 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] python3Packages.esp-idf-monitor: init at 1.4.0
-Date: Sat, 24 Aug 2024 11:26:37 +0000
-Message-ID: <336992.patch.ecb66fe745ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] python3Packages.esp-idf-panic-decoder: init at 1.1.0
+Date: Sat, 24 Aug 2024 11:26:38 +0000
+Message-ID: <336992.patch.92e0fdbb69fe@nixpkgs.nixlore.dev>
 In-Reply-To: <336992@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/ecb66fe745ff4b8233efb4a5f97902d7bbd56411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/92e0fdbb69fe57fdd6ec919e455fe0ac54d159f5
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../esp-idf-monitor/default.nix               | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/esp-idf-monitor/default.nix
+ .../esp-idf-panic-decoder/default.nix         | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/esp-idf-panic-decoder/default.nix
 
-diff --git a/pkgs/development/python-modules/esp-idf-monitor/default.nix b/pkgs/development/python-modules/esp-idf-monitor/default.nix
+diff --git a/pkgs/development/python-modules/esp-idf-panic-decoder/default.nix b/pkgs/development/python-modules/esp-idf-panic-decoder/default.nix
 new file mode 100644
-index 000000000000..f1cba9247c70
+index 000000000000..b7f49457d1e1
 --- /dev/null
-+++ b/pkgs/development/python-modules/esp-idf-monitor/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/esp-idf-panic-decoder/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  esp-coredump,
-+  esp-idf-panic-decoder,
-+  pyserial,
++  pyelftools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "esp-idf-monitor";
-+  version = "1.4.0";
++  pname = "esp-idf-panic-decoder";
++  version = "1.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "espressif";
-+    repo = "esp-idf-monitor";
++    repo = "esp-idf-panic-decoder";
 +    rev = "v${version}";
-+    hash = "sha256-TMs0X9//UCIgb+tZ0pPIcWFFjse40DL1Dghbu4Am4aM=";
++    hash = "sha256-5KeYX5kNWopkLorh6rLZ4YeZYPjROJ+dQzI8tPsVUa4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  propagatedBuildInputs = [
-+    esp-coredump
-+    esp-idf-panic-decoder
-+    pyserial
-+  ];
++  propagatedBuildInputs = [ pyelftools ];
 +
-+  pythonImportsCheck = [ "esp_idf_monitor" ];
++  pythonImportsCheck = [ "esp_idf_panic_decoder" ];
 +
 +  meta = {
-+    description = "serial communication input and output in ESP-IDF projects";
-+    homepage = "https://github.com/espressif/esp-idf-monitor";
-+    changelog = "https://github.com/espressif/esp-idf-monitor/blob/${src.rev}/CHANGELOG.md";
++    description = "parses ESP-IDF panic handler output (registers & stack dump)";
++    homepage = "https://github.com/espressif/esp-idf-panic-decoder";
++    changelog = "https://github.com/espressif/esp-idf-panic-decoder/blob/${src.rev}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 614481068562..0fa62e9fdc15 100644
+index 0fa62e9fdc15..e7e857083913 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4015,9 +4015,11 @@ self: super: with self; {
-   esig = callPackage ../development/python-modules/esig { };
+@@ -4020,6 +4020,8 @@ self: super: with self; {
  
-   esp-coredump = callPackage ../development/python-modules/esp-coredump { };
--  
-+
-   esp-idf-kconfig = callPackage ../development/python-modules/esp-idf-kconfig { };
+   esp-idf-monitor = callPackage ../development/python-modules/esp-idf-monitor { };
  
-+  esp-idf-monitor = callPackage ../development/python-modules/esp-idf-monitor { };
++  esp-idf-panic-decoder = callPackage ../development/python-modules/esp-idf-panic-decoder { };
 +
    espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
  

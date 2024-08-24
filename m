@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
-Date: Sat, 24 Aug 2024 06:51:46 +0000
-Message-ID: <323355.c2308156316@nixpkgs.nixlore.dev>
-In-Reply-To: <323355@nixpkgs.nixlore.dev>
-References: <323355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] viber: 16.1.0.37 -> 21.8.0.11
+Date: Sat, 24 Aug 2024 07:32:54 +0000
+Message-ID: <323215.c2308167842@nixpkgs.nixlore.dev>
+In-Reply-To: <323215@nixpkgs.nixlore.dev>
+References: <323215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2308156316
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323215#issuecomment-2308167842
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Without `wrapGAppsHook`, I get `No GSettings schemas are installed on the system` at startup.
-
-Thanks for testing. I switched from gtk to qt hook because I assumed the app was being rewritten in qt, due to a comment above. If the qt/opengl stuff works with the gtk hook alone then great! (Otherwise we can use both hooks too, but avoid double wrapping.)
+@raceordie690 Please try https://github.com/NixOS/nixpkgs/pull/336969 should fix the issue

@@ -1,13 +1,13 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/timesyncd: allow NTP servers advertised by DHCP to be used
-Date: Sat, 24 Aug 2024 07:32:04 +0000
-Message-ID: <335755.rc1729790148@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 07:46:37 +0000
+Message-ID: <335755.rc1729793029@nixpkgs.nixlore.dev>
 In-Reply-To: <335755.rc1729137660@nixpkgs.nixlore.dev>
 References: <335755@nixpkgs.nixlore.dev> <335755.rc1729137660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335755#discussion_r1729790148
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335755#discussion_r1729793029
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    services.timesyncd = {
 > +    services.timesyncd = with types; {
 
-To me, removing the types prefixes make the overall file much easier to read.
-Example:
+I personally agree it's more readable like this and should be left as-is.
 
--  `type = nullOr (listOf str);` versus 
-- `type = types.nullOr (types.listOf types.str);`
+@SuperSandro2000 this is an instance of https://github.com/NixOS/nixpkgs/pull/336200.
 
-So, what exactly is wrong with using a [with-expression](https://nix.dev/manual/nix/2.24/language/syntax#with-expressions)?
-
-I can change it back but I would like to understand what the disadvantages are for the next PRs.
+Please refrain from nitpicking solely on formatting matters, it's a energy drain you have repeatedly been made aware of. Please stop.

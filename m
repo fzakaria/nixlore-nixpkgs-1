@@ -1,47 +1,44 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] router: add updateScript and testVersion
-Date: Sat, 24 Aug 2024 04:40:39 +0000
-Message-ID: <336943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] router: add updateScript and testVersion
+Date: Sat, 24 Aug 2024 04:40:40 +0000
+Message-ID: <336943.patch.113cefaddcbe@nixpkgs.nixlore.dev>
+In-Reply-To: <336943@nixpkgs.nixlore.dev>
+References: <336943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336943/commits/113cefaddcbe0f89393a48f8e43e31ba8b658939
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/router/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/336943
-base-commit: fde16189feaa6eaa81bcf9fe54988d92145e9d41
+diff --git a/pkgs/by-name/ro/router/package.nix b/pkgs/by-name/ro/router/package.nix
+index 859456d6c7ab..6a7205b293b0 100644
+--- a/pkgs/by-name/ro/router/package.nix
++++ b/pkgs/by-name/ro/router/package.nix
+@@ -7,6 +7,9 @@
+   pkg-config,
+   protobuf,
+   elfutils,
++  nix-update-script,
++  testers,
++  router,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -40,6 +43,11 @@ rustPlatform.buildRustPackage rec {
+     "-- --skip=query_planner::tests::missing_typename_and_fragments_in_requires"
+   ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion { package = router; };
++  };
++
+   meta = with lib; {
+     description = "Configurable, high-performance routing runtime for Apollo Federation";
+     homepage = "https://www.apollographql.com/docs/router/";

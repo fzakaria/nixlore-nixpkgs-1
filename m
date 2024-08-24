@@ -1,17 +1,17 @@
-From: "istoph" <istoph@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termpaint: init at 0.3.0
-Date: Sat, 24 Aug 2024 18:19:07 +0000
-Message-ID: <335576.r2258834745@nixpkgs.nixlore.dev>
-In-Reply-To: <335576@nixpkgs.nixlore.dev>
-References: <335576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nix-format: Better `nix-shell` message
+Date: Sat, 24 Aug 2024 19:33:42 +0000
+Message-ID: <335829.c2308511376@nixpkgs.nixlore.dev>
+In-Reply-To: <335829@nixpkgs.nixlore.dev>
+References: <335829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335576#pullrequestreview-2258834745
-X-GitHub-Login: istoph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335829#issuecomment-2308511376
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: istoph <istoph@users.noreply.github.com>
+https://discourse.nixos.org/t/complaints-about-the-adoption-of-the-autoformatter-rfc-166/51012/33

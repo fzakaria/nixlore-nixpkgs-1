@@ -1,46 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "dxwil" <dxwil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf-unwrapped: 129.0.1 -> 129.0.1-1
-Date: Sat, 24 Aug 2024 19:07:15 +0000
-Message-ID: <337070.patch.49a67953e47d@nixpkgs.nixlore.dev>
-In-Reply-To: <337070@nixpkgs.nixlore.dev>
-References: <337070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caprine: init at 2.60.1
+Date: Sat, 24 Aug 2024 19:07:50 +0000
+Message-ID: <337063.c2308500719@nixpkgs.nixlore.dev>
+In-Reply-To: <337063@nixpkgs.nixlore.dev>
+References: <337063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337070/commits/49a67953e47d846cb8f6566611cd3eaeff5e9c9c
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337063#issuecomment-2308500719
+X-GitHub-Login: dxwil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f80fe495344e9c3b49c3d2d0d57141016201ab3a)
----
- .../networking/browsers/librewolf/src.json         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index cdaafe04f786..8fae46898abc 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,15 +1,15 @@
- {
--  "packageVersion": "129.0-1",
-+  "packageVersion": "129.0.1-1",
-   "source": {
--    "rev": "129.0-1",
--    "sha256": "13wb54avaz2jsb5bz2jp3wn5bpraxfnvc2m93djzcacc8fd5fbwp"
-+    "rev": "129.0.1-1",
-+    "sha256": "0pvv3v23q31hdjvqi1f3cqfyjrb8dbrrbfwxj2wacak1g0mzbxf4"
-   },
-   "settings": {
--    "rev": "0d126722d7e10bb7fa81f473450484c778928b39",
--    "sha256": "00i7j67nlfs8p9y2sylz4z4rylwhs98rd0idjpg0al0zga4jv7im"
-+    "rev": "cbcf862e283669b49ecdf985d2d747eca9f4a794",
-+    "sha256": "0aisg6l8xhk32wp8d9n532zgkk1nr4y4nsvqa9v8943g6vm4abb7"
-   },
-   "firefox": {
--    "version": "129.0",
--    "sha512": "e406d00dc53c66a1ee6b56e7001efcdd8b323caa3676d66d874d39a99f44ac7cebf4c60d76b5d239ebcf834a75cecabf801a74a1d08a97a66ea5e8ec6c8f7c5b"
-+    "version": "129.0.1",
-+    "sha512": "27c463e8277994c62bab85cf0e2f0cea16a9b272694b61fa56a6b3bd7c70d6481774288386094836a54df54c1b1144d61be67f4f5eac418c05479d452221c027"
-   }
- }
+someone merged this exact app 2 days ago, and I only checked though search.nixos.org. lesson learned...

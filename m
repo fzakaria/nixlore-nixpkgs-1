@@ -1,59 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "galexrt" <galexrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
-Date: Sat, 24 Aug 2024 12:56:54 +0000
-Message-ID: <336994.c2308385381@nixpkgs.nixlore.dev>
-In-Reply-To: <336994@nixpkgs.nixlore.dev>
-References: <336994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flat-remix-gtk: 20220627 -> 20240730
+Date: Sat, 24 Aug 2024 12:57:43 +0000
+Message-ID: <337009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#issuecomment-2308385381
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337009
+X-GitHub-Login: galexrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my progress so far:
+## Description of changes
 
-Those build fine:
+Updated the version, [upstream changes](https://github.com/daniruiz/flat-remix-gtk/compare/20220627...20240730)
 
-```
-% nix-build \
-  -A bacula \
-  -A kea \
-  -A libdbiDrivers \
-  -A opendbx \
-  -A php.extensions.pdo_pgsql \
-  -A php.extensions.pgsql \
-  -A postgresql.pkgs.pgvecto-rs \
-  -A postgresql.pkgs.tsja \
-  -A python3Packages.psycopg2 \
-  -A urweb
-/nix/store/b68vblgv13mq6bk353hwndij92m59qhh-bacula-15.0.2
-/nix/store/x4kkfadi8n0jpym3ygg03ngvbwfyz09s-kea-2.6.1
-/nix/store/dj7abnz6lgfd6hc7dn238dv917mfbc3c-libdbi-drivers-0.9.0
-/nix/store/2h42jk5rnn0g0ajisk772bhhmb9d8fbw-opendbx-1.4.6
-/nix/store/xgq7y4ai9dvaxnj3xw2yhx4kfiba917g-php-pdo_pgsql-8.2.22
-/nix/store/k995lzmnb563c88wv8mlbh6713svbfq6-php-pgsql-8.2.22
-/nix/store/v8fjk24j0rak5k9mmmxfwqnci8403bxb-pgvecto-rs-0.2.1
-/nix/store/vcj1r0d8ga8yqpccyc68grbqgjsmggfi-tsja-0.5.0
-/nix/store/k53cibbyqkirc3k37s8f2xfzjvqsj1mw-python3.12-psycopg2-2.9.9
-/nix/store/rhydbammw3w0c2flwffn8ldq019vzkxa-urweb-20200209
-```
+## Things done
 
-I also confirmed that they failed before this fix - and if they didn't, I removed the respective flags, because they didn't make a difference anyway.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I am still running `nix-build --argstr system aarch64-darwin -A pgmodeler`, this will take a while. The change in `pgmodeler` is in a darwin-only condition.
+---
 
-Regarding `zammad` see comment above.
+Add a :+1: [reaction] to [pull requests you find important].
 
-The following three are still open for me:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
-postgresql.pkgs.age.tests
-postgresql.pkgs.plv8.tests
-python3Packages.psycopg
-```
-
-I'm not sure whether `python3Packages.psycopg` is supposed to build (or is this the python2 variant?), but it fails early for some dependencies.
-
-The two pg extensions are a bit tricky, I'm looking into them now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337009
+base-commit: 492877a74ddf4ec04549f6d75697928a7eb658ab

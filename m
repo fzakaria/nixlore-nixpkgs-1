@@ -1,27 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php81: replace local patch with an official commit
-Date: Sat, 24 Aug 2024 13:09:48 +0000
-Message-ID: <337001.rc1729972189@nixpkgs.nixlore.dev>
-In-Reply-To: <337001.rc1729955756@nixpkgs.nixlore.dev>
-References: <337001@nixpkgs.nixlore.dev> <337001.rc1729955756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
+Date: Sat, 24 Aug 2024 13:10:23 +0000
+Message-ID: <336994.c2308391154@nixpkgs.nixlore.dev>
+In-Reply-To: <336994@nixpkgs.nixlore.dev>
+References: <336994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337001#discussion_r1729972189
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#issuecomment-2308391154
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-> @@ -21,7 +21,10 @@ let
-> [...]
-> -      ./php81-fix-libxml2-2.13-compatibility.patch
-> +      (fetchpatch {
-> +        url = "https://github.com/php/php-src/commit/e2d97314ab342d434e778cd00a2f34e4bdb07664.patch";
-> +        hash = "sha256-w0hyYUgbRGpvIBfWeDTSEUGpiJdyrtNjKy+Fn1vyAO0=";
-> +      })
->        # Fix build with libxml2 2.13+. Has to be applied after libxml2 2.12 patch.
->        (fetchpatch {
->          url = "https://github.com/php/php-src/commit/9b4f6b09d58a4e54ee60443bf9a8b166852c03e0.patch";
+> plv8 was failing before #294504 already.
 
-My apologies I missed it.
+Fine on master, but broken on staging.

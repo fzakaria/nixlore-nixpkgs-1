@@ -1,73 +1,90 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] python3Packages.sphinx-collapse: init at 0.1.3
-Date: Sat, 24 Aug 2024 11:26:33 +0000
-Message-ID: <336992.patch.9b9e91f771e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] python3Packages.esp-coredump: init at 1.11.0
+Date: Sat, 24 Aug 2024 11:26:34 +0000
+Message-ID: <336992.patch.f5620ee954d0@nixpkgs.nixlore.dev>
 In-Reply-To: <336992@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/9b9e91f771e719866fb5f6048fc6e2553cec151d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/f5620ee954d0bf948ebf3e9a8a2bad5a107b4458
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-collapse/default.nix               | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-collapse/default.nix
+ .../python-modules/esp-coredump/default.nix   | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/esp-coredump/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-collapse/default.nix b/pkgs/development/python-modules/sphinx-collapse/default.nix
+diff --git a/pkgs/development/python-modules/esp-coredump/default.nix b/pkgs/development/python-modules/esp-coredump/default.nix
 new file mode 100644
-index 000000000000..9bbc6edb3394
+index 000000000000..39831e06e1c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-collapse/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/esp-coredump/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  flit-core,
-+  sphinx,
++  fetchpatch,
++  setuptools,
++  construct,
++  esptool,
++  pygdbmi,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-collapse";
-+  version = "0.1.3";
++  pname = "esp-coredump";
++  version = "1.11.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "dgarcia360";
-+    repo = "sphinx-collapse";
-+    rev = version;
-+    hash = "sha256-ehKtXqq7FPrEKg5o8+61xLFMnD+5d7fHYXYeT+PkHWk=";
++    owner = "espressif";
++    repo = "esp-coredump";
++    rev = "v${version}";
++    hash = "sha256-yrt/45+vF0YY3D0fK71R/g4Bg2/Qi8SaxbC3Ztkxobo=";
 +  };
 +
-+  build-system = [ flit-core ];
++  patches = [
++    # This was merged upstream and can be removed on next release
++    (fetchpatch {
++      name = "replace-distutils-with-shutil.patch";
++      url = "https://github.com/espressif/esp-coredump/pull/10/commits/d45c2e7fa98e771d9b22e6fc74e6e5d32dab20a7.patch";
++      hash = "sha256-/ufaBFX0Dr+7liz/QxO1NKQNUpZZagVVwx45OkV1W0Q=";
++    })
++  ];
 +
-+  checkInputs = [ sphinx ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "sphinx_collapse" ];
++  propagatedBuildInputs = [
++    construct
++    esptool
++    pygdbmi
++  ];
++
++  pythonImportsCheck = [ "esp_coredump" ];
 +
 +  meta = {
-+    description = "Sphinx extension to hide large amounts of content";
-+    homepage = "https://github.com/dgarcia360/sphinx-collapse";
-+    changelog = "https://github.com/dgarcia360/sphinx-collapse/blob/${src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
++    description = "help users to retrieve and analyse core dumps";
++    homepage = "https://github.com/espressif/esp-coredump";
++    changelog = "https://github.com/espressif/esp-coredump/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ nim65s ];
++    mainProgram = "esp-coredump";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b748c41f76ad..015db19809fc 100644
+index 015db19809fc..97660887b83d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14850,6 +14850,8 @@ self: super: with self; {
+@@ -4014,6 +4014,8 @@ self: super: with self; {
  
-   sphinx-codeautolink = callPackage ../development/python-modules/sphinx-codeautolink { };
+   esig = callPackage ../development/python-modules/esig { };
  
-+  sphinx-collapse = callPackage ../development/python-modules/sphinx-collapse { };
++  esp-coredump = callPackage ../development/python-modules/esp-coredump { };
 +
-   sphinx-comments = callPackage ../development/python-modules/sphinx-comments { };
+   espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
  
-   sphinx-design = callPackage ../development/python-modules/sphinx-design { };
+   esper = callPackage ../development/python-modules/esper { };

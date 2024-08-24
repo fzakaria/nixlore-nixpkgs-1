@@ -1,15 +1,40 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kontroll: init at 1.0.1
-Date: Fri, 23 Aug 2024 23:24:51 +0000
-Message-ID: <330295.merged.1724455491@nixpkgs.nixlore.dev>
-In-Reply-To: <330295@nixpkgs.nixlore.dev>
-References: <330295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.moveline-nvim: init at 2023.06.06
+Date: Sat, 24 Aug 2024 23:25:46 +0000
+Message-ID: <330224.rc1730171534@nixpkgs.nixlore.dev>
+In-Reply-To: <330224.patch.f6be3f0973d3@nixpkgs.nixlore.dev>
+References: <330224@nixpkgs.nixlore.dev> <330224.patch.f6be3f0973d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330295
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330224#discussion_r1730171534
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f246401ef766319804bc08f275b0b929d875762f.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1083,6 +1083,35 @@
+> [...]
+> +      pname = "moveline-lib";
+> +      version = "2024-07-25";
+> +      cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
+> +    };
+> +  in buildVimPlugin {
+> +    inherit src;
+> +    pname = "moveline-nvim";
+> +    version = "2023-06-06";
+
+```suggestion
+    };
+    
+    version = "2024-07-25";
+
+    moveline-lib = rustPlatform.buildRustPackage {
+      inherit src version;
+      pname = "moveline-lib";
+      cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
+    };
+  in buildVimPlugin {
+    inherit src version;
+    pname = "moveline-nvim";
+```

@@ -1,60 +1,48 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
-Date: Sat, 24 Aug 2024 22:42:13 +0000
-Message-ID: <336284.c2308561908@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 22:57:52 +0000
+Message-ID: <336284.c2308565562@nixpkgs.nixlore.dev>
 In-Reply-To: <336284@nixpkgs.nixlore.dev>
 References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2308561908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2308565562
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 336284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages marked as broken and skipped:
+  10 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 - piper-train
 - piper-train.dist
-- python311Packages.aeppl
-- python311Packages.aeppl.dist
-- python311Packages.aesara
-- python311Packages.aesara.dist
 - python311Packages.bambi
 - python311Packages.bambi.dist
 - python311Packages.clifford
 - python311Packages.clifford.dist
-- python311Packages.simple-dftd3
-- python311Packages.simple-dftd3.dist
-- python311Packages.trackpy
-- python311Packages.trackpy.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
 - python312Packages.clifford
 - python312Packages.clifford.dist
-- python312Packages.simple-dftd3
-- python312Packages.simple-dftd3.dist
-- python312Packages.trackpy
-- python312Packages.trackpy.dist
-- python312Packages.vllm
-- python312Packages.vllm.dist
 
-  8 packages failed to build:
+  12 packages failed to build:
 
 - python311Packages.ffcv
 - python311Packages.ffcv.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
 - python311Packages.ydata-profiling
 - python311Packages.ydata-profiling.dist
 - python312Packages.gumath
 - python312Packages.gumath.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
 - python312Packages.ydata-profiling
 - python312Packages.ydata-profiling.dist
 
-  217 packages built:
+  237 packages built:
 
 - backgroundremover
 - backgroundremover.dist
@@ -65,6 +53,10 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - pianotrans
 - pianotrans.dist
 - pitivi
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
 - python311Packages.apricot-select
 - python311Packages.apricot-select.dist
 - python311Packages.array-api-compat
@@ -93,6 +85,8 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python311Packages.datashader.dist
 - python311Packages.dscribe
 - python311Packages.dscribe.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
 - python311Packages.galois
 - python311Packages.galois.dist
 - python311Packages.graphrag
@@ -131,6 +125,7 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python311Packages.piano-transcription-inference.dist
 - python311Packages.pyannote-audio
 - python311Packages.pyannote-audio.dist
+- python311Packages.pygmo
 - python311Packages.pymatting
 - python311Packages.pymatting.dist
 - python311Packages.pymc
@@ -139,6 +134,8 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python311Packages.pymoo.dist
 - python311Packages.pynndescent
 - python311Packages.pynndescent.dist
+- python311Packages.pyscf
+- python311Packages.pyscf.dist
 - python311Packages.pytensor
 - python311Packages.pytensor.dist
 - python311Packages.quaternion
@@ -149,6 +146,8 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python311Packages.scikit-tda.dist
 - python311Packages.shap
 - python311Packages.shap.dist
+- python311Packages.simple-dftd3
+- python311Packages.simple-dftd3.dist
 - python311Packages.sparse
 - python311Packages.sparse.dist
 - python311Packages.stumpy
@@ -165,6 +164,8 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python311Packages.torchcrepe.dist
 - python311Packages.torchlibrosa
 - python311Packages.torchlibrosa.dist
+- python311Packages.trackpy
+- python311Packages.trackpy.dist
 - python311Packages.tsfresh
 - python311Packages.tsfresh.dist
 - python311Packages.umap-learn
@@ -233,12 +234,15 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python312Packages.piano-transcription-inference.dist
 - python312Packages.pyannote-audio
 - python312Packages.pyannote-audio.dist
+- python312Packages.pygmo
 - python312Packages.pymatting
 - python312Packages.pymatting.dist
 - python312Packages.pymoo
 - python312Packages.pymoo.dist
 - python312Packages.pynndescent
 - python312Packages.pynndescent.dist
+- python312Packages.pyscf
+- python312Packages.pyscf.dist
 - python312Packages.quaternion
 - python312Packages.quaternion.dist
 - python312Packages.resampy
@@ -247,6 +251,8 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python312Packages.scikit-tda.dist
 - python312Packages.shap
 - python312Packages.shap.dist
+- python312Packages.simple-dftd3
+- python312Packages.simple-dftd3.dist
 - python312Packages.sparse
 - python312Packages.sparse.dist
 - python312Packages.stumpy
@@ -263,6 +269,8 @@ Result of `nixpkgs-review pr 336284` run on aarch64-linux [1](https://github.com
 - python312Packages.torchcrepe.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
+- python312Packages.trackpy
+- python312Packages.trackpy.dist
 - python312Packages.umap-learn
 - python312Packages.umap-learn.dist
 - python312Packages.uproot

@@ -1,45 +1,33 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] pantheon.wingpanel-applications-menu: Build against switchboard-3
-Date: Sat, 24 Aug 2024 03:55:42 +0000
-Message-ID: <336934.patch.322b4d64c6d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] nixos/pantheon: Increase memorySize
+Date: Sat, 24 Aug 2024 03:55:43 +0000
+Message-ID: <336934.patch.8e75a28e4e56@nixpkgs.nixlore.dev>
 In-Reply-To: <336934@nixpkgs.nixlore.dev>
 References: <336934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/322b4d64c6d408d5edae7eaa7f891a20d0e15ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/8e75a28e4e56605c0ff5734dc8ae6e411a10ca3b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://logs.ofborg.org/?key=nixos/nixpkgs.336934&attempt_id=24f89861-72eb-417f-94bf-93cea578a1f1
 ---
- .../wingpanel-indicators/applications-menu/default.nix   | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/tests/pantheon.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index 2a13ff787c61..9da4e8c2927a 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , substituteAll
- , meson
-@@ -40,6 +41,14 @@ stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       bc = "${bc}/bin/bc";
-     })
-+
-+    # Build against switchboard-3
-+    # https://github.com/elementary/applications-menu/pull/580
-+    (fetchpatch {
-+      url = "https://github.com/elementary/applications-menu/commit/9191ee5a2ee33477515d331b96945d51a13074a9.patch";
-+      excludes = [ ".github/workflows/githubci.yml" ];
-+      hash = "sha256-/LOIEOg9fVfKv/BWFsP1VyuUOIFYem9Gk+3e49M2b9E=";
-+    })
-   ];
+diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
+index 1da628601bd2..0387a0359ab0 100644
+--- a/nixos/tests/pantheon.nix
++++ b/nixos/tests/pantheon.nix
+@@ -10,6 +10,9 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+   {
+     imports = [ ./common/user-account.nix ];
  
-   nativeBuildInputs = [
++    # Workaround ".gala-wrapped invoked oom-killer"
++    virtualisation.memorySize = 2047;
++
+     services.xserver.enable = true;
+     services.xserver.desktopManager.pantheon.enable = true;
+ 

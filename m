@@ -1,27 +1,29 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
-Date: Thu, 15 Aug 2024 05:50:08 +0000
-Message-ID: <305426.rc1717986979@nixpkgs.nixlore.dev>
-In-Reply-To: <305426.rc1712409057@nixpkgs.nixlore.dev>
-References: <305426@nixpkgs.nixlore.dev> <305426.rc1712409057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] haskell.compiler.ghc*: cross-compiled ghc [iteration on alex's PR]
+Date: Sat, 24 Aug 2024 13:55:32 +0000
+Message-ID: <305392.rc1729994914@nixpkgs.nixlore.dev>
+In-Reply-To: <305392.patch.dd1c4a7849e5@nixpkgs.nixlore.dev>
+References: <305392@nixpkgs.nixlore.dev> <305392.patch.dd1c4a7849e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1717986979
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392#discussion_r1729994914
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs b/pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs
+> @@ -0,0 +1,109 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    defusedxml
-> +    pytestCheckHook
-> +    sphinx
-> +  ];
+> +the settings file needs to be changed so that the correct tools are used in the
+> +final installation. The GHC build system itself doesn't allow for this due to
+> +its somewhat peculiar bootstrapping mechanism.
 > +
-> +  pythonNamespaces = [ "sphinxcontrib" ];
-> +
+> +This tool was originally written by sternenseemann and is licensed under the MIT
+> +license (as is nixpkgs) as well as the BSD 3 Clause license since it incorporates
+> +some code from GHC. It is primarily intended for use in nixpkgs, so it should be
+> +considered unstabile: No guarantees about the stability of its command line
 
-Sounds good. Thanks for the feedback
+```suggestion
+considered unstable: No guarantees about the stability of its command line
+```

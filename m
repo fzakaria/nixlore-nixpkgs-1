@@ -1,112 +1,51 @@
-From: "Dovydas Kersys" <dovydas@kersys.lt>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caprine: init at 2.60.1
-Date: Sat, 24 Aug 2024 18:47:00 +0000
-Message-ID: <337063.patch.3955f11cbc5f@nixpkgs.nixlore.dev>
-In-Reply-To: <337063@nixpkgs.nixlore.dev>
-References: <337063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-nest-sdm: 4.0.7 -> 5.0.0
+Date: Sat, 24 Aug 2024 18:47:21 +0000
+Message-ID: <337064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337063/commits/3955f11cbc5f3b46d67b93ad0315091b57b5f0f5
-X-GitHub-Login: dxwil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337064
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/caprine/default.nix    | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/caprine/default.nix
+Diff: https://github.com/allenporter/python-google-nest-sdm/compare/refs/tags/4.0.7...5.0.0
 
-diff --git a/pkgs/applications/networking/instant-messengers/caprine/default.nix b/pkgs/applications/networking/instant-messengers/caprine/default.nix
-new file mode 100644
-index 000000000000..6fc2e4099964
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/caprine/default.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, electron
-+, buildNpmPackage
-+, makeDesktopItem
-+, copyDesktopItems
-+}:
-+
-+buildNpmPackage rec {
-+	pname = "Caprine";
-+	version = "2.60.1";
-+	src = fetchFromGitHub {
-+		owner = "sindresorhus";
-+		repo = "caprine";
-+		rev = "v${version}";
-+		sha256 = "sha256-y4W295i7FhgJC3SlwSr801fLOGJY1WF136bbkkBUvyw=";
-+	};
-+	
-+	npmDepsHash = "sha256-JHaUc2p+wHsqWtls8xquHK9qnypuCrR0AQMGxcrTsC0=";	
-+
-+	ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+
-+	nativeBuildInputs = [ copyDesktopItems ];
-+
-+	postBuild = ''
-+		npm exec electron-builder -- \
-+		--dir \
-+		--linux \
-+		-c.electronDist=${electron}/libexec/electron \
-+		-c.electronVersion=${electron.version}
-+	'';
-+
-+	installPhase = ''
-+		runHook preInstall
-+
-+		mkdir -p $out/share/lib/caprine $out/bin		
-+		cp -r dist/linux*-unpacked/{locales,resources{,.pak}} $out/share/lib/caprine
-+		makeWrapper '${electron}/bin/electron' "$out/bin/caprine" \
-+			--add-flags $out/share/lib/caprine/resources/app.asar \
-+			--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+			--inherit-argv0
-+		
-+		for s in 16 32 48 64 128 256 512; do
-+			size=${"$"}{s}x$s
-+			install -Dm644 $src/build/icons/$size.png $out/share/icons/hicolor/$size/apps/caprine.png
-+		done
-+
-+		runHook postInstall
-+	'';
-+
-+	desktopItems = [
-+		(makeDesktopItem {
-+		name = "caprine";
-+		exec = "caprine %U";
-+		icon = "caprine";
-+		desktopName = "Caprine";
-+		comment = meta.description;
-+		categories = [ "Network" "Chat" ];
-+		startupWMClass = "Caprine";
-+		})
-+	];
-+
-+
-+	meta = with lib; {
-+		description = "An elegant Facebook Messenger desktop app";
-+		homepage = "https://sindresorhus.com/caprine";
-+		license = licenses.mit;
-+		maintainers = with maintainers; [ dxwil ];
-+		inherit (electron.meta) platforms;
-+		mainProgram = "caprine";
-+	};
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff352964cc01..23cf135b9bea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29199,6 +29199,8 @@ with pkgs;
- 
-   canto-daemon = callPackage ../applications/networking/feedreaders/canto-daemon { };
- 
-+  caprine = callPackage ../applications/networking/instant-messengers/caprine { };
-+
-   caprine-bin = callPackage ../applications/networking/instant-messengers/caprine-bin { };
- 
-   carddav-util = callPackage ../tools/networking/carddav-util { };
+Changelog: https://github.com/allenporter/python-google-nest-sdm/releases/tag/5.0.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337064
+base-commit: dc05f34c4a73605c816457acf86c36cd6bdcd895

@@ -1,19 +1,24 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sig: init at 0.1.3
-Date: Sat, 24 Aug 2024 16:03:24 +0000
-Message-ID: <336927.r2258772690@nixpkgs.nixlore.dev>
-In-Reply-To: <336927@nixpkgs.nixlore.dev>
-References: <336927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.3.1 -> 0.3.3
+Date: Sat, 24 Aug 2024 16:04:33 +0000
+Message-ID: <336996.c2308440551@nixpkgs.nixlore.dev>
+In-Reply-To: <336996@nixpkgs.nixlore.dev>
+References: <336996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336927#pullrequestreview-2258772690
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336996#issuecomment-2308440551
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 336996` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-nice first contribution! LGTM.
+  6 packages built:
 
-Reviewed-by: zimward <zimward@users.noreply.github.com>
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

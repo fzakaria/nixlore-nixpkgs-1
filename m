@@ -1,72 +1,66 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] xtensa-esp-elf-gdb: init at 14.2_20240403
-Date: Sat, 24 Aug 2024 11:26:51 +0000
-Message-ID: <336992.patch.49e002c9123b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] xtensa-esp-elf: init at 13.2.0_20240530
+Date: Sat, 24 Aug 2024 11:26:52 +0000
+Message-ID: <336992.patch.d1969d3f6ea9@nixpkgs.nixlore.dev>
 In-Reply-To: <336992@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/49e002c9123b1939f2078184bfa9c5664fcdf396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/d1969d3f6ea9c3eed5c30e0e113f524dd9d5dc68
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/es/esp-idf/xtensa-esp-elf-gdb.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix
+ pkgs/by-name/es/esp-idf/xtensa-esp-elf.nix | 27 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/es/esp-idf/xtensa-esp-elf.nix
 
-diff --git a/pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix b/pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix
+diff --git a/pkgs/by-name/es/esp-idf/xtensa-esp-elf.nix b/pkgs/by-name/es/esp-idf/xtensa-esp-elf.nix
 new file mode 100644
-index 000000000000..362d3645faf6
+index 000000000000..918db742f9c7
 --- /dev/null
-+++ b/pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/by-name/es/esp-idf/xtensa-esp-elf.nix
+@@ -0,0 +1,27 @@
 +{
 +  autoPatchelfHook,
++  darwin,
 +  fetchurl,
 +  lib,
-+  python3,
 +  sourceInfo ?
-+    (builtins.fromJSON (builtins.readFile ./source-info.json))
-+    .tools.${stdenvNoCC.system}.xtensa-esp-elf-gdb,
-+  stdenvNoCC,
++    (builtins.fromJSON (builtins.readFile ./source-info.json)).tools.${stdenv.system}.xtensa-esp-elf,
++  stdenv,
 +}:
-+stdenvNoCC.mkDerivation {
++stdenv.mkDerivation {
 +  inherit (sourceInfo) pname version;
 +  src = fetchurl { inherit (sourceInfo) name url sha256; };
 +
 +  dontBuild = true;
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -R include lib package.json share $out
-+    # avoid xtensa-esp-elf-gdb-3.X for other python versions
-+    cp \
-+      bin/xtensa-esp-elf-gdb-3.${python3.sourceVersion.minor} \
-+      bin/xtensa-esp-elf-gdb-add-index \
-+      bin/xtensa-esp-elf-gdb-no-python \
-+      bin/xtensa-esp-elf-gprof \
-+      bin/xtensa-esp32-elf-gdb \
-+      bin/xtensa-esp32s2-elf-gdb \
-+      bin/xtensa-esp32s3-elf-gdb \
-+      $out/bin
++  installPhase = "cp -R . $out";
++
++  preFixup = lib.optionalString stdenv.isDarwin ''
++    for lib in $out/lib/*.so
++    do install_name_tool -id $lib $lib
++    done
 +  '';
 +
-+  nativeBuildInputs = lib.optional stdenvNoCC.isLinux autoPatchelfHook;
-+  buildInputs = [ python3 ];
++  nativeBuildInputs =
++    lib.optional stdenv.isLinux autoPatchelfHook
++    ++ lib.optional stdenv.isDarwin darwin.autoSignDarwinBinariesHook;
++  buildInputs = [ stdenv.cc.cc.lib ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 497a299df777..b7b7689a74e4 100644
+index b7b7689a74e4..b97e62e9c0bf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -24295,6 +24295,8 @@ with pkgs;
  
    xlslib = callPackage ../development/libraries/xlslib { };
  
-+  xtensa-esp-elf-gdb = callPackage ../by-name/es/esp-idf/xtensa-esp-elf-gdb.nix { };
++  xtensa-esp-elf = callPackage ../by-name/es/esp-idf/xtensa-esp-elf.nix { };
 +
-   xtensor = callPackage ../development/libraries/xtensor { };
+   xtensa-esp-elf-gdb = callPackage ../by-name/es/esp-idf/xtensa-esp-elf-gdb.nix { };
  
-   xtl = callPackage ../development/libraries/xtl { };
+   xtensor = callPackage ../development/libraries/xtensor { };

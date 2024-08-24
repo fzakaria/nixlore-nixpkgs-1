@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php81: libxml 2.13 compatibility
-Date: Sat, 24 Aug 2024 10:07:29 +0000
-Message-ID: <334411.rc1729906870@nixpkgs.nixlore.dev>
-In-Reply-To: <334411.patch.fa088a9477b3@nixpkgs.nixlore.dev>
-References: <334411@nixpkgs.nixlore.dev> <334411.patch.fa088a9477b3@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 12:15:38 +0000
+Message-ID: <334411.rc1729950681@nixpkgs.nixlore.dev>
+In-Reply-To: <334411.rc1729906870@nixpkgs.nixlore.dev>
+References: <334411@nixpkgs.nixlore.dev> <334411.rc1729906870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334411#discussion_r1729906870
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334411#discussion_r1729950681
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +      # Backport of PHP_LIBXML_IGNORE_DEPRECATIONS_START and PHP_LIBXML_IGNORE_DEPRECATIONS_END
 
-What commit does this come from? **Edit:** Found it, https://github.com/php/php-src/commit/e2d97314ab342d434e778cd00a2f34e4bdb07664
+@jtojnar I'll PR actual commit patch instead of file. I'm just waiting for build to finish.

@@ -1,56 +1,183 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "Nessdoor" <entropy.overseer@entropic.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/openafsServer: automatic extraction of authentication keys from Kerberos 5 service keytab
-Date: Sat, 24 Aug 2024 22:15:03 +0000
-Message-ID: <337101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/openafsServer: add authentication.{principal/keytab} option
+Date: Sat, 24 Aug 2024 22:15:04 +0000
+Message-ID: <337101.patch.b7338be07ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <337101@nixpkgs.nixlore.dev>
+References: <337101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337101/commits/b7338be07ab28e2725304ccf052487771b1efec9
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Contemporary OpenAFS cells authenticate both users and servers by relying on an existing Kerberos infrastructure. For legacy and compatibility reasons, OpenAFS servers do not use Kerberos 5 service keytabs directly, but instead rely on an OpenAFS-specific keyring located at `/etc/openafs/server/KeyFileExt`. This keyring must be filled and managed imperatively by way of the `asetkey` command.
-
-To make matters more complicated, `asetkey` expects the administrator to be aware of the internal numerical encoding used by Kerberos 5 to represent encryption key types, and requires this information to be entered for each key that is added to the keyring via `asetkey add` (see [asetkey(8)](https://docs.openafs.org/Reference/8/asetkey.html)).
-
-This PR introduces an automatic mechanism that, given an ordinary Kerberos 5 keytab, parses it for the AFS service keys (identified by a user-configured principal) and automatically constructs a `KeyFileExt` from these, declaratively and without any further user interaction. The AFS administrator only has to assign the *runtime path* of the keytab to the `services.openafsServer.authentication.keytab` option and, if needed, indicate the Kerberos 5 principal of the AFS service by setting the value of `services.openafsServer.authentication.principal`.
-
-The legacy behavior is retained by default or by explicitly setting `services.openafsServer.authentication.keytab = null`.
-
-This improvement constitutes a further step towards achieving complete AFS automatic deployment, easing the configuration of machines with volatile root partitions, and implementing automated tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allow users to set a Kerberos 5 keytab from which to automatically extract the
+authentication keys necessary for AFS operations.
 ---
+ .../network-filesystems/openafs/server.nix    | 136 +++++++++++++++++-
+ 1 file changed, 130 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337101
-base-commit: cd16b1db73b00831cc5ac832a266e0f4150d0e11
+diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
+index c3b71cb2b2ba..2b856bfe8445 100644
+--- a/nixos/modules/services/network-filesystems/openafs/server.nix
++++ b/nixos/modules/services/network-filesystems/openafs/server.nix
+@@ -93,6 +93,87 @@ let
+     )
+   );
+ 
++  asetkeyScript =
++    let
++      cfgAuth = cfg.authentication;
++
++      # Values taken from krb5/krb5.h
++      krb5Enctypes = {
++        des-cbc-crc = 1;
++        des-cbc-md4 = 2;
++        des-cbc-md5 = 3;
++        des-cbc-raw = 4;
++        des3-cbc-sha = 5;
++        des3-cbc-raw = 6;
++        des-hmac-sha1 = 8;
++        dsa-sha1-cms = 9;
++        md5-rsa-cms = 10;
++        sha1-rsa-cms = 11;
++        rc2-cbc-env = 12;
++        rsa-env = 13;
++        rsa-es-oaep-env = 14;
++        des3-cbc-env = 15;
++        des3-cbc-sha1 = 16;
++        aes128-cts-hmac-sha1-96 = 17;
++        aes256-cts-hmac-sha1-96 = 18;
++        aes128-cts-hmac-sha256-128 = 19;
++        aes256-cts-hmac-sha384-192 = 20;
++        arcfour-hmac = 23;
++        arcfour-hmac-exp = 24;
++        camellia128-cts-cmac = 25;
++        camellia256-cts-cmac = 26;
++      };
++
++      # Stringified Awk array et["<type name>"] = <type id> of known encryption types
++      enctypeAwkArray = lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (t: n: ''et["${t}"] = ${toString n}'') krb5Enctypes
++      );
++
++      # Awk script that, given some Kerberos 5 key metadata in the format
++      # printed by ktutil's list command, extracts the key version number (KVNO)
++      # and encryption type of each key, converts the encryption type into a
++      # numeric value understood by asetkey, and uses this information to
++      # initialize the KeyFileExt database for OpenAFS.
++      awkAsetkeyScript = pkgs.writeText "asetkey-script.awk" ''
++        BEGIN {
++            ${enctypeAwkArray}
++            present = 0
++        }
++
++        # Skip over the table header and only match the configured service
++        # principal
++        (NR > 2) && ($3 == "${cfgAuth.principal}") {
++            kvno = $2
++            princ = $3
++            # The encryption type returned by ktutil is surrounded by parentheses
++            enctype = et[substr($4, 2, length($4)-2)]
++
++            # Import each key into the KeyFileExt database
++            system("${openafsBin}/bin/asetkey add rxkad_krb5 " kvno " " enctype " ${cfgAuth.keytab} " princ)
++
++            # Signal that at least one key has been found for the given principal
++            present = 1
++        }
++
++        END {
++            # If the AFS principal could not be found anywhere in the keytab, error out
++            if (0 == present) {
++               print "ERROR: no key found for principal ${cfgAuth.principal} in keytab ${cfgAuth.keytab}"
++               exit 1
++            }
++        }
++      '';
++    in
++    # The AWK script above only works with the MIT Kerberos version of
++    # ktutil. Please, do not override the ktutil binary with the Heimdal version
++    # without first extending the AWK script to handle its different output
++    # syntax.
++    pkgs.writeShellScript "asetkey-script.sh" ''
++      set -eo pipefail
++
++      echo -e "rkt ${cfgAuth.keytab}\nlist -e" | ${pkgs.krb5}/bin/ktutil | \
++        ${pkgs.gawk}/bin/awk -f ${awkAsetkeyScript}
++    '';
+ in
+ {
+ 
+@@ -133,6 +214,44 @@ in
+         description = "Definition of all cell-local database server machines.";
+       };
+ 
++      authentication = {
++        principal =
++          let
++            defaultRealmPath = "security.krb5.settings.libdefaults.default_realm";
++            defaultRealm = config."${defaultRealmPath}";
++          in
++          mkOption {
++            default = "afs/${cfg.cellName}@${defaultRealm}";
++            defaultText = literalExpression "afs/\${config.openafsServer.cellName}>@\${config.${defaultRealmPath}}";
++            type = types.str;
++            description = ''
++              The full Kerberos 5 service principal used by the AFS server.
++
++              This setting has no effect if
++              {option}`services.openafsServer.authentication.keytab` is unset or
++              set to null.
++            '';
++            example = "afs/grand.central.org@GRAND.CENTRAL.ORG";
++          };
++
++        keytab = mkOption {
++          default = null;
++          type = types.nullOr types.str;
++          description = ''
++            Path to a Kerberos 5 keytab containing the service keys used by the
++            AFS cell. If null, use the {file}`/etc/openafs/server/KeyFileExt`
++            keyring that is already present (see {manpage}`KeyFileExt(5)`).
++
++            :::{.warning}
++            Setting this option to a value other than null results in the deletion
++            of any pre-existing {file}`/etc/openafs/server/KeyFileExt` file right
++            before the AFS service is started.
++            :::
++          '';
++          example = "/etc/krb5.keytab";
++        };
++      };
++
+       package = mkPackageOption pkgs "openafs" { };
+ 
+       roles = {
+@@ -330,14 +449,19 @@ in
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+         restartIfChanged = false;
+-        unitConfig.ConditionPathExists = [
++        unitConfig.ConditionPathExists = mkIf (cfg.authentication.keytab == null) [
+           "|/etc/openafs/server/KeyFileExt"
+         ];
+-        preStart = ''
+-          mkdir -m 0755 -p /var/openafs
+-          ${optionalString (netInfo != null) "cp ${netInfo} /var/openafs/netInfo"}
+-          ${optionalString useBuCellServDB "cp ${buCellServDB}"}
+-        '';
++        preStart =
++          ''
++            mkdir -m 0755 -p /var/openafs
++            ${optionalString (netInfo != null) "cp ${netInfo} /var/openafs/netInfo"}
++            ${optionalString useBuCellServDB "cp ${buCellServDB}"}
++          ''
++          + lib.optionalString (cfg.authentication.keytab != null) ''
++            rm -f /etc/openafs/server/KeyFileExt
++            ${asetkeyScript}
++          '';
+         serviceConfig = {
+           ExecStart = "${openafsBin}/bin/bosserver -nofork";
+           ExecStop = "${openafsBin}/bin/bos shutdown localhost -wait -localauth";

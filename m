@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcm: 1.0.4 -> 1.0.5
-Date: Sat, 24 Aug 2024 16:56:06 +0000
-Message-ID: <337051.patch.f83611e2e8b4@nixpkgs.nixlore.dev>
-In-Reply-To: <337051@nixpkgs.nixlore.dev>
-References: <337051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat-extras: fix build and 2024.02.12 -> 2024.07.10
+Date: Sat, 24 Aug 2024 16:57:15 +0000
+Message-ID: <336961.c2308455904@nixpkgs.nixlore.dev>
+In-Reply-To: <336961@nixpkgs.nixlore.dev>
+References: <336961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337051/commits/f83611e2e8b40755a4e9712ad36eb1ca0442817a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336961#issuecomment-2308455904
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qc/qcm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qc/qcm/package.nix b/pkgs/by-name/qc/qcm/package.nix
-index 88ecd5770402..321484d2fdb7 100644
---- a/pkgs/by-name/qc/qcm/package.nix
-+++ b/pkgs/by-name/qc/qcm/package.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qcm";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "hypengw";
-     repo = "Qcm";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-dwzstlmGuY8oRxxO2BPXmSCSnE7Fbp+dyYVs17HUopA=";
-+    hash = "sha256-/FOT2xK01JbJbTd5AT5Dk/5EF9qUyLvPTnw8PMtHYoQ=";
-   };
- 
-   patches = [ ./remove_cubeb_vendor.patch ];
+there is a new version of [delta](https://github.com/dandavison/delta/releases/tag/0.18.1) out  that fixes its output so the bat-extras.batdiff test runs

@@ -1,15 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: disable build on hydra
-Date: Sat, 24 Aug 2024 20:48:17 +0000
-Message-ID: <334717.closed.1724532497@nixpkgs.nixlore.dev>
-In-Reply-To: <334717@nixpkgs.nixlore.dev>
-References: <334717@nixpkgs.nixlore.dev>
+Subject: Re: leo-editor does not run
+Date: Sat, 24 Aug 2024 22:49:38 +0000
+Message-ID: <334923.c2308563871@nixpkgs.nixlore.dev>
+In-Reply-To: <334923@nixpkgs.nixlore.dev>
+References: <334923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334717
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334923#issuecomment-2308563871
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@kashw2 `nix run github:nixos/nixpkgs#leo-editor` works on my machine, which makes it extra strange that installing it locally with a flake that is pinned to `nixos-unstable` does not.

@@ -1,30 +1,40 @@
 From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Sage: Fix on Darwin
-Date: Sat, 24 Aug 2024 10:03:31 +0000
-Message-ID: <264126.rc1729903162@nixpkgs.nixlore.dev>
-In-Reply-To: <264126.patch.dfd8a367d7e6@nixpkgs.nixlore.dev>
-References: <264126@nixpkgs.nixlore.dev> <264126.patch.dfd8a367d7e6@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 10:08:11 +0000
+Message-ID: <264126.rc1729907476@nixpkgs.nixlore.dev>
+In-Reply-To: <264126.patch.5d4eccf18ecd@nixpkgs.nixlore.dev>
+References: <264126@nixpkgs.nixlore.dev> <264126.patch.5d4eccf18ecd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126#discussion_r1729903162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126#discussion_r1729907476
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
-> @@ -9,18 +9,28 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+> diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
+> @@ -61,6 +61,11 @@ stdenv.mkDerivation rec {
 > [...]
->    src = fetchurl {
->      url = "https://www-fourier.ujf-grenoble.fr/~parisse/debian/dists/stable/main/source/giac_${version}.tar.gz";
-> -    sha256 = "sha256-466jB8ZRqHkU5XCY+j0Fh7Dq/mMaOu10rHECKbtNGrs=";
-> +    sha256 = "sha256-pqytFWrSWfEwQqRdRbaigGCq68s8mdgj2j8M+kclslE=";
->    };
->  
->    patches = [
-> +    ./remove-old-functional-patterns.patch
+>      export HOME=$TMPDIR
+> +    "$out/bin/sympow" -curve "[1,2,3,4,5]" -moddeg | grep 'Modular Degree is 464'
+> +    echo "[1,-1,0,-79,289]" | "$out/bin/sympow" -analrank | grep ^"Analytic Rank is 4"
+> +    "$out/bin/sympow" -curve "[1,-1,0,-79,289]" -analrank | grep ^"Analytic Rank is 4"
+> +    "$out/bin/sympow" -curve "[0,1,1,-2,0]" -analrank | grep ^"Analytic Rank is 2"
+> +  '' + lib.optionalString (!stdenv.isAarch64) ''
+>      "$out/bin/sympow" -sp 2p16 -curve "[1,2,3,4,5]" | grep '8.3705'
+>    '';
 
-Seems like your patch was upstreamed in the meantime! Thank you.
-
-https://github.com/geogebra/giac/commit/e1f2e8899f7a579168f5565a05adf987457ddcff
-https://github.com/geogebra/giac/commit/2f6ea6cd85ccc224d5ce2f8947ecbd2cc7840f1b
+```suggestion
+  installCheckPhase =
+    ''
+      export HOME=$TMPDIR
+      "$out/bin/sympow" -curve "[1,2,3,4,5]" -moddeg | grep 'Modular Degree is 464'
+      echo "[1,-1,0,-79,289]" | "$out/bin/sympow" -analrank | grep ^"Analytic Rank is 4"
+      "$out/bin/sympow" -curve "[1,-1,0,-79,289]" -analrank | grep ^"Analytic Rank is 4"
+      "$out/bin/sympow" -curve "[0,1,1,-2,0]" -analrank | grep ^"Analytic Rank is 2"
+    ''
+    + lib.optionalString (!stdenv.isAarch64) ''
+      "$out/bin/sympow" -sp 2p16 -curve "[1,2,3,4,5]" | grep '8.3705'
+    '';
+```
+to appease our nixfmt overlords.

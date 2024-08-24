@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] scs: 3.2.3 -> 3.2.7
-Date: Sat, 24 Aug 2024 18:01:42 +0000
-Message-ID: <337025.c2308475872@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 18:01:49 +0000
+Message-ID: <337025.c2308475927@nixpkgs.nixlore.dev>
 In-Reply-To: <337025@nixpkgs.nixlore.dev>
 References: <337025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337025#issuecomment-2308475872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337025#issuecomment-2308475927
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337025` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 337025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

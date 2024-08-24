@@ -1,17 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Sat, 24 Aug 2024 13:20:18 +0000
-Message-ID: <335342.c2308393733@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] Build failure: ffmpeg_7-full
+Date: Sat, 24 Aug 2024 13:30:14 +0000
+Message-ID: <335351.c2308396302@nixpkgs.nixlore.dev>
+In-Reply-To: <335351@nixpkgs.nixlore.dev>
+References: <335351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2308393733
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335351#issuecomment-2308396302
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To me it seems this one should be fixed or at least investigated more: [NixOS/nix#10431](https://github.com/NixOS/nix/issues/10431)
+> Ohhh, darwin. Right.
+> 
+> Not sure whether we want to bother backporting that. I don't think it's worth it personally.
 
-I think this issue has been fixed. I can non longer reproduce it on my end. I didn't check which version introduced the fix though (the reporter was on nix v2.21)
+It's failing at `make: *** [tests/fate/filter-audio.mak:209: tests/data/hls-list.m3u8] Error 134` for aarch64-darwin.
+
+### x86_64 stripped errors: 
+```
+libavdevice/avfoundation.m:765:41: error: must use 'enum' tag to refer to type 'AVMediaType'
+static NSArray* getDevicesWithMediaType(AVMediaType mediaType) {
+                                        ^
+                                        enum 
+libavdevice/avfoundation.m:816:50: error: incompatible integer to pointer conversion sending 'enum AVMediaType' to parameter of type 'NSString *' [-Wint-conversion]
+    return [AVCaptureDevice devicesWithMediaType:mediaType];
+                                                 ^~~~~~~~~
+libavdevice/avfoundation.m:829:54: error: incompatible pointer to integer conversion passing 'NSString *const' to parameter of type 'enum AVMediaType' [-Wint-conversion]
+    NSArray *devices       = getDevicesWithMediaType(AVMediaTypeVideo);
+                                                     ^~~~~~~~~~~~~~~~
+libavdevice/avfoundation.m:830:54: error: incompatible pointer to integer conversion passing 'NSString *const' to parameter of type 'enum AVMediaType' [-Wint-conversion]
+    NSArray *devices_muxed = getDevicesWithMediaType(AVMediaTypeMuxed);
+                                                     ^~~~~~~~~~~~~~~~
+libavdevice/avfoundation.m:865:43: error: incompatible pointer to integer conversion passing 'NSString *const' to parameter of type 'enum AVMediaType' [-Wint-conversion]
+        devices = getDevicesWithMediaType(AVMediaTypeAudio);
+                                          ^~~~~~~~~~~~~~~~
+libavdevice/avfoundation.m:989:52: error: incompatible pointer to integer conversion passing 'NSString *const' to parameter of type 'enum AVMediaType' [-Wint-conversion]
+        NSArray *devices = getDevicesWithMediaType(AVMediaTypeAudio);
+                                                   ^~~~~~~~~~~~~~~~
+libavdevice/avfoundation.m:1002:52: error: incompatible pointer to integer conversion passing 'NSString *const' to parameter of type 'enum AVMediaType' [-Wint-conversion]
+        NSArray *devices = getDevicesWithMediaType(AVMediaTypeAudio);
+                                                   ^~~~~~~~~~~~~~~~
+
+make: *** [ffbuild/common.mak:87: libavdevice/avfoundation.o] Error 1
+```
+
+# Hydra Links: 
+- All Darwin Builds: https://hydra.nixos.org/eval/1808445?filter=ffmpeg&compare=1808430&full=
+
+hope that helps @Atemu.

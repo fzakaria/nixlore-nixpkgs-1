@@ -1,114 +1,27 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xtf: init at 0-unstable-2024-07-25
-Date: Sat, 24 Aug 2024 13:53:32 +0000
-Message-ID: <335855.c2308402824@nixpkgs.nixlore.dev>
-In-Reply-To: <335855@nixpkgs.nixlore.dev>
-References: <335855@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 14:09:41 +0000
+Message-ID: <335855.rc1729998276@nixpkgs.nixlore.dev>
+In-Reply-To: <335855.rc1722074273@nixpkgs.nixlore.dev>
+References: <335855@nixpkgs.nixlore.dev> <335855.rc1722074273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335855#issuecomment-2308402824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335855#discussion_r1729998276
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `xtf --all --host` run on Xen 4.19:
+> diff --git a/pkgs/by-name/xt/xtf/package.nix b/pkgs/by-name/xt/xtf/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    ++ [ doxygen ];
+> +
+> +  buildFlags = [ "doxygen" ];
+> +
+> +  # The Makefile writes the finished objects to $DESTDIR$xtfdir.
+> +  installFlags = [
+> +    "DESTDIR=$(out)"
+> +    "xtfdir=/share/xtf"
 
-72 tests succeeded, 23 tests skipped:
-```
-test-hvm32-cpuid-faulting                SKIP
-test-hvm32pae-cpuid-faulting             SKIP
-test-hvm32pse-cpuid-faulting             SKIP
-test-hvm64-cpuid-faulting                SKIP
-test-pv64-cpuid-faulting                 SUCCESS
-test-hvm64-fpu-exception-emulation       SKIP
-test-hvm32-invlpg~hap                    SUCCESS
-test-hvm32-invlpg~shadow                 SUCCESS
-test-hvm32pae-invlpg~hap                 SUCCESS
-test-hvm32pae-invlpg~shadow              SUCCESS
-test-hvm64-invlpg~hap                    SUCCESS
-test-hvm64-invlpg~shadow                 SUCCESS
-test-hvm64-lbr-tsx-vmentry               SUCCESS
-test-hvm32-livepatch-priv-check          SUCCESS
-test-hvm64-livepatch-priv-check          SUCCESS
-test-pv64-livepatch-priv-check           SUCCESS
-test-hvm32-lm-ts                         SUCCESS
-test-hvm64-lm-ts                         SUCCESS
-test-hvm32pae-memop-seg                  SUCCESS
-test-hvm64-memop-seg                     SUCCESS
-test-pv64-memop-seg                      SUCCESS
-test-hvm32pae-nmi-taskswitch-priv        SUCCESS
-test-pv64-pv-fsgsbase                    SUCCESS
-test-pv64-pv-iopl~hypercall              SUCCESS
-test-pv64-pv-iopl~vmassist               SUCCESS
-test-hvm32-swint-emulation               SKIP
-test-hvm32pae-swint-emulation            SKIP
-test-hvm32pse-swint-emulation            SKIP
-test-hvm64-swint-emulation               SKIP
-test-hvm32-umip                          SKIP
-test-hvm64-umip                          SKIP
-test-hvm32-xsa-122                       SUCCESS
-test-hvm32pae-xsa-122                    SUCCESS
-test-hvm32pse-xsa-122                    SUCCESS
-test-hvm64-xsa-122                       SUCCESS
-test-pv64-xsa-122                        SUCCESS
-test-hvm32-xsa-123                       SKIP
-test-pv64-xsa-167                        SKIP
-test-hvm64-xsa-168~shadow                SUCCESS
-test-hvm64-xsa-170                       SKIP
-test-hvm64-xsa-173~shadow                SUCCESS
-test-pv64-xsa-182                        SUCCESS
-test-hvm32-xsa-186                       SKIP
-test-hvm64-xsa-186                       SKIP
-test-hvm32-xsa-188                       SUCCESS
-test-hvm32pae-xsa-188                    SUCCESS
-test-hvm32pse-xsa-188                    SUCCESS
-test-hvm64-xsa-188                       SUCCESS
-test-pv64-xsa-188                        SUCCESS
-test-hvm32-xsa-191                       SKIP
-test-hvm32-xsa-192                       SUCCESS
-test-pv64-xsa-193                        SUCCESS
-test-hvm64-xsa-195                       SUCCESS
-test-hvm64-xsa-196                       SKIP
-test-hvm32-xsa-200                       SKIP
-test-hvm32-xsa-203                       SKIP
-test-hvm64-xsa-204                       SKIP
-test-pv64-xsa-212                        SUCCESS
-test-pv64-xsa-213                        SUCCESS
-test-hvm64-xsa-221                       SUCCESS
-test-pv64-xsa-221                        SUCCESS
-test-pv64-xsa-224                        SUCCESS
-test-pv64-xsa-227                        SUCCESS
-test-hvm64-xsa-231                       SUCCESS
-test-pv64-xsa-231                        SUCCESS
-test-hvm64-xsa-232                       SUCCESS
-test-pv64-xsa-232                        SUCCESS
-test-pv64-xsa-234                        SUCCESS
-test-hvm32-xsa-239                       SUCCESS
-test-pv64-xsa-255                        SUCCESS
-test-pv64-xsa-259                        SUCCESS
-test-pv64-xsa-260                        SUCCESS
-test-hvm64-xsa-261                       SUCCESS
-test-pv64-xsa-265                        SUCCESS
-test-hvm64-xsa-269                       SUCCESS
-test-hvm64-xsa-277                       SUCCESS
-test-hvm64-xsa-278                       SUCCESS
-test-pv64-xsa-279                        SUCCESS
-test-pv64-xsa-286                        SUCCESS
-test-pv64-xsa-296                        SUCCESS
-test-pv64-xsa-298                        SUCCESS
-test-hvm64-xsa-304                       SUCCESS
-test-hvm64-xsa-308                       SUCCESS
-test-pv64-xsa-316                        SUCCESS
-test-hvm32-xsa-317                       SUCCESS
-test-hvm32pae-xsa-317                    SUCCESS
-test-hvm32pse-xsa-317                    SUCCESS
-test-hvm64-xsa-317                       SUCCESS
-test-pv64-xsa-317                        SUCCESS
-test-pv64-xsa-333                        SUCCESS
-test-pv64-xsa-339                        SUCCESS
-test-pv64-xsa-444                        SKIP
-test-hvm64-xsa-451                       SKIP
-test-hvm64-xsa-454                       SUCCESS
-test-hvm32pae-xsa-consoleio-write        SUCCESS
-```
+Actually, looks like we need to do this anyway, otherwise `xl` gets confused.

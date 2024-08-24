@@ -1,60 +1,34 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] dhcpcd: move database to /var/lib
-Date: Sat, 24 Aug 2024 10:31:43 +0000
-Message-ID: <336988.patch.234b7541be87@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/release-notes: mention dhcpcd changes
+Date: Sat, 24 Aug 2024 10:31:44 +0000
+Message-ID: <336988.patch.67700c521eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <336988@nixpkgs.nixlore.dev>
 References: <336988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988/commits/234b7541be87635c14c358c7a254633f5d9e3af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988/commits/67700c521eb7f65b734e70e5509056f46973b92d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/dhcpcd.nix | 12 ++++++++++++
- pkgs/tools/networking/dhcpcd/default.nix     |  3 ++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 572801876eab..39c8930eea13 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -232,6 +232,18 @@ in
-             Group = "dhcpcd";
-             StateDirectory = "dhcpcd";
-             RuntimeDirectory = "dhcpcd";
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 82cadca537f0..5d82fd196a60 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -189,6 +189,11 @@
+ 
+ - The nvidia driver no longer defaults to the proprietary driver starting with version 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open driver.
+ 
++- The dhcpcd service (`networking.useDHCP`) has been hardened and now runs exclusively as the "dhcpcd" user.
++  Users that were relying on the root privileges in `networking.dhcpcd.runHook` will have to write specific [sudo](security.sudo.extraRules) or [polkit](security.polkit.extraConfig) rules to allow dhcpcd to perform privileged actions.
 +
-+            ExecStartPre = "+${pkgs.writeShellScript "migrate-dhcpcd" ''
-+              # migrate from old database directory
-+              if test -f /var/db/dhcpcd/duid; then
-+                echo 'migrating DHCP leases from /var/db/dhcpcd to /var/lib/dhcpcd ...'
-+                mv /var/db/dhcpcd/* -t /var/lib/dhcpcd
-+                chown dhcpcd:dhcpcd /var/lib/dhcpcd/*
-+                rmdir /var/db/dhcpcd || true
-+                echo done
-+              fi
-+            ''}";
++  As part of these changes, the DHCP lease files directory has also been moved from `/var/db/dhcpcd` to `/var/lib/dhcpcd`. This migration is performed automatically, but users may have to update their backup configuration.
 +
-             ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${lib.optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
-             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
-             Restart = "always";
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 368319195df2..324ac174513b 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -38,11 +38,12 @@ stdenv.mkDerivation rec {
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
-     "--disable-privsep"
-+    "--dbdir=/var/lib/dhcpcd"
-   ];
+ - `singularity-tools` have the `storeDir` argument removed from its override interface and use `builtins.storeDir` instead.
  
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
--  # Hack to make installation succeed.  dhcpcd will still use /var/db
-+  # Hack to make installation succeed.  dhcpcd will still use /var/lib
-   # at runtime.
-   installFlags = [ "DBDIR=$(TMPDIR)/db" "SYSCONFDIR=${placeholder "out"}/etc" ];
- 
+ - Two build helpers in `singularity-tools`, i.e., `mkLayer` and `shellScript`, are deprecated, as they are no longer involved in image-building. Maintainers will remove them in future releases.

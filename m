@@ -1,70 +1,66 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] riscv32-esp-elf-gdb: init at 14.2_20240403
-Date: Sat, 24 Aug 2024 11:26:49 +0000
-Message-ID: <336992.patch.dc847eea09c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] riscv32-esp-elf: init at 13.2.0_20240530
+Date: Sat, 24 Aug 2024 11:26:50 +0000
+Message-ID: <336992.patch.5bd48756162f@nixpkgs.nixlore.dev>
 In-Reply-To: <336992@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/dc847eea09c6cecdf6fdca8ec17f581b38373dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/5bd48756162f2db05ad9c5cf1d305d58165380ea
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/esp-idf/riscv32-esp-elf-gdb.nix        | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/es/esp-idf/riscv32-esp-elf-gdb.nix
+ pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix
 
-diff --git a/pkgs/by-name/es/esp-idf/riscv32-esp-elf-gdb.nix b/pkgs/by-name/es/esp-idf/riscv32-esp-elf-gdb.nix
+diff --git a/pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix b/pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix
 new file mode 100644
-index 000000000000..c9d408085e8e
+index 000000000000..ae852750a6ef
 --- /dev/null
-+++ b/pkgs/by-name/es/esp-idf/riscv32-esp-elf-gdb.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix
+@@ -0,0 +1,27 @@
 +{
 +  autoPatchelfHook,
++  darwin,
 +  fetchurl,
 +  lib,
-+  python3,
 +  sourceInfo ?
-+    (builtins.fromJSON (builtins.readFile ./source-info.json))
-+    .tools.${stdenvNoCC.system}.riscv32-esp-elf-gdb,
-+  stdenvNoCC,
++    (builtins.fromJSON (builtins.readFile ./source-info.json)).tools.${stdenv.system}.riscv32-esp-elf,
++  stdenv,
 +}:
-+stdenvNoCC.mkDerivation {
++stdenv.mkDerivation {
 +  inherit (sourceInfo) pname version;
 +  src = fetchurl { inherit (sourceInfo) name url sha256; };
 +
 +  dontBuild = true;
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -R include package.json share $out
-+    # avoid riscv32-esp-elf-gdb-3.X for other python versions
-+    cp \
-+      bin/riscv32-esp-elf-gdb \
-+      bin/riscv32-esp-elf-gdb-3.${python3.sourceVersion.minor} \
-+      bin/riscv32-esp-elf-gdb-add-index \
-+      bin/riscv32-esp-elf-gdb-no-python \
-+      bin/riscv32-esp-elf-gprof \
-+      $out/bin
++  installPhase = "cp -R . $out";
++
++  preFixup = lib.optionalString stdenv.isDarwin ''
++    for lib in $out/libexec/gcc/riscv32-esp-elf/${builtins.head (lib.splitString "_" sourceInfo.version)}/*.so
++    do install_name_tool -id $lib $lib
++    done
 +  '';
 +
-+  nativeBuildInputs = lib.optional stdenvNoCC.isLinux autoPatchelfHook;
-+  buildInputs = [ python3 ];
++  nativeBuildInputs =
++    lib.optional stdenv.isLinux autoPatchelfHook
++    ++ lib.optional stdenv.isDarwin darwin.autoSignDarwinBinariesHook;
++  buildInputs = [ stdenv.cc.cc.lib ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 823b60462f97..c1facd18170f 100644
+index c1facd18170f..497a299df777 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -27063,6 +27063,8 @@ with pkgs;
  
    riscv-pk = callPackage ../misc/riscv-pk { };
  
-+  riscv32-esp-elf-gdb = callPackage ../by-name/es/esp-idf/riscv32-esp-elf-gdb.nix { };
++  riscv32-esp-elf = callPackage ../by-name/es/esp-idf/riscv32-esp-elf.nix { };
 +
-   ristate = callPackage ../tools/misc/ristate { };
+   riscv32-esp-elf-gdb = callPackage ../by-name/es/esp-idf/riscv32-esp-elf-gdb.nix { };
  
-   roccat-tools = callPackage ../os-specific/linux/roccat-tools { };
+   ristate = callPackage ../tools/misc/ristate { };

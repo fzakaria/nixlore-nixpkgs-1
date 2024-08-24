@@ -1,15 +1,17 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] librewolf-unwrapped: 129.0.1 -> 129.0.1-1
-Date: Sat, 24 Aug 2024 19:09:07 +0000
-Message-ID: <336017.closed.1724526547@nixpkgs.nixlore.dev>
-In-Reply-To: <336017@nixpkgs.nixlore.dev>
-References: <336017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waydroid: Update service definition according to upstream
+Date: Sat, 24 Aug 2024 23:40:38 +0000
+Message-ID: <335967.r2259026185@nixpkgs.nixlore.dev>
+In-Reply-To: <335967@nixpkgs.nixlore.dev>
+References: <335967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336017
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335967#pullrequestreview-2259026185
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

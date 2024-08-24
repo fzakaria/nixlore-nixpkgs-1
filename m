@@ -1,58 +1,145 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <serjtsimmerman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rathole: 0.5.0 -> 0.5.0-unstable-2024-06-06
-Date: Sat, 24 Aug 2024 21:42:26 +0000
-Message-ID: <337095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rathole: move to pkgs/by-name
+Date: Sat, 24 Aug 2024 21:42:27 +0000
+Message-ID: <337095.patch.bdbf8538e173@nixpkgs.nixlore.dev>
+In-Reply-To: <337095@nixpkgs.nixlore.dev>
+References: <337095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337095/commits/bdbf8538e1739620feb50b998e900e12fb2cee47
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes build failure introduced with Rust 1.80. See tracking issue: https://github.com/NixOS/nixpkgs/issues/332957.
-The necessary time crate bump is already in main: https://github.com/rapiz1/rathole/issues/380
-
-- Move to pkgs/by-name
-- Update to [be14d12](https://github.com/rapiz1/rathole/commit/be14d12), which has Rust 1.80 fixes
-- Re-enable doCheck
-- Add myself as maintainer
-- Sort meta attributes
-- Remove with lib; usage
-- Drop changelog for unstable version, since upstream does not track unreleased changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/rathole/package.nix       | 48 +++++++++++++++++++++++
+ pkgs/tools/networking/rathole/default.nix | 48 -----------------------
+ pkgs/top-level/all-packages.nix           |  4 --
+ 3 files changed, 48 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/ra/rathole/package.nix
+ delete mode 100644 pkgs/tools/networking/rathole/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337095
-base-commit: a6b2beddc405b7e10333982ce2781b4104de25cd
+diff --git a/pkgs/by-name/ra/rathole/package.nix b/pkgs/by-name/ra/rathole/package.nix
+new file mode 100644
+index 000000000000..4cd63d458e26
+--- /dev/null
++++ b/pkgs/by-name/ra/rathole/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, openssl
++, nixosTests
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rathole";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "rapiz1";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-YfLzR1lHk+0N3YU1XTNxz+KE1S3xaiKJk0zASm6cr1s=";
++  };
++
++  cargoHash = "sha256-UyQXAUPnp32THZJAs/p3bIXZjcXTvjy207QBVLCfkr8=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++    CoreServices
++  ]);
++
++  __darwinAllowLocalNetworking = true;
++
++  doCheck = false; # https://github.com/rapiz1/rathole/issues/222
++
++  passthru.tests = { inherit (nixosTests) rathole; };
++
++  meta = with lib; {
++    description = "Reverse proxy for NAT traversal";
++    homepage = "https://github.com/rapiz1/rathole";
++    changelog = "https://github.com/rapiz1/rathole/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dit7ya ];
++    mainProgram = "rathole";
++  };
++}
+diff --git a/pkgs/tools/networking/rathole/default.nix b/pkgs/tools/networking/rathole/default.nix
+deleted file mode 100644
+index 8453792e703e..000000000000
+--- a/pkgs/tools/networking/rathole/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, rustPlatform
+-, pkg-config
+-, openssl
+-, nixosTests
+-, CoreServices
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "rathole";
+-  version = "0.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "rapiz1";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-YfLzR1lHk+0N3YU1XTNxz+KE1S3xaiKJk0zASm6cr1s=";
+-  };
+-
+-  cargoHash = "sha256-UyQXAUPnp32THZJAs/p3bIXZjcXTvjy207QBVLCfkr8=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    CoreServices
+-  ];
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  doCheck = false; # https://github.com/rapiz1/rathole/issues/222
+-
+-  passthru.tests = { inherit (nixosTests) rathole; };
+-
+-  meta = with lib; {
+-    description = "Reverse proxy for NAT traversal";
+-    homepage = "https://github.com/rapiz1/rathole";
+-    changelog = "https://github.com/rapiz1/rathole/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ dit7ya ];
+-    mainProgram = "rathole";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f3741a71ad7..47a30559fbd8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18732,10 +18732,6 @@ with pkgs;
+ 
+   ran = callPackage ../servers/http/ran { };
+ 
+-  rathole = callPackage ../tools/networking/rathole {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
+-
+   retry = callPackage ../tools/system/retry { };
+ 
+   rizin = pkgs.callPackage ../development/tools/analysis/rizin { };

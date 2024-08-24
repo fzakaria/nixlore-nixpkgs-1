@@ -1,66 +1,72 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] riscv32-esp-elf: init at 13.2.0_20240530
-Date: Sat, 24 Aug 2024 11:26:50 +0000
-Message-ID: <336992.patch.5bd48756162f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] xtensa-esp-elf-gdb: init at 14.2_20240403
+Date: Sat, 24 Aug 2024 11:26:51 +0000
+Message-ID: <336992.patch.49e002c9123b@nixpkgs.nixlore.dev>
 In-Reply-To: <336992@nixpkgs.nixlore.dev>
 References: <336992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/5bd48756162f2db05ad9c5cf1d305d58165380ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336992/commits/49e002c9123b1939f2078184bfa9c5664fcdf396
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix | 27 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix
+ .../by-name/es/esp-idf/xtensa-esp-elf-gdb.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix
 
-diff --git a/pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix b/pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix
+diff --git a/pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix b/pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix
 new file mode 100644
-index 000000000000..ae852750a6ef
+index 000000000000..362d3645faf6
 --- /dev/null
-+++ b/pkgs/by-name/es/esp-idf/riscv32-esp-elf.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/es/esp-idf/xtensa-esp-elf-gdb.nix
+@@ -0,0 +1,33 @@
 +{
 +  autoPatchelfHook,
-+  darwin,
 +  fetchurl,
 +  lib,
++  python3,
 +  sourceInfo ?
-+    (builtins.fromJSON (builtins.readFile ./source-info.json)).tools.${stdenv.system}.riscv32-esp-elf,
-+  stdenv,
++    (builtins.fromJSON (builtins.readFile ./source-info.json))
++    .tools.${stdenvNoCC.system}.xtensa-esp-elf-gdb,
++  stdenvNoCC,
 +}:
-+stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
 +  inherit (sourceInfo) pname version;
 +  src = fetchurl { inherit (sourceInfo) name url sha256; };
 +
 +  dontBuild = true;
-+  installPhase = "cp -R . $out";
-+
-+  preFixup = lib.optionalString stdenv.isDarwin ''
-+    for lib in $out/libexec/gcc/riscv32-esp-elf/${builtins.head (lib.splitString "_" sourceInfo.version)}/*.so
-+    do install_name_tool -id $lib $lib
-+    done
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -R include lib package.json share $out
++    # avoid xtensa-esp-elf-gdb-3.X for other python versions
++    cp \
++      bin/xtensa-esp-elf-gdb-3.${python3.sourceVersion.minor} \
++      bin/xtensa-esp-elf-gdb-add-index \
++      bin/xtensa-esp-elf-gdb-no-python \
++      bin/xtensa-esp-elf-gprof \
++      bin/xtensa-esp32-elf-gdb \
++      bin/xtensa-esp32s2-elf-gdb \
++      bin/xtensa-esp32s3-elf-gdb \
++      $out/bin
 +  '';
 +
-+  nativeBuildInputs =
-+    lib.optional stdenv.isLinux autoPatchelfHook
-+    ++ lib.optional stdenv.isDarwin darwin.autoSignDarwinBinariesHook;
-+  buildInputs = [ stdenv.cc.cc.lib ];
++  nativeBuildInputs = lib.optional stdenvNoCC.isLinux autoPatchelfHook;
++  buildInputs = [ python3 ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1facd18170f..497a299df777 100644
+index 497a299df777..b7b7689a74e4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27063,6 +27063,8 @@ with pkgs;
+@@ -24295,6 +24295,8 @@ with pkgs;
  
-   riscv-pk = callPackage ../misc/riscv-pk { };
+   xlslib = callPackage ../development/libraries/xlslib { };
  
-+  riscv32-esp-elf = callPackage ../by-name/es/esp-idf/riscv32-esp-elf.nix { };
++  xtensa-esp-elf-gdb = callPackage ../by-name/es/esp-idf/xtensa-esp-elf-gdb.nix { };
 +
-   riscv32-esp-elf-gdb = callPackage ../by-name/es/esp-idf/riscv32-esp-elf-gdb.nix { };
+   xtensor = callPackage ../development/libraries/xtensor { };
  
-   ristate = callPackage ../tools/misc/ristate { };
+   xtl = callPackage ../development/libraries/xtl { };

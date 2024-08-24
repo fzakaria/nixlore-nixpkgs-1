@@ -1,60 +1,54 @@
-From: "nebunebu" <nebunebu@users.noreply.github.com>
+From: "nebunebu" <nebu.nebuchadnezzar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cellular-automation-nvim: init at 2024-08-24
-Date: Sat, 24 Aug 2024 21:23:18 +0000
-Message-ID: <337093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cellular-automation-nvim: init at 2024-06-30
+Date: Sat, 24 Aug 2024 21:23:19 +0000
+Message-ID: <337093.patch.e64f705a6a72@nixpkgs.nixlore.dev>
+In-Reply-To: <337093@nixpkgs.nixlore.dev>
+References: <337093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337093/commits/e64f705a6a720f692cf8a7ab97cb93a7eacddfb0
 X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Eandrju/cellular-automaton.nvim
-
-Closes: https://github.com/NixOS/nixpkgs/issues/260728 and https://github.com/NixOS/nixpkgs/pull/260973
-
-@jfvillablanca @PerchunPak @GaetanLepage
-
-## Things done
-```sh
-git switch -c cellular-automaton-nvim upstream/master
-vim-plugins-updater -n add "Eandrju/cellular-automaton.nvim"
-vim-plugins-updater -n -p 32 --debug "DEBUG" update
-git add -p #staging relevant changes.
-git commit -m "vimPlugins.cellular-automation-nvim: init at 2024-08-24"
-git push -u origin cellular-automaton-nvim
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337093
-base-commit: 25c8f44698b7c55d559d523da9ab12c79fa4dc59
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index cb29cd4ba663..3b2ecd1c8c24 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1410,6 +1410,18 @@ final: prev:
+     meta.homepage = "https://github.com/uga-rosa/ccc.nvim/";
+   };
+ 
++  cellular-automaton-nvim = buildVimPlugin {
++    pname = "cellular-automaton.nvim";
++    version = "2024-06-30";
++    src = fetchFromGitHub {
++      owner = "Eandrju";
++      repo = "cellular-automaton.nvim";
++      rev = "11aea08aa084f9d523b0142c2cd9441b8ede09ed";
++      sha256 = "0jvz2vnyhm6a2zyz93sh87n59vga2l016ijrfybfrlv44hhzp2ww";
++    };
++    meta.homepage = "https://github.com/Eandrju/cellular-automaton.nvim/";
++  };
++
+   chadtree = buildVimPlugin {
+     pname = "chadtree";
+     version = "2024-07-25";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6316752ff9d7..35fa54fb7a26 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -117,6 +117,7 @@ https://github.com/itchyny/calendar.vim/,,
+ https://github.com/bkad/camelcasemotion/,,
+ https://github.com/tyru/caw.vim/,,
+ https://github.com/uga-rosa/ccc.nvim/,HEAD,
++https://github.com/Eandrju/cellular-automaton.nvim/,HEAD,
+ https://github.com/ms-jpq/chadtree/,HEAD,
+ https://github.com/vim-scripts/changeColorScheme.vim/,,
+ https://github.com/sudormrfbin/cheatsheet.nvim/,,

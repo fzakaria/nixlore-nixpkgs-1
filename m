@@ -1,76 +1,55 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] pantheon.switchboard-plug-datetime: 2.2.0 -> 8.0.0
-Date: Sat, 24 Aug 2024 03:55:26 +0000
-Message-ID: <336934.patch.63923e68c773@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] pantheon.switchboard-plug-display: 7.0.0 -> 8.0.0
+Date: Sat, 24 Aug 2024 03:55:27 +0000
+Message-ID: <336934.patch.99757443c892@nixpkgs.nixlore.dev>
 In-Reply-To: <336934@nixpkgs.nixlore.dev>
 References: <336934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/63923e68c773081c61071dc3e146402111ae848f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336934/commits/99757443c89215b4efaa7dd5bd110052089d73f5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-datetime/compare/2.2.0...8.0.0
+https://github.com/elementary/switchboard-plug-display/compare/7.0.0...8.0.0
 ---
- .../switchboard-plugs/datetime/default.nix    | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ .../apps/switchboard-plugs/display/default.nix   | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-index abb6cfdfe62e..5b874aca3d86 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-@@ -1,16 +1,16 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , meson
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+index 8f592b17f54e..266e992806d4 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+@@ -6,22 +6,22 @@
  , ninja
- , substituteAll
  , pkg-config
  , vala
 +, libadwaita
  , libgee
+-, libhandy
 -, granite
 -, gtk3
 +, granite7
 +, gtk4
- , libxml2
  , switchboard
- , tzdata
-@@ -18,13 +18,13 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-datetime";
--  version = "2.2.0";
+   pname = "switchboard-plug-display";
+-  version = "7.0.0";
 +  version = "8.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "10rqhxsqbl1xnz5n84d7m39c3vb71k153989xvyc55djia1wjx96";
-+    sha256 = "sha256-PE1ig8p9H4MfipIpN3ubXAJNzLwGVW89adn+SF3rEuQ=";
+-    sha256 = "sha256-NgTpV/hbPttAsDY8Y9AsqdpjRlZqTy2rTu3v1jQZjBo=";
++    sha256 = "sha256-XeBctwLCeDM4AoHbqk6olc6rosBQDQ4uFm1Vv0stFVA=";
    };
  
-   patches = [
-@@ -32,12 +32,6 @@ stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       tzdata = tzdata;
-     })
--    # Upstream code not respecting our localedir
--    # https://github.com/elementary/switchboard-plug-datetime/pull/100
--    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-datetime/commit/a90639ed4f185f50d4ae448cd9503203dc24b3f4.patch";
--      sha256 = "0dz0s02ccnds62dqil44k652pc5icka2rfhcx0a5bj1wi5sifnp7";
--    })
-   ];
- 
    nativeBuildInputs = [
-@@ -49,8 +43,9 @@ stdenv.mkDerivation rec {
+@@ -32,10 +32,10 @@ stdenv.mkDerivation rec {
    ];
  
    buildInputs = [
@@ -80,5 +59,7 @@ index abb6cfdfe62e..5b874aca3d86 100644
 +    gtk4
 +    libadwaita
      libgee
+-    libhandy
      switchboard
    ];
+ 

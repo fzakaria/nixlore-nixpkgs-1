@@ -1,49 +1,141 @@
-From: "Builditluc" <Builditluc@users.noreply.github.com>
+From: "Builditluc" <git@builditluc.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] youki: 0.3.3 -> 0.4.0
-Date: Sat, 24 Aug 2024 12:44:25 +0000
-Message-ID: <337005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] youki: 0.3.3 -> 0.4.0
+Date: Sat, 24 Aug 2024 12:44:26 +0000
+Message-ID: <337005.patch.3a63796d8e30@nixpkgs.nixlore.dev>
+In-Reply-To: <337005@nixpkgs.nixlore.dev>
+References: <337005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337005/commits/3a63796d8e308bbea4cbb1c9cfed9ee0f25f5e56
 X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates youki to the latest version [0.4.0](https://github.com/containers/youki/releases/tag/v0.4.0) and moves the package to `pkgs/by-name`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/youki/default.nix          |  8 +-
+ .../virtualization/youki/fix-cargo-lock.patch | 82 -------------------
+ 2 files changed, 3 insertions(+), 87 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/youki/fix-cargo-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337005
-base-commit: 492877a74ddf4ec04549f6d75697928a7eb658ab
+diff --git a/pkgs/applications/virtualization/youki/default.nix b/pkgs/applications/virtualization/youki/default.nix
+index 01e400805669..8e5d57ae7a36 100644
+--- a/pkgs/applications/virtualization/youki/default.nix
++++ b/pkgs/applications/virtualization/youki/default.nix
+@@ -12,17 +12,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "youki";
+-  version = "0.3.3";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-lOt+bi9JbHLRUFiSoIfgNH2f9LXcrKk7vSz8fXLFDJE=";
++    hash = "sha256-dkVnNtBfvjf47p1N5/syHqjlDVnbKRDqNJ98ym5B+mg=";
+   };
+ 
+-  cargoPatches = [ ./fix-cargo-lock.patch ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     installShellFiles
+@@ -50,7 +48,7 @@ rustPlatform.buildRustPackage rec {
+     "youki"
+   ];
+ 
+-  cargoHash = "sha256-bbKuycv747NKtxhnakASRtlkPqT2Ry6g0z4Zi1EuNzQ=";
++  cargoHash = "sha256-Nv1LAkWYwWb0Izvd7UlKU4wx3vVkmO9Rcpt6AuTwObU=";
+ 
+   meta = with lib; {
+     description = "Container runtime written in Rust";
+diff --git a/pkgs/applications/virtualization/youki/fix-cargo-lock.patch b/pkgs/applications/virtualization/youki/fix-cargo-lock.patch
+deleted file mode 100644
+index 591047368347..000000000000
+--- a/pkgs/applications/virtualization/youki/fix-cargo-lock.patch
++++ /dev/null
+@@ -1,82 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index ffbcdc33..62659a4d 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -1915,7 +1915,7 @@ checksum = "97b3888a4aecf77e811145cadf6eef5901f4782c53886191b2f693f24761847c"
+- 
+- [[package]]
+- name = "libcgroups"
+--version = "0.3.2"
+-+version = "0.3.3"
+- dependencies = [
+-  "anyhow",
+-  "clap",
+-@@ -1940,7 +1940,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "libcontainer"
+--version = "0.3.2"
+-+version = "0.3.3"
+- dependencies = [
+-  "anyhow",
+-  "bitflags 2.5.0",
+-@@ -1983,7 +1983,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "liboci-cli"
+--version = "0.3.2"
+-+version = "0.3.3"
+- dependencies = [
+-  "clap",
+- ]
+-@@ -3881,9 +3881,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "time"
+--version = "0.3.34"
+-+version = "0.3.36"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
+-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+- dependencies = [
+-  "deranged",
+-  "itoa",
+-@@ -3893,7 +3893,7 @@ dependencies = [
+-  "powerfmt",
+-  "serde",
+-  "time-core",
+-- "time-macros 0.2.17",
+-+ "time-macros 0.2.18",
+- ]
+- 
+- [[package]]
+-@@ -3914,9 +3914,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "time-macros"
+--version = "0.2.17"
+-+version = "0.2.18"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
+-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+- dependencies = [
+-  "num-conv",
+-  "time-core",
+-@@ -4287,7 +4287,7 @@ dependencies = [
+-  "anyhow",
+-  "cfg-if",
+-  "rustversion",
+-- "time 0.3.34",
+-+ "time 0.3.36",
+- ]
+- 
+- [[package]]
+-@@ -5678,7 +5678,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "youki"
+--version = "0.3.2"
+-+version = "0.3.3"
+- dependencies = [
+-  "anyhow",
+-  "caps",

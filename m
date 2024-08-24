@@ -1,67 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] scs: 3.2.3 -> 3.2.7
-Date: Sat, 24 Aug 2024 14:57:13 +0000
-Message-ID: <337025.patch.b4c61eb26d6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.scs: 3.2.4 -> 3.2.7
+Date: Sat, 24 Aug 2024 14:57:14 +0000
+Message-ID: <337025.patch.74685cd141b5@nixpkgs.nixlore.dev>
 In-Reply-To: <337025@nixpkgs.nixlore.dev>
 References: <337025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337025/commits/b4c61eb26d6ca8bfd380aec726aacf4cebd65d1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337025/commits/74685cd141b5d6607b93db8d70c425660d5c5499
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cvxgrp/scs/compare/3.2.3...3.2.7
-
-Changelog: https://github.com/cvxgrp/scs/releases/tag/3.2.7
+Diff: https://github.com/bodono/scs-python/compare/refs/tags/3.2.4...3.2.7
 ---
- pkgs/by-name/sc/scs/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/scs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scs/package.nix b/pkgs/by-name/sc/scs/package.nix
-index 9f4d835a4b2c..49911355e2db 100644
---- a/pkgs/by-name/sc/scs/package.nix
-+++ b/pkgs/by-name/sc/scs/package.nix
-@@ -6,19 +6,20 @@
-   lapack,
-   gfortran,
-   fixDarwinDylibNames,
-+  nix-update-script,
- }:
+diff --git a/pkgs/development/python-modules/scs/default.nix b/pkgs/development/python-modules/scs/default.nix
+index 9214204db210..8736930939e3 100644
+--- a/pkgs/development/python-modules/scs/default.nix
++++ b/pkgs/development/python-modules/scs/default.nix
+@@ -23,14 +23,14 @@
  
- assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation rec {
+ buildPythonPackage rec {
    pname = "scs";
--  version = "3.2.3";
+-  version = "3.2.6";
 +  version = "3.2.7";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cvxgrp";
-     repo = "scs";
--    rev = version;
--    sha256 = "sha256-0g0r3DNgkPZgag0qtz79Wk3Cre1I2yaabFi3OgUzgfc=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Y28LrYUuDaXPO8sce1pJIfG3A03rw7BumVgxCIKRn+U=";
+     owner = "bodono";
+     repo = "scs-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Sl0+1/uEXAg+V2ijDFGmez6hBKQjbi63gN26lPCiEnI=";
++    hash = "sha256-ZhY4h0C8aF3IjD9NMtevcNTSqX+tIUao9bC+WlP+uDk=";
+     fetchSubmodules = true;
    };
  
-   # Actually link and add libgfortran to the rpath
-@@ -51,12 +52,17 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "Splitting Conic Solver";
-     longDescription = ''
-       Numerical optimization package for solving large-scale convex cone problems
-     '';
-     homepage = "https://github.com/cvxgrp/scs";
-+    changelog = "https://github.com/cvxgrp/scs/releases/tag/${version}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ bhipple ];

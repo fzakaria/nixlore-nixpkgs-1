@@ -1,23 +1,26 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] llvmPackages_19: fix building libclc, add aliases
-Date: Sat, 24 Aug 2024 13:41:26 +0000
-Message-ID: <336465.rc1729991777@nixpkgs.nixlore.dev>
-In-Reply-To: <336465.rc1726689365@nixpkgs.nixlore.dev>
-References: <336465@nixpkgs.nixlore.dev> <336465.rc1726689365@nixpkgs.nixlore.dev>
+Date: Sat, 24 Aug 2024 13:41:58 +0000
+Message-ID: <336465.rc1729991836@nixpkgs.nixlore.dev>
+In-Reply-To: <336465.rc1726692262@nixpkgs.nixlore.dev>
+References: <336465@nixpkgs.nixlore.dev> <336465.rc1726692262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#discussion_r1729991777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336465#discussion_r1729991836
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1649,7 +1651,7 @@ mapAliases ({
->    openbsdCross = openbsd; # Added 2024-06-18
->  
->    # LLVM packages for (integration) testing that should not be used inside Nixpkgs:
-> -  llvmPackages_latest = llvmPackages_18;
-> +  llvmPackages_latest = llvmPackages_19;
+> diff --git a/pkgs/development/compilers/llvm/common/libclc/find-program.patch b/pkgs/development/compilers/llvm/common/libclc/find-program.patch
+> @@ -0,0 +1,11 @@
+> +--- a/CMakeLists.txt	2024-08-21 20:41:19.301382341 -0700
+> ++++ b/CMakeLists.txt	2024-08-21 20:41:31.098001312 -0700
+> +@@ -55,7 +55,7 @@
+> +   # Import required tools
+> +   if( NOT EXISTS ${LIBCLC_CUSTOM_LLVM_TOOLS_BINARY_DIR} )
+> +     foreach( tool IN ITEMS clang llvm-as llvm-link opt )
+> +-      find_program( LLVM_TOOL_${tool} ${tool} PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )
+> ++      find_program( LLVM_TOOL_${tool} ${tool} )
 
-The purpose for it is to be used out of tree — I think users probably expect "llvmPackages_latest" to keep referring to the latest released version of LLVM, like it always has done, rather than a release candidate.
+If there's a mechanism, but it doesn't work, is that something that we should be fixing upstream?

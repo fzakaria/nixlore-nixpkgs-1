@@ -1,79 +1,55 @@
-From: "nothendev" <nothendev@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: glooctl
-Date: Sat, 24 Aug 2024 12:07:05 +0000
-Message-ID: <336999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cryptoverif: 2.09 -> 2.10
+Date: Sat, 24 Aug 2024 12:09:48 +0000
+Message-ID: <337000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336999
-X-GitHub-Login: nothendev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337000
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. be on nixpkgs `c374d94f1536013ca8e92341b540eba4c22f9c62` (nixos-unstable) or `e97b3e4186bcadf0ef1b6be22b8558eab1cdeb5d` (staging-next)
-2. `nix shell nixpkgs#glooctl`
+https://gitlab.inria.fr/bblanche/CryptoVerif/-/raw/274bc28abf4b574ae0e98d08d8b4616b3849748b/CHANGES
 
+## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Build log
+  1 package built:
 
-```
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/cphbqk862fha6pi3xgh0kn417wa3lalg-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Building subPackage ./projects/gloo/cli/cmd
-buildPhase completed in 1 minutes 3 seconds
-Running phase: checkPhase
-@nix { "action": "setPhase", "phase": "checkPhase" }
-?       github.com/solo-io/gloo/projects/gloo/cli/cmd   [no test files]
-checkPhase completed in 55 seconds
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Error: mkdir /homeless-shelter: permission denied
-Error: mkdir /homeless-shelter: permission denied
-installShellCompletion: error: installed shell completion file `/nix/store/fxz3h4mvjgyqs7l5lnwidrdmsalxil2k-glooctl-1.16.17/share/bash-completion/completions/glooctl.bash' does not exist or has zero size
-```
+- cryptoverif
 
-### Additional context
+## Things done
 
-*none*
-
-### Notify maintainers
-
-@r-ryantm (they last updated 1.16.16 -> 1.16.17)
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.4-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240814.d22bd4f`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/hz7l0m8addq3lw2icay89r4k9kfwf8sg-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/336999
+GitHub: https://github.com/NixOS/nixpkgs/pull/337000
+base-commit: 771c5644e82f5cfba6673771f7dab77c5c46995f

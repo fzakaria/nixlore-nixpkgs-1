@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sanchpet" <sanchpet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 31.3.0 -> 31.4.0
-Date: Sun, 25 Aug 2024 04:54:57 +0000
-Message-ID: <337165.patch.46a4adbd673a@nixpkgs.nixlore.dev>
-In-Reply-To: <337165@nixpkgs.nixlore.dev>
-References: <337165@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_yandex-browser_24.4.1.915-1_=E2=86=92_24.7.1.11?= =?utf-8?q?20-1?=
+Date: Sun, 25 Aug 2024 04:59:20 +0000
+Message-ID: <337166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337165/commits/46a4adbd673a0c48a2dbbe949af1083f0bf7befa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337166
+X-GitHub-Login: sanchpet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: yandex-browser
+- Latest released version: 24.7.1.1120-1
+- Current version on the unstable channel: 24.4.1.915-1
+- Current version on the stable/release channel: 24.4.1.915-1
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index b2c11344cb14..f7547715abc9 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = "Iosevka${toString set}";
--  version = "31.3.0";
-+  version = "31.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-WrRxVrBJeyUwv0/DYTIHLi52+k2PilC7ay0tc5yq3Pw=";
-+    hash = "sha256-qcxsuDk7hcVFsHB/Uj013gTOp9IGfp5cF1BLVbmH9AA=";
-   };
- 
--  npmDepsHash = "sha256-xw0GA1aIA/J5hfLQBSE+GJzXfbfWQI2k2pYdenlM9NY=";
-+  npmDepsHash = "sha256-bhj5q3HEtSdB5LA6IhBCo4XJwc6a3CUrHaV+d1vcj+I=";
- 
-   nativeBuildInputs = [
-     remarshal
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@dan4ik605743
+@ionutnechita
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337166

@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: waydroid service cannot be manually stopped completely (automatically starts again)
-Date: Sat, 24 Aug 2024 23:40:43 +0000
-Message-ID: <334687.closed.1724542843@nixpkgs.nixlore.dev>
-In-Reply-To: <334687@nixpkgs.nixlore.dev>
-References: <334687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: disable incompatible hardening options in cpu bit size cross
+Date: Sun, 25 Aug 2024 04:11:02 +0000
+Message-ID: <335023.c2308647103@nixpkgs.nixlore.dev>
+In-Reply-To: <335023@nixpkgs.nixlore.dev>
+References: <335023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334687
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335023#issuecomment-2308647103
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Nice! Would this let us drop some of the various `hardeningDisable = [ "zerocallusedregs" ]` instances that have popped up across the tree? (e.g. Rust, systemd)

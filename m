@@ -1,54 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python312Packages.cachecontrol: 0.14.0 -> 0.14.1
-Date: Sun, 25 Aug 2024 21:14:33 +0000
-Message-ID: <337340.patch.31c6a65ecad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.globus-sdk: 3.45.0 -> 3.48.0
+Date: Sun, 25 Aug 2024 21:14:34 +0000
+Message-ID: <337340.patch.f5ed2b604136@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/31c6a65ecad402b4bb69e55a4e42abd1a187ec1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/f5ed2b6041363505e9169043fb0636989041bc3d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ionrock/cachecontrol/compare/refs/tags/v0.14.0...v0.14.1
-
-Changelog: https://github.com/psf/cachecontrol/releases/tag/v0.14.1
 ---
- .../python-modules/cachecontrol/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachecontrol/default.nix b/pkgs/development/python-modules/cachecontrol/default.nix
-index 1f749cfb3132..e498a3ad09a2 100644
---- a/pkgs/development/python-modules/cachecontrol/default.nix
-+++ b/pkgs/development/python-modules/cachecontrol/default.nix
-@@ -15,10 +15,10 @@
+diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
+index ecace1bee238..d24794e0d17d 100644
+--- a/pkgs/development/python-modules/globus-sdk/default.nix
++++ b/pkgs/development/python-modules/globus-sdk/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "cachecontrol";
--  version = "0.14.0";
-+  version = "0.14.1";
+   pname = "globus-sdk";
+-  version = "3.45.0";
++  version = "3.48.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -26,12 +26,12 @@ buildPythonPackage rec {
-     owner = "ionrock";
-     repo = "cachecontrol";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-myyqiUGna+5S2GJGnwZTOfLh49NhjfHAvpUB49dQbgY=";
-+    hash = "sha256-qeTq2NfMOmNtjBItLmjxlaxqqy/Uvb6JfBpCBRvRLh4=";
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "globus";
+     repo = "globus-sdk-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EBYhT2RLHjvSwnSMbx+Xo3Fmxc9jttEPeljjlKbQd8Q=";
++    hash = "sha256-NYDmDhsgYNMZZDiSZ5ZtRauTzzckjqtETbfs8OvkgE4=";
    };
  
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     msgpack
-     requests
-   ];
+   build-system = [ setuptools ];

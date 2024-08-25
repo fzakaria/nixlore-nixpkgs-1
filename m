@@ -1,51 +1,63 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] [24.05] pnpm{,_8,_9,.fetchDeps}: init
-Date: Sun, 25 Aug 2024 21:34:52 +0000
-Message-ID: <337344@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] nodePackages: enable overriding src and name attrs
+Date: Sun, 25 Aug 2024 21:34:53 +0000
+Message-ID: <337344.patch.57321d2ed2f5@nixpkgs.nixlore.dev>
+In-Reply-To: <337344@nixpkgs.nixlore.dev>
+References: <337344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337344/commits/57321d2ed2f5bbe6bfc32f23a2d219db1eef84a5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Manual backport of #290715, #319042, #320124, #317739, #322753, #325837, #323493, and #332966, omitting the changes that touched existing packages. Brings `pnpm.fetchDeps` support to 24.05 to be used for backports. I’ve verified that the port of `kiwitalk` from the original PR compiles on 24.05 after these commits, so the functionality works.
-
-Since this doesn’t change any existing packages and just adds new functionality it should be fine to backport, but it is pretty heavy. The motivating example is https://github.com/NixOS/nixpkgs/pull/337312, where a package was ported to a non‐EOL Electron but switched to `pnpm.fetchDeps` in the process.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 4549773edf119c40f3285fd46b662a5ceec2e456)
 ---
+ pkgs/development/node-packages/node-env.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337344
-base-commit: bb8bdb47b718645b2f198a6cf9dff98d967d0fd4
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+index bc1e36628ac8..5400fc63588e 100644
+--- a/pkgs/development/node-packages/node-env.nix
++++ b/pkgs/development/node-packages/node-env.nix
+@@ -109,7 +109,7 @@ let
+     );
+ 
+   # Recursively composes the dependencies of a package
+-  composePackage = { name, packageName, src, dependencies ? [], ... }@args:
++  composePackage = { name, packageName, src, dependencies ? [], ... }:
+     builtins.addErrorContext "while evaluating node package '${packageName}'" ''
+       installPackage "${packageName}" "${src}"
+       ${includeDependencies { inherit dependencies; }}
+@@ -194,7 +194,7 @@ let
+   # dependencies in the package.json file to the versions that are actually
+   # being used.
+ 
+-  pinpointDependenciesOfPackage = { packageName, dependencies ? [], production ? true, ... }@args:
++  pinpointDependenciesOfPackage = { packageName, dependencies ? [], production ? true, ... }:
+     ''
+       if [ -d "${packageName}" ]
+       then
+@@ -496,7 +496,7 @@ let
+     let
+       extraArgs = removeAttrs args [ "name" "dependencies" "buildInputs" "dontStrip" "dontNpmInstall" "preRebuild" "unpackPhase" "buildPhase" "meta" ];
+     in
+-    stdenv.mkDerivation ({
++    stdenv.mkDerivation (finalAttrs: {
+       name = "${name}${if version == null then "" else "-${version}"}";
+       buildInputs = [ tarWrapper python nodejs ]
+         ++ lib.optional (stdenv.isLinux) utillinux
+@@ -508,8 +508,9 @@ let
+       inherit dontStrip; # Stripping may fail a build for some package deployments
+       inherit dontNpmInstall preRebuild unpackPhase buildPhase;
+ 
+-      compositionScript = composePackage args;
+-      pinpointDependenciesScript = pinpointDependenciesOfPackage args;
++      # TODO: enable overriding dependencies too?
++      compositionScript = composePackage { inherit packageName dependencies; inherit (finalAttrs) name src; };
++      pinpointDependenciesScript = pinpointDependenciesOfPackage { inherit packageName dependencies production; };
+ 
+       passAsFile = [ "compositionScript" "pinpointDependenciesScript" ];
+ 

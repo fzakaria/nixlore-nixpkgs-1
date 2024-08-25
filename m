@@ -1,72 +1,47 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "TudbuT" <forge-public@mail.tudbut.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] retroarch: use makeBinaryWrapper
-Date: Sun, 25 Aug 2024 21:14:24 +0000
-Message-ID: <337340.patch.600ffd15b214@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] spl: 0.4.0 -> 0.4.1
+Date: Sun, 25 Aug 2024 21:14:25 +0000
+Message-ID: <337340.patch.8d8d408cb7b9@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/600ffd15b2141a19341b23b28cdd579fc63122f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/8d8d408cb7b9f2cea28e29954d3b09b46e0c6749
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/retroarch-bare/package.nix | 6 +++---
- pkgs/by-name/re/retroarch-bare/wrapper.nix | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/sp/spl/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
-index 9de1b19b6179..c34dd7e92469 100644
---- a/pkgs/by-name/re/retroarch-bare/package.nix
-+++ b/pkgs/by-name/re/retroarch-bare/package.nix
-@@ -21,7 +21,7 @@
-   libxkbcommon,
-   libxml2,
-   libXxf86vm,
--  makeWrapper,
-+  makeBinaryWrapper,
-   mbedtls_2,
-   mesa,
-   nixosTests,
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-     qt5.wrapQtAppsHook
--  ] ++ lib.optional withWayland wayland ++ lib.optional (runtimeLibs != [ ]) makeWrapper;
-+  ] ++ lib.optional withWayland wayland ++ lib.optional (runtimeLibs != [ ]) makeBinaryWrapper;
- 
-   buildInputs =
-     [
-@@ -155,7 +155,7 @@ stdenv.mkDerivation rec {
-         inherit
-           lib
-           libretro
--          makeWrapper
-+          makeBinaryWrapper
-           retroarch-bare
-           runCommand
-           symlinkJoin
-diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-index 5a8bc8e8f017..f6c60a2a7374 100644
---- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
-+++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-@@ -1,7 +1,7 @@
- {
+diff --git a/pkgs/by-name/sp/spl/package.nix b/pkgs/by-name/sp/spl/package.nix
+index c3e517d86291..1d5e1401bff7 100644
+--- a/pkgs/by-name/sp/spl/package.nix
++++ b/pkgs/by-name/sp/spl/package.nix
+@@ -2,17 +2,21 @@
    lib,
-   libretro,
--  makeWrapper,
-+  makeBinaryWrapper,
-   retroarch-bare,
-   runCommand,
-   symlinkJoin,
-@@ -41,7 +41,7 @@ symlinkJoin {
+   fetchgit,
+   rustPlatform,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "spl";
+-  version = "0.4.0";
++  version = "0.4.1";
++
++  passthru.updateScript = nix-update-script { };
++
+   src = fetchgit {
+     url = "https://git.tudbut.de/tudbut/spl";
+     rev = "v${version}";
+-    hash = "sha256-/WjrQeE3zI71pvCil2yE9ZMaWkmyRG/tNmZ+XFF0nYw=";
++    hash = "sha256-ZYx8KeJ6B7Dgf1RrTQbW6fI/DjuuZksiyEePMNmGigA=";
+   };
  
-   paths = [ retroarch-bare ] ++ cores;
+-  cargoHash = "sha256-8xv7tXVklJDewnHqoRIMefsNWTD28+5WyV5ZI9imOh0=";
++  cargoHash = "sha256-2vDX7ltYT+bsVLNDslYzs6FZ6Mplsz9RRQpMg+nigtU=";
  
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   passthru = {
-     inherit cores;
+   meta = {
+     description = "Simple, concise, concatenative scripting language";

@@ -1,15 +1,15 @@
-From: "lennis-dev" <lennis-dev@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libreoffice-fresh_24.2.5.2_=E2=86=92_24.8.0?=
-Date: Sun, 25 Aug 2024 19:55:06 +0000
-Message-ID: <336495.closed.1724615706@nixpkgs.nixlore.dev>
-In-Reply-To: <336495@nixpkgs.nixlore.dev>
-References: <336495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capstone: 5.0.1 -> 5.0.3
+Date: Sun, 25 Aug 2024 21:14:44 +0000
+Message-ID: <336475.c2308995958@nixpkgs.nixlore.dev>
+In-Reply-To: <336475@nixpkgs.nixlore.dev>
+References: <336475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336495
-X-GitHub-Login: lennis-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336475#issuecomment-2308995958
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build python312Packages.capstone

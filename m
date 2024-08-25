@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-image: optimise sfdisk call for image building
-Date: Sun, 25 Aug 2024 00:07:33 +0000
-Message-ID: <337003.merged.1724544453@nixpkgs.nixlore.dev>
-In-Reply-To: <337003@nixpkgs.nixlore.dev>
-References: <337003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2024-08-12 -> 0-unstable-2024-08-17
+Date: Sun, 25 Aug 2024 00:25:45 +0000
+Message-ID: <336997.merged.1724545545@nixpkgs.nixlore.dev>
+In-Reply-To: <336997@nixpkgs.nixlore.dev>
+References: <336997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337003
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336997
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9446a5d8da5c50b979a7dc9c0f88307489722182.
+Merged into master as d8ce0089509b7edaa427be7f8117c8e5924c4697.

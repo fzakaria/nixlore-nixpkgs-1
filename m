@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spasm-ng: 2020-08-03 -> 2022-07-03
-Date: Sat, 24 Aug 2024 20:24:06 +0000
-Message-ID: <332844.c2308527387@nixpkgs.nixlore.dev>
-In-Reply-To: <332844@nixpkgs.nixlore.dev>
-References: <332844@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sbclPackages.nyxt
+Date: Sun, 25 Aug 2024 16:07:40 +0000
+Message-ID: <332862.c2308908458@nixpkgs.nixlore.dev>
+In-Reply-To: <332862@nixpkgs.nixlore.dev>
+References: <332862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332844#issuecomment-2308527387
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332862#issuecomment-2308908458
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+#321845 by the way

@@ -1,27 +1,20 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.moveline-nvim: init at 2023.06.06
-Date: Sun, 25 Aug 2024 19:51:38 +0000
-Message-ID: <330224.rc1730420396@nixpkgs.nixlore.dev>
-In-Reply-To: <330224.rc1730171534@nixpkgs.nixlore.dev>
-References: <330224@nixpkgs.nixlore.dev> <330224.rc1730171534@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 20:39:29 +0000
+Message-ID: <330224.c2308986329@nixpkgs.nixlore.dev>
+In-Reply-To: <330224@nixpkgs.nixlore.dev>
+References: <330224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330224#discussion_r1730420396
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330224#issuecomment-2308986329
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1083,6 +1083,35 @@
-> [...]
-> +      pname = "moveline-lib";
-> +      version = "2024-07-25";
-> +      cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
-> +    };
-> +  in buildVimPlugin {
-> +    inherit src;
-> +    pname = "moveline-nvim";
-> +    version = "2023-06-06";
+Result of `nixpkgs-review pr 330224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done!
+  2 packages built:
+
+- vimPlugins.moveline-nvim
+- vimPluginsUpdater

@@ -1,49 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Sun, 25 Aug 2024 14:38:58 +0000
-Message-ID: <334680.c2308878001@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 14:44:53 +0000
+Message-ID: <334680.c2308880364@nixpkgs.nixlore.dev>
 In-Reply-To: <334680@nixpkgs.nixlore.dev>
 References: <334680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#issuecomment-2308878001
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#issuecomment-2308880364
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we nest records?
+thanks for the answer
 
-Yes. Currently nesting records (or submodules) within a record is the only way to achieve nested options.
+i think something like this is an important but missing feature currently
+i will stay subscribed to this PR and look forward to any updates if you get around to it
 
-So you can't do (for example):
+> All fields are options, not types.
 
-```nix
-settings = record {
-  fields {
-    foo.bar = mkOption {};
-  };
-}
-```
-
-But you can do:
-
-```nix
-settings = record {
-  fields {
-    foo = mkOption {
-      type = record {
-        fields = {
-          bar = mkOption {};
-        };
-      };
-    };
-  };
-}
-```
-
-This limitation was a design decision by @roberth in the original PR #257511, for performance reasons. I suppose it could be re-evaluated in the future though.
-
-> something like this?
-
-Almost. All fields are options, not types.
+of course, i was just simplifying

@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DBI: 1.643 -> 1.644
-Date: Sun, 25 Aug 2024 19:34:17 +0000
-Message-ID: <337043.r2259361140@nixpkgs.nixlore.dev>
-In-Reply-To: <337043@nixpkgs.nixlore.dev>
-References: <337043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
+Date: Sun, 25 Aug 2024 19:48:16 +0000
+Message-ID: <336994.c2308971025@nixpkgs.nixlore.dev>
+In-Reply-To: <336994@nixpkgs.nixlore.dev>
+References: <336994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337043#pullrequestreview-2259361140
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#issuecomment-2308971025
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > plv8 was failing before #294504 already.
+> 
+> Fine on master, but broken on staging.
 
-`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Tracked this down to https://github.com/NixOS/nixpkgs/pull/327653#issuecomment-2308970540.

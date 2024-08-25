@@ -1,45 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.recursiveCollect: init
-Date: Sat, 24 Aug 2024 20:25:32 +0000
-Message-ID: <331375.rc1730123777@nixpkgs.nixlore.dev>
-In-Reply-To: <331375.rc1730123111@nixpkgs.nixlore.dev>
-References: <331375@nixpkgs.nixlore.dev> <331375.rc1730123111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.mapDataRecursiveCond: init
+Date: Sun, 25 Aug 2024 01:46:21 +0000
+Message-ID: <331384.rc1730193645@nixpkgs.nixlore.dev>
+In-Reply-To: <331384.patch.806198160b0d@nixpkgs.nixlore.dev>
+References: <331384@nixpkgs.nixlore.dev> <331384.patch.806198160b0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331375#discussion_r1730123777
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331384#discussion_r1730193645
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -872,6 +878,62 @@ rec {
+> @@ -7,11 +7,11 @@ let
 > [...]
-> +    `attrs`
-> +
-> +    : The arbitrary nesting of sets and lists to recursively collect from.
-> +
-> +    # Type
-> +
-> +    ```
-> +    collect :: (AttrSet -> Bool) -> AttrSet -> [x]
+>    inherit (lib.strings) concatStringsSep concatMapStringsSep escapeNixIdentifier sanitizeDerivationName;
+> -  inherit (lib.lists) foldr foldl' concatMap elemAt all partition groupBy take foldl;
+> +  inherit (lib.lists) foldr foldl' concatMap elemAt all partition groupBy take foldl imap0;
+>  in
+>  
+>  rec {
+> -  inherit (builtins) attrNames listToAttrs hasAttr isAttrs getAttr removeAttrs intersectAttrs;
+> +  inherit (builtins) attrNames listToAttrs hasAttr isAttrs isList getAttr removeAttrs intersectAttrs;
 
-> (regarding Any, ...
-
-and if that doesn't feel right, maybe that's because a function like this would:
-
-```
-concatFromData :: (Any -> ListOf a) -> Any -> ListOf a
-```
-
-but the predicate function does not produce anything specific beyond a bool, so
-
-```
-:: (Any -> Bool) -> Any -> ListOf a
-```
-
-but that's just
-
-```
-:: (Any -> Bool) -> Any -> ListOf Any
-```
+This exposes `lib.attrsets.isList`, probably meant to add `isList` to the `inherit (lib.lists)` above :)

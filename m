@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fyne: 2.5.0 -> 2.5.1
-Date: Sun, 25 Aug 2024 21:32:26 +0000
-Message-ID: <337342.patch.0fa527466e08@nixpkgs.nixlore.dev>
-In-Reply-To: <337342@nixpkgs.nixlore.dev>
-References: <337342@nixpkgs.nixlore.dev>
+Subject: Package request: wl-restart
+Date: Sun, 25 Aug 2024 21:32:38 +0000
+Message-ID: <337343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337342/commits/0fa527466e0829541b5b2b2496a7f99bc0e6821c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337343
+X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fy/fyne/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**wl-restart is a simple tool that restarts your compositor when it crashes. It also creates and destroys the Wayland socket for the compositor, so that clients that support seamless compositor reconnects (most KDE programs, e.g. konsole) don't die with it when your compositor crashes.**
 
-diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
-index 76ea63dead12..a2e2e3826543 100644
---- a/pkgs/by-name/fy/fyne/package.nix
-+++ b/pkgs/by-name/fy/fyne/package.nix
-@@ -17,16 +17,16 @@
- 
- buildGoModule rec {
-   pname = "fyne";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "fyne-io";
-     repo = "fyne";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DUXCaPFMb6f7ROI8DC2RVCX12xf5F9MEtBJyi8CuoE4=";
-+    hash = "sha256-21/52Uub5+l0TcuWZ9QSyckgR1kKNfDvro1CF5QuZWA=";
-   };
- 
--  vendorHash = "sha256-Mz+p2kpPtqFb/wDkwOdIUQ2fCvzWqTH49YRjWmSlF4M=";
-+  vendorHash = "sha256-+g11BRf9xRXjtF8InzdTHGOGOf8lJgLKEdBR5DcpEmo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+**Metadata**
+
+* homepage URL: https://github.com/Ferdi265/wl-restart
+* source URL: https://github.com/Ferdi265/wl-restart
+* license: GPL3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337343

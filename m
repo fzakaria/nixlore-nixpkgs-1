@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 (Wayland) not working when combined with SDDM and ZSH
-Date: Thu, 15 Aug 2024 20:22:09 +0000
-Message-ID: <263590.c2292167513@nixpkgs.nixlore.dev>
-In-Reply-To: <263590@nixpkgs.nixlore.dev>
-References: <263590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prox: 0.5.2 -> 1.1.0
+Date: Sun, 25 Aug 2024 04:45:31 +0000
+Message-ID: <263866.c2308653457@nixpkgs.nixlore.dev>
+In-Reply-To: <263866@nixpkgs.nixlore.dev>
+References: <263866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263590#issuecomment-2292167513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263866#issuecomment-2308653457
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still happening with plasma 6?
+> this PR seems not correct to me. the tag 1.0.0 is older then then current 0.5.2 https://github.com/fgrosse/prox/tags
+
+Tag 1.1.0 seems correct.

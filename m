@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] firefox-beta-unwrapped: 133.0b1 -> 133.0b9
-Date: Sun, 25 Aug 2024 21:13:30 +0000
-Message-ID: <337340.patch.c1ce95d12238@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] chiptrack: 0.3.1 -> 0.5
+Date: Sun, 25 Aug 2024 21:13:31 +0000
+Message-ID: <337340.patch.090642487838@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/c1ce95d1223812140bacfc5a6d330878d37923df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/090642487838f62463577f64dbdc6304bccaa2e1
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/chiptrack/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index fdf8ac09f98d..94d41a2a869d 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/ch/chiptrack/package.nix b/pkgs/by-name/ch/chiptrack/package.nix
+index 8679d58b410c..44491818e6b6 100644
+--- a/pkgs/by-name/ch/chiptrack/package.nix
++++ b/pkgs/by-name/ch/chiptrack/package.nix
+@@ -34,13 +34,13 @@
  
- buildMozillaMach rec {
-   pname = "firefox-beta";
--  version = "133.0b1";
-+  version = "133.0b9";
-   applicationName = "Mozilla Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "c4a85a72b2891c5b6c6e200cd7ef13abe0f5ad090f8ef1d8243a489791f3542b2cd390c141118c4745c4ca677d1e9bf1e564e4a45e066d27ed53e6bd92844727";
-+    sha512 = "2c950f04730666387a84b25cfe3afbd93b53988608345a062c8b538619e895c274049fe557a604e86f7ea5744ae2a50dc9c448a20664f0d7308949422a453ae9";
+ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+   pname = "chiptrack";
+-  version = "0.3.1";
++  version = "0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "jturcotte";
+     repo = "chiptrack";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Iehe4dD7nWoBB6RaYLvPvV6bBKEc3Kdkwrhb8Ry+s9s=";
++    hash = "sha256-yQP5hFM5qBWdaF192PBvM4il6qpmlgUCeuwDCiw/LaQ=";
    };
  
-   meta = {
+   strictDeps = true;
+@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+ 
+   # Has git dependencies
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-K1Fio9xu0fxVYZZmZ4IpI5n5gBCogwTEWwUaJPBi35Y=";
++  cargoHash = "sha256-3LRyAY5NmXiJRrN+jwaUX65ArBCl8BiFoaWU2fVRMA8=";
+ 
+   env = {
+     SKIA_SOURCE_DIR =
+@@ -74,8 +74,8 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+           owner = "rust-skia";
+           repo = "skia";
+           # see rust-skia:skia-bindings/Cargo.toml#package.metadata skia
+-          rev = "refs/tags/m121-0.69.1";
+-          hash = "sha256-OviOIiw3RvQx1dvtQ9kWIc/mGVPOOsLVCIRoBJrC72M=";
++          rev = "refs/tags/m129-0.77.1";
++          hash = "sha256-WRVuQpfRnYrE7KGFRFx66fXtMFmtJbC3xUcRPK1JoOM=";
+         };
+         # The externals for skia are taken from skia/DEPS
+         # Reduced to only what's necessary

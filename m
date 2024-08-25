@@ -1,21 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Type checking is broken when using `oneOf`
-Date: Sun, 25 Aug 2024 06:52:29 +0000
-Message-ID: <337108.c2308680328@nixpkgs.nixlore.dev>
-In-Reply-To: <337108@nixpkgs.nixlore.dev>
-References: <337108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: replace unlicensed Apple emoji
+Date: Sun, 25 Aug 2024 06:55:49 +0000
+Message-ID: <337161.r2259176765@nixpkgs.nixlore.dev>
+In-Reply-To: <337161@nixpkgs.nixlore.dev>
+References: <337161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337108#issuecomment-2308680328
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337161#pullrequestreview-2259176765
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an issue with the submodules `check` function.
+Approved.
 
-As the first `check` succeeds, the second never gets called.
-
-A "deep checking" `check` function would probably blow up evaluation time for a barely used edgecase.
-
-Feel free to overwrite the `check` for each member of the union, to allow for proper type selection.
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>

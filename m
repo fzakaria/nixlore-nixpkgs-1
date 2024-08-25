@@ -1,15 +1,19 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 24.8.5 -> 24.8.6
-Date: Sun, 25 Aug 2024 14:53:36 +0000
-Message-ID: <336920.c2308883620@nixpkgs.nixlore.dev>
-In-Reply-To: <336920@nixpkgs.nixlore.dev>
-References: <336920@nixpkgs.nixlore.dev>
+Subject: Re: Graylog rootPasswordSha2 never works, no login possible
+Date: Sun, 25 Aug 2024 14:56:40 +0000
+Message-ID: <336972.c2308884655@nixpkgs.nixlore.dev>
+In-Reply-To: <336972@nixpkgs.nixlore.dev>
+References: <336972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336920#issuecomment-2308883620
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336972#issuecomment-2308884655
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+```
+service.opensearch.settings."search.max_aggregation_rewrite_filters" = "0";
+```
+
+should do it

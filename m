@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.python-{watcherclient,zaqarclient,zunclient}: init
-Date: Sun, 25 Aug 2024 12:48:01 +0000
-Message-ID: <331610.rc1730329790@nixpkgs.nixlore.dev>
-In-Reply-To: <331610.patch.3ac0b617b418@nixpkgs.nixlore.dev>
-References: <331610@nixpkgs.nixlore.dev> <331610.patch.3ac0b617b418@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 13:05:48 +0000
+Message-ID: <331610.rc1730334890@nixpkgs.nixlore.dev>
+In-Reply-To: <331610.rc1730329790@nixpkgs.nixlore.dev>
+References: <331610@nixpkgs.nixlore.dev> <331610.rc1730329790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331610#discussion_r1730329790
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331610#discussion_r1730334890
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    oslo-log
 > +    oslo-serialization
 
-```suggestion
-    prettytable
-```
-https://opendev.org/openstack/python-zunclient/src/tag/5.0.0/requirements.txt
+Thanks for your review! I've handled all your feedback :)

@@ -1,32 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stirling-pdf: init module
-Date: Sun, 25 Aug 2024 09:14:34 +0000
-Message-ID: <330046.rc1730291898@nixpkgs.nixlore.dev>
-In-Reply-To: <330046.rc1703151912@nixpkgs.nixlore.dev>
-References: <330046@nixpkgs.nixlore.dev> <330046.rc1703151912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
+Date: Sun, 25 Aug 2024 12:42:18 +0000
+Message-ID: <329721.rc1730328914@nixpkgs.nixlore.dev>
+In-Reply-To: <329721.rc1694321150@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev> <329721.rc1694321150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330046#discussion_r1730291898
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1730328914
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/stirling-pdf.nix b/nixos/modules/services/web-apps/stirling-pdf.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
+> @@ -0,0 +1,178 @@
 > [...]
-> +        poppler_utils
-> +        unoconv
-> +        opencv
-> +        pngquant
-> +        tesseract
-> +        python3Packages.weasyprint
-> +        calibre
-> +      ];
+> +  # picked up by stdenv’s C compiler wrapper (see ccWrapper_addCVars). This
+> +  # doesn’t really belong here and either should be part of libxml2 package or
+> +  # libxml2 in Nixpkgs can just fix their header paths.
+> +  env.NIX_CFLAGS_COMPILE = "-isystem ${libxml2.dev}/include/libxml2";
+> +
+> +  buildInputs =
+> +    let
+> +      crypto = if stdenv.hostPlatform.isDarwin then darwin.CommonCrypto else openssl;
 
-Just a note about patching the source of java programs:
-`.jar` files are compressed, so references to `/nix/store/*` get forgotten, needing some workarounds (e.g. putting the dependencies' paths into comments in the main bash script).
-
-Using `makeWrapper` with `--prefix PATH` can help usually with that.
-
-We could, like mentioned above, wrap the package itself with these extra dependencies, instead of relying of the user/service to install them. Not sure which is better.
+Done. The package now uses OpenSSL on all platforms.

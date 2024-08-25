@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix pg_config / postgresql headers moved to dev output
-Date: Sun, 25 Aug 2024 19:48:16 +0000
-Message-ID: <336994.c2308971025@nixpkgs.nixlore.dev>
-In-Reply-To: <336994@nixpkgs.nixlore.dev>
-References: <336994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: 1.4.0 -> 1.5.0
+Date: Sun, 25 Aug 2024 20:35:22 +0000
+Message-ID: <337031.r2259368735@nixpkgs.nixlore.dev>
+In-Reply-To: <337031@nixpkgs.nixlore.dev>
+References: <337031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336994#issuecomment-2308971025
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337031#pullrequestreview-2259368735
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > plv8 was failing before #294504 already.
-> 
-> Fine on master, but broken on staging.
+Approved.
 
-Tracked this down to https://github.com/NixOS/nixpkgs/pull/327653#issuecomment-2308970540.
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. Built `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux`, `pkgsLLVM` variants successfully.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

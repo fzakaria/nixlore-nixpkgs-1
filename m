@@ -1,15 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mopidy-bandcamp / python3-urllib3: connect to bandcamp.com gets error 403
-Date: Sun, 25 Aug 2024 11:41:48 +0000
-Message-ID: <332223.c2308795248@nixpkgs.nixlore.dev>
-In-Reply-To: <332223@nixpkgs.nixlore.dev>
-References: <332223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: 2.2.3 -> 2.3.0
+Date: Sun, 25 Aug 2024 12:09:48 +0000
+Message-ID: <332452.c2308806643@nixpkgs.nixlore.dev>
+In-Reply-To: <332452@nixpkgs.nixlore.dev>
+References: <332452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332223#issuecomment-2308795248
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332452#issuecomment-2308806643
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so how to morph https://github.com/urllib3/urllib3/issues/3439#issuecomment-2306400349 into a proper fix/workaround/patch here?
+@ofborg eval

@@ -1,20 +1,24 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cellular-automation-nvim: init at 2024-08-24
-Date: Sun, 25 Aug 2024 08:53:27 +0000
-Message-ID: <337093.c2308739548@nixpkgs.nixlore.dev>
-In-Reply-To: <337093@nixpkgs.nixlore.dev>
-References: <337093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.25.3 -> 2.25.4
+Date: Sun, 25 Aug 2024 08:58:20 +0000
+Message-ID: <337201.c2308740680@nixpkgs.nixlore.dev>
+In-Reply-To: <337201@nixpkgs.nixlore.dev>
+References: <337201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337093#issuecomment-2308739548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337201#issuecomment-2308740680
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 337201` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  6 packages marked as broken and skipped:
 
-- vimPlugins.cellular-automaton-nvim
-- vimPluginsUpdater
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

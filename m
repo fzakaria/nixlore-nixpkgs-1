@@ -1,55 +1,93 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] freebsd: set `BOOTSTRAPPING` when building for Linux
-Date: Sun, 25 Aug 2024 22:36:24 +0000
-Message-ID: <337351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] freebsd: set `BOOTSTRAPPING` when building for Linux
+Date: Sun, 25 Aug 2024 22:36:25 +0000
+Message-ID: <337351.patch.623ecef987c4@nixpkgs.nixlore.dev>
+In-Reply-To: <337351@nixpkgs.nixlore.dev>
+References: <337351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337351/commits/623ecef987c4dc0fc4682244fb4e3489fbf8f94e
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreeBSD loves to access system headers for platform-specific builtins. This is fine on FreeBSD but often breaks when building utilities for Linux. `BOOTSTRAPPING` disables using most of these headers.
+FreeBSD loves to access system headers for platform-specific builtins.
+This is fine on FreeBSD but often breaks when building utilities for
+Linux. `BOOTSTRAPPING` disables using most of these headers.
 
-Fixes #335730
-
-## Description of changes
-
-Set `BOOTSTRAPPING` on all FreeBSD packages when the `hostPlatform` is not FreeBSD.
-
-Also remove no-longer-needed `BOOTSTRAPPING` definitions. Due to strange FreeBSD bmake behavior, these always made the build happen in bootstrap mode,  even when they were set to false.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Instead of adding workarounds to every package, just set `BOOTSTRAPPING`
+when the host platform is not FreeBSD.
 ---
+ pkgs/os-specific/bsd/freebsd/pkgs/libelf.nix       | 2 --
+ pkgs/os-specific/bsd/freebsd/pkgs/localedef.nix    | 1 -
+ pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix | 1 +
+ pkgs/os-specific/bsd/freebsd/pkgs/mkcsmapper.nix   | 2 --
+ pkgs/os-specific/bsd/freebsd/pkgs/mkesdb.nix       | 3 ---
+ 5 files changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337351
-base-commit: ee9ea4f6ef7b4365eff617bd2397d8a224b5beb1
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libelf.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libelf.nix
+index 0a077e5aee1c..d24b242bc4d3 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/libelf.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/libelf.nix
+@@ -23,6 +23,4 @@ mkDerivation {
+     install
+     m4
+   ];
+-
+-  BOOTSTRAPPING = !stdenv.hostPlatform.isFreeBSD;
+ }
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/localedef.nix b/pkgs/os-specific/bsd/freebsd/pkgs/localedef.nix
+index 2e4902860c8d..6ebc8eb78f6c 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/localedef.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/localedef.nix
+@@ -35,5 +35,4 @@ mkDerivation (
+ 
+     MK_TESTS = "no";
+   }
+-  // lib.optionalAttrs (!stdenv.hostPlatform.isFreeBSD) { BOOTSTRAPPING = 1; }
+ )
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+index e4823e905f8e..1989448e1f0e 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+@@ -92,6 +92,7 @@ lib.makeOverridable (
+       # Since STRIP in `makeFlags` has to be a flag, not the binary itself
+       STRIPBIN = "${stdenv'.cc.bintools.targetPrefix}strip";
+     }
++    // lib.optionalAttrs (!stdenv.hostPlatform.isFreeBSD) { BOOTSTRAPPING = true; }
+     // lib.optionalAttrs stdenv'.hostPlatform.isDarwin { MKRELRO = "no"; }
+     // lib.optionalAttrs (stdenv'.cc.isClang or false) {
+       HAVE_LLVM = lib.versions.major (lib.getVersion stdenv'.cc.cc);
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkcsmapper.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkcsmapper.nix
+index 60cef347446e..80804123852e 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/mkcsmapper.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/mkcsmapper.nix
+@@ -13,8 +13,6 @@ mkDerivation {
+     "lib/libiconv_modules/mapper_std"
+   ];
+ 
+-  BOOTSTRAPPING = !stdenv.hostPlatform.isFreeBSD;
+-
+   extraNativeBuildInputs = [
+     byacc
+     flex
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkesdb.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkesdb.nix
+index a503af529f27..9c0ec2892802 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/mkesdb.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/mkesdb.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   mkDerivation,
+   byacc,
+   flex,
+@@ -10,8 +9,6 @@ mkDerivation {
+ 
+   extraPaths = [ "lib/libc/iconv" ];
+ 
+-  BOOTSTRAPPING = !stdenv.hostPlatform.isFreeBSD;
+-
+   extraNativeBuildInputs = [
+     byacc
+     flex

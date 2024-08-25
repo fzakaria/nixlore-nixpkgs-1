@@ -1,45 +1,49 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: add patch for CVE-2024-40641
-Date: Sun, 25 Aug 2024 11:06:58 +0000
-Message-ID: <337225.patch.865e2ec619c5@nixpkgs.nixlore.dev>
-In-Reply-To: <337225@nixpkgs.nixlore.dev>
-References: <337225@nixpkgs.nixlore.dev>
+Subject: nixos/etc: system.etc.overlay.enable make system unable to login after reboot
+Date: Sun, 25 Aug 2024 11:09:25 +0000
+Message-ID: <337226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337225/commits/865e2ec619c5a5feed5c0b5a5dc7b03038ea5411
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337226
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nuclei/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 20dd582b4fac..eba8a7f846c9 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  fetchpatch,
- }:
- 
- buildGoModule rec {
-@@ -17,6 +18,14 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-DGNjDKjFZ0EJPOJxC7nTCCts8pisomfe4eru2WAHHow=";
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2024-40641.patch";
-+      url = "https://github.com/projectdiscovery/nuclei/commit/1c51a6bef6a5d9a5b9c4967e4984595ef4bb48cd.patch";
-+      hash = "sha256-5yB37XIw7jUU80jHUCTtNHEOEw01CPyhB37eBleIe34=";
-+    })
-+  ];
-+
-   subPackages = [ "cmd/nuclei/" ];
- 
-   ldflags = [
+system.etc.overlay.enable make system unable to login after reboot
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Turn on overlays
+```
+system.etc.overlay = {
+   enable = true;
+   mutable = true;
+};
+```
+2. switch, reboot
+3. try to login
+
+### Expected behavior
+I expect, that I able to log in
+
+### Additional context
+I have `users.mutableUsers = true` if this matters.
+
+### Notify maintainers
+@nikstur 
+
+### Metadata
+My build based on top of 771c5644e82f5cfba6673771f7dab77c5c46995f from master branch
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337226

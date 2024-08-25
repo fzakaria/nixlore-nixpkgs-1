@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error during update: Failed to parse /etc/machine-info: Permission denied
-Date: Wed, 21 Aug 2024 12:26:48 +0000
-Message-ID: <301406.c2301929995@nixpkgs.nixlore.dev>
-In-Reply-To: <301406@nixpkgs.nixlore.dev>
-References: <301406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
+Date: Sun, 25 Aug 2024 16:53:23 +0000
+Message-ID: <301287.c2308923647@nixpkgs.nixlore.dev>
+In-Reply-To: <301287@nixpkgs.nixlore.dev>
+References: <301287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301406#issuecomment-2301929995
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#issuecomment-2308923647
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just encountered something similar.  I think https://github.com/systemd/systemd/pull/34063 is the fix.
+In theory this latest release fixes the crash on nvidia gpus

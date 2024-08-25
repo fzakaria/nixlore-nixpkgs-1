@@ -1,12 +1,12 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.23.3 -> 0.23.4
-Date: Sun, 25 Aug 2024 09:50:24 +0000
-Message-ID: <335584.r2259204162@nixpkgs.nixlore.dev>
-In-Reply-To: <335584@nixpkgs.nixlore.dev>
-References: <335584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thanos: 0.35.1 -> 0.36.1
+Date: Sun, 25 Aug 2024 09:50:50 +0000
+Message-ID: <335887.r2259204252@nixpkgs.nixlore.dev>
+In-Reply-To: <335887@nixpkgs.nixlore.dev>
+References: <335887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335584#pullrequestreview-2259204162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335887#pullrequestreview-2259204252
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

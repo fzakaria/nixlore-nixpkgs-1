@@ -1,97 +1,54 @@
-From: "squalus" <squalus@squalus.net>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: use settings from submodule
-Date: Sun, 25 Aug 2024 13:59:25 +0000
-Message-ID: <337248.patch.b499d9256bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <337248@nixpkgs.nixlore.dev>
-References: <337248@nixpkgs.nixlore.dev>
+Subject: fcitx5: missing candidate preview popup in non-posix shells
+Date: Sun, 25 Aug 2024 13:59:43 +0000
+Message-ID: <337249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337248/commits/b499d9256bc42a2eb592e000a34d92a2fa3a878d
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337249
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has pinned the settings repo using submodules since
-https://codeberg.org/librewolf/source/commit/3379ed0351
+### Describe the bug
+Fcitx5 stopped showing the candidate preview popup on sway (it was working on nixos-23.11) .
 
-Use submodules to fetch the correct rev of the settings repo rather than
-guessing by choosing the latest rev
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build the test vm
+`nixos-rebuild build-vm --flake "github:zimward/fcitx5-repro#repro"`
+2. start fcitx5
+3. enable mozc input
+3. start typing in any application
+
+### Expected behavior
+A popup with all candidate characters and phrases should be displayed.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+### Notify maintainers
+
+@poscat0x04
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20240818.8a33541`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/d9gbq853jvbccrz5g3y0irbwgc57w137-source`
+```
 ---
- .../networking/browsers/librewolf/librewolf.nix          | 4 ++--
- pkgs/applications/networking/browsers/librewolf/src.json | 4 ----
- pkgs/applications/networking/browsers/librewolf/src.nix  | 6 ------
- .../networking/browsers/librewolf/update.nix             | 9 ---------
- 4 files changed, 2 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-index d0f32f0dbe3f..46e9b1f77dd2 100644
---- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-@@ -33,9 +33,9 @@ rec {
-     cat ${source}/patches/pref-pane/preferences.ftl >> browser/locales/en-US/browser/preferences/preferences.ftl
-   '';
- 
--  extraPrefsFiles = [ "${src.settings}/librewolf.cfg" ];
-+  extraPrefsFiles = [ "${source}/settings/librewolf.cfg" ];
- 
--  extraPoliciesFiles = [ "${src.settings}/distribution/policies.json" ];
-+  extraPoliciesFiles = [ "${source}/settings/distribution/policies.json" ];
- 
-   extraPassthru = {
-     librewolf = {
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 8fae46898abc..33f1e7d3b1cf 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -4,10 +4,6 @@
-     "rev": "129.0.1-1",
-     "sha256": "0pvv3v23q31hdjvqi1f3cqfyjrb8dbrrbfwxj2wacak1g0mzbxf4"
-   },
--  "settings": {
--    "rev": "cbcf862e283669b49ecdf985d2d747eca9f4a794",
--    "sha256": "0aisg6l8xhk32wp8d9n532zgkk1nr4y4nsvqa9v8943g6vm4abb7"
--  },
-   "firefox": {
-     "version": "129.0.1",
-     "sha512": "27c463e8277994c62bab85cf0e2f0cea16a9b272694b61fa56a6b3bd7c70d6481774288386094836a54df54c1b1144d61be67f4f5eac418c05479d452221c027"
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.nix b/pkgs/applications/networking/browsers/librewolf/src.nix
-index 89e36dca8933..fd5b1aaa1f21 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/src.nix
-@@ -10,12 +10,6 @@ in
-     fetchSubmodules = true;
-     inherit (src.source) rev sha256;
-   };
--  settings = fetchFromGitea {
--    domain = "codeberg.org";
--    owner = "librewolf";
--    repo = "settings";
--    inherit (src.settings) rev sha256;
--  };
-   firefox = fetchurl {
-     url =
-       "mirror://mozilla/firefox/releases/${src.firefox.version}/source/firefox-${src.firefox.version}.source.tar.xz";
-diff --git a/pkgs/applications/networking/browsers/librewolf/update.nix b/pkgs/applications/networking/browsers/librewolf/update.nix
-index 147d7558dccd..f614509fba28 100644
---- a/pkgs/applications/networking/browsers/librewolf/update.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/update.nix
-@@ -57,18 +57,9 @@ writeScript "update-librewolf" ''
-   ffHash=$(grep '\.source\.tar\.xz$' "$HOME"/shasums | grep '^[^ ]*' -o)
-   echo "ffHash=$ffHash"
- 
--  # upstream does not specify settings rev, so just get the latest. see https://github.com/NixOS/nixpkgs/issues/252276
--  settingsRev=$(curl 'https://codeberg.org/api/v1/repos/librewolf/settings/commits?sha=master&limit=1' | jq -r .[0].sha)
--  echo "settingsRev=$settingsRev"
--  repoUrl=https://codeberg.org/librewolf/settings
--  nix-prefetch-git $repoUrl --quiet --rev $settingsRev > $prefetchOut
--  settingsSha256=$(jq -r .sha256 < $prefetchOut)
--
-   jq ".source.rev = \"$latestTag\"" $srcJson | sponge $srcJson
-   jq ".source.sha256 = \"$srcHash\"" $srcJson | sponge $srcJson
-   jq ".firefox.version = \"$ffVersion\"" $srcJson | sponge $srcJson
-   jq ".firefox.sha512 = \"$ffHash\"" $srcJson | sponge $srcJson
-   jq ".packageVersion = \"$lwVersion\"" $srcJson | sponge $srcJson
--  jq ".settings.rev = \"$settingsRev\"" $srcJson | sponge $srcJson
--  jq ".settings.sha256 = \"$settingsSha256\"" $srcJson | sponge $srcJson
- ''
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337249

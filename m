@@ -1,44 +1,45 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] ladybird: 0-unstable-2024-11-06 -> 0-unstable-2024-11-21
-Date: Sun, 25 Aug 2024 21:13:37 +0000
-Message-ID: <337340.patch.c3c14a9947d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] vault: 1.18.1 -> 1.18.2
+Date: Sun, 25 Aug 2024 21:13:38 +0000
+Message-ID: <337340.patch.410c68d8f5f8@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/c3c14a9947d6c725d54290a735b64dc2160badd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/410c68d8f5f8f676bc1d8504514d3f01c6210e48
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/browsers/ladybird/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/hashicorp/vault/compare/v1.18.1...v1.18.2
 
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index 1a61d7cf77a3..1d80cfc82b67 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -49,17 +49,17 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2024-11-06";
-+  version = "0-unstable-2024-11-21";
+Changelog: https://github.com/hashicorp/vault/blob/v1.18.2/CHANGELOG.md
+---
+ pkgs/by-name/va/vault/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
+index 5e58a6bb1a23..31b999bfe3b8 100644
+--- a/pkgs/by-name/va/vault/package.nix
++++ b/pkgs/by-name/va/vault/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule rec {
+   pname = "vault";
+-  version = "1.18.1";
++  version = "1.18.2";
  
    src = fetchFromGitHub {
-     owner = "LadybirdWebBrowser";
-     repo = "ladybird";
--    rev = "ad1ba30b27ff2802b6e743c6b8970e4bd1309dfc";
--    hash = "sha256-vrRkUTWHm+2GTJ3axO2oPJ0gKyMSH8Reh3TjYYze/Io=";
-+    rev = "6dc61f895db424e1ab245a7d4d219c6054a31ce3";
-+    hash = "sha256-lEE2cfnQMSBi7+d34dbiuE5lwiGOzW1384/ohC+cf7I=";
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    hash = "sha256-NXDxWEy7LqGTvMQn7U/80f3aJYA/UYQfk1BqhYRR9IY=";
++    hash = "sha256-Y5F1qE1zwiX+2mAYxBpoybIHlFaY62WMg88jrjCVqSc=";
    };
  
-   postPatch = ''
--    sed -i '/iconutil/d' Ladybird/CMakeLists.txt
-+    sed -i '/iconutil/d' UI/CMakeLists.txt
+-  vendorHash = "sha256-T0dJmFAgFq7Z/C0YUkoIeIt4FjfX5d8++4R0hR1qOCE=";
++  vendorHash = "sha256-SSjoaHp6xpz01vtF7mKLNbX/yDS3RXetZzibwI0OCVI=";
  
-     # Don't set absolute paths in RPATH
-     substituteInPlace Meta/CMake/lagom_install_options.cmake \
+   proxyVendor = true;
+ 

@@ -1,61 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyblu: 0.5.2 -> 1.0.0
-Date: Sun, 25 Aug 2024 20:09:28 +0000
-Message-ID: <337326.patch.ea59b3400b29@nixpkgs.nixlore.dev>
-In-Reply-To: <337326@nixpkgs.nixlore.dev>
-References: <337326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_10.nvidia_x11_legacy390: compatible with kernel <= 6.10
+Date: Sun, 25 Aug 2024 20:09:38 +0000
+Message-ID: <337062.c2308977563@nixpkgs.nixlore.dev>
+In-Reply-To: <337062@nixpkgs.nixlore.dev>
+References: <337062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337326/commits/ea59b3400b29d9e3b88ec03338474b7f24873f04
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337062#issuecomment-2308977563
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/LouisChrist/pyblu/compare/refs/tags/v0.5.2...v1.0.0
+Result of `nixpkgs-review pr 337062 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/LouisChrist/pyblu/releases/tag/v1.0.0
----
- pkgs/development/python-modules/pyblu/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+  38 packages built:
 
-diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
-index 0ffb06f06e64..74526592d833 100644
---- a/pkgs/development/python-modules/pyblu/default.nix
-+++ b/pkgs/development/python-modules/pyblu/default.nix
-@@ -4,29 +4,31 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-+  lxml,
-   poetry-core,
-   pytest-asyncio,
-   pytestCheckHook,
--  xmltodict,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyblu";
--  version = "0.5.2";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "LouisChrist";
-     repo = "pyblu";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2gpd7oDDmjUVm7bEED2ZK/27a8XUITxU0ylRfxeg/qU=";
-+    hash = "sha256-Ue6czsgeQjqPtbKmvvU+f49gKSzXJ8Yx9EzycUTtxE0=";
-   };
- 
-   build-system = [ poetry-core ];
- 
-+  pythonRelaxDeps = [ "lxml" ];
-+
-   dependencies = [
-     aiohttp
--    xmltodict
-+    lxml
-   ];
- 
-   pythonImportsCheck = [ "pyblu" ];
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_10.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_10.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_6.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy390.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy390.bin)
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy390
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy390
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390.bin)
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390.bin

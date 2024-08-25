@@ -1,47 +1,102 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libdmapsharing: fix cross compilation
-Date: Sun, 25 Aug 2024 18:29:40 +0000
-Message-ID: <337308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libdmapsharing: fix cross compilation
+Date: Sun, 25 Aug 2024 18:29:41 +0000
+Message-ID: <337308.patch.2de067fa3fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <337308@nixpkgs.nixlore.dev>
+References: <337308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337308/commits/2de067fa3fe2f3745355cd499147eebb7d30aa53
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libdmapsharing/default.nix      | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337308
-base-commit: 7bb83ee52dbf5765bbc495dc208a0a5543f1c730
+diff --git a/pkgs/development/libraries/libdmapsharing/default.nix b/pkgs/development/libraries/libdmapsharing/default.nix
+index ba1b3c05f1a6..04a9def5c743 100644
+--- a/pkgs/development/libraries/libdmapsharing/default.nix
++++ b/pkgs/development/libraries/libdmapsharing/default.nix
+@@ -4,9 +4,7 @@
+ , autoconf
+ , automake
+ , libtool
+-, which
+ , pkg-config
+-, python3
+ , vala
+ , avahi
+ , gdk-pixbuf
+@@ -17,13 +15,20 @@
+ , docbook_xml_dtd_43
+ , gobject-introspection
+ , libsoup_3
++, withGtkDoc ? stdenv.buildPlatform.canExecute stdenv.hostPlatform
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdmapsharing";
+   version = "3.9.13";
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [
++    "out"
++    "dev"
++  ] ++ lib.optionals withGtkDoc [
++    "devdoc"
++  ];
++
+   outputBin = "dev";
+ 
+   src = fetchFromGitLab {
+@@ -34,16 +39,17 @@ stdenv.mkDerivation rec {
+     sha256 = "oR9lpOFxgGfrtzncFT6dbmhKQfcuH/NvhOR/USHAHQc=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     autoconf
+     automake
+     libtool
+-    which
++    gtk-doc # gtkdocize
+     pkg-config
+-    python3
+     gobject-introspection
+     vala
+-    gtk-doc
++  ] ++ lib.optionals withGtkDoc [
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+   ];
+@@ -53,6 +59,8 @@ stdenv.mkDerivation rec {
+     gdk-pixbuf
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
++  ] ++ lib.optionals withGtkDoc [
++    gtk-doc
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -61,10 +69,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   configureFlags = [
+-    "--enable-gtk-doc"
+-    "--disable-tests" # Tests require mDNS server.
++    (lib.enableFeature false "tests") # Tests require mDNS server
++    (lib.enableFeature withGtkDoc "gtk-doc")
+   ];
+ 
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace-fail pkg-config "$PKG_CONFIG"
++  '';
++
+   preConfigure = ''
+     NOCONFIGURE=1 ./autogen.sh
+   '';

@@ -1,48 +1,40 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "nartsisss" <nartsiss+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] vault-bin: 1.18.1 -> 1.18.2
-Date: Sun, 25 Aug 2024 21:13:39 +0000
-Message-ID: <337340.patch.8ff76bc039d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] telegram-bot-api: 7.11 -> 8.0
+Date: Sun, 25 Aug 2024 21:13:40 +0000
+Message-ID: <337340.patch.1aa5a568a6a8@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/8ff76bc039d321f47b13822a72135a08ed35beba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/1aa5a568a6a86acb70126fbecda22e58b64855a3
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/te/telegram-bot-api/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
-index 2e5d4f322f3a..0f62852deb32 100644
---- a/pkgs/by-name/va/vault-bin/package.nix
-+++ b/pkgs/by-name/va/vault-bin/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/by-name/te/telegram-bot-api/package.nix b/pkgs/by-name/te/telegram-bot-api/package.nix
+index e87de1d53f5e..608a1104570e 100644
+--- a/pkgs/by-name/te/telegram-bot-api/package.nix
++++ b/pkgs/by-name/te/telegram-bot-api/package.nix
+@@ -10,13 +10,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.18.1";
-+  version = "1.18.2";
+ stdenv.mkDerivation {
+   pname = "telegram-bot-api";
+-  version = "7.11";
++  version = "8.0";
  
-   src =
-     let
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-YzWFrJ4Rxu5M+5DkRKyH/bLx8B6XvTa8ZS3fnZonZvQ=";
--        aarch64-linux = "sha256-KMRPQKOxakE8wuLU+YlUv5XHHUiVoX8QIRjShyqoIug=";
--        i686-linux = "sha256-s6+rIDcnYuFU5RfwLDEXhKNe9Kww0FTJLYWpSezcluc=";
--        x86_64-darwin = "sha256-FAskgYylmf2sYbrRMn7uQDnVNJQDi2uVnwwDcIXPcJE=";
--        aarch64-darwin = "sha256-tIWWVsxar7Gyphkc0PILSbKHrNIQ6aBz1ebFdtFX6NA=";
-+        x86_64-linux = "sha256-l1S/E6NYP6fjPcD7CdNlMKQfbrSCtxIsDjiykmu2+Pc=";
-+        aarch64-linux = "sha256-WgsKyrw9AALWVzHTjrleuEk/0BVYk3yF+H4oadU5g7g=";
-+        i686-linux = "sha256-t0O/i/YxT0jTOJRX4YhCHkeSb8iNzD5EgKLAupVyCg4=";
-+        x86_64-darwin = "sha256-1TMZXvx/RmzKJWuLUddKRI9rufqQC9HWVRSclAJZuSI=";
-+        aarch64-darwin = "sha256-Tl+b88RY/Vj3/2KlZmE/uLd7KmGSVMwW0ttmTEvFM2g=";
-       };
-     in
-     fetchzip {
+   src = fetchFromGitHub {
+-    repo = "telegram-bot-api";
+     owner = "tdlib";
+-    rev = "6d1b62b51bdc543c10f854aae751e160e5b7b9c5";
+-    hash = "sha256-FLHAv9CQ90Jd2DnzQSRl5wHW6hnWUCz0Ap65Vjkgj0s=";
++    repo = "telegram-bot-api";
++    rev = "53e15345b04fcea73b415897f10d7543005044ce";
++    hash = "sha256-OnYoJM2f9+/W4m1Ew9nDQQ/Mk0NnGr1dL5jCvLAXc1c=";
+     fetchSubmodules = true;
+   };
+ 

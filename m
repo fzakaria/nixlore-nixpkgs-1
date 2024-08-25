@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
-Date: Sun, 25 Aug 2024 21:36:24 +0000
-Message-ID: <337289.merged.1724621784@nixpkgs.nixlore.dev>
-In-Reply-To: <337289@nixpkgs.nixlore.dev>
-References: <337289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.hacking: 6.1.0 -> 7.0.0
+Date: Sun, 25 Aug 2024 21:36:43 +0000
+Message-ID: <337223.rc1730434792@nixpkgs.nixlore.dev>
+In-Reply-To: <337223.patch.1e06b691107e@nixpkgs.nixlore.dev>
+References: <337223@nixpkgs.nixlore.dev> <337223.patch.1e06b691107e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337223#discussion_r1730434792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a7a22122f37253e221313a63ceae7bb26c28388.
+> diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
+> @@ -79,6 +79,10 @@ buildPythonPackage rec {
+>      stestr run -e <(echo "
+>        oslo_utils.tests.test_netutils.NetworkUtilsTest.test_is_valid_ip
+>        oslo_utils.tests.test_netutils.NetworkUtilsTest.test_is_valid_ipv4
+> +      # These tests require qemu-img and mkisofs
+
+We could take those from qemu-utils and cdrtools

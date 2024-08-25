@@ -1,44 +1,40 @@
-From: "nicoo" <nicoo@mur.at>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] factorio: fix `updateScript` definition
-Date: Sun, 25 Aug 2024 21:13:32 +0000
-Message-ID: <337340.patch.afa66f475581@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] suitesparse-graphblas: 9.3.1 -> 9.4.2
+Date: Sun, 25 Aug 2024 21:13:33 +0000
+Message-ID: <337340.patch.36c71c53a037@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/afa66f475581570610d399839623f125f7e5bad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/36c71c53a03721afcc181c2623e3b9802a9949e2
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script does not take `username` and `token` parameters anymore,
-since 44754ac517ceecf2a8b95318c45e28192e813a8b (thanks Luke!)
-
-As a side-effect, R. RyanTM should now keep `factorio` up-to-date
-like the good bot it is.  <3
 ---
- pkgs/by-name/fa/factorio/package.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ pkgs/by-name/su/suitesparse-graphblas/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
-index ebeb71d4e245..82952186d86e 100644
---- a/pkgs/by-name/fa/factorio/package.nix
-+++ b/pkgs/by-name/fa/factorio/package.nix
-@@ -201,15 +201,7 @@ let
-         $out/bin/factorio
-     '';
+diff --git a/pkgs/by-name/su/suitesparse-graphblas/package.nix b/pkgs/by-name/su/suitesparse-graphblas/package.nix
+index c0b6561e0031..5d0d7097260e 100644
+--- a/pkgs/by-name/su/suitesparse-graphblas/package.nix
++++ b/pkgs/by-name/su/suitesparse-graphblas/package.nix
+@@ -8,7 +8,7 @@
  
--    passthru.updateScript =
--      if (username != "" && token != "") then
--        [
--          ./update.py
--          "--username=${username}"
--          "--token=${token}"
--        ]
--      else
--        null;
-+    passthru.updateScript = ./update.py;
+ stdenv.mkDerivation rec {
+   pname = "suitesparse-graphblas";
+-  version = "9.3.1";
++  version = "9.4.2";
  
-     meta = {
-       description = "Game in which you build and maintain factories";
+   outputs = [
+     "out"
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "DrTimothyAldenDavis";
+     repo = "GraphBLAS";
+     rev = "v${version}";
+-    hash = "sha256-lNjxNW0XrHtdULDI35qp2BRCOrdKMnWu7Rje0+uBv0g=";
++    hash = "sha256-qUN5z797IAsP/OW6LmMUDETyJCJ3j8rgeDfj1dCaiyM=";
+   };
+ 
+   nativeBuildInputs = [

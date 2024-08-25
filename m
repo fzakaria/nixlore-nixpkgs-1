@@ -1,116 +1,48 @@
-From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/gitwatch: add module
-Date: Sun, 25 Aug 2024 15:49:05 +0000
-Message-ID: <337273.patch.3da7f755c66d@nixpkgs.nixlore.dev>
-In-Reply-To: <337273@nixpkgs.nixlore.dev>
-References: <337273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: substitute --replace with --replace-fail
+Date: Sun, 25 Aug 2024 15:56:41 +0000
+Message-ID: <337274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337273/commits/3da7f755c66d86e26eae4b12373b9fcb235cc483
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337274
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create module for gitwatch script. This module runs systemd services.
-You are able to have several services for different paths at once.
+## Description of changes
+Substituted all instances of --replace with --replace-fail in the relevant .nix files.
 
-Change-Id: If6100e883dd12a428f79881a80b9b88e683f6db9
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../modules/services/monitoring/gitwatch.nix  | 87 +++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/gitwatch.nix
 
-diff --git a/nixos/modules/services/monitoring/gitwatch.nix b/nixos/modules/services/monitoring/gitwatch.nix
-new file mode 100644
-index 000000000000..80b5f8f7c80a
---- /dev/null
-+++ b/nixos/modules/services/monitoring/gitwatch.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
-+let
-+  mkSystemdService =
-+    name: cfg:
-+    lib.nameValuePair "gitwatch-${name}" (
-+      let
-+        getvar = flag: var: lib.optionalString (cfg."${var}" != null) "${flag} ${cfg."${var}"}";
-+        branch = getvar "-b" "branch";
-+        remote = getvar "-r" "remote";
-+      in
-+      rec {
-+        inherit (cfg) enable;
-+        after = [ "network-online.target" ];
-+        wants = after;
-+        wantedBy = [ "multi-user.target" ];
-+        description = "gitwatch for ${name}";
-+        path = with pkgs; [
-+          gitwatch
-+          git
-+          openssh
-+        ];
-+        script = ''
-+          if [ -n "${cfg.remote}" ] && ! [ -d "${cfg.path}" ]; then
-+            git clone ${branch} "${cfg.remote}" "${cfg.path}"
-+          fi
-+          gitwatch ${remote} ${branch} ${cfg.path}
-+        '';
-+        serviceConfig.User = cfg.user;
-+      }
-+    );
-+in
-+{
-+  options.services.gitwatch = lib.mkOption {
-+    description = ''
-+      A set of git repositories to watch for. See
-+      [gitwatch](https://github.com/gitwatch/gitwatch) for more.
-+    '';
-+    default = { };
-+    example = {
-+      my-repo = {
-+        enable = true;
-+        user = "user";
-+        path = "/home/user/watched-project";
-+        remote = "git@github.com:me/my-project.git";
-+      };
-+      disabled-repo = {
-+        enable = false;
-+        user = "user";
-+        path = "/home/user/disabled-project";
-+        remote = "git@github.com:me/my-old-project.git";
-+        branch = "autobranch";
-+      };
-+    };
-+    type =
-+      with lib.types;
-+      attrsOf (submodule {
-+        options = {
-+          enable = lib.mkEnableOption "watching for repo";
-+          path = lib.mkOption {
-+            description = "The path to repo in local machine";
-+            type = str;
-+          };
-+          user = lib.mkOption {
-+            description = "The name of services's user";
-+            type = str;
-+            default = "root";
-+          };
-+          remote = lib.mkOption {
-+            description = "Optional url of remote repository";
-+            type = nullOr str;
-+            default = null;
-+          };
-+          branch = lib.mkOption {
-+            description = "Optional branch in remote repository";
-+            type = nullOr str;
-+            default = null;
-+          };
-+        };
-+      });
-+  };
-+  config.systemd.services = lib.mapAttrs' mkSystemdService config.services.gitwatch;
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337274
+base-commit: 503245dd07215d8ba1da592152f6d0c5da68f2d9

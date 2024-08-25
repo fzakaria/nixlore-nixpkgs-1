@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mob: 5.0.1 -> 5.1.0
-Date: Sun, 25 Aug 2024 13:31:33 +0000
-Message-ID: <337044.merged.1724592693@nixpkgs.nixlore.dev>
-In-Reply-To: <337044@nixpkgs.nixlore.dev>
-References: <337044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyobjc-core: init at 10.3.1
+Date: Sun, 25 Aug 2024 13:31:43 +0000
+Message-ID: <336801.rc1730348981@nixpkgs.nixlore.dev>
+In-Reply-To: <336801.patch.2ddb668beb79@nixpkgs.nixlore.dev>
+References: <336801@nixpkgs.nixlore.dev> <336801.patch.2ddb668beb79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337044
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336801#discussion_r1730348981
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb81f1db819aa3aec67c27515db5ae2fe34fbc2.
+> diff --git a/pkgs/development/python-modules/pyobjc-core/default.nix b/pkgs/development/python-modules/pyobjc-core/default.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +  doCheck = true;
+> +  meta = {
+> +    description = "The Python <-> Objective-C Bridge with bindings for macOS frameworks";
+> +    homepage = "https://pypi.org/project/pyobjc-core/";
+> +    platforms = lib.platforms.darwin;
+> +  };
+> +  # Help derived packages to use dependencies as they were in pyobjc-core
+> +  passthru = {
+
+Meta is always last and passhtru straight before it.

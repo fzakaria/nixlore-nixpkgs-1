@@ -1,56 +1,84 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] aspellDicts: expose pname and version
-Date: Sun, 25 Aug 2024 21:13:20 +0000
-Message-ID: <337340.patch.7a0ebd3abc3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] vscode-extensions: set pname
+Date: Sun, 25 Aug 2024 21:13:21 +0000
+Message-ID: <337340.patch.7b47ad2dfd84@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/7a0ebd3abc3d614977ea029186a311a32f3e8d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/7b47ad2dfd84863fb3a8d4f83e8b93ddd892fa16
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aspell/dictionaries.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md     |  1 +
+ .../extensions/rust-lang.rust-analyzer/default.nix    |  3 +--
+ .../editors/vscode/extensions/vscode-utils.nix        | 11 +++++++----
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
-index 60f11fd23d84..5958d23e2f26 100644
---- a/pkgs/development/libraries/aspell/dictionaries.nix
-+++ b/pkgs/development/libraries/aspell/dictionaries.nix
-@@ -37,7 +37,7 @@ let
-     {shortName, fullName, ...}@args:
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 29af283010c9..2e40fb998124 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -24,6 +24,7 @@
+   See the release notes of
+   [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
+   for more information.
++- `vscode-utils.buildVscodeExtension` now requires pname as an argument
  
-     stdenv.mkDerivation ({
--      name = "aspell-dict-${shortName}";
-+      pname = "aspell-dict-${shortName}";
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-       strictDeps = true;
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+index e937da9c44b3..bcb076135ae1 100644
+--- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+@@ -72,8 +72,7 @@ let
+   };
+ in
+ vscode-utils.buildVscodeExtension {
+-  inherit version vsix;
+-  name = "${pname}-${version}";
++  inherit version vsix pname;
+   src = "${vsix}/${pname}.zip";
+   vscodeExtUniqueId = "${publisher}.${pname}";
+   vscodeExtPublisher = publisher;
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+index d457b156aa97..bd0390eaa84b 100644
+--- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
++++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+@@ -11,7 +11,7 @@
+ let
+   buildVscodeExtension =
+     a@{
+-      name,
++      pname,
+       src,
+       # Same as "Unique Identifier" on the extension's web page.
+       # For the moment, only serve as unique extension dir.
+@@ -33,10 +33,13 @@ let
+       ...
+     }:
+     stdenv.mkDerivation (
+-      (removeAttrs a [ "vscodeExtUniqueId" ])
++      (removeAttrs a [
++        "vscodeExtUniqueId"
++        "pname"
++      ])
+       // {
  
-@@ -59,7 +59,7 @@ let
-   buildOfficialDict =
-     {language, version, filename, fullName, sha256, ...}@args:
-     let buildArgs = {
--      shortName = "${language}-${version}";
-+      shortName = "${language}";
+-        name = "vscode-extension-${name}";
++        pname = "vscode-extension-${pname}";
  
-       src = fetchurl {
-         url = "mirror://gnu/aspell/dict/${language}/${filename}-${language}-${version}.tar.bz2";
-@@ -1041,6 +1041,7 @@ in rec {
-   en-computers = buildTxtDict {
-     shortName = "en-computers";
-     fullName = "English Computer Jargon";
-+    version = "0";
- 
-     src = fetchurl {
-       url = "https://mrsatterly.com/computer.dic";
-@@ -1065,6 +1066,7 @@ in rec {
-   en-science = buildTxtDict {
-     shortName = "en-science";
-     fullName = "English Scientific Jargon";
-+    version = "0-unstable-2015-07-27";
- 
-     src1 = fetchurl {
-       url = "https://web.archive.org/web/20180806094650if_/http://jpetrie.net/wp-content/uploads/custom_scientific_US.txt";
+         passthru = passthru // {
+           inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
+@@ -88,7 +91,7 @@ let
+         "vsix"
+       ])
+       // {
+-        name = "${mktplcRef.publisher}-${mktplcRef.name}-${mktplcRef.version}";
++        pname = "${mktplcRef.publisher}-${mktplcRef.name}";
+         version = mktplcRef.version;
+         src = if (vsix != null) then vsix else fetchVsixFromVscodeMarketplace mktplcRef;
+         vscodeExtPublisher = mktplcRef.publisher;

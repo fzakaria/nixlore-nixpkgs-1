@@ -1,32 +1,20 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord-vencord: electron_29 -> electron_30
-Date: Sun, 25 Aug 2024 18:47:02 +0000
-Message-ID: <337311.patch.1bf3945cd47e@nixpkgs.nixlore.dev>
-In-Reply-To: <337311@nixpkgs.nixlore.dev>
-References: <337311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] Heroic Games Launcher: 2.14.1 -> 2.15.1
+Date: Sun, 25 Aug 2024 18:47:18 +0000
+Message-ID: <337312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337311/commits/1bf3945cd47ea17526e7e359758c84fdbb9499ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337312
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ba32492acae23d4965d9c3d40e40db7f1ab3439)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #335737.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 052763bcd143..4dc9c547e6c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35374,7 +35374,7 @@ with pkgs;
- 
-   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_30; };
- 
--  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_29; };
-+  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_30; };
- 
-   webex = callPackage ../applications/networking/instant-messengers/webex { };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337312
+base-commit: be5f3e29fd78cbad0da9e800d52e9ba22be891f8

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python312Packages.async-interrupt: 1.1.2 -> 1.2.0
-Date: Sun, 25 Aug 2024 09:13:38 +0000
-Message-ID: <336485.c2308745584@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 09:14:55 +0000
+Message-ID: <336485.c2308745951@nixpkgs.nixlore.dev>
 In-Reply-To: <336485@nixpkgs.nixlore.dev>
 References: <336485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336485#issuecomment-2308745584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336485#issuecomment-2308745951
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

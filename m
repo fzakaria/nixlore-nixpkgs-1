@@ -1,49 +1,114 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turbogit: drop
-Date: Sun, 25 Aug 2024 16:56:42 +0000
-Message-ID: <337296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turbogit: drop
+Date: Sun, 25 Aug 2024 16:56:43 +0000
+Message-ID: <337296.patch.ee07e0afc734@nixpkgs.nixlore.dev>
+In-Reply-To: <337296@nixpkgs.nixlore.dev>
+References: <337296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337296/commits/ee07e0afc734051ec894b6bbda46e7ddf07b1dfe
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 See <https://github.com/NixOS/nixpkgs/pull/333660#issuecomment-2283327323>.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/turbogit/default.nix | 44 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             | 19 ---------
+ 3 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/development/tools/turbogit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337296
-base-commit: c15b8367b6c6d60d0d55d82cbc969442f508720d
+diff --git a/pkgs/development/tools/turbogit/default.nix b/pkgs/development/tools/turbogit/default.nix
+deleted file mode 100644
+index 390b618ce719..000000000000
+--- a/pkgs/development/tools/turbogit/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ fetchFromGitHub, buildGoModule, lib, installShellFiles, libgit2, pkg-config }:
+-buildGoModule rec {
+-  pname = "turbogit";
+-  version = "3.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "b4nst";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-BHgVJlitRUX/9zYPoK5XfRpzzTZRbLhQVZJcx8KVshk=";
+-  };
+-
+-  vendorHash = "sha256-280OcGXZQJD4G6z0b2WnWAS+v7XVptyf2WnlPjG99/0=";
+-
+-  subPackages = [ "." ];
+-
+-  buildInputs = [ libgit2 ];
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
+-  postInstall = ''
+-    # Move turbogit binary to tug
+-    ln -s $out/bin/turbogit $out/bin/tug
+-
+-    # Generate completion files
+-    mkdir -p share/completions
+-    $out/bin/tug completion bash > share/completions/tug.bash
+-    $out/bin/tug completion fish > share/completions/tug.fish
+-    $out/bin/tug completion zsh > share/completions/tug.zsh
+-
+-    installShellCompletion share/completions/tug.{bash,fish,zsh}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Keep your git workflow clean without headache";
+-    longDescription = ''
+-      turbogit (tug) is a cli tool built to help you deal with your day-to-day git work.
+-      turbogit enforces convention (e.g. The Conventional Commits) but tries to keep things simple and invisible for you.
+-      turbogit is your friend.
+-    '';
+-    homepage = "https://b4nst.github.io/turbogit";
+-    license = licenses.mit;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = [ maintainers.yusdacra ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ca3f074d2fe6..768a88729c90 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1500,6 +1500,7 @@ mapAliases ({
+   trustedGrub = throw "trustedGrub has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+   trustedGrub-for-HP = throw "trustedGrub-for-HP has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+   tumpa = throw "tumpa has been removed, as it is broken"; # Added 2024-07-15
++  turbogit = throw "turbogit has been removed as it is unmaintained upstream and depends on an insecure version of libgit2"; # Added 2024-08-25
+   tvbrowser-bin = tvbrowser; # Added 2023-03-02
+   typst-fmt = typstfmt; # Added 2023-07-15
+   typst-preview = throw "The features of 'typst-preview' have been consolidated to 'tinymist', an all-in-one language server for typst"; # Added 2024-07-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 02732f83265d..6a90a2ad147f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19130,25 +19130,6 @@ with pkgs;
+ 
+   ttyd = callPackage ../servers/ttyd { };
+ 
+-  turbogit = callPackage ../development/tools/turbogit {
+-    libgit2 = libgit2.overrideAttrs rec {
+-      version = "1.3.0";
+-      src = pkgs.fetchFromGitHub {
+-        owner = "libgit2";
+-        repo = "libgit2";
+-        rev = "v${version}";
+-        hash = "sha256-7atNkOBzX+nU1gtFQEaE+EF1L+eex+Ajhq2ocoJY920=";
+-      };
+-      patches = [];
+-      # tests fail on old version
+-      doCheck = false;
+-      meta = libgit2.meta // {
+-        maintainers = [ ];
+-        knownVulnerabilities = [ "CVE-2024-24575" "CVE-2024-24577" "CVE-2022-29187" "CVE 2022-24765" ];
+-      };
+-    };
+-  };
+-
+   tweak = callPackage ../applications/editors/tweak { };
+ 
+   typical = callPackage ../development/tools/misc/typical { };

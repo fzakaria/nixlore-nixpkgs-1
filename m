@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sparsezoo: init at 1.8.1
-Date: Sun, 25 Aug 2024 12:35:08 +0000
-Message-ID: <337214.rc1730327520@nixpkgs.nixlore.dev>
-In-Reply-To: <337214.rc1730324783@nixpkgs.nixlore.dev>
-References: <337214@nixpkgs.nixlore.dev> <337214.rc1730324783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: unstable-2024-08-16 -> unstable-2024-08-22
+Date: Sun, 25 Aug 2024 12:35:18 +0000
+Message-ID: <337176.merged.1724589318@nixpkgs.nixlore.dev>
+In-Reply-To: <337176@nixpkgs.nixlore.dev>
+References: <337176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337214#discussion_r1730327520
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337176
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-machineid/default.nix b/pkgs/development/python-modules/py-machineid/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pythonImportsCheck = [ "machineid" ];
-> +
-> +  # Tests are not present in Pypi archive
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Get the unique machine ID of any host (without admin privileges";
-> +    homepage = "https://pypi.org/project/py-machineid/";
-
-Sure !
+Merged into master as 6959a11bb1ba630c562a62575f7aca43331317da.

@@ -1,49 +1,31 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] retroarch-{bare,free}: use lib instead of builtins
-Date: Sun, 25 Aug 2024 21:14:22 +0000
-Message-ID: <337340.patch.3d616665d6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] retroarch-bare: add missing . in longDescription
+Date: Sun, 25 Aug 2024 21:14:23 +0000
+Message-ID: <337340.patch.50c7be19f3ca@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/3d616665d6df74d912b1a2a099f782e104bf03a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/50c7be19f3caca384afc45317fb75bf71369339e
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/re/retroarch-bare/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2014e774b4bd..dbd6ab2e5bec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1461,22 +1461,22 @@ with pkgs;
-   # includes only cores for platform with free licenses
-   retroarch-free = retroarch.withCores (
-     cores:
--      builtins.filter
-+      lib.filter
-         (c:
-           (c ? libretroCore)
-           && (lib.meta.availableOn stdenv.hostPlatform c)
-           && (!c.meta.unfree))
--        (builtins.attrValues cores)
-+        (lib.attrValues cores)
-   );
- 
-   # includes all cores for platform (including ones with non-free licenses)
-   retroarch-full = retroarch.withCores (
-     cores:
--      builtins.filter
-+      lib.filter
-         (c:
-           (c ? libretroCore)
-           && (lib.meta.availableOn stdenv.hostPlatform c))
--        (builtins.attrValues cores)
-+        (lib.attrValues cores)
-   );
- 
-   wrapRetroArch = retroarch-bare.wrapper;
+diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
+index b3955892d10f..5a8bc8e8f017 100644
+--- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
++++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
+@@ -73,7 +73,7 @@ symlinkJoin {
+         RetroArch is the reference frontend for the libretro API.
+       ''
+       + lib.optionalString (cores != [ ]) ''
+-        The following cores are included: ${lib.concatStringsSep ", " (map (c: c.core) cores)}
++        The following cores are included: ${lib.concatStringsSep ", " (map (c: c.core) cores)}.
+       '';
+   };
+ }

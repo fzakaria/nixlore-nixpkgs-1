@@ -1,71 +1,42 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "chn" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] llvmPackages: Make targetLlvmLibraries overridable
-Date: Sun, 25 Aug 2024 21:13:16 +0000
-Message-ID: <337340.patch.51ba14b167e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] stdenv: add Silvermont support, remove incorrect AES support
+Date: Sun, 25 Aug 2024 21:13:17 +0000
+Message-ID: <337340.patch.d954930a4fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/51ba14b167e2e222fbc866485b8ea0d7f8fe2bfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/d954930a4fc417aedf0201f32bd7df2a70eea525
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull #320261 introduced the possibility to consistently override
-dependencies within an llvm package set. This is useful for development
-and testing exotic configurations.
-
-Go one step further and enable overriding targetLlvmLibraries.
-
-This makes it possible to write an overlay such as:
-
-```nix
-overlays = [
-  (self: super: {
-    llvmPackages = super.llvmPackages.override (prev: {
-      targetLlvmLibraries = super.targetPackages.llvmPackages.libraries // {
-        compiler-rt = super.targetPackages.llvmPackages.libraries.compiler-rt.override {
-          ...
-        }
-      };
-    });
-  })
-];
-```
-
-... where the overridden compiler-rt will be used in a pkgsLLVM build.
-
-As a straw man, I've done the minimally invasive thing to the code
-structure: `targetLlvmLibraries` is not an explicitly named parameter
-for llvmPackages; but it is available in `packageSetArgs` if passed.
-This makes it slightly less discoverable, but this seems like a
-reasonable tradeoff considered that modifying this would be a fairly
-advanced/esoteric thing to need to do.
-
-In some ways it would be better to have as an explicit parameter with a
-default, but the obvious thing won't work because the default needs to
-be a non-trivial expression. Potentially we could instead have it as a
-defaulted parameter with the value of 'null', and if it's null, then
-compute the current thing.
-
-Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- pkgs/development/compilers/llvm/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ lib/systems/architectures.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 4d52e48d8775..774190ef0c0c 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -63,7 +63,9 @@ let
-             inherit (stdenvAdapters) overrideCC;
-             buildLlvmTools = buildPackages."llvmPackages_${attrName}".tools;
-             targetLlvmLibraries =
--              targetPackages."llvmPackages_${attrName}".libraries or llvmPackages."${attrName}".libraries;
-+              # Allow overriding targetLlvmLibraries; this enables custom runtime builds.
-+              packageSetArgs.targetLlvmLibraries or targetPackages."llvmPackages_${attrName}".libraries
-+                or llvmPackages."${attrName}".libraries;
-             targetLlvm = targetPackages."llvmPackages_${attrName}".llvm or llvmPackages."${attrName}".llvm;
-             inherit
-               officialRelease
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index df8ff438b17b..a31b25772f29 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -11,12 +11,13 @@ rec {
+     x86-64-v3      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
+     x86-64-v4      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2" "avx512" "fma"        ];
+     # x86_64 Intel
+-    nehalem        = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes"                                    ];
+-    westmere       = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes"                                    ];
+-    sandybridge    = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
+-    ivybridge      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
+-    haswell        = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
+-    broadwell      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
++    nehalem        = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    westmere       = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    silvermont     = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    sandybridge    = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx"                              ];
++    ivybridge      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx"                              ];
++    haswell        = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
++    broadwell      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
+     skylake        = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
+     skylake-avx512 = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+     cannonlake     = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];

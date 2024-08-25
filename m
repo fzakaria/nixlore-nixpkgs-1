@@ -1,40 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python312Packages.python-socks: 2.5.2 -> 2.5.3
-Date: Sun, 25 Aug 2024 21:13:29 +0000
-Message-ID: <337340.patch.d028ee002899@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] firefox-beta-unwrapped: 133.0b1 -> 133.0b9
+Date: Sun, 25 Aug 2024 21:13:30 +0000
+Message-ID: <337340.patch.c1ce95d12238@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/d028ee002899753157579ef60d0e58531b7effd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/c1ce95d1223812140bacfc5a6d330878d37923df
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-socks/default.nix | 4 ++--
+ .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
-index 41664ad7d9eb..5091b4b45207 100644
---- a/pkgs/development/python-modules/python-socks/default.nix
-+++ b/pkgs/development/python-modules/python-socks/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+index fdf8ac09f98d..94d41a2a869d 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+@@ -9,11 +9,11 @@
  
- buildPythonPackage rec {
-   pname = "python-socks";
--  version = "2.5.2";
-+  version = "2.5.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6.2";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "romis2012";
-     repo = "python-socks";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8qh7ohErK10RlVh4Zi1jBVmafWkGmLcGZsTDqE3dldY=";
-+    hash = "sha256-KpL3MAPbeKQh/NZyXlAAB6O7ljx1bVMBRO8fGJT2Zvo=";
+ buildMozillaMach rec {
+   pname = "firefox-beta";
+-  version = "133.0b1";
++  version = "133.0b9";
+   applicationName = "Mozilla Firefox Beta";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "c4a85a72b2891c5b6c6e200cd7ef13abe0f5ad090f8ef1d8243a489791f3542b2cd390c141118c4745c4ca677d1e9bf1e564e4a45e066d27ed53e6bd92844727";
++    sha512 = "2c950f04730666387a84b25cfe3afbd93b53988608345a062c8b538619e895c274049fe557a604e86f7ea5744ae2a50dc9c448a20664f0d7308949422a453ae9";
    };
  
-   build-system = [ setuptools ];
+   meta = {

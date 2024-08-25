@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild's use of ssh -t corrupts terminal output when run in parallel
-Date: Sun, 25 Aug 2024 12:19:56 +0000
-Message-ID: <336967.c2308809804@nixpkgs.nixlore.dev>
-In-Reply-To: <336967@nixpkgs.nixlore.dev>
-References: <336967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvswitch: 3.3.0 -> 3.4.0, drop lts
+Date: Sun, 25 Aug 2024 12:22:29 +0000
+Message-ID: <337006.r2259235836@nixpkgs.nixlore.dev>
+In-Reply-To: <337006@nixpkgs.nixlore.dev>
+References: <337006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336967#issuecomment-2308809804
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337006#pullrequestreview-2259235836
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/commit/09fd207cb8a6a1e654cdc9dc49610ebd456fe05d, we may need the tty for other things than `sudo`, so we do not have sufficient info for disabling the tty flag automatically.
+Approved.
 
-Sounds ok to me. Make sure to document it in the man page.
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
-Date: Sun, 25 Aug 2024 16:24:23 +0000
-Message-ID: <337285.c2308913879@nixpkgs.nixlore.dev>
-In-Reply-To: <337285@nixpkgs.nixlore.dev>
-References: <337285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegisub: change --replace to --replace-fail
+Date: Sun, 25 Aug 2024 16:25:36 +0000
+Message-ID: <337255.c2308914273@nixpkgs.nixlore.dev>
+In-Reply-To: <337255@nixpkgs.nixlore.dev>
+References: <337255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2308913879
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337255#issuecomment-2308914273
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Is this used internally for the build or for end users? If the former, the packages should be added to the build environment and `patchShebangs` used. If the latter, `buildPythonApplication` or `makeWrapper` are more appropriate.~~
-
-Never mind, I guess this is a program that itself produces a script as output? Maybe this is the best way then? It’s weird though. It should at least be a proper `.patch` file.
+I think it would be better to make a single treewide PR instead of one PR per package. Since those similar prs are flooding the pr list page.

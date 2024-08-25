@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 24.8.5 -> 24.8.6
-Date: Sun, 25 Aug 2024 12:38:22 +0000
-Message-ID: <336920.c2308817357@nixpkgs.nixlore.dev>
-In-Reply-To: <336920@nixpkgs.nixlore.dev>
-References: <336920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks-packages-updater: move to by-name
+Date: Sun, 25 Aug 2024 12:40:50 +0000
+Message-ID: <337033.c2308818302@nixpkgs.nixlore.dev>
+In-Reply-To: <337033@nixpkgs.nixlore.dev>
+References: <337033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336920#issuecomment-2308817357
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337033#issuecomment-2308818302
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since you are releasing very often (unlike some other projects...) I think waiting for the next is easier.
+Is it allowed to combine usage of `pkgs/by-name` with an entry in `all-packages.nix` ?

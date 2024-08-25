@@ -1,15 +1,19 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_29-bin: mark as insecure because it's EOL, electron-source.electron_29: remove as it's EOL
-Date: Sun, 25 Aug 2024 19:08:43 +0000
-Message-ID: <335850.c2308960850@nixpkgs.nixlore.dev>
-In-Reply-To: <335850@nixpkgs.nixlore.dev>
-References: <335850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stirling-pdf: 0.26.1 -> 0.28.3, add updateScript
+Date: Sun, 25 Aug 2024 19:18:50 +0000
+Message-ID: <335873.r2259359381@nixpkgs.nixlore.dev>
+In-Reply-To: <335873@nixpkgs.nixlore.dev>
+References: <335873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335850#issuecomment-2308960850
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335873#pullrequestreview-2259359381
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange my pr for antares (#335924) is ready for review !
+Approved.
+
+Validated build and run on x86_64, update script, and version change. LGTM, thank you.
+
+Reviewed-by: gileri <gileri@users.noreply.github.com>

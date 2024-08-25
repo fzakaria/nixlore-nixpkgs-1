@@ -1,84 +1,46 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "Vri" <vrifox@vrifox.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] vscode-extensions: set pname
-Date: Sun, 25 Aug 2024 21:13:21 +0000
-Message-ID: <337340.patch.7b47ad2dfd84@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] netbird-dashboard: 2.5.0 -> 2.7.0
+Date: Sun, 25 Aug 2024 21:13:22 +0000
+Message-ID: <337340.patch.640a6391c7cf@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/7b47ad2dfd84863fb3a8d4f83e8b93ddd892fa16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/640a6391c7cf5117d4cad5b1f0dcd8321c36541a
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md     |  1 +
- .../extensions/rust-lang.rust-analyzer/default.nix    |  3 +--
- .../editors/vscode/extensions/vscode-utils.nix        | 11 +++++++----
- 3 files changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/ne/netbird-dashboard/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 29af283010c9..2e40fb998124 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -24,6 +24,7 @@
-   See the release notes of
-   [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
-   for more information.
-+- `vscode-utils.buildVscodeExtension` now requires pname as an argument
+diff --git a/pkgs/by-name/ne/netbird-dashboard/package.nix b/pkgs/by-name/ne/netbird-dashboard/package.nix
+index 1c54ea57330e..515fae1dda9f 100644
+--- a/pkgs/by-name/ne/netbird-dashboard/package.nix
++++ b/pkgs/by-name/ne/netbird-dashboard/package.nix
+@@ -6,13 +6,13 @@
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ buildNpmPackage rec {
+   pname = "netbird-dashboard";
+-  version = "2.5.0";
++  version = "2.7.0";
  
-diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-index e937da9c44b3..bcb076135ae1 100644
---- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-@@ -72,8 +72,7 @@ let
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "dashboard";
+     rev = "v${version}";
+-    hash = "sha256-PissALQ/3gARnm2hiURABFqF2OKkFITMKf2Rww56hEM=";
++    hash = "sha256-wvmwxWvRaSdDHe3cc22U1vLQGGONpjz2zR4vmvpThdo=";
    };
- in
- vscode-utils.buildVscodeExtension {
--  inherit version vsix;
--  name = "${pname}-${version}";
-+  inherit version vsix pname;
-   src = "${vsix}/${pname}.zip";
-   vscodeExtUniqueId = "${publisher}.${pname}";
-   vscodeExtPublisher = publisher;
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-index d457b156aa97..bd0390eaa84b 100644
---- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-+++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-@@ -11,7 +11,7 @@
- let
-   buildVscodeExtension =
-     a@{
--      name,
-+      pname,
-       src,
-       # Same as "Unique Identifier" on the extension's web page.
-       # For the moment, only serve as unique extension dir.
-@@ -33,10 +33,13 @@ let
-       ...
-     }:
-     stdenv.mkDerivation (
--      (removeAttrs a [ "vscodeExtUniqueId" ])
-+      (removeAttrs a [
-+        "vscodeExtUniqueId"
-+        "pname"
-+      ])
-       // {
  
--        name = "vscode-extension-${name}";
-+        pname = "vscode-extension-${pname}";
- 
-         passthru = passthru // {
-           inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
-@@ -88,7 +91,7 @@ let
-         "vsix"
-       ])
-       // {
--        name = "${mktplcRef.publisher}-${mktplcRef.name}-${mktplcRef.version}";
-+        pname = "${mktplcRef.publisher}-${mktplcRef.name}";
-         version = mktplcRef.version;
-         src = if (vsix != null) then vsix else fetchVsixFromVscodeMarketplace mktplcRef;
-         vscodeExtPublisher = mktplcRef.publisher;
+   npmDepsHash = "sha256-A8wzM8gYxYHIhPwxZeIWkNwHJ3skSD7MyNA5qWmX0q8=";
+@@ -30,6 +30,6 @@ buildNpmPackage rec {
+     description = "NetBird Management Service Web UI Panel";
+     homepage = "https://github.com/netbirdio/dashboard";
+     license = licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ vrifox ];
+   };
+ }

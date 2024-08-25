@@ -1,26 +1,21 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Sun, 25 Aug 2024 17:36:56 +0000
-Message-ID: <337253.c2308935527@nixpkgs.nixlore.dev>
-In-Reply-To: <337253@nixpkgs.nixlore.dev>
-References: <337253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {libav{,_{0_8,11,12}},keyfinder}: drop
+Date: Sun, 25 Aug 2024 17:37:54 +0000
+Message-ID: <337302.c2308935847@nixpkgs.nixlore.dev>
+In-Reply-To: <337302@nixpkgs.nixlore.dev>
+References: <337302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253#issuecomment-2308935527
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337302#issuecomment-2308935847
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we need to keep EOL versions of Xen in nixpkgs?
-Ok, got it, misunderstood the original intent.
+**Me:** Finally, we’re almost down to packaging only 3 versions of FFmpeg, and hopefully it’ll be 2 before too long!
 
-Perhaps, this will show the intention better?
-```nix
-maintainers = let
-  qemuMaintainers = with maintainers; [ eelco qyliss ];
-  xenMaintainers = xen.meta.maintainers;
-  unmaintained = enableXen && xenMaintainers == [];
-  maintainers = qemuMaintainers ++ optionals enableXen xenMaintainers;
-in optionals !unmaintained maintainers;
-```
+**Nixpkgs:** 🙂
+
+**Me:** What?
+
+**Nixpkgs:** 🙂

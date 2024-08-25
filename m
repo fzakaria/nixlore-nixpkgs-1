@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sun, 25 Aug 2024 14:34:23 +0000
-Message-ID: <324911.rc1730371412@nixpkgs.nixlore.dev>
-In-Reply-To: <324911.patch.9e5f77a3e27f@nixpkgs.nixlore.dev>
-References: <324911@nixpkgs.nixlore.dev> <324911.patch.9e5f77a3e27f@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 14:37:06 +0000
+Message-ID: <324911.rc1730372322@nixpkgs.nixlore.dev>
+In-Reply-To: <324911.rc1730371412@nixpkgs.nixlore.dev>
+References: <324911@nixpkgs.nixlore.dev> <324911.rc1730371412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1730371412
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1730372322
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-I’m iffy about writing to user dconf configuration in a module like this. I don’t think anything else does this and it should probably at least be a separate opt‐in thing.
+I'll just stash the libvirt/virt-manager stuff and work on something more appropriate later. Interested users can set this up themselves anyway.
+
+Currently testing another PR; as soon as it's done I'll switch back to this branch and update it.

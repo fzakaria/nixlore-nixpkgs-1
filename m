@@ -1,73 +1,55 @@
-From: "Johannes Arnold" <johannesarnold@protonmail.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qidi-slicer-bin: init at 1.2.0
-Date: Sun, 25 Aug 2024 11:03:33 +0000
-Message-ID: <337224.patch.80903fe41a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <337224@nixpkgs.nixlore.dev>
-References: <337224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] nuclei: add patch for CVE-2024-40641
+Date: Sun, 25 Aug 2024 11:06:57 +0000
+Message-ID: <337225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337224/commits/80903fe41a5a724d953403ca0c389a8443a68e1d
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337225
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qi/qidi-slicer-bin/package.nix | 48 +++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/qi/qidi-slicer-bin/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/qi/qidi-slicer-bin/package.nix b/pkgs/by-name/qi/qidi-slicer-bin/package.nix
-new file mode 100644
-index 000000000000..bdb59cdbf9ca
---- /dev/null
-+++ b/pkgs/by-name/qi/qidi-slicer-bin/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  appimageTools,
-+  fetchurl,
-+  webkitgtk_4_1,
-+  libsoup_3,
-+  lib,
-+  hicolor-icon-theme,
-+}:
-+let
-+  pname = "qidi-slicer";
-+  version = "1.2.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/QIDITECH/QIDISlicer/releases/download/V${version}/QIDISlicer_${version}_Linux_x64_newer.AppImage";
-+    hash = "sha256-WMurkt9VJTlFnx66ByQq+WVtx37q5P4mA4cxF/UzC50=";
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit version pname src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+  extraPkgs = pkgs: [
-+    webkitgtk_4_1
-+    libsoup_3
-+  ];
-+
-+  extraInstallCommands = ''
-+    ln -s "$out/bin/qidi-slicer" "$out/bin/qidi-gcodeviewer"
-+    install -m 444 -D ${appimageContents}/QIDISlicer.desktop $out/share/applications/QIDISlicer.desktop
-+    install -m 444 -D ${appimageContents}/usr/bin/resources/icons/QIDISlicer.svg $out/share/icons/hicolor/scalable/apps/QIDISlicer.svg
-+  '';
-+
-+  meta = {
-+    description = "Slicer for QIDI 3D Printers, based on PrusaSlicer";
-+    longDescription = ''
-+      QIDISlicer is a 3D printer slicing software that works with all QIDI Technology printers and filaments.
-+      It is easy to use and has all the functions you need to learn 3D printing.
-+    '';
-+    homepage = "https://github.com/QIDITECH/QIDISlicer";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [ j0hax ];
-+    mainProgram = "qidi-slicer";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+https://nvd.nist.gov/vuln/detail/CVE-2024-40641
+
+Not bumping because the release containing the fix explicitly notes breaking changes: https://github.com/projectdiscovery/nuclei/releases/tag/v3.3.0
+
+Temporarily enabled the added test which appears to pass for me. (comment `Test files are not part of the release tarball` does not appear to be accurate) (also I've just been made aware of #284568 which could make the testing situation a lot better for go packages)
+
+Already bumped to 3.3.1 in unstable.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337225
+base-commit: 2527da1ef492c495d5391f3bcf9c1dd9f4514e32

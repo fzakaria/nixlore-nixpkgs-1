@@ -1,17 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add pam_rssh support
-Date: Sun, 25 Aug 2024 19:50:15 +0000
-Message-ID: <336609.c2308971572@nixpkgs.nixlore.dev>
-In-Reply-To: <336609@nixpkgs.nixlore.dev>
-References: <336609@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernels after 6_9 have a performance regression in AMD gpu in some apps
+Date: Sun, 25 Aug 2024 20:08:39 +0000
+Message-ID: <336713.c2308977232@nixpkgs.nixlore.dev>
+In-Reply-To: <336713@nixpkgs.nixlore.dev>
+References: <336713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336609#issuecomment-2308971572
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336713#issuecomment-2308977232
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `pam_rssh` unfortunately cannot be used as a drop‐in replacement for `pam_ssh_agent_auth` as it does not support pattern expansion in path names.
-
-FYI, `pam_rssh` [supports PAM item expansion](https://github.com/z4yx/pam_rssh/commit/347fa76a3394d04fc501b271f465c75373e52dc1) in `v1.2.0-rc1`. But I think it's a good idea to use a new set of options rather than using `rssh` as a drop-in.
+Stable Mesa will not be bumped to another major version. If they release a fix version, that update will happen through that.

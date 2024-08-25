@@ -1,22 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
-Date: Sun, 25 Aug 2024 17:16:40 +0000
-Message-ID: <337289.rc1730398208@nixpkgs.nixlore.dev>
-In-Reply-To: <337289.rc1730397474@nixpkgs.nixlore.dev>
-References: <337289@nixpkgs.nixlore.dev> <337289.rc1730397474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python311Packages.wagtail: 6.0.5 -> 6.0.6
+Date: Sun, 25 Aug 2024 17:17:38 +0000
+Message-ID: <337082.c2308930056@nixpkgs.nixlore.dev>
+In-Reply-To: <337082@nixpkgs.nixlore.dev>
+References: <337082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#discussion_r1730398208
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337082#issuecomment-2308930056
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -18,6 +18,7 @@ let
->    busIDType = lib.types.strMatching "([[:print:]]+[\:\@][0-9]{1,3}\:[0-9]{1,2}\:[0-9])?";
->    ibtSupport = cfg.open || (nvidia_x11.ibtSupport or false);
->    settingsFormat = pkgs.formats.keyValue { };
-> +  isOpen = cfg.open == true;
-
-I don't know, is there a way to validate that?
+Well caught, indeed I had forgotten about the `passthru.tests`, but it looks like they fail for me already anyway on this branch.

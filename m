@@ -1,21 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cellular-automation-nvim: init at 2024-08-24
-Date: Sun, 25 Aug 2024 07:43:29 +0000
-Message-ID: <337093.r2259183400@nixpkgs.nixlore.dev>
-In-Reply-To: <337093@nixpkgs.nixlore.dev>
-References: <337093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_10.nvidia_x11_legacy390: compatible with kernel <= 6.10
+Date: Sun, 25 Aug 2024 07:45:00 +0000
+Message-ID: <337062.c2308718019@nixpkgs.nixlore.dev>
+In-Reply-To: <337062@nixpkgs.nixlore.dev>
+References: <337062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337093#pullrequestreview-2259183400
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337062#issuecomment-2308718019
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Tested on my NixOS config
-
-Though commit message should be `vimPlugins.cellular-automation-nvim: init at 2024-06-30`, but it is not a big problem.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+@Kiskae Do you have a clue on how to fix this?

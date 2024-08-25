@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiohue: 4.7.2 -> 4.7.3
-Date: Sun, 25 Aug 2024 14:26:54 +0000
-Message-ID: <336483.merged.1724596014@nixpkgs.nixlore.dev>
-In-Reply-To: <336483@nixpkgs.nixlore.dev>
-References: <336483@nixpkgs.nixlore.dev>
+Subject: Re: godot_4: fails to run in non-NixOS system likely due to missing OpenGL runtime dependency
+Date: Sun, 25 Aug 2024 16:27:05 +0000
+Message-ID: <336400.closed.1724603225@nixpkgs.nixlore.dev>
+In-Reply-To: <336400@nixpkgs.nixlore.dev>
+References: <336400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336483
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336400
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as f18aa82ac6db6f70822b7133b654c284ec26bd86.
+Closed as not planned.

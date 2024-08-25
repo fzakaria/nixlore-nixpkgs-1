@@ -1,49 +1,73 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.llama-index-core: use nltk-data from nix package
-Date: Sun, 25 Aug 2024 22:13:31 +0000
-Message-ID: <337347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.llama-index-core: use nltk-data from nix package
+Date: Sun, 25 Aug 2024 22:13:32 +0000
+Message-ID: <337347.patch.addbb0edd29c@nixpkgs.nixlore.dev>
+In-Reply-To: <337347@nixpkgs.nixlore.dev>
+References: <337347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337347/commits/addbb0edd29c948ffebfc7f1636b975c0e39b6e7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This also doesn't fetch the tip of branch which is not reproducible
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../llama-index-core/default.nix              | 20 ++++---------------
+ 1 file changed, 4 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337347
-base-commit: b4af9fb30f00ceb6c8e8449605ac3acaa20964bf
+diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
+index f6dab9b1f0fb..85ad5d57d8f6 100644
+--- a/pkgs/development/python-modules/llama-index-core/default.nix
++++ b/pkgs/development/python-modules/llama-index-core/default.nix
+@@ -6,13 +6,13 @@
+   deprecated,
+   dirtyjson,
+   fetchFromGitHub,
+-  fetchzip,
+   fsspec,
+   jsonpath-ng,
+   llamaindex-py-client,
+   nest-asyncio,
+   networkx,
+   nltk,
++  nltk-data,
+   numpy,
+   openai,
+   pandas,
+@@ -33,18 +33,6 @@
+   typing-inspect,
+ }:
+ 
+-let
+-  stopwords = fetchzip {
+-    url = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/stopwords.zip";
+-    hash = "sha256-tX1CMxSvFjr0nnLxbbycaX/IBnzHFxljMZceX5zElPY=";
+-  };
+-
+-  punkt = fetchzip {
+-    url = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/tokenizers/punkt.zip";
+-    hash = "sha256-SKZu26K17qMUg7iCFZey0GTECUZ+sTTrF/pqeEgJCos=";
+-  };
+-in
+-
+ buildPythonPackage rec {
+   pname = "llama-index-core";
+   version = "0.10.60";
+@@ -67,12 +55,12 @@ buildPythonPackage rec {
+   # Setting `NLTK_DATA` to a writable path can also solve this problem, but it needs to be done in
+   # every package that depends on `llama-index-core` for `pythonImportsCheck` not to fail, so this
+   # solution seems more elegant.
+-  patchPhase = ''
++  postPatch = ''
+     mkdir -p llama_index/core/_static/nltk_cache/corpora/stopwords/
+-    cp -r ${stopwords}/* llama_index/core/_static/nltk_cache/corpora/stopwords/
++    cp -r ${nltk-data.stopwords}/corpora/stopwords/* llama_index/core/_static/nltk_cache/corpora/stopwords/
+ 
+     mkdir -p llama_index/core/_static/nltk_cache/tokenizers/punkt/
+-    cp -r ${punkt}/* llama_index/core/_static/nltk_cache/tokenizers/punkt/
++    cp -r ${nltk-data.punkt}/tokenizers/punkt/* llama_index/core/_static/nltk_cache/tokenizers/punkt/
+   '';
+ 
+   build-system = [ poetry-core ];

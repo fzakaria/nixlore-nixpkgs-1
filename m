@@ -1,15 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
-Date: Sun, 25 Aug 2024 20:05:45 +0000
-Message-ID: <337285.c2308976212@nixpkgs.nixlore.dev>
-In-Reply-To: <337285@nixpkgs.nixlore.dev>
-References: <337285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bitmagnet: init
+Date: Sun, 25 Aug 2024 20:07:57 +0000
+Message-ID: <337310.rc1730422826@nixpkgs.nixlore.dev>
+In-Reply-To: <337310.patch.1afb6314f634@nixpkgs.nixlore.dev>
+References: <337310@nixpkgs.nixlore.dev> <337310.patch.1afb6314f634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2308976212
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337310#discussion_r1730422826
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, in case anyone wants to take a look: https://gist.github.com/emilazy/47124ac58ddb0cde464e6435e12cd961
+> diff --git a/nixos/modules/services/torrent/bitmagnet.nix b/nixos/modules/services/torrent/bitmagnet.nix
+> @@ -0,0 +1,185 @@
+> [...]
+> +    };
+> +    systemd.services.bitmagnet = {
+> +      enable = true;
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [
+> +        "network.target"
+> +      ] ++ optional cfg.useLocalPostgresDB "postgresql.service";
+> +      requires = lib.optional cfg.useLocalPostgresDB "postgresql.service";
+
+```suggestion
+      requires = optional cfg.useLocalPostgresDB "postgresql.service";
+```
+
+since `optional` is already in scope

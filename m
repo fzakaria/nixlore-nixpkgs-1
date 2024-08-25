@@ -1,40 +1,15 @@
-From: "goatastronaut0212" <goatastronaut0212@outlook.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] unciv: 4.14.5-patch1 -> 4.14.9
-Date: Sun, 25 Aug 2024 21:13:44 +0000
-Message-ID: <337340.patch.d25befdbcf8f@nixpkgs.nixlore.dev>
-In-Reply-To: <337340@nixpkgs.nixlore.dev>
-References: <337340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: unpin FFmpeg 6
+Date: Sun, 25 Aug 2024 21:13:45 +0000
+Message-ID: <337316.merged.1724620425@nixpkgs.nixlore.dev>
+In-Reply-To: <337316@nixpkgs.nixlore.dev>
+References: <337316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/d25befdbcf8f8e27c6318b7c966c7105583eea8d
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337316
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unciv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/un/unciv/package.nix b/pkgs/by-name/un/unciv/package.nix
-index 31e697a098d4..4357cb4bd97d 100644
---- a/pkgs/by-name/un/unciv/package.nix
-+++ b/pkgs/by-name/un/unciv/package.nix
-@@ -10,7 +10,7 @@
- , libXxf86vm
- }:
- let
--  version = "4.14.5-patch1";
-+  version = "4.14.9";
- 
-   desktopItem = makeDesktopItem {
-     name = "unciv";
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    hash = "sha256-NJFv6gdNms+qcouqR/NILnT+l6z0+vOU4bGT6FqaIUw=";
-+    hash = "sha256-CmdQ4gEOu9U2e9Wk94uRCRq3OAEuncCAkV+ut4Chy9Q=";
-   };
- 
-   dontUnpack = true;
+Merged into master as 984109c4411fd388ddca758c18cebc2f3b33419f.

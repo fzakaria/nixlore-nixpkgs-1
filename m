@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.130.2 -> 0.130.3
+Subject: Re: [PATCH 0/2] nixos/kerberos_server: add the "get-keys" ACL permission
 Date: Sun, 25 Aug 2024 19:41:31 +0000
-Message-ID: <337259.merged.1724614891@nixpkgs.nixlore.dev>
-In-Reply-To: <337259@nixpkgs.nixlore.dev>
-References: <337259@nixpkgs.nixlore.dev>
+Message-ID: <337306.c2308969225@nixpkgs.nixlore.dev>
+In-Reply-To: <337306@nixpkgs.nixlore.dev>
+References: <337306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337259
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337306#issuecomment-2308969225
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec9428cc25429be4f877e6479dfa1c33233db175.
+From my recent tests it seems to be perfectly equivalent, but I was inclined to think otherwise (looked weird).
+
+At this point, it's just a cosmetic choice. It can go away, if needed.

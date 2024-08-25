@@ -1,57 +1,137 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python312Packages.radicale-infcloud: modernize
-Date: Sun, 25 Aug 2024 21:14:07 +0000
-Message-ID: <337340.patch.077802d97425@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libretro-core-info: move to pkgs/by-name, format with nixfmt-rfc-style
+Date: Sun, 25 Aug 2024 21:14:08 +0000
+Message-ID: <337340.patch.e34cd11e1dce@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/077802d97425a0608a352bdf4a9e5de6ea2bf046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/e34cd11e1dce71f9f5696e261ffdd6aafb44d804
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/radicale-infcloud/default.nix         | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../emulators/retroarch/cores.nix             |  1 -
+ .../retroarch/libretro-core-info.nix          | 38 ------------------
+ .../by-name/li/libretro-core-info/package.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 39 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/retroarch/libretro-core-info.nix
+ create mode 100644 pkgs/by-name/li/libretro-core-info/package.nix
 
-diff --git a/pkgs/development/python-modules/radicale-infcloud/default.nix b/pkgs/development/python-modules/radicale-infcloud/default.nix
-index 778090071856..073d5125859e 100644
---- a/pkgs/development/python-modules/radicale-infcloud/default.nix
-+++ b/pkgs/development/python-modules/radicale-infcloud/default.nix
-@@ -3,12 +3,13 @@
-   fetchFromGitHub,
-   buildPythonPackage,
-   radicale,
-+  setuptools,
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index 61097042e33f..6db990141d88 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   newScope,
+-  fetchFromGitHub,
  }:
  
- buildPythonPackage {
-   pname = "radicale-infcloud";
-   version = "unstable-2022-04-18";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Unrud";
-@@ -17,7 +18,9 @@ buildPythonPackage {
-     hash = "sha256-xzBWIx2OOkCtBjlff1Z0VqgMhxWtgiOKutXUadT3tIo=";
-   };
- 
--  propagatedBuildInputs = [ radicale ];
-+  build-system = [ setuptools ];
+ lib.makeScope newScope (self: {
+diff --git a/pkgs/applications/emulators/retroarch/libretro-core-info.nix b/pkgs/applications/emulators/retroarch/libretro-core-info.nix
+deleted file mode 100644
+index 3e11deb4b40f..000000000000
+--- a/pkgs/applications/emulators/retroarch/libretro-core-info.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, gitUpdater
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "libretro-core-info";
+-  version = "1.19.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "libretro";
+-    repo = "libretro-core-info";
+-    rev = "v${version}";
+-    hash = "sha256-dMMX9i2xPKay6BKC52fYxElcGSllHkSZyOXX/t3l6Io=";
+-  };
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    # By default install in $(PREFIX)/share/libretro/info
+-    # that is not in RetroArch's core info path
+-    "INSTALLDIR=$(PREFIX)/share/retroarch/cores"
+-  ];
+-
+-  dontBuild = true;
+-
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
+-
+-  meta = with lib; {
+-    description = "Libretro's core info files";
+-    homepage = "https://libretro.com";
+-    license = licenses.mit;
+-    maintainers = with maintainers; teams.libretro.members ++ [ ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/by-name/li/libretro-core-info/package.nix b/pkgs/by-name/li/libretro-core-info/package.nix
+new file mode 100644
+index 000000000000..cf9e84832c73
+--- /dev/null
++++ b/pkgs/by-name/li/libretro-core-info/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gitUpdater,
++}:
 +
-+  dependencies = [ radicale ];
++stdenvNoCC.mkDerivation rec {
++  pname = "libretro-core-info";
++  version = "1.19.0";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "libretro-core-info";
++    rev = "v${version}";
++    hash = "sha256-dMMX9i2xPKay6BKC52fYxElcGSllHkSZyOXX/t3l6Io=";
++  };
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    # By default install in $(PREFIX)/share/libretro/info
++    # that is not in RetroArch's core info path
++    "INSTALLDIR=$(PREFIX)/share/retroarch/cores"
++  ];
++
++  dontBuild = true;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = with lib; {
++    description = "Libretro's core info files";
++    homepage = "https://libretro.com";
++    license = licenses.mit;
++    maintainers = with maintainers; teams.libretro.members ++ [ ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7543000e7961..e776a47db688 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1482,8 +1482,6 @@ with pkgs;
  
-   # has no tests
-   doCheck = false;
-@@ -29,7 +32,7 @@ buildPythonPackage {
-     description = "Integrate InfCloud into Radicale's web interface";
-     license = with licenses; [
-       agpl3Plus
--      gpl3
-+      gpl3Plus
-     ];
-     maintainers = with maintainers; [ erictapen ];
-   };
+   libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
+ 
+-  libretro-core-info = callPackage ../applications/emulators/retroarch/libretro-core-info.nix { };
+-
+   kodi-retroarch-advanced-launchers =
+     callPackage ../applications/emulators/retroarch/kodi-advanced-launchers.nix { };
+ 

@@ -1,17 +1,21 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thanos: 0.35.1 -> 0.36.1
-Date: Sun, 25 Aug 2024 09:50:50 +0000
-Message-ID: <335887.r2259204252@nixpkgs.nixlore.dev>
-In-Reply-To: <335887@nixpkgs.nixlore.dev>
-References: <335887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libwebp: build with cmake
+Date: Sun, 25 Aug 2024 10:57:28 +0000
+Message-ID: <335702.c2308780290@nixpkgs.nixlore.dev>
+In-Reply-To: <335702@nixpkgs.nixlore.dev>
+References: <335702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335887#pullrequestreview-2259204252
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335702#issuecomment-2308780290
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seems to work!
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+```command
+$ nix build github:smancill/nixpkgs/libwebp-build-with-cmake#ladybird.tests.nixosTest
+```
+
+![screen](https://github.com/user-attachments/assets/61a0e16d-6384-4eaa-b762-59a61cb78401)

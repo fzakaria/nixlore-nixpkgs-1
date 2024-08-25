@@ -1,28 +1,47 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sparsezoo: init at 1.8.1
-Date: Sun, 25 Aug 2024 12:18:58 +0000
-Message-ID: <337214.rc1730324783@nixpkgs.nixlore.dev>
-In-Reply-To: <337214.patch.6cb290f6697a@nixpkgs.nixlore.dev>
-References: <337214@nixpkgs.nixlore.dev> <337214.patch.6cb290f6697a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_10.nvidia_x11_legacy390: compatible with kernel <= 6.10
+Date: Sun, 25 Aug 2024 12:22:55 +0000
+Message-ID: <337062.c2308810791@nixpkgs.nixlore.dev>
+In-Reply-To: <337062@nixpkgs.nixlore.dev>
+References: <337062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337214#discussion_r1730324783
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337062#issuecomment-2308810791
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-machineid/default.nix b/pkgs/development/python-modules/py-machineid/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pythonImportsCheck = [ "machineid" ];
-> +
-> +  # Tests are not present in Pypi archive
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Get the unique machine ID of any host (without admin privileges";
-> +    homepage = "https://pypi.org/project/py-machineid/";
+> @Kiskae Do you have a clue on how to fix this?
 
-How about citing the GitHub repository?
-https://github.com/keygen-sh/py-machineid
+If you look in that repository you need to apply the patches in order. You only applied the patch for linux 6.10, so all the breakages between 6.1 and 6.10 are still broken.
+
+Looking at `PKGBUILD` this is the order:
+
+>     # Restore phys_to_dma support (still needed for 390.138)
+>     # From loqs via https://bugs.archlinux.org/task/58074
+>     patch -Np1 -i ../kernel-4.16+-memory-encryption.patch
+> 
+>     # From Joan Bruguera via Ike Devolder
+>     patch -Np1 -i ../kernel-6.2.patch
+> 
+>     # From Ike Devolder
+>     patch -Np1 -i ../kernel-6.3.patch
+> 
+>     # From Joan Bruguera via duht
+>     patch -Np1 -i ../kernel-6.4.patch
+> 
+>     # From Joan Bruguera via Witscher
+>     patch -Np1 -i ../kernel-6.5.patch
+> 
+>     # From canolucas
+>     patch -Np1 -i ../kernel-6.6.patch
+> 
+>     # From Joan Bruguera
+>     patch -Np1 -i ../kernel-6.8.patch
+> 
+>     # From loqs
+>     patch -Np1 -i ../gcc-14.patch
+> 
+>     # From Ike Devolder, edited by drankinatty
+>     patch -Np1 -i ../kernel-6.10.patch

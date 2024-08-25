@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernels after 6_9 have a performance regression in AMD gpu in some apps
-Date: Sun, 25 Aug 2024 10:43:10 +0000
-Message-ID: <336713.c2308774865@nixpkgs.nixlore.dev>
-In-Reply-To: <336713@nixpkgs.nixlore.dev>
-References: <336713@nixpkgs.nixlore.dev>
+Subject: Re: 'IPsec Settings...' button greyed out in Plasma L2TP networkmanager GUI
+Date: Sun, 25 Aug 2024 11:04:29 +0000
+Message-ID: <336660.c2308782953@nixpkgs.nixlore.dev>
+In-Reply-To: <336660@nixpkgs.nixlore.dev>
+References: <336660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336713#issuecomment-2308774865
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336660#issuecomment-2308782953
+X-GitHub-Login: AchmadFathoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out that some of the issues I was facing were solved by the latest version of mesa (so I'm currently on unstable) will those reach stable too?
+Yes it's actually works, thank you @dkosovic. I made  https://github.com/NixOS/nixpkgs/commit/9e4846033d127b5c6df66d8488db3fb618710b7b and will open a PR here when I got time.

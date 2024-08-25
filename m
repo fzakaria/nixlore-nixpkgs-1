@@ -1,27 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scalene: 1.5.43.2 -> 1.5.44.1
-Date: Sun, 25 Aug 2024 01:47:18 +0000
-Message-ID: <337099.rc1730193732@nixpkgs.nixlore.dev>
-In-Reply-To: <337099.rc1730172834@nixpkgs.nixlore.dev>
-References: <337099@nixpkgs.nixlore.dev> <337099.rc1730172834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.rime: fix build on darwin
+Date: Sun, 25 Aug 2024 01:49:32 +0000
+Message-ID: <337130.r2259068872@nixpkgs.nixlore.dev>
+In-Reply-To: <337130@nixpkgs.nixlore.dev>
+References: <337130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337099#discussion_r1730193732
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337130#pullrequestreview-2259068872
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
-> @@ -2,33 +2,65 @@
-> [...]
->  
-> +  printf-src = fetchFromGitHub {
-> +    owner = "mpaland";
-> +    repo = "printf";
-> +    name = "printf";
-> +    rev = "v4.0.0";
-> +    sha256 = "sha256-tgLJNJw/dJGQMwCmfkWNBvHB76xZVyyfVVplq7aSJnI=";
-> +  };
+Approved.
 
-Doh, of course! Thank you.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

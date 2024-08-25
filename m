@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice: still 7.6 -> 24.2, fresh 24.2 -> 24.8, more cleanups, more system deps
-Date: Sun, 25 Aug 2024 18:53:31 +0000
-Message-ID: <336839.c2308956960@nixpkgs.nixlore.dev>
-In-Reply-To: <336839@nixpkgs.nixlore.dev>
-References: <336839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffsitter: add updateScript and versionCheckHook
+Date: Sun, 25 Aug 2024 19:08:32 +0000
+Message-ID: <336957.rc1730414246@nixpkgs.nixlore.dev>
+In-Reply-To: <336957.patch.048c4cc3e0a6@nixpkgs.nixlore.dev>
+References: <336957@nixpkgs.nixlore.dev> <336957.patch.048c4cc3e0a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336839#issuecomment-2308956960
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336957#discussion_r1730414246
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/tools/text/diffsitter/default.nix b/pkgs/tools/text/diffsitter/default.nix
+> @@ -71,6 +74,15 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+> +  passthru = {
+> +    updateScript = gitUpdater { rev-prefix = "v"; };
+> +    tests = {
+> +      diffsitter-version = testers.testVersion {
+> +        package = diffsitter;
+> +      };
+> +    };
+
+Can we use [versionCheckHook](https://github.com/NixOS/nixpkgs/pull/320266) instead?

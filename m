@@ -1,54 +1,38 @@
-From: "frectonz" <fraol0912@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] sql-studio: 0.1.27 -> 0.1.32
-Date: Sun, 25 Aug 2024 21:14:00 +0000
-Message-ID: <337340.patch.3a2ff8ac13d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] qlog: 0.39.0 -> 0.40.0
+Date: Sun, 25 Aug 2024 21:14:01 +0000
+Message-ID: <337340.patch.b32389d78cdb@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/3a2ff8ac13d610b9f6a6bcabac85cf7356cc8d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/b32389d78cdb74b4cc7442999aefba56def5aedd
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/sql-studio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/radio/qlog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
-index 9dbbd199041a..9e128b43e1c0 100644
---- a/pkgs/by-name/sq/sql-studio/package.nix
-+++ b/pkgs/by-name/sq/sql-studio/package.nix
-@@ -7,19 +7,19 @@
- }:
- let
-   pname = "sql-studio";
--  version = "0.1.27";
-+  version = "0.1.32";
+diff --git a/pkgs/applications/radio/qlog/default.nix b/pkgs/applications/radio/qlog/default.nix
+index f6a224378f21..9732d836b7e5 100644
+--- a/pkgs/applications/radio/qlog/default.nix
++++ b/pkgs/applications/radio/qlog/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qlog";
+-  version = "0.39.0";
++  version = "0.40.0";
  
    src = fetchFromGitHub {
-     owner = "frectonz";
-     repo = "sql-studio";
-     rev = version;
--    hash = "sha256-iSvxdqarHX0AvkMSzL2JFOm32OyMwVKt+Gn7odgwalU=";
-+    hash = "sha256-PDNTOzzoJ3a/OljnZux9ttts/ntwep2rC01IxIfMU1k=";
+     owner = "foldynl";
+     repo = "QLog";
+     rev = "v${version}";
+-    hash = "sha256-W+Ftc97/lI49rUItVhCb9W9mxcCElED/oZxefgIDqyM=";
++    hash = "sha256-mG2OUw1sB2bd4XiEXP5CblfpeZZNVqQ7310wepCZqbI=";
+     fetchSubmodules = true;
    };
  
-   ui = buildNpmPackage {
-     inherit version src;
-     pname = "${pname}-ui";
--    npmDepsHash = "sha256-kGukH0PKF7MtIO5UH+55fddj6Tv2dNLmOC6oytEhP3c=";
-+    npmDepsHash = "sha256-NCq8RuaC+dO6Zbgl1ucJxhJrVZ69Va3b2/gYn4fThAw=";
-     sourceRoot = "${src.name}/ui";
-     installPhase = ''
-       cp -pr --reflink=auto -- dist "$out/"
-@@ -29,7 +29,7 @@ in
- rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
--  cargoHash = "sha256-BlYFbJEDap/k3oi9tFl4JpTyYh8ce7F3NIlOtOid59s=";
-+  cargoHash = "sha256-Hw7VbcU/Y8wl4KObHvQfUXRORlbsuLHTQDMzk3Qel20=";
- 
-   preBuild = ''
-     cp -pr --reflink=auto -- ${ui} ui/dist

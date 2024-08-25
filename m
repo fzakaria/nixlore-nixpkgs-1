@@ -1,15 +1,23 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.hypopg: 1.4.0 -> 1.4.1
-Date: Sun, 25 Aug 2024 22:29:24 +0000
-Message-ID: <336947.c2309019089@nixpkgs.nixlore.dev>
-In-Reply-To: <336947@nixpkgs.nixlore.dev>
-References: <336947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wfuzz: modernize
+Date: Sun, 25 Aug 2024 23:37:26 +0000
+Message-ID: <336861.c2309042373@nixpkgs.nixlore.dev>
+In-Reply-To: <336861@nixpkgs.nixlore.dev>
+References: <336861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336947#issuecomment-2309019089
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336861#issuecomment-2309042373
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 336861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- python311Packages.wfuzz
+- python311Packages.wfuzz.dist
+- wfuzz (python312Packages.wfuzz)
+- wfuzz.dist (python312Packages.wfuzz.dist)
+- wordlists

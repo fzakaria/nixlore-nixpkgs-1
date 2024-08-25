@@ -1,31 +1,38 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Sun, 25 Aug 2024 14:19:44 +0000
-Message-ID: <337253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qemu_xen: avoid building qemu_xen twice
+Date: Sun, 25 Aug 2024 14:19:45 +0000
+Message-ID: <337253.patch.7a199a07853a@nixpkgs.nixlore.dev>
+In-Reply-To: <337253@nixpkgs.nixlore.dev>
+References: <337253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253/commits/7a199a07853ab5e26e469cb6f5d0e140b1a41e15
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds the `xen` maintainers as co-maintainers of the `qemu_xen` package.
+We achieve this by simply aliasing qemu_xen to qemu_xen_LATESTVERSION.
 
-## Things done
-
-- Built on platform(s)
-  - This PR does not rebuild any packages.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337253
-base-commit: 48a3af7fc1f8447de658cb5bc056c9488427c1fa
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5886f745ff6d..5e92184c0d2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26946,11 +26946,11 @@ with pkgs;
+ 
+   # See `xenPackages` source for explanations.
+   # Building with `xen` instead of `xen-slim` is possible, but makes no sense.
+-  qemu_xen = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xen-slim; });
+   qemu_xen_4_19 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_19-slim; });
+   qemu_xen_4_18 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_18-slim; });
+   qemu_xen_4_17 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_17-slim; });
+   qemu_xen_4_16 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_16-slim; });
++  qemu_xen = qemu_xen_4_19;
+ 
+   qemu_test = lowPrio (qemu.override { hostCpuOnly = true; nixosTestRunner = true; });
+ 

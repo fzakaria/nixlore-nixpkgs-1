@@ -1,19 +1,17 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpptrace: init at 0.6.2
-Date: Sun, 25 Aug 2024 20:24:02 +0000
-Message-ID: <316008.c2308981879@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 20:24:05 +0000
+Message-ID: <316008.r2259367306@nixpkgs.nixlore.dev>
 In-Reply-To: <316008@nixpkgs.nixlore.dev>
 References: <316008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316008#issuecomment-2308981879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316008#pullrequestreview-2259367306
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316008` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- cpptrace
+Reviewed-by: smancill <smancill@users.noreply.github.com>

@@ -1,47 +1,49 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "Roland Coeurjoly" <rolandcoeurjoly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amazon-ssm-agent: substitute --replace with --replace-fail
-Date: Sun, 25 Aug 2024 15:27:58 +0000
-Message-ID: <337268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-ssm-agent: substitute --replace with --replace-fail
+Date: Sun, 25 Aug 2024 15:27:59 +0000
+Message-ID: <337268.patch.0fca1292718e@nixpkgs.nixlore.dev>
+In-Reply-To: <337268@nixpkgs.nixlore.dev>
+References: <337268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337268/commits/0fca1292718eeba3c1d4a8ada6f98e3069063653
 X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Substituted all instances of --replace with --replace-fail in the relevant .nix files.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/am/amazon-ssm-agent/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337268
-base-commit: ecba63d3e6e0b055f0203832fbeb006e3a9a327a
+diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
+index b22f8a41518a..fde762fc9230 100644
+--- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
++++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
+@@ -84,20 +84,20 @@ buildGoModule rec {
+     printf "#!/bin/sh\ntrue" > ./Tools/src/checkstyle.sh
+ 
+     substituteInPlace agent/platform/platform_unix.go \
+-      --replace "/usr/bin/uname" "${coreutils}/bin/uname" \
+-      --replace '"/bin", "hostname"' '"${nettools}/bin/hostname"' \
+-      --replace '"lsb_release"' '"${fake-lsb-release}/bin/lsb_release"'
++      --replace-fail "/usr/bin/uname" "${coreutils}/bin/uname" \
++      --replace-fail '"/bin", "hostname"' '"${nettools}/bin/hostname"' \
++      --replace-fail '"lsb_release"' '"${fake-lsb-release}/bin/lsb_release"'
+ 
+     substituteInPlace agent/session/shell/shell_unix.go \
+-      --replace '"script"' '"${util-linux}/bin/script"'
++      --replace-fail '"script"' '"${util-linux}/bin/script"'
+ 
+     substituteInPlace agent/rebooter/rebooter_unix.go \
+-      --replace "/sbin/shutdown" "shutdown"
++      --replace-fail "/sbin/shutdown" "shutdown"
+ 
+     echo "${version}" > VERSION
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace agent/managedInstances/fingerprint/hardwareInfo_unix.go \
+-      --replace /usr/sbin/dmidecode ${dmidecode}/bin/dmidecode
++      --replace-fail /usr/sbin/dmidecode ${dmidecode}/bin/dmidecode
+   '';
+ 
+   preBuild = ''

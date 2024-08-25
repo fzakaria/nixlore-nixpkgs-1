@@ -1,48 +1,71 @@
 From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] llvmPackages.compiler_rt: Fix compiler_rt version tests for git
-Date: Sun, 25 Aug 2024 21:13:15 +0000
-Message-ID: <337340.patch.2c1472820248@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] llvmPackages: Make targetLlvmLibraries overridable
+Date: Sun, 25 Aug 2024 21:13:16 +0000
+Message-ID: <337340.patch.51ba14b167e2@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/2c147282024849856d24cd3cfe892a4f639c2e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/51ba14b167e2e222fbc866485b8ea0d7f8fe2bfd
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without these fixes, the git build currently fails because the tests are
-out of date.
+Pull #320261 introduced the possibility to consistently override
+dependencies within an llvm package set. This is useful for development
+and testing exotic configurations.
 
-One is updated since it was fixed upstream, the other is still needed
-for the git build, but testing `version` resulted in a test against the
-`unstable-*` string and not the one with the version number in it.
+Go one step further and enable overriding targetLlvmLibraries.
+
+This makes it possible to write an overlay such as:
+
+```nix
+overlays = [
+  (self: super: {
+    llvmPackages = super.llvmPackages.override (prev: {
+      targetLlvmLibraries = super.targetPackages.llvmPackages.libraries // {
+        compiler-rt = super.targetPackages.llvmPackages.libraries.compiler-rt.override {
+          ...
+        }
+      };
+    });
+  })
+];
+```
+
+... where the overridden compiler-rt will be used in a pkgsLLVM build.
+
+As a straw man, I've done the minimally invasive thing to the code
+structure: `targetLlvmLibraries` is not an explicitly named parameter
+for llvmPackages; but it is available in `packageSetArgs` if passed.
+This makes it slightly less discoverable, but this seems like a
+reasonable tradeoff considered that modifying this would be a fairly
+advanced/esoteric thing to need to do.
+
+In some ways it would be better to have as an explicit parameter with a
+default, but the obvious thing won't work because the default needs to
+be a non-trivial expression. Potentially we could instead have it as a
+defaulted parameter with the value of 'null', and if it's null, then
+compute the current thing.
 
 Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- .../development/compilers/llvm/common/compiler-rt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 241fad158c3c..f5480ca3f961 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -167,7 +167,7 @@ stdenv.mkDerivation ({
-   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
--  '' + lib.optionalString (!haveLibc) ((lib.optionalString (lib.versionAtLeast release_version "18") ''
-+  '' + lib.optionalString (!haveLibc) ((lib.optionalString (lib.versions.major release_version == "18") ''
-     substituteInPlace lib/builtins/aarch64/sme-libc-routines.c \
-       --replace "<stdlib.h>" "<stddef.h>"
-   '') + ''
-@@ -180,7 +180,7 @@ stdenv.mkDerivation ({
-     ''
-     substituteInPlace lib/builtins/clear_cache.c \
-       --replace "#include <assert.h>" ""
--    substituteInPlace lib/builtins/cpu_model${lib.optionalString (lib.versionAtLeast version "18") "/x86"}.c \
-+    substituteInPlace lib/builtins/cpu_model${lib.optionalString (lib.versionAtLeast release_version "18") "/x86"}.c \
-       --replace "#include <assert.h>" ""
-   '')) + lib.optionalString (lib.versionAtLeast release_version "13" && lib.versionOlder release_version "14") ''
-     # https://github.com/llvm/llvm-project/blob/llvmorg-14.0.6/libcxx/utils/merge_archives.py
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 4d52e48d8775..774190ef0c0c 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -63,7 +63,9 @@ let
+             inherit (stdenvAdapters) overrideCC;
+             buildLlvmTools = buildPackages."llvmPackages_${attrName}".tools;
+             targetLlvmLibraries =
+-              targetPackages."llvmPackages_${attrName}".libraries or llvmPackages."${attrName}".libraries;
++              # Allow overriding targetLlvmLibraries; this enables custom runtime builds.
++              packageSetArgs.targetLlvmLibraries or targetPackages."llvmPackages_${attrName}".libraries
++                or llvmPackages."${attrName}".libraries;
+             targetLlvm = targetPackages."llvmPackages_${attrName}".llvm or llvmPackages."${attrName}".llvm;
+             inherit
+               officialRelease

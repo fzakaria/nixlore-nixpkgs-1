@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernels after 6_9 have a performance regression in AMD gpu in some apps
-Date: Sun, 25 Aug 2024 18:24:20 +0000
-Message-ID: <336713.c2308949913@nixpkgs.nixlore.dev>
-In-Reply-To: <336713@nixpkgs.nixlore.dev>
-References: <336713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 2.11.4 -> 2.11.6
+Date: Sun, 25 Aug 2024 18:52:23 +0000
+Message-ID: <336802.c2308956713@nixpkgs.nixlore.dev>
+In-Reply-To: <336802@nixpkgs.nixlore.dev>
+References: <336802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336713#issuecomment-2308949913
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336802#issuecomment-2308956713
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu  can we at least bump mesa in stable?
+Please see #336797

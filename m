@@ -1,17 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Sun, 25 Aug 2024 13:45:51 +0000
-Message-ID: <335342.c2308851204@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 13:50:23 +0000
+Message-ID: <335342.c2308853719@nixpkgs.nixlore.dev>
 In-Reply-To: <335342@nixpkgs.nixlore.dev>
 References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2308851204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2308853719
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I created an hydra jobset for nixos tests: https://hydra.nixos.org/jobset/nixos/nix-2.24-upgrade#tabs-evaluations Currently evaluating the baseline.
+> `.4` is rather insignificant. It only really fixes a niche crash in `nix shell` shebangs; the evaluator "fix" is redundant, because a different and sufficient fix has already been merged for some time. Good to have, but nothing to lose sleep over.
 
-Only triggered second evaluation just now.
+Any way. Here we go: https://github.com/NixOS/nixpkgs/pull/337247

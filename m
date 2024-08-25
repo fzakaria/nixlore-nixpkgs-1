@@ -1,38 +1,66 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] obs-studio-plugins.advanced-scene-switcher: 1.27.1 -> 1.27.2
-Date: Sun, 25 Aug 2024 20:41:30 +0000
-Message-ID: <337337.patch.6c21ffd4a45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] obs-studio-plugins.advanced-scene-switcher: reformat
+Date: Sun, 25 Aug 2024 20:41:31 +0000
+Message-ID: <337337.patch.18effcc2f8a6@nixpkgs.nixlore.dev>
 In-Reply-To: <337337@nixpkgs.nixlore.dev>
 References: <337337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337337/commits/6c21ffd4a45ccde5ce02b4b69dbdf5fe63be9579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337337/commits/18effcc2f8a685c7167d4e2f8695414c204f9f03
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../obs-studio/plugins/advanced-scene-switcher/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../advanced-scene-switcher/default.nix       | 37 ++++++++++---------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index 5285d6f5abe4..e4e66b5f5463 100644
+index e4e66b5f5463..68d48e71d1c7 100644
 --- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -23,13 +23,13 @@
+@@ -1,24 +1,25 @@
+-{ lib
+-, fetchFromGitHub
++{
++  lib,
++  fetchFromGitHub,
+ 
+-, cmake
+-, ninja
++  cmake,
++  ninja,
+ 
+-, alsa-lib
+-, asio
+-, curl
+-, nlohmann_json
+-, obs-studio
+-, opencv
+-, procps
+-, qtbase
+-, stdenv
+-, tesseract
+-, websocketpp
+-, xorg
++  alsa-lib,
++  asio,
++  curl,
++  nlohmann_json,
++  obs-studio,
++  opencv,
++  procps,
++  qtbase,
++  stdenv,
++  tesseract,
++  websocketpp,
++  xorg,
+ 
+-, httplib
+-, libremidi
++  httplib,
++  libremidi,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
--  version = "1.27.1";
-+  version = "1.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "WarmUpTill";
-     repo = "SceneSwitcher";
-     rev = version;
--    hash = "sha256-KP3aYSGjEsytiA7toLSkqKcxgT+2Wu3SKyOG4uga2RI=";
-+    hash = "sha256-7IciHCe2KemKNJpD9QcYK4AtxHlYuWaPsBCcVuPVvgA=";
-   };
- 
-   nativeBuildInputs = [

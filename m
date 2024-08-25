@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.25.3 -> 2.25.4
-Date: Sun, 25 Aug 2024 08:58:20 +0000
-Message-ID: <337201.c2308740680@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 08:58:30 +0000
+Message-ID: <337201.c2308740714@nixpkgs.nixlore.dev>
 In-Reply-To: <337201@nixpkgs.nixlore.dev>
 References: <337201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337201#issuecomment-2308740680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337201#issuecomment-2308740714
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337201` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 337201` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 

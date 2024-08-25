@@ -1,51 +1,175 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dippi: 4.0.6 -> 4.1.0
-Date: Sun, 25 Aug 2024 14:16:10 +0000
-Message-ID: <337252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dippi: move to by-name
+Date: Sun, 25 Aug 2024 14:16:11 +0000
+Message-ID: <337252.patch.7960c5099324@nixpkgs.nixlore.dev>
+In-Reply-To: <337252@nixpkgs.nixlore.dev>
+References: <337252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337252/commits/7960c509932432fdff7200d46ab68f5fa0772152
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/cassidyjames/dippi/releases/tag/4.1.0
-
-close #336210
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/dippi/package.nix     | 64 +++++++++++++++++++++++++++
+ pkgs/tools/graphics/dippi/default.nix | 64 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 -
+ 3 files changed, 64 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/di/dippi/package.nix
+ delete mode 100644 pkgs/tools/graphics/dippi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337252
-base-commit: 73229d9065feb17af428c4ff5876becd027ac039
+diff --git a/pkgs/by-name/di/dippi/package.nix b/pkgs/by-name/di/dippi/package.nix
+new file mode 100644
+index 000000000000..1a094c2750e2
+--- /dev/null
++++ b/pkgs/by-name/di/dippi/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, python3
++, vala
++, glib
++, gtk3
++, gtk4
++, libadwaita
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dippi";
++  version = "4.0.6";
++
++  src = fetchFromGitHub {
++    owner = "cassidyjames";
++    repo = "dippi";
++    rev = version;
++    hash = "sha256-oZy8WfaAPABZRm8dm4zpI4v9RwT46F6WL6Wj767FcZg=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    vala
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++    # For post_install.py
++    python3
++    glib
++    gtk3
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++  ];
++
++  postPatch = ''
++    patchShebangs build-aux/meson/post_install.py
++  '';
++
++  postInstall = ''
++    ln -s $out/bin/com.github.cassidyjames.dippi $out/bin/dippi
++  '';
++
++  meta = with lib; {
++    description = "Calculate display info like DPI and aspect ratio";
++    homepage = "https://github.com/cassidyjames/dippi";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/tools/graphics/dippi/default.nix b/pkgs/tools/graphics/dippi/default.nix
+deleted file mode 100644
+index 1a094c2750e2..000000000000
+--- a/pkgs/tools/graphics/dippi/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, pkg-config
+-, python3
+-, vala
+-, glib
+-, gtk3
+-, gtk4
+-, libadwaita
+-, wrapGAppsHook4
+-, appstream-glib
+-, desktop-file-utils
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "dippi";
+-  version = "4.0.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "cassidyjames";
+-    repo = "dippi";
+-    rev = version;
+-    hash = "sha256-oZy8WfaAPABZRm8dm4zpI4v9RwT46F6WL6Wj767FcZg=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    vala
+-    pkg-config
+-    wrapGAppsHook4
+-    appstream-glib
+-    desktop-file-utils
+-    # For post_install.py
+-    python3
+-    glib
+-    gtk3
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk4
+-    libadwaita
+-  ];
+-
+-  postPatch = ''
+-    patchShebangs build-aux/meson/post_install.py
+-  '';
+-
+-  postInstall = ''
+-    ln -s $out/bin/com.github.cassidyjames.dippi $out/bin/dippi
+-  '';
+-
+-  meta = with lib; {
+-    description = "Calculate display info like DPI and aspect ratio";
+-    homepage = "https://github.com/cassidyjames/dippi";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ zendo ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff352964cc01..8b4e5c150ddb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -905,8 +905,6 @@ with pkgs;
+ 
+   umoci = callPackage ../applications/virtualization/umoci { };
+ 
+-  dippi = callPackage ../tools/graphics/dippi { };
+-
+   diswall = callPackage ../applications/networking/diswall { };
+ 
+   dupeguru = callPackage ../applications/misc/dupeguru {

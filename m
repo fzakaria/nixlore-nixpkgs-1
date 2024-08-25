@@ -1,46 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/invidious: remove machine.config in test
-Date: Sun, 25 Aug 2024 21:09:37 +0000
-Message-ID: <337338.patch.a1f7e3d10e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <337338@nixpkgs.nixlore.dev>
-References: <337338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spicetify-cli: 2.37.2 -> 2.37.4
+Date: Sun, 25 Aug 2024 21:12:51 +0000
+Message-ID: <337339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337338/commits/a1f7e3d10e8c3ce6b983a677516e2c62ddef33ba
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337339
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/invidious.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
-index 372b47b56c34..c042b1065c26 100644
---- a/nixos/tests/invidious.nix
-+++ b/nixos/tests/invidious.nix
-@@ -20,7 +20,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       };
-       networking.firewall.allowedTCPPorts = [ config.services.postgresql.settings.port ];
-     };
--    machine = { config, lib, pkgs, ... }: {
-+    machine = { lib, pkgs, ... }: {
-       services.invidious = {
-         enable = true;
-       };
-@@ -81,11 +81,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
- 
- 
-     def activate_specialisation(name: str):
--        machine.succeed(f"${nodes.machine.config.system.build.toplevel}/specialisation/{name}/bin/switch-to-configuration test >&2")
-+        machine.succeed(f"${nodes.machine.system.build.toplevel}/specialisation/{name}/bin/switch-to-configuration test >&2")
- 
- 
--    url = "http://localhost:${toString nodes.machine.config.services.invidious.port}"
--    port = ${toString nodes.machine.config.services.invidious.port}
-+    url = "http://localhost:${toString nodes.machine.services.invidious.port}"
-+    port = ${toString nodes.machine.services.invidious.port}
- 
-     # start postgres vm now
-     postgres_tcp.start()
+https://github.com/spicetify/cli/releases/tag/v2.37.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337339
+base-commit: 227ecf783e65363ba216d4889a39c366c65fc38a

@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: unstable-2024-08-16 -> unstable-2024-08-25
-Date: Sun, 25 Aug 2024 12:31:52 +0000
-Message-ID: <337200.merged.1724589112@nixpkgs.nixlore.dev>
-In-Reply-To: <337200@nixpkgs.nixlore.dev>
-References: <337200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gambatte: unstable-2024-08-16 -> unstable-2024-08-23
+Date: Sun, 25 Aug 2024 12:31:59 +0000
+Message-ID: <337198.r2259237517@nixpkgs.nixlore.dev>
+In-Reply-To: <337198@nixpkgs.nixlore.dev>
+References: <337198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337198#pullrequestreview-2259237517
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 080cf17b3626a482476bb817617d38ca163e8edc.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

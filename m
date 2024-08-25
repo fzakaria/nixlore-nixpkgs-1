@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.darkearth-nvim: init at 2024-07-19
-Date: Sun, 25 Aug 2024 11:55:08 +0000
-Message-ID: <336614.merged.1724586908@nixpkgs.nixlore.dev>
-In-Reply-To: <336614@nixpkgs.nixlore.dev>
-References: <336614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.32-16833-981a1c56f -> 0.0.32-16857-1c16ada67
+Date: Sun, 25 Aug 2024 12:02:13 +0000
+Message-ID: <336791.r2259231897@nixpkgs.nixlore.dev>
+In-Reply-To: <336791@nixpkgs.nixlore.dev>
+References: <336791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336614
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336791#pullrequestreview-2259231897
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 192bd3730c7890fb4b3b427cf88acce47824fcf3.
+Approved.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

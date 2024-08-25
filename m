@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_gcalcli:_Runtime_error_=E2=80=9CNo_module_named_'google.api?= =?utf-8?q?=5Fcore'=E2=80=9D?=
-Date: Sat, 24 Aug 2024 00:25:04 +0000
-Message-ID: <326353.c2307952834@nixpkgs.nixlore.dev>
-In-Reply-To: <326353@nixpkgs.nixlore.dev>
-References: <326353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
+Date: Sun, 25 Aug 2024 03:11:14 +0000
+Message-ID: <326430.c2308635756@nixpkgs.nixlore.dev>
+In-Reply-To: <326430@nixpkgs.nixlore.dev>
+References: <326430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326353#issuecomment-2307952834
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#issuecomment-2308635756
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To confirm, this is the correct behavior as well?
-
-Yes. The point is that `nix-shell` recreates the environment that the package is built in, which sets `$PYTHONPATH`.
-
-If there is a way to fix this without unsetting `$PYTHONPATH` then I'm happy to accept it but I don't see one right now.
+@roberth's feedback in https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1679889039 and https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1679891836 is now addressed with https://github.com/NixOS/nixfmt/pull/224, force pushed to make use of it: [diff](https://github.com/NixOS/nixpkgs/compare/a0427beafeec8f52201536bb59203af8c8dda862..8f425c25adc365ccddab932cae96cdbed96c115b)

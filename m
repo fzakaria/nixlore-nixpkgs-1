@@ -1,98 +1,116 @@
 From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gitwatch: init at v0.2
-Date: Sun, 25 Aug 2024 15:49:04 +0000
-Message-ID: <337273.patch.de92f7dc040c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/gitwatch: add module
+Date: Sun, 25 Aug 2024 15:49:05 +0000
+Message-ID: <337273.patch.3da7f755c66d@nixpkgs.nixlore.dev>
 In-Reply-To: <337273@nixpkgs.nixlore.dev>
 References: <337273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337273/commits/de92f7dc040c465cebb2a010c6cb6718be709c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337273/commits/3da7f755c66d86e26eae4b12373b9fcb235cc483
 X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful script to automatically commit and push changes in watched
-folders.
+Create module for gitwatch script. This module runs systemd services.
+You are able to have several services for different paths at once.
 
-What to use it for?
-
-* My case: **cad programs** which does not have their own version
-  control or cloud. e.g. Kompas3D.
-
-Next, copy-paste from README of project:
-
-* **config files**: some programs auto-write their config files, without
-  waiting for you to click an 'Apply' button; or even if there is such
-  a button, most programs offer you no way of going  back to an earlier
-  version of your settings. If you commit your config file(s) to a git repo,
-  you can track changes and go back to older versions. This script makes it
-  convenient, to have all changes recorded automatically.
-
-* **document files**: if you use an editor that does not have built-in git
-  support (or maybe if you don't like the git support it has), you can use
-  gitwatch to automatically commit your files when you save them, or combine
-  it with the editor's auto-save feature to fully automatically and regularly
-  track your changes
-
-Change-Id: I509dea55def25ccfbb36bf8a2bae685b51a757fb
+Change-Id: If6100e883dd12a428f79881a80b9b88e683f6db9
 ---
- pkgs/by-name/gi/gitwatch/package.nix | 49 ++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitwatch/package.nix
+ .../modules/services/monitoring/gitwatch.nix  | 87 +++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/gitwatch.nix
 
-diff --git a/pkgs/by-name/gi/gitwatch/package.nix b/pkgs/by-name/gi/gitwatch/package.nix
+diff --git a/nixos/modules/services/monitoring/gitwatch.nix b/nixos/modules/services/monitoring/gitwatch.nix
 new file mode 100644
-index 000000000000..2bbd9a22c900
+index 000000000000..80b5f8f7c80a
 --- /dev/null
-+++ b/pkgs/by-name/gi/gitwatch/package.nix
-@@ -0,0 +1,49 @@
++++ b/nixos/modules/services/monitoring/gitwatch.nix
+@@ -0,0 +1,87 @@
 +{
-+  runCommand,
 +  lib,
-+  makeWrapper,
-+  fetchFromGitHub,
-+
-+  git,
-+  openssh,
-+  inotify-tools,
++  pkgs,
++  config,
++  ...
 +}:
-+runCommand "gitwatch"
-+  rec {
-+    version = "0.2";
-+    src = fetchFromGitHub {
-+      owner = "gitwatch";
-+      repo = "gitwatch";
-+      rev = "v${version}";
-+      hash = "sha256-KuWD2FAMi2vZ/7e4fIg97DGuAPEV9b9iOuF8NIGFVpE=";
-+    };
-+    nativeBuildInputs = [ makeWrapper ];
-+
-+    meta = {
-+      description = "Watch a filesystem and automatically stage changes to a git.";
-+      mainProgram = "gitwatch";
-+      longDescription = ''
-+        A bash script to watch a file or folder and commit changes to a git repo.
-+      '';
-+      homepage = "https://github.com/gitwatch/gitwatch";
-+      changelog = "https://github.com/gitwatch/gitwatch/releases/tag/v${version}";
-+      license = lib.licenses.gpl3Only;
-+      maintainers = with lib.maintainers; [ shved ];
-+    };
-+  }
-+  ''
-+    mkdir -p $out/bin
-+    dest="$out/bin/gitwatch"
-+    cp "$src/gitwatch.sh" $dest
-+    chmod +x $dest
-+    patchShebangs $dest
-+
-+    wrapProgram $dest \
-+      --prefix PATH ';' ${
-+        lib.makeBinPath [
++let
++  mkSystemdService =
++    name: cfg:
++    lib.nameValuePair "gitwatch-${name}" (
++      let
++        getvar = flag: var: lib.optionalString (cfg."${var}" != null) "${flag} ${cfg."${var}"}";
++        branch = getvar "-b" "branch";
++        remote = getvar "-r" "remote";
++      in
++      rec {
++        inherit (cfg) enable;
++        after = [ "network-online.target" ];
++        wants = after;
++        wantedBy = [ "multi-user.target" ];
++        description = "gitwatch for ${name}";
++        path = with pkgs; [
++          gitwatch
 +          git
-+          inotify-tools
 +          openssh
-+        ]
++        ];
++        script = ''
++          if [ -n "${cfg.remote}" ] && ! [ -d "${cfg.path}" ]; then
++            git clone ${branch} "${cfg.remote}" "${cfg.path}"
++          fi
++          gitwatch ${remote} ${branch} ${cfg.path}
++        '';
++        serviceConfig.User = cfg.user;
 +      }
-+  ''
++    );
++in
++{
++  options.services.gitwatch = lib.mkOption {
++    description = ''
++      A set of git repositories to watch for. See
++      [gitwatch](https://github.com/gitwatch/gitwatch) for more.
++    '';
++    default = { };
++    example = {
++      my-repo = {
++        enable = true;
++        user = "user";
++        path = "/home/user/watched-project";
++        remote = "git@github.com:me/my-project.git";
++      };
++      disabled-repo = {
++        enable = false;
++        user = "user";
++        path = "/home/user/disabled-project";
++        remote = "git@github.com:me/my-old-project.git";
++        branch = "autobranch";
++      };
++    };
++    type =
++      with lib.types;
++      attrsOf (submodule {
++        options = {
++          enable = lib.mkEnableOption "watching for repo";
++          path = lib.mkOption {
++            description = "The path to repo in local machine";
++            type = str;
++          };
++          user = lib.mkOption {
++            description = "The name of services's user";
++            type = str;
++            default = "root";
++          };
++          remote = lib.mkOption {
++            description = "Optional url of remote repository";
++            type = nullOr str;
++            default = null;
++          };
++          branch = lib.mkOption {
++            description = "Optional branch in remote repository";
++            type = nullOr str;
++            default = null;
++          };
++        };
++      });
++  };
++  config.systemd.services = lib.mapAttrs' mkSystemdService config.services.gitwatch;
++}

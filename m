@@ -1,17 +1,20 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kerberos_server: add the "get-keys" ACL permission
-Date: Sun, 25 Aug 2024 19:41:31 +0000
-Message-ID: <337306.c2308969225@nixpkgs.nixlore.dev>
-In-Reply-To: <337306@nixpkgs.nixlore.dev>
-References: <337306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] comet-gog: 0-unstable-2024-05-25 -> 0.1.2
+Date: Sun, 25 Aug 2024 19:41:46 +0000
+Message-ID: <337321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337306#issuecomment-2308969225
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337321
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my recent tests it seems to be perfectly equivalent, but I was inclined to think otherwise (looked weird).
+Bot-based backport to `release-24.05`, triggered by a label in #331638.
 
-At this point, it's just a cosmetic choice. It can go away, if needed.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337321
+base-commit: 8b2954ebdc0a868e9114738d7adb8ea1f11d3af4

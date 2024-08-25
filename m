@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] swig1, swig2: remove
-Date: Sun, 25 Aug 2024 17:53:27 +0000
-Message-ID: <336845.r2259347975@nixpkgs.nixlore.dev>
-In-Reply-To: <336845@nixpkgs.nixlore.dev>
-References: <336845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreoffice: still 7.6 -> 24.2, fresh 24.2 -> 24.8, more cleanups, more system deps
+Date: Sun, 25 Aug 2024 18:53:13 +0000
+Message-ID: <336839.merged.1724611993@nixpkgs.nixlore.dev>
+In-Reply-To: <336839@nixpkgs.nixlore.dev>
+References: <336839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336845#pullrequestreview-2259347975
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336839
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Patches look good and according to https://github.com/NixOS/nixpkgs/pull/336845#issuecomment-2307819452 there are no new build errors.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 91cc6dc5b6f101aff6ade1d90ee88720da669be4.

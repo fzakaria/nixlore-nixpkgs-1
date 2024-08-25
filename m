@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-08-25
-Date: Sun, 25 Aug 2024 17:24:16 +0000
-Message-ID: <337299.c2308931754@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 17:24:25 +0000
+Message-ID: <337299.c2308931794@nixpkgs.nixlore.dev>
 In-Reply-To: <337299@nixpkgs.nixlore.dev>
 References: <337299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337299#issuecomment-2308931754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337299#issuecomment-2308931794
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337299` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 337299` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 
@@ -23,17 +23,17 @@ Result of `nixpkgs-review pr 337299` run on aarch64-darwin [1](https://github.co
 - luajitPackages.neotest
 - vimPlugins.sg-nvim
 
-  4 packages failed to build:
+  5 packages failed to build:
 
 - lua51Packages.sqlite
+- lua52Packages.sqlite
 - lua53Packages.sqlite
 - luajitPackages.sqlite
 - vimPlugins.rest-nvim
 
-  314 packages built:
+  313 packages built:
 
 - lua51Packages.neotest
-- lua52Packages.sqlite
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.CopilotChat-nvim
 - vimPlugins.Coqtail

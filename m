@@ -1,45 +1,51 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsPackages.elisp-ffi: install the compiled native binary
-Date: Sun, 25 Aug 2024 00:32:00 +0000
-Message-ID: <337131.patch.285cbff73da9@nixpkgs.nixlore.dev>
-In-Reply-To: <337131@nixpkgs.nixlore.dev>
-References: <337131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/keymapp: init
+Date: Sun, 25 Aug 2024 00:34:33 +0000
+Message-ID: <337132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337131/commits/285cbff73da9fefcc2ee5c815b4071031fa0f367
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337132
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/elisp-ffi/package.nix      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix
-index 23bc76eaa525..59e0b6b03fae 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/package.nix
-@@ -9,6 +9,7 @@
- 
- melpaBuild {
-   pname = "elisp-ffi";
-+  ename = "ffi";
-   version = "1.0.0-unstable-2017-05-18";
- 
-   src = fetchFromGitHub {
-@@ -18,12 +19,13 @@ melpaBuild {
-     hash = "sha256-StOezQEnNTjRmjY02ub5FRh59aL6gWfw+qgboz0wF94=";
-   };
- 
-+  files = ''(:defaults "ffi-glue")'';
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ libffi ];
- 
-   preBuild = ''
--    mv ffi.el elisp-ffi.el
-     make CXX=$CXX
-   '';
- 
+Sets up the necessary udev rules to flash keyboards from Keymapp. udev rules pulled [from here](https://github.com/zsa/wally/wiki/Linux-install#2-create-a-udev-rule-file).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Enabled the module and tested major functionality of keymapp: connecting to the keyboard, the heatmap, and flashing.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337132
+base-commit: d8ce0089509b7edaa427be7f8117c8e5924c4697

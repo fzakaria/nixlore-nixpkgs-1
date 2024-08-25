@@ -1,17 +1,22 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopb: fix build by resolving name collision
-Date: Sun, 25 Aug 2024 02:10:28 +0000
-Message-ID: <337119.r2259071940@nixpkgs.nixlore.dev>
-In-Reply-To: <337119@nixpkgs.nixlore.dev>
-References: <337119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scalene: 1.5.43.2 -> 1.5.44.1
+Date: Sun, 25 Aug 2024 02:12:48 +0000
+Message-ID: <337099.c2308622996@nixpkgs.nixlore.dev>
+In-Reply-To: <337099@nixpkgs.nixlore.dev>
+References: <337099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337119#pullrequestreview-2259071940
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337099#issuecomment-2308622996
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 337099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.scalene
+- python311Packages.scalene.dist
+- scalene (python312Packages.scalene)
+- scalene.dist (python312Packages.scalene.dist)

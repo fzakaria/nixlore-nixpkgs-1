@@ -1,44 +1,49 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "John Rodewald" <jnrodewald99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] taterclient-ddnet: 8.6.1 -> 9.0.0
-Date: Sun, 25 Aug 2024 21:13:57 +0000
-Message-ID: <337340.patch.b2508395f1c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python312Packages.pinocchio: Disable test that fails on darwin
+Date: Sun, 25 Aug 2024 21:13:58 +0000
+Message-ID: <337340.patch.0fd499992dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/b2508395f1c3d4c3da446c77bfe802e069236835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/0fd499992dccd6286352610aee4cad7427a6a70b
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taterclient-ddnet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pinocchio/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
-index 0b46b3614771..9fc821cfc8a6 100644
---- a/pkgs/by-name/ta/taterclient-ddnet/package.nix
-+++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
-@@ -34,18 +34,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taterclient-ddnet";
--  version = "8.6.1";
-+  version = "9.0.0";
+diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
+index 7b6a9048ede1..02658ccbd2d3 100644
+--- a/pkgs/by-name/pi/pinocchio/package.nix
++++ b/pkgs/by-name/pi/pinocchio/package.nix
+@@ -88,13 +88,19 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "sjrc6";
-     repo = "taterclient-ddnet";
-     rev = finalAttrs.version;
--    hash = "sha256-6LYXPYunhPhF9snkZLEEq7zDmyaaObb/DEqdthbcpuw=";
-+    hash = "sha256-2vWZ5RE65nJrKEtqD2/vK0RKnIK3mSYdlcS/OD9jFvw=";
-   };
+   checkInputs = lib.optionals (pythonSupport && casadiSupport) [ python3Packages.matplotlib ];
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-1T3Zza7nYKDW8pAJDUUWjw6Vh+dfHb11WsNk1dLyWMI=";
-+    hash = "sha256-+NY2g8WeuMxsh3WJHhn3ESLxIUnvaf73qjlWaLOYzuM=";
-   };
+-  cmakeFlags = [
+-    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
+-    (lib.cmakeBool "BUILD_WITH_LIBPYTHON" pythonSupport)
+-    (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
+-    (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
+-    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
+-  ];
++  cmakeFlags =
++    [
++      (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
++      (lib.cmakeBool "BUILD_WITH_LIBPYTHON" pythonSupport)
++      (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
++      (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
++      (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
++      # Disable test that fails on darwin
++      # https://github.com/stack-of-tasks/pinocchio/blob/42306ed023b301aafef91e2e76cb070c5e9c3f7d/flake.nix#L24C1-L27C17
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;pinocchio-example-py-casadi-quadrotor-ocp")
++    ];
  
-   nativeBuildInputs = [
+   doCheck = true;
+   pythonImportsCheck = [ "pinocchio" ];

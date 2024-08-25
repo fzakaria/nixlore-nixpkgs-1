@@ -1,23 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
-Date: Sun, 25 Aug 2024 17:19:32 +0000
-Message-ID: <337285.c2308930544@nixpkgs.nixlore.dev>
-In-Reply-To: <337285@nixpkgs.nixlore.dev>
-References: <337285@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 17:20:37 +0000
+Message-ID: <337285.rc1730398774@nixpkgs.nixlore.dev>
+In-Reply-To: <337285.patch.d555dbb0a5ff@nixpkgs.nixlore.dev>
+References: <337285@nixpkgs.nixlore.dev> <337285.patch.d555dbb0a5ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2308930544
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#discussion_r1730398774
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this looks correct now. Instead of a brittle line number reference, please make a `.patch` file that replaces the relevant shebang with `#!@python@`, and then use [`replaceVars`](https://github.com/NixOS/nixpkgs/blob/669ce8b640c2ac856f714897aaffc5feb614ad57/pkgs/build-support/replace-vars/default.nix) to put it in `patches`:
+> diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
+> @@ -34,6 +35,12 @@ buildPythonPackage rec {
+>    # Module has no tests
+>    doCheck = false;
+>  
+> +  postPatch = ''
+> +    sed -i '3682s|#!/usr/bin/env python3|#!${
 
-```nix
-  patches = [
-    (replaceVars ./fix-generated-shebang.patch {
-      python3 = lib.getExe (python3.withPackages …);
-    })
-  ];
-```
+~Use `substituteInPlace`.~
+@emilazy's solution is better

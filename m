@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sun, 25 Aug 2024 14:37:06 +0000
-Message-ID: <324911.rc1730372322@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 14:46:26 +0000
+Message-ID: <324911.rc1730374536@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1730371412@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1730371412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1730372322
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1730374536
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-I'll just stash the libvirt/virt-manager stuff and work on something more appropriate later. Interested users can set this up themselves anyway.
+virt-manager itself does that for qemu:
+https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/programs/virt-manager.nix#L15-L26
 
-Currently testing another PR; as soon as it's done I'll switch back to this branch and update it.
+So having that continues the trend "virt-manager lists all the available connections by default"

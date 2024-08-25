@@ -1,66 +1,34 @@
-From: "Bit Borealis" <theotheroracle@disroot.org>
+From: "Builditluc" <git@builditluc.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pmbootstrap: 2.3.1 > 3.0.0
-Date: Sun, 25 Aug 2024 21:13:18 +0000
-Message-ID: <337340.patch.625c8e4ce8c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] youki: add systemd build flag
+Date: Sun, 25 Aug 2024 21:13:19 +0000
+Message-ID: <337340.patch.95fe499c1dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/625c8e4ce8c221a0e1267f60da9d01767d316da0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/95fe499c1dd6f74a0632ab6dfe9feaa5e79664a5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Builditluc <git@builditluc.eu>
 ---
- pkgs/by-name/pm/pmbootstrap/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/yo/youki/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
-index cee9a0b13b7e..1263a6988406 100644
---- a/pkgs/by-name/pm/pmbootstrap/package.nix
-+++ b/pkgs/by-name/pm/pmbootstrap/package.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , git
-+, multipath-tools
- , openssl
- , ps
- , fetchFromGitLab
-@@ -11,14 +12,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pmbootstrap";
--  version = "2.3.1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
--    owner = "postmarketos";
-+    owner = "postmarketOS";
-     repo = pname;
-     rev = version;
--    hash = "sha256-0hC84Gyfr1FOpZGAc7pAhz/QBSTA5A/Lu/ZJdzlEcX4=";
-+    hash = "sha256-hUrWMU4V7tf/qVR4geR5FsCQ+BZA+zCPTdCZGN1PMKk=";
-+    domain = "gitlab.postmarketos.org";
-   };
- 
-   pmb_test = "${src}/test";
-@@ -89,6 +91,7 @@ python3Packages.buildPythonApplication rec {
-     "test_newapkbuild"
-     "test_package"
-     "test_package_from_aports"
-+    "test_pkgrepo_pmaports"
-     "test_pkgrel_bump"
-     "test_pmbootstrap_status"
-     "test_print_checks_git_repo"
-@@ -110,7 +113,7 @@ python3Packages.buildPythonApplication rec {
-     "test_version"
+diff --git a/pkgs/by-name/yo/youki/package.nix b/pkgs/by-name/yo/youki/package.nix
+index b8b66f96f507..1117098180de 100644
+--- a/pkgs/by-name/yo/youki/package.nix
++++ b/pkgs/by-name/yo/youki/package.nix
+@@ -44,7 +44,10 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = [
+     "-p"
+     "youki"
++    "--features"
++    "systemd"
    ];
- 
--  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ git openssl ]}" ];
-+  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ git openssl multipath-tools ]}" ];
- 
-   passthru.updateScript = gitUpdater { };
- 
++
+   cargoTestFlags = [
+     "-p"
+     "youki"

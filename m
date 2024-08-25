@@ -1,46 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] zizmor: 0.2.1 -> 0.5.0
-Date: Sun, 25 Aug 2024 21:14:04 +0000
-Message-ID: <337340.patch.d7705cc9211d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] radicale: 3.3.0 -> 3.3.1
+Date: Sun, 25 Aug 2024 21:14:05 +0000
+Message-ID: <337340.patch.6c1474baf0f5@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/d7705cc9211ddb55f832fedfe1fc8a4784351918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/6c1474baf0f5d1eee31599c08e08f179e01a4896
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/woodruffw/zizmor/releases/tag/v0.5.0
-https://github.com/woodruffw/zizmor/releases/tag/v0.4.0
-https://github.com/woodruffw/zizmor/releases/tag/v0.3.0
----
- pkgs/by-name/zi/zizmor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Kozea/Radicale/compare/refs/tags/v3.3.0...v3.3.1
 
-diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
-index c16ecd20e9d3..2431c176a55d 100644
---- a/pkgs/by-name/zi/zizmor/package.nix
-+++ b/pkgs/by-name/zi/zizmor/package.nix
-@@ -10,16 +10,16 @@
+Changelog: https://github.com/Kozea/Radicale/blob/refs/tags/v3.3.1/CHANGELOG.md
+---
+ pkgs/by-name/ra/radicale/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+index 9cdcd7ab4104..16c29f3cae4b 100644
+--- a/pkgs/by-name/ra/radicale/package.nix
++++ b/pkgs/by-name/ra/radicale/package.nix
+@@ -6,14 +6,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "zizmor";
--  version = "0.2.1";
-+  version = "0.5.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "radicale";
+-  version = "3.3.0";
++  version = "3.3.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "woodruffw";
-     repo = "zizmor";
-     rev = "v${version}";
--    hash = "sha256-3W5S49eHZZfKXTI2xdB32kLoTnCVKYtwLbJwempnXCc=";
-+    hash = "sha256-dYM8Zkri0H/olODF2weOqdVg1NcPltzu1PZ92IbGLVE=";
+     owner = "Kozea";
+     repo = "Radicale";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-S9/bPgItbr6rRr4WX+hmyU1RvKn5gz9FdZjYlr0hnd0=";
++    hash = "sha256-vHg5faXx7ILiI3tpQ38yxF96DzS7EZCSRHfIW9QbI9Q=";
    };
  
--  cargoHash = "sha256-ZCCmdnSj6u+k+dRUHFyKuDvnVNBtMAkmcz6TMQ1i7zs=";
-+  cargoHash = "sha256-18DWe1MHABz1SMg72NcYTSCGvevchqZ3asb8+lg5MwE=";
- 
-   buildInputs = [ openssl ];
- 
+   build-system = with python3.pkgs; [

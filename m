@@ -1,46 +1,52 @@
-From: "Vri" <vrifox@vrifox.cc>
+From: "Jennifer Graul" <me@netali.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] netbird-dashboard: 2.5.0 -> 2.7.0
-Date: Sun, 25 Aug 2024 21:13:22 +0000
-Message-ID: <337340.patch.640a6391c7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] prometheus-aruba-exporter: init at unstable-2023-01-18
+Date: Sun, 25 Aug 2024 21:13:23 +0000
+Message-ID: <337340.patch.c8145a308cf9@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/640a6391c7cf5117d4cad5b1f0dcd8321c36541a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/c8145a308cf97a2d890a0062f3273b9988127bd7
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netbird-dashboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../pr/prometheus-aruba-exporter/package.nix  | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prometheus-aruba-exporter/package.nix
 
-diff --git a/pkgs/by-name/ne/netbird-dashboard/package.nix b/pkgs/by-name/ne/netbird-dashboard/package.nix
-index 1c54ea57330e..515fae1dda9f 100644
---- a/pkgs/by-name/ne/netbird-dashboard/package.nix
-+++ b/pkgs/by-name/ne/netbird-dashboard/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "netbird-dashboard";
--  version = "2.5.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "dashboard";
-     rev = "v${version}";
--    hash = "sha256-PissALQ/3gARnm2hiURABFqF2OKkFITMKf2Rww56hEM=";
-+    hash = "sha256-wvmwxWvRaSdDHe3cc22U1vLQGGONpjz2zR4vmvpThdo=";
-   };
- 
-   npmDepsHash = "sha256-A8wzM8gYxYHIhPwxZeIWkNwHJ3skSD7MyNA5qWmX0q8=";
-@@ -30,6 +30,6 @@ buildNpmPackage rec {
-     description = "NetBird Management Service Web UI Panel";
-     homepage = "https://github.com/netbirdio/dashboard";
-     license = licenses.bsd3;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ vrifox ];
-   };
- }
+diff --git a/pkgs/by-name/pr/prometheus-aruba-exporter/package.nix b/pkgs/by-name/pr/prometheus-aruba-exporter/package.nix
+new file mode 100644
+index 000000000000..efdcd978d4ea
+--- /dev/null
++++ b/pkgs/by-name/pr/prometheus-aruba-exporter/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule {
++  pname = "prometheus-aruba-exporter";
++  version = "unstable-2023-01-18";
++
++  src = fetchFromGitHub {
++    owner = "slashdoom";
++    repo = "aruba_exporter";
++    rev = "ca30cd687f949c9b0ac4e451c17583e6a9eb835a";
++    sha256 = "sha256-U4J+j3AGNwniA+YmeWopAus/pxQIe6WIZWQJgO/0uJE=";
++  };
++
++  vendorHash = "sha256-1XYwrajzKoWOPg4aKE5rJVjWZ9RWBKD/kANOZHtWJCk=";
++
++  meta = {
++    description = "Prometheus exporter for metrics from Aruba devices including ArubaSwitchOS, ArubaOS-CX, ArubaOS (Instant AP and controllers/gateways)";
++    mainProgram = "aruba_exporter";
++    homepage = "https://github.com/slashdoom/aruba_exporter";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ netali ];
++  };
++}

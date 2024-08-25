@@ -1,112 +1,82 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
-Date: Sun, 25 Aug 2024 00:38:40 +0000
-Message-ID: <336284.c2308592561@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 00:38:50 +0000
+Message-ID: <336284.c2308592616@nixpkgs.nixlore.dev>
 In-Reply-To: <336284@nixpkgs.nixlore.dev>
 References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2308592561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284#issuecomment-2308592616
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 336284` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  56 packages marked as broken and skipped:
+  28 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 - piper-train
 - piper-train.dist
-- python311Packages.aeppl
-- python311Packages.aeppl.dist
-- python311Packages.aesara
-- python311Packages.aesara.dist
-- python311Packages.array-api-compat
-- python311Packages.array-api-compat.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
 - python311Packages.bambi
 - python311Packages.bambi.dist
 - python311Packages.clifford
 - python311Packages.clifford.dist
-- python311Packages.corner
-- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
 - python311Packages.numbaWithCuda
 - python311Packages.numbaWithCuda.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
 - python311Packages.pymc
 - python311Packages.pymc.dist
 - python311Packages.pytensor
 - python311Packages.pytensor.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
-- python311Packages.torch-audiomentations
-- python311Packages.torch-audiomentations.dist
-- python311Packages.torchcrepe
-- python311Packages.torchcrepe.dist
 - python311Packages.vllm
 - python311Packages.vllm.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
 - python312Packages.clifford
 - python312Packages.clifford.dist
-- python312Packages.corner
-- python312Packages.corner.dist
 - python312Packages.numbaWithCuda
 - python312Packages.numbaWithCuda.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
 - python312Packages.tinygrad
 - python312Packages.tinygrad.dist
-- python312Packages.torch-audiomentations
-- python312Packages.torch-audiomentations.dist
-- python312Packages.torchcrepe
-- python312Packages.torchcrepe.dist
 - python312Packages.vllm
 - python312Packages.vllm.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
 
-  30 packages failed to build:
+  28 packages failed to build:
 
-- python311Packages.coffea
-- python311Packages.coffea.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
 - python311Packages.dask-ml
 - python311Packages.dask-ml.dist
 - python311Packages.ffcv
 - python311Packages.ffcv.dist
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.graspologic
-- python311Packages.graspologic.dist
-- python311Packages.pyscf
-- python311Packages.pyscf.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
 - python311Packages.tsfresh
 - python311Packages.tsfresh.dist
 - python311Packages.ydata-profiling
 - python311Packages.ydata-profiling.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
 - python312Packages.dask-ml
 - python312Packages.dask-ml.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.graspologic
-- python312Packages.graspologic.dist
 - python312Packages.gumath
 - python312Packages.gumath.dist
-- python312Packages.pyscf
-- python312Packages.pyscf.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
 - python312Packages.ydata-profiling
 - python312Packages.ydata-profiling.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 
-  164 packages built:
+  192 packages built:
 
 - backgroundremover
 - backgroundremover.dist
@@ -116,12 +86,20 @@ Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com
 - openai-whisper.dist (python312Packages.openai-whisper.dist)
 - pianotrans
 - pianotrans.dist
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
 - python311Packages.apricot-select
 - python311Packages.apricot-select.dist
+- python311Packages.array-api-compat
+- python311Packages.array-api-compat.dist
 - python311Packages.asteroid-filterbanks
 - python311Packages.asteroid-filterbanks.dist
 - python311Packages.awkward
 - python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
 - python311Packages.correctionlib
 - python311Packages.correctionlib.dist
 - python311Packages.cppe
@@ -136,6 +114,10 @@ Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com
 - python311Packages.dscribe.dist
 - python311Packages.galois
 - python311Packages.galois.dist
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.graspologic
+- python311Packages.graspologic.dist
 - python311Packages.gumath
 - python311Packages.gumath.dist
 - python311Packages.hyppo
@@ -186,6 +168,10 @@ Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com
 - python311Packages.stytra.dist
 - python311Packages.timezonefinder
 - python311Packages.timezonefinder.dist
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torchcrepe
+- python311Packages.torchcrepe.dist
 - python311Packages.torchlibrosa
 - python311Packages.torchlibrosa.dist
 - python311Packages.trackpy
@@ -200,10 +186,14 @@ Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com
 - python311Packages.xarray-einstats.dist
 - python312Packages.apricot-select
 - python312Packages.apricot-select.dist
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
 - python312Packages.asteroid-filterbanks
 - python312Packages.asteroid-filterbanks.dist
 - python312Packages.awkward
 - python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
 - python312Packages.correctionlib
 - python312Packages.correctionlib.dist
 - python312Packages.cppe
@@ -216,6 +206,10 @@ Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com
 - python312Packages.dscribe.dist
 - python312Packages.galois
 - python312Packages.galois.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.graspologic
+- python312Packages.graspologic.dist
 - python312Packages.hyppo
 - python312Packages.hyppo.dist
 - python312Packages.librosa
@@ -260,6 +254,10 @@ Result of `nixpkgs-review pr 336284` run on x86_64-darwin [1](https://github.com
 - python312Packages.stytra.dist
 - python312Packages.timezonefinder
 - python312Packages.timezonefinder.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
 - python312Packages.trackpy

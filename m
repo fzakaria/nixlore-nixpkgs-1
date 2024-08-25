@@ -1,258 +1,57 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyton312Packages.arelle: 18.3 -> 2.30.25, unbreak, refactor
-Date: Sun, 25 Aug 2024 16:19:12 +0000
-Message-ID: <337284.patch.43d0f16226c8@nixpkgs.nixlore.dev>
-In-Reply-To: <337284@nixpkgs.nixlore.dev>
-References: <337284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
+Date: Sun, 25 Aug 2024 16:22:02 +0000
+Message-ID: <337285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337284/commits/43d0f16226c83ec1a96724f0b6df8b82ebc47527
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/arelle/default.nix         | 179 ++++++++++++------
- .../python-modules/arelle/tests.patch         |  14 --
- 2 files changed, 126 insertions(+), 67 deletions(-)
- delete mode 100644 pkgs/development/python-modules/arelle/tests.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/arelle/default.nix b/pkgs/development/python-modules/arelle/default.nix
-index 7ecdc1bb8a93..0b5c3cbcf1e1 100644
---- a/pkgs/development/python-modules/arelle/default.nix
-+++ b/pkgs/development/python-modules/arelle/default.nix
-@@ -1,87 +1,160 @@
- {
--  gui ? true,
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
--  sphinx,
--  lxml,
-+
-+  setuptools,
-+  setuptools-scm,
-+
-+  certifi,
-+  filelock,
-   isodate,
-+  lxml,
-   numpy,
-   openpyxl,
--  tkinter ? null,
--  py3to2,
--  isPy3k,
--  python,
--  ...
-+  pyparsing,
-+  python-dateutil,
-+  regex,
-+
-+  gui ? true,
-+  tkinter,
-+
-+  pycryptodome,
-+  pg8000,
-+  pymysql,
-+  pyodbc,
-+  rdflib,
-+  holidays,
-+  pytz,
-+  tinycss2,
-+  graphviz,
-+  cheroot,
-+  cherrypy,
-+  tornado,
-+
-+  sphinxHook,
-+  sphinx-autodoc2,
-+  myst-parser,
-+  sphinx-copybutton,
-+  furo,
-+
-+  pytestCheckHook,
-+  boto3,
- }:
- 
- buildPythonPackage rec {
-   pname = "arelle${lib.optionalString (!gui) "-headless"}";
--  version = "18.3";
--  format = "setuptools";
--
--  disabled = !isPy3k;
-+  version = "2.30.25";
-+  pyproject = true;
- 
--  # Releases are published at http://arelle.org/download/ but sadly no
--  # tags are published on github.
-   src = fetchFromGitHub {
-     owner = "Arelle";
-     repo = "Arelle";
--    rev = "edgr${version}";
--    sha256 = "12a94ipdp6xalqyds7rcp6cjwps6fbj3byigzfy403hlqc9n1g33";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xzTrFie97HDIqPZ4nzCh+0p/w0bTK12cS0FSsuIi7tY=";
-   };
-+
-   outputs = [
-     "out"
-     "doc"
-   ];
--  patches = [ ./tests.patch ];
--  postPatch = "rm testParser2.py";
--  nativeBuildInputs = [
--    sphinx
--    py3to2
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace-fail \
-+        'requires = ["setuptools~=73.0", "wheel~=0.44", "setuptools_scm[toml]~=8.1"]' \
-+        'requires = ["setuptools", "wheel", "setuptools_scm[toml]"]'
-+
-+    # Darwin currently doesn't have the native `_decimal` module
-+    # Instead, we'll use the wrapper `decimal` module that can fall back to python based implementation
-+    # These lines can be removed after https://github.com/NixOS/nixpkgs/pull/354125 hits master
-+    substituteInPlace arelle/Validate{DuplicateFacts,XbrlCalcs}.py tests/unit_tests/arelle/test_{xmlvalidate,validatexbrlcalcs}.py  \
-+        --replace-fail 'from _decimal import' 'from decimal import'
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-   ];
--  propagatedBuildInputs = [
--    lxml
-+
-+  dependencies = [
-+    certifi
-+    filelock
-     isodate
-+    lxml
-     numpy
-     openpyxl
-+    pyparsing
-+    python-dateutil
-+    regex
-   ] ++ lib.optionals gui [ tkinter ];
- 
--  # arelle-gui is useless without gui dependencies, so delete it when !gui.
--  postInstall =
--    lib.optionalString (!gui) ''
--      find $out/bin -name "*arelle-gui*" -delete
--    ''
--    +
--      # By default, not the entirety of the src dir is copied. This means we don't
--      # copy the `images` dir, which is needed for the gui version.
--      lib.optionalString (gui) ''
--        targetDir=$out/${python.sitePackages}
--        cp -vr $src/arelle $targetDir
--      '';
--
--  # Documentation
--  postBuild = ''
--    (cd apidocs && make html && cp -r _build $doc)
-+  optional-dependencies = {
-+    crypto = [ pycryptodome ];
-+    db = [
-+      pg8000
-+      pymysql
-+      pyodbc
-+      rdflib
-+    ];
-+    efm = [
-+      holidays
-+      pytz
-+    ];
-+    esef = [ tinycss2 ];
-+    objectmaker = [ graphviz ];
-+    webserver = [
-+      cheroot
-+      cherrypy
-+      tornado
-+    ];
-+  };
-+
-+  nativeBuildInputs = [
-+    # deps for docs
-+    sphinxHook
-+    sphinx-autodoc2
-+    myst-parser
-+    sphinx-copybutton
-+    furo
-+  ];
-+
-+  # the arelleGUI executable doesn't work when the gui option is false
-+  postInstall = lib.optionalString (!gui) ''
-+    find $out/bin -name "*arelleGUI*" -delete
-   '';
- 
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    boto3
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
--  checkPhase = ''
--    py.test
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-   '';
- 
--  meta = with lib; {
--    description =
--      ''
--        An open source facility for XBRL, the eXtensible Business Reporting
--        Language supporting various standards, exposed through a Python or
--        REST API''
--      + lib.optionalString gui " and a graphical user interface";
-+  disabledTestPaths =
-+    [
-+      "tests/integration_tests"
-+    ]
-+    ++ lib.optionals (!gui) [
-+      # these tests import tkinter
-+      "tests/unit_tests/arelle/test_updater.py"
-+      "tests/unit_tests/arelle/test_import.py"
-+    ];
-+
-+  meta = {
-+    description = "Open source XBRL platform";
-+    longDescription = ''
-+      An open source facility for XBRL, the eXtensible Business Reporting
-+      Language supporting various standards, exposed through a Python or
-+      REST API ${lib.optionalString gui " and a graphical user interface"}.
-+    '';
-     mainProgram = "arelle";
-     homepage = "http://arelle.org/";
--    license = licenses.asl20;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ roberth ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      tomasajt
-+      roberth
-+    ];
-   };
- }
-diff --git a/pkgs/development/python-modules/arelle/tests.patch b/pkgs/development/python-modules/arelle/tests.patch
-deleted file mode 100644
-index e34cda99b251..000000000000
---- a/pkgs/development/python-modules/arelle/tests.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git c/arelle/CntlrProfiler.py i/arelle/CntlrProfiler.py
--index a64bb1b..dc0299d 100644
----- c/arelle/CntlrProfiler.py
--+++ i/arelle/CntlrProfiler.py
--@@ -1,5 +1,6 @@
--
---import Cntlr, ModelManager, FileSource, time
--+from arelle import Cntlr, ModelManager, FileSource
--+import time
-- from optparse import OptionParser
-- import cProfile
-- import gettext
--diff --git c/arelle/ValidateFilingText.py i/arelle/ValidateFilingText.py
--index 12dbbbb..c0e98c3 100644
+Closes #336766
+
+The patch now fixes the generated script's shebang to use Python environment from nix.
+
+Output should now be:
+```python
+out.write("#!/nix/store/s96mvj6x6nbr523d489s5d72f9kv0q34-python3-3.12.4-env/bin/python3.12\n\n".encode("utf-8")+gzip.decompress(base64.b64decode(recovery_esptool)))
+```
+CC: @Sgiath can you please confirm this works for you? I don't have a way to trigger the script to run.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337285
+base-commit: 5f18935823d9f24811c4e17bbfa209097bd34cf0

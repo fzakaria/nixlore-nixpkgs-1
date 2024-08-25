@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composefs: 1.0.4 -> 1.0.5
-Date: Sun, 25 Aug 2024 01:50:21 +0000
-Message-ID: <335383.merged.1724550621@nixpkgs.nixlore.dev>
-In-Reply-To: <335383@nixpkgs.nixlore.dev>
-References: <335383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Sun, 25 Aug 2024 04:41:28 +0000
+Message-ID: <335342.c2308652776@nixpkgs.nixlore.dev>
+In-Reply-To: <335342@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335383
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2308652776
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9281e015b6eb4f5503a62c642698586208209df.
+This should probably target at least 2.24.4 given https://github.com/NixOS/nix/pull/11360? I’m hoping that the macOS performance regressions can be addressed soon though, given the promising results on the PR I was pinged on…

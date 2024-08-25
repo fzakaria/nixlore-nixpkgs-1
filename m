@@ -1,38 +1,39 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] wf-config: 0.8.0 -> 0.9.0
-Date: Sun, 25 Aug 2024 08:29:22 +0000
-Message-ID: <337195.patch.ddec3d451447@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] wayfire: 0.8.1 -> 0.9.0
+Date: Sun, 25 Aug 2024 08:29:23 +0000
+Message-ID: <337195.patch.6ca32a10a30f@nixpkgs.nixlore.dev>
 In-Reply-To: <337195@nixpkgs.nixlore.dev>
 References: <337195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337195/commits/ddec3d451447f3b7bea864427f2c0a9933e288ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337195/commits/6ca32a10a30fa0034e5a562877d85a3e304b3ff4
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/wayfire/wf-config.nix | 4 ++--
+ pkgs/applications/window-managers/wayfire/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
-index b16934e38a59..a61230dec2f9 100644
---- a/pkgs/applications/window-managers/wayfire/wf-config.nix
-+++ b/pkgs/applications/window-managers/wayfire/wf-config.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+index ca7eaa587a85..39dbac8b5289 100644
+--- a/pkgs/applications/window-managers/wayfire/default.nix
++++ b/pkgs/applications/window-managers/wayfire/default.nix
+@@ -27,14 +27,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wf-config";
--  version = "0.8.0";
+   pname = "wayfire";
+-  version = "0.8.1";
 +  version = "0.9.0";
  
    src = fetchFromGitHub {
      owner = "WayfireWM";
-     repo = "wf-config";
+     repo = "wayfire";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-4QszCGlJqehnavTOdR2vZ95XuHKiNUIsA893sa9qph8=";
-+    hash = "sha256-5HejuluCTsRsnHuaMCTnCPkbFvT/IcLkfNGjnXnZjJ0=";
+     fetchSubmodules = true;
+-    hash = "sha256-OPGzPy0I6i3TvmA5KSWDb4Lsf66zM5X+Akckgs3wk2o=";
++    hash = "sha256-xQZ4/UE66IISZQLl702OQXAAr8XmEsA4hJwB7aXua+E=";
    };
  
    nativeBuildInputs = [

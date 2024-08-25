@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uproot: 5.3.10 -> 5.3.11
-Date: Sun, 25 Aug 2024 01:37:05 +0000
-Message-ID: <337107.merged.1724549825@nixpkgs.nixlore.dev>
-In-Reply-To: <337107@nixpkgs.nixlore.dev>
-References: <337107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioopenexchangerates: 0.6.1 -> 0.6.2
+Date: Sun, 25 Aug 2024 01:41:54 +0000
+Message-ID: <337117.merged.1724550114@nixpkgs.nixlore.dev>
+In-Reply-To: <337117@nixpkgs.nixlore.dev>
+References: <337117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337107
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337117
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1171e349e04598c2c819ed0e6fceef6d1025b3dc.
+Merged into master as 46719a7546cfc136cfee00b3f2d3b64bd32ec734.

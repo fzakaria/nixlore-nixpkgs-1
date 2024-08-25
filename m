@@ -1,72 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _389-ds-base: 2.4.5 -> 2.4.6
-Date: Sun, 25 Aug 2024 14:08:18 +0000
-Message-ID: <337250.patch.7f4a574a0b16@nixpkgs.nixlore.dev>
-In-Reply-To: <337250@nixpkgs.nixlore.dev>
-References: <337250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wayfire{Plugins}: 0.8.1 -> 0.9.0
+Date: Sun, 25 Aug 2024 14:09:57 +0000
+Message-ID: <337195.c2308866948@nixpkgs.nixlore.dev>
+In-Reply-To: <337195@nixpkgs.nixlore.dev>
+References: <337195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337250/commits/7f4a574a0b16ee6866e125a1b77e64d27623d0f2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337195#issuecomment-2308866948
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2024-6237 & CVE-2024-5953
----
- pkgs/servers/ldap/389/default.nix | 25 +++----------------------
- 1 file changed, 3 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
-index 0658b7a36fed..e8cfaa1f1ca6 100644
---- a/pkgs/servers/ldap/389/default.nix
-+++ b/pkgs/servers/ldap/389/default.nix
-@@ -31,45 +31,26 @@
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
- , zlib
- , rsync
--, fetchpatch
- , withCockpit ? true
- , withAsan ? false
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "389-ds-base";
--  version = "2.4.5";
-+  version = "2.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "389ds";
-     repo = pname;
-     rev = "${pname}-${version}";
--    hash = "sha256-12JCd2R00L0T5EPUNO/Aw2HRID+z2krNQ09RSX9Qkj8=";
-+    hash = "sha256-+FTCzEyQY71TCkj8HMnSkrnQtxjHxOmtYhfZEAYOLis=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-32bit.patch";
--      url = "https://github.com/389ds/389-ds-base/commit/1fe029c495cc9f069c989cfbb09d449a078c56e2.patch";
--      hash = "sha256-b0HSaDjuEUKERIXKg8np+lZDdZNmrCTAXybJzF+0hq0=";
--    })
--    (fetchpatch {
--      name = "CVE-2024-2199.patch";
--      url = "https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/dae373bd6b4e7d6f35a096e6f27be1c3bf1e48ac/SOURCES/0004-CVE-2024-2199.patch";
--      hash = "sha256-grANphTafCoa9NQy+FowwPhGQnvuCbfGnSpQ1Wp69Vg=";
--    })
--    (fetchpatch {
--      name = "CVE-2024-3657.patch";
--      url = "https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/dae373bd6b4e7d6f35a096e6f27be1c3bf1e48ac/SOURCES/0005-CVE-2024-3657.patch";
--      hash = "sha256-CuiCXQp3PMiYERzFk7oH3T91yQ1dP/gtLNWF0eqGAQ4=";
--    })
--  ];
--
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${src.name}/src";
-     name = "${pname}-${version}";
--    hash = "sha256-fE3bJROwti9Ru0jhCiWhXcuQdxXTqzN9yOd2nlhKABI=";
-+    hash = "sha256-2Ng268tfbMRU3Uyo5ljSS/HxPnw1abvGjcczo25HyVk=";
-   };
- 
-   nativeBuildInputs = [
+Looks good on MATE Wayland session.

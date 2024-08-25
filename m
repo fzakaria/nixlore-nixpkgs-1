@@ -1,64 +1,38 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python311Packages.oslo-context: 5.5.0 -> 5.6.0
-Date: Sun, 25 Aug 2024 10:57:53 +0000
-Message-ID: <337223.patch.5e6a1b86fccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python311Packages.keystoneauth1: 5.7.0 -> 5.8.0
+Date: Sun, 25 Aug 2024 10:57:54 +0000
+Message-ID: <337223.patch.f3a7aca6e7fd@nixpkgs.nixlore.dev>
 In-Reply-To: <337223@nixpkgs.nixlore.dev>
 References: <337223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337223/commits/5e6a1b86fccdddbf3c775f2de3149d54245baae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337223/commits/f3a7aca6e7fd711bb58628f0b9212bbee9700325
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/oslo.context/compare/5.5.0...5.6.0
+https://github.com/openstack/keystoneauth/compare/5.7.0...5.8.0
 ---
- .../python-modules/oslo-context/default.nix          | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/keystoneauth1/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-context/default.nix b/pkgs/development/python-modules/oslo-context/default.nix
-index cbb8cad1bbae..41d56c34ac4b 100644
---- a/pkgs/development/python-modules/oslo-context/default.nix
-+++ b/pkgs/development/python-modules/oslo-context/default.nix
-@@ -6,15 +6,17 @@
-   oslotest,
-   stestr,
-   pbr,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
+index 045da70affff..a9efd42dc9d2 100644
+--- a/pkgs/development/python-modules/keystoneauth1/default.nix
++++ b/pkgs/development/python-modules/keystoneauth1/default.nix
+@@ -26,12 +26,12 @@
  
  buildPythonPackage rec {
-   pname = "oslo.context";
--  version = "5.5.0";
-+  version = "5.6.0";
-+  pyproject = true;
+   pname = "keystoneauth1";
+-  version = "5.7.0";
++  version = "5.8.0";
+   pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-6uAxeymSjxk030xguGD+hiUkfLKXxcxi/vjrWCexL6w=";
-+    hash = "sha256-UiLDJja+BwojDfnTFBoLJ6lfCjtpePTBSFvK2kekw8s=";
+-    hash = "sha256-sswtaNGkjpwsbZsbH9ANfHvf4IboBAtR5wk4qLo639E=";
++    hash = "sha256-MVfCEuEhFk3mTWPl734dqtK9NkmmjeHpcbdodwGe8cQ=";
    };
  
    postPatch = ''
-@@ -23,7 +25,9 @@ buildPythonPackage rec {
-     rm test-requirements.txt
-   '';
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     debtcollector
-     pbr
-   ];
-@@ -34,7 +38,9 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
-+    runHook preCheck
-     stestr run
-+    runHook postCheck
-   '';
- 
-   pythonImportsCheck = [ "oslo_context" ];

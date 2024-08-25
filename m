@@ -1,30 +1,17 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oama: add to haskell-updates Hydra jobset
-Date: Sun, 25 Aug 2024 05:33:50 +0000
-Message-ID: <337168.patch.9b89ce40e594@nixpkgs.nixlore.dev>
-In-Reply-To: <337168@nixpkgs.nixlore.dev>
-References: <337168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-desktop-portal-gnomo: add missing wayland-scanner dependency
+Date: Sun, 25 Aug 2024 05:42:49 +0000
+Message-ID: <337169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337168/commits/9b89ce40e594d080d46bce8c4e473708a60b42aa
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337169
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 1 +
- 1 file changed, 1 insertion(+)
+Messed up which remote I was pushing to, apologies
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 7774800660e6..a38f17663711 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -345,6 +345,7 @@ let
-         nixfmt-rfc-style
-         nota
-         nvfetcher
-+        oama
-         ormolu
-         # pakcs broken by set-extra on 2024-03-15
-         pandoc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337169
+base-commit: c1973d87e6a1e5fcabe5f5e5c8ee060b70f03e67

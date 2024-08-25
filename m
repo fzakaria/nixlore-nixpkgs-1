@@ -1,38 +1,27 @@
-From: "Pacho20" <Pacho20@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: dcaenc
-Date: Sun, 25 Aug 2024 06:26:33 +0000
-Message-ID: <337175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] outfly: init at v0.14.0
+Date: Sun, 25 Aug 2024 06:27:32 +0000
+Message-ID: <337116.rc1730253464@nixpkgs.nixlore.dev>
+In-Reply-To: <337116.patch.19cc9e9ad205@nixpkgs.nixlore.dev>
+References: <337116@nixpkgs.nixlore.dev> <337116.patch.19cc9e9ad205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337175
-X-GitHub-Login: Pacho20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337116#discussion_r1730253464
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ou/outfly/package.nix b/pkgs/by-name/ou/outfly/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  postFixup = ''
+> +    patchelf $out/bin/outfly \
+> +    --add-rpath ${lib.makeLibraryPath runtimeInputs}
+> +  '';
+> +
+> +  postPatch = ''
+> +    find ../cargo-vendor-dir -name Cargo.toml -exec sed -i 's/^workspace = true//' {} +
+> +  '';
 
-dcaenc is an open-source implementation of the DTS Coherent Acoustics lossy audio codec. It can be used as a standalone package or as an ALSA plugin, providing a flexible solution for encoding audio in the DTS format.
-
-**Metadata**
-
-* homepage URL: https://gitlab.com/patrakov/dcaenc
-* source URL: https://gitlab.com/patrakov/dcaenc
-* license: lgpl21
-* platforms: unix, linux
-
----
-
-When building dcaenc as an ALSA plugin, be aware of the following issues that might be problematic:
-
-* https://github.com/NixOS/nixpkgs/issues/6860
-* https://github.com/NixOS/nixpkgs/issues/187308
-
----
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/337175
+is far as i can tell this is unnecessary. (and fails when using `cargoHash`)

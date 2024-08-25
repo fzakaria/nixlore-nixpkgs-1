@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch 1.0.2 -> 1.2.2
-Date: Sun, 25 Aug 2024 14:10:21 +0000
-Message-ID: <336767.c2308867137@nixpkgs.nixlore.dev>
-In-Reply-To: <336767@nixpkgs.nixlore.dev>
-References: <336767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tuxedo-keyboard: fix compilation for kernel 6.10 and 6.11
+Date: Sun, 25 Aug 2024 15:44:51 +0000
+Message-ID: <336633.c2308901647@nixpkgs.nixlore.dev>
+In-Reply-To: <336633@nixpkgs.nixlore.dev>
+References: <336633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336767#issuecomment-2308867137
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336633#issuecomment-2308901647
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also commit message is missing a colon: `tfswitch: 1.0.2 -> 1.2.2`
+Please change the commit message format to fit the guidelines in CONTRIBUTING.md

@@ -1,47 +1,79 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "Bonus" <root@bonusplay.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] git-prole: 0.5.1 -> 0.5.3
-Date: Sun, 25 Aug 2024 21:13:24 +0000
-Message-ID: <337340.patch.1a03c1d3835c@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] ghidra: add wasm extension
+Date: Sun, 25 Aug 2024 21:13:25 +0000
+Message-ID: <337340.patch.4167057b32b5@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/1a03c1d3835c615da27a367ca5455a5f956b3910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/4167057b32b5de3dff33cef2dcfa08c3f38f0fe4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/9999years/git-prole/compare/refs/tags/v0.5.1...v0.5.3
-
-Changelog: https://github.com/9999years/git-prole/releases/tag/v0.5.3
 ---
- pkgs/by-name/gi/git-prole/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/ghidra/extensions.nix     |  1 +
+ .../ghidra/extensions/wasm/default.nix        | 43 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/security/ghidra/extensions/wasm/default.nix
 
-diff --git a/pkgs/by-name/gi/git-prole/package.nix b/pkgs/by-name/gi/git-prole/package.nix
-index 9519c7840eeb..d303c2394776 100644
---- a/pkgs/by-name/gi/git-prole/package.nix
-+++ b/pkgs/by-name/gi/git-prole/package.nix
-@@ -7,7 +7,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.5.1";
-+  version = "0.5.3";
- in
- rustPlatform.buildRustPackage {
-   pname = "git-prole";
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "9999years";
-     repo = "git-prole";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jJEskahZRCpM2WEH4myTLfowQxEJ4WCNXbTwGkwBHnY=";
-+    hash = "sha256-QwLkByC8gdAnt6geZS285ErdH8nfV3vsWjMF4hTzq9Y=";
-   };
+diff --git a/pkgs/tools/security/ghidra/extensions.nix b/pkgs/tools/security/ghidra/extensions.nix
+index a94d6d290e50..d8b76862e743 100644
+--- a/pkgs/tools/security/ghidra/extensions.nix
++++ b/pkgs/tools/security/ghidra/extensions.nix
+@@ -31,4 +31,5 @@ lib.makeScope newScope (self: {
  
--  cargoHash = "sha256-u4UJH+dIDI+I6fEQTRe3RRufYZwxBENxnwULSSCOZF8=";
-+  cargoHash = "sha256-K4gIvK0qxMJh9SXF9JZFacDKv6TwvDQe8JVX2rtq/hU=";
+   sleighdevtools = self.callPackage ./extensions/sleighdevtools { inherit ghidra; };
  
-   nativeCheckInputs = [
-     git
++  wasm = self.callPackage ./extensions/wasm { inherit ghidra; };
+ })
+diff --git a/pkgs/tools/security/ghidra/extensions/wasm/default.nix b/pkgs/tools/security/ghidra/extensions/wasm/default.nix
+new file mode 100644
+index 000000000000..b8c8eaff8001
+--- /dev/null
++++ b/pkgs/tools/security/ghidra/extensions/wasm/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGhidraExtension,
++  ghidra,
++  ant,
++}:
++let
++  version = "2.3.1";
++in
++buildGhidraExtension {
++  pname = "wasm";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "nneonneo";
++    repo = "ghidra-wasm-plugin";
++    rev = "v${version}";
++    hash = "sha256-aoSMNzv+TgydiXM4CbvAyu/YsxmdZPvpkZkYEE3C+V4=";
++  };
++
++  nativeBuildInputs = [ ant ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    # this doesn't really compile, it compresses sinc into sla
++    pushd data
++    ant -f build.xml -Dghidra.install.dir=${ghidra}/lib/ghidra sleighCompile
++    popd
++
++    runHook postConfigure
++  '';
++
++  meta = {
++    description = "Ghidra Wasm plugin with disassembly and decompilation support";
++    homepage = "https://github.com/nneonneo/ghidra-wasm-plugin";
++    downloadPage = "https://github.com/nneonneo/ghidra-wasm-plugin/releases/tag/v${version}";
++    changelog = "https://github.com/nneonneo/ghidra-wasm-plugin/releases/tag/v${version}";
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.BonusPlay ];
++  };
++}

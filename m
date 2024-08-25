@@ -1,15 +1,22 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 2.6.0 -> 2.6.1
-Date: Sun, 25 Aug 2024 17:58:04 +0000
-Message-ID: <337305.c2308941708@nixpkgs.nixlore.dev>
-In-Reply-To: <337305@nixpkgs.nixlore.dev>
-References: <337305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
+Date: Sun, 25 Aug 2024 17:59:50 +0000
+Message-ID: <337289.rc1730404249@nixpkgs.nixlore.dev>
+In-Reply-To: <337289.rc1730397474@nixpkgs.nixlore.dev>
+References: <337289@nixpkgs.nixlore.dev> <337289.rc1730397474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337305#issuecomment-2308941708
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#discussion_r1730404249
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS: I'd like to backport it to release-24.05 as that version is quite old and https://geti2p.net/en/blog/post/2024/07/19/2.6.0-Release introduced some cleanup so older routers are less preferred and might have a chance to be rejected at some point ...
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -18,6 +18,7 @@ let
+>    busIDType = lib.types.strMatching "([[:print:]]+[\:\@][0-9]{1,3}\:[0-9]{1,2}\:[0-9])?";
+>    ibtSupport = cfg.open || (nvidia_x11.ibtSupport or false);
+>    settingsFormat = pkgs.formats.keyValue { };
+> +  isOpen = cfg.open == true;
+
+TIL, I'll apply the changes when I get the opportunity

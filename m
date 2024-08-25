@@ -1,15 +1,15 @@
-From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
+From: "Jake-Moss" <Jake-Moss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vkd3d-proton_2023-04-21_=E2=86=92_2.13?=
-Date: Fri, 23 Aug 2024 15:28:36 +0000
-Message-ID: <331604.closed.1724426916@nixpkgs.nixlore.dev>
-In-Reply-To: <331604@nixpkgs.nixlore.dev>
-References: <331604@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313 --enable-experimental-jit
+Date: Sun, 25 Aug 2024 01:50:12 +0000
+Message-ID: <331764.c2308615401@nixpkgs.nixlore.dev>
+In-Reply-To: <331764@nixpkgs.nixlore.dev>
+References: <331764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331604
-X-GitHub-Login: name-tar-xz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331764#issuecomment-2308615401
+X-GitHub-Login: Jake-Moss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Also broken on 3.13.0rc1

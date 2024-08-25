@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks-packages-updater: move to by-name
-Date: Sun, 25 Aug 2024 12:43:24 +0000
-Message-ID: <337033.c2308819169@nixpkgs.nixlore.dev>
-In-Reply-To: <337033@nixpkgs.nixlore.dev>
-References: <337033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hxtools: init at 2023122
+Date: Sun, 25 Aug 2024 12:46:03 +0000
+Message-ID: <337016.rc1730329435@nixpkgs.nixlore.dev>
+In-Reply-To: <337016.rc1730046446@nixpkgs.nixlore.dev>
+References: <337016@nixpkgs.nixlore.dev> <337016.rc1730046446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337033#issuecomment-2308819169
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016#discussion_r1730329435
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is because for some packages you have to customize the callPackage call. You can find several matches in all-packages.nix
+> diff --git a/pkgs/by-name/hx/hxtools/package.nix b/pkgs/by-name/hx/hxtools/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      mit
+> +      bsd2Patent
+> +      lgpl21Plus
+> +      gpl2Plus
+> +    ];
+> +    maintainers = with maintainers; [ meator ];
+> +    platforms = platforms.all;
+> +  };
+
+use of `with lib;` is considered as an anti-pattern. See #208242

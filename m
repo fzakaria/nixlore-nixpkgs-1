@@ -1,47 +1,97 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: remove mredaelli from meta.maintainers
-Date: Sun, 25 Aug 2024 16:44:28 +0000
-Message-ID: <337294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: remove mredaelli from meta.maintainers
+Date: Sun, 25 Aug 2024 16:44:29 +0000
+Message-ID: <337294.patch.3b5f89df442a@nixpkgs.nixlore.dev>
+In-Reply-To: <337294@nixpkgs.nixlore.dev>
+References: <337294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337294/commits/3b5f89df442a83a048ca5a911c1066da0e0d82ec
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+mredaelli is inactive.
 ---
+ pkgs/applications/misc/tickrs/default.nix            | 2 +-
+ pkgs/development/python-modules/affine/default.nix   | 2 +-
+ pkgs/development/python-modules/cartopy/default.nix  | 2 +-
+ pkgs/development/python-modules/gentools/default.nix | 2 +-
+ pkgs/development/python-modules/pyepsg/default.nix   | 2 +-
+ pkgs/development/python-modules/snuggs/default.nix   | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337294
-base-commit: e69fc881bb11a8280c2cdf94c1aaf391ef3e3677
+diff --git a/pkgs/applications/misc/tickrs/default.nix b/pkgs/applications/misc/tickrs/default.nix
+index 29587be9bcde..f2cc437ab9b6 100644
+--- a/pkgs/applications/misc/tickrs/default.nix
++++ b/pkgs/applications/misc/tickrs/default.nix
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/tarkah/tickrs";
+     changelog = "https://github.com/tarkah/tickrs/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mredaelli ];
++    maintainers = with maintainers; [ ];
+     mainProgram = "tickrs";
+   };
+ }
+diff --git a/pkgs/development/python-modules/affine/default.nix b/pkgs/development/python-modules/affine/default.nix
+index c86ad95b71d6..50ad44f34cc1 100644
+--- a/pkgs/development/python-modules/affine/default.nix
++++ b/pkgs/development/python-modules/affine/default.nix
+@@ -29,6 +29,6 @@ buildPythonPackage rec {
+     description = "Matrices describing affine transformation of the plane";
+     license = licenses.bsd3;
+     homepage = "https://github.com/rasterio/affine";
+-    maintainers = with maintainers; [ mredaelli ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index 06437870fae5..dbd7659ab81e 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -104,6 +104,6 @@ buildPythonPackage rec {
+     mainProgram = "feature_download";
+     license = licenses.lgpl3Plus;
+     homepage = "https://scitools.org.uk/cartopy/docs/latest/";
+-    maintainers = with maintainers; [ mredaelli ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/gentools/default.nix b/pkgs/development/python-modules/gentools/default.nix
+index 8ecaecbee472..d2bb35462ead 100644
+--- a/pkgs/development/python-modules/gentools/default.nix
++++ b/pkgs/development/python-modules/gentools/default.nix
+@@ -35,6 +35,6 @@ buildPythonPackage rec {
+     homepage = "https://gentools.readthedocs.io/";
+     changelog = "https://github.com/ariebovenberg/gentools/blob/v${version}/CHANGELOG.rst";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mredaelli ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pyepsg/default.nix b/pkgs/development/python-modules/pyepsg/default.nix
+index f7b7a3e11a6a..47cf101d674b 100644
+--- a/pkgs/development/python-modules/pyepsg/default.nix
++++ b/pkgs/development/python-modules/pyepsg/default.nix
+@@ -23,6 +23,6 @@ buildPythonPackage rec {
+     description = "Simple Python interface to epsg.io";
+     license = licenses.lgpl3;
+     homepage = "https://pyepsg.readthedocs.io/en/latest/";
+-    maintainers = with maintainers; [ mredaelli ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/snuggs/default.nix b/pkgs/development/python-modules/snuggs/default.nix
+index 914166113170..b742c8d6985a 100644
+--- a/pkgs/development/python-modules/snuggs/default.nix
++++ b/pkgs/development/python-modules/snuggs/default.nix
+@@ -47,6 +47,6 @@ buildPythonPackage rec {
+     description = "S-expressions for Numpy";
+     license = licenses.mit;
+     homepage = "https://github.com/mapbox/snuggs";
+-    maintainers = with maintainers; [ mredaelli ];
++    maintainers = with maintainers; [ ];
+   };
+ }

@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sun, 25 Aug 2024 13:36:55 +0000
-Message-ID: <324911.rc1730352103@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 13:49:26 +0000
+Message-ID: <324911.rc1730357697@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1730203231@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1730203231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1730352103
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1730357697
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,9 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Enable the xen:/// connection in virt-manager by default if the user has the module enabled.
 > +    programs.dconf.profiles.user.databases = lib.lists.optional config.programs.virt-manager.enable [
 
-With this option enabled, one test fails, I have disabled it.
-```shell
-    sed -i '/libxlxml2domconfigtest/d' tests/meson.build
-```
+Looks like a lot of patching is needed.
 
-Then virt-manager can connect to Xen, and it works, but trying to create a VM fails with qemu not found at `/usr/xen/...` error
+OR we can try to override `LIBXL_*_DIR` during build time. Hopefully it works.

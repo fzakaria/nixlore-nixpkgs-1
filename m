@@ -1,51 +1,94 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "Mel Bourgeois" <mason.bourgeois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/keymapp: init
-Date: Sun, 25 Aug 2024 00:34:33 +0000
-Message-ID: <337132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/keymapp: init
+Date: Sun, 25 Aug 2024 00:34:34 +0000
+Message-ID: <337132.patch.2534b3214a3f@nixpkgs.nixlore.dev>
+In-Reply-To: <337132@nixpkgs.nixlore.dev>
+References: <337132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337132/commits/2534b3214a3f34b5c9286309e490cf50b79fece7
 X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Sets up the necessary udev rules to flash keyboards from Keymapp. udev rules pulled [from here](https://github.com/zsa/wally/wiki/Linux-install#2-create-a-udev-rule-file).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Enabled the module and tested major functionality of keymapp: connecting to the keyboard, the heatmap, and flashing.
-
 ---
+ nixos/modules/module-list.nix      |  3 +-
+ nixos/modules/programs/keymapp.nix | 52 ++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/programs/keymapp.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337132
-base-commit: d8ce0089509b7edaa427be7f8117c8e5924c4697
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cf79c8b4792b..18f1f9aaeef9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -225,9 +225,10 @@
+   ./programs/kbdlight.nix
+   ./programs/kclock.nix
+   ./programs/kdeconnect.nix
++  ./programs/keymapp.nix
++  ./programs/kubeswitch.nix
+   ./programs/ladybird.nix
+   ./programs/lazygit.nix
+-  ./programs/kubeswitch.nix
+   ./programs/less.nix
+   ./programs/liboping.nix
+   ./programs/light.nix
+diff --git a/nixos/modules/programs/keymapp.nix b/nixos/modules/programs/keymapp.nix
+new file mode 100644
+index 000000000000..e56b5e3ca5b8
+--- /dev/null
++++ b/nixos/modules/programs/keymapp.nix
+@@ -0,0 +1,52 @@
++{
++  pkgs,
++  lib,
++  config,
++  ...
++}:
++
++let
++  cfg = config.programs.keymapp;
++in
++{
++  options.programs.keymapp = with lib; {
++    enable = mkEnableOption "Keymapp, a companion application for ZSA keyboards";
++
++    package = mkPackageOption pkgs "keymapp" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    # Note: being a member of the plugdev group isn't necessary for using keymapp,
++    # so it isn't handled here yet.
++    services.udev.extraRules = ''
++      # Rules for Oryx web flashing and live training
++      KERNEL=="hidraw*", ATTRS{idVendor}=="16c0", MODE="0664", GROUP="plugdev"
++      KERNEL=="hidraw*", ATTRS{idVendor}=="3297", MODE="0664", GROUP="plugdev"
++
++      # Legacy rules for live training over webusb (Not needed for firmware v21+)
++        # Rule for all ZSA keyboards
++        SUBSYSTEM=="usb", ATTR{idVendor}=="3297", GROUP="plugdev"
++        # Rule for the Moonlander
++        SUBSYSTEM=="usb", ATTR{idVendor}=="3297", ATTR{idProduct}=="1969", GROUP="plugdev"
++        # Rule for the Ergodox EZ
++        SUBSYSTEM=="usb", ATTR{idVendor}=="feed", ATTR{idProduct}=="1307", GROUP="plugdev"
++        # Rule for the Planck EZ
++        SUBSYSTEM=="usb", ATTR{idVendor}=="feed", ATTR{idProduct}=="6060", GROUP="plugdev"
++
++      # Wally Flashing rules for the Ergodox EZ
++      ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", ENV{ID_MM_DEVICE_IGNORE}="1"
++      ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789A]?", ENV{MTP_NO_PROBE}="1"
++      SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789ABCD]?", MODE:="0666"
++      KERNEL=="ttyACM*", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", MODE:="0666"
++
++      # Keymapp / Wally Flashing rules for the Moonlander and Planck EZ
++      SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE:="0666", SYMLINK+="stm32_dfu"
++      # Keymapp Flashing rules for the Voyager
++      SUBSYSTEMS=="usb", ATTRS{idVendor}=="3297", MODE:="0666", SYMLINK+="ignition_dfu"
++    '';
++  };
++
++  meta.maintainers = with lib.maintainers; [ smona ];
++}

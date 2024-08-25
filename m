@@ -1,40 +1,45 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "ReecerTV" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] telegram-bot-api: 7.11 -> 8.0
-Date: Sun, 25 Aug 2024 21:13:40 +0000
-Message-ID: <337340.patch.1aa5a568a6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] vscode-extensions.chanhx.crabviz: init at 0.4.0
+Date: Sun, 25 Aug 2024 21:13:41 +0000
+Message-ID: <337340.patch.bc7da8107fc8@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/1aa5a568a6a86acb70126fbecda22e58b64855a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/bc7da8107fc8c2527b1680e82b512c9a5be21f78
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/telegram-bot-api/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/by-name/te/telegram-bot-api/package.nix b/pkgs/by-name/te/telegram-bot-api/package.nix
-index e87de1d53f5e..608a1104570e 100644
---- a/pkgs/by-name/te/telegram-bot-api/package.nix
-+++ b/pkgs/by-name/te/telegram-bot-api/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f2af3a9bdc52..4d18e747dc67 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -903,6 +903,22 @@ let
+         };
+       };
  
- stdenv.mkDerivation {
-   pname = "telegram-bot-api";
--  version = "7.11";
-+  version = "8.0";
++      chanhx.crabviz = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "crabviz";
++          publisher = "chanhx";
++          version = "0.4.0";
++          hash = "sha256-SOsoSQLDNRqby91Ire4euSz6udRZI6G/RVloVjIvhUM=";
++        };
++        meta = {
++          description = "VSCode extension for generating call graphs based on LSP";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=chanhx.crabviz";
++          homepage = "https://github.com/chanhx/crabviz";
++          license = lib.licenses.asl20;
++          maintainers = with lib.maintainers; [ thtrf ];
++        };
++      };
++
+       charliermarsh.ruff = callPackage ./charliermarsh.ruff { };
  
-   src = fetchFromGitHub {
--    repo = "telegram-bot-api";
-     owner = "tdlib";
--    rev = "6d1b62b51bdc543c10f854aae751e160e5b7b9c5";
--    hash = "sha256-FLHAv9CQ90Jd2DnzQSRl5wHW6hnWUCz0Ap65Vjkgj0s=";
-+    repo = "telegram-bot-api";
-+    rev = "53e15345b04fcea73b415897f10d7543005044ce";
-+    hash = "sha256-OnYoJM2f9+/W4m1Ew9nDQQ/Mk0NnGr1dL5jCvLAXc1c=";
-     fetchSubmodules = true;
-   };
- 
+       cameron.vscode-pytest = buildVscodeMarketplaceExtension {

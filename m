@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r3n3gad3p3arl" <20760527+r3n3gad3p3arl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-36 -> 7.1.1-37
-Date: Sun, 25 Aug 2024 21:13:13 +0000
-Message-ID: <337341.patch.023050682b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <337341@nixpkgs.nixlore.dev>
-References: <337341@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] openutau: bump dotnet version 7 -> 8
+Date: Sun, 25 Aug 2024 21:13:14 +0000
+Message-ID: <337340.patch.71b36a1b261c@nixpkgs.nixlore.dev>
+In-Reply-To: <337340@nixpkgs.nixlore.dev>
+References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337341/commits/023050682b6bd8eecf5ef0784a53a291e146daee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/71b36a1b261c7802c9b94e7dcc99b9e765a7249e
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/openutau/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 1a45480cb3ee..7175287db1a0 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-36";
-+  version = "7.1.1-37";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-Y/tj8IAhsCFK7Yd0MXZ8X6AOLxICyVOIaSaQveMf17k=";
-+    hash = "sha256-dlcyCJw/tytb6z5VaogblUlzBRYBtijUJbkX3vZdeEU=";
+diff --git a/pkgs/applications/audio/openutau/default.nix b/pkgs/applications/audio/openutau/default.nix
+index f797215b607b..4fdcebf26b69 100644
+--- a/pkgs/applications/audio/openutau/default.nix
++++ b/pkgs/applications/audio/openutau/default.nix
+@@ -19,8 +19,8 @@ buildDotnetModule rec {
+     hash = "sha256-HE0KxPKU7tYZbYiCL8sm6I/NZiX0MJktt+5d6qB1A2E=";
    };
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+-  dotnet-sdk = dotnetCorePackages.sdk_7_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_7_0;
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+ 
+   projectFile = "OpenUtau.sln";
+   nugetDeps = ./deps.nix;
+@@ -37,11 +37,11 @@ buildDotnetModule rec {
+   # socket cannot bind to localhost on darwin for tests
+   doCheck = !stdenv.isDarwin;
+ 
+-  # net7.0 replacement needed until upstream bumps to dotnet 7
++  # net8.0 replacement needed until upstream bumps to dotnet 8
+   postPatch = ''
+     substituteInPlace OpenUtau/OpenUtau.csproj OpenUtau.Test/OpenUtau.Test.csproj --replace \
+       '<TargetFramework>net6.0</TargetFramework>' \
+-      '<TargetFramework>net7.0</TargetFramework>'
++      '<TargetFramework>net8.0</TargetFramework>'
+ 
+     substituteInPlace OpenUtau/Program.cs --replace \
+       '/usr/bin/fc-match' \
+@@ -70,12 +70,7 @@ buildDotnetModule rec {
+       # some deps and worldline resampler
+       binaryNativeCode
+     ];
+-    license = with licenses; [
+-      # dotnet code and worldline resampler binary
+-      mit
+-      # worldline resampler binary - no source is available (hence "unfree") but usage of the binary is MIT
+-      unfreeRedistributable
+-    ];
++    license = licenses.mit;
+     maintainers = [ ];
+     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     mainProgram = "OpenUtau";

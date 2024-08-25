@@ -1,15 +1,16 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.open-clip-torch: fix failing tests
-Date: Sun, 25 Aug 2024 00:46:15 +0000
-Message-ID: <335712.closed.1724546775@nixpkgs.nixlore.dev>
-In-Reply-To: <335712@nixpkgs.nixlore.dev>
-References: <335712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gaphor: 2.8.2 -> 2.26.0
+Date: Sun, 25 Aug 2024 01:13:18 +0000
+Message-ID: <335627.r2259061356@nixpkgs.nixlore.dev>
+In-Reply-To: <335627@nixpkgs.nixlore.dev>
+References: <335627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335712
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627#pullrequestreview-2259061356
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The commit message should be `python312Packages.better-exceptions: init at 0.3.3`.
+Please also bring the commits in a sensible order. The package set should evaluate after every commit.

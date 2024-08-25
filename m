@@ -1,19 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "egasimus" <egasimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nvidia: softdep on nvidia-uvm fails with the open driver (breaks CUDA)
-Date: Sun, 25 Aug 2024 12:33:24 +0000
-Message-ID: <334180.c2308815533@nixpkgs.nixlore.dev>
-In-Reply-To: <334180@nixpkgs.nixlore.dev>
-References: <334180@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Sun, 25 Aug 2024 15:08:45 +0000
+Message-ID: <334374.c2308889187@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334180#issuecomment-2308815533
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2308889187
+X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * What's up with the udev scripts that consistently fail?
-
-It runs too early, when the driver is loaded but before the driver is bound to the hardware would be my guess.
-
-Specifically https://github.com/NixOS/nixpkgs/blob/797f7dc49e0bc7fab4b57c021cdf68f595e47841/nixos/modules/hardware/video/nvidia.nix#L280 is not restricted to the type of udev events, so they are executed on all events, even those where the driver isn't yet completely ready for initialization.
+I agree to license all of my past contributions to [mayflower/yarn2nix-moretea](https://github.com/mayflower/yarn2nix-moretea), [nix-community/yarn2nix](https://github.com/nix-community/yarn2nix), and the pkgs/development/tools/yarn2nix-moretea directory of [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs) under the MIT license used by Nixpkgs.

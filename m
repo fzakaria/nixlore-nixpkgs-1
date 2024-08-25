@@ -1,13 +1,13 @@
-From: "meator" <meator@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hxtools: init at 2023122
-Date: Sun, 25 Aug 2024 12:56:17 +0000
-Message-ID: <337016.rc1730331291@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 12:58:32 +0000
+Message-ID: <337016.rc1730332283@nixpkgs.nixlore.dev>
 In-Reply-To: <337016.rc1730046446@nixpkgs.nixlore.dev>
 References: <337016@nixpkgs.nixlore.dev> <337016.rc1730046446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016#discussion_r1730331291
-X-GitHub-Login: meator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016#discussion_r1730332283
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.all;
 > +  };
 
-The documentation suggests looking at other already existing packages for inspiration for newcomers. A simple grep for `meta = with lib` shows many results. I copied this thing from some other package, but I'll change it if it's considered an anti-pattern.
+no worries. i also hadn't had it on my mind when reviewing and only stumbled over it in another pr.

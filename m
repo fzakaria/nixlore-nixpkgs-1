@@ -1,19 +1,19 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graylog rootPasswordSha2 never works, no login possible
-Date: Sun, 25 Aug 2024 14:56:40 +0000
-Message-ID: <336972.c2308884655@nixpkgs.nixlore.dev>
-In-Reply-To: <336972@nixpkgs.nixlore.dev>
-References: <336972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: add desktop entry & icon, enable wayland ime
+Date: Sun, 25 Aug 2024 15:05:00 +0000
+Message-ID: <337021.r2259318447@nixpkgs.nixlore.dev>
+In-Reply-To: <337021@nixpkgs.nixlore.dev>
+References: <337021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336972#issuecomment-2308884655
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337021#pullrequestreview-2259318447
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-service.opensearch.settings."search.max_aggregation_rewrite_filters" = "0";
-```
+Approved.
 
-should do it
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justanotherariel" <ariel@ebersberger.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] morgen: 3.5.1 -> 3.5.5
-Date: Sun, 25 Aug 2024 19:41:01 +0000
-Message-ID: <337320.patch.1620cf62264d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] morgen: electron_29 -> electron_30
+Date: Sun, 25 Aug 2024 19:41:02 +0000
+Message-ID: <337320.patch.fdd1865a4853@nixpkgs.nixlore.dev>
 In-Reply-To: <337320@nixpkgs.nixlore.dev>
 References: <337320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337320/commits/1620cf62264da436a4d527662b1f209004031f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337320/commits/fdd1865a4853bcc5f713bb0fe9c34ac5a682e386
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48a9a6a9b3de23f3025d0489dc8adba24bd33460)
+(cherry picked from commit 4a463f1c60d9e37f34b93a02b713a948c3d833b2)
 ---
- pkgs/applications/office/morgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
-index 56ab32c3439c..522a43881180 100644
---- a/pkgs/applications/office/morgen/default.nix
-+++ b/pkgs/applications/office/morgen/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 67abe98a43af..01ad5173c63e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10663,7 +10663,7 @@ with pkgs;
+   mole = callPackage ../tools/networking/mole { };
  
- stdenv.mkDerivation rec {
-   pname = "morgen";
--  version = "3.5.1";
-+  version = "3.5.5";
- 
-   src = fetchurl {
-     url = "https://dl.todesktop.com/210203cqcj00tw1/versions/${version}/linux/deb";
--    hash = "sha256-YvgVCviqAuGlT61ANktztzqRYBtROsVrScGMxY6IeEs=";
-+    hash = "sha256-xT/mV54L2tXiQnUR7K/h61FsHtF16siEExM/I0mSy+8=";
+   morgen = callPackage ../applications/office/morgen {
+-    electron = electron_29;
++    electron = electron_30;
    };
  
-   nativeBuildInputs = [
+   mosh = callPackage ../tools/networking/mosh { };

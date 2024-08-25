@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.05] olm: mark as vulnerable
-Date: Sun, 25 Aug 2024 06:28:17 +0000
-Message-ID: <335189.c2308675091@nixpkgs.nixlore.dev>
-In-Reply-To: <335189@nixpkgs.nixlore.dev>
-References: <335189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Sun, 25 Aug 2024 07:16:01 +0000
+Message-ID: <335342.c2308709912@nixpkgs.nixlore.dev>
+In-Reply-To: <335342@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335189#issuecomment-2308675091
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2308709912
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now also backports https://github.com/NixOS/nixpkgs/pull/336828. I will merge this once https://github.com/NixOS/nixpkgs/pull/336901 hits 24.05.
+> This should probably target at least 2.24.4 given [NixOS/nix#11360](https://github.com/NixOS/nix/pull/11360)? I’m hoping that the macOS performance regressions can be addressed soon though, given the promising results on the PR I was pinged on…
+
+I would suggest to just update to 2.24.4 in a different pull request, since I don't want to accumulate many changes in this pull request.

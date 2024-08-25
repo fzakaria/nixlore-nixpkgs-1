@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender seg fault on nixos-24.05
-Date: Sun, 25 Aug 2024 05:07:50 +0000
-Message-ID: <334143.c2308657414@nixpkgs.nixlore.dev>
-In-Reply-To: <334143@nixpkgs.nixlore.dev>
-References: <334143@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nvidia: softdep on nvidia-uvm fails with the open driver (breaks CUDA)
+Date: Sun, 25 Aug 2024 12:33:24 +0000
+Message-ID: <334180.c2308815533@nixpkgs.nixlore.dev>
+In-Reply-To: <334180@nixpkgs.nixlore.dev>
+References: <334180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334143#issuecomment-2308657414
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334180#issuecomment-2308815533
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is indeed likely the linked issue, which is not really Blender-specific, but instead a generic issue with OpenGL runtime mismatches. Please ensure and verify that Blender is coming from the same nixpkgs commit that NixOS is (e.g., Blender is not from Home Manager), and that the system has been rebooted since the last nixpkgs update.
+> * What's up with the udev scripts that consistently fail?
+
+It runs too early, when the driver is loaded but before the driver is bound to the hardware would be my guess.
+
+Specifically https://github.com/NixOS/nixpkgs/blob/797f7dc49e0bc7fab4b57c021cdf68f595e47841/nixos/modules/hardware/video/nvidia.nix#L280 is not restricted to the type of udev events, so they are executed on all events, even those where the driver isn't yet completely ready for initialization.

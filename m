@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/firewall: fix reverse path check failures with IPsec
-Date: Sun, 25 Aug 2024 15:47:06 +0000
-Message-ID: <337237.merged.1724600826@nixpkgs.nixlore.dev>
-In-Reply-To: <337237@nixpkgs.nixlore.dev>
-References: <337237@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5: missing candidate preview popup in non-posix shells
+Date: Sun, 25 Aug 2024 15:47:44 +0000
+Message-ID: <337249.c2308902522@nixpkgs.nixlore.dev>
+In-Reply-To: <337249@nixpkgs.nixlore.dev>
+References: <337249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337237
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337249#issuecomment-2308902522
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4a8913ca7b9bfc7477fe1c3d872d484b0d467a37.
+Can't repro, sounds like incorrect config.
+Use `fcitx5-diagnose` maybe and see what's up.
+Also please specify what app you tried it in, if it's running in native wayland or not, etc.

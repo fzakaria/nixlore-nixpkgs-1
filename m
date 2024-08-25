@@ -1,15 +1,27 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: 1.7.5 -> 1.7.7; clash-verge-rev: build from source; clash-verge-rev: add bot-wxt1221 as maintainers;
-Date: Sun, 25 Aug 2024 14:05:32 +0000
-Message-ID: <335998.c2308863926@nixpkgs.nixlore.dev>
-In-Reply-To: <335998@nixpkgs.nixlore.dev>
-References: <335998@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 14:09:47 +0000
+Message-ID: <335998.rc1730366600@nixpkgs.nixlore.dev>
+In-Reply-To: <335998.rc1730270680@nixpkgs.nixlore.dev>
+References: <335998@nixpkgs.nixlore.dev> <335998.rc1730270680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335998#issuecomment-2308863926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335998#discussion_r1730366600
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linsui linkFarm can't be. clash-verge shouldn't be symbol linked because it find mihomo in it's runtime directory.
+> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
+> @@ -1,66 +1,103 @@
+> [...]
+> +    src
+> +    version
+> +    meta
+> +    ;
+> +
+> +  nativeBuildInputs = [
+> +    wrapGAppsHook3
+> +  ];
+
+This was required.

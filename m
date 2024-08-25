@@ -1,17 +1,24 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: 2.5.0 -> 2.5.1
-Date: Sun, 25 Aug 2024 23:18:46 +0000
-Message-ID: <337342.r2259396034@nixpkgs.nixlore.dev>
-In-Reply-To: <337342@nixpkgs.nixlore.dev>
-References: <337342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freebsd: set `BOOTSTRAPPING` when building for Linux
+Date: Sun, 25 Aug 2024 23:19:57 +0000
+Message-ID: <337351.rc1730450881@nixpkgs.nixlore.dev>
+In-Reply-To: <337351.patch.df1ec7d0937f@nixpkgs.nixlore.dev>
+References: <337351@nixpkgs.nixlore.dev> <337351.patch.df1ec7d0937f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337342#pullrequestreview-2259396034
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337351#discussion_r1730450881
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+> @@ -89,6 +89,7 @@ lib.makeOverridable (
+>        # Since STRIP in `makeFlags` has to be a flag, not the binary itself
+>        STRIPBIN = "${stdenv'.cc.bintools.targetPrefix}strip";
+>      }
+> +    // lib.optionalAttrs (!stdenv.hostPlatform.isFreeBSD) { BOOTSTRAPPING = true; }
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+```suggestion
+    // lib.optionalAttrs (!stdenv.hostPlatform.isFreeBSD) { env.BOOTSTRAPPING = true; }
+```

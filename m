@@ -1,22 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
-Date: Sun, 25 Aug 2024 17:11:55 +0000
-Message-ID: <337289.rc1730397609@nixpkgs.nixlore.dev>
-In-Reply-To: <337289.rc1730397474@nixpkgs.nixlore.dev>
-References: <337289@nixpkgs.nixlore.dev> <337289.rc1730397474@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313FreeThreading
+Date: Sun, 25 Aug 2024 17:12:13 +0000
+Message-ID: <337293.c2308928768@nixpkgs.nixlore.dev>
+In-Reply-To: <337293@nixpkgs.nixlore.dev>
+References: <337293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#discussion_r1730397609
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337293#issuecomment-2308928768
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -18,6 +18,7 @@ let
->    busIDType = lib.types.strMatching "([[:print:]]+[\:\@][0-9]{1,3}\:[0-9]{1,2}\:[0-9])?";
->    ibtSupport = cfg.open || (nvidia_x11.ibtSupport or false);
->    settingsFormat = pkgs.formats.keyValue { };
-> +  isOpen = cfg.open == true;
+Tracking upstream at https://github.com/python/cpython/issues/123310
 
-(Might need to reorder the assertions to change the evaluation order)
+> btw, why the cpython interpreter packages doesn't have maintainers?
+
+Why do many things have unresponsive maintainers? Not sure formal maintainership matters a lot in nixpkgs.

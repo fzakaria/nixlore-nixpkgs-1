@@ -1,76 +1,53 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] naja: 0-unstable-2024-07-21 -> 0-unstable-2024-08-27, fix darwin
-Date: Sun, 25 Aug 2024 16:32:03 +0000
-Message-ID: <337288.patch.26ed90f28f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <337288@nixpkgs.nixlore.dev>
-References: <337288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/nvidia: various fixes
+Date: Sun, 25 Aug 2024 16:32:20 +0000
+Message-ID: <337289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337288/commits/26ed90f28f2d4ed425aa17702dd2832ed78c73fd
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Cosima Neidahl <opna2608@protonmail.com>
----
- pkgs/by-name/na/naja/package.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
-index dd0903a21f29..ba20cacf8d0c 100644
---- a/pkgs/by-name/na/naja/package.nix
-+++ b/pkgs/by-name/na/naja/package.nix
-@@ -15,20 +15,20 @@
- }:
- stdenv.mkDerivation {
-   pname = "naja";
--  version = "0-unstable-2024-07-21";
-+  version = "0-unstable-2024-08-27";
- 
-   src = fetchFromGitHub {
-     owner = "najaeda";
-     repo = "naja";
--    rev = "8c068f3bd1bbd57b851547f191a58a375fd35cda";
--    hash = "sha256-aUYPJGr4D5n92fp0namPT6I/gMRZoF7YHnB7GoRzwYI=";
-+    rev = "ca7a544d16abb31d6992e702ccbd97be3a644c08";
-+    hash = "sha256-lmgXv2nmmjKph0Tf9ZvV3kQBtbiGXYA7jrE77cgM+KU=";
-     fetchSubmodules = true;
-   };
- 
-   outputs = [
--    "dev"
--    "lib"
-     "out"
-+    "lib"
-+    "dev"
-   ];
- 
-   strictDeps = true;
-@@ -51,10 +51,14 @@ stdenv.mkDerivation {
-     tbb_2021_11
-   ];
- 
--  cmakeFlags = [
--    (lib.cmakeBool "CPPTRACE_USE_EXTERNAL_LIBDWARF" true)
--    (lib.cmakeBool "CPPTRACE_USE_EXTERNAL_ZSTD" true)
--  ];
-+  cmakeFlags =
-+    [
-+      (lib.cmakeBool "CPPTRACE_USE_EXTERNAL_LIBDWARF" true)
-+      (lib.cmakeBool "CPPTRACE_USE_EXTERNAL_ZSTD" true)
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" "10.14") # For aligned allocation
-+    ];
- 
-   doCheck = true;
- 
-@@ -67,7 +71,5 @@ stdenv.mkDerivation {
-     ];
-     mainProgram = "naja_edit";
-     platforms = lib.platforms.all;
--    # "aligned deallocation function of type [...] is only available on macOS 10.13 or newer" even with 11.0 SDK
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+Cleaning up my backlog
+- Remove unused `libnvidia-pkcs11.so` - https://github.com/NixOS/nixpkgs/issues/273064
+- Make the driver version a mandatory choice for new releases - https://github.com/NixOS/nixpkgs/pull/329450#issuecomment-2271681614
+  - Also add a release note about this change
+- Allow the GSP to be toggled for the proprietary driver - https://github.com/NixOS/nixpkgs/issues/323886
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337289
+base-commit: 5f18935823d9f24811c4e17bbfa209097bd34cf0

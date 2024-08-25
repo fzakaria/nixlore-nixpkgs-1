@@ -1,17 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrdude: 7.3 -> 8.0
-Date: Sun, 25 Aug 2024 06:43:03 +0000
-Message-ID: <337100.r2259175140@nixpkgs.nixlore.dev>
-In-Reply-To: <337100@nixpkgs.nixlore.dev>
-References: <337100@nixpkgs.nixlore.dev>
+Subject: Re: Type checking is broken when using `oneOf`
+Date: Sun, 25 Aug 2024 06:52:29 +0000
+Message-ID: <337108.c2308680328@nixpkgs.nixlore.dev>
+In-Reply-To: <337108@nixpkgs.nixlore.dev>
+References: <337108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337100#pullrequestreview-2259175140
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337108#issuecomment-2308680328
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is an issue with the submodules `check` function.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+As the first `check` succeeds, the second never gets called.
+
+A "deep checking" `check` function would probably blow up evaluation time for a barely used edgecase.
+
+Feel free to overwrite the `check` for each member of the union, to allow for proper type selection.

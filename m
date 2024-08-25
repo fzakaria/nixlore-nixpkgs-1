@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_19: 19.1.0-rc2 -> 19.1.0-rc3
-Date: Sun, 25 Aug 2024 03:04:42 +0000
-Message-ID: <336228.merged.1724555082@nixpkgs.nixlore.dev>
-In-Reply-To: <336228@nixpkgs.nixlore.dev>
-References: <336228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: use nvidia explicit sync vendored patches
+Date: Sun, 25 Aug 2024 06:06:06 +0000
+Message-ID: <336304.c2308669594@nixpkgs.nixlore.dev>
+In-Reply-To: <336304@nixpkgs.nixlore.dev>
+References: <336304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336228
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336304#issuecomment-2308669594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9cb9aca2ef317e83a892e11c118f4c8fdac8596.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/failing-to-build-librewolf-unstable-package/51120/2

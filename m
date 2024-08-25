@@ -1,45 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "goatastronaut0212" <goatastronaut0212@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] paperless-ngx: fix tests with OCRmyPDF 16.6
-Date: Sun, 25 Aug 2024 21:13:43 +0000
-Message-ID: <337340.patch.8b81bddc76dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] unciv: 4.14.5-patch1 -> 4.14.9
+Date: Sun, 25 Aug 2024 21:13:44 +0000
+Message-ID: <337340.patch.d25befdbcf8f@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/8b81bddc76ddcb6ef510fbfbd816e4678558e499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/d25befdbcf8f8e27c6318b7c966c7105583eea8d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/un/unciv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 144e2b0cefde..7dee06aac9a0 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch2
- , buildNpmPackage
- , nixosTests
- , gettext
-@@ -141,6 +142,14 @@ python.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/by-name/un/unciv/package.nix b/pkgs/by-name/un/unciv/package.nix
+index 31e697a098d4..4357cb4bd97d 100644
+--- a/pkgs/by-name/un/unciv/package.nix
++++ b/pkgs/by-name/un/unciv/package.nix
+@@ -10,7 +10,7 @@
+ , libXxf86vm
+ }:
+ let
+-  version = "4.14.5-patch1";
++  version = "4.14.9";
  
-   inherit version src;
+   desktopItem = makeDesktopItem {
+     name = "unciv";
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "ocrmypdf-16.6-compat.patch";
-+      url = "https://github.com/paperless-ngx/paperless-ngx/commit/d1f255a22ea53712cb9101277ec57ea1976f9c02.patch?full_index=1";
-+      hash = "sha256-V2nnNeNCcfSrjOttQ5rgDj7gnxpfpBPVeDDnMea0C3U=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # pytest-xdist makes the tests flaky
-     substituteInPlace src/setup.cfg \
+   src = fetchurl {
+     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
+-    hash = "sha256-NJFv6gdNms+qcouqR/NILnT+l6z0+vOU4bGT6FqaIUw=";
++    hash = "sha256-CmdQ4gEOu9U2e9Wk94uRCRq3OAEuncCAkV+ut4Chy9Q=";
+   };
+ 
+   dontUnpack = true;

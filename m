@@ -1,15 +1,17 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'IPsec Settings...' button greyed out in Plasma L2TP networkmanager GUI
-Date: Sun, 25 Aug 2024 11:04:29 +0000
-Message-ID: <336660.c2308782953@nixpkgs.nixlore.dev>
-In-Reply-To: <336660@nixpkgs.nixlore.dev>
-References: <336660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-next: Init at 3.5.1
+Date: Sun, 25 Aug 2024 11:15:35 +0000
+Message-ID: <336735.r2259217152@nixpkgs.nixlore.dev>
+In-Reply-To: <336735@nixpkgs.nixlore.dev>
+References: <336735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336660#issuecomment-2308782953
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336735#pullrequestreview-2259217152
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it's actually works, thank you @dkosovic. I made  https://github.com/NixOS/nixpkgs/commit/9e4846033d127b5c6df66d8488db3fb618710b7b and will open a PR here when I got time.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

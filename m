@@ -1,49 +1,99 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meilisearch: fix build with rust 1.80
-Date: Sun, 25 Aug 2024 19:56:39 +0000
-Message-ID: <337325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: fix build with rust 1.80
+Date: Sun, 25 Aug 2024 19:56:40 +0000
+Message-ID: <337325.patch.52a95e306d45@nixpkgs.nixlore.dev>
+In-Reply-To: <337325@nixpkgs.nixlore.dev>
+References: <337325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337325/commits/52a95e306d4550318f6c1e94e13cf902b52a6189
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #337208
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/meilisearch/Cargo.lock    |  8 +++---
+ pkgs/servers/search/meilisearch/default.nix   |  5 ++++
+ .../search/meilisearch/time-crate.patch       | 28 +++++++++++++++++++
+ 3 files changed, 37 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/search/meilisearch/time-crate.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337325
-base-commit: 5f18935823d9f24811c4e17bbfa209097bd34cf0
+diff --git a/pkgs/servers/search/meilisearch/Cargo.lock b/pkgs/servers/search/meilisearch/Cargo.lock
+index 3c728f348192..51df0ea7bbb1 100644
+--- a/pkgs/servers/search/meilisearch/Cargo.lock
++++ b/pkgs/servers/search/meilisearch/Cargo.lock
+@@ -5098,9 +5098,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "time"
+-version = "0.3.34"
++version = "0.3.36"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+ dependencies = [
+  "deranged",
+  "itoa",
+@@ -5121,9 +5121,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+ 
+ [[package]]
+ name = "time-macros"
+-version = "0.2.17"
++version = "0.2.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+ dependencies = [
+  "num-conv",
+  "time-core",
+diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
+index efbef3bed8fd..cbb440086976 100644
+--- a/pkgs/servers/search/meilisearch/default.nix
++++ b/pkgs/servers/search/meilisearch/default.nix
+@@ -23,6 +23,11 @@ rustPlatform.buildRustPackage {
+     hash = "sha256-fPXhayS8OKiiiDvVvBry3njZ74/W6oVL0p85Z5qf3KA==";
+   };
+ 
++  cargoPatches = [
++    # fix build with Rust 1.80
++    ./time-crate.patch
++  ];
++
+   cargoBuildFlags = [ "--package=meilisearch" ];
+ 
+   cargoLock = {
+diff --git a/pkgs/servers/search/meilisearch/time-crate.patch b/pkgs/servers/search/meilisearch/time-crate.patch
+new file mode 100644
+index 000000000000..b0b81f65026d
+--- /dev/null
++++ b/pkgs/servers/search/meilisearch/time-crate.patch
+@@ -0,0 +1,28 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 3c728f348..51df0ea7b 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -5098,9 +5098,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.34"
+++version = "0.3.36"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
+++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
++ dependencies = [
++  "deranged",
++  "itoa",
++@@ -5121,9 +5121,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.17"
+++version = "0.2.18"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
+++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
++ dependencies = [
++  "num-conv",
++  "time-core",

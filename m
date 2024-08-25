@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
-Date: Sun, 25 Aug 2024 17:11:04 +0000
-Message-ID: <337289.rc1730397474@nixpkgs.nixlore.dev>
-In-Reply-To: <337289.patch.ef3b6ad33d4a@nixpkgs.nixlore.dev>
-References: <337289@nixpkgs.nixlore.dev> <337289.patch.ef3b6ad33d4a@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 17:11:55 +0000
+Message-ID: <337289.rc1730397609@nixpkgs.nixlore.dev>
+In-Reply-To: <337289.rc1730397474@nixpkgs.nixlore.dev>
+References: <337289@nixpkgs.nixlore.dev> <337289.rc1730397474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#discussion_r1730397474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#discussion_r1730397609
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    settingsFormat = pkgs.formats.keyValue { };
 > +  isOpen = cfg.open == true;
 
-Isn't the assertion enough to make sure cfg.open is a boolean?
+(Might need to reorder the assertions to change the evaluation order)

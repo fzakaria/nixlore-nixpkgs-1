@@ -1,74 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] cue: 0.10.1 -> 0.11.0
-Date: Sun, 25 Aug 2024 21:13:28 +0000
-Message-ID: <337340.patch.f995dcd4d7c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python312Packages.python-socks: 2.5.2 -> 2.5.3
+Date: Sun, 25 Aug 2024 21:13:29 +0000
+Message-ID: <337340.patch.d028ee002899@nixpkgs.nixlore.dev>
 In-Reply-To: <337340@nixpkgs.nixlore.dev>
 References: <337340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/f995dcd4d7c86b002ba0bb7ae662338d911f8fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340/commits/d028ee002899753157579ef60d0e58531b7effd0
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cue/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/python-socks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-index defd088b5bab..1459b58af045 100644
---- a/pkgs/by-name/cu/cue/package.nix
-+++ b/pkgs/by-name/cu/cue/package.nix
-@@ -2,6 +2,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   lib,
-+  stdenv,
-   installShellFiles,
-   testers,
-   cue,
-@@ -10,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
+index 41664ad7d9eb..5091b4b45207 100644
+--- a/pkgs/development/python-modules/python-socks/default.nix
++++ b/pkgs/development/python-modules/python-socks/default.nix
+@@ -18,7 +18,7 @@
  
- buildGoModule rec {
-   pname = "cue";
--  version = "0.10.1";
-+  version = "0.11.0";
+ buildPythonPackage rec {
+   pname = "python-socks";
+-  version = "2.5.2";
++  version = "2.5.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "cue-lang";
-     repo = "cue";
-     rev = "v${version}";
--    hash = "sha256-CwPD+JUoKcs0HqWuZYH2c8AdwK6X0SS3aNGpkcPZ4C4=";
-+    hash = "sha256-OneL29/d+OtOgcbCzl7B+sVsxF/gN2jA/36HthYXiQ0=";
+   disabled = pythonOlder "3.6.2";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "romis2012";
+     repo = "python-socks";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8qh7ohErK10RlVh4Zi1jBVmafWkGmLcGZsTDqE3dldY=";
++    hash = "sha256-KpL3MAPbeKQh/NZyXlAAB6O7ljx1bVMBRO8fGJT2Zvo=";
    };
  
--  vendorHash = "sha256-sLTpra7JwgF4l1UCrUtzQA4xrP4OqxBcZ1qEssBdFtk=";
-+  vendorHash = "sha256-jl8TR1kxame30l7DkfOEioWA9wK/ACTNofiTi++vjuI=";
- 
-   subPackages = [ "cmd/*" ];
- 
-@@ -31,7 +32,7 @@ buildGoModule rec {
-     "-X cuelang.org/go/cmd/cue/cmd.version=v${version}"
-   ];
- 
--  postInstall = ''
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd cue \
-       --bash <($out/bin/cue completion bash) \
-       --fish <($out/bin/cue completion fish) \
-@@ -50,11 +51,11 @@ buildGoModule rec {
-     };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Data constraint language which aims to simplify tasks involving defining and using data";
-     homepage = "https://cuelang.org/";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ aaronjheng ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ aaronjheng ];
-     mainProgram = "cue";
-   };
- }
+   build-system = [ setuptools ];

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenmath: 3.27-unstable-2024-06-20 -> 3.27-unstable-2024-08-24
-Date: Mon, 26 Aug 2024 21:53:34 +0000
-Message-ID: <337546.merged.1724709214@nixpkgs.nixlore.dev>
-In-Reply-To: <337546@nixpkgs.nixlore.dev>
-References: <337546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.pulseaudio: remove `with lib;`
+Date: Mon, 26 Aug 2024 21:55:48 +0000
+Message-ID: <337088.r2261717394@nixpkgs.nixlore.dev>
+In-Reply-To: <337088@nixpkgs.nixlore.dev>
+References: <337088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337546
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337088#pullrequestreview-2261717394
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9daa847339d0f6ebff5ad3615d6d499735df3151.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

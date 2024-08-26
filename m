@@ -1,17 +1,19 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: 2.5.0 -> 2.5.1
-Date: Mon, 26 Aug 2024 17:09:34 +0000
-Message-ID: <337342.r2261176474@nixpkgs.nixlore.dev>
-In-Reply-To: <337342@nixpkgs.nixlore.dev>
-References: <337342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: 4.8 -> 4.9
+Date: Mon, 26 Aug 2024 17:10:49 +0000
+Message-ID: <337503.r2261178572@nixpkgs.nixlore.dev>
+In-Reply-To: <337503@nixpkgs.nixlore.dev>
+References: <337503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337342#pullrequestreview-2261176474
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337503#pullrequestreview-2261178572
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
+ani-cli builds and runs on `x86_64-linux`
+
+Reviewed-by: skykanin <skykanin@users.noreply.github.com>

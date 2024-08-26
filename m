@@ -1,15 +1,25 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aegisub: change --replace to --replace-fail
-Date: Mon, 26 Aug 2024 04:09:44 +0000
-Message-ID: <337255.c2309268359@nixpkgs.nixlore.dev>
-In-Reply-To: <337255@nixpkgs.nixlore.dev>
-References: <337255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frigate: 0.13.2 -> 0.14.1
+Date: Mon, 26 Aug 2024 04:13:20 +0000
+Message-ID: <337388.rc1730637347@nixpkgs.nixlore.dev>
+In-Reply-To: <337388.patch.9e01f2b6acad@nixpkgs.nixlore.dev>
+References: <337388@nixpkgs.nixlore.dev> <337388.patch.9e01f2b6acad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337255#issuecomment-2309268359
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337388#discussion_r1730637347
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RCoeurjoly Maybe you can follow the strategy in the series of “treewide: modernize python packages” PRs (e.g. #334030) that groups dozens of packages in each PR. Balance the number of PRs and the pressure of rebuild and testing in each PR, and avoid mixing simple packages and packages that causes major rebuilds.
+> diff --git a/nixos/tests/frigate.nix b/nixos/tests/frigate.nix
+> @@ -40,7 +40,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+>          ];
+>          serviceConfig = {
+>            DynamicUser = true;
+> -          ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -re -f lavfi -i smptebars=size=800x600:rate=10 -f mpegts -listen 1 http://0.0.0.0:8080";
+> +          ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -re -f lavfi -i smptebars=size=1280x720:rate=5 -f mpegts -listen 1 http://0.0.0.0:8080";
+
+```suggestion
+          ExecStart = "${lib.getExe pkgs.ffmpeg-headless} -re -f lavfi -i smptebars=size=1280x720:rate=5 -f mpegts -listen 1 http://0.0.0.0:8080";
+```

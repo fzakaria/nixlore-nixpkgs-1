@@ -1,15 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
-Date: Mon, 26 Aug 2024 01:28:20 +0000
-Message-ID: <337331.c2309125618@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2024 01:28:24 +0000
+Message-ID: <337331.rc1730501000@nixpkgs.nixlore.dev>
 In-Reply-To: <337331@nixpkgs.nixlore.dev>
 References: <337331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#issuecomment-2309125618
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#discussion_r1730501000
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about the remaining ${pname}'s. Fixed them all.
+> diff --git a/pkgs/by-name/cu/cursor/package.nix b/pkgs/by-name/cu/cursor/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://download.todesktop.com/${appKey}/cursor-0.39.6-build-240819ih4ta2fye-x86_64.AppImage";
+> +    hash = "sha256-huZTzIZFAYtGRMhXGC+1sd0l2s5913QkWM+QjCtsEl0=";
+> +  };
+> +  appimage = appimageTools.wrapType2 { inherit version pname src; };
+> +  appimageContents = appimageTools.extractType2 { inherit version pname src; };
+> +in
+> +stdenvNoCC.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation {
+```

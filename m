@@ -1,15 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] wrapCC, wrapBintools: use absolute paths
-Date: Sun, 25 Aug 2024 15:40:39 +0000
-Message-ID: <314920.c2308900311@nixpkgs.nixlore.dev>
-In-Reply-To: <314920@nixpkgs.nixlore.dev>
-References: <314920@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrappable OpenJdk
+Date: Mon, 26 Aug 2024 22:32:43 +0000
+Message-ID: <314873.c2311222519@nixpkgs.nixlore.dev>
+In-Reply-To: <314873@nixpkgs.nixlore.dev>
+References: <314873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920#issuecomment-2308900311
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314873#issuecomment-2311222519
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the PR is not stale and I still think there aren’t any better solutions compared to using absolute paths. I’ll try to squeeze in some time for a rebase in a week or so.
+@bendlas any updates on your efforts?
+I can see that you're still actively developing it, at least from the recency of your commits.
+I am very interested in the final outcome of your work!

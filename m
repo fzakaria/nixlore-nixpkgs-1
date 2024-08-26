@@ -1,21 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove srgom
-Date: Mon, 26 Aug 2024 15:53:13 +0000
-Message-ID: <337369.c2310534372@nixpkgs.nixlore.dev>
-In-Reply-To: <337369@nixpkgs.nixlore.dev>
-References: <337369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jumper: init at 0-unstable-2024-08-26
+Date: Mon, 26 Aug 2024 15:53:40 +0000
+Message-ID: <337490.rc1731455523@nixpkgs.nixlore.dev>
+In-Reply-To: <337490.rc1731421339@nixpkgs.nixlore.dev>
+References: <337490@nixpkgs.nixlore.dev> <337490.rc1731421339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337369#issuecomment-2310534372
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337490#discussion_r1731455523
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes some packages are maintained by multiple silent maintainers. It can create some strange dependency trees.
+> diff --git a/pkgs/by-name/ju/jumper/package.nix b/pkgs/by-name/ju/jumper/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Jumper helps you jumping into directories and files that you frequently visit";
+> +    homepage = "https://github.com/homerours/jumper";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ camerondugan ];
 
-Other times some packages are being modified on Staging.
-
-Further, some people want to adopt some packages, and I prefer to detach them so that they cam be adopted independently.
-
-Because of this and other minor annoying things, I prefer to delete entries in maintainers set a bit later.
+Leave it with `unix` and we'll wait and see what OfBorg builds. The macOS builds may take a while though.

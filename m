@@ -1,97 +1,53 @@
-From: "Radik Islamov" <vizid1337@gmail.com>
+From: "Xelden" <Xelden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.audiofs: init at 0.3
-Date: Mon, 26 Aug 2024 21:46:48 +0000
-Message-ID: <337568.patch.d61289fc0775@nixpkgs.nixlore.dev>
-In-Reply-To: <337568@nixpkgs.nixlore.dev>
-References: <337568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] abctl: init at 0.13.1
+Date: Mon, 26 Aug 2024 22:00:21 +0000
+Message-ID: <337569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337568/commits/d61289fc07755532e2aa750f5ba9c9f8137e45f6
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337569
+X-GitHub-Login: Xelden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audiofs/package.nix           |  4 ++
- .../python-modules/audiofs/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/au/audiofs/package.nix
- create mode 100644 pkgs/development/python-modules/audiofs/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/au/audiofs/package.nix b/pkgs/by-name/au/audiofs/package.nix
-new file mode 100644
-index 000000000000..eef5eead3d2d
---- /dev/null
-+++ b/pkgs/by-name/au/audiofs/package.nix
-@@ -0,0 +1,4 @@
-+{ python3 }:
-+
-+with python3.pkgs;
-+toPythonApplication audiofs
-diff --git a/pkgs/development/python-modules/audiofs/default.nix b/pkgs/development/python-modules/audiofs/default.nix
-new file mode 100644
-index 000000000000..29d21650674a
---- /dev/null
-+++ b/pkgs/development/python-modules/audiofs/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  setuptools,
-+  fuse,
-+}:
-+
-+buildPythonPackage {
-+  pname = "audiofs";
-+  version = "0.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "steelcandy2";
-+    repo = "audiofs";
-+    rev = "4fc4a5e432c9eae6b051918d62145236d8fbbd13";
-+    hash = "sha256-DcLR3soQd/5iXEmqVtRMWFsQWl+MubRCx9IcucWNp7c=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "drop-python2-support.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/steelcandy2/audiofs/pull/1.patch";
-+      hash = "sha256-2dVf5yXLk0e5pUKqUr5Zoc3TpPQxItjFZzida8l96wo=";
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ fuse ];
-+
-+  pythonImportsCheck = [ "audiofs" ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Audio-related FUSE filesystems";
-+    longDescription = "Audio-related FUSE filesystems, along with optional music directory management and MPD music server integration";
-+    homepage = "https://github.com/steelcandy2/audiofs";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ vizid ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5cfbe4612672..fbed8d42590e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -985,6 +985,8 @@ self: super: with self; {
-     inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox AudioUnit CoreServices;
-   };
- 
-+  audiofs = callPackage ../development/python-modules/audiofs { };
-+
-   auditok = callPackage ../development/python-modules/auditok { };
- 
-   auditwheel = callPackage ../development/python-modules/auditwheel {
+`abctl` is a program for managing local Airbyte installations.
+
+Main repo: https://github.com/airbytehq/abctl
+
+Changelog: https://github.com/airbytehq/abctl/releases/tag/v0.13.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337569
+base-commit: da025fca606e1cd087e822e92a3293049c97af1d

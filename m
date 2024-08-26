@@ -1,37 +1,91 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk: 1.2.3 -> 1.3.0
+Subject: [PATCH 1/1] python3Packages.nanobind: 2.0.0 -> 2.1.0
 Date: Mon, 26 Aug 2024 06:37:40 +0000
-Message-ID: <337324.rc1730753847@nixpkgs.nixlore.dev>
-In-Reply-To: <337324.rc1730589766@nixpkgs.nixlore.dev>
-References: <337324@nixpkgs.nixlore.dev> <337324.rc1730589766@nixpkgs.nixlore.dev>
+Message-ID: <337405.patch.3f4ecf8adcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <337405@nixpkgs.nixlore.dev>
+References: <337405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337324#discussion_r1730753847
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337405/commits/3f4ecf8adcf1d9da54e50ebcc7c84d722d2131c8
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-> @@ -33,50 +33,61 @@
-> [...]
-> -  '';
-> +  patches = [
-> +    # Currently, cargo.lock is broken, so we need to update it using a patch
-> +    (fetchpatch {
-> +      url = "https://github.com/rustdesk/rustdesk/pull/9171/commits/6a2bc35e542cdde5944501e1ef88b4005e7b3991.patch";
-> +      hash = "sha256-/MGHuk7icB8frSbyKsZsjBYXp+IyngdHR5pZu3SGSO8=";
-> +    })
-> +  ];
+---
+ .../python-modules/nanobind/default.nix       | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-Ok yes this is way better with a ln.
-without it, I get this error : 
-```bash
-building '/nix/store/yh8s0widi99xihyf7igz27rwch2pq9vn-cargo-vendor-dir.drv'...
-ln: failed to create symbolic link '/nix/store/8hapv8ax8i7631is0wfsrhq93vkcsxbj-cargo-vendor-dir/core-foundation-sys-0.8.6/8ryg75d8l1wwd7aw5s4zy4qywgvkw0l3-core-foundation-sys-0.8.6': Permission denied
-error: builder for '/nix/store/yh8s0widi99xihyf7igz27rwch2pq9vn-cargo-vendor-dir.drv' failed with exit code 1;
-       last 1 log lines:
-       > ln: failed to create symbolic link '/nix/store/8hapv8ax8i7631is0wfsrhq93vkcsxbj-cargo-vendor-dir/core-foundation-sys-0.8.6/8ryg75d8l1wwd7aw5s4zy4qywgvkw0l3-core-foundation-sys-0.8.6': Permission denied
-       For full logs, run 'nix log /nix/store/yh8s0widi99xihyf7igz27rwch2pq9vn-cargo-vendor-dir.drv'.
-error: 1 dependencies of derivation '/nix/store/9fw71vs9gvdjwd771ir2nnly8ddybdj0-rustdesk-1.3.0.drv' failed to build
-```
+diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
+index b02f229ec136..66df98f351bc 100644
+--- a/pkgs/development/python-modules/nanobind/default.nix
++++ b/pkgs/development/python-modules/nanobind/default.nix
+@@ -1,31 +1,37 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
++  pythonOlder,
++
++  # build-system
+   cmake,
+-  eigen,
+   ninja,
+-  scikit-build,
++  pathspec,
++  scikit-build-core,
++
++  # dependencies
++  eigen,
++
++  # tests
+   pytestCheckHook,
+   numpy,
+   scipy,
+   torch,
++  tensorflow-bin,
+   jax,
+   jaxlib,
+-  tensorflow,
+-  setuptools,
+ }:
+ buildPythonPackage rec {
+   pname = "nanobind";
+-  version = "2.0.0";
++  version = "2.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "wjakob";
+     repo = "nanobind";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yDFrhSIWywWw7ri5aHRPigi9ujDeazpJa4AVrkLx5BI=";
++    hash = "sha256-AO/EHx2TlXidalhPb+xuUchaek4ki7fDExu2foBgUp0=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -34,11 +40,11 @@ buildPythonPackage rec {
+   build-system = [
+     cmake
+     ninja
+-    scikit-build
+-    setuptools
++    pathspec
++    scikit-build-core
+   ];
+ 
+-  buildInputs = [ eigen ];
++  dependencies = [ eigen ];
+   dontUseCmakeBuildDir = true;
+ 
+   preCheck = ''
+@@ -51,7 +57,7 @@ buildPythonPackage rec {
+     numpy
+     scipy
+     torch
+-    tensorflow
++    tensorflow-bin
+     jax
+     jaxlib
+   ];

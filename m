@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minijinja: 2.1.2 -> 2.2.0
-Date: Mon, 26 Aug 2024 21:24:03 +0000
-Message-ID: <337559.patch.7c63bd9a1956@nixpkgs.nixlore.dev>
-In-Reply-To: <337559@nixpkgs.nixlore.dev>
-References: <337559@nixpkgs.nixlore.dev>
+Subject: Package request: planetiler
+Date: Mon, 26 Aug 2024 21:24:30 +0000
+Message-ID: <337560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337559/commits/7c63bd9a1956e6fb68aaef97c2350c3f10ee8db4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337560
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minijinja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
-index 635d593f2851..84aa6de0ba0d 100644
---- a/pkgs/by-name/mi/minijinja/package.nix
-+++ b/pkgs/by-name/mi/minijinja/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "minijinja";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "minijinja";
-     rev = version;
--    hash = "sha256-BB8uM0yU8M5Crh5hLucJkhvjLC1Vlk5bGKmeO1rCy+Y=";
-+    hash = "sha256-ctFer7KPvES/tSV2e3G3rRIe7z2U4wgViB2qxBZuTUM=";
-   };
- 
--  cargoHash = "sha256-bn7qJZE68UJPNaARQRXy6GPkplv0KAkKByy85ooi5kg=";
-+  cargoHash = "sha256-kDWmUg86aZP99ebkv/1aKT2YJv7DdTT5oxnegxpD9gQ=";
- 
-   # The tests relies on the presence of network connection
-   doCheck = false;
+Flexible tool to build planet-scale vector tilesets from OpenStreetMap data fast
+
+**Metadata**
+
+* source URL: https://github.com/onthegomap/planetiler
+* license: Apache-2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337560

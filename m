@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo-runner: 3.4.1 -> 3.5.0
-Date: Mon, 26 Aug 2024 20:10:54 +0000
-Message-ID: <337544.patch.7c7a8c1aeeef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo-runner: 3.5.0 -> 3.5.1
+Date: Mon, 26 Aug 2024 20:10:55 +0000
+Message-ID: <337544.patch.ed6ca3c6a89f@nixpkgs.nixlore.dev>
 In-Reply-To: <337544@nixpkgs.nixlore.dev>
 References: <337544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337544/commits/7c7a8c1aeeefba20dbba70c4e5bb2a35c8f922b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337544/commits/ed6ca3c6a89fc385ca4eebbcd397bd9015945b18
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8cad9950e3a8bebc8ca22ac9b4402717f1572630)
+https://code.forgejo.org/forgejo/runner/releases/tag/v3.5.1
+
+https://code.forgejo.org/forgejo/runner/src/tag/v3.5.1/RELEASE-NOTES.md
+
+diff: https://code.forgejo.org/forgejo/runner/compare/v3.5.0...v3.5.1
+(cherry picked from commit ecf6bf1ebf9112f9fcdce151dc5cb4e7cefef85f)
 ---
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 983a19455c4f..0aca4f54dc39 100644
+index 0aca4f54dc39..7fc2c4c4f06c 100644
 --- a/pkgs/by-name/fo/forgejo-runner/package.nix
 +++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -8,14 +8,14 @@
+@@ -8,17 +8,17 @@
  
  buildGoModule rec {
    pname = "forgejo-runner";
--  version = "3.4.1";
-+  version = "3.5.0";
+-  version = "3.5.0";
++  version = "3.5.1";
  
    src = fetchFromGitea {
      domain = "code.forgejo.org";
      owner = "forgejo";
      repo = "runner";
      rev = "v${version}";
--    hash = "sha256-c8heIHt+EJ6LnZT4/6TTWd7v85VRHjH72bdje12un4M=";
-+    hash = "sha256-omp62KJVPSl3DqZxB1WJFd5secYIAc/6n6Ke5xzICQo=";
+-    hash = "sha256-omp62KJVPSl3DqZxB1WJFd5secYIAc/6n6Ke5xzICQo=";
++    hash = "sha256-LRMkwSrBU5/IPXMhRT05pE487nmSffXvmfbwBiqpyj8=";
    };
  
-   vendorHash = "sha256-FCCQZdAYRtJR3DGQIEvUzv+1kqvxVTGkwJwZSohq28s=";
+-  vendorHash = "sha256-FCCQZdAYRtJR3DGQIEvUzv+1kqvxVTGkwJwZSohq28s=";
++  vendorHash = "sha256-XLDtWYFHwBqbkzj4yRyr3uC1FnpS0bn1ia8i6m+CTBM=";
+ 
+   ldflags = [
+     "-s"

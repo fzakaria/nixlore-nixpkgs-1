@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: add patch enabling riscv64 support
-Date: Mon, 26 Aug 2024 21:54:12 +0000
-Message-ID: <337037.merged.1724709252@nixpkgs.nixlore.dev>
-In-Reply-To: <337037@nixpkgs.nixlore.dev>
-References: <337037@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mesonEmulatorHook:_don=E2=80=99t_use_`lib.escap?= =?utf-8?q?eShellArg`?=
+Date: Mon, 26 Aug 2024 23:01:37 +0000
+Message-ID: <336890.c2311254898@nixpkgs.nixlore.dev>
+In-Reply-To: <336890@nixpkgs.nixlore.dev>
+References: <336890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337037
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336890#issuecomment-2311254898
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6115d3e11bd5a3adf329c9eb61a760c37ba64e89.
+@vcunat FWIW the setting was changed and `git log --first-parent --oneline` should be a lot more usable going forward :)

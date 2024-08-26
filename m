@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
-Date: Mon, 26 Aug 2024 14:31:17 +0000
-Message-ID: <337478.c2310363256@nixpkgs.nixlore.dev>
-In-Reply-To: <337478@nixpkgs.nixlore.dev>
-References: <337478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.18.2 -> 0.19.1
+Date: Mon, 26 Aug 2024 14:35:01 +0000
+Message-ID: <337421.r2260857331@nixpkgs.nixlore.dev>
+In-Reply-To: <337421@nixpkgs.nixlore.dev>
+References: <337421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2310363256
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337421#pullrequestreview-2260857331
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤡
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "CodeThomnics" <CodeThomnics@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.22.2_=E2=86=92_3.24.1?=
-Date: Mon, 26 Aug 2024 07:08:07 +0000
-Message-ID: <337181.closed.1724656087@nixpkgs.nixlore.dev>
-In-Reply-To: <337181@nixpkgs.nixlore.dev>
-References: <337181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simplex-chat-desktop: add maintainer terryg
+Date: Mon, 26 Aug 2024 07:14:44 +0000
+Message-ID: <337396.merged.1724656484@nixpkgs.nixlore.dev>
+In-Reply-To: <337396@nixpkgs.nixlore.dev>
+References: <337396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337181
-X-GitHub-Login: CodeThomnics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337396
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ab8285a0eb1d44d1f2e63ed4b79db96d88716c2a.

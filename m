@@ -1,23 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add ypbind-mt package
-Date: Mon, 26 Aug 2024 20:37:46 +0000
-Message-ID: <333099.r2261591287@nixpkgs.nixlore.dev>
-In-Reply-To: <333099@nixpkgs.nixlore.dev>
-References: <333099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Detangle Python `krb5` dependency mess
+Date: Mon, 26 Aug 2024 22:22:39 +0000
+Message-ID: <333058.c2311208886@nixpkgs.nixlore.dev>
+In-Reply-To: <333058@nixpkgs.nixlore.dev>
+References: <333058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333099#pullrequestreview-2261591287
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333058#issuecomment-2311208886
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 333099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ypbind-mt
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I opened #337576 for this. Can you try it out?

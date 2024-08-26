@@ -1,62 +1,40 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] scotch: 7.0.4 -> 7.0.5
-Date: Mon, 26 Aug 2024 21:35:18 +0000
-Message-ID: <337565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] scotch: 7.0.4 -> 7.0.5
+Date: Mon, 26 Aug 2024 21:35:19 +0000
+Message-ID: <337565.patch.ab8a1f839c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <337565@nixpkgs.nixlore.dev>
+References: <337565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337565/commits/ab8a1f839c6ae8f06d8ff9b6d756b4e159471a75
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes notes:
-
->
-> This revision is essentially a bugfix release, but it also provides new features:
->
->     The installation of Scotch on Windows-like environments has been improved.
->     Native Windows threads are now supported.
->     The CMake compilation chain is now fully mature.
->     New routines have been added, to run the upcoming "ScotchPy" Python interface for Scotch and PT-Scotch.
->
-
-While here, separate outputs, as this package has 31 executables which look like tests. It might also help @matthewcroughan who has issues with `include/metis.h` overriding the one from metis → putting it in in another output  might help. I'll report this upstream though.
-
-And also, shared libs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://gitlab.inria.fr/scotch/scotch/-/compare/v7.0.4...v7.0.5
 ---
+ pkgs/by-name/sc/scotch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337565
-base-commit: c55e6394812365c02f6fdc5aefc1385ede0311ca
+diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+index 8455b4d22648..c06276883090 100644
+--- a/pkgs/by-name/sc/scotch/package.nix
++++ b/pkgs/by-name/sc/scotch/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "scotch";
+-  version = "7.0.4";
++  version = "7.0.5";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.inria.fr";
+     owner = "scotch";
+     repo = "scotch";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-uaox4Q9pTF1r2BZjvnU2LE6XkZw3x9mGSKLdRVUobGU=";
++    hash = "sha256-XXkVwTr8cbYfzXWWkPERTmjfE86JHUUuU6yxjp9k6II=";
+   };
+ 
+   nativeBuildInputs = [

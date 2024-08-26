@@ -1,151 +1,50 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarg: init at 0.12.6
-Date: Mon, 26 Aug 2024 22:00:23 +0000
-Message-ID: <337570.patch.4fd353c08fac@nixpkgs.nixlore.dev>
-In-Reply-To: <337570@nixpkgs.nixlore.dev>
-References: <337570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-{meta,signal,whatsapp}: build with goolm
+Date: Mon, 26 Aug 2024 22:04:12 +0000
+Message-ID: <337571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337570/commits/4fd353c08facc5b04a883a37c63e0de88e1db4eb
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337571
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarg/package.nix | 126 +++++++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/ya/yarg/package.nix
 
-diff --git a/pkgs/by-name/ya/yarg/package.nix b/pkgs/by-name/ya/yarg/package.nix
-new file mode 100644
-index 000000000000..47c179af860f
---- /dev/null
-+++ b/pkgs/by-name/ya/yarg/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  autoPatchelfHook,
-+  alsa-lib,
-+  gtk3,
-+  zlib,
-+  dbus,
-+  hidapi,
-+  libGL,
-+  libXcursor,
-+  libXext,
-+  libXi,
-+  libXinerama,
-+  libxkbcommon,
-+  libXrandr,
-+  libXScrnSaver,
-+  libXxf86vm,
-+  udev,
-+  vulkan-loader,
-+  wayland, # (not used by default, enable with SDL_VIDEODRIVER=wayland - doesn't support HiDPI)
-+  makeDesktopItem,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "yarg";
-+  version = "0.12.6";
-+
-+  src = fetchzip {
-+    url = "https://github.com/YARC-Official/YARG/releases/download/v${finalAttrs.version}/YARG_v${finalAttrs.version}-Linux-x86_64.zip";
-+    stripRoot = false;
-+    hash = "sha256-Za+CnuSTfJZVdW0pWvGDnKcbhZsgtNPRWYj1qOA8+Zs=";
-+  };
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  buildInputs = [
-+    # Load-time libraries (loaded from DT_NEEDED section in ELF binary)
-+    alsa-lib
-+    gtk3
-+    stdenv.cc.cc.lib
-+    zlib
-+
-+    # Run-time libraries (loaded with dlopen)
-+    dbus
-+    hidapi
-+    libGL
-+    libXcursor
-+    libXext
-+    libXi
-+    libXinerama
-+    libxkbcommon
-+    libXrandr
-+    libXScrnSaver
-+    libXxf86vm
-+    udev
-+    vulkan-loader
-+    wayland
-+  ];
-+
-+  desktopItem = makeDesktopItem {
-+    name = "yarg";
-+    desktopName = "YARG";
-+    comment = finalAttrs.meta.description;
-+    icon = "yarg";
-+    exec = "yarg";
-+    categories = [ "Game" ];
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 YARG "$out/bin/yarg"
-+    install -Dm644 UnityPlayer.so "$out/libexec/yarg/UnityPlayer.so"
-+
-+    mkdir -p "$out/share/pixmaps"
-+    cp -r YARG_Data "$out/share/yarg"
-+    ln -s "$out/share/yarg" "$out/bin/yarg_Data"
-+    ln -s "$out/share/yarg/Resources/UnityPlayer.png" "$out/share/pixmaps/yarg.png"
-+    install -Dm644 "$desktopItem/share/applications/yarg.desktop" "$out/share/applications/yarg.desktop"
-+
-+    runHook postInstall
-+  '';
-+
-+  # Patch required run-time libraries as load-time libraries
-+  #
-+  # Libraries found with:
-+  # > strings UnityPlayer.so | grep '\.so'
-+  # and:
-+  # > LD_DEBUG=libs yarg
-+  postFixup = ''
-+    patchelf \
-+      --add-needed libasound.so.2 \
-+      --add-needed libdbus-1.so.3 \
-+      --add-needed libGL.so.1 \
-+      --add-needed libhidapi-hidraw.so.0 \
-+      --add-needed libpthread.so.0 \
-+      --add-needed libudev.so.1 \
-+      --add-needed libvulkan.so.1 \
-+      --add-needed libwayland-client.so.0 \
-+      --add-needed libwayland-cursor.so.0 \
-+      --add-needed libwayland-egl.so.1 \
-+      --add-needed libX11.so.6 \
-+      --add-needed libXcursor.so.1 \
-+      --add-needed libXext.so.6 \
-+      --add-needed libXi.so.6 \
-+      --add-needed libXinerama.so.1 \
-+      --add-needed libxkbcommon.so.0 \
-+      --add-needed libXrandr.so.2 \
-+      --add-needed libXss.so.1 \
-+      --add-needed libXxf86vm.so.1 \
-+      "$out/libexec/yarg/UnityPlayer.so"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Free, open-source, plastic guitar game";
-+    homepage = "https://yarg.in";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ kira-bruneau ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+## Description of changes
+
+After olm gained knownVulnerabilities in #334638, build these bridges using the pure-Go goolm library instead of libolm bindings. I also tried converting mautrix-discord, but it failed to build for what appears to be an upstream reason, but I saw no reason to block the other three. The other mautrix-* bridges in nixpkgs are Python bridges, and I didn't look into building those without olm.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337571
+base-commit: 84174e715dd7eeb47dc4ad511f59ae8d72221b89

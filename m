@@ -1,38 +1,52 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] outfly: init at v0.14.0
-Date: Mon, 26 Aug 2024 17:47:26 +0000
-Message-ID: <337116.rc1731597348@nixpkgs.nixlore.dev>
-In-Reply-To: <337116.rc1730256103@nixpkgs.nixlore.dev>
-References: <337116@nixpkgs.nixlore.dev> <337116.rc1730256103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant-custom-components.homematicip_local: 1.64.0 -> 1.65.0
+Date: Mon, 26 Aug 2024 17:53:47 +0000
+Message-ID: <337516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337116#discussion_r1731597348
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337516
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/outfly/package.nix b/pkgs/by-name/ou/outfly/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    })
-> +  ];
-> +  meta = {
-> +    description = "A breathtaking 3D space game in the rings of Jupiter";
-> +    homepage = "https://yunicode.itch.io/outgly";
-> +    downloadPage = "https://codeberg.org/outfly/outfly/releases";
-> +    changelog = "https://codeberg.org/outfly/outfly/releases/tag/v${version}";
-> +    license = lib.licenses.gpl3;
+## Description of changes
+Diff: https://github.com/danielperna84/custom_homematic/compare/refs/tags/1.64.0...1.65.0
 
-@zimward thank you for the quick review!
+Changelog: https://github.com/danielperna84/custom_homematic/blob/1.65.0/changelog.md
 
-have been thinking about this and im not sure what the correct approach is here.
+## Things done
 
-The assumption here was that the entire game and its source could be treated as GPL-3. All assets appear to be under licenses that should allow for adaptations/derivative work to be licensed in a GPL-3 compatible manner.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If the game and its source can not be be considered a single work for this purpose, or this violates the intent of the meta.license attribute im not sure what to do about the Pixabay license.
-It would require a custom license and it seems to have a number of restrictions on unmodified works, including forbidding selling it, making the package at probably at least unfree.
-But im happy to add licenses for the assets if that is the correct way
+closes https://github.com/NixOS/nixpkgs/pull/335004
 
-Unsurprisingly im not a lawyer and my knowledge of copyright and how nixpkgs approaches licenses is limited.
-If you can point at any guidance on how to use licenses in nixpkgs that would be appreciated.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337516
+base-commit: e87eca7eb7c68d850f47b8c8a8925418248c0548

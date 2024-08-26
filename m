@@ -1,42 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: 1.37.0 -> 1.38.0
-Date: Mon, 26 Aug 2024 11:12:08 +0000
-Message-ID: <337443.patch.917dccb34be2@nixpkgs.nixlore.dev>
-In-Reply-To: <337443@nixpkgs.nixlore.dev>
-References: <337443@nixpkgs.nixlore.dev>
+Subject: Eval failure from `vimPlugins.gina-vim`
+Date: Mon, 26 Aug 2024 11:17:36 +0000
+Message-ID: <337444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337443/commits/917dccb34be21a99fcce45cfca021fce37d73162
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337444
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
+```
+error:
+       … while evaluating a branch condition
+         at /home/tobim/n/nixpkgs/pkgs/applications/editors/vim/plugins/aliases.nix:17:5:
+           16|   removeDistribute = alias:
+           17|     if lib.isDerivation alias then
+             |     ^
+           18|       lib.dontDistribute alias
 
-diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-index b4742dbd1088..b1250a366a22 100644
---- a/pkgs/development/tools/buf/default.nix
-+++ b/pkgs/development/tools/buf/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "buf";
--  version = "1.37.0";
-+  version = "1.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "buf";
-     rev = "v${version}";
--    hash = "sha256-LqDF093SjAa1HdvebbMI4Mp47VzAaZ0OcecmI/m+1j8=";
-+    hash = "sha256-BONfkSLQAnqKW/1PfMwK/DjAbLm5/i6V55SZDOF0rJA=";
-   };
- 
--  vendorHash = "sha256-A7bkIyQ6KA5iudcmffzxc2d0d6Exy74s5OEeUW42e2o=";
-+  vendorHash = "sha256-NV5l7dlb05rRLtNe2cFvaC/G2rhZLY+DmVQcuyJU/08=";
- 
-   patches = [
-     # Skip a test that requires networking to be available to work.
+       … while evaluating a branch condition
+         at /home/tobim/n/nixpkgs/pkgs/applications/editors/vim/plugins/aliases.nix:10:5:
+            9|   removeRecurseForDerivations = alias:
+           10|     if alias.recurseForDerivations or false then
+             |     ^
+           11|       lib.removeAttrs alias ["recurseForDerivations"]
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Alias gina-vim is still in vim-plugins
+```
+
+### Steps To Reproduce
+
+1. `nix-build -A pkgs.vimPlugins.gina-vim`
+
+### Expected behavior
+Should not throw.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@GaetanLepage 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.6, NixOS, 24.11 (Vicuna), 24.11.20240819.dacbc70`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.2`
+ - nixpkgs: `/nix/store/dbj6cg93xyjk0px1vrhp6xij8jj5fdz7-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337444

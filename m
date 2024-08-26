@@ -1,37 +1,49 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.krb5: mark broken on Darwin
-Date: Mon, 26 Aug 2024 22:22:05 +0000
-Message-ID: <337576.patch.84fb2aa3af87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.requests-kerberos: avoid broken krb5 package on Darwin
+Date: Mon, 26 Aug 2024 22:22:06 +0000
+Message-ID: <337576.patch.951f578c793d@nixpkgs.nixlore.dev>
 In-Reply-To: <337576@nixpkgs.nixlore.dev>
 References: <337576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337576/commits/84fb2aa3af8767ad6460cfcfbff59f48e46478a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337576/commits/951f578c793d4c96ae724441443ba118816c8d2a
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be possible to make this work on Darwin, but it will require some work.
 ---
- pkgs/development/python-modules/krb5/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/requests-kerberos/default.nix   | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/krb5/default.nix b/pkgs/development/python-modules/krb5/default.nix
-index ee520b0f0012..f64b73447ac0 100644
---- a/pkgs/development/python-modules/krb5/default.nix
-+++ b/pkgs/development/python-modules/krb5/default.nix
+diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
+index 210e792cfbf7..ffa706fcd58b 100644
+--- a/pkgs/development/python-modules/requests-kerberos/default.nix
++++ b/pkgs/development/python-modules/requests-kerberos/default.nix
 @@ -1,5 +1,6 @@
  {
    lib,
 +  stdenv,
    buildPythonPackage,
-   cython,
-   fetchPypi,
-@@ -42,5 +43,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jborean93/pykrb5";
-     license = licenses.mit;
-     maintainers = teams.deshaw.members;
-+    broken = stdenv.isDarwin; # TODO: figure out how to build on Darwin
+   cryptography,
+   fetchFromGitHub,
+@@ -24,11 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-s1Q3zqKPSuTkiFExr+axai9Eta1xjw/cip8xzfDGR88=";
    };
- }
+ 
+-  propagatedBuildInputs = [
+-    cryptography
+-    requests
+-    pyspnego
+-  ] ++ pyspnego.optional-dependencies.kerberos;
++  propagatedBuildInputs =
++    [
++      cryptography
++      requests
++      pyspnego
++    ]
++    # Avoid broken Python krb5 package on Darwin
++    ++ lib.optionals (!stdenv.isDarwin) pyspnego.optional-dependencies.kerberos;
+ 
+   nativeCheckInputs = [
+     pytestCheckHook

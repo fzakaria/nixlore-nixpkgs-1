@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] av1an-unwrapped: 0.4.2 -> latest
-Date: Mon, 26 Aug 2024 02:59:06 +0000
-Message-ID: <329684.closed.1724641146@nixpkgs.nixlore.dev>
-In-Reply-To: <329684@nixpkgs.nixlore.dev>
-References: <329684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
+Date: Mon, 26 Aug 2024 07:29:41 +0000
+Message-ID: <329721.r2259988012@nixpkgs.nixlore.dev>
+In-Reply-To: <329721@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329684
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#pullrequestreview-2259988012
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Built on x64-linux.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

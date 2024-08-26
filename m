@@ -1,78 +1,49 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indilib,indi-full: 2.0.8 -> 2.0.9
-Date: Mon, 26 Aug 2024 21:28:21 +0000
-Message-ID: <337562.c2311131530@nixpkgs.nixlore.dev>
-In-Reply-To: <337562@nixpkgs.nixlore.dev>
-References: <337562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vector:_0.40.0_=E2=86=92_0.40.1?=
+Date: Mon, 26 Aug 2024 21:32:42 +0000
+Message-ID: <337564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337562#issuecomment-2311131530
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337564
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  60 packages built:
+ * https://vector.dev/releases/0.40.1/
 
-- indi-3rdparty.indi-aagcloudwatcher-ng
-- indi-3rdparty.indi-aok
-- indi-3rdparty.indi-apogee
-- indi-3rdparty.indi-armadillo-platypus
-- indi-3rdparty.indi-asi
-- indi-3rdparty.indi-astroasis
-- indi-3rdparty.indi-astrolink4
-- indi-3rdparty.indi-astromechfoc
-- indi-3rdparty.indi-atik
-- indi-3rdparty.indi-avalon
-- indi-3rdparty.indi-avalonud
-- indi-3rdparty.indi-beefocus
-- indi-3rdparty.indi-bresserexos2
-- indi-3rdparty.indi-celestronaux
-- indi-3rdparty.indi-dreamfocuser
-- indi-3rdparty.indi-dsi
-- indi-3rdparty.indi-duino
-- indi-3rdparty.indi-eqmod
-- indi-3rdparty.indi-ffmv
-- indi-3rdparty.indi-fishcamp
-- indi-3rdparty.indi-fli
-- indi-3rdparty.indi-gige
-- indi-3rdparty.indi-gphoto
-- indi-3rdparty.indi-gpio
-- indi-3rdparty.indi-gpsd
-- indi-3rdparty.indi-gpsnmea
-- indi-3rdparty.indi-inovaplx
-- indi-3rdparty.indi-limesdr
-- indi-3rdparty.indi-maxdomeii
-- indi-3rdparty.indi-mgen
-- indi-3rdparty.indi-mi
-- indi-3rdparty.indi-nexdome
-- indi-3rdparty.indi-nightscape
-- indi-3rdparty.indi-nut
-- indi-3rdparty.indi-ocs
-- indi-3rdparty.indi-orion-ssg3
-- indi-3rdparty.indi-pentax
-- indi-3rdparty.indi-playerone
-- indi-3rdparty.indi-qhy
-- indi-3rdparty.indi-qsi
-- indi-3rdparty.indi-rolloffino
-- indi-3rdparty.indi-rtklib
-- indi-3rdparty.indi-sbig
-- indi-3rdparty.indi-shelyak
-- indi-3rdparty.indi-spectracyber
-- indi-3rdparty.indi-starbook
-- indi-3rdparty.indi-starbook-ten
-- indi-3rdparty.indi-svbony
-- indi-3rdparty.indi-sx
-- indi-3rdparty.indi-talon6
-- indi-3rdparty.indi-toupbase
-- indi-3rdparty.indi-webcam
-- indi-3rdparty.indi-weewx-json
-- indi-full
-- indi-full-nonfree
-- indi-with-drivers
-- indilib
-- kstars
-- phd2
-- stellarium
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337564
+base-commit: a6b2beddc405b7e10333982ce2781b4104de25cd

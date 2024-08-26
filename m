@@ -1,25 +1,17 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] databricks-cli: Init at 0.227.0
-Date: Mon, 26 Aug 2024 09:31:35 +0000
-Message-ID: <332946.c2309772085@nixpkgs.nixlore.dev>
-In-Reply-To: <332946@nixpkgs.nixlore.dev>
-References: <332946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rustdesk-server: suppport enable rustdesk's signal server and relay server seperately and rename an option
+Date: Mon, 26 Aug 2024 10:07:09 +0000
+Message-ID: <333023.c2309841649@nixpkgs.nixlore.dev>
+In-Reply-To: <333023@nixpkgs.nixlore.dev>
+References: <333023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332946#issuecomment-2309772085
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333023#issuecomment-2309841649
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  3 packages built:
-
-- databricks-cli
-- disko
-- nixpkgs-manual
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4467

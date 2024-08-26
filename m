@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coqPackages.http: init at 0.2.1
-Date: Mon, 26 Aug 2024 10:05:11 +0000
-Message-ID: <336544.c2309837544@nixpkgs.nixlore.dev>
-In-Reply-To: <336544@nixpkgs.nixlore.dev>
-References: <336544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: v1.11.0 -> v1.12.0
+Date: Mon, 26 Aug 2024 11:49:05 +0000
+Message-ID: <336527.merged.1724672945@nixpkgs.nixlore.dev>
+In-Reply-To: <336527@nixpkgs.nixlore.dev>
+References: <336527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336544#issuecomment-2309837544
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336527
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your patience!
+Merged into master as b1606c45f2f6c093e64b9943a4266028f8bd6308.

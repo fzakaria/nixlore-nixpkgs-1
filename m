@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsd: 1.1.3 -> 1.1.5
-Date: Mon, 26 Aug 2024 13:15:45 +0000
-Message-ID: <337467.merged.1724678145@nixpkgs.nixlore.dev>
-In-Reply-To: <337467@nixpkgs.nixlore.dev>
-References: <337467@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc: system.etc.overlay.enable make system unable to login after reboot
+Date: Mon, 26 Aug 2024 13:21:03 +0000
+Message-ID: <337226.c2310203644@nixpkgs.nixlore.dev>
+In-Reply-To: <337226@nixpkgs.nixlore.dev>
+References: <337226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337467
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337226#issuecomment-2310203644
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36dd860c7b3ce383388a4f8aba6c56e46f277969.
+@nikstur thanks for explanation. May be you denote it in docs/comments, that state not fully transferred?
+
+Also -- would it enough to move passwd+shadow from current /etc to /.rw-etc/upper?

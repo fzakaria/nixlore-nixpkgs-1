@@ -1,13 +1,13 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] legba: fix darwin build
-Date: Mon, 26 Aug 2024 03:47:28 +0000
-Message-ID: <336084.rc1730626366@nixpkgs.nixlore.dev>
-In-Reply-To: <336084.patch.b6ee59f2a204@nixpkgs.nixlore.dev>
-References: <336084@nixpkgs.nixlore.dev> <336084.patch.b6ee59f2a204@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2024 06:13:17 +0000
+Message-ID: <336084.rc1730719646@nixpkgs.nixlore.dev>
+In-Reply-To: <336084.rc1730626366@nixpkgs.nixlore.dev>
+References: <336084@nixpkgs.nixlore.dev> <336084.rc1730626366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336084#discussion_r1730626366
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336084#discussion_r1730719646
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ openssl.dev samba ];
 > +  buildInputs = [ openssl.dev samba ] ++ lib.optional stdenv.isDarwin [
 
-```suggestion
-  buildInputs = [ openssl.dev samba ] ++ lib.optionals stdenv.isDarwin [
-```
+Oops, fixed

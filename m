@@ -1,31 +1,34 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pygithub: drop support for python 3.7
-Date: Mon, 26 Aug 2024 14:54:50 +0000
-Message-ID: <337484.patch.401b6a2b142f@nixpkgs.nixlore.dev>
-In-Reply-To: <337484@nixpkgs.nixlore.dev>
-References: <337484@nixpkgs.nixlore.dev>
+Subject: Package request: speedscope
+Date: Mon, 26 Aug 2024 14:55:14 +0000
+Message-ID: <337485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337484/commits/401b6a2b142fb6d44ccc0930f0a94b1e5c61a5d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337485
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygithub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/pygithub/default.nix b/pkgs/development/python-modules/pygithub/default.nix
-index 19fb5f59bcda..93232d3816af 100644
---- a/pkgs/development/python-modules/pygithub/default.nix
-+++ b/pkgs/development/python-modules/pygithub/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   version = "2.4.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "PyGithub";
+>A fast, interactive web-based viewer for performance profiles. Supports import from a variety of profiles in a variety of languages (JS, Ruby, Python, Go & more). Try it here: https://www.speedscope.app/
+>
+>Given raw profiling data, speedscope allows you to interactively explore the data to get insight into what's slow in your application, or allocating all the memory, or whatever data is represented in the profiling data.
+
+**Metadata**
+
+* homepage URL: https://www.speedscope.app/
+* source URL: https://github.com/jlfwong/speedscope
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337485

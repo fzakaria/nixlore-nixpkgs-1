@@ -1,24 +1,48 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: composefs 1.0.5
-Date: Mon, 26 Aug 2024 18:41:23 +0000
-Message-ID: <337517.c2310836112@nixpkgs.nixlore.dev>
-In-Reply-To: <337517@nixpkgs.nixlore.dev>
-References: <337517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
+Date: Mon, 26 Aug 2024 18:42:09 +0000
+Message-ID: <337109.c2310837449@nixpkgs.nixlore.dev>
+In-Reply-To: <337109@nixpkgs.nixlore.dev>
+References: <337109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337517#issuecomment-2310836112
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#issuecomment-2310837449
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oluceps 
+> I read the error message lol, I asked because I did what it suggested and it still showed an error, but it looks like it can't find the file to begin with.
 
-> Test options: can_whiteout=y has_fuse=n has_fsck=y has_fsverity=y
+Not sure what you mean, it works fine:
+```
+% nix run nixpkgs#gh -- pr checkout -f 337109
+% nix-shell
+$ nixfmt 'nixos/modules/services/torrent/qbittorrent-nox.nix'
+$ git diff
+diff --git a/nixos/modules/services/torrent/qbittorrent-nox.nix b/nixos/modules/services/torrent/qbittorrent-nox.nix
+index 55bd6805d4b7..cf2cfe5bdbbd 100644
+--- a/nixos/modules/services/torrent/qbittorrent-nox.nix
++++ b/nixos/modules/services/torrent/qbittorrent-nox.nix
+@@ -1,6 +1,13 @@
+-{ config, lib, pkgs, ... }:
+-let cfg = config.services.qbittorrent-nox;
+-in {
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.services.qbittorrent-nox;
++in
++{
+   # meta.doc = "./qbittorrent-nox.md"; # TODO remind me, since I rather write it later, than write now and rewrite later.
 
-Interesting you actually have a fsverity-enabled build directory, so this is probably an upstream issue that nobody has run into while running the tests.
-
-Specifically it looks like this line is detecting something is not behaving as it should:
-https://github.com/containers/composefs/blob/0e7fa4804340230644673e51afde68d18b4bf62c/tests/test-units.sh#L66
-
-I recommended that you open this issue upstream. You can temporarily fix the build locally by overriding the package and setting `doCheck` to `false`.
+   options.services.qbittorrent-nox = {
+@@ -9,15 +16,13 @@ in {
+     dataDir = lib.mkOption {
+       type = lib.types.path;
+:...skipping...
+```

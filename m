@@ -1,17 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/etc: system.etc.overlay.enable make system unable to login after reboot
-Date: Mon, 26 Aug 2024 13:21:03 +0000
-Message-ID: <337226.c2310203644@nixpkgs.nixlore.dev>
-In-Reply-To: <337226@nixpkgs.nixlore.dev>
-References: <337226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.17.0 -> 11.18.0
+Date: Mon, 26 Aug 2024 13:22:30 +0000
+Message-ID: <337462.r2260675749@nixpkgs.nixlore.dev>
+In-Reply-To: <337462@nixpkgs.nixlore.dev>
+References: <337462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337226#issuecomment-2310203644
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337462#pullrequestreview-2260675749
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur thanks for explanation. May be you denote it in docs/comments, that state not fully transferred?
+Approved.
 
-Also -- would it enough to move passwd+shadow from current /etc to /.rw-etc/upper?
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

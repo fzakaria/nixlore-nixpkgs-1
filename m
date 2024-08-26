@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.5.27 -> 2.5.29
-Date: Mon, 26 Aug 2024 00:22:49 +0000
-Message-ID: <335644.merged.1724631769@nixpkgs.nixlore.dev>
-In-Reply-To: <335644@nixpkgs.nixlore.dev>
-References: <335644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lime3ds: 2116 -> 2117.1
+Date: Mon, 26 Aug 2024 03:09:20 +0000
+Message-ID: <335689.r2259620231@nixpkgs.nixlore.dev>
+In-Reply-To: <335689@nixpkgs.nixlore.dev>
+References: <335689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335644
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335689#pullrequestreview-2259620231
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41eaa3d44d20f74ac833ee0e573c129acfcc0dad.
+Approved.
+
+Diff LGTM; PR author claims to have tested it
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indilib: 2.0.8 -> 2.0.9
-Date: Mon, 26 Aug 2024 09:07:00 +0000
-Message-ID: <332498.closed.1724663220@nixpkgs.nixlore.dev>
-In-Reply-To: <332498@nixpkgs.nixlore.dev>
-References: <332498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
+Date: Mon, 26 Aug 2024 11:02:29 +0000
+Message-ID: <332413.c2309937161@nixpkgs.nixlore.dev>
+In-Reply-To: <332413@nixpkgs.nixlore.dev>
+References: <332413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332498
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#issuecomment-2309937161
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Have you talked with upstream about this yet?

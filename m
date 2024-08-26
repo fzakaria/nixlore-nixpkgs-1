@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.qtdeclarative: qmllint & qmllsp do not find the QML module
-Date: Mon, 26 Aug 2024 16:30:29 +0000
-Message-ID: <337502.c2310605035@nixpkgs.nixlore.dev>
-In-Reply-To: <337502@nixpkgs.nixlore.dev>
-References: <337502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
+Date: Mon, 26 Aug 2024 16:32:57 +0000
+Message-ID: <337478.c2310609806@nixpkgs.nixlore.dev>
+In-Reply-To: <337478@nixpkgs.nixlore.dev>
+References: <337478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337502#issuecomment-2310605035
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2310609806
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/qmllint-doesnt-find-qml-type-declarations/51158/3
+How in the *world* did you manage to try to "decomissionate" someone who made a PR **two days ago**? Do you even try to see if someone is actually inactive before making these PRs?

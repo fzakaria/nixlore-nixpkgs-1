@@ -1,35 +1,28 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hpp-fcl: add missing dependency
-Date: Mon, 26 Aug 2024 23:51:50 +0000
-Message-ID: <337549.c2311305887@nixpkgs.nixlore.dev>
-In-Reply-To: <337549@nixpkgs.nixlore.dev>
-References: <337549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
+Date: Mon, 26 Aug 2024 23:56:47 +0000
+Message-ID: <337478.c2311310187@nixpkgs.nixlore.dev>
+In-Reply-To: <337478@nixpkgs.nixlore.dev>
+References: <337478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337549#issuecomment-2311305887
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311310187
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The problem I see in nixpkgs:
 
-  17 packages built:
+- thiagokokada, [2275 reviews merged](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Amerged+reviewed-by%3Athiagokokada)
+- AndersonTorres, [2055 reviews merged](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+reviewed-by%3AAndersonTorres+is%3Amerged+)
+- superherointj, [1569 reviews merged](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Amerged+reviewed-by%3Asuperherointj)
+- bendlas, [75 reviews merged](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Amerged+reviewed-by%3Abendlas+)
 
-- crocoddyl
-- hpp-fcl
-- hpp-fcl.dev
-- hpp-fcl.doc
-- pinocchio
-- python311Packages.crocoddyl
-- python311Packages.example-robot-data
-- python311Packages.hpp-fcl
-- python311Packages.hpp-fcl.dev
-- python311Packages.hpp-fcl.doc
-- python311Packages.pinocchio
-- python312Packages.crocoddyl
-- python312Packages.example-robot-data
-- python312Packages.hpp-fcl
-- python312Packages.hpp-fcl.dev
-- python312Packages.hpp-fcl.doc
-- python312Packages.pinocchio
+There are things you can only understand with experience. There is a reason the active reviewers/commiters want to get rid of inactive maintainers. It doesn't help!
+
+Since you claim there isn't consensus in favor of removing INACTIVE maintainers. And I'm quite tired of nixpkgs by now. I'm out of this madness. Good luck pleasing your inactive maintainers.
+
+Feel free to [review my PR removing myself](https://github.com/NixOS/nixpkgs/pull/337552). Since we disagree about direction of things. And I'm honestly too tired for everything negative comings from nixpkgs. The amount of negativity I receive from here is surreal. Also, this is not your fault. It is just that I don't want to continuously live sudden crisis that require having to debate everything until exhausting for bad reasons. Or be blamed for anything. My reasons. No worry. I'm not merging anymore PRs. Peace.
+
+Update: I'm sorry for pointing out the stats like that. I guess, I was mad. My bad. I ask for forgiveness.

@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtz: 0.5.3 -> 0.7.0
-Date: Mon, 26 Aug 2024 20:16:45 +0000
-Message-ID: <337471.r2261549708@nixpkgs.nixlore.dev>
-In-Reply-To: <337471@nixpkgs.nixlore.dev>
-References: <337471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-menu-generator: 0-unstable-2024-05-27 -> 0.1.0-unstable-2024-07-09
+Date: Mon, 26 Aug 2024 20:17:39 +0000
+Message-ID: <337266.r2261551295@nixpkgs.nixlore.dev>
+In-Reply-To: <337266@nixpkgs.nixlore.dev>
+References: <337266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337471#pullrequestreview-2261549708
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337266#pullrequestreview-2261551295
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

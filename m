@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
-Date: Mon, 26 Aug 2024 14:42:15 +0000
-Message-ID: <336284.merged.1724683335@nixpkgs.nixlore.dev>
-In-Reply-To: <336284@nixpkgs.nixlore.dev>
-References: <336284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.rx: update disable test reason
+Date: Mon, 26 Aug 2024 17:06:49 +0000
+Message-ID: <336219.rc1731539416@nixpkgs.nixlore.dev>
+In-Reply-To: <336219.rc1727168860@nixpkgs.nixlore.dev>
+References: <336219@nixpkgs.nixlore.dev> <336219.rc1727168860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336219#discussion_r1731539416
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3188db0e7b72d64daf3bce358c16f3fa71f3004e.
+> diff --git a/pkgs/development/python-modules/rx/default.nix b/pkgs/development/python-modules/rx/default.nix
+> @@ -20,12 +23,7 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  nativeCheckInputs = [ nose ];
+> -
+> -  # Some tests are nondeterministic. (`grep sleep -r tests`)
+> -  # test_timeout_schedule_action_cancel: https://hydra.nixos.org/build/74954646
+> -  # test_new_thread_scheduler_timeout: https://hydra.nixos.org/build/74949851
+> -  doCheck = false;
+> +  doCheck = false; # PyPI tarball does not provides tests
+
+The branch `release/v3.2.x` via `fetchGitHub` should be used as it still only `rx` with tests and not `reactivex`

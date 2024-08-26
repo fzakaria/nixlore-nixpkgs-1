@@ -1,52 +1,253 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
-Date: Mon, 26 Aug 2024 20:01:21 +0000
-Message-ID: <337542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] slyther-analyzer: move to pkgs/by-name
+Date: Mon, 26 Aug 2024 20:01:22 +0000
+Message-ID: <337542.patch.dd8c898b66bb@nixpkgs.nixlore.dev>
+In-Reply-To: <337542@nixpkgs.nixlore.dev>
+References: <337542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542/commits/dd8c898b66bb42c3446e551f7768a11900cc4620
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* slither-analyzer: 0.10.3 -> 0.10.4, which requires:
-  * python312Packages.web3: 6.5.0 -> 6.20.3
-  * python312Packages.pyunormalize: init at 15.1.0
-  * python312Packages.prettytable: 3.10.1 -> 3.10.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slither-analyzer/package.nix  | 100 +++++++++++++++++
+ .../slither-analyzer/default.nix              | 106 ------------------
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 100 insertions(+), 108 deletions(-)
+ create mode 100644 pkgs/by-name/sl/slither-analyzer/package.nix
+ delete mode 100644 pkgs/development/python-modules/slither-analyzer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337542
-base-commit: 06e78ca76feaa97082b905d330265d495eefc9f7
+diff --git a/pkgs/by-name/sl/slither-analyzer/package.nix b/pkgs/by-name/sl/slither-analyzer/package.nix
+new file mode 100644
+index 000000000000..1af4ee5d473f
+--- /dev/null
++++ b/pkgs/by-name/sl/slither-analyzer/package.nix
+@@ -0,0 +1,100 @@
++{
++  slither-analyzer,
++  lib,
++  makeWrapper,
++  fetchFromGitHub,
++  python3Packages,
++  nix-update-script,
++  solc,
++  withSolc ? false,
++  testers
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "slither-analyzer";
++  version = "0.10.3";
++  pyproject = true;
++
++  disabled = python3Packages.pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "crytic";
++    repo = "slither";
++    rev = "refs/tags/${version}";
++    hash = "sha256-KWLv0tpd1FHZ9apipVPWw6VjtfYpngsH7XDQQ3luBZA=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    python3Packages.setuptools-scm
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    crytic-compile
++    web3
++    packaging
++    prettytable
++  ];
++
++  postFixup = lib.optionalString withSolc ''
++    wrapProgram $out/bin/slither \
++      --prefix PATH : "${lib.makeBinPath [ solc ]}"
++  '';
++
++  # required for pythonImportsCheck
++  postInstall = ''
++    export HOME="$TEMP"
++  '';
++
++  pythonImportsCheck = [
++    "slither"
++    "slither.all_exceptions"
++    "slither.analyses"
++    "slither.core"
++    "slither.detectors"
++    "slither.exceptions"
++    "slither.formatters"
++    "slither.printers"
++    "slither.slither"
++    "slither.slithir"
++    "slither.solc_parsing"
++    "slither.utils"
++    "slither.visitors"
++    "slither.vyper_parsing"
++  ];
++
++  # Test if the binary works during the build phase.
++  checkPhase = ''
++    runHook preCheck
++
++    HOME="$TEMP" $out/bin/slither --version
++
++    runHook postCheck
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = slither-analyzer;
++    command = "HOME=$TMPDIR slither --version";
++    version = "${version}";
++  };
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Static Analyzer for Solidity";
++    longDescription = ''
++      Slither is a Solidity static analysis framework written in Python 3. It
++      runs a suite of vulnerability detectors, prints visual information about
++      contract details, and provides an API to easily write custom analyses.
++    '';
++    homepage = "https://github.com/trailofbits/slither";
++    changelog = "https://github.com/crytic/slither/releases/tag/${version}";
++    license = licenses.agpl3Plus;
++    mainProgram = "slither";
++    maintainers = with maintainers; [
++      arturcygan
++      fab
++      hellwolf
++    ];
++  };
++}
+diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+deleted file mode 100644
+index 87cc7f7cf77c..000000000000
+--- a/pkgs/development/python-modules/slither-analyzer/default.nix
++++ /dev/null
+@@ -1,106 +0,0 @@
+-{
+-  lib,
+-  nix-update-script,
+-  buildPythonPackage,
+-  crytic-compile,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  packaging,
+-  prettytable,
+-  pythonOlder,
+-  setuptools-scm,
+-  solc,
+-  web3,
+-  withSolc ? false,
+-  testers,
+-  slither-analyzer,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "slither-analyzer";
+-  version = "0.10.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "crytic";
+-    repo = "slither";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-KWLv0tpd1FHZ9apipVPWw6VjtfYpngsH7XDQQ3luBZA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    crytic-compile
+-    packaging
+-    prettytable
+-    web3
+-  ];
+-
+-  postFixup = lib.optionalString withSolc ''
+-    wrapProgram $out/bin/slither \
+-      --prefix PATH : "${lib.makeBinPath [ solc ]}"
+-  '';
+-
+-  # required for pythonImportsCheck
+-  postInstall = ''
+-    export HOME="$TEMP"
+-  '';
+-
+-  pythonImportsCheck = [
+-    "slither"
+-    "slither.all_exceptions"
+-    "slither.analyses"
+-    "slither.core"
+-    "slither.detectors"
+-    "slither.exceptions"
+-    "slither.formatters"
+-    "slither.printers"
+-    "slither.slither"
+-    "slither.slithir"
+-    "slither.solc_parsing"
+-    "slither.utils"
+-    "slither.visitors"
+-    "slither.vyper_parsing"
+-  ];
+-
+-  # Test if the binary works during the build phase.
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    HOME="$TEMP" $out/bin/slither --version
+-
+-    runHook postCheck
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = slither-analyzer;
+-    command = "HOME=$TMPDIR slither --version";
+-    version = "${version}";
+-  };
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Static Analyzer for Solidity";
+-    longDescription = ''
+-      Slither is a Solidity static analysis framework written in Python 3. It
+-      runs a suite of vulnerability detectors, prints visual information about
+-      contract details, and provides an API to easily write custom analyses.
+-    '';
+-    homepage = "https://github.com/trailofbits/slither";
+-    changelog = "https://github.com/crytic/slither/releases/tag/${version}";
+-    license = licenses.agpl3Plus;
+-    mainProgram = "slither";
+-    maintainers = with maintainers; [
+-      arturcygan
+-      fab
+-      hellwolf
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4578b4c46e48..a374a36889d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12350,8 +12350,6 @@ with pkgs;
+ 
+   inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {}) signal-desktop signal-desktop-beta;
+ 
+-  slither-analyzer = with python3Packages; toPythonApplication slither-analyzer;
+-
+   sigma-cli = callPackage ../tools/security/sigma-cli { };
+ 
+   signify = callPackage ../tools/security/signify { };

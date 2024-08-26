@@ -1,27 +1,24 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "sgiath" <sgiath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: init at 5.13.2
-Date: Mon, 26 Aug 2024 10:03:14 +0000
-Message-ID: <337425.rc1731017357@nixpkgs.nixlore.dev>
-In-Reply-To: <337425.rc1730940135@nixpkgs.nixlore.dev>
-References: <337425@nixpkgs.nixlore.dev> <337425.rc1730940135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
+Date: Mon, 26 Aug 2024 10:03:47 +0000
+Message-ID: <337285.c2309834582@nixpkgs.nixlore.dev>
+In-Reply-To: <337285@nixpkgs.nixlore.dev>
+References: <337285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337425#discussion_r1731017357
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2309834582
+X-GitHub-Login: sgiath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "cucumber-sp";
-> +    repo = "yandex-music-linux";
-> +    rev = "v${version}";
-> +    hash = "sha256-yQX2GEulAQ02BndpwAAwGdTYtUlNXCgsCUdmXxPwtKU=";
-> +  };
-> +  version_info = builtins.fromJSON (builtins.readFile "${src}/utility/version_info.json");
-> +in
+I have tried to build it and run it on my system and it seems to produce the old shebang. Maybe I am doing something wrong (this is my first time doing something like this)?
 
-just moved the let to `ymExe`
+This is what I did:
+
+```sh
+git clone --depth 10 github.com:aos/nixpkgs aos-nixpkgs --single-branch --branch=rns-python-wrap 
+cd aos-nixpkgs
+nix-build -A python3Packages.rns  
+ ./result/bin/rnodeconf --autoinstall
+```

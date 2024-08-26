@@ -1,22 +1,24 @@
-From: "brsvh" <brsvh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: guile-git-0.7.0
-Date: Mon, 26 Aug 2024 01:34:32 +0000
-Message-ID: <337090.c2309130537@nixpkgs.nixlore.dev>
-In-Reply-To: <337090@nixpkgs.nixlore.dev>
-References: <337090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hatch: hardcode uv executable path
+Date: Mon, 26 Aug 2024 01:48:59 +0000
+Message-ID: <337354.rc1730514038@nixpkgs.nixlore.dev>
+In-Reply-To: <337354.patch.be709723a58b@nixpkgs.nixlore.dev>
+References: <337354@nixpkgs.nixlore.dev> <337354.patch.be709723a58b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337090#issuecomment-2309130537
-X-GitHub-Login: brsvh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337354#discussion_r1730514038
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that this issue is caused by `libgit2` version `1.8.1`. To temporarily resolve it, you should consider using the guix/guile-git/libgit2 before commit `2cc76299592fb976313830db8fd6e7887e492d35`.
+> diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
+> @@ -24,12 +24,19 @@ python3.pkgs.buildPythonApplication rec {
+>      hash = "sha256-HW2vDVsFrdFRRaPNuGDg9DZpJd8OuYDIqA3KQRa3m9o=";
+>    };
+>  
+> +  patches = [
+> +    (replaceVars ./paths.patch {
+> +      uv = lib.getExe python3.pkgs.uv;
 
-Relevant links:
-
-- https://gitlab.com/guile-git/guile-git/-/issues/30
-- #317275
-
-Once the upstream resolved this issue, updating to the next version of `guile-git` should resolve this issue.
+because splicing dark magic, please give preference to `python3Packages` instead.

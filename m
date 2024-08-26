@@ -1,15 +1,15 @@
-From: "maskudo" <maskudo@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: 11.2 -> 12-rc2
-Date: Mon, 26 Aug 2024 06:39:36 +0000
-Message-ID: <337039.c2309444494@nixpkgs.nixlore.dev>
-In-Reply-To: <337039@nixpkgs.nixlore.dev>
-References: <337039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 7.8.0 -> 7.8.1
+Date: Mon, 26 Aug 2024 07:04:54 +0000
+Message-ID: <337045.c2309486830@nixpkgs.nixlore.dev>
+In-Reply-To: <337045@nixpkgs.nixlore.dev>
+References: <337045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337039#issuecomment-2309444494
-X-GitHub-Login: maskudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337045#issuecomment-2309486830
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has some new animation features and it seems quite stable from my usage.
+This is taken care of in #334950

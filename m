@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zetaphor" <Zetaphor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddd: 3.3.12 -> 3.4.0
-Date: Mon, 26 Aug 2024 13:29:39 +0000
-Message-ID: <297360.c2310222340@nixpkgs.nixlore.dev>
-In-Reply-To: <297360@nixpkgs.nixlore.dev>
-References: <297360@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_request:_kando_=F0=9F=A5=A7_The_Cross-Platform_Pie_?= =?utf-8?q?Menu.?=
+Date: Mon, 26 Aug 2024 18:21:59 +0000
+Message-ID: <297267.c2310802481@nixpkgs.nixlore.dev>
+In-Reply-To: <297267@nixpkgs.nixlore.dev>
+References: <297267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297360#issuecomment-2310222340
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297267#issuecomment-2310802481
+X-GitHub-Login: Zetaphor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337472
+@TomaSajt, there are Appimages available now for each release (starting in July), would it now be possible to work from one of those?
+
+There's some early attempts in the above mentioned issue on the Kando repo

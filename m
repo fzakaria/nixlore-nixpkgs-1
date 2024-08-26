@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediamtx: 1.8.5 -> 1.9.0
-Date: Mon, 26 Aug 2024 22:40:09 +0000
-Message-ID: <337509.merged.1724712009@nixpkgs.nixlore.dev>
-In-Reply-To: <337509@nixpkgs.nixlore.dev>
-References: <337509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] bitwarden-desktop: 2024.6.4 -> 2024.8.0
+Date: Mon, 26 Aug 2024 22:41:33 +0000
+Message-ID: <337322.merged.1724712093@nixpkgs.nixlore.dev>
+In-Reply-To: <337322@nixpkgs.nixlore.dev>
+References: <337322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337509
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337322
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe8355b347613f02e8c375cc70151ceb44d34f24.
+Merged into release-24.05 as 787c876db37afceaaf37d4d19a928c45de3f68e7.

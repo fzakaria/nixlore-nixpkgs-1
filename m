@@ -1,91 +1,49 @@
-From: "Goldstein" <root@goldstein.rs>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silicon: patch `Cargo.lock` for Rust 1.80
-Date: Mon, 26 Aug 2024 15:57:27 +0000
-Message-ID: <337499.patch.d6667b575ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <337499@nixpkgs.nixlore.dev>
-References: <337499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.129.0 -> 3.130.0
+Date: Mon, 26 Aug 2024 15:58:40 +0000
+Message-ID: <337500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337499/commits/d6667b575ff8db395500c2228ecced789b632ac7
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337500
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/NixOS/nixpkgs/issues/332957
----
- pkgs/by-name/si/silicon/Cargo.lock  | 16 ++++++++++++----
- pkgs/by-name/si/silicon/package.nix |  6 ++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/si/silicon/Cargo.lock b/pkgs/by-name/si/silicon/Cargo.lock
-index 0133214e7095..a02f14068eb6 100644
---- a/pkgs/by-name/si/silicon/Cargo.lock
-+++ b/pkgs/by-name/si/silicon/Cargo.lock
-@@ -823,6 +823,12 @@ dependencies = [
-  "num-traits",
- ]
- 
-+[[package]]
-+name = "num-conv"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
-+
- [[package]]
- name = "num-integer"
- version = "0.1.45"
-@@ -1474,12 +1480,13 @@ dependencies = [
- 
- [[package]]
- name = "time"
--version = "0.3.30"
-+version = "0.3.36"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c4a34ab300f2dee6e562c10a046fc05e358b29f9bf92277f30c3c8d82275f6f5"
-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
- dependencies = [
-  "deranged",
-  "itoa",
-+ "num-conv",
-  "powerfmt",
-  "serde",
-  "time-core",
-@@ -1494,10 +1501,11 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
- 
- [[package]]
- name = "time-macros"
--version = "0.2.15"
-+version = "0.2.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ad70d68dba9e1f8aceda7aa6711965dfec1cac869f311a51bd08b3a2ccbce20"
-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
- dependencies = [
-+ "num-conv",
-  "time-core",
- ]
- 
-diff --git a/pkgs/by-name/si/silicon/package.nix b/pkgs/by-name/si/silicon/package.nix
-index 18edc3b84948..cba16e706b8c 100644
---- a/pkgs/by-name/si/silicon/package.nix
-+++ b/pkgs/by-name/si/silicon/package.nix
-@@ -17,6 +17,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "silicon";
-+  # Remove `postPatch` hack below when updating.
-   version = "0.5.2";
- 
-   src = fetchFromGitHub {
-@@ -33,6 +34,11 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
- 
-+  postPatch = ''
-+    # Fix build with Rust 1.80; remove when fixed upstream
-+    ln -sf ${./Cargo.lock} Cargo.lock
-+  '';
-+
-   buildInputs = [ expat freetype fira-code fontconfig harfbuzz ]
-     ++ lib.optionals stdenv.isLinux [ libxcb ]
-     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+https://github.com/pulumi/pulumi/compare/v3.129.0...v3.130.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337500
+base-commit: 94930d463b3c7b50eb6a6a8a25089759a8431f59

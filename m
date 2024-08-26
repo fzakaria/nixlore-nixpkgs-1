@@ -1,47 +1,16 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: use systemdLibs
-Date: Mon, 26 Aug 2024 10:55:12 +0000
-Message-ID: <337441.patch.2f9c580c6f48@nixpkgs.nixlore.dev>
-In-Reply-To: <337441@nixpkgs.nixlore.dev>
-References: <337441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: fix rclone cmount option
+Date: Mon, 26 Aug 2024 10:55:53 +0000
+Message-ID: <337243.c2309926137@nixpkgs.nixlore.dev>
+In-Reply-To: <337243@nixpkgs.nixlore.dev>
+References: <337243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337441/commits/2f9c580c6f48b8bdea941188b85389601c1ad867
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337243#issuecomment-2309926137
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces the set of dependencies required to build PostgreSQL.
----
- pkgs/servers/sql/postgresql/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 08b32befb672..ad2bd184a4e2 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -3,12 +3,12 @@ let
-   generic =
-       # dependencies
-       { stdenv, lib, fetchurl, fetchpatch, makeWrapper
--      , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
-+      , glibc, zlib, readline, openssl, icu, lz4, zstd, systemdLibs, libossp_uuid
-       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
-       , linux-pam
- 
-       # This is important to obtain a version of `libpq` that does not depend on systemd.
--      , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd && !stdenv.hostPlatform.isStatic
-+      , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs && !stdenv.hostPlatform.isStatic
-       , enableSystemd ? null
-       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
- 
-@@ -69,7 +69,7 @@ let
-       ++ lib.optionals jitSupport [ llvmPackages.llvm ]
-       ++ lib.optionals lz4Enabled [ lz4 ]
-       ++ lib.optionals zstdEnabled [ zstd ]
--      ++ lib.optionals systemdSupport' [ systemd ]
-+      ++ lib.optionals systemdSupport' [ systemdLibs ]
-       ++ lib.optionals pythonSupport [ python3 ]
-       ++ lib.optionals gssSupport [ libkrb5 ]
-       ++ lib.optionals stdenv'.isLinux [ linux-pam ]
+Interesting, because it is definitely broken on my system.
+I tracked it down to https://github.com/winfsp/cgofuse/blob/f87f5db493b56c5f4ebe482a1b7d02c7e5d572fa/fuse/host_cgo.go#L184 and strace only showed dlopen("libfuse.so.2"...)

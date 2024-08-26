@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showtime: init at 46.3
-Date: Mon, 26 Aug 2024 03:52:13 +0000
-Message-ID: <318197.merged.1724644333@nixpkgs.nixlore.dev>
-In-Reply-To: <318197@nixpkgs.nixlore.dev>
-References: <318197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspatialindex: 1.9.3 -> 2.0.0
+Date: Mon, 26 Aug 2024 08:27:19 +0000
+Message-ID: <318245.r2260105036@nixpkgs.nixlore.dev>
+In-Reply-To: <318245@nixpkgs.nixlore.dev>
+References: <318245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318197
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318245#pullrequestreview-2260105036
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d049c8d1ccff7cf0f05f2ae969973c94dda481f9.
+Approved.
+
+Code LGTM; untested.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

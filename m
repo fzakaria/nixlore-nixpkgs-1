@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NoidoDev" <NoidoDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mekuteriya: init at 0.1.5
-Date: Mon, 26 Aug 2024 08:58:33 +0000
-Message-ID: <333690.merged.1724662713@nixpkgs.nixlore.dev>
-In-Reply-To: <333690@nixpkgs.nixlore.dev>
-References: <333690@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: 'lisp-modules' in the nixpkgs
+Date: Mon, 26 Aug 2024 18:06:13 +0000
+Message-ID: <334006.c2310773326@nixpkgs.nixlore.dev>
+In-Reply-To: <334006@nixpkgs.nixlore.dev>
+References: <334006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333690
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334006#issuecomment-2310773326
+X-GitHub-Login: NoidoDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 621d3afa8864933f603c3d882983b6b169d6c220.
+I don't get upgrades with the channel of version 23, so I tried again, and still get the same error. I asked here now:
+https://discourse.nixos.org/t/error-lisp-packages-have-been-redesigned/51204

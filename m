@@ -1,49 +1,164 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockroachdb: rename from cockroachdb-bin, set meta.sourceProvenance
-Date: Mon, 26 Aug 2024 12:06:44 +0000
-Message-ID: <337456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockroachdb: rename from cockroachdb-bin, set meta.sourceProvenance
+Date: Mon, 26 Aug 2024 12:06:45 +0000
+Message-ID: <337456.patch.b711581edfa5@nixpkgs.nixlore.dev>
+In-Reply-To: <337456@nixpkgs.nixlore.dev>
+References: <337456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337456/commits/b711581edfa5ec9337e81ee7a73bd2179889fb17
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no longer a from source build package, so we can reduce the attr.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There is no longer a from source build package, so we can reduce the
+attr.
 ---
+ .../sql/cockroachdb/cockroachdb-bin.nix       | 50 ------------------
+ pkgs/servers/sql/cockroachdb/default.nix      | 51 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  2 +-
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 53 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix
+ create mode 100644 pkgs/servers/sql/cockroachdb/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337456
-base-commit: 2568a1f9bcccda7f2a6e904f28c65cd8466d2eed
+diff --git a/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix b/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix
+deleted file mode 100644
+index ef7eaaa080f9..000000000000
+--- a/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchzip
+-, buildFHSEnv
+-}:
+-
+-let
+-  version = "23.1.14";
+-  pname = "cockroachdb";
+-
+-  # For several reasons building cockroach from source has become
+-  # nearly impossible. See https://github.com/NixOS/nixpkgs/pull/152626
+-  # Therefore we use the pre-build release binary and wrap it with buildFHSUserEnv to
+-  # work on nix.
+-  # You can generate the hashes with
+-  # nix flake prefetch <url>
+-  srcs = {
+-    aarch64-linux = fetchzip {
+-      url = "https://binaries.cockroachdb.com/cockroach-v${version}.linux-arm64.tgz";
+-      hash = "sha256-cwczzmSKKQs/DN6WZ/FF6nJC82Pu47akeDqWdBMgdz0=";
+-    };
+-    x86_64-linux = fetchzip {
+-      url = "https://binaries.cockroachdb.com/cockroach-v${version}.linux-amd64.tgz";
+-      hash = "sha256-goCBE+zv9KArdoMsI48rlISurUM0bL/l1OEYWQKqzv0=";
+-    };
+-  };
+-  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-
+-in
+-buildFHSEnv {
+-  inherit pname version;
+-
+-  runScript = "${src}/cockroach";
+-
+-  extraInstallCommands = ''
+-    cp -P $out/bin/cockroachdb $out/bin/cockroach
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.cockroachlabs.com";
+-    description = "Scalable, survivable, strongly-consistent SQL database";
+-    license = with licenses; [
+-      bsl11
+-      mit
+-      cockroachdb-community-license
+-    ];
+-    platforms = [ "aarch64-linux" "x86_64-linux" ];
+-    maintainers = with maintainers; [ rushmorem thoughtpolice ];
+-  };
+-}
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+new file mode 100644
+index 000000000000..c155e0aa076e
+--- /dev/null
++++ b/pkgs/servers/sql/cockroachdb/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenv
++, fetchzip
++, buildFHSEnv
++}:
++
++let
++  version = "23.1.14";
++  pname = "cockroachdb";
++
++  # For several reasons building cockroach from source has become
++  # nearly impossible. See https://github.com/NixOS/nixpkgs/pull/152626
++  # Therefore we use the pre-build release binary and wrap it with buildFHSUserEnv to
++  # work on nix.
++  # You can generate the hashes with
++  # nix flake prefetch <url>
++  srcs = {
++    aarch64-linux = fetchzip {
++      url = "https://binaries.cockroachdb.com/cockroach-v${version}.linux-arm64.tgz";
++      hash = "sha256-cwczzmSKKQs/DN6WZ/FF6nJC82Pu47akeDqWdBMgdz0=";
++    };
++    x86_64-linux = fetchzip {
++      url = "https://binaries.cockroachdb.com/cockroach-v${version}.linux-amd64.tgz";
++      hash = "sha256-goCBE+zv9KArdoMsI48rlISurUM0bL/l1OEYWQKqzv0=";
++    };
++  };
++  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++in
++buildFHSEnv {
++  inherit pname version;
++
++  runScript = "${src}/cockroach";
++
++  extraInstallCommands = ''
++    cp -P $out/bin/cockroachdb $out/bin/cockroach
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.cockroachlabs.com";
++    description = "Scalable, survivable, strongly-consistent SQL database";
++    license = with licenses; [
++      bsl11
++      mit
++      cockroachdb-community-license
++    ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    platforms = [ "aarch64-linux" "x86_64-linux" ];
++    maintainers = with maintainers; [ rushmorem thoughtpolice ];
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 42922aa6f19c..342227577fe9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -258,7 +258,7 @@ mapAliases ({
+   claws-mail-gtk3 = claws-mail; # Added 2021-07-10
+   clucene_core_1 = throw "'clucene_core_1' has been renamed to/replaced by 'clucene_core'"; # Added 2023-12-09
+   cntk = throw "'cntk' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-10-09
+-  cockroachdb = throw "'cockroachdb' has been removed as it was outdated and unmaintained. Use 'cockroachdb-bin' instead"; # 2024-03-15
++  cockroachdb-bin = cockroachdb; # 2024-03-15
+   codimd = hedgedoc; # Added 2020-11-29
+   inherit (libsForQt5.mauiPackages) communicator; # added 2022-05-17
+   compton = throw "'compton' has been renamed to/replaced by 'picom'"; # Converted to throw 2023-09-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed9d4fbf23c9..a4b1adca4dab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26132,7 +26132,7 @@ with pkgs;
+ 
+   cpustat = callPackage ../os-specific/linux/cpustat { };
+ 
+-  cockroachdb-bin = callPackage ../servers/sql/cockroachdb/cockroachdb-bin.nix { };
++  cockroachdb = callPackage ../servers/sql/cockroachdb { };
+ 
+   coconutbattery = callPackage ../os-specific/darwin/coconutbattery { };
+ 

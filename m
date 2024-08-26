@@ -1,73 +1,91 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0-unstable-2024-07-21 -> 0-unstable-2024-08-27, fix darwin
-Date: Mon, 26 Aug 2024 21:32:28 +0000
-Message-ID: <337288.c2311137531@nixpkgs.nixlore.dev>
-In-Reply-To: <337288@nixpkgs.nixlore.dev>
-References: <337288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
+Date: Mon, 26 Aug 2024 21:34:34 +0000
+Message-ID: <337478.c2311140425@nixpkgs.nixlore.dev>
+In-Reply-To: <337478@nixpkgs.nixlore.dev>
+References: <337478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337288#issuecomment-2311137531
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311140425
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-337288]$ naja_edit
-dyld[5125]: Library not loaded: /nix/store/g18scccf81dz77nmdamzqlvp3ghhiln1-naja-0-unstable-2024-07-21-lib/lib/libnaja_snl_pyloader.dylib
-  Referenced from: <4B42EBF8-B527-34D9-BC05-B1313E8489D0> /nix/store/x9rhghpp6f6fainmj6mg5z6rd0g8xdsj-naja-0-unstable-2024-07-21/bin/naja_edit
-  Reason: tried: '/nix/store/g18scccf81dz77nmdamzqlvp3ghhiln1-naja-0-unstable-2024-07-21-lib/lib/libnaja_snl_pyloader.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/g18scccf81dz77nmdamzqlvp3ghhiln1-naja-0-unstable-2024-07-21-lib/lib/libnaja_snl_pyloader.dylib' (no such file), '/nix/store/g18scccf81dz77nmdamzqlvp3ghhiln1-naja-0-unstable-2024-07-21-lib/lib/libnaja_snl_pyloader.dylib' (no such file), '/usr/local/lib/libnaja_snl_pyloader.dylib' (no such file), '/usr/lib/libnaja_snl_pyloader.dylib' (no such file, not in dyld cache)
-Abort trap: 6
-```
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-337288]$ ls /nix/store/x9rhghpp6f6fainmj6mg5z6rd0g8xdsj-naja-0-unstable-2024-07-21/lib/
-total 904K
-dr-xr-xr-x 4 root wheel  128 Jan  1  1970 .
-dr-xr-xr-x 3 root wheel   96 Jan  1  1970 ..
--r--r--r-- 1 root wheel 628K Jan  1  1970 libcpptrace.a
--r--r--r-- 1 root wheel 276K Jan  1  1970 libnaja_verilog.a
+*REMARK* I mixed quotes from different people in this reply, please don't nail me to it. I tried to keep each answer self-contained.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-337288]$ ls /nix/store/g18scccf81dz77nmdamzqlvp3ghhiln1-naja-0-unstable-2024-07-21-lib/lib/
-total 4,7M
-dr-xr-xr-x 11 root wheel  352 Jan  1  1970 .
-dr-xr-xr-x  6 root wheel  192 Jan  1  1970 ..
--r-xr-xr-x  1 root wheel 829K Jan  1  1970 libnaja_core.dylib
--r-xr-xr-x  1 root wheel 112K Jan  1  1970 libnaja_dnl.dylib
--r-xr-xr-x  1 root wheel 831K Jan  1  1970 libnaja_opt.dylib
--r-xr-xr-x  1 root wheel 1,1M Jan  1  1970 libnaja_snl.dylib
--r-xr-xr-x  1 root wheel 358K Jan  1  1970 libnaja_snl_pyloader.dylib
--r-xr-xr-x  1 root wheel 598K Jan  1  1970 libnaja_snl_python.dylib
--r-xr-xr-x  1 root wheel 975K Jan  1  1970 libnaja_snl_verilog.dylib
--r-xr-xr-x  1 root wheel  67K Jan  1  1970 libnaja_snl_visual.dylib
-dr-xr-xr-x  3 root wheel   96 Jan  1  1970 python
-```
-Upstream [does not use `GNUInstallDirs`](https://github.com/search?q=repo%3Anajaeda%2Fnaja+%22DESTINATION+lib%22&type=code), so the splitting into outputs isn't done automatically by CMake. This either needs some fixing (either within the CMake script so it includes [`GNUInstallDirs`](https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html?highlight=gnuinstalldirs) and uses `CMAKE_INSTALL_*DIR` for install destinations, or a `postInstall` code that moves the libs and sorts out any dependency cycles) or the multi-output setup should be dropped so this "JustWorks :tm:" as upstream intended.
+> Can I ask honest ask the reason why we are focusing in keeping inactive maintainers?
 
-Edit: For a really quick hack:
-```nix
-# Wrong install names
-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    for badLib in $out/lib/lib*.dylib; do
-      install_name_tool -change "$lib"/lib/"$(basename "$badLib")" "$badLib" $out/bin/naja_edit
-    done
-  '';
-```
-```
--f: required.
-Usage: naja_edit [--help] [--version] --from_format VAR [--to_format VAR] --input VAR... [--output VAR] [--primitives VAR] [--dump_primitives VAR] [--pre_edit VAR] [--post_edit VAR] [--apply VAR]
+I already gave one reason: `even an inactive maintainer may contribute their knowledge at times, or somebody may have luck contacting them when dealing with an especially tricky situation`.
 
-Edit gate level netlists using python script and apply optimizations
+Another one is, that being in `maintainers-list.nix` will be a point of pride for anybody who made it in there and make it much easier to activate them again in the future.
 
-Optional arguments:
-  -h, --help             shows help message and exits 
-  -v, --version          prints version information and exits 
-  -f, --from_format      from/input format [required]
-  -t, --to_format        to/output format 
-  -i, --input            input netlist paths [required] [may be repeated]
-  -o, --output           output netlist 
-  -p, --primitives       input primitives 
-  -d, --dump_primitives  dump primitives library in verilog 
-  -e, --pre_edit         edit netlist using python script after loading netlist and before applying optimizations 
-  -z, --post_edit        edit netlist using python script after optimizations and before dumping netlist 
-  -a, --apply            apply optimization: dle (remove loadless logic), all (all optimizations)
-```
+> Maintainers are also security-relevant.
+
+A fair enough point. Also a few other good points, all around. And yet, a PR for removing somebody is still not the place for making them.
+
+> > where we as a community essentially say to a person: "We don't need you any more, you can go"
+>
+> This is neither the intention nor the message those pull requests are passing.
+
+It is at least part of the message, though. No matter how much legitimacy the process has (which in this case it didn't), that message will always be part of the mix. Which is why I want us as a community to deal with this with matters like this in the most mindful and empathetic way possible.
+
+> I did not feel the necessity of over-explaining this orthogonality.
+
+Even when looking at everything I could find (let alone just looking at this PR) I didn't feel at risk of being over-explained to. In fact, I would have wished for some reasoning (e.g. many of the arguments now made in these comments). Was there a link to an RFC that I might have missed?
+
+> > * When your (duplicate?)
+> 
+> As I said above, not duplicate but orthogonal
+
+Not fully orthogonal either: There may be many differences between contributors and maintainers, but a few similarities remain:
+- there are people that these roles refer to
+- who we ask to provide resources to the community as part of fulfilling their roles
+- who take pride in having fulfilled their roles and will take pride if fulfilling their roles in the future
+
+We need to be aware of this dimension when asking people to step out!
+
+> > (and AFAICT, all of this so far is based on **your** judgement alone)
+> 
+> As I said above, it is a practical issue: maintainers not interacting with the codebase in a long span of time.
+
+I can empathize with getting frustrated over the RFC not moving forward and wanting to take matters into your own hand. However, there is a reason that people felt the need to do an RFC around an issue very similar to this: This is not about just another list in source code: This is about just another list in source code **with human names on it**.
+
+Why not at (the very) least publish the method  that you use for selecting the people that you want to take off the list?
+
+> > this level of carelessness is not what I'm expecting to see
+> 
+> Here is one example that the even the maintainer concur that they're inactive: [#330232 (review)](https://github.com/NixOS/nixpkgs/pull/330232#pullrequestreview-2202454694) (not sure @bendlas you decided to [ping the maintainer again](https://github.com/NixOS/nixpkgs/pull/330232#issuecomment-2310800991) in this instance).
+
+I appreciate your use of irony. I'll repeat my explaination from one of the closed PRs here: `Any reasonably polite person would say "sure, count me out". The fact that this was never properly discussed or decided, invalidates the whole process.`
+
+In essence, I was trying to make a point of inviting people back in, when they might have felt pressured to agree without due process.
+
+> putting pressure on they without further discussion (and closing their PRs preemptively, again, without at least some discussion) is not the kind of reply I expected from someone that is against the idea.
+
+Again, appreciate the irony. And again I did what I did in attempt to undo some of the damage I saw in front of me and to take the opportunity to make it into an invitation to contribute again.
+
+> As I said before, despite recent events, Nixpkgs is very welcoming.
+
+I'd argue that asking people to leave in such a careless way, is making it less so.
+
+> Therefore, the cleanup is still useful.
+
+See, here is something I'm honestly not getting: If we deem it necessary to tidy up. Why not go the extra mile to make sure that people know what is what, when they are removed from a list? Why go with bland statements like `Since xxxx is inactive.` (or not even that), while leaving a default PR template in? Why not at least type out a standard text block, thanking people, telling them that they're welcome back any time, referring to a well-reasoned issue (which https://github.com/NixOS/nixpkgs/issues/290642 is **not**, even if you do "not feel the necessity of over-explaining"), maybe even taking the time to list their contributions?
+
+Also about the usefulness of this cleanup: In https://github.com/NixOS/nixpkgs/issues/290642#issue-2149275657, you state `They should be listed, formally retired and their packages put to adoption.`. OK. Has this work been done as part of the PRs?
+
+Here https://github.com/NixOS/nixpkgs/issues/290642#issuecomment-2105397276 you state
+
+> ~I am cogitating another idea: mark them as inactive at maintainer-list.~ Abandoned idea.
+
+Have you written out this deliberation of yours somewhere? Because that's What I would have suggested.
+
+I imagine an `active` flag on a maintainer would actually be very useful:
+- it would encourage them to start contributing again, to get that `active` back, instead of alienating them by erasing their contribution mark
+- it would allow a bot to post something like `It seems you pinged XXXX, who has unfortunately been inactive lately, please consider finding more eyes to look at this. This issue/PR has also been automatically escalated to the nixpkgs adoption agency. Thank you for your patience`
+- we could still take away their moderation powers, while they're not active, while keeping the recognition for as long as we keep the package
+
+---
+
+There would be more to respond to, but I'll stop now. I hope that my stance is clear: I'm not against cleaning up our maintainers list, per se. But I would like us to at least leave an appropriate paper trail, when having to do the open-source equivalent of HR, and better yet, actually take the human element into consideration -- which we can do precisely because we're not about money.

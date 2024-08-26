@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: rename from cockroachdb-bin, set meta.sourceProvenance
-Date: Mon, 26 Aug 2024 12:09:11 +0000
-Message-ID: <337456.r2260522008@nixpkgs.nixlore.dev>
-In-Reply-To: <337456@nixpkgs.nixlore.dev>
-References: <337456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-nm: patch IPsec strongswan binary path
+Date: Mon, 26 Aug 2024 12:10:55 +0000
+Message-ID: <337447.c2310055773@nixpkgs.nixlore.dev>
+In-Reply-To: <337447@nixpkgs.nixlore.dev>
+References: <337447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337456#pullrequestreview-2260522008
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#issuecomment-2310055773
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Could just be `binary-paths.patch` or whatever, it's not part of a series anyway.

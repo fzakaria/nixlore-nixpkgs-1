@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: remove eelco as maintainer from things he no longer maintains
-Date: Mon, 26 Aug 2024 18:39:56 +0000
-Message-ID: <336287.merged.1724697596@nixpkgs.nixlore.dev>
-In-Reply-To: <336287@nixpkgs.nixlore.dev>
-References: <336287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dippi: 4.0.6 -> 4.1.0
+Date: Mon, 26 Aug 2024 22:15:03 +0000
+Message-ID: <336210.closed.1724710503@nixpkgs.nixlore.dev>
+In-Reply-To: <336210@nixpkgs.nixlore.dev>
+References: <336210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336287
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336210
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c50de8b57f060144c676654d9773db934a2b2c6.
+Closed without merging.

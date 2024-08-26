@@ -1,19 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix libv8 object files list
-Date: Mon, 26 Aug 2024 18:54:24 +0000
-Message-ID: <337360.r2261386654@nixpkgs.nixlore.dev>
-In-Reply-To: <337360@nixpkgs.nixlore.dev>
-References: <337360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
+Date: Mon, 26 Aug 2024 18:54:50 +0000
+Message-ID: <337109.rc1731674364@nixpkgs.nixlore.dev>
+In-Reply-To: <337109.patch.57805cab6449@nixpkgs.nixlore.dev>
+References: <337109@nixpkgs.nixlore.dev> <337109.patch.57805cab6449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337360#pullrequestreview-2261386654
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1731674364
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/torrent/qbittorrent-nox.nix b/nixos/modules/services/torrent/qbittorrent-nox.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    };
+> +
+> +    package = lib.mkOption {
+> +      type = lib.types.package;
+> +      default = pkgs.qbittorrent-nox;
+> +      defaultText = lib.literalExpression "pkgs.qbittorrent-nox";
+> +      description = "The qBittorrent-nox package to use.";
+> +    };
 
-I confirmed this fixed ` postgresql.pkgs.plv8.tests`  for me.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+```suggestion
+    package = lib.mkPackageOption pkgs "qbittorrent-nox" { };
+```

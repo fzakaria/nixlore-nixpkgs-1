@@ -1,84 +1,144 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.flask-sqlalchemy-lite: init at 0.1.0
-Date: Mon, 26 Aug 2024 22:57:36 +0000
-Message-ID: <337583.patch.b2f84b2b9dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.flask-security: 5.5.0 -> 5.5.2
+Date: Mon, 26 Aug 2024 22:57:37 +0000
+Message-ID: <337583.patch.51d6bd06b170@nixpkgs.nixlore.dev>
 In-Reply-To: <337583@nixpkgs.nixlore.dev>
 References: <337583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337583/commits/b2f84b2b9dbb4aee2b8bdc19eecb23e1008d4444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337583/commits/51d6bd06b170fb94a287fcf2f5c529fca6921981
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../flask-sqlalchemy-lite/default.nix         | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
+Diff: https://github.com/pallets-eco/flask-security/compare/refs/tags/5.5.0...5.5.2
 
-diff --git a/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-new file mode 100644
-index 000000000000..a6afc09f4edf
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  aiosqlite,
-+  buildPythonPackage,
+Changelog: https://github.com/pallets-eco/flask-security/blob/5.5.2/CHANGES.rst
+---
+ .../python-modules/flask-security/default.nix | 49 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask-security/default.nix b/pkgs/development/python-modules/flask-security/default.nix
+index dbb611a9c683..e202a68ab480 100644
+--- a/pkgs/development/python-modules/flask-security/default.nix
++++ b/pkgs/development/python-modules/flask-security/default.nix
+@@ -1,15 +1,16 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
 +  fetchFromGitHub,
-+  flask,
+   pythonOlder,
+-  setuptools,
 +  flit-core,
-+  lib,
-+  pytestCheckHook,
-+  sqlalchemy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flask-sqlalchemy-lite";
-+  version = "0.1.0";
-+  pyproject = true;
-+
+ 
+   # extras: babel
+   babel,
+   flask-babel,
+ 
+   # extras: common
++  argon2-cffi,
+   bcrypt,
+   bleach,
+   flask-mailman,
+@@ -31,12 +32,14 @@
+   flask-login,
+   flask-principal,
+   flask-wtf,
++  markupsafe,
+   passlib,
+   importlib-resources,
+   wtforms,
+ 
+   # tests
+-  argon2-cffi,
++  authlib,
++  flask-sqlalchemy-lite,
+   freezegun,
+   mongoengine,
+   mongomock,
+@@ -48,18 +51,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "flask-security";
+-  version = "5.5.0";
++  version = "5.5.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+-  src = fetchPypi {
+-    pname = "flask_security_too";
+-    inherit version;
+-    hash = "sha256-nuYOqKgH3Wfk2IFEDUhWUB6aP1xZ+c4DK7n0zB01TSk=";
 +  src = fetchFromGitHub {
 +    owner = "pallets-eco";
-+    repo = "flask-sqlalchemy-lite";
++    repo = "flask-security";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-LpdPp5Gp74DSJqD1DJqwNeaMKdN5pEAUkxnKGYZcVis=";
-+  };
++    hash = "sha256-RGRwgrDFe+0v8NYyajMikdoi1DQf1I+B5y8KJyF+cZs=";
+   };
+ 
+-  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail phonenumberslite phonenumbers
++  '';
 +
 +  build-system = [ flit-core ];
-+
-+  dependencies = [
-+    flask
-+    sqlalchemy
-+  ] ++ flask.optional-dependencies.async ++ sqlalchemy.optional-dependencies.asyncio;
-+
-+  pythonImportsCheck = [ "flask_sqlalchemy_lite" ];
-+
-+  nativeCheckInputs = [
-+    aiosqlite
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/pallets-eco/flask-sqlalchemy-lite/blob/${src.rev}/CHANGES.md";
-+    description = "Integrate SQLAlchemy with Flask";
-+    homepage = "https://github.com/pallets-eco/flask-sqlalchemy-lite";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3155021c1c0f..28531c091cce 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4524,6 +4524,8 @@ self: super: with self; {
  
-   flask-sqlalchemy = callPackage ../development/python-modules/flask-sqlalchemy { };
+   # flask-login>=0.6.2 not satisfied by version 0.7.0.dev0
+   pythonRelaxDeps = [ "flask-login" ];
+@@ -70,17 +79,19 @@ buildPythonPackage rec {
+     flask-login
+     flask-principal
+     flask-wtf
++    markupsafe
+     passlib
+     importlib-resources
+     wtforms
+   ];
  
-+  flask-sqlalchemy-lite = callPackage ../development/python-modules/flask-sqlalchemy-lite { };
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     babel = [
+       babel
+       flask-babel
+     ];
+     common = [
++      argon2-cffi
+       bcrypt
+       bleach
+       flask-mailman
+@@ -100,7 +111,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs =
+     [
+-      argon2-cffi
++      authlib
++      flask-sqlalchemy-lite
+       freezegun
+       mongoengine
+       mongomock
+@@ -108,12 +120,15 @@ buildPythonPackage rec {
+       pony
+       pytestCheckHook
+       zxcvbn
+-      freezegun
+     ]
+-    ++ passthru.optional-dependencies.babel
+-    ++ passthru.optional-dependencies.common
+-    ++ passthru.optional-dependencies.fsqla
+-    ++ passthru.optional-dependencies.mfa;
++    ++ optional-dependencies.babel
++    ++ optional-dependencies.common
++    ++ optional-dependencies.fsqla
++    ++ optional-dependencies.mfa;
 +
-   flask-sslify = callPackage ../development/python-modules/flask-sslify { };
++  preCheck = ''
++    pybabel compile --domain flask_security -d flask_security/translations
++  '';
  
-   flask-swagger = callPackage ../development/python-modules/flask-swagger { };
+   disabledTests = [
+     # needs /etc/resolv.conf

@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
-Date: Mon, 26 Aug 2024 16:01:26 +0000
-Message-ID: <337478.closed.1724688086@nixpkgs.nixlore.dev>
-In-Reply-To: <337478@nixpkgs.nixlore.dev>
-References: <337478@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot: New /boot data format
+Date: Mon, 26 Aug 2024 16:06:48 +0000
+Message-ID: <337089.c2310560589@nixpkgs.nixlore.dev>
+In-Reply-To: <337089@nixpkgs.nixlore.dev>
+References: <337089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337089#issuecomment-2310560589
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+systemd-boot-builder does use bootspec. I think the difference here is that essentially the bootspec is stateless whereas if I understand correctly this additionnal data would be stateful,

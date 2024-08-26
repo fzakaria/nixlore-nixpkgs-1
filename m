@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilite: 3.5.15 -> 3.5.16
-Date: Mon, 26 Aug 2024 22:56:23 +0000
-Message-ID: <337497.merged.1724712983@nixpkgs.nixlore.dev>
-In-Reply-To: <337497@nixpkgs.nixlore.dev>
-References: <337497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway-wallet: 5.17.0 -> 5.17.10
+Date: Mon, 26 Aug 2024 22:57:37 +0000
+Message-ID: <337481.merged.1724713057@nixpkgs.nixlore.dev>
+In-Reply-To: <337481@nixpkgs.nixlore.dev>
+References: <337481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337481
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81811ce84b472967e6144ab251367bdaf1e93ab.
+Merged into master as 01b81081a5cf5640c9fd25b2a007ebdf158d914a.

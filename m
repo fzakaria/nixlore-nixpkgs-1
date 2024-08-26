@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiseunpacker: init at 1.3.3
-Date: Mon, 26 Aug 2024 14:29:45 +0000
-Message-ID: <336611.merged.1724682585@nixpkgs.nixlore.dev>
-In-Reply-To: <336611@nixpkgs.nixlore.dev>
-References: <336611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport 24.05] treewide: Rename android sdkVer and ndkVer
+Date: Mon, 26 Aug 2024 16:41:17 +0000
+Message-ID: <336577.merged.1724690477@nixpkgs.nixlore.dev>
+In-Reply-To: <336577@nixpkgs.nixlore.dev>
+References: <336577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336611
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336577
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a87005eb0c40a5d6ce4981cbe46ce6180676e70.
+Merged into release-24.05 as 592e7c37378bc1a57b14f5a453bae038f9ee6608.

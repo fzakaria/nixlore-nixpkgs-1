@@ -1,36 +1,31 @@
 From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/kanidm: fix systemd service type
-Date: Mon, 26 Aug 2024 18:26:09 +0000
-Message-ID: <337527.patch.5a1e87739442@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/kanidm: fix systemd service type
+Date: Mon, 26 Aug 2024 18:26:10 +0000
+Message-ID: <337527.patch.f298639e45f7@nixpkgs.nixlore.dev>
 In-Reply-To: <337527@nixpkgs.nixlore.dev>
 References: <337527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337527/commits/5a1e87739442a615514a92606c5c1136be1fec02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337527/commits/f298639e45f7a4d14aa9fc49af4fe3c1653eddbb
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/kanidm.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-index eb32e6a3e632..cf2fffac3f5d 100644
---- a/nixos/modules/services/security/kanidm.nix
-+++ b/nixos/modules/services/security/kanidm.nix
-@@ -67,8 +67,13 @@ let
-   ) [ ];
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 4ca399136920..7571e2e20586 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -371,6 +371,8 @@
  
-   defaultServiceConfig = {
-+    # Setting the type to notify enables additional healthchecks, ensuring units
-+    # after and requiring kanidm-* wait for it to complete startup
-+    Type = "notify";
-     BindReadOnlyPaths = [
-       "/nix/store"
-+      # For healthcheck notifications
-+      "/run/systemd/notify"
-       "-/etc/resolv.conf"
-       "-/etc/nsswitch.conf"
-       "-/etc/hosts"
+ - Kanidm can now be provisioned using the new [`services.kanidm.provision`] option, but requires using a patched version available via `pkgs.kanidm.withSecretProvisioning`.
+ 
++- Kanidm previously had an incorrect systemd service type, causing dependent units with an `after` and `requires` directive to start before `kanidm*` finished startup. The module has now been updated in line with upstream recommendations.
++
+ - To facilitate dependency injection, the `imgui` package now builds a static archive using vcpkg' CMake rules.
+   The derivation now installs "impl" headers selectively instead of by a wildcard.
+   Use `imgui.src` if you just want to access the unpacked sources.

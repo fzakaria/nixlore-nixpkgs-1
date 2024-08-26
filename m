@@ -1,53 +1,35 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "German Lashevich" <german.lashevich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cloudflare-dynamic-dns: init at 4.3.0
-Date: Mon, 26 Aug 2024 20:20:18 +0000
-Message-ID: <337547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zebradil
+Date: Mon, 26 Aug 2024 20:20:19 +0000
+Message-ID: <337547.patch.62c8d16271af@nixpkgs.nixlore.dev>
+In-Reply-To: <337547@nixpkgs.nixlore.dev>
+References: <337547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337547/commits/62c8d16271afe3ede9e13a3c48750c5234ae8f5a
 X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds a new package: cloudflare-dynamic-dns.
-
-## Things done
-
-outdated note
-> [!NOTE]
-> I can't build it on my machine (aarch64-darwin) with `nix build` currently due to issues with curl and certificates. I was able to build a [similar flake](https://github.com/Zebradil/cloudflare-dynamic-dns/blob/main/flake.nix), so I assume it should work. I mark this PR as draft until I can test it. But if the automation is able to build it, my tests are not necessary.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337547
-base-commit: 420d0cc6f27b2b7f117be67aa721dd7154ffb003
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d5d6718446d1..2b4646411213 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23027,6 +23027,12 @@
+     github = "zbioe";
+     githubId = 7332055;
+   };
++  zebradil = {
++    email = "german.lashevich+nixpkgs@gmail.com";
++    github = "zebradil";
++    githubId = 1475583;
++    name = "German Lashevich";
++  };
+   zebreus = {
+     matrix = "@lennart:cicen.net";
+     email = "lennarteichhorn+nixpkgs@gmail.com";

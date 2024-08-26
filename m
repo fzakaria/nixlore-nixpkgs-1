@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "micmalti" <micmalti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxed-cpp: 1.3.0 -> 1.4.2
-Date: Sun, 25 Aug 2024 20:11:37 +0000
-Message-ID: <292717.c2308978360@nixpkgs.nixlore.dev>
-In-Reply-To: <292717@nixpkgs.nixlore.dev>
-References: <292717@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
+Date: Mon, 26 Aug 2024 07:51:18 +0000
+Message-ID: <292632.c2309572448@nixpkgs.nixlore.dev>
+In-Reply-To: <292632@nixpkgs.nixlore.dev>
+References: <292632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292717#issuecomment-2308978360
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-2309572448
+X-GitHub-Login: micmalti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build contour
+I've noticed the same issue in KRunner when doing an app search. Currently on Plasma 6.0.5.

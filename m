@@ -1,19 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ngx: adopt, 2.11.4 -> 2.11.6
-Date: Sun, 25 Aug 2024 21:30:27 +0000
-Message-ID: <336797.r2259376482@nixpkgs.nixlore.dev>
-In-Reply-To: <336797@nixpkgs.nixlore.dev>
-References: <336797@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.iterfzf
+Date: Mon, 26 Aug 2024 07:32:55 +0000
+Message-ID: <336593.c2309537687@nixpkgs.nixlore.dev>
+In-Reply-To: <336593@nixpkgs.nixlore.dev>
+References: <336593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336797#pullrequestreview-2259376482
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336593#issuecomment-2309537687
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] `nixosTests.paperless` succeeds on `x86_64-linux`
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+https://hydra.nixos.org/eval/1808479?filter=iterfzf&compare=1808475&full=#tabs-still-fail and I can check linux (x86_64-linux, NixOS) builds fine. so This is very likely to do with darwin specific?

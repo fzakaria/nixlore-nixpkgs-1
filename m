@@ -1,19 +1,17 @@
-From: "camerondugan" <camerondugan@users.noreply.github.com>
+From: "PierreBeucher" <PierreBeucher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Jumper
-Date: Mon, 26 Aug 2024 15:18:56 +0000
-Message-ID: <337390.c2310468758@nixpkgs.nixlore.dev>
-In-Reply-To: <337390@nixpkgs.nixlore.dev>
-References: <337390@nixpkgs.nixlore.dev>
+Subject: Re: novops gets built twice
+Date: Mon, 26 Aug 2024 15:20:01 +0000
+Message-ID: <337466.c2310470943@nixpkgs.nixlore.dev>
+In-Reply-To: <337466@nixpkgs.nixlore.dev>
+References: <337466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337390#issuecomment-2310468758
-X-GitHub-Login: camerondugan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337466#issuecomment-2310470943
+X-GitHub-Login: PierreBeucher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I'm still new to this, but I've written up a pull request:  #337490
+Most tests are integration test relying on container image pull and/or infra as code setup (requiring Cloud account) against which Novops is tested, so not really suitable to be run as part of Nix packaging.
 
-I need some guidance on what to say the version is and best method for pulling in software with no version tags.
-
-Currently is set the version to v0 and set it to pull from the latest available commit hash. I'm aware it probably isn't the best, but can't find anything better.
+Cargo distinguish optimized build and "quick" build for development, I guess the test build is not optimized whereas the Nix package build is using the optimized build - not sure though, just a wild guess. You can take a look here: https://doc.rust-lang.org/book/ch14-01-release-profiles.html

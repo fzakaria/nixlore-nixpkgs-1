@@ -1,15 +1,15 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.lze: init at 1.8.4
-Date: Mon, 26 Aug 2024 07:51:01 +0000
-Message-ID: <336067.c2309571874@nixpkgs.nixlore.dev>
-In-Reply-To: <336067@nixpkgs.nixlore.dev>
-References: <336067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.numpy_2: 2.0.1 -> 2.1.0
+Date: Mon, 26 Aug 2024 14:42:15 +0000
+Message-ID: <336284.merged.1724683335@nixpkgs.nixlore.dev>
+In-Reply-To: <336284@nixpkgs.nixlore.dev>
+References: <336284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336067#issuecomment-2309571874
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336284
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found a bug in a new handler, fixed the bug in the new handler. otherwise unchanged. You couldnt exactly get an error from the bug because it prevented itself from ever triggering said bugged code, but it was still a bug.
+Merged into master as 3188db0e7b72d64daf3bce358c16f3fa71f3004e.

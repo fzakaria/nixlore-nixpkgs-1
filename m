@@ -1,73 +1,152 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codemov: fix build with rust 1.80
-Date: Mon, 26 Aug 2024 08:28:44 +0000
-Message-ID: <337418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codemov: fix build with rust 1.80
+Date: Mon, 26 Aug 2024 08:28:45 +0000
+Message-ID: <337418.patch.f5ce64efffbc@nixpkgs.nixlore.dev>
+In-Reply-To: <337418@nixpkgs.nixlore.dev>
+References: <337418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337418/commits/f5ce64efffbc4ef3dbffa81bd634d839bab596cb
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- add patch from unmerged upstream PR updating `time` crate, fixing build with rust 1.80
-https://github.com/sloganking/codemov/pull/16
-
-Fixes build of `codemov`:
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.codemov.x86_64-linux
-https://hydra.nixos.org/build/269597495
-
-Error log:
-```text
-error[E0282]: type annotations needed for `Box<_>`
-  --> /build/codemov-unstable-2023-08-08-vendor.tar.gz/time/src/format_description/parse/mod.rs:83:9
-   |
-83 |     let items = format_items
-   |         ^^^^^
-...
-86 |     Ok(items.into())
-   |              ---- type must be known at this point
-   |
-help: consider giving `items` an explicit type, where the placeholders `_` are specified
-   |
-83 |     let items: Box<_> = format_items
-   |              ++++++++
-```
-Tracking issue:
-#332957
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/codemov/default.nix           |   8 +-
+ .../codemov/fix-build-with-rust-1.80.patch    | 107 ++++++++++++++++++
+ 2 files changed, 114 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/misc/codemov/fix-build-with-rust-1.80.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337418
-base-commit: 31fb372aa93926f3e05401c7474cc560e197c765
+diff --git a/pkgs/tools/misc/codemov/default.nix b/pkgs/tools/misc/codemov/default.nix
+index d8cc40e3d861..2134a7300f13 100644
+--- a/pkgs/tools/misc/codemov/default.nix
++++ b/pkgs/tools/misc/codemov/default.nix
+@@ -19,7 +19,13 @@ rustPlatform.buildRustPackage {
+     hash = "sha256-nOqh8kXS5mx0AM4NvIcwvC0lAZRHsQwrxI0c+9PeroU=";
+   };
+ 
+-  cargoHash = "sha256-cyzoMD97ofrbm3BDAtl8pSezcM4B2TVbW9V5J6xRVLc=";
++  cargoHash = "sha256-whGTGJQIjdg/tIm5sZsBs0sbwiRuFIfgYvizmL+sQCE=";
++
++  cargoPatches = [
++    # fix build with rust 1.80 by updating time crate version
++    # https://github.com/sloganking/codemov/pull/16
++    ./fix-build-with-rust-1.80.patch
++  ];
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+diff --git a/pkgs/tools/misc/codemov/fix-build-with-rust-1.80.patch b/pkgs/tools/misc/codemov/fix-build-with-rust-1.80.patch
+new file mode 100644
+index 000000000000..9fd6b7d6fc24
+--- /dev/null
++++ b/pkgs/tools/misc/codemov/fix-build-with-rust-1.80.patch
+@@ -0,0 +1,107 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index a4c40ab..b3451ea 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -378,9 +378,12 @@ dependencies = [
++ 
++ [[package]]
++ name = "deranged"
++-version = "0.3.7"
+++version = "0.3.11"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "7684a49fb1af197853ef7b2ee694bc1f5b4179556f1e5710e1760c5db6f5e929"
+++checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
+++dependencies = [
+++ "powerfmt",
+++]
++ 
++ [[package]]
++ name = "either"
++@@ -811,6 +814,12 @@ dependencies = [
++  "getrandom",
++ ]
++ 
+++[[package]]
+++name = "num-conv"
+++version = "0.1.0"
+++source = "registry+https://github.com/rust-lang/crates.io-index"
+++checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+++
++ [[package]]
++ name = "num-integer"
++ version = "0.1.45"
++@@ -1007,6 +1016,12 @@ dependencies = [
++  "miniz_oxide",
++ ]
++ 
+++[[package]]
+++name = "powerfmt"
+++version = "0.2.0"
+++source = "registry+https://github.com/rust-lang/crates.io-index"
+++checksum = "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391"
+++
++ [[package]]
++ name = "proc-macro2"
++ version = "1.0.66"
++@@ -1185,18 +1200,18 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
++ 
++ [[package]]
++ name = "serde"
++-version = "1.0.183"
+++version = "1.0.193"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "32ac8da02677876d532745a130fc9d8e6edfa81a269b107c5b00829b91d8eb3c"
+++checksum = "25dd9975e68d0cb5aa1120c288333fc98731bd1dd12f561e468ea4728c042b89"
++ dependencies = [
++  "serde_derive",
++ ]
++ 
++ [[package]]
++ name = "serde_derive"
++-version = "1.0.183"
+++version = "1.0.193"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "aafe972d60b0b9bee71a91b92fee2d4fb3c9d7e8f6b179aa99f27203d99a4816"
+++checksum = "43576ca501357b9b071ac53cdc7da8ef0cbd9493d8df094cd821777ea6e894d3"
++ dependencies = [
++  "proc-macro2",
++  "quote",
++@@ -1356,12 +1371,14 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.25"
+++version = "0.3.36"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "b0fdd63d58b18d663fbdf70e049f00a22c8e42be082203be7f26589213cd75ea"
+++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
++ dependencies = [
++  "deranged",
++  "itoa",
+++ "num-conv",
+++ "powerfmt",
++  "serde",
++  "time-core",
++  "time-macros",
++@@ -1369,16 +1386,17 @@ dependencies = [
++ 
++ [[package]]
++ name = "time-core"
++-version = "0.1.1"
+++version = "0.1.2"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "7300fbefb4dadc1af235a9cef3737cea692a9d97e1b9cbcd4ebdae6f8868e6fb"
+++checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.11"
+++version = "0.2.18"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "eb71511c991639bb078fd5bf97757e03914361c48100d52878b8e52b46fb92cd"
+++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
++ dependencies = [
+++ "num-conv",
++  "time-core",
++ ]
++ 

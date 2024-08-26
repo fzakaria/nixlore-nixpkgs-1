@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene: fix `tests.installedTests`
-Date: Mon, 26 Aug 2024 19:31:02 +0000
-Message-ID: <337486.merged.1724700662@nixpkgs.nixlore.dev>
-In-Reply-To: <337486@nixpkgs.nixlore.dev>
-References: <337486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
+Date: Mon, 26 Aug 2024 19:31:34 +0000
+Message-ID: <337285.c2310926390@nixpkgs.nixlore.dev>
+In-Reply-To: <337285@nixpkgs.nixlore.dev>
+References: <337285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337486
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2310926390
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6f923a75ddf14e962d5909f23fb3eb99e8989bc8.
+If you delete the `rnodeconf/update` directory and re-run the built nix binary, does it recreate it with the same `esptool.py`?

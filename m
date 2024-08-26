@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "gou4shi1" <gou4shi1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] av1an: vapoursynth support
-Date: Mon, 26 Aug 2024 02:16:43 +0000
-Message-ID: <330994.r2259564619@nixpkgs.nixlore.dev>
-In-Reply-To: <330994@nixpkgs.nixlore.dev>
-References: <330994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.100 -> 550.107.02
+Date: Mon, 26 Aug 2024 08:04:42 +0000
+Message-ID: <330894.c2309598225@nixpkgs.nixlore.dev>
+In-Reply-To: <330894@nixpkgs.nixlore.dev>
+References: <330894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330994#pullrequestreview-2259564619
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330894#issuecomment-2309598225
+X-GitHub-Login: gou4shi1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Hello, will it be back ported to 24.05? It's a kernel crash fix for my laptop, thanks.

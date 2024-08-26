@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: 8.13.43 -> 8.13.44
-Date: Mon, 26 Aug 2024 14:40:57 +0000
-Message-ID: <337482.patch.9d53c1f86b2f@nixpkgs.nixlore.dev>
-In-Reply-To: <337482@nixpkgs.nixlore.dev>
-References: <337482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove gebner
+Date: Mon, 26 Aug 2024 14:43:15 +0000
+Message-ID: <337292.rc1731358058@nixpkgs.nixlore.dev>
+In-Reply-To: <337292.patch.ce42b3c580f5@nixpkgs.nixlore.dev>
+References: <337292@nixpkgs.nixlore.dev> <337292.patch.ce42b3c580f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337482/commits/9d53c1f86b2fb2569acd571cc968c5dd79ab9f15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337292#discussion_r1731358058
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libphonenumber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+> @@ -61,6 +61,6 @@ mkDerivation rec {
+>      homepage = "https://github.com/Ultimaker/Cura";
+>      license = licenses.lgpl3Plus;
+>      platforms = platforms.linux;
+> -    maintainers = with maintainers; [ abbradar gebner ];
 
-diff --git a/pkgs/development/libraries/libphonenumber/default.nix b/pkgs/development/libraries/libphonenumber/default.nix
-index 298873033e0e..1bd4ac8db7ab 100644
---- a/pkgs/development/libraries/libphonenumber/default.nix
-+++ b/pkgs/development/libraries/libphonenumber/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "8.13.43";
-+  version = "8.13.44";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EJjtPqSk2p+J4f6tiaGEnik5LrrqGpGa0XfcnLLp9vg=";
-+    hash = "sha256-DnYWHrOePDdQ9tZnKu8W9jnqpp5MjhjrrSfbD1jV/fU=";
-   };
- 
-   patches = [
+Did you intend to remove more maintainers than just `gebner`? There seem to be many unnecessary maintainer removals.

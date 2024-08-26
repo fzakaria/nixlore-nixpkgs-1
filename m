@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenmath: 3.27-unstable-2024-06-20 -> 3.27-unstable-2024-08-24
-Date: Mon, 26 Aug 2024 20:18:44 +0000
-Message-ID: <337546.patch.f23fe03ff852@nixpkgs.nixlore.dev>
-In-Reply-To: <337546@nixpkgs.nixlore.dev>
-References: <337546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
+Date: Mon, 26 Aug 2024 20:20:17 +0000
+Message-ID: <337285.c2311014218@nixpkgs.nixlore.dev>
+In-Reply-To: <337285@nixpkgs.nixlore.dev>
+References: <337285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337546/commits/f23fe03ff8527072977e1bf8343fec689806fe02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2311014218
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/eigenmath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
-index a120de87b9ff..00b69e03f1b8 100644
---- a/pkgs/applications/science/math/eigenmath/default.nix
-+++ b/pkgs/applications/science/math/eigenmath/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenmath";
--  version = "3.27-unstable-2024-06-20";
-+  version = "3.27-unstable-2024-08-24";
- 
-   src = fetchFromGitHub {
-     owner = "georgeweigt";
-     repo = pname;
--    rev = "c3e3da104dbef888c3e52659134d5e9bdc12764d";
--    hash = "sha256-fqCphnRQw79v7ZTCZU9ucm/R7BKY7yCZYDSnxD7uRS8=";
-+    rev = "92ae1a3f9c9f6808f3faefa10ae66c0ff480dab2";
-+    hash = "sha256-AHZ9p7yyYENHywNppsSTfaM3KFqpX5ehxfjPwocHv5Q=";
-   };
- 
-   checkPhase = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
+Never mind. It downloads https://github.com/markqvist/RNode_Firmware/releases/download/1.72/rnode_firmware_lora32v21_tcxo.zip and extracts it [here](https://github.com/markqvist/Reticulum/blob/0.7.5/RNS/Utilities/rnodeconf.py#L2818).
+While we could add a line there patching the shebang of `esptool.py` if that's part of the zip archive I believe that https://github.com/NixOS/nixpkgs/pull/337346 is more correct.

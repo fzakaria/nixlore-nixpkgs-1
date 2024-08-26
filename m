@@ -1,12 +1,12 @@
 From: "Jack Leightcap" <jack@leightcap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.hardcaml: init at v0.17
-Date: Mon, 26 Aug 2024 18:51:09 +0000
-Message-ID: <337528.patch.70ed72395bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.hardcaml_waveterm: init at 0.17
+Date: Mon, 26 Aug 2024 18:51:10 +0000
+Message-ID: <337528.patch.dfeac5e402ee@nixpkgs.nixlore.dev>
 In-Reply-To: <337528@nixpkgs.nixlore.dev>
 References: <337528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337528/commits/70ed72395bda824543da4b542f1a8a37cf947fda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337528/commits/dfeac5e402ee9c1ffaa00f56c16e6a1dc3e25c2a
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,32 +17,32 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/development/ocaml-modules/janestreet/0.17.nix b/pkgs/development/ocaml-modules/janestreet/0.17.nix
-index 3a90ca278b62..b388dab4496c 100644
+index b388dab4496c..4750622b8e2a 100644
 --- a/pkgs/development/ocaml-modules/janestreet/0.17.nix
 +++ b/pkgs/development/ocaml-modules/janestreet/0.17.nix
-@@ -686,6 +686,27 @@ with self;
-     ];
+@@ -707,6 +707,27 @@ with self;
+     doCheck = false; # hardcaml_waveterm as recursve checkInput dependency
    };
  
-+  hardcaml = janePackage {
-+    pname = "hardcaml";
-+    hash = "sha256-GfKU6Vdsgplf7FLX2IlD2a1zMdJKO/N4C60397eFLcU=";
++  hardcaml_waveterm = janePackage {
++    pname = "hardcaml_waveterm";
++    hash = "sha256-R7NTEJel52KjdzRrTtJaX0dx1kuzxVqNHGwi4ORaR9k=";
 +    meta.description = "Hardcaml is an OCaml library for designing hardware";
 +    propagatedBuildInputs = [
++      async
++      base
 +      bignum
-+      bin_prot
 +      core
-+      core_kernel
-+      jane_rope
-+      ppx_compare
-+      ppx_sexp_conv
-+      sexplib
-+      splittable_random
-+      stdio
-+      ppxlib_jane
++      core_unix
++      cryptokit
++      hardcaml
++      notty
++      notty_async
 +      ppx_jane
++      re
++      stdio
++      num
 +    ];
-+    doCheck = false; # hardcaml_waveterm as recursve checkInput dependency
 +  };
 +
    hex_encode = janePackage {

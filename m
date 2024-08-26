@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sgiath" <sgiath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.55.22 -> 2.55.25
-Date: Mon, 26 Aug 2024 19:42:18 +0000
-Message-ID: <337540.patch.a48228d5bb36@nixpkgs.nixlore.dev>
-In-Reply-To: <337540@nixpkgs.nixlore.dev>
-References: <337540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
+Date: Mon, 26 Aug 2024 19:44:00 +0000
+Message-ID: <337285.c2310950764@nixpkgs.nixlore.dev>
+In-Reply-To: <337285@nixpkgs.nixlore.dev>
+References: <337285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337540/commits/a48228d5bb369fe5bb3b78f45a71fd90e73a45aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2310950764
+X-GitHub-Login: sgiath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah I have deleted it 5 times 😅 I have also tried to edit the generated file to add nix shebang but it got overwritten.
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index f1e6e5ffd38c..a632c7a4bae3 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.55.22";
-+  version = "2.55.25";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-qrOVirSJKLF3fzUoD5lxxtj0Uv67WgxEsdG/GNVLZvk=";
-+    hash = "sha256-SQ80jT8uMOaQVr9ZmrV6IYbMMdNIcdxEJ2czsRHP2XI=";
-   };
- 
-   postPatch = ''
+![image](https://github.com/user-attachments/assets/bfc75762-96cf-4f77-9dc6-4807605046bd)
+![image](https://github.com/user-attachments/assets/71f0f0de-f289-4fb3-a46f-3e661054357b)
+![image](https://github.com/user-attachments/assets/c841bc99-47a3-4e85-9bbc-5eea9f6c2b15)

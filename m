@@ -1,27 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.speechrecognition: add optional dependencies and devendor dependencies
-Date: Mon, 26 Aug 2024 18:46:59 +0000
-Message-ID: <334707.rc1731665577@nixpkgs.nixlore.dev>
-In-Reply-To: <334707.rc1731154231@nixpkgs.nixlore.dev>
-References: <334707@nixpkgs.nixlore.dev> <334707.rc1731154231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termusic: 0.9.0 -> 0.9.1, fix build
+Date: Mon, 26 Aug 2024 19:57:53 +0000
+Message-ID: <334860.c2310973385@nixpkgs.nixlore.dev>
+In-Reply-To: <334860@nixpkgs.nixlore.dev>
+References: <334860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334707#discussion_r1731665577
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334860#issuecomment-2310973385
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/speechrecognition/default.nix b/pkgs/development/python-modules/speechrecognition/default.nix
-> @@ -39,26 +44,31 @@ buildPythonPackage rec {
-> [...]
-> +    whisper-api = [ openai ];
-> +    whisper-local = [
-> +      openai-whisper
-> +      soundfile
-> +    ];
-> +  };
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (builtins.attrValues optional-dependencies);
-
-Done, reverted to how I had it before.
+So with the two patches from upstream master everything seems fine now.
+Also I learned that `cargo nextest` is significantly faster (at least 20%) so I think its useful to make use of it..

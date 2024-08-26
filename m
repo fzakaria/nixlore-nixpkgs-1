@@ -1,53 +1,57 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Xelden" <anpiz@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarg: init at 0.12.6
-Date: Mon, 26 Aug 2024 22:00:22 +0000
-Message-ID: <337570@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] abctl: init at 0.13.1
+Date: Mon, 26 Aug 2024 22:00:23 +0000
+Message-ID: <337569.patch.c0307f097277@nixpkgs.nixlore.dev>
+In-Reply-To: <337569@nixpkgs.nixlore.dev>
+References: <337569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337570
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337569/commits/c0307f097277b8b0e5a1848b77b603539055468a
+X-GitHub-Login: Xelden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #334960
-
-It's possible to build YARG from source, but this package just wraps the binary like we do with [clonehero](https://github.com/NixOS/nixpkgs/blob/9daa847339d0f6ebff5ad3615d6d499735df3151/pkgs/games/clonehero/default.nix).
-
-It's built on Unity and I don't think it's worth the effort to try to create a build wrapper for Unity just to build this from source. Unity is also unfree, so we couldn't include it in the binary cache.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ab/abctl/package.nix | 32 +++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ab/abctl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337570
-base-commit: 9daa847339d0f6ebff5ad3615d6d499735df3151
+diff --git a/pkgs/by-name/ab/abctl/package.nix b/pkgs/by-name/ab/abctl/package.nix
+new file mode 100644
+index 000000000000..226587b0b005
+--- /dev/null
++++ b/pkgs/by-name/ab/abctl/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  stdenv,
++}:
++let
++  pname = "abctl";
++  version = "0.13.1";
++in
++buildGoModule {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "airbytehq";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-ZZP5wXsPtqkZd/sdj/LU8M/DYv0gjIWRspAFrp3ETH8=";
++  };
++
++  vendorHash = "sha256-uvOKH/MLIoIwYClpTIj010os9dGkkZPAVV0RYBjjzVk=";
++
++  meta = {
++    description = "Airbyte's CLI for managing local Airbyte installations";
++    homepage = "https://airbyte.com/";
++    changelog = "https://github.com/airbytehq/abctl/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ xelden ];
++    mainProgram = "abctl";
++    broken = stdenv.isDarwin;
++  };
++}

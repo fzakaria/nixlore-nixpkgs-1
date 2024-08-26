@@ -1,29 +1,15 @@
-From: "camerondugan" <camerondugan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jumper: init at 0-unstable-2024-08-26
-Date: Mon, 26 Aug 2024 16:25:09 +0000
-Message-ID: <337490.rc1731492232@nixpkgs.nixlore.dev>
-In-Reply-To: <337490.rc1731415902@nixpkgs.nixlore.dev>
-References: <337490@nixpkgs.nixlore.dev> <337490.rc1731415902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.waste_collection_schedule: 2.0.1 -> 2.1.0
+Date: Mon, 26 Aug 2024 16:28:44 +0000
+Message-ID: <337375.c2310601818@nixpkgs.nixlore.dev>
+In-Reply-To: <337375@nixpkgs.nixlore.dev>
+References: <337375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337490#discussion_r1731492232
-X-GitHub-Login: camerondugan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337375#issuecomment-2310601818
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/jumper/package.nix b/pkgs/by-name/ju/jumper/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    pkgs.fzf # enables fuzzy finding
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp jumper $out/bin
-
-> @camerondugan: Sorry, the installPhase ended up being necessary after all.
-
-Really? I removed it and it still builds with the binary and everything working.
+Should the Home Assistant service set `WorkingDirectory`?

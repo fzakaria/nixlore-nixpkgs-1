@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.11.19 -> 0.11.20
-Date: Mon, 26 Aug 2024 19:14:21 +0000
-Message-ID: <337529.c2310895478@nixpkgs.nixlore.dev>
-In-Reply-To: <337529@nixpkgs.nixlore.dev>
-References: <337529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
+Date: Mon, 26 Aug 2024 19:14:55 +0000
+Message-ID: <337261.c2310896481@nixpkgs.nixlore.dev>
+In-Reply-To: <337261@nixpkgs.nixlore.dev>
+References: <337261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337529#issuecomment-2310895478
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2310896481
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337529` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+https://discourse.nixos.org/t/widevine-aarch64-input-needed/51209/1

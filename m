@@ -1,15 +1,24 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 7.8.0 -> 7.8.1
-Date: Mon, 26 Aug 2024 07:05:38 +0000
-Message-ID: <334950.c2309488219@nixpkgs.nixlore.dev>
-In-Reply-To: <334950@nixpkgs.nixlore.dev>
-References: <334950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
+Date: Mon, 26 Aug 2024 08:28:55 +0000
+Message-ID: <334674.rc1730891127@nixpkgs.nixlore.dev>
+In-Reply-To: <334674.rc1730336118@nixpkgs.nixlore.dev>
+References: <334674@nixpkgs.nixlore.dev> <334674.rc1730336118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334950#issuecomment-2309488219
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#discussion_r1730891127
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[7.8.1](https://github.com/Taiko2k/Tauon/releases/tag/v7.8.1) is now out as a proper release tag that contains the pipewire changes.
+> diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+> @@ -92,12 +94,14 @@ buildPythonApplication rec {
+>    # Gets a segmentation fault after the widgets test
+>    doCheck = false;
+>  
+> -  meta = with lib; {
+> +  passthru.updateScript = nix-update-script { };
+> +
+
+But why aren't there any PRs for the existing updates triggered?

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] Heroic Games Launcher: 2.14.1 -> 2.15.1
-Date: Mon, 26 Aug 2024 02:14:37 +0000
-Message-ID: <337312.c2309167920@nixpkgs.nixlore.dev>
-In-Reply-To: <337312@nixpkgs.nixlore.dev>
-References: <337312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove srgom
+Date: Mon, 26 Aug 2024 02:18:53 +0000
+Message-ID: <337369.c2309171726@nixpkgs.nixlore.dev>
+In-Reply-To: <337369@nixpkgs.nixlore.dev>
+References: <337369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337312#issuecomment-2309167920
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337369#issuecomment-2309171726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Should they also be removed from the maintainer list?

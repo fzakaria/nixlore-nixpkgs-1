@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] importCargoLock: add support for patches
-Date: Mon, 26 Aug 2024 19:39:28 +0000
-Message-ID: <337538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] importCargoLock: add support for patches
+Date: Mon, 26 Aug 2024 19:39:29 +0000
+Message-ID: <337538.patch.0afcab8eef47@nixpkgs.nixlore.dev>
+In-Reply-To: <337538@nixpkgs.nixlore.dev>
+References: <337538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337538/commits/0afcab8eef478206bb8957e5883629c8d7b02ff4
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,68 +16,65 @@ Motivation https://www.github.com/nix-community/nixpkgs-wayland/issues/461#issue
 
 This fixes the lockfile mismatch which happens when `cargoPatches` is used with
 `cargoLock` because those patches are added to `patches`.
+---
+ pkgs/build-support/rust/import-cargo-lock.nix | 34 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
-To test
-```diff
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index f3cc565cab42..0459a922cdbc 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -10,6 +10,7 @@
-   stdenv,
-   libdbusmenu-gtk3,
-   nix-update-script,
-+  applyPatches, writeTextFile,
- }:
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 3db3f0e5e1f0..871e15f9dbc2 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -1,4 +1,4 @@
+-{ fetchgit, fetchurl, lib, writers, python3Packages, runCommand, cargo, jq }:
++{ fetchgit, fetchurl, lib, writers, python3Packages, runCommand, applyPatches, writeTextFile, cargo, jq }:
  
- rustPlatform.buildRustPackage rec {
-@@ -28,7 +29,12 @@ rustPlatform.buildRustPackage rec {
+ {
+   # Cargo lock file
+@@ -7,6 +7,9 @@
+   # Cargo lock file contents as string
+ , lockFileContents ? null
  
-   # needed to fix build errors with rust 1.80 due to outdated time crate
-   cargoPatches = [ ./lockfile.patch ];
--  cargoHash = "sha256-55lmQl5pJwrEj5RlSG8b0PqtZVrASxTmX4Qdk090DZo=";
++  # Applying patches requires IFD thus cannot be used in nixpkgs.
++, patches ? null
 +
-+  cargoLock = {
-+    lockFile = src + "/Cargo.lock";
-+    allowBuiltinFetchGit = true;
-+    patches = cargoPatches;
-+  };
+   # Allow `builtins.fetchGit` to be used to not require hashes for git dependencies
+ , allowBuiltinFetchGit ? false
  
-   nativeBuildInputs = [
-     pkg-config
-```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337538
-base-commit: 27285241da3bb285155d549a11192e9fdc3a0d04
+@@ -41,12 +44,33 @@ let
+         sha = builtins.elemAt parts 4;
+       } // lib.optionalAttrs (type != null) { inherit type value; };
+ 
+-  # shadows args.lockFileContents
+-  lockFileContents =
+-    if lockFile != null
+-    then builtins.readFile lockFile
++  lockFileContents' =
++    if (args.lockFile or null) != null
++    then builtins.readFile args.lockFile
+     else args.lockFileContents;
+ 
++  lockFile' = (
++    applyPatches {
++      name = "cargo-lockFileContents-patched";
++      inherit patches;
++      unpackPhase = "cp $src ./Cargo.lock && chmod +w Cargo.lock";
++      installPhase = "cp ./Cargo.lock $out";
++      src =
++        if (args.lockFile or null) != null then
++          args.lockFile
++        else
++          writeTextFile {
++            name = "cargo-lockFileContents";
++            text = lockFileContents';
++          };
++    }
++  );
++
++  # shadows args.lockFile
++  lockFile = if patches != null then lockFile' else (args.lockFile or null);
++  # shadows args.lockFileContents
++  lockFileContents = if patches != null then builtins.readFile lockFile else lockFileContents';
++
+   parsedLockFile = builtins.fromTOML lockFileContents;
+ 
+   packages = parsedLockFile.package;

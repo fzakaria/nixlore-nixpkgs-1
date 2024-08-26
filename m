@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-nm: patch IPsec strongswan binary path
-Date: Mon, 26 Aug 2024 12:10:55 +0000
-Message-ID: <337447.c2310055773@nixpkgs.nixlore.dev>
-In-Reply-To: <337447@nixpkgs.nixlore.dev>
-References: <337447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-launcher: prefer --replace-fail for substituteInPlace
+Date: Mon, 26 Aug 2024 12:11:45 +0000
+Message-ID: <337457.c2310057441@nixpkgs.nixlore.dev>
+In-Reply-To: <337457@nixpkgs.nixlore.dev>
+References: <337457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#issuecomment-2310055773
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337457#issuecomment-2310057441
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could just be `binary-paths.patch` or whatever, it's not part of a series anyway.
+Result of `nixpkgs-review pr 337457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- onagre
+- pop-launcher

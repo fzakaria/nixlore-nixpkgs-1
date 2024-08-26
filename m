@@ -1,28 +1,28 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Shobhit0109" <Shobhit0109@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: init at 5.13.2
-Date: Mon, 26 Aug 2024 09:05:04 +0000
-Message-ID: <337425.rc1730940952@nixpkgs.nixlore.dev>
-In-Reply-To: <337425.patch.549d87cb63a7@nixpkgs.nixlore.dev>
-References: <337425@nixpkgs.nixlore.dev> <337425.patch.549d87cb63a7@nixpkgs.nixlore.dev>
+Subject: Mpv failed to start
+Date: Mon, 26 Aug 2024 09:05:25 +0000
+Message-ID: <337428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337425#discussion_r1730940952
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337428
+X-GitHub-Login: Shobhit0109
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +  p7zip,
-> +  asar,
-> +  jq,
-> +  python3,
-> +  electron,
-> +  fetchFromGitHub,
-> +
+### Describe the bug
+I used nix-shell to install mpv and try to start it but this error occurs - "Segmentation fault".
 
-```suggestion
-```
+### Screenshot
+![image](https://github.com/user-attachments/assets/60e8ee32-226f-4739-8ef9-c25df06f95a7)
+
+### Additional context
+Pipewire version - 
+![image](https://github.com/user-attachments/assets/781780cf-4075-4a76-a0f9-76742f73f19d)
+
+
+### Metadata
+![image](https://github.com/user-attachments/assets/ed5dc96f-692c-4167-9b5c-bd1f8ab1bd03)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337428

@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdiscordctl: substitute --replace with --replace-fail
-Date: Mon, 26 Aug 2024 13:38:22 +0000
-Message-ID: <337278.merged.1724679502@nixpkgs.nixlore.dev>
-In-Reply-To: <337278@nixpkgs.nixlore.dev>
-References: <337278@nixpkgs.nixlore.dev>
+Subject: Re: Mpv failed to start
+Date: Mon, 26 Aug 2024 13:39:06 +0000
+Message-ID: <337428.c2310242855@nixpkgs.nixlore.dev>
+In-Reply-To: <337428@nixpkgs.nixlore.dev>
+References: <337428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337278
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337428#issuecomment-2310242855
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 030f73d68b38c29e0f2d8349fbc6d5cdcbff2d7b.
+I think you might need to use something like https://github.com/nix-community/nixGL for some graphical stuff to work on non-NixOS distributions.

@@ -1,69 +1,19 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adwaita-icon-theme-legacy: init at 46.2
-Date: Mon, 26 Aug 2024 07:27:36 +0000
-Message-ID: <337410.patch.e85cdfc65af6@nixpkgs.nixlore.dev>
-In-Reply-To: <337410@nixpkgs.nixlore.dev>
-References: <337410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.19.0 -> 2.20.0
+Date: Mon, 26 Aug 2024 07:28:08 +0000
+Message-ID: <337404.c2309528761@nixpkgs.nixlore.dev>
+In-Reply-To: <337404@nixpkgs.nixlore.dev>
+References: <337404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337410/commits/e85cdfc65af6147fed5c82e93d4681d5cc644020
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337404#issuecomment-2309528761
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This theme contains icons required by icon-naming-spec that were removed from Adwaita icon theme proper few releases back.
-Try installing it in addition to `gnome.adwaita-icon-theme` if some apps are missing icons.
-See https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/issues/288 for more info.
+Result of `nixpkgs-review pr 337404` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- .../ad/adwaita-icon-theme-legacy/package.nix  | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ad/adwaita-icon-theme-legacy/package.nix
+  1 package built:
 
-diff --git a/pkgs/by-name/ad/adwaita-icon-theme-legacy/package.nix b/pkgs/by-name/ad/adwaita-icon-theme-legacy/package.nix
-new file mode 100644
-index 000000000000..3ffe3c70f17c
---- /dev/null
-+++ b/pkgs/by-name/ad/adwaita-icon-theme-legacy/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  meson,
-+  ninja,
-+  gtk4,
-+  gnome,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "adwaita-icon-theme-legacy";
-+  version = "46.2";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/adwaita-icon-theme-legacy/${lib.versions.major finalAttrs.version}/adwaita-icon-theme-legacy-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-VISA9YWJpUty0Ygzt1WxX/vVZ+MYcknXTi4fj5nyL7Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    gtk4 # for gtk4-update-icon-cache
-+  ];
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = "adwaita-icon-theme-legacy";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Fullcolor icon theme providing fallback for legacy apps";
-+    homepage = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme-legacy";
-+    license = licenses.cc-by-sa-30;
-+    maintainers = teams.gnome.members;
-+    platforms = platforms.all;
-+  };
-+})
+- bitrise

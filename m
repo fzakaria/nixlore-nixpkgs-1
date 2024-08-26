@@ -1,15 +1,28 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
-Date: Mon, 26 Aug 2024 19:34:26 +0000
-Message-ID: <337261.c2310931355@nixpkgs.nixlore.dev>
-In-Reply-To: <337261@nixpkgs.nixlore.dev>
-References: <337261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
+Date: Mon, 26 Aug 2024 19:34:40 +0000
+Message-ID: <337478.c2310931742@nixpkgs.nixlore.dev>
+In-Reply-To: <337478@nixpkgs.nixlore.dev>
+References: <337478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2310931355
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2310931742
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thank you for putting in the effort. I was meaning to get to this myself but just haven't found the time. I'll review and test this tonight.
+Oh I almost forgot this:
+
+> I can get committers, since those are security-relevant.
+
+Maintainers are also security-relevant. A maintainer is formally invited to the [team](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers), having some mild moderation powers.
+What if some of these maintainer accounts that did not touch Nixpkgs in years was [hacked](https://www.twingate.com/blog/tips/GitHub-data-breach) and started deleting a truckload of open PRs? I think it would be a non-negligible security concern.
+
+Just to be sure, you, _in an abundance of caution_, closed my other PRs. So the possibility exists.
+
+-----------------------------------
+
+Especifically for @urandom2 
+I made an error of judgement by overlooking your most recent commit in my local Nixpkgs repo.
+My sincere apologies for not being careful.

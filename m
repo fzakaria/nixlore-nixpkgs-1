@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 4.3.2 -> 4.3.3
-Date: Mon, 26 Aug 2024 20:10:27 +0000
-Message-ID: <337530.merged.1724703027@nixpkgs.nixlore.dev>
-In-Reply-To: <337530@nixpkgs.nixlore.dev>
-References: <337530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] forgejo-runner: 3.4.1 -> 3.5.1
+Date: Mon, 26 Aug 2024 20:10:53 +0000
+Message-ID: <337544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337530
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337544
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9372de666bbbc87fea7bdcc3f83d9b118888ac5.
+Backport of #318435 and #337018.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337544
+base-commit: e3f44724538b5e727162c76e841d175d1ff838ea

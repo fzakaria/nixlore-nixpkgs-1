@@ -1,17 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legba: fix darwin build
-Date: Mon, 26 Aug 2024 23:37:13 +0000
-Message-ID: <336084.r2261826937@nixpkgs.nixlore.dev>
-In-Reply-To: <336084@nixpkgs.nixlore.dev>
-References: <336084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages.lze: init at 1.8.4
+Date: Mon, 26 Aug 2024 23:54:48 +0000
+Message-ID: <336067.c2311308473@nixpkgs.nixlore.dev>
+In-Reply-To: <336067@nixpkgs.nixlore.dev>
+References: <336067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336084#pullrequestreview-2261826937
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336067#issuecomment-2311308473
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I will be closing this.
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Why?
+
+@mrjkb is correct.

@@ -1,19 +1,15 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 11.17.0 -> 11.18.0
-Date: Mon, 26 Aug 2024 13:22:30 +0000
-Message-ID: <337462.r2260675749@nixpkgs.nixlore.dev>
-In-Reply-To: <337462@nixpkgs.nixlore.dev>
-References: <337462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.better_thermostat: 1.5.0 -> 1.6.0
+Date: Mon, 26 Aug 2024 13:23:24 +0000
+Message-ID: <337385.merged.1724678604@nixpkgs.nixlore.dev>
+In-Reply-To: <337385@nixpkgs.nixlore.dev>
+References: <337385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337462#pullrequestreview-2260675749
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337385
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+Merged into master as 5f4e8f3ebe7e231d30bea5cfd82da85727869375.

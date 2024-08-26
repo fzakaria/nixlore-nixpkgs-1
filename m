@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DBI: 1.643 -> 1.644
-Date: Mon, 26 Aug 2024 10:46:50 +0000
-Message-ID: <337043.c2309911179@nixpkgs.nixlore.dev>
-In-Reply-To: <337043@nixpkgs.nixlore.dev>
-References: <337043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-datemath: 1.5.5 -> 3.0.1
+Date: Mon, 26 Aug 2024 10:54:58 +0000
+Message-ID: <336963.c2309924578@nixpkgs.nixlore.dev>
+In-Reply-To: <336963@nixpkgs.nixlore.dev>
+References: <336963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337043#issuecomment-2309911179
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336963#issuecomment-2309924578
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test hydra
+Thank you!

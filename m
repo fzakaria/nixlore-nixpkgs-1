@@ -1,21 +1,26 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] swig1, swig2: remove
-Date: Mon, 26 Aug 2024 08:28:20 +0000
-Message-ID: <336845.r2260107135@nixpkgs.nixlore.dev>
-In-Reply-To: <336845@nixpkgs.nixlore.dev>
-References: <336845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: set mainProgram
+Date: Mon, 26 Aug 2024 09:03:12 +0000
+Message-ID: <336968.rc1730938187@nixpkgs.nixlore.dev>
+In-Reply-To: <336968.patch.383f196584bf@nixpkgs.nixlore.dev>
+References: <336968@nixpkgs.nixlore.dev> <336968.patch.383f196584bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336845#pullrequestreview-2260107135
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336968#discussion_r1730938187
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+> @@ -146,5 +146,6 @@ in stdenv.mkDerivation rec {
+>      '';
+>      platforms = platforms.unix;
+>      maintainers = with maintainers; [ sheepforce markuskowa ];
+> +    mainProgram = "gmx";
 
-LGTM.
+```suggestion
+    mainProgram = if enableMpi then "gmx_mpi" else "gmx";
+```
 
-I was confused by build failure of `soapysdr`, but it turns out that only Python 3.12 build fails. It fails even without this PR due to removal of distutils. `soapysdr` for Python 3.11 builds fine.
-
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+Good idea, the MPI main executable is `gmx_mpi` though :) But yes, we should set this attribute for Gromacs.

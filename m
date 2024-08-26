@@ -1,18 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
-Date: Mon, 26 Aug 2024 20:22:31 +0000
-Message-ID: <337542.c2311017975@nixpkgs.nixlore.dev>
-In-Reply-To: <337542@nixpkgs.nixlore.dev>
-References: <337542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanopb: fix build by resolving name collision
+Date: Mon, 26 Aug 2024 20:23:24 +0000
+Message-ID: <337119.r2261562186@nixpkgs.nixlore.dev>
+In-Reply-To: <337119@nixpkgs.nixlore.dev>
+References: <337119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#issuecomment-2311017975
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337119#pullrequestreview-2261562186
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build slither-analyzer
+Approved.
 
+LGTM
 
-again.
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

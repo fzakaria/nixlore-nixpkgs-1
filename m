@@ -1,15 +1,27 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: librewolf
-Date: Mon, 26 Aug 2024 16:08:51 +0000
-Message-ID: <337498.closed.1724688531@nixpkgs.nixlore.dev>
-In-Reply-To: <337498@nixpkgs.nixlore.dev>
-References: <337498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jumper: init at 0-unstable-2024-08-26
+Date: Mon, 26 Aug 2024 16:16:32 +0000
+Message-ID: <337490.rc1731482855@nixpkgs.nixlore.dev>
+In-Reply-To: <337490.rc1731415902@nixpkgs.nixlore.dev>
+References: <337490@nixpkgs.nixlore.dev> <337490.rc1731415902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337490#discussion_r1731482855
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/ju/jumper/package.nix b/pkgs/by-name/ju/jumper/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    pkgs.fzf # enables fuzzy finding
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp jumper $out/bin
+
+@camerondugan: Sorry, the installPhase ended up being necessary after all.

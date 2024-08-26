@@ -1,16 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hoomd-blue: 2.3.4 -> 4.8.2 and refactoring
-Date: Mon, 26 Aug 2024 16:33:34 +0000
-Message-ID: <337140.c2310610915@nixpkgs.nixlore.dev>
-In-Reply-To: <337140@nixpkgs.nixlore.dev>
-References: <337140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change --replace to --replace-fail
+Date: Mon, 26 Aug 2024 16:35:58 +0000
+Message-ID: <337219.c2310615209@nixpkgs.nixlore.dev>
+In-Reply-To: <337219@nixpkgs.nixlore.dev>
+References: <337219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337140#issuecomment-2310610915
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337219#issuecomment-2310615209
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.hoomd-blue
-@ofborg build python312Packages.hoomd-blue
+Please feel free to add me on the individual PRs, @RCoeurjoly.

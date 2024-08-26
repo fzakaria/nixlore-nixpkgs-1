@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 13.15.2 -> 13.15.4
-Date: Mon, 26 Aug 2024 22:04:50 +0000
-Message-ID: <337573.patch.50b281e8ebee@nixpkgs.nixlore.dev>
-In-Reply-To: <337573@nixpkgs.nixlore.dev>
-References: <337573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] Kernel: update testing to 6.11-rc5
+Date: Mon, 26 Aug 2024 22:06:58 +0000
+Message-ID: <337574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337573/commits/50b281e8ebee96ab4ff68b8399ed0172a7757c2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337574
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/firebase-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #337229.
 
-diff --git a/pkgs/development/tools/firebase-tools/default.nix b/pkgs/development/tools/firebase-tools/default.nix
-index 8e3d1dab2e94..3e78b575df76 100644
---- a/pkgs/development/tools/firebase-tools/default.nix
-+++ b/pkgs/development/tools/firebase-tools/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "13.15.2";
-+  version = "13.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     rev = "v${version}";
--    hash = "sha256-8W602Rs5kPAYhhwhUaSmA7oV0DROA0Ut2+QHBubNqJM=";
-+    hash = "sha256-sVLzEswyewffGoHhc/eJvOoHzMbMmoq1M23noJmvWxE=";
-   };
- 
--  npmDepsHash = "sha256-HWTCpBfMvpa9pUOaYOSDCc/JdZzBhZfEO/ejSNxwnXA=";
-+  npmDepsHash = "sha256-hBXcA/rmbictMuBihu1kDgkriunwC+gP/lWEhaPklLM=";
- 
-   postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337574
+base-commit: 3441b7d0776eb8e3a597a431ed730a07f9e48d2b

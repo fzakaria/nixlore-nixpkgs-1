@@ -1,17 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "71zenith" <71zenith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silicon: patch `Cargo.lock` for Rust 1.80
-Date: Mon, 26 Aug 2024 17:13:32 +0000
-Message-ID: <337499.r2261183188@nixpkgs.nixlore.dev>
-In-Reply-To: <337499@nixpkgs.nixlore.dev>
-References: <337499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: add missing fonttools dependency
+Date: Mon, 26 Aug 2024 17:19:52 +0000
+Message-ID: <337442.closed.1724692792@nixpkgs.nixlore.dev>
+In-Reply-To: <337442@nixpkgs.nixlore.dev>
+References: <337442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337499#pullrequestreview-2261183188
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337442
+X-GitHub-Login: 71zenith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hatch01 <hatch01@users.noreply.github.com>
+Closed without merging.

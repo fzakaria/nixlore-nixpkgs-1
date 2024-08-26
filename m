@@ -1,50 +1,339 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.flask-security: 5.5.0 -> 5.5.2
-Date: Mon, 26 Aug 2024 22:57:34 +0000
-Message-ID: <337583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.flask-security: rename from flask-security-too
+Date: Mon, 26 Aug 2024 22:57:35 +0000
+Message-ID: <337583.patch.a5fa51015c7e@nixpkgs.nixlore.dev>
+In-Reply-To: <337583@nixpkgs.nixlore.dev>
+References: <337583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337583/commits/a5fa51015c7e10500fc4c5d01280e8a5f5e57b4e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/pallets-eco/flask-security/compare/refs/tags/5.5.0...5.5.2
-
-Changelog: https://github.com/pallets-eco/flask-security/blob/5.5.2/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+see https://github.com/pallets-eco/flask-security/blob/main/README.rst#notes-on-this-repo
 ---
+ .../flask-security-too/default.nix            | 132 ------------------
+ .../python-modules/flask-security/default.nix | 132 ++++++++++++++++++
+ pkgs/tools/admin/pgadmin/default.nix          |   2 +-
+ pkgs/top-level/python-aliases.nix             |   1 +
+ pkgs/top-level/python-packages.nix            |   2 +-
+ 5 files changed, 135 insertions(+), 134 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/flask-security-too/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-security/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337583
-base-commit: f81811ce84b472967e6144ab251367bdaf1e93ab
+diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
+deleted file mode 100644
+index 98eb55379493..000000000000
+--- a/pkgs/development/python-modules/flask-security-too/default.nix
++++ /dev/null
+@@ -1,132 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  pythonOlder,
+-  setuptools,
+-
+-  # extras: babel
+-  babel,
+-  flask-babel,
+-
+-  # extras: common
+-  bcrypt,
+-  bleach,
+-  flask-mailman,
+-
+-  # extras: fsqla
+-  flask-sqlalchemy,
+-  sqlalchemy,
+-  sqlalchemy-utils,
+-
+-  # extras: mfa
+-  cryptography,
+-  phonenumbers,
+-  webauthn,
+-  qrcode,
+-
+-  # propagates
+-  email-validator,
+-  flask,
+-  flask-login,
+-  flask-principal,
+-  flask-wtf,
+-  passlib,
+-  importlib-resources,
+-  wtforms,
+-
+-  # tests
+-  argon2-cffi,
+-  freezegun,
+-  mongoengine,
+-  mongomock,
+-  peewee,
+-  pony,
+-  pytestCheckHook,
+-  zxcvbn,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "flask-security-too";
+-  version = "5.5.0";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchPypi {
+-    pname = "flask_security_too";
+-    inherit version;
+-    hash = "sha256-nuYOqKgH3Wfk2IFEDUhWUB6aP1xZ+c4DK7n0zB01TSk=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  # flask-login>=0.6.2 not satisfied by version 0.7.0.dev0
+-  pythonRelaxDeps = [ "flask-login" ];
+-
+-  dependencies = [
+-    email-validator
+-    flask
+-    flask-login
+-    flask-principal
+-    flask-wtf
+-    passlib
+-    importlib-resources
+-    wtforms
+-  ];
+-
+-  passthru.optional-dependencies = {
+-    babel = [
+-      babel
+-      flask-babel
+-    ];
+-    common = [
+-      bcrypt
+-      bleach
+-      flask-mailman
+-    ];
+-    fsqla = [
+-      flask-sqlalchemy
+-      sqlalchemy
+-      sqlalchemy-utils
+-    ];
+-    mfa = [
+-      cryptography
+-      phonenumbers
+-      webauthn
+-      qrcode
+-    ];
+-  };
+-
+-  nativeCheckInputs =
+-    [
+-      argon2-cffi
+-      freezegun
+-      mongoengine
+-      mongomock
+-      peewee
+-      pony
+-      pytestCheckHook
+-      zxcvbn
+-      freezegun
+-    ]
+-    ++ passthru.optional-dependencies.babel
+-    ++ passthru.optional-dependencies.common
+-    ++ passthru.optional-dependencies.fsqla
+-    ++ passthru.optional-dependencies.mfa;
+-
+-  disabledTests = [
+-    # needs /etc/resolv.conf
+-    "test_login_email_whatever"
+-  ];
+-
+-  pythonImportsCheck = [ "flask_security" ];
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/Flask-Middleware/flask-security/blob/${version}/CHANGES.rst";
+-    homepage = "https://github.com/Flask-Middleware/flask-security";
+-    description = "Simple security for Flask apps (fork)";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ gador ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/flask-security/default.nix b/pkgs/development/python-modules/flask-security/default.nix
+new file mode 100644
+index 000000000000..dbb611a9c683
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-security/default.nix
+@@ -0,0 +1,132 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pythonOlder,
++  setuptools,
++
++  # extras: babel
++  babel,
++  flask-babel,
++
++  # extras: common
++  bcrypt,
++  bleach,
++  flask-mailman,
++
++  # extras: fsqla
++  flask-sqlalchemy,
++  sqlalchemy,
++  sqlalchemy-utils,
++
++  # extras: mfa
++  cryptography,
++  phonenumbers,
++  webauthn,
++  qrcode,
++
++  # propagates
++  email-validator,
++  flask,
++  flask-login,
++  flask-principal,
++  flask-wtf,
++  passlib,
++  importlib-resources,
++  wtforms,
++
++  # tests
++  argon2-cffi,
++  freezegun,
++  mongoengine,
++  mongomock,
++  peewee,
++  pony,
++  pytestCheckHook,
++  zxcvbn,
++}:
++
++buildPythonPackage rec {
++  pname = "flask-security";
++  version = "5.5.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "flask_security_too";
++    inherit version;
++    hash = "sha256-nuYOqKgH3Wfk2IFEDUhWUB6aP1xZ+c4DK7n0zB01TSk=";
++  };
++
++  build-system = [ setuptools ];
++
++  # flask-login>=0.6.2 not satisfied by version 0.7.0.dev0
++  pythonRelaxDeps = [ "flask-login" ];
++
++  dependencies = [
++    email-validator
++    flask
++    flask-login
++    flask-principal
++    flask-wtf
++    passlib
++    importlib-resources
++    wtforms
++  ];
++
++  passthru.optional-dependencies = {
++    babel = [
++      babel
++      flask-babel
++    ];
++    common = [
++      bcrypt
++      bleach
++      flask-mailman
++    ];
++    fsqla = [
++      flask-sqlalchemy
++      sqlalchemy
++      sqlalchemy-utils
++    ];
++    mfa = [
++      cryptography
++      phonenumbers
++      webauthn
++      qrcode
++    ];
++  };
++
++  nativeCheckInputs =
++    [
++      argon2-cffi
++      freezegun
++      mongoengine
++      mongomock
++      peewee
++      pony
++      pytestCheckHook
++      zxcvbn
++      freezegun
++    ]
++    ++ passthru.optional-dependencies.babel
++    ++ passthru.optional-dependencies.common
++    ++ passthru.optional-dependencies.fsqla
++    ++ passthru.optional-dependencies.mfa;
++
++  disabledTests = [
++    # needs /etc/resolv.conf
++    "test_login_email_whatever"
++  ];
++
++  pythonImportsCheck = [ "flask_security" ];
++
++  meta = with lib; {
++    changelog = "https://github.com/pallets-eco/flask-security/blob/${version}/CHANGES.rst";
++    homepage = "https://github.com/pallets-eco/flask-security";
++    description = "Quickly add security features to your Flask application";
++    license = licenses.mit;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+index 6e45cafdc340..4325040dd683 100644
+--- a/pkgs/tools/admin/pgadmin/default.nix
++++ b/pkgs/tools/admin/pgadmin/default.nix
+@@ -173,7 +173,7 @@ pythonPackages.buildPythonApplication rec {
+     python-dateutil
+     sqlalchemy
+     itsdangerous
+-    flask-security-too
++    flask-security
+     bcrypt
+     cryptography
+     sshtunnel
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index da0bc901b89a..d210b6970090 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -195,6 +195,7 @@ mapAliases ({
+   flask_principal = flask-principal; # added 2023-08-23
+   flask-restplus = throw "flask-restplus is no longer maintained, use flask-restx instead"; # added 2023-02-21
+   flask_script = flask-script; # added 2023-08-23
++  flask-security-too = flask-security; # added 2024-08-26
+   flask_sqlalchemy = flask-sqlalchemy; # added 2022-07-20
+   flask_testing = flask-testing; # added 2022-04-25
+   flask_wtf = flask-wtf; # added 2022-05-24
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7fca1b3036eb..3155021c1c0f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4512,7 +4512,7 @@ self: super: with self; {
+ 
+   flask-session-captcha = callPackage ../development/python-modules/flask-session-captcha { };
+ 
+-  flask-security-too = callPackage ../development/python-modules/flask-security-too { };
++  flask-security = callPackage ../development/python-modules/flask-security { };
+ 
+   flask-silk = callPackage ../development/python-modules/flask-silk { };
+ 

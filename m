@@ -1,64 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xml2rfc: 3.21.0 -> 3.23.0
-Date: Mon, 26 Aug 2024 16:44:27 +0000
-Message-ID: <337504.patch.8e4b8f8bed16@nixpkgs.nixlore.dev>
-In-Reply-To: <337504@nixpkgs.nixlore.dev>
-References: <337504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtz: 0.5.3 -> 0.7.0
+Date: Mon, 26 Aug 2024 16:47:43 +0000
+Message-ID: <337471.rc1731517649@nixpkgs.nixlore.dev>
+In-Reply-To: <337471.patch.32ad55e98a2a@nixpkgs.nixlore.dev>
+References: <337471@nixpkgs.nixlore.dev> <337471.patch.32ad55e98a2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337504/commits/8e4b8f8bed16ce54197db43c139b808b64e47067
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337471#discussion_r1731517649
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/tools/misc/rtz/default.nix b/pkgs/tools/misc/rtz/default.nix
+> @@ -27,6 +27,12 @@ rustPlatform.buildRustPackage rec {
+>      };
+>    };
+>  
+> +  patches = [
+> +    # Use a vendored version of uitoipa-swagger-ui which does not require
+> +    # network access at build time.
+> +    ./vendored-uitoipa-swagger-ui.patch
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index a2f1191de9a3..229ee20bc95c 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -22,13 +22,12 @@
-   pythonOlder,
-   pyyaml,
-   requests,
--  six,
-   wcwidth,
- }:
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "3.21.0";
-+  version = "3.23.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -37,15 +36,13 @@ buildPythonPackage rec {
-     owner = "ietf-tools";
-     repo = "xml2rfc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7lYNEyoLYbxn1ld08eXaN8BumYhN9EftpHQKxdu64MY=";
-+    hash = "sha256-6yjWDHcEp1NLqyNopaKvLHtCstpVRPBdy2UiLa5Zvnw=";
-   };
- 
-   postPatch = ''
-     substituteInPlace Makefile \
--      --replace "SHELL := /bin/bash" "SHELL := bash" \
--      --replace "test flaketest" "test"
--    substituteInPlace setup.py \
--      --replace "'tox'," ""
-+      --replace-fail "SHELL := /bin/bash" "SHELL := bash" \
-+      --replace-fail "test flaketest" "test"
-   '';
- 
-   propagatedBuildInputs = [
-@@ -64,7 +61,6 @@ buildPythonPackage rec {
-     pypdf2
-     pyyaml
-     requests
--    six
-     wcwidth
-   ];
- 
+Seems like we could avoid the patch by fetching it ourselves in a FOD and setting SWAGGER_UI_DOWNLOAD_URL to a file: URL.

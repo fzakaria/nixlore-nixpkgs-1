@@ -1,28 +1,19 @@
-From: "Shobhit0109" <Shobhit0109@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mpv failed to start
-Date: Mon, 26 Aug 2024 09:05:25 +0000
-Message-ID: <337428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mypy-boto3-builder: 7.26.0 -> 7.26.1
+Date: Mon, 26 Aug 2024 09:05:40 +0000
+Message-ID: <337073.r2260190336@nixpkgs.nixlore.dev>
+In-Reply-To: <337073@nixpkgs.nixlore.dev>
+References: <337073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337428
-X-GitHub-Login: Shobhit0109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337073#pullrequestreview-2260190336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I used nix-shell to install mpv and try to start it but this error occurs - "Segmentation fault".
+Approved.
 
-### Screenshot
-![image](https://github.com/user-attachments/assets/60e8ee32-226f-4739-8ef9-c25df06f95a7)
+Change looks good to me.
 
-### Additional context
-Pipewire version - 
-![image](https://github.com/user-attachments/assets/781780cf-4075-4a76-a0f9-76742f73f19d)
-
-
-### Metadata
-![image](https://github.com/user-attachments/assets/ed5dc96f-692c-4167-9b5c-bd1f8ab1bd03)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/337428
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

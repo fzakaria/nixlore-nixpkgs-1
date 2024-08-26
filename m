@@ -1,15 +1,20 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
-Date: Mon, 26 Aug 2024 19:31:34 +0000
-Message-ID: <337285.c2310926390@nixpkgs.nixlore.dev>
-In-Reply-To: <337285@nixpkgs.nixlore.dev>
-References: <337285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] discord: 0.0.63 -> 0.0.64
+Date: Mon, 26 Aug 2024 19:32:10 +0000
+Message-ID: <337537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2310926390
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337537
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you delete the `rnodeconf/update` directory and re-run the built nix binary, does it recreate it with the same `esptool.py`?
+Bot-based backport to `release-24.05`, triggered by a label in #335061.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337537
+base-commit: f1e9d44628cbf0cfc86c96c07800fab17c7244ed

@@ -1,65 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/frigate: test login
-Date: Mon, 26 Aug 2024 04:08:35 +0000
-Message-ID: <337388.patch.9e01f2b6acad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/doc/rl-2411: frigate breaking changes
+Date: Mon, 26 Aug 2024 04:08:36 +0000
+Message-ID: <337388.patch.b51e706d6e34@nixpkgs.nixlore.dev>
 In-Reply-To: <337388@nixpkgs.nixlore.dev>
 References: <337388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337388/commits/9e01f2b6acaded4ebd267420dc160334a0226441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337388/commits/b51e706d6e34b2895011cdf0f96ee8d5de7fbacc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/frigate.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/tests/frigate.nix b/nixos/tests/frigate.nix
-index e3679e3f07a3..ecbc68d36431 100644
---- a/nixos/tests/frigate.nix
-+++ b/nixos/tests/frigate.nix
-@@ -5,7 +5,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
-   meta.maintainers = with lib.maintainers; [ hexa ];
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index c061b0ab6489..6f7d7c049b33 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -201,6 +201,10 @@
  
-   nodes = {
--    machine = { config, ... }: {
-+    machine = {
-       services.frigate = {
-         enable = true;
+ - `pkgs.nextcloud27` has been removed since it's EOL.
  
-@@ -44,20 +44,29 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
-           Restart = "always";
-         };
-       };
++- `frigate` was updated past 0.14.0. This release includes various breaking changes, so please go read the [release notes](https://github.com/blakeblackshear/frigate/releases/tag/v0.14.0).
++   Most prominently access to the webinterface and API are now protected by authentication. Retrieve the auto-created
++   admin account from the `frigate.service` journal after upgrading.
 +
-+      environment.systemPackages = with pkgs; [ httpie ];
-     };
-   };
- 
-   testScript = ''
-     start_all()
- 
-+    # wait until frigate is up
-     machine.wait_for_unit("frigate.service")
--
--    # Frigate startup
-     machine.wait_for_open_port(5001)
--    machine.wait_until_succeeds("journalctl -u frigate.service -o cat | grep -q 'Created a default user'")
- 
--    #machine.log(machine.succeed("curl -vvv --fail http://localhost/api/version")[1])
-+    # extract admin password from logs
-+    machine.wait_until_succeeds("journalctl -u frigate.service -o cat | grep -q 'Password: '")
-+    password = machine.execute("journalctl -u frigate.service -o cat | grep -oP '([a-f0-9]{32})'")[1]
-+
-+    # login and store session
-+    machine.log(machine.succeed(f"http --check-status --session=frigate post http://localhost/api/login user=admin password={password}"))
-+
-+    # make authenticated api requested
-+    machine.log(machine.succeed("http --check-status --session=frigate get http://localhost/api/version"))
- 
-+    # wait for a recording to appear
-     machine.wait_for_file("/var/cache/frigate/test@*.mp4")
-   '';
- })
+ - `services.forgejo.mailerPasswordFile` has been deprecated by the drop-in replacement `services.forgejo.secrets.mailer.PASSWD`,
+   which is part of the new free-form `services.forgejo.secrets` option.
+   `services.forgejo.secrets` is a small wrapper over systemd's `LoadCredential=`. It has the same structure (sections/keys) as

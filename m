@@ -1,15 +1,22 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gitlab: 17.2.2 -> 17.2.4
-Date: Mon, 26 Aug 2024 13:47:50 +0000
-Message-ID: <337315.merged.1724680070@nixpkgs.nixlore.dev>
-In-Reply-To: <337315@nixpkgs.nixlore.dev>
-References: <337315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtz: 0.5.3 -> 0.7.0
+Date: Mon, 26 Aug 2024 13:49:49 +0000
+Message-ID: <337471.rc1731279891@nixpkgs.nixlore.dev>
+In-Reply-To: <337471.patch.32ad55e98a2a@nixpkgs.nixlore.dev>
+References: <337471@nixpkgs.nixlore.dev> <337471.patch.32ad55e98a2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337315
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337471#discussion_r1731279891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 81a75e9d2ff3ff519efe69b931d6e8f1ddd0fa76.
+> diff --git a/pkgs/tools/misc/rtz/default.nix b/pkgs/tools/misc/rtz/default.nix
+> @@ -27,6 +27,12 @@ rustPlatform.buildRustPackage rec {
+>      };
+>    };
+>  
+> +  patches = [
+
+Shouldn't this be cargoPatches to correctly work?

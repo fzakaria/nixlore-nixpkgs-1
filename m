@@ -1,27 +1,15 @@
-From: "camerondugan" <camerondugan@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jumper: init at 0-unstable-2024-08-26
-Date: Mon, 26 Aug 2024 15:37:23 +0000
-Message-ID: <337490.rc1731434732@nixpkgs.nixlore.dev>
-In-Reply-To: <337490.rc1731421339@nixpkgs.nixlore.dev>
-References: <337490@nixpkgs.nixlore.dev> <337490.rc1731421339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rns: fix script shebang to use python-env
+Date: Mon, 26 Aug 2024 15:40:43 +0000
+Message-ID: <337285.c2310510808@nixpkgs.nixlore.dev>
+In-Reply-To: <337285@nixpkgs.nixlore.dev>
+References: <337285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337490#discussion_r1731434732
-X-GitHub-Login: camerondugan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337285#issuecomment-2310510808
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/jumper/package.nix b/pkgs/by-name/ju/jumper/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Jumper helps you jumping into directories and files that you frequently visit";
-> +    homepage = "https://github.com/homerours/jumper";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ camerondugan ];
-
-I'm not sure either, It definitely builds on x86-linux
+Hmm... do you get the same error as before? Does it show the line: `Extracting recovery ESP-Tool...`? Maybe you need to make sure that the branch is up-to-date?

@@ -1,17 +1,15 @@
-From: "jonas-w" <jonas-w@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: scale
-Date: Fri, 23 Aug 2024 14:21:59 +0000
-Message-ID: <327469.c2307200078@nixpkgs.nixlore.dev>
-In-Reply-To: <327469@nixpkgs.nixlore.dev>
-References: <327469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.5.1 -> 3.5.5
+Date: Mon, 26 Aug 2024 00:23:41 +0000
+Message-ID: <327309.merged.1724631821@nixpkgs.nixlore.dev>
+In-Reply-To: <327309@nixpkgs.nixlore.dev>
+References: <327309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327469#issuecomment-2307200078
-X-GitHub-Login: jonas-w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327309
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@errnoh oh wow, sorry I completely forgot about this!
-
-@mksafavi should not recompile anything as it isn't used in any other package, but you could probably use it as a drop-in in other packages
+Merged into master as aaab68cacce04a0779652cf1ae7cd7e0ebeb3f0f.

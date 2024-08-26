@@ -1,15 +1,16 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] treewide: remove rob
-Date: Mon, 26 Aug 2024 18:16:08 +0000
-Message-ID: <335500.closed.1724696168@nixpkgs.nixlore.dev>
-In-Reply-To: <335500@nixpkgs.nixlore.dev>
-References: <335500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.63 -> 0.0.64
+Date: Mon, 26 Aug 2024 19:32:11 +0000
+Message-ID: <335061.c2310927461@nixpkgs.nixlore.dev>
+In-Reply-To: <335061@nixpkgs.nixlore.dev>
+References: <335061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335500
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335061#issuecomment-2310927461
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-24.05`:
+- #337537

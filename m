@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.22.2_=E2=86=92_3.24.1?=
-Date: Mon, 26 Aug 2024 06:06:19 +0000
-Message-ID: <337181.c2309393078@nixpkgs.nixlore.dev>
-In-Reply-To: <337181@nixpkgs.nixlore.dev>
-References: <337181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: 1.0.19 -> 1.0.20
+Date: Mon, 26 Aug 2024 06:07:00 +0000
+Message-ID: <337304.c2309393945@nixpkgs.nixlore.dev>
+In-Reply-To: <337304@nixpkgs.nixlore.dev>
+References: <337304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337181#issuecomment-2309393078
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337304#issuecomment-2309393945
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @RossComputerGuy
+@NixOS/nixpkgs-merge-bot merge

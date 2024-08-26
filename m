@@ -1,27 +1,19 @@
-From: "hennk" <hennk@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetryPlugins.poeblix: renamed from poetryPlugins.poetry-plugin-poeblix
-Date: Sun, 25 Aug 2024 09:59:10 +0000
-Message-ID: <300432.rc1730298958@nixpkgs.nixlore.dev>
-In-Reply-To: <300432.rc1545597148@nixpkgs.nixlore.dev>
-References: <300432@nixpkgs.nixlore.dev> <300432.rc1545597148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/binfmt: Add support for using statically-linked QEMU (continuation of #160802)
+Date: Mon, 26 Aug 2024 05:24:12 +0000
+Message-ID: <300070.c2309343973@nixpkgs.nixlore.dev>
+In-Reply-To: <300070@nixpkgs.nixlore.dev>
+References: <300070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300432#discussion_r1730298958
-X-GitHub-Login: hennk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300070#issuecomment-2309343973
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/poetry/plugins/poeblix.nix b/pkgs/tools/package-management/poetry/plugins/poeblix.nix
-> @@ -16,20 +17,22 @@ buildPythonPackage rec {
-> [...]
-> -  doCheck = false;
-> +  buildInputs = [
-> +    poetry
-> +  ];
-> +
->    pythonImportsCheck = ["poeblix"];
->  
-> +  # Needs a working poetry with this plugin already installed
+The changes to `pkgs.qemu` / `pkgsStatic.qemu-user` have been merged. I'm now trying to get the changes to the modules in with #334859.
 
-@dotlambda *Ping* :slightly_smiling_face:
+> I don't like how lib needs to be adjusted for this. That doesn't feel right to me. Why can't we use the regular emulator function on pkgsStatic?
+
+Not sure it's meaningful, but I can now answer that question: Not all targets can have emulators from `pkgsStatic`. I don't think wine will ever work, e.g. So you need to decide somewhere, per target, whether to use the emulator from `pkgsStatic` or not. Adjusting lib for that is most natural, I think. (Though I did clean up that area a little.)

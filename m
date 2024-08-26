@@ -1,74 +1,15 @@
-From: "Philipp Schuster" <phip1611@gmail.com>
+From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-timelogs: init at 0.3.0
-Date: Mon, 26 Aug 2024 12:14:58 +0000
-Message-ID: <337461.patch.dbc32e11185b@nixpkgs.nixlore.dev>
-In-Reply-To: <337461@nixpkgs.nixlore.dev>
-References: <337461@nixpkgs.nixlore.dev>
+Subject: Re: Mpv failed to start
+Date: Mon, 26 Aug 2024 12:19:02 +0000
+Message-ID: <337428.c2310071428@nixpkgs.nixlore.dev>
+In-Reply-To: <337428@nixpkgs.nixlore.dev>
+References: <337428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337461/commits/dbc32e11185b4041f99c6d66f43d517b11aed3e9
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337428#issuecomment-2310071428
+X-GitHub-Login: AchmadFathoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inits the `gitlab-timelogs` CLI utility written in Rust.
----
- pkgs/by-name/gi/gitlab-timelogs/package.nix | 48 +++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitlab-timelogs/package.nix
-
-diff --git a/pkgs/by-name/gi/gitlab-timelogs/package.nix b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-new file mode 100644
-index 000000000000..4a7778ab95bc
---- /dev/null
-+++ b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  darwin,
-+  fetchCrate,
-+  iconv,
-+  lib,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenv,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gitlab-timelogs";
-+  version = "0.3.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-n+Jvm4RqHkXIeQcY55iOEBgwvbr77vLMhqxXgdau5MQ=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.SystemConfiguration
-+      iconv
-+    ];
-+
-+  cargoHash = "sha256-REE7DWY0l4TTDTwWFWVr3Zk/oLQlOjrbFEWSFUlBEig=";
-+
-+  meta = {
-+    description = " CLI utility to support you with your time logs in GitLab";
-+    mainProgram = "gitlab-timelogs";
-+    longDescription = ''
-+      CLI utility to support you with your time logs in GitLab.
-+
-+      gitlab-timelogs is not associated with the official GitLab project!
-+    '';
-+    homepage = "https://github.com/phip1611/gitlab-timelogs";
-+    changelog = "https://github.com/phip1611/gitlab-timelogs/blob/v${version}/CHANGELOG.md";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [
-+      blitz
-+      phip1611
-+    ];
-+  };
-+}
+Just small advice, don't screenshot text from terminal. You should copy the text form terminal and paste it here so it could be searched by other.

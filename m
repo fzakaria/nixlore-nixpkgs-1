@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghdl: enable builds on "x86_64-darwin"
-Date: Sun, 25 Aug 2024 22:41:14 +0000
-Message-ID: <335975.r2259389000@nixpkgs.nixlore.dev>
-In-Reply-To: <335975@nixpkgs.nixlore.dev>
-References: <335975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blastem 0.6.2-unstable-2024-03-31 -> 0.6.2-unstable-2024-08-14
+Date: Mon, 26 Aug 2024 06:14:44 +0000
+Message-ID: <336019.r2259836797@nixpkgs.nixlore.dev>
+In-Reply-To: <336019@nixpkgs.nixlore.dev>
+References: <336019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335975#pullrequestreview-2259389000
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336019#pullrequestreview-2259836797
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-(otherwise) `nixpkgs-review` happy, macos 12 x86_64.
+Built successfully
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

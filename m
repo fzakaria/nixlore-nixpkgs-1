@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: update to match perl code owners
-Date: Mon, 26 Aug 2024 19:59:12 +0000
-Message-ID: <337453.merged.1724702352@nixpkgs.nixlore.dev>
-In-Reply-To: <337453@nixpkgs.nixlore.dev>
-References: <337453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.55.22 -> 2.55.25
+Date: Mon, 26 Aug 2024 20:01:06 +0000
+Message-ID: <337540.c2310978712@nixpkgs.nixlore.dev>
+In-Reply-To: <337540@nixpkgs.nixlore.dev>
+References: <337540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337453
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337540#issuecomment-2310978712
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 898842ce921ccb4c255aecc4f1030561e25819e1.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,25 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/go2rtc: unpin FFmpeg 6
-Date: Mon, 26 Aug 2024 00:45:51 +0000
-Message-ID: <337319.merged.1724633151@nixpkgs.nixlore.dev>
-In-Reply-To: <337319@nixpkgs.nixlore.dev>
-References: <337319@nixpkgs.nixlore.dev>
+Date: Mon, 26 Aug 2024 00:45:59 +0000
+Message-ID: <337319.rc1730479300@nixpkgs.nixlore.dev>
+In-Reply-To: <337319.rc1730470219@nixpkgs.nixlore.dev>
+References: <337319@nixpkgs.nixlore.dev> <337319.rc1730470219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337319#discussion_r1730479300
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4da8cc80f11110bbc4e46f01f0443624021a6c34.
+> diff --git a/nixos/modules/services/video/go2rtc/default.nix b/nixos/modules/services/video/go2rtc/default.nix
+> @@ -55,8 +55,8 @@ in
+>            ffmpeg = {
+>              bin = mkOption {
+>                type = path;
+> -              default = "${lib.getBin pkgs.ffmpeg_6-headless}/bin/ffmpeg";
+> -              defaultText = literalExpression "\${lib.getBin pkgs.ffmpeg_6-headless}/bin/ffmpeg";
+> +              default = lib.getExe pkgs.ffmpeg_7-headless;
+> +              defaultText = literalExpression "lib.getExe pkgs.ffmpeg_7-headless";
+
+Not enough fucks given.

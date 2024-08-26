@@ -1,17 +1,35 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0-unstable-2024-07-21 -> 0-unstable-2024-08-27, fix darwin
-Date: Mon, 26 Aug 2024 23:42:26 +0000
-Message-ID: <337288.c2311296572@nixpkgs.nixlore.dev>
-In-Reply-To: <337288@nixpkgs.nixlore.dev>
-References: <337288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hpp-fcl: add missing dependency
+Date: Mon, 26 Aug 2024 23:51:50 +0000
+Message-ID: <337549.c2311305887@nixpkgs.nixlore.dev>
+In-Reply-To: <337549@nixpkgs.nixlore.dev>
+References: <337549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337288#issuecomment-2311296572
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337549#issuecomment-2311305887
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps the quick hack is good enough for now since it seems to get the job done.
+Result of `nixpkgs-review pr 337549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@xtofalex I think it would be great if upstream could use `GNUInstallDirs` as it would make packaging easier even for non-Nix installations.
+  17 packages built:
+
+- crocoddyl
+- hpp-fcl
+- hpp-fcl.dev
+- hpp-fcl.doc
+- pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.hpp-fcl
+- python311Packages.hpp-fcl.dev
+- python311Packages.hpp-fcl.doc
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.hpp-fcl
+- python312Packages.hpp-fcl.dev
+- python312Packages.hpp-fcl.doc
+- python312Packages.pinocchio

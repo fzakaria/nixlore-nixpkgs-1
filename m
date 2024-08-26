@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
-Date: Mon, 26 Aug 2024 02:10:49 +0000
-Message-ID: <329721.c2309164923@nixpkgs.nixlore.dev>
-In-Reply-To: <329721@nixpkgs.nixlore.dev>
-References: <329721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] av1an-unwrapped: 0.4.2 -> latest
+Date: Mon, 26 Aug 2024 02:59:06 +0000
+Message-ID: <329684.c2309205145@nixpkgs.nixlore.dev>
+In-Reply-To: <329684@nixpkgs.nixlore.dev>
+References: <329684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#issuecomment-2309164923
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329684#issuecomment-2309205145
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven’t run the tests or tried to build it, but the changes look good to me.
+Fixed in #337381

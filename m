@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: fix cross compilation
-Date: Mon, 26 Aug 2024 09:16:42 +0000
-Message-ID: <337412.r2260214059@nixpkgs.nixlore.dev>
-In-Reply-To: <337412@nixpkgs.nixlore.dev>
-References: <337412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codemov: fix build with rust 1.80
+Date: Mon, 26 Aug 2024 09:20:46 +0000
+Message-ID: <337418.c2309750798@nixpkgs.nixlore.dev>
+In-Reply-To: <337418@nixpkgs.nixlore.dev>
+References: <337418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337412#pullrequestreview-2260214059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337418#issuecomment-2309750798
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 337418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- codemov

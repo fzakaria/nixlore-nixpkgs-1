@@ -1,48 +1,99 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libphidget22: init at 0-unstable-2024-04-11
-Date: Mon, 26 Aug 2024 05:46:21 +0000
-Message-ID: <337398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libphidget22: init at 0-unstable-2024-04-11
+Date: Mon, 26 Aug 2024 05:46:22 +0000
+Message-ID: <337398.patch.7732e956a82f@nixpkgs.nixlore.dev>
+In-Reply-To: <337398@nixpkgs.nixlore.dev>
+References: <337398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337398/commits/7732e956a82f0ab9211d317f23e80aa044d5a420
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-closes https://github.com/NixOS/nixpkgs/issues/335946
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libphidget22/package.nix      | 31 ++++++++++++++++
+ pkgs/by-name/li/libphidget22extra/package.nix | 35 +++++++++++++++++++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/li/libphidget22/package.nix
+ create mode 100644 pkgs/by-name/li/libphidget22extra/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337398
-base-commit: 544776c2e1c2ac74f3b13ac5aaf5e6098e0134db
+diff --git a/pkgs/by-name/li/libphidget22/package.nix b/pkgs/by-name/li/libphidget22/package.nix
+new file mode 100644
+index 000000000000..8dd3d5e2f475
+--- /dev/null
++++ b/pkgs/by-name/li/libphidget22/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  automake,
++  libusb1,
++}:
++
++stdenv.mkDerivation {
++  pname = "libphidget22";
++  version = "0-unstable-2024-04-11";
++
++  src = fetchurl {
++    url = "https://cdn.phidgets.com/downloads/phidget22/libraries/linux/libphidget22.tar.gz";
++    hash = "sha256-mDoYVs0LhBb3+vzKjzYr9EmcrztmA4cy9xh5ONxHaxI=";
++  };
++
++  nativeBuildInputs = [ automake ];
++
++  buildInputs = [ libusb1 ];
++
++  strictDeps = true;
++
++  meta = {
++    description = "Phidget Inc sensor boards and electronics Library";
++    homepage = "https://www.phidgets.com/docs/OS_-_Linux";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ mksafavi ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/li/libphidget22extra/package.nix b/pkgs/by-name/li/libphidget22extra/package.nix
+new file mode 100644
+index 000000000000..b67d2026b655
+--- /dev/null
++++ b/pkgs/by-name/li/libphidget22extra/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  automake,
++  libusb1,
++  libphidget22,
++}:
++
++stdenv.mkDerivation {
++  pname = "libphidget22extra";
++  version = "0-unstable-2024-04-11";
++
++  src = fetchurl {
++    url = "https://cdn.phidgets.com/downloads/phidget22/libraries/linux/libphidget22extra.tar.gz";
++    hash = "sha256-UD6Crr1dl7c3NOAVNi3xrXJI3OYPLZBJX1MXVvbyEUE=";
++  };
++
++  nativeBuildInputs = [ automake ];
++
++  buildInputs = [
++    libphidget22
++    libusb1
++  ];
++
++  strictDeps = true;
++
++  meta = {
++    description = "Phidget Inc sensor boards and electronics extras library";
++    homepage = "https://www.phidgets.com/docs/OS_-_Linux";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ mksafavi ];
++    platforms = lib.platforms.linux;
++  };
++}

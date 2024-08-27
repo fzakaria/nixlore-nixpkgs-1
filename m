@@ -1,19 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: 5.12.1 -> 5.13.0
-Date: Tue, 27 Aug 2024 13:32:15 +0000
-Message-ID: <337709.c2312575666@nixpkgs.nixlore.dev>
-In-Reply-To: <337709@nixpkgs.nixlore.dev>
-References: <337709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.149.5 -> 0.149.6
+Date: Tue, 27 Aug 2024 13:33:38 +0000
+Message-ID: <337711.c2312579283@nixpkgs.nixlore.dev>
+In-Reply-To: <337711@nixpkgs.nixlore.dev>
+References: <337711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337709#issuecomment-2312575666
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337711#issuecomment-2312579283
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- paraview
+![image](https://github.com/user-attachments/assets/8d79c4f4-ded8-482d-9731-3d6204941322)

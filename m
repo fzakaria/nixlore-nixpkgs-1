@@ -1,17 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.149.5 -> 0.149.6
-Date: Tue, 27 Aug 2024 14:07:32 +0000
-Message-ID: <337711.r2263490695@nixpkgs.nixlore.dev>
-In-Reply-To: <337711@nixpkgs.nixlore.dev>
-References: <337711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2024.5.9 -> 2024.8.13
+Date: Tue, 27 Aug 2024 14:07:39 +0000
+Message-ID: <337584.r2263491066@nixpkgs.nixlore.dev>
+In-Reply-To: <337584@nixpkgs.nixlore.dev>
+References: <337584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337711#pullrequestreview-2263490695
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337584#pullrequestreview-2263491066
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.0.0 -> 2.1.0
-Date: Tue, 27 Aug 2024 18:35:00 +0000
-Message-ID: <337405.rc1733347161@nixpkgs.nixlore.dev>
-In-Reply-To: <337405.rc1732614017@nixpkgs.nixlore.dev>
-References: <337405@nixpkgs.nixlore.dev> <337405.rc1732614017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
+Date: Tue, 27 Aug 2024 18:54:44 +0000
+Message-ID: <337212.rc1733373703@nixpkgs.nixlore.dev>
+In-Reply-To: <337212.rc1730298524@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev> <337212.rc1730298524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337405#discussion_r1733347161
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1733373703
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-> @@ -1,31 +1,31 @@
+> diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
->    scipy,
-> +  tensorflow-bin,
->    torch,
-> -  jax,
-> -  jaxlib,
-> -  tensorflow,
-> -  setuptools,
->  }:
+> +
+> +  meta = {
+> +    description = "CloudWatch Agent enables you to collect and export host-level metrics and logs on instances running Linux or Windows server.";
+> +    homepage = "https://github.com/aws/amazon-cloudwatch-agent";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "amazon-cloudwatch-agent";
+> +    platforms = lib.platforms.unix;
+> +  };
 
-done.
+(cc: @mipmip as a possible maintainer since they're developing https://github.com/wearetechnative/amazon-cloudwatch-agent-nix)

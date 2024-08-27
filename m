@@ -1,64 +1,31 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nvidia-container-toolkit: only mount existing paths in the host
+Subject: xdg-open issue: hyperlinks in 3rd party applications not correctly loading in default browser
 Date: Tue, 27 Aug 2024 11:19:05 +0000
-Message-ID: <337685.patch.aca4d7ce61af@nixpkgs.nixlore.dev>
-In-Reply-To: <337685@nixpkgs.nixlore.dev>
-References: <337685@nixpkgs.nixlore.dev>
+Message-ID: <337686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337685/commits/aca4d7ce61af63c765bbc7eb850750eca345f710
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337686
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b883410d4a31cbbd033c0ea92ce2e192193d3f0)
----
- .../nvidia-container-toolkit/cdi-generate.nix | 29 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 7 deletions(-)
+### Describe the bug
+When I click any hyperlink in third party applications such as thunderbird, discord or even spotify, the default browser will load, but the URL will not load the hyperlinks address. Depending on the browser, it will either download a file or load the page you see in the screenshot I provided with a non-recognizable URL.
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-index ca769cc44e5c..26bfa5d3a59d 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-@@ -12,11 +12,14 @@
-     inherit hostPath containerPath;
-     options = mountOptions;
-   };
--  jqAddMountExpression = ".containerEdits.mounts[.containerEdits.mounts | length] |= . +";
--  allJqMounts = lib.concatMap
--    (mount:
--      ["${lib.getExe jq} '${jqAddMountExpression} ${builtins.toJSON (mkMount mount)}'"])
--    mounts;
-+  mountToCommand = mount:
-+    "additionalMount \"${mount.hostPath}\" \"${mount.containerPath}\" '${builtins.toJSON mount.mountOptions}'";
-+  mountsToCommands = mounts:
-+    if (builtins.length mounts) == 0 then
-+      "cat"
-+    else
-+      (lib.strings.concatMapStringsSep " | \\\n"
-+        mountToCommand mounts);
- in
- writeScriptBin "nvidia-cdi-generator"
- ''
-@@ -30,6 +33,18 @@ function cdiGenerate {
-     --nvidia-ctk-path ${lib.getExe' nvidia-container-toolkit "nvidia-ctk"}
- }
- 
--cdiGenerate | \
--  ${lib.concatStringsSep " | " allJqMounts} > $RUNTIME_DIRECTORY/nvidia-container-toolkit.json
-+function additionalMount {
-+  local hostPath="$1"
-+  local containerPath="$2"
-+  local mountOptions="$3"
-+  if [ -e "$hostPath" ]; then
-+    ${lib.getExe jq} ".containerEdits.mounts[.containerEdits.mounts | length] = { \"hostPath\": \"$hostPath\", \"containerPath\": \"$containerPath\", \"options\": $mountOptions }"
-+  else
-+    echo "Mount $hostPath ignored: could not find path in the host machine" >&2
-+    cat
-+  fi
-+}
-+
-+cdiGenerate |
-+  ${mountsToCommands mounts} > $RUNTIME_DIRECTORY/nvidia-container-toolkit.json
- ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Click hyperlink in third party application such as thunderbird
+2. Check browser
+
+### Expected behavior
+Default browser should open the URL I clicked
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/c13469a3-c704-4f80-b786-0c9fd111ca35)
+
+### Additional context
+I suspect since editing application icons using  `xdg.desktop.entries` with `home-manager` is when this issue started occurring. I highlight this because when I copied my config file to my laptop with the same setup, the issue persisted there as well on a clean installation. So, it must have something to do with my config, and the only tinkering I have done in my config is `xdg.desktop.entries` and `xdg.autostart` entries.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337686

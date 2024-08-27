@@ -1,46 +1,19 @@
-From: "MichaelBrunn3r" <MichaelBrunn3r@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plots: GLSL 3.30 is not supported
-Date: Tue, 27 Aug 2024 10:01:25 +0000
-Message-ID: <336981.c2312091183@nixpkgs.nixlore.dev>
-In-Reply-To: <336981@nixpkgs.nixlore.dev>
-References: <336981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] viber: 21.8.0.11 -> 23.2.0.3
+Date: Tue, 27 Aug 2024 10:11:43 +0000
+Message-ID: <336969.c2312113586@nixpkgs.nixlore.dev>
+In-Reply-To: <336969@nixpkgs.nixlore.dev>
+References: <336969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336981#issuecomment-2312091183
-X-GitHub-Login: MichaelBrunn3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336969#issuecomment-2312113586
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, I got an overlay working that just wraps the program and sets `GDK_DEBUG=gl-prefer-gl`
+Result of `nixpkgs-review pr 336969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-{
-  pkgs,
-  ...
-}: {
-  config = {
-    environment.systemPackages = with pkgs; [
-      plots
-    ];
+  1 package built:
 
-    nixpkgs = {
-      overlays = [
-        (self: super: {
-          plots = super.plots.overrideAttrs (old: {
-            buildInputs = old.buildInputs ++ [pkgs.makeWrapper];
-            postInstall =
-              old.postInstall
-              or ""
-              + ''
-                wrapProgram "$out/bin/plots" --set GDK_DEBUG gl-prefer-gl
-              '';
-          });
-        })
-      ];
-    };
-  };
-}
-```
-
-Now running `plots` from the CLI or Gnome Shortcut works without issue 👍️
+- viber

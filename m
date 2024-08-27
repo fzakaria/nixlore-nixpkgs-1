@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapNeovimUnstable: fix meta.position
-Date: Tue, 27 Aug 2024 10:56:27 +0000
-Message-ID: <334036.c2312203735@nixpkgs.nixlore.dev>
-In-Reply-To: <334036@nixpkgs.nixlore.dev>
-References: <334036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: fix build
+Date: Tue, 27 Aug 2024 16:02:45 +0000
+Message-ID: <333711.c2312963292@nixpkgs.nixlore.dev>
+In-Reply-To: <333711@nixpkgs.nixlore.dev>
+References: <333711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334036#issuecomment-2312203735
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333711#issuecomment-2312963292
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/can-i-override-a-package-using-its-nixos-program-modules-options/51087/5
+Oh, sorry, I should have made it clear on the issue that https://github.com/NixOS/nixpkgs/pull/332617 was intended to fix this. We just needed to wait for a staging round to be merged into master :/

@@ -1,19 +1,19 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
-Date: Tue, 27 Aug 2024 09:15:34 +0000
-Message-ID: <337521.rc1732453627@nixpkgs.nixlore.dev>
-In-Reply-To: <337521.rc1731624574@nixpkgs.nixlore.dev>
-References: <337521@nixpkgs.nixlore.dev> <337521.rc1731624574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: init at 5.13.2
+Date: Tue, 27 Aug 2024 09:27:13 +0000
+Message-ID: <337425.c2312013530@nixpkgs.nixlore.dev>
+In-Reply-To: <337425@nixpkgs.nixlore.dev>
+References: <337425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1732453627
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337425#issuecomment-2312013530
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-> @@ -14,13 +14,13 @@
->  # function correctly.
+Result of `nixpkgs-review pr 337425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I second this: with this current fix, `nodePackages.prisma` becomes unbuildable because of a wrong hash in `pkgs/development/node-packages/overrides.nix`. Setting the good hash allow me to build `nodePackages.prisma` and to update `pingvin-share`, which is based on prisma
+  1 package built:
+
+- yandex-music

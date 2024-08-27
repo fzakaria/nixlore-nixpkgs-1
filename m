@@ -1,27 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.2.13 -> 4.3.0
-Date: Tue, 27 Aug 2024 03:48:56 +0000
-Message-ID: <337545.rc1732084350@nixpkgs.nixlore.dev>
-In-Reply-To: <337545.patch.36a83a3bf1d5@nixpkgs.nixlore.dev>
-References: <337545@nixpkgs.nixlore.dev> <337545.patch.36a83a3bf1d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.4.0 -> 4.4.1
+Date: Tue, 27 Aug 2024 03:52:29 +0000
+Message-ID: <337399.merged.1724730749@nixpkgs.nixlore.dev>
+In-Reply-To: <337399@nixpkgs.nixlore.dev>
+References: <337399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#discussion_r1732084350
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337399
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -708,13 +711,27 @@ in {
-> [...]
-> +        if ! test -f /var/lib/mastodon/secrets/active-record-encryption-key-derivation-salt; then
-> +          mkdir -p /var/lib/mastodon/secrets
-> +          bin/rails db:encryption:init | grep --only-matching "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=[^ ]\+" | sed 's/^ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=//' > /var/lib/mastodon/secrets/active-record-encryption-key-derivation-salt
-> +        fi
-> +
-> +        if ! test -f /var/lib/mastodon/secrets/active-record-encryption-primary-key; then
-> +          mkdir -p /var/lib/mastodon/secrets
-> +          bin/rails db:encryption:init | grep --only-matching "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=[^ ]\+" | sed 's/^ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=//' > /var/lib/mastodon/secrets/active-record-encryption-deterministic-key
-
-Is it safe to run this as three separate invocations?
+Merged into master as 19b55f93c4e5e4d3c2fc4cf4d81c5ee691d41708.

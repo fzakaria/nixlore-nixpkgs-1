@@ -1,27 +1,39 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komac: 2.2.1 -> 2.5.0 + add HeitorAugustoLN as a maintainer
-Date: Tue, 27 Aug 2024 16:58:11 +0000
-Message-ID: <329482.r2264002868@nixpkgs.nixlore.dev>
-In-Reply-To: <329482@nixpkgs.nixlore.dev>
-References: <329482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] edk2: 202402 -> 202408
+Date: Tue, 27 Aug 2024 17:12:34 +0000
+Message-ID: <329338.c2313108606@nixpkgs.nixlore.dev>
+In-Reply-To: <329338@nixpkgs.nixlore.dev>
+References: <329338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329482#pullrequestreview-2264002868
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329338#issuecomment-2313108606
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329338` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you for keeping to latest, Looks good to me again 👍 
+  11 packages marked as broken and skipped:
 
-```console
-> nix run github:HeitorAugustoLN/nixpkgs/7034c34fd0512aaae5161c5f99f6f7688f59511e#komac -- --version
-warning: unknown experimental feature 'repl-flake'
-komac 2.5.0
-```
+- qemu_xen
+- qemu_xen.ga
+- qemu_xen_4_16
+- qemu_xen_4_16.ga
+- qemu_xen_4_17
+- qemu_xen_4_17.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.ga
+- qemu_xen_4_19
+- qemu_xen_4_19.ga
+- xen-guest-agent
 
-I don't have merging rights, so just approved 🙏
+  7 packages built:
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+- OVMF
+- OVMF.fd
+- OVMFFull
+- OVMFFull.fd
+- edk2
+- edk2-uefi-shell
+- lxd-lts

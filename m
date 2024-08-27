@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] eris-go: 20240128 -> 20240826
-Date: Tue, 27 Aug 2024 05:01:23 +0000
-Message-ID: <337633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/eris-server: update comment
+Date: Tue, 27 Aug 2024 05:01:24 +0000
+Message-ID: <337633.patch.b291f190896d@nixpkgs.nixlore.dev>
+In-Reply-To: <337633@nixpkgs.nixlore.dev>
+References: <337633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337633/commits/b291f190896d5dadb5747eb6ffcc81521b3d186a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #337408.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f5b732e9bf207a4812e354e3401acb48b696c911)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/337633
-base-commit: 36bae45077667aff5720e5b3f1a5458f51cf0776
+ nixos/modules/services/network-filesystems/eris-server.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/eris-server.nix b/nixos/modules/services/network-filesystems/eris-server.nix
+index 104676a52c61..7ad190c62f0a 100644
+--- a/nixos/modules/services/network-filesystems/eris-server.nix
++++ b/nixos/modules/services/network-filesystems/eris-server.nix
+@@ -53,7 +53,7 @@ in {
+         Add "get" and "put" as query elements to enable those operations.
+       '';
+       example = [
+-        "bolt+file:///srv/eris.bolt?get&put"
++        "badger+file:///var/db/eris.badger?get&put"
+         "coap+tcp://eris.example.com:5683?get"
+       ];
+     };

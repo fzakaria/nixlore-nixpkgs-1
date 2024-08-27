@@ -1,28 +1,22 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php83.extensions.soap: Re-enable tests
-Date: Tue, 27 Aug 2024 09:00:25 +0000
-Message-ID: <337665.c2311957758@nixpkgs.nixlore.dev>
-In-Reply-To: <337665@nixpkgs.nixlore.dev>
-References: <337665@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2024 09:00:58 +0000
+Message-ID: <337665.rc1732431850@nixpkgs.nixlore.dev>
+In-Reply-To: <337665.patch.f880a547842b@nixpkgs.nixlore.dev>
+References: <337665@nixpkgs.nixlore.dev> <337665.patch.f880a547842b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337665#issuecomment-2311957758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337665#discussion_r1732431850
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the Darwin fails on 8.4 as well, although not fatally:
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -712,6 +713,7 @@ in {
+>                excludes = [ "NEWS" ];
+>              })
+>            ];
+> +          env.SKIP_ONLINE_TESTS = true;
 
-```
-Bug #49278 (SoapClient::__getLastResponseHeaders returns NULL if wsdl operation !has output) [tests/bugs/bug49278.phpt]
-Bug #55639 (Digest authentication dont work) [tests/bugs/bug55639.phpt]
-Bug #76232 (SoapClient Cookie Header Semicolon) [tests/bugs/bug76232.phpt]
-SOAP customized Content-Type, eg. SwA use case [tests/custom_content_type.phpt]
-```
-
-And on 8.1:
-
-```
-SOAP customized Content-Type, eg. SwA use case [tests/custom_content_type.phpt]
-```
+It might make sense to set this by default in `mkExtension`.

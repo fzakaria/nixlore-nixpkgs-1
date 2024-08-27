@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] granian: init at 1.5.2
-Date: Tue, 27 Aug 2024 17:33:38 +0000
-Message-ID: <337746.rc1733277785@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2024 17:34:20 +0000
+Message-ID: <337746.rc1733278692@nixpkgs.nixlore.dev>
 In-Reply-To: <337746.patch.ae9471fd64ee@nixpkgs.nixlore.dev>
 References: <337746@nixpkgs.nixlore.dev> <337746.patch.ae9471fd64ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337746#discussion_r1733277785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337746#discussion_r1733278692
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/gr/granian/package.nix b/pkgs/by-name/gr/granian/package.nix
 > @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  dependencies = [
-> +    python312Packages.uvloop
-> +    python312Packages.click
-> +  ];
-> +
-> +  meta = {
-> +    description = "A Rust HTTP server for Python ASGI/WSGI/RSGI applications.";
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  python312Packages,
 
 ```suggestion
-    description = "Rust HTTP server for Python ASGI/WSGI/RSGI applications";
+  python3Packages,
 ```
 
-no leading article, no trailing period, per guidelines
+don't see a strong reason to lock it to 3.12, and `python3Packages` is using 3.12 (for now) anyway

@@ -1,37 +1,19 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: Fix ignoring
-Date: Tue, 27 Aug 2024 07:28:18 +0000
-Message-ID: <337591.rc1732292441@nixpkgs.nixlore.dev>
-In-Reply-To: <337591.patch.771e3a853c5d@nixpkgs.nixlore.dev>
-References: <337591@nixpkgs.nixlore.dev> <337591.patch.771e3a853c5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] downonspot: 0.5.1 -> 0.6.0
+Date: Tue, 27 Aug 2024 07:30:00 +0000
+Message-ID: <337606.c2311770802@nixpkgs.nixlore.dev>
+In-Reply-To: <337606@nixpkgs.nixlore.dev>
+References: <337606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337591#discussion_r1732292441
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337606#issuecomment-2311770802
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-> @@ -184,7 +184,7 @@ let
->      # loop through all directories in the root
->      for dir in /*; do
->        # if it is a directory and it is not ignored
-> -      if [[ -d "$dir" ]] && [[ ! "''${ignored[@]}" =~ "$dir" ]]; then
-> +      if [[ -d "$dir" ]] && [[ ! "''${ignored[*]}" =~ " $dir " ]]; then
+Result of `nixpkgs-review pr 337606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Wouldn’t this cause the same issue for paths that contain `IFS` (e.g. spaces in this case), as well as ignore first and last elements of the array? [containsElement](https://stackoverflow.com/a/8574392) function seems more reliable, and also a good candidate for inclusion in stdenv.
+  1 package built:
 
-```console
-$ bash -e -u -c 'declare -a ignored=(/foo /bar /baz)
-  for dir in "${ignored[@]}"; do
-    if [[ ! "${ignored[*]}" =~ " $dir " ]]; then
-      echo $dir not ignored, oops
-    else
-      echo $dir ignored, OK
-    fi
-  done'
-/foo not ignored, oops
-/bar ignored, OK
-/baz not ignored, oops
-```
+- downonspot

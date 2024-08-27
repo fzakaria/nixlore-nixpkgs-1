@@ -1,40 +1,37 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] babeltrace2: swig -> swig4
-Date: Tue, 27 Aug 2024 01:12:11 +0000
-Message-ID: <337609.patch.b05ec3caf748@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] haka: swig -> swig4
+Date: Tue, 27 Aug 2024 01:12:12 +0000
+Message-ID: <337609.patch.bb23ce29155e@nixpkgs.nixlore.dev>
 In-Reply-To: <337609@nixpkgs.nixlore.dev>
 References: <337609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337609/commits/b05ec3caf7489d899061e286e3bd8409f48cbb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337609/commits/bb23ce29155eee239f43bd5187b258a3f6dc8035
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/babeltrace2/package.nix | 4 ++--
+ pkgs/tools/security/haka/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ba/babeltrace2/package.nix b/pkgs/by-name/ba/babeltrace2/package.nix
-index ec9f15e679f8..778fb8c4bfd9 100644
---- a/pkgs/by-name/ba/babeltrace2/package.nix
-+++ b/pkgs/by-name/ba/babeltrace2/package.nix
-@@ -16,7 +16,7 @@
-   enablePython ? false,
-   python ? null,
-   pythonPackages ? null,
--  swig,
-+  swig4,
-   ensureNewerSourcesForZipFilesHook,
- }:
+diff --git a/pkgs/tools/security/haka/default.nix b/pkgs/tools/security/haka/default.nix
+index c51d582f4c0d..a6e7d5512ac7 100644
+--- a/pkgs/tools/security/haka/default.nix
++++ b/pkgs/tools/security/haka/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, cmake, swig, wireshark, check, rsync, libpcap, gawk, libedit, pcre, nixosTests }:
++{ lib, stdenv, fetchurl, cmake, swig4, wireshark, check, rsync, libpcap, gawk, libedit, pcre, nixosTests }:
  
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-       docbook_xsl
-     ]
-     ++ lib.optionals enablePython [
--      swig
-+      swig4
-       pythonPackages.setuptools
-       ensureNewerSourcesForZipFilesHook
-     ];
+ let version = "0.3.0"; in
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ swig wireshark check rsync libpcap gawk libedit pcre ];
++  buildInputs = [ swig4 wireshark check rsync libpcap gawk libedit pcre ];
+ 
+   passthru.tests = { inherit (nixosTests) haka; };
+ 

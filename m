@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Lunaphied" <Lunaphied@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
-Date: Tue, 27 Aug 2024 20:07:51 +0000
-Message-ID: <337781.rc1733452242@nixpkgs.nixlore.dev>
-In-Reply-To: <337781.patch.480915cd1515@nixpkgs.nixlore.dev>
-References: <337781@nixpkgs.nixlore.dev> <337781.patch.480915cd1515@nixpkgs.nixlore.dev>
+Subject: Re: Enabling Steam with `programs.steam.enable` now fails due to path collision in `environment.systemPackages`
+Date: Tue, 27 Aug 2024 20:08:14 +0000
+Message-ID: <337768.c2313413889@nixpkgs.nixlore.dev>
+In-Reply-To: <337768@nixpkgs.nixlore.dev>
+References: <337768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#discussion_r1733452242
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337768#issuecomment-2313413889
+X-GitHub-Login: Lunaphied
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "servo";
-> +  version = "unstable-2024-08-09";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "servo";
-> +    repo = pname;
-
-```suggestion
-    repo = "servo";
-```
-#277994
+It's just a convenience to add packages that have udev definitions to the environment. It's not a precondition of anything working. I just got caught out by this unexpected result. I'm still not entirely sure why this is causing a dangling symlink to be added, shouldn't that not have a `steam` symlink or just be the original package?

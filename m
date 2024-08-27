@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_27: 27.3 -> 27.4
-Date: Tue, 27 Aug 2024 21:41:07 +0000
-Message-ID: <337804.c2313629318@nixpkgs.nixlore.dev>
-In-Reply-To: <337804@nixpkgs.nixlore.dev>
-References: <337804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] cups: fix socket-only usage after CVE-2024-35235
+Date: Tue, 27 Aug 2024 21:52:04 +0000
+Message-ID: <337748.r2264534923@nixpkgs.nixlore.dev>
+In-Reply-To: <337748@nixpkgs.nixlore.dev>
+References: <337748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337804#issuecomment-2313629318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337748#pullrequestreview-2264534923
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337804` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Cherry-picked to release-24.05, built `passthru.tests` on nixos x86_64 & cups on macos 12 x86_64 successfully. Patches check out.
 
-- protobuf_27
+Reviewed-by: risicle <risicle@users.noreply.github.com>

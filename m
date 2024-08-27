@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.2.13 -> 4.3.0
-Date: Tue, 27 Aug 2024 09:51:13 +0000
-Message-ID: <337545.c2312067508@nixpkgs.nixlore.dev>
-In-Reply-To: <337545@nixpkgs.nixlore.dev>
-References: <337545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove gebner
+Date: Tue, 27 Aug 2024 09:56:57 +0000
+Message-ID: <337292.c2312080847@nixpkgs.nixlore.dev>
+In-Reply-To: <337292@nixpkgs.nixlore.dev>
+References: <337292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#issuecomment-2312067508
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337292#issuecomment-2312080847
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about we set [`BOOTSNAP_READONLY`](https://github.com/shopify/bootsnap?tab=readme-ov-file#environment-variables) then? Or just disable bootsnap alltogether using `BOOTSNAP_DISABLE`.
+> Interesting that you even don't value gebner's approval.
+
+Let's... not escalate. We can just reopen and merge a PR like this.

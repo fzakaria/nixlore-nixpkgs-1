@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Cnly" <Cnly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wal-listener: init at 2.6.1
-Date: Tue, 27 Aug 2024 00:39:09 +0000
-Message-ID: <336815.merged.1724719149@nixpkgs.nixlore.dev>
-In-Reply-To: <336815@nixpkgs.nixlore.dev>
-References: <336815@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild's use of ssh -t corrupts terminal output when run in parallel
+Date: Tue, 27 Aug 2024 03:14:29 +0000
+Message-ID: <336967.c2311485740@nixpkgs.nixlore.dev>
+In-Reply-To: <336967@nixpkgs.nixlore.dev>
+References: <336967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336815
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336967#issuecomment-2311485740
+X-GitHub-Login: Cnly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3284a0cba6eceee3a27ba78c6fe65acf825a5b0.
+@roberth thanks for the input! I'll open a PR once I get it ready.

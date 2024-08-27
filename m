@@ -1,32 +1,15 @@
-From: "lomenzel" <lomenzel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: MatrixZulipBridge
-Date: Tue, 27 Aug 2024 21:33:31 +0000
-Message-ID: <337806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spyder: 5.5.5 -> 5.5.6
+Date: Tue, 27 Aug 2024 21:34:15 +0000
+Message-ID: <337645.merged.1724794455@nixpkgs.nixlore.dev>
+In-Reply-To: <337645@nixpkgs.nixlore.dev>
+References: <337645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337806
-X-GitHub-Login: lomenzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337645
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A Zulip puppeting bridge for Zulip. similar to mautrix-signal etc.
-
-**Metadata**
-
-* homepage URL: https://github.com/GearKite/MatrixZulipBridge
-* source URL: https://github.com/GearKite/MatrixZulipBridge
-* license: agpl 3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/337806
+Merged into master as ca6b56cc50db1cf575de016b280a329cd529f0a2.

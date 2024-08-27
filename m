@@ -1,21 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.scipy: 1.14.0 -> 1.14.1
-Date: Tue, 27 Aug 2024 11:26:53 +0000
-Message-ID: <336290.r2263018084@nixpkgs.nixlore.dev>
-In-Reply-To: <336290@nixpkgs.nixlore.dev>
-References: <336290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.rx: update disable test reason
+Date: Tue, 27 Aug 2024 12:06:30 +0000
+Message-ID: <336219.rc1732720664@nixpkgs.nixlore.dev>
+In-Reply-To: <336219.rc1727168860@nixpkgs.nixlore.dev>
+References: <336219@nixpkgs.nixlore.dev> <336219.rc1727168860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336290#pullrequestreview-2263018084
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336219#discussion_r1732720664
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you use this opportunity to:
-- `nativeBuildInputs` -> `build-system`
-- `propagatedBuildInputs` -> `dependencies`
-- remove the `with lib;` from `meta`
-- Organize the inputs in [this style](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function)
+> diff --git a/pkgs/development/python-modules/rx/default.nix b/pkgs/development/python-modules/rx/default.nix
+> @@ -20,12 +23,7 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  nativeCheckInputs = [ nose ];
+> -
+> -  # Some tests are nondeterministic. (`grep sleep -r tests`)
+> -  # test_timeout_schedule_action_cancel: https://hydra.nixos.org/build/74954646
+> -  # test_new_thread_scheduler_timeout: https://hydra.nixos.org/build/74949851
+> -  doCheck = false;
+> +  doCheck = false; # PyPI tarball does not provides tests
 
-Not mandatory, but as we don't touch this derivation too often it might be a good idea.
+I think this is outside the scope of this pr isn't it?

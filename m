@@ -1,374 +1,401 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/53] nixos/services.sftpgo: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:24 +0000
-Message-ID: <337799.patch.cdfeec8b0767@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/53] nixos/services.snipe-it: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:25 +0000
+Message-ID: <337799.patch.0e85960a7430@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/cdfeec8b076778c304b5b1242bf9869b74c6ddd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/0e85960a7430d80483ccda01380ecfd174ebe03c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/sftpgo.nix | 103 ++++++++++-----------
- 1 file changed, 50 insertions(+), 53 deletions(-)
+ nixos/modules/services/web-apps/snipe-it.nix | 151 +++++++++----------
+ 1 file changed, 74 insertions(+), 77 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/sftpgo.nix b/nixos/modules/services/web-apps/sftpgo.nix
-index 2a76ccc17977..9df64f9b3e81 100644
---- a/nixos/modules/services/web-apps/sftpgo.nix
-+++ b/nixos/modules/services/web-apps/sftpgo.nix
-@@ -6,16 +6,13 @@
-   utils,
-   ...
- }:
+diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
+index e9a68006ae64..dfb8da7e00a0 100644
+--- a/nixos/modules/services/web-apps/snipe-it.nix
++++ b/nixos/modules/services/web-apps/snipe-it.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.sftpgo;
-   defaultUser = "sftpgo";
-   settingsFormat = pkgs.formats.json { };
-   configFile = settingsFormat.generate "sftpgo.json" cfg.settings;
--  hasPrivilegedPorts = any (port: port > 0 && port < 1024) (
--    catAttrs "port" (
-+  hasPrivilegedPorts = lib.any (port: port > 0 && port < 1024) (
-+    lib.catAttrs "port" (
-       cfg.settings.httpd.bindings
-       ++ cfg.settings.ftpd.bindings
-       ++ cfg.settings.sftpd.bindings
-@@ -25,16 +22,16 @@ let
- in
- {
-   options.services.sftpgo = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = "sftpgo";
-     };
+   cfg = config.services.snipe-it;
+   snipe-it = pkgs.snipe-it.override {
+@@ -34,28 +31,28 @@ let
+ in {
+   options.services.snipe-it = {
  
--    package = mkPackageOption pkgs "sftpgo" { };
-+    package = lib.mkPackageOption pkgs "sftpgo" { };
- 
--    extraArgs = mkOption {
--      type = with types; listOf str;
-+    extraArgs = lib.mkOption {
-+      type = with lib.types; listOf str;
-       default = [ ];
-       description = ''
-         Additional command line arguments to pass to the sftpgo daemon.
-@@ -45,41 +42,41 @@ in
-       ];
-     };
- 
--    dataDir = mkOption {
--      type = types.path;
-+    dataDir = lib.mkOption {
-+      type = lib.types.path;
-       default = "/var/lib/sftpgo";
-       description = ''
-         The directory where SFTPGo stores its data files.
-       '';
-     };
- 
--    extraReadWriteDirs = mkOption {
--      type = types.listOf types.path;
-+    extraReadWriteDirs = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-       default = [ ];
-       description = ''
-         Extra directories where SFTPGo is allowed to write to.
-       '';
-     };
+-    enable = mkEnableOption "snipe-it, a free open source IT asset/license management system";
++    enable = lib.mkEnableOption "snipe-it, a free open source IT asset/license management system";
  
 -    user = mkOption {
--      type = types.str;
 +    user = lib.mkOption {
+       default = "snipeit";
+       description = "User snipe-it runs as.";
+-      type = types.str;
 +      type = lib.types.str;
-       default = defaultUser;
-       description = ''
-         User account name under which SFTPGo runs.
-       '';
      };
  
 -    group = mkOption {
--      type = types.str;
 +    group = lib.mkOption {
+       default = "snipeit";
+       description = "Group snipe-it runs as.";
+-      type = types.str;
 +      type = lib.types.str;
-       default = defaultUser;
+     };
+ 
+-    appKeyFile = mkOption {
++    appKeyFile = lib.mkOption {
        description = ''
-         Group name under which SFTPGo runs.
+         A file containing the Laravel APP_KEY - a 32 character long,
+         base64 encoded key used for encryption where needed. Can be
+         generated with `head -c 32 /dev/urandom | base64`.
+       '';
+       example = "/run/keys/snipe-it/appkey";
+-      type = types.path;
++      type = lib.types.path;
+     };
+ 
+     hostName = lib.mkOption {
+@@ -68,7 +65,7 @@ in {
        '';
      };
  
--    loadDataFile = mkOption {
-+    loadDataFile = lib.mkOption {
-       default = null;
--      type = with types; nullOr path;
-+      type = with lib.types; nullOr path;
+-    appURL = mkOption {
++    appURL = lib.mkOption {
        description = ''
-         Path to a json file containing users and folders to load (or update) on startup.
-         Check the [documentation](https://sftpgo.github.io/latest/config-file/)
-@@ -87,7 +84,7 @@ in
+         The root URL that you want to host Snipe-IT on. All URLs in Snipe-IT will be generated using this value.
+         If you change this in the future you may need to run a command to update stored URLs in the database.
+@@ -79,39 +76,39 @@ in {
+         http''${lib.optionalString tlsEnabled "s"}://''${cfg.hostName}
+       '';
+       example = "https://example.com";
+-      type = types.str;
++      type = lib.types.str;
+     };
+ 
+-    dataDir = mkOption {
++    dataDir = lib.mkOption {
+       description = "snipe-it data directory";
+       default = "/var/lib/snipe-it";
+-      type = types.path;
++      type = lib.types.path;
+     };
+ 
+     database = {
+-      host = mkOption {
+-        type = types.str;
++      host = lib.mkOption {
++        type = lib.types.str;
+         default = "localhost";
+         description = "Database host address.";
+       };
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 3306;
+         description = "Database host port.";
+       };
+-      name = mkOption {
+-        type = types.str;
++      name = lib.mkOption {
++        type = lib.types.str;
+         default = "snipeit";
+         description = "Database name.";
+       };
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = user;
+-        defaultText = literalExpression "user";
++        defaultText = lib.literalExpression "user";
+         description = "Database username.";
+       };
+-      passwordFile = mkOption {
+-        type = with types; nullOr path;
++      passwordFile = lib.mkOption {
++        type = with lib.types; nullOr path;
+         default = null;
+         example = "/run/keys/snipe-it/dbpassword";
+         description = ''
+@@ -119,42 +116,42 @@ in {
+           {option}`database.user`.
+         '';
+       };
+-      createLocally = mkOption {
+-        type = types.bool;
++      createLocally = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Create the database and database user locally.";
+       };
+     };
+ 
+     mail = {
+-      driver = mkOption {
+-        type = types.enum [ "smtp" "sendmail" ];
++      driver = lib.mkOption {
++        type = lib.types.enum [ "smtp" "sendmail" ];
+         default = "smtp";
+         description = "Mail driver to use.";
+       };
+-      host = mkOption {
+-        type = types.str;
++      host = lib.mkOption {
++        type = lib.types.str;
+         default = "localhost";
+         description = "Mail host address.";
+       };
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 1025;
+         description = "Mail host port.";
+       };
+-      encryption = mkOption {
+-        type = with types; nullOr (enum [ "tls" "ssl" ]);
++      encryption = lib.mkOption {
++        type = with lib.types; nullOr (enum [ "tls" "ssl" ]);
+         default = null;
+         description = "SMTP encryption mechanism to use.";
+       };
+-      user = mkOption {
+-        type = with types; nullOr str;
++      user = lib.mkOption {
++        type = with lib.types; nullOr str;
+         default = null;
+         example = "snipeit";
+         description = "Mail username.";
+       };
+-      passwordFile = mkOption {
+-        type = with types; nullOr path;
++      passwordFile = lib.mkOption {
++        type = with lib.types; nullOr path;
+         default = null;
+         example = "/run/keys/snipe-it/mailpassword";
+         description = ''
+@@ -162,46 +159,46 @@ in {
+           {option}`mail.user`.
+         '';
+       };
+-      backupNotificationAddress = mkOption {
+-        type = types.str;
++      backupNotificationAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "backup@example.com";
+         description = "Email Address to send Backup Notifications to.";
+       };
+       from = {
+-        name = mkOption {
+-          type = types.str;
++        name = lib.mkOption {
++          type = lib.types.str;
+           default = "Snipe-IT Asset Management";
+           description = "Mail \"from\" name.";
+         };
+-        address = mkOption {
+-          type = types.str;
++        address = lib.mkOption {
++          type = lib.types.str;
+           default = "mail@example.com";
+           description = "Mail \"from\" address.";
+         };
+       };
+       replyTo = {
+-        name = mkOption {
+-          type = types.str;
++        name = lib.mkOption {
++          type = lib.types.str;
+           default = "Snipe-IT Asset Management";
+           description = "Mail \"reply-to\" name.";
+         };
+-        address = mkOption {
+-          type = types.str;
++        address = lib.mkOption {
++          type = lib.types.str;
+           default = "mail@example.com";
+           description = "Mail \"reply-to\" address.";
+         };
+       };
+     };
+ 
+-    maxUploadSize = mkOption {
+-      type = types.str;
++    maxUploadSize = lib.mkOption {
++      type = lib.types.str;
+       default = "18M";
+       example = "1G";
+       description = "The maximum size for uploads (e.g. images).";
+     };
+ 
+-    poolConfig = mkOption {
+-      type = with types; attrsOf (oneOf [ str int bool ]);
++    poolConfig = lib.mkOption {
++      type = with lib.types; attrsOf (oneOf [ str int bool ]);
+       default = {
+         "pm" = "dynamic";
+         "pm.max_children" = 32;
+@@ -216,13 +213,13 @@ in {
        '';
      };
  
--    settings = mkOption {
-+    settings = lib.mkOption {
-       default = { };
-       description = ''
-         The primary sftpgo configuration. See the
-@@ -95,11 +92,11 @@ in
-         for possible values.
+-    nginx = mkOption {
+-      type = types.submodule (
+-        recursiveUpdate
++    nginx = lib.mkOption {
++      type = lib.types.submodule (
++        lib.recursiveUpdate
+           (import ../web-servers/nginx/vhost-options.nix { inherit config lib; }) {}
+       );
+       default = {};
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           serverAliases = [
+             "snipe-it.''${config.networking.domain}"
+@@ -237,8 +234,8 @@ in {
        '';
-       type =
--        with types;
-+        with lib.types;
-         submodule {
-           freeformType = settingsFormat.type;
-           options = {
--            httpd.bindings = mkOption {
-+            httpd.bindings = lib.mkOption {
-               default = [ ];
-               description = ''
-                 Configure listen addresses and ports for httpd.
-@@ -108,7 +105,7 @@ in
-                 types.submodule {
-                   freeformType = settingsFormat.type;
-                   options = {
--                    address = mkOption {
-+                    address = lib.mkOption {
-                       type = types.str;
-                       default = "127.0.0.1";
-                       description = ''
-@@ -117,7 +114,7 @@ in
-                       '';
-                     };
+     };
  
--                    port = mkOption {
-+                    port = lib.mkOption {
-                       type = types.port;
-                       default = 8080;
-                       description = ''
-@@ -127,7 +124,7 @@ in
-                       '';
-                     };
- 
--                    enable_web_admin = mkOption {
-+                    enable_web_admin = lib.mkOption {
-                       type = types.bool;
-                       default = true;
-                       description = ''
-@@ -135,7 +132,7 @@ in
-                       '';
-                     };
- 
--                    enable_web_client = mkOption {
-+                    enable_web_client = lib.mkOption {
-                       type = types.bool;
-                       default = true;
-                       description = ''
-@@ -147,7 +144,7 @@ in
-               );
-             };
- 
--            ftpd.bindings = mkOption {
-+            ftpd.bindings = lib.mkOption {
-               default = [ ];
-               description = ''
-                 Configure listen addresses and ports for ftpd.
-@@ -156,7 +153,7 @@ in
-                 types.submodule {
-                   freeformType = settingsFormat.type;
-                   options = {
--                    address = mkOption {
-+                    address = lib.mkOption {
-                       type = types.str;
-                       default = "127.0.0.1";
-                       description = ''
-@@ -165,7 +162,7 @@ in
-                       '';
-                     };
- 
--                    port = mkOption {
-+                    port = lib.mkOption {
-                       type = types.port;
-                       default = 0;
-                       description = ''
-@@ -179,7 +176,7 @@ in
-               );
-             };
- 
--            sftpd.bindings = mkOption {
-+            sftpd.bindings = lib.mkOption {
-               default = [ ];
-               description = ''
-                 Configure listen addresses and ports for sftpd.
-@@ -188,7 +185,7 @@ in
-                 types.submodule {
-                   freeformType = settingsFormat.type;
-                   options = {
--                    address = mkOption {
-+                    address = lib.mkOption {
-                       type = types.str;
-                       default = "127.0.0.1";
-                       description = ''
-@@ -197,7 +194,7 @@ in
-                       '';
-                     };
- 
--                    port = mkOption {
-+                    port = lib.mkOption {
-                       type = types.port;
-                       default = 0;
-                       description = ''
-@@ -211,7 +208,7 @@ in
-               );
-             };
- 
--            webdavd.bindings = mkOption {
-+            webdavd.bindings = lib.mkOption {
-               default = [ ];
-               description = ''
-                 Configure listen addresses and ports for webdavd.
-@@ -220,7 +217,7 @@ in
-                 types.submodule {
-                   freeformType = settingsFormat.type;
-                   options = {
--                    address = mkOption {
-+                    address = lib.mkOption {
-                       type = types.str;
-                       default = "127.0.0.1";
-                       description = ''
-@@ -229,7 +226,7 @@ in
-                       '';
-                     };
- 
--                    port = mkOption {
-+                    port = lib.mkOption {
-                       type = types.port;
-                       default = 0;
-                       description = ''
-@@ -243,7 +240,7 @@ in
-               );
-             };
- 
--            smtp = mkOption {
-+            smtp = lib.mkOption {
-               default = { };
-               description = ''
-                 SMTP configuration section.
-@@ -251,7 +248,7 @@ in
-               type = types.submodule {
-                 freeformType = settingsFormat.type;
+-    config = mkOption {
+-      type = with types;
++    config = lib.mkOption {
++      type = with lib.types;
+         attrsOf
+           (nullOr
+             (either
+@@ -251,7 +248,7 @@ in {
+               ])
+               (submodule {
                  options = {
--                  host = mkOption {
-+                  host = lib.mkOption {
-                     type = types.str;
-                     default = "";
+-                  _secret = mkOption {
++                  _secret = lib.mkOption {
+                     type = nullOr (oneOf [ str path ]);
                      description = ''
-@@ -259,13 +256,13 @@ in
-                     '';
-                   };
- 
--                  port = mkOption {
-+                  port = lib.mkOption {
-                     type = types.port;
-                     default = 465;
-                     description = "Port of the SMTP Server.";
-                   };
- 
--                  encryption = mkOption {
-+                  encryption = lib.mkOption {
-                     type = types.enum [
-                       0
-                       1
-@@ -280,7 +277,7 @@ in
-                     '';
-                   };
- 
--                  auth_type = mkOption {
-+                  auth_type = lib.mkOption {
-                     type = types.enum [
-                       0
-                       1
-@@ -294,13 +291,13 @@ in
-                     '';
-                   };
- 
--                  user = mkOption {
-+                  user = lib.mkOption {
-                     type = types.str;
-                     default = "sftpgo";
-                     description = "SMTP username.";
-                   };
- 
--                  from = mkOption {
-+                  from = lib.mkOption {
-                     type = types.str;
-                     default = "SFTPGo <sftpgo@example.com>";
-                     description = ''
-@@ -315,9 +312,9 @@ in
+                       The path to a file containing the value the
+@@ -262,7 +259,7 @@ in {
+                 };
+               })));
+       default = {};
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           ALLOWED_IFRAME_HOSTS = "https://example.com";
+           WKHTMLTOPDF = "''${pkgs.wkhtmltopdf}/bin/wkhtmltopdf";
+@@ -293,7 +290,7 @@ in {
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     services.sftpgo.settings = (
--      mapAttrs (name: mkDefault) {
-+      lib.mapAttrs (name: lib.mkDefault) {
-         ftpd.bindings = [ { port = 0; } ];
-         httpd.bindings = [ { port = 0; } ];
-         sftpd.bindings = [ { port = 0; } ];
-@@ -329,7 +326,7 @@ in
-       }
-     );
  
--    users = optionalAttrs (cfg.user == defaultUser) {
-+    users = lib.optionalAttrs (cfg.user == defaultUser) {
-       users = {
-         ${defaultUser} = {
-           description = "SFTPGo system user";
-@@ -352,12 +349,12 @@ in
+     assertions = [
+       { assertion = db.createLocally -> db.user == user;
+@@ -334,9 +331,9 @@ in {
+       SECURE_COOKIES = tlsEnabled;
+     };
+ 
+-    services.mysql = mkIf db.createLocally {
++    services.mysql = lib.mkIf db.createLocally {
+       enable = true;
+-      package = mkDefault pkgs.mariadb;
++      package = lib.mkDefault pkgs.mariadb;
+       ensureDatabases = [ db.name ];
+       ensureUsers = [
+         { name = db.user;
+@@ -359,10 +356,10 @@ in {
+     };
+ 
+     services.nginx = {
+-      enable = mkDefault true;
+-      virtualHosts."${cfg.hostName}" = mkMerge [ cfg.nginx {
+-        root = mkForce "${snipe-it}/share/php/snipe-it/public";
+-        extraConfig = optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "fastcgi_param HTTPS on;";
++      enable = lib.mkDefault true;
++      virtualHosts."${cfg.hostName}" = lib.mkMerge [ cfg.nginx {
++        root = lib.mkForce "${snipe-it}/share/php/snipe-it/public";
++        extraConfig = lib.optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "fastcgi_param HTTPS on;";
+         locations = {
+           "/" = {
+             index = "index.php";
+@@ -375,7 +372,7 @@ in {
+               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+               fastcgi_param REDIRECT_STATUS 200;
+               fastcgi_pass unix:${config.services.phpfpm.pools."snipe-it".socket};
+-              ${optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "fastcgi_param HTTPS on;"}
++              ${lib.optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "fastcgi_param HTTPS on;"}
+             '';
+           };
+           "~ \.(js|css|gif|png|ico|jpg|jpeg)$" = {
+@@ -388,7 +385,7 @@ in {
+     systemd.services.snipe-it-setup = {
+       description = "Preparation tasks for snipe-it";
+       before = [ "phpfpm-snipe-it.service" ];
+-      after = optional db.createLocally "mysql.service";
++      after = lib.optional db.createLocally "mysql.service";
        wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         Type = "oneshot";
+@@ -401,7 +398,7 @@ in {
+       path = [ pkgs.replace-secret artisan ];
+       script =
+         let
+-          isSecret  = v: isAttrs v && v ? _secret && (isString v._secret || builtins.isPath v._secret);
++          isSecret  = v: lib.isAttrs v && v ? _secret && (lib.isString v._secret || builtins.isPath v._secret);
+           snipeITEnvVars = lib.generators.toKeyValue {
+             mkKeyValue = lib.flip lib.generators.mkKeyValueDefault "=" {
+               mkValueString = v: with builtins;
+@@ -419,9 +416,9 @@ in {
+           };
+           secretPaths = lib.mapAttrsToList (_: v: v._secret) (lib.filterAttrs (_: isSecret) cfg.config);
+           mkSecretReplacement = file: ''
+-            replace-secret ${escapeShellArgs [
++            replace-secret ${lib.escapeShellArgs [
+               (
+-                if (isString file) then
++                if (lib.isString file) then
+                   builtins.hashString "sha256" file
+                 else
+                   builtins.hashString "sha256" (builtins.readFile file)
+@@ -431,7 +428,7 @@ in {
+             ]}
+           '';
+           secretReplacements = lib.concatMapStrings mkSecretReplacement secretPaths;
+-          filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ {} null ])) cfg.config;
++          filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! lib.elem v [ {} null ])) cfg.config;
+           snipeITEnv = pkgs.writeText "snipeIT.env" (snipeITEnvVars filteredConfig);
+         in ''
+           # error handling
+@@ -497,19 +494,19 @@ in {
+     ];
  
-       environment = {
--        SFTPGO_CONFIG_FILE = mkDefault configFile;
--        SFTPGO_LOG_FILE_PATH = mkDefault ""; # log to journal
--        SFTPGO_LOADDATA_FROM = mkIf (cfg.loadDataFile != null) cfg.loadDataFile;
-+        SFTPGO_CONFIG_FILE = lib.mkDefault configFile;
-+        SFTPGO_LOG_FILE_PATH = lib.mkDefault ""; # log to journal
-+        SFTPGO_LOADDATA_FROM = lib.mkIf (cfg.loadDataFile != null) cfg.loadDataFile;
+     users = {
+-      users = mkIf (user == "snipeit") {
++      users = lib.mkIf (user == "snipeit") {
+         snipeit = {
+           inherit group;
+           isSystemUser = true;
+         };
+         "${config.services.nginx.user}".extraGroups = [ group ];
        };
+-      groups = mkIf (group == "snipeit") {
++      groups = lib.mkIf (group == "snipeit") {
+         snipeit = {};
+       };
+     };
  
--      serviceConfig = mkMerge [
-+      serviceConfig = lib.mkMerge [
-         ({
-           Type = "simple";
-           User = cfg.user;
-@@ -370,7 +367,7 @@ in
-           ExecReload = "${pkgs.util-linux}/bin/kill -s HUP $MAINPID";
+   };
  
-           # Service hardening
--          CapabilityBoundingSet = [ (optionalString hasPrivilegedPorts "CAP_NET_BIND_SERVICE") ];
-+          CapabilityBoundingSet = [ (lib.optionalString hasPrivilegedPorts "CAP_NET_BIND_SERVICE") ];
-           DevicePolicy = "closed";
-           LockPersonality = true;
-           NoNewPrivileges = true;
-@@ -398,10 +395,10 @@ in
-           ];
-           UMask = "0077";
-         })
--        (mkIf hasPrivilegedPorts {
-+        (lib.mkIf hasPrivilegedPorts {
-           AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-         })
--        (mkIf (cfg.dataDir == options.services.sftpgo.dataDir.default) {
-+        (lib.mkIf (cfg.dataDir == options.services.sftpgo.dataDir.default) {
-           StateDirectory = baseNameOf cfg.dataDir;
-         })
-       ];
+-  meta.maintainers = with maintainers; [ yayayayaka ];
++  meta.maintainers = with lib.maintainers; [ yayayayaka ];
+ }

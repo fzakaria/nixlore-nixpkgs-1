@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] invidious: 2.20240427 -> 2.20240825.2
-Date: Tue, 27 Aug 2024 13:56:43 +0000
-Message-ID: <337338.merged.1724767003@nixpkgs.nixlore.dev>
-In-Reply-To: <337338@nixpkgs.nixlore.dev>
-References: <337338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
+Date: Tue, 27 Aug 2024 14:05:03 +0000
+Message-ID: <337261.rc1732922207@nixpkgs.nixlore.dev>
+In-Reply-To: <337261.rc1732018131@nixpkgs.nixlore.dev>
+References: <337261@nixpkgs.nixlore.dev> <337261.rc1732018131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337338
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#discussion_r1732922207
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310d15111f7d7fd2ca1a6cdd582af1caeb21f831.
+> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+> @@ -1,34 +1,74 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "AsahiLinux";
+> +      repo = "${name}";
+> +      rev = "7a3928fe1342fb07d96f61c2b094e3287588958b";
+> +      sha256 = "sha256-XI1y4pVNpXS+jqFs0KyVMrxcULOJ5rADsgvwfLF6e0Y=";
+> +    };
+> +
+> +    installPhase = ''
+
+You can just use the script directly from the GitHub fetcher.

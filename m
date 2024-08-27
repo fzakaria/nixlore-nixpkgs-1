@@ -1,19 +1,24 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etebase-server: 0.13.1 -> 0.14.2
-Date: Tue, 27 Aug 2024 18:21:39 +0000
-Message-ID: <336721.c2313229680@nixpkgs.nixlore.dev>
-In-Reply-To: <336721@nixpkgs.nixlore.dev>
-References: <336721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: use electron_31
+Date: Tue, 27 Aug 2024 20:26:29 +0000
+Message-ID: <336655.c2313447271@nixpkgs.nixlore.dev>
+In-Reply-To: <336655@nixpkgs.nixlore.dev>
+References: <336655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336721#issuecomment-2313229680
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336655#issuecomment-2313447271
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @SuperSandro2000 probably has this rule from the [Commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) in mind:
-> - If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case. Use git rebase -i. See [Squashing Commits](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History#_squashing) for additional information.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Admittedly it is not 100 % clear that it applies here.
-I think one of the general ideas is that all commits should build. In our case updating the package without changing the dependency creates a broken build. This could lead to unexpected behavior, e.g. when bisecting to find a different issue later.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-336655-to-release-24.05 origin/release-24.05
+cd .worktree/backport-336655-to-release-24.05
+git switch --create backport-336655-to-release-24.05
+git cherry-pick -x 3d159512d943d3868b393c2050776c01b828daa6
+```

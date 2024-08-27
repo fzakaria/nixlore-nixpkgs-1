@@ -1,35 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Celibistrial" <Celibistrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.luarocks_bootstrap: Fix build
-Date: Tue, 27 Aug 2024 17:46:05 +0000
-Message-ID: <337752.patch.0c8ccd6b96b5@nixpkgs.nixlore.dev>
-In-Reply-To: <337752@nixpkgs.nixlore.dev>
-References: <337752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbfc-linux: 0.1.15 -> 0.2.7
+Date: Tue, 27 Aug 2024 17:49:47 +0000
+Message-ID: <337656.r2264099823@nixpkgs.nixlore.dev>
+In-Reply-To: <337656@nixpkgs.nixlore.dev>
+References: <337656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337752/commits/0c8ccd6b96b5c755f63a50822e5fd44f35b9ff4d
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337656#pullrequestreview-2264099823
+X-GitHub-Login: Celibistrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what conditions are necessary to have the files in
-`/etc/luarocks` populated so using `replace-quiet`.
+Approved.
 
-At least on cross there is a file which contains configuration.
----
- pkgs/development/tools/misc/luarocks/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-index 996bfeacb2d1..b15924b34f3c 100644
---- a/pkgs/development/tools/misc/luarocks/default.nix
-+++ b/pkgs/development/tools/misc/luarocks/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     sed -e "1s@.*@#! ${lua}/bin/lua$LUA_SUFFIX@" -i "$out"/bin/*
-     substituteInPlace $out/etc/luarocks/* \
--     --replace-fail '${lua.luaOnBuild}' '${lua}'
-+     --replace-quiet '${lua.luaOnBuild}' '${lua}'
-    ''
-     + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd luarocks \
+Reviewed-by: Celibistrial <Celibistrial@users.noreply.github.com>

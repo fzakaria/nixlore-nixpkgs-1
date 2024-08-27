@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-alloy: 1.3.0 -> 1.3.1
-Date: Tue, 27 Aug 2024 19:22:56 +0000
-Message-ID: <337772.patch.8dc183b39c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <337772@nixpkgs.nixlore.dev>
-References: <337772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] yarn2nix: remove GPLv3 licence
+Date: Tue, 27 Aug 2024 19:23:27 +0000
+Message-ID: <337773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337772/commits/8dc183b39c8ee65a5d1a4b01560ee2ce4783e78c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337773
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-alloy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #337128.
 
-diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index 0f44842fd596..e9eb1133f1f1 100644
---- a/pkgs/by-name/gr/grafana-alloy/package.nix
-+++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "grafana-alloy";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "alloy";
--    hash = "sha256-2OpBRSX/t6hwf1fHogrNTuDAmKArVXxwKHXuHyTXnYA=";
-+    hash = "sha256-6YjQUIHZmuguzqTeaLgkrM/WdBPZu/KUXUDOmEB7rNQ=";
-   };
- 
-   proxyVendor = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337773
+base-commit: bcb8ab612138e4ee099fe449843c7c33b8d597bd

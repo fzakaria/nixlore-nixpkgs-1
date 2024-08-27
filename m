@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/smokeping: do homedir management with systemd.tmpfiles
-Date: Tue, 27 Aug 2024 12:37:35 +0000
-Message-ID: <332050.merged.1724762255@nixpkgs.nixlore.dev>
-In-Reply-To: <332050@nixpkgs.nixlore.dev>
-References: <332050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] pyhton3Packages.databricks-sql-connector: Fix broken
+Date: Tue, 27 Aug 2024 14:18:57 +0000
+Message-ID: <331732.c2312707338@nixpkgs.nixlore.dev>
+In-Reply-To: <331732@nixpkgs.nixlore.dev>
+References: <331732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332050
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331732#issuecomment-2312707338
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98ce61be576896913274454adf9506d15d1e63f7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4471

@@ -1,52 +1,47 @@
-From: "florensie" <florensie@users.noreply.github.com>
+From: "Florens Pauwels" <github@florens.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jetbrains.plugins: add Minecraft Development, GdScript and Vineflower
-Date: Tue, 27 Aug 2024 21:21:26 +0000
-Message-ID: <337803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jetbrains.plugins: add minecraft-development
+Date: Tue, 27 Aug 2024 21:21:27 +0000
+Message-ID: <337803.patch.fd981a0d48fa@nixpkgs.nixlore.dev>
+In-Reply-To: <337803@nixpkgs.nixlore.dev>
+References: <337803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337803/commits/fd981a0d48fab8f641eb27cdbcffb8f27649f509
 X-GitHub-Login: florensie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-These are some missing plugins I personally use.
-
-- [Minecraft Development](https://plugins.jetbrains.com/plugin/8327-minecraft-development): for Minecraft mod development
-- [GdScript](https://plugins.jetbrains.com/plugin/20123-gdscript): Support for file formats of the Godot game engine
-	- NOTE: another plugin with a very similar name exists (different casing, "GDScript"), could be a problem if both were to be added?
-- [Vineflower](https://plugins.jetbrains.com/plugin/18032-vineflower): Java decompiler
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/jetbrains/plugins/plugins.json            | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337803
-base-commit: 66750587adbc4712c871dff5230664d665cd9525
+diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+index 72468361bca2..1e383aa2edce 100644
+--- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
++++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+@@ -309,6 +309,16 @@
+       },
+       "name": "-deprecated-rust-beta"
+     },
++    "8327": {
++      "compatible": [
++        "idea-community",
++        "idea-ultimate"
++      ],
++      "builds": {
++        "242.21829.142": "https://plugins.jetbrains.com/files/8327/585232/MinecraftDev-2024.2-1.8.1.zip"
++      },
++      "name": "minecraft-development"
++    },
+     "8554": {
+       "compatible": [
+         "goland",
+@@ -728,6 +738,7 @@
+     "https://plugins.jetbrains.com/files/7322/595111/python-ce-242.21829.142.zip": "sha256-DwQNhbNO1zk75lcf35spNnzo0u103UAhXignhO+grek=",
+     "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip": "sha256-oKczkLHAk2bJRNRgToVe0ySEJGF8+P4oWqQ33olwzWw=",
+     "https://plugins.jetbrains.com/files/7391/591338/asciidoctor-intellij-plugin-0.43.1.zip": "sha256-AGP8YY6NG/hy7xIDoiJy3GZHRB9stVNYYoHtqOmYCx0=",
++    "https://plugins.jetbrains.com/files/8327/585232/MinecraftDev-2024.2-1.8.1.zip": "sha256-DoL+BctbcXT55bjcvmtx5wqfPK+VoAunyfvupoV459c=",
+     "https://plugins.jetbrains.com/files/8554/579645/featuresTrainer-242.20224.175.zip": "sha256-5gYFQjYWFro/nDxCn8q51GkLLv3JkJDS7jr70xhM0Q0=",
+     "https://plugins.jetbrains.com/files/8554/588322/featuresTrainer-242.21829.14.zip": "sha256-pL+j0K6U0DZibnmcIE6kY9Kj/+5g8akuHeuppuZiEII=",
+     "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip": "sha256-j5/LgTrFJ4OEIlocX4jcjgYzHlBId1nh1NfE2qLc1HQ=",

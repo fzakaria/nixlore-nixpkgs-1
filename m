@@ -1,49 +1,46 @@
-From: "dxwil" <dxwil@users.noreply.github.com>
+From: "Dovydas Kersys" <dovydas@kersys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] box64: add option for apple silicon
-Date: Tue, 27 Aug 2024 09:34:11 +0000
-Message-ID: <337672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] box64: add option for apple silicon
+Date: Tue, 27 Aug 2024 09:34:12 +0000
+Message-ID: <337672.patch.96b4c6a37adf@nixpkgs.nixlore.dev>
+In-Reply-To: <337672@nixpkgs.nixlore.dev>
+References: <337672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337672/commits/96b4c6a37adf6d079ccb6c7942ba96172001d220
 X-GitHub-Login: dxwil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add an option to enable Apple silicon build flag. Perhaps there is a way to auto detect the M1 cpu and set the flag automatically, I couldn't figure out a way, but that would obviously be preferred if anyone knows how to.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/box64/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337672
-base-commit: 59429f63d1f1bb59c3f00c5ad57617290b145471
+diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
+index 5a6e87b0644a..75a74adc0dac 100644
+--- a/pkgs/applications/emulators/box64/default.nix
++++ b/pkgs/applications/emulators/box64/default.nix
+@@ -8,6 +8,7 @@
+   withDynarec ? (
+     stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64 || stdenv.hostPlatform.isLoongArch64
+   ),
++  appleSilicon ? false,
+   runCommand,
+   hello-x86_64,
+ }:
+@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+       (lib.cmakeBool "RV64" stdenv.hostPlatform.isRiscV64)
+       (lib.cmakeBool "PPC64LE" (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian))
+       (lib.cmakeBool "LARCH64" stdenv.hostPlatform.isLoongArch64)
++      (lib.cmakeBool "M1" (appleSilicon && stdenv.hostPlatform.isAarch64))
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+       # x86_64 has no arch-specific mega-option, manually enable the options that apply to it
+@@ -100,6 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       gador
+       OPNA2608
++      dxwil
+     ];
+     mainProgram = "box64";
+     platforms = [

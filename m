@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mesonEmulatorHook:_don=E2=80=99t_use_`lib.escap?= =?utf-8?q?eShellArg`?=
-Date: Mon, 26 Aug 2024 23:01:37 +0000
-Message-ID: <336890.c2311254898@nixpkgs.nixlore.dev>
-In-Reply-To: <336890@nixpkgs.nixlore.dev>
-References: <336890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wal-listener: init at 2.6.1
+Date: Tue, 27 Aug 2024 00:39:09 +0000
+Message-ID: <336815.merged.1724719149@nixpkgs.nixlore.dev>
+In-Reply-To: <336815@nixpkgs.nixlore.dev>
+References: <336815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336890#issuecomment-2311254898
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336815
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat FWIW the setting was changed and `git log --first-parent --oneline` should be a lot more usable going forward :)
+Merged into master as a3284a0cba6eceee3a27ba78c6fe65acf825a5b0.

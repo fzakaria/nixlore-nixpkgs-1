@@ -1,87 +1,61 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/56] nixos/services.openntpd: remove `with lib;`
-Date: Tue, 27 Aug 2024 19:58:33 +0000
-Message-ID: <337780.patch.1a8a4ff06151@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/56] nixos/services.scion.scion-control: remove `with lib;`
+Date: Tue, 27 Aug 2024 19:58:34 +0000
+Message-ID: <337780.patch.fc2714cea924@nixpkgs.nixlore.dev>
 In-Reply-To: <337780@nixpkgs.nixlore.dev>
 References: <337780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/1a8a4ff06151abe0a4477bc6ce9a704fdbb92216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/fc2714cea9240ccd62ebcc417168dcb3ae30eac1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/ntp/openntpd.nix      | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../services/networking/scion/scion-control.nix     | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ntp/openntpd.nix b/nixos/modules/services/networking/ntp/openntpd.nix
-index c4ad630826b5..8f5cfb2dc115 100644
---- a/nixos/modules/services/networking/ntp/openntpd.nix
-+++ b/nixos/modules/services/networking/ntp/openntpd.nix
-@@ -5,16 +5,13 @@
-   options,
+diff --git a/nixos/modules/services/networking/scion/scion-control.nix b/nixos/modules/services/networking/scion/scion-control.nix
+index f0550f32cb1f..2b6395670843 100644
+--- a/nixos/modules/services/networking/scion/scion-control.nix
++++ b/nixos/modules/services/networking/scion/scion-control.nix
+@@ -4,9 +4,6 @@
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.openntpd;
- 
-   package = pkgs.openntpd_nixos;
- 
-   configFile = ''
--    ${concatStringsSep "\n" (map (s: "server ${s}") cfg.servers)}
-+    ${lib.concatStringsSep "\n" (map (s: "server ${s}") cfg.servers)}
-     ${cfg.extraConfig}
-   '';
- 
-@@ -25,17 +22,17 @@ in
-   ###### interface
- 
-   options.services.openntpd = {
--    enable = mkEnableOption "OpenNTP time synchronization server";
-+    enable = lib.mkEnableOption "OpenNTP time synchronization server";
- 
--    servers = mkOption {
-+    servers = lib.mkOption {
-       default = config.services.ntp.servers;
--      defaultText = literalExpression "config.services.ntp.servers";
--      type = types.listOf types.str;
-+      defaultText = lib.literalExpression "config.services.ntp.servers";
-+      type = lib.types.listOf lib.types.str;
-       inherit (options.services.ntp.servers) description;
+   globalCfg = config.services.scion;
+   cfg = config.services.scion.scion-control;
+@@ -31,15 +28,15 @@ let
+       level = "info";
      };
- 
--    extraConfig = mkOption {
--      type = with types; lines;
-+    extraConfig = lib.mkOption {
-+      type = with lib.types; lines;
-       default = "";
-       example = ''
-         listen on 127.0.0.1
-@@ -46,8 +43,8 @@ in
+   };
+-  configFile = toml.generate "scion-control.toml" (recursiveUpdate defaultConfig cfg.settings);
++  configFile = toml.generate "scion-control.toml" (lib.recursiveUpdate defaultConfig cfg.settings);
+ in
+ {
+   options.services.scion.scion-control = {
+-    enable = mkEnableOption "the scion-control service";
+-    settings = mkOption {
++    enable = lib.mkEnableOption "the scion-control service";
++    settings = lib.mkOption {
+       default = { };
+       type = toml.type;
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           path_db = {
+             connection = "/run/scion-control/control.path.db";
+@@ -56,7 +53,7 @@ in
        '';
      };
- 
--    extraOptions = mkOption {
--      type = with types; separatedString " ";
-+    extraOptions = lib.mkOption {
-+      type = with lib.types; separatedString " ";
-       default = "";
-       example = "-s";
-       description = ''
-@@ -58,9 +55,9 @@ in
- 
-   ###### implementation
- 
+   };
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     meta.maintainers = with lib.maintainers; [ thoughtpolice ];
--    services.timesyncd.enable = mkForce false;
-+    services.timesyncd.enable = lib.mkForce false;
- 
-     # Add ntpctl to the environment for status checking
-     environment.systemPackages = [ package ];
+     systemd.services.scion-control = {
+       description = "SCION Control Service";
+       after = [

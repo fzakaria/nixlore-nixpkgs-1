@@ -1,15 +1,19 @@
-From: "dxwil" <dxwil@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
-Date: Tue, 27 Aug 2024 07:42:19 +0000
-Message-ID: <337261.c2311794312@nixpkgs.nixlore.dev>
-In-Reply-To: <337261@nixpkgs.nixlore.dev>
-References: <337261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: use systemdLibs
+Date: Tue, 27 Aug 2024 07:46:12 +0000
+Message-ID: <337441.c2311801482@nixpkgs.nixlore.dev>
+In-Reply-To: <337441@nixpkgs.nixlore.dev>
+References: <337441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2311794312
-X-GitHub-Login: dxwil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337441#issuecomment-2311801482
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I messed up something with the commits... now the add maintainers one is called the same as the other ones
+>Does this mean, that when I run postgresql via nix on a non-NixOS system I get fewer dependencies pulled in?
+
+If by non-NixOS you mean Linux, then yes, because PostgreSQL won’t pull the entire `systemd` package for a single `sd_notify` function 😅
+
+Darwin platforms don’t use systemd so it’s not an issue there.

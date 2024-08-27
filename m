@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lucastso10" <lucastso10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jsonargparse: 4.32.0 -> 4.32.1
-Date: Tue, 27 Aug 2024 19:06:28 +0000
-Message-ID: <337760.c2313310988@nixpkgs.nixlore.dev>
-In-Reply-To: <337760@nixpkgs.nixlore.dev>
-References: <337760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] granian: init at 1.5.2
+Date: Tue, 27 Aug 2024 19:06:54 +0000
+Message-ID: <337746.rc1733388599@nixpkgs.nixlore.dev>
+In-Reply-To: <337746.rc1733376973@nixpkgs.nixlore.dev>
+References: <337746@nixpkgs.nixlore.dev> <337746.rc1733376973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337760#issuecomment-2313310988
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337746#discussion_r1733388599
+X-GitHub-Login: lucastso10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gr/granian/package.nix b/pkgs/by-name/gr/granian/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  dependencies = [
+> +    python3Packages.uvloop
+> +    python3Packages.click
+> +  ];
+> +
+> +  meta = {
+> +    description = "Rust HTTP server for Python ASGI/WSGI/RSGI applications.";
 
-  4 packages built:
-
-- python311Packages.jsonargparse
-- python311Packages.jsonargparse.dist
-- python312Packages.jsonargparse
-- python312Packages.jsonargparse.dist
+fixed

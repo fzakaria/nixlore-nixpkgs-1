@@ -1,146 +1,26 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nbqa: move to pkgs/by-name
-Date: Tue, 27 Aug 2024 15:35:48 +0000
-Message-ID: <337735.patch.576e710170ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nbqa: format with nixfmt
+Date: Tue, 27 Aug 2024 15:35:49 +0000
+Message-ID: <337735.patch.7b92e73b2faf@nixpkgs.nixlore.dev>
 In-Reply-To: <337735@nixpkgs.nixlore.dev>
 References: <337735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337735/commits/576e710170ee4adf57c4f1d1bc58efd9d4e2d3e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337735/commits/7b92e73b2fafec3c81c983207f152e68aa1e7872
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nb/nbqa/package.nix | 109 +++++++++++++++++++++++++++++++
- pkgs/tools/misc/nbqa/default.nix | 109 -------------------------------
- pkgs/top-level/all-packages.nix  |   2 -
- 3 files changed, 109 insertions(+), 111 deletions(-)
- create mode 100644 pkgs/by-name/nb/nbqa/package.nix
- delete mode 100644 pkgs/tools/misc/nbqa/default.nix
+ pkgs/by-name/nb/nbqa/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/nb/nbqa/package.nix b/pkgs/by-name/nb/nbqa/package.nix
-new file mode 100644
-index 000000000000..0165a2184196
---- /dev/null
+index 0165a2184196..f4b1a8fdf527 100644
+--- a/pkgs/by-name/nb/nbqa/package.nix
 +++ b/pkgs/by-name/nb/nbqa/package.nix
-@@ -0,0 +1,109 @@
-+{ black
-+, blacken-docs
-+, fetchFromGitHub
-+, lib
-+, python3
-+, ruff
-+, testers
-+, nbqa
-+}:
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "nbqa";
-+  version = "1.9.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "nbQA-dev";
-+    repo = "nbQA";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-9s+q2unh+jezU0Er7ZH0tvgntmPFts9OmsgAMeQXRrY=";
-+  };
-+
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    black = [ black ];
-+    blacken-docs = [ blacken-docs ];
-+    flake8 = [ python3.pkgs.flake8 ];
-+    isort = [ python3.pkgs.isort ];
-+    jupytext = [ python3.pkgs.jupytext ];
-+    mypy = [ python3.pkgs.mypy ];
-+    pylint = [ python3.pkgs.pylint ];
-+    pyupgrade = [ python3.pkgs.pyupgrade ];
-+    ruff = [ ruff ];
-+  };
-+
-+  dependencies = with python3.pkgs;
-+    [
-+      autopep8
-+      ipython
-+      tokenize-rt
-+      tomli
-+    ]
-+    ++ builtins.attrValues passthru.optional-dependencies;
-+
-+  postPatch = ''
-+    # Force using the Ruff executable rather than the Python package
-+    substituteInPlace nbqa/__main__.py --replace 'if shell:' 'if shell or main_command == "ruff":'
-+  '';
-+
-+  preCheck = ''
-+    # Allow the tests to run `nbqa` itself from the path
-+    export PATH="$out/bin":"$PATH"
-+  '';
-+
-+  nativeCheckInputs =
-+    [
-+      black
-+      ruff
-+    ]
-+    ++ (with python3.pkgs; [
-+      autoflake
-+      distutils
-+      flake8
-+      isort
-+      jupytext
-+      mdformat
-+      pre-commit-hooks
-+      pydocstyle
-+      pylint
-+      pytestCheckHook
-+      pyupgrade
-+      yapf
-+    ]);
-+
-+  disabledTests = [
-+    # Test data not found
-+    "test_black_multiple_files"
-+    "test_black_return_code"
-+    "test_grep"
-+    "test_jupytext_on_folder"
-+    "test_mypy_works"
-+    "test_running_in_different_dir_works"
-+    "test_unable_to_reconstruct_message_pythonpath"
-+    "test_with_subcommand"
-+    "test_pylint_works"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Test data not found
-+    "tests/test_include_exclude.py"
-+  ];
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = nbqa;
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/nbQA-dev/nbQA";
-+    changelog = "https://nbqa.readthedocs.io/en/latest/history.html";
-+    description = "Run ruff, isort, pyupgrade, mypy, pylint, flake8, black, blacken-docs, and more on Jupyter Notebooks";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ l0b0 ];
-+    mainProgram = "nbqa";
-+  };
-+}
-diff --git a/pkgs/tools/misc/nbqa/default.nix b/pkgs/tools/misc/nbqa/default.nix
-deleted file mode 100644
-index 0165a2184196..000000000000
---- a/pkgs/tools/misc/nbqa/default.nix
-+++ /dev/null
-@@ -1,109 +0,0 @@
+@@ -1,11 +1,16 @@
 -{ black
 -, blacken-docs
 -, fetchFromGitHub
@@ -149,117 +29,29 @@ index 0165a2184196..000000000000
 -, ruff
 -, testers
 -, nbqa
--}:
--python3.pkgs.buildPythonApplication rec {
--  pname = "nbqa";
--  version = "1.9.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "nbQA-dev";
--    repo = "nbQA";
--    rev = "refs/tags/${version}";
--    hash = "sha256-9s+q2unh+jezU0Er7ZH0tvgntmPFts9OmsgAMeQXRrY=";
--  };
--
--  build-system = with python3.pkgs; [
--    setuptools
--  ];
--
--  passthru.optional-dependencies = {
--    black = [ black ];
--    blacken-docs = [ blacken-docs ];
--    flake8 = [ python3.pkgs.flake8 ];
--    isort = [ python3.pkgs.isort ];
--    jupytext = [ python3.pkgs.jupytext ];
--    mypy = [ python3.pkgs.mypy ];
--    pylint = [ python3.pkgs.pylint ];
--    pyupgrade = [ python3.pkgs.pyupgrade ];
--    ruff = [ ruff ];
--  };
--
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++
++  # optional-dependencies
++  black,
++  blacken-docs,
++  ruff,
++
++  # passthru
++  testers,
++  nbqa,
+ }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nbqa";
+@@ -35,7 +40,8 @@ python3.pkgs.buildPythonApplication rec {
+     ruff = [ ruff ];
+   };
+ 
 -  dependencies = with python3.pkgs;
--    [
--      autopep8
--      ipython
--      tokenize-rt
--      tomli
--    ]
--    ++ builtins.attrValues passthru.optional-dependencies;
--
--  postPatch = ''
--    # Force using the Ruff executable rather than the Python package
--    substituteInPlace nbqa/__main__.py --replace 'if shell:' 'if shell or main_command == "ruff":'
--  '';
--
--  preCheck = ''
--    # Allow the tests to run `nbqa` itself from the path
--    export PATH="$out/bin":"$PATH"
--  '';
--
--  nativeCheckInputs =
--    [
--      black
--      ruff
--    ]
--    ++ (with python3.pkgs; [
--      autoflake
--      distutils
--      flake8
--      isort
--      jupytext
--      mdformat
--      pre-commit-hooks
--      pydocstyle
--      pylint
--      pytestCheckHook
--      pyupgrade
--      yapf
--    ]);
--
--  disabledTests = [
--    # Test data not found
--    "test_black_multiple_files"
--    "test_black_return_code"
--    "test_grep"
--    "test_jupytext_on_folder"
--    "test_mypy_works"
--    "test_running_in_different_dir_works"
--    "test_unable_to_reconstruct_message_pythonpath"
--    "test_with_subcommand"
--    "test_pylint_works"
--  ];
--
--  disabledTestPaths = [
--    # Test data not found
--    "tests/test_include_exclude.py"
--  ];
--
--  passthru = {
--    tests.version = testers.testVersion {
--      package = nbqa;
--    };
--  };
--
--  meta = {
--    homepage = "https://github.com/nbQA-dev/nbQA";
--    changelog = "https://nbqa.readthedocs.io/en/latest/history.html";
--    description = "Run ruff, isort, pyupgrade, mypy, pylint, flake8, black, blacken-docs, and more on Jupyter Notebooks";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ l0b0 ];
--    mainProgram = "nbqa";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30550514880d..fefb385440fb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10656,8 +10656,6 @@ with pkgs;
- 
-   nb = callPackage ../tools/misc/nb { };
- 
--  nbqa = callPackage ../tools/misc/nbqa { };
--
-   kb = callPackage ../tools/misc/kb { };
- 
-   notable = callPackage ../applications/misc/notable { };
++  dependencies =
++    with python3.pkgs;
+     [
+       autopep8
+       ipython

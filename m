@@ -1,106 +1,151 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] nixos/services.pomerium: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:52 +0000
-Message-ID: <337799.patch.8b3ab48a278e@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] nixos/services.rustus: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:53 +0000
+Message-ID: <337799.patch.7034e1bd9b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/8b3ab48a278ed601c3ead20f571085932b8116e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/7034e1bd9b8f87b0ac577f202c23bb02f8234ef6
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-servers/pomerium.nix | 31 +++++++++----------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ nixos/modules/services/web-servers/rustus.nix | 53 +++++++++----------
+ 1 file changed, 26 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
-index 441475f91ce6..98989ee1324e 100644
---- a/nixos/modules/services/web-servers/pomerium.nix
-+++ b/nixos/modules/services/web-servers/pomerium.nix
-@@ -1,22 +1,19 @@
- { config, lib, pkgs, ... }:
--
+diff --git a/nixos/modules/services/web-servers/rustus.nix b/nixos/modules/services/web-servers/rustus.nix
+index 9ca87bb16bf3..4b9c306ba931 100644
+--- a/nixos/modules/services/web-servers/rustus.nix
++++ b/nixos/modules/services/web-servers/rustus.nix
+@@ -4,19 +4,18 @@
+   config,
+   ...
+ }:
 -with lib;
--
  let
-   format = pkgs.formats.yaml {};
+   cfg = config.services.rustus;
  in
  {
-   options.services.pomerium = {
--    enable = mkEnableOption "the Pomerium authenticating reverse proxy";
-+    enable = lib.mkEnableOption "the Pomerium authenticating reverse proxy";
+-  meta.maintainers = with maintainers; [ happysalada ];
++  meta.maintainers = with lib.maintainers; [ happysalada ];
  
--    configFile = mkOption {
--      type = with types; nullOr path;
-+    configFile = lib.mkOption {
-+      type = with lib.types; nullOr path;
-       default = null;
-       description = "Path to Pomerium config YAML. If set, overrides services.pomerium.settings.";
-     };
+   options.services.rustus = {
  
--    useACMEHost = mkOption {
--      type = with types; nullOr str;
-+    useACMEHost = lib.mkOption {
-+      type = with lib.types; nullOr str;
-       default = null;
+-    enable = mkEnableOption "TUS protocol implementation in Rust";
++    enable = lib.mkEnableOption "TUS protocol implementation in Rust";
+ 
+-    host = mkOption {
+-      type = types.str;
++    host = lib.mkOption {
++      type = lib.types.str;
        description = ''
-         If set, use a NixOS-generated ACME certificate with the specified name.
-@@ -31,7 +28,7 @@ in
+         The host that rustus will connect to.
        '';
+@@ -24,8 +23,8 @@ in
+       example = "127.0.0.1";
      };
  
--    settings = mkOption {
-+    settings = lib.mkOption {
+-    port = mkOption {
+-      type = types.port;
++    port = lib.mkOption {
++      type = lib.types.port;
        description = ''
-         The contents of Pomerium's config.yaml, in Nix expressions.
- 
-@@ -45,8 +42,8 @@ in
-       type = format.type;
+         The port that rustus will connect to.
+       '';
+@@ -33,8 +32,8 @@ in
+       example = 1081;
      };
  
--    secretsFile = mkOption {
--      type = with types; nullOr path;
-+    secretsFile = lib.mkOption {
-+      type = with lib.types; nullOr path;
-       default = null;
+-    log_level = mkOption {
+-      type = types.enum [
++    log_level = lib.mkOption {
++      type = lib.types.enum [
+         "DEBUG"
+         "INFO"
+         "ERROR"
+@@ -46,8 +45,8 @@ in
+       example = "ERROR";
+     };
+ 
+-    max_body_size = mkOption {
+-      type = types.str;
++    max_body_size = lib.mkOption {
++      type = lib.types.str;
        description = ''
-         Path to file containing secrets for Pomerium, in systemd
-@@ -58,13 +55,13 @@ in
-   config = let
-     cfg = config.services.pomerium;
-     cfgFile = if cfg.configFile != null then cfg.configFile else (format.generate "pomerium.yaml" cfg.settings);
--  in mkIf cfg.enable ({
-+  in lib.mkIf cfg.enable ({
-     systemd.services.pomerium = {
-       description = "Pomerium authenticating reverse proxy";
--      wants = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
--      after = [ "network.target" ] ++ (optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
-+      wants = [ "network.target" ] ++ (lib.optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
-+      after = [ "network.target" ] ++ (lib.optional (cfg.useACMEHost != null) "acme-finished-${cfg.useACMEHost}.target");
-       wantedBy = [ "multi-user.target" ];
--      environment = optionalAttrs (cfg.useACMEHost != null) {
-+      environment = lib.optionalAttrs (cfg.useACMEHost != null) {
-         CERTIFICATE_FILE = "fullchain.pem";
-         CERTIFICATE_KEY_FILE = "key.pem";
-       };
-@@ -104,7 +101,7 @@ in
-         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+         Maximum body size in bytes
+       '';
+@@ -55,24 +54,24 @@ in
+       example = "100000000";
+     };
  
--        LoadCredential = optionals (cfg.useACMEHost != null) [
-+        LoadCredential = lib.optionals (cfg.useACMEHost != null) [
-           "fullchain.pem:/var/lib/acme/${cfg.useACMEHost}/fullchain.pem"
-           "key.pem:/var/lib/acme/${cfg.useACMEHost}/key.pem"
-         ];
-@@ -115,7 +112,7 @@ in
-     # runs as the unprivileged acme user. sslTargets are added to wantedBy + before
-     # which allows the acme-finished-$cert.target to signify the successful updating
-     # of certs end-to-end.
--    systemd.services.pomerium-config-reload = mkIf (cfg.useACMEHost != null) {
-+    systemd.services.pomerium-config-reload = lib.mkIf (cfg.useACMEHost != null) {
-       # TODO(lukegb): figure out how to make config reloading work with credentials.
+-    url = mkOption {
+-      type = types.str;
++    url = lib.mkOption {
++      type = lib.types.str;
+       description = ''
+         url path for uploads
+       '';
+       default = "/files";
+     };
  
-       wantedBy = [ "acme-finished-${cfg.useACMEHost}.target" "multi-user.target" ];
+-    disable_health_access_logs = mkOption {
+-      type = types.bool;
++    disable_health_access_logs = lib.mkOption {
++      type = lib.types.bool;
+       description = ''
+         disable access log for /health endpoint
+       '';
+       default = false;
+     };
+ 
+-    cors = mkOption {
+-      type = types.listOf types.str;
++    cors = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       description = ''
+         list of origins allowed to upload
+       '';
+@@ -83,9 +82,9 @@ in
+       ];
+     };
+ 
+-    tus_extensions = mkOption {
+-      type = types.listOf (
+-        types.enum [
++    tus_extensions = lib.mkOption {
++      type = lib.types.listOf (
++        lib.types.enum [
+           "getting"
+           "creation"
+           "termination"
+@@ -109,8 +108,8 @@ in
+       ];
+     };
+ 
+-    remove_parts = mkOption {
+-      type = types.bool;
++    remove_parts = lib.mkOption {
++      type = lib.types.bool;
+       description = ''
+         remove parts files after successful concatenation
+       '';
+@@ -231,11 +230,11 @@ in
+           RUSTUS_DATA_DIR = cfg.storage.data_dir;
+           RUSTUS_DIR_STRUCTURE = cfg.storage.dir_structure;
+           RUSTUS_FORCE_FSYNC = if cfg.storage.force_sync then "true" else "false";
+-          RUSTUS_S3_URL = mkIf isHybridS3 cfg.storage.s3_url;
+-          RUSTUS_S3_BUCKET = mkIf isHybridS3 cfg.storage.s3_bucket;
+-          RUSTUS_S3_REGION = mkIf isHybridS3 cfg.storage.s3_region;
+-          RUSTUS_S3_ACCESS_KEY_PATH = mkIf isHybridS3 "%d/S3_ACCESS_KEY_PATH";
+-          RUSTUS_S3_SECRET_KEY_PATH = mkIf isHybridS3 "%d/S3_SECRET_KEY_PATH";
++          RUSTUS_S3_URL = lib.mkIf isHybridS3 cfg.storage.s3_url;
++          RUSTUS_S3_BUCKET = lib.mkIf isHybridS3 cfg.storage.s3_bucket;
++          RUSTUS_S3_REGION = lib.mkIf isHybridS3 cfg.storage.s3_region;
++          RUSTUS_S3_ACCESS_KEY_PATH = lib.mkIf isHybridS3 "%d/S3_ACCESS_KEY_PATH";
++          RUSTUS_S3_SECRET_KEY_PATH = lib.mkIf isHybridS3 "%d/S3_SECRET_KEY_PATH";
+           RUSTUS_INFO_STORAGE = cfg.info_storage.type;
+           RUSTUS_INFO_DIR = cfg.info_storage.dir;
+         };

@@ -1,145 +1,104 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/53] nixos/services.minio: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:46 +0000
-Message-ID: <337799.patch.2170304eb3fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/53] nixos/services.molly-brown: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:47 +0000
+Message-ID: <337799.patch.479a9c5f8f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/2170304eb3fc22ff94c4666f77bd78c9d68f8989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/479a9c5f8f9be94a4534bc20be0bcfd39140dbf4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/minio.nix | 53 +++++++++-----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ .../services/web-servers/molly-brown.nix      | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
-index a3e1750d41be..ca11d90758c0 100644
---- a/nixos/modules/services/web-servers/minio.nix
-+++ b/nixos/modules/services/web-servers/minio.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/web-servers/molly-brown.nix b/nixos/modules/services/web-servers/molly-brown.nix
+index 153ace5a1aa4..f6e7be24da56 100644
+--- a/nixos/modules/services/web-servers/molly-brown.nix
++++ b/nixos/modules/services/web-servers/molly-brown.nix
+@@ -4,9 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
 -
  let
-   cfg = config.services.minio;
+   cfg = config.services.molly-brown;
+   settingsFormat = pkgs.formats.toml { };
+@@ -16,20 +13,20 @@ in
  
-@@ -11,44 +8,44 @@ let
-   '';
- in
- {
--  meta.maintainers = [ maintainers.bachp ];
-+  meta.maintainers = [ lib.maintainers.bachp ];
+   options.services.molly-brown = {
  
-   options.services.minio = {
--    enable = mkEnableOption "Minio Object Storage";
-+    enable = lib.mkEnableOption "Minio Object Storage";
+-    enable = mkEnableOption "Molly-Brown Gemini server";
++    enable = lib.mkEnableOption "Molly-Brown Gemini server";
  
--    listenAddress = mkOption {
-+    listenAddress = lib.mkOption {
-       default = ":9000";
+-    port = mkOption {
++    port = lib.mkOption {
+       default = 1965;
+-      type = types.port;
++      type = lib.types.port;
+       description = ''
+         TCP port for molly-brown to bind to.
+       '';
+     };
+ 
+-    hostName = mkOption {
 -      type = types.str;
++    hostName = lib.mkOption {
 +      type = lib.types.str;
-       description = "IP address and port of the server.";
+       default = config.networking.hostName;
+-      defaultText = literalExpression "config.networking.hostName";
++      defaultText = lib.literalExpression "config.networking.hostName";
+       description = ''
+         The hostname to respond to requests for. Requests for URLs with
+         other hosts will result in a status 53 (PROXY REQUEST REFUSED)
+@@ -37,8 +34,8 @@ in
+       '';
      };
  
--    consoleAddress = mkOption {
-+    consoleAddress = lib.mkOption {
-       default = ":9001";
--      type = types.str;
-+      type = lib.types.str;
-       description = "IP address and port of the web UI (console).";
-     };
- 
--    dataDir = mkOption {
-+    dataDir = lib.mkOption {
-       default = [ "/var/lib/minio/data" ];
--      type = types.listOf (types.either types.path types.str);
-+      type = lib.types.listOf (lib.types.either lib.types.path lib.types.str);
-       description = "The list of data directories or nodes for storing the objects. Use one path for regular operation and the minimum of 4 endpoints for Erasure Code mode.";
-     };
- 
--    configDir = mkOption {
-+    configDir = lib.mkOption {
-       default = "/var/lib/minio/config";
+-    certPath = mkOption {
 -      type = types.path;
++    certPath = lib.mkOption {
 +      type = lib.types.path;
-       description = "The config directory, for the access keys and other settings.";
+       example = "/var/lib/acme/example.com/cert.pem";
+       description = ''
+         Path to TLS certificate. An ACME certificate and key may be
+@@ -53,19 +50,19 @@ in
+       '';
      };
  
--    certificatesDir = mkOption {
-+    certificatesDir = lib.mkOption {
-       default = "/var/lib/minio/certs";
+-    keyPath = mkOption {
 -      type = types.path;
++    keyPath = lib.mkOption {
 +      type = lib.types.path;
-       description = "The directory where TLS certificates are stored.";
+       example = "/var/lib/acme/example.com/key.pem";
+       description = "Path to TLS key. See {option}`CertPath`.";
      };
  
--    accessKey = mkOption {
-+    accessKey = lib.mkOption {
-       default = "";
--      type = types.str;
-+      type = lib.types.str;
+-    docBase = mkOption {
+-      type = types.path;
++    docBase = lib.mkOption {
++      type = lib.types.path;
+       example = "/var/lib/molly-brown";
+       description = "Base directory for Gemini content.";
+     };
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       inherit (settingsFormat) type;
+       default = { };
        description = ''
-         Access key of 5 to 20 characters in length that clients use to access the server.
-         This overrides the access key that is generated by minio on first startup and stored inside the
-@@ -56,9 +53,9 @@ in
-       '';
-     };
+@@ -77,7 +74,7 @@ in
  
--    secretKey = mkOption {
-+    secretKey = lib.mkOption {
-       default = "";
--      type = types.str;
-+      type = lib.types.str;
-       description = ''
-         Specify the Secret key of 8 to 40 characters in length that clients use to access the server.
-         This overrides the secret key that is generated by minio on first startup and stored inside the
-@@ -66,8 +63,8 @@ in
-       '';
-     };
- 
--    rootCredentialsFile = mkOption {
--      type = types.nullOr types.path;
-+    rootCredentialsFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         File containing the MINIO_ROOT_USER, default is "minioadmin", and
-@@ -77,25 +74,25 @@ in
-       example = "/etc/nixos/minio-root-credentials";
-     };
- 
--    region = mkOption {
-+    region = lib.mkOption {
-       default = "us-east-1";
--      type = types.str;
-+      type = lib.types.str;
-       description = ''
-         The physical location of the server. By default it is set to us-east-1, which is same as AWS S3's and Minio's default region.
-       '';
-     };
- 
--    browser = mkOption {
-+    browser = lib.mkOption {
-       default = true;
--      type = types.bool;
-+      type = lib.types.bool;
-       description = "Enable or disable access to web UI.";
-     };
- 
--    package = mkPackageOption pkgs "minio" { };
-+    package = lib.mkPackageOption pkgs "minio" { };
    };
  
 -  config = mkIf cfg.enable {
--    warnings = optional ((cfg.accessKey != "") || (cfg.secretKey != "")) "services.minio.`accessKey` and services.minio.`secretKey` are deprecated, please use services.minio.`rootCredentialsFile` instead.";
 +  config = lib.mkIf cfg.enable {
-+    warnings = lib.optional ((cfg.accessKey != "") || (cfg.secretKey != "")) "services.minio.`accessKey` and services.minio.`secretKey` are deprecated, please use services.minio.`rootCredentialsFile` instead.";
  
-     systemd = lib.mkMerge [{
-       tmpfiles.rules = [
+     services.molly-brown.settings =
+       let

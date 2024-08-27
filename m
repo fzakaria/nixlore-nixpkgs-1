@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-boot: New /boot data format
-Date: Tue, 27 Aug 2024 16:00:49 +0000
-Message-ID: <337089.c2312958555@nixpkgs.nixlore.dev>
-In-Reply-To: <337089@nixpkgs.nixlore.dev>
-References: <337089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
+Date: Tue, 27 Aug 2024 16:06:02 +0000
+Message-ID: <337521.c2312971589@nixpkgs.nixlore.dev>
+In-Reply-To: <337521@nixpkgs.nixlore.dev>
+References: <337521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337089#issuecomment-2312958555
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#issuecomment-2312971589
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu, @arianvp Yes, the idea here is not to encode the same information as bootspec. It's instead to manage the stateful aspects of where and how we store boot entries in the ESP.
+Hey, 5.19 is now released but https://github.com/prisma/prisma-engines/pull/4992 didn't make it into the release which will be a small problem that will require patching here (or using that commit) after all.

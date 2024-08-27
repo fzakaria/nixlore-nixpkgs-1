@@ -1,27 +1,18 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Tue, 27 Aug 2024 18:54:44 +0000
-Message-ID: <337212.rc1733373703@nixpkgs.nixlore.dev>
-In-Reply-To: <337212.rc1730298524@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev> <337212.rc1730298524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
+Date: Tue, 27 Aug 2024 19:06:55 +0000
+Message-ID: <337261.c2313311824@nixpkgs.nixlore.dev>
+In-Reply-To: <337261@nixpkgs.nixlore.dev>
+References: <337261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1733373703
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2313311824
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "CloudWatch Agent enables you to collect and export host-level metrics and logs on instances running Linux or Windows server.";
-> +    homepage = "https://github.com/aws/amazon-cloudwatch-agent";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "amazon-cloudwatch-agent";
-> +    platforms = lib.platforms.unix;
-> +  };
-
-(cc: @mipmip as a possible maintainer since they're developing https://github.com/wearetechnative/amazon-cloudwatch-agent-nix)
+Unsure if I understand the question correctly, but to get `chromium` with `enableWideVine = true` from your local nixpkgs checkout, you can use
+```shell
+NIXPKGS_ALLOW_UNFREE=1 nix-build -E "(import ./. {}).chromium.override { enableWideVine = true; }"
+```

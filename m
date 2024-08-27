@@ -1,56 +1,69 @@
 From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] eaglemode: add missing htmldoc runtime dependency
-Date: Tue, 27 Aug 2024 13:41:21 +0000
-Message-ID: <337714.patch.9b14dedf4700@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] eaglemode: add runtime deps for file archives
+Date: Tue, 27 Aug 2024 13:41:22 +0000
+Message-ID: <337714.patch.7deeda43f924@nixpkgs.nixlore.dev>
 In-Reply-To: <337714@nixpkgs.nixlore.dev>
 References: <337714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337714/commits/9b14dedf47007489a19fb6f9e76134b5b6b4e162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337714/commits/7deeda43f924ad644fae1f33e6f234ff2d9c7410
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds runtime dependencies needed for zooming into various archive formats, as
+per the documentation:
+
+https://eaglemode.sourceforge.net/SystemRequirements.html
+
+Additionally, users can now override extraRuntimeDeps to add additional things
+that should be available to Eagle Mode at runtime. It supports some exotic
+things we don't want to always drag in.
 ---
- pkgs/applications/misc/eaglemode/default.nix | 27 ++++++++++++--------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/eaglemode/default.nix | 25 ++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
-index aa2b7fc8c47d..c081cac6e4db 100644
+index c081cac6e4db..17de44cc027e 100644
 --- a/pkgs/applications/misc/eaglemode/default.nix
 +++ b/pkgs/applications/misc/eaglemode/default.nix
-@@ -79,16 +79,23 @@ stdenv.mkDerivation rec {
-     "info"
-   ];
+@@ -24,6 +24,12 @@
+   copyDesktopItems,
+   directoryListingUpdater,
+   htmldoc,
++  binutils,
++  gzip,
++  p7zip,
++  xz,
++  zip,
++  extraRuntimeDeps ? [ ],
+ }:
  
--  installPhase = ''
--    runHook preInstall
--    perl make.pl install dir=$out
--    wrapProgram $out/bin/eaglemode --set EM_DIR "$out" --prefix LD_LIBRARY_PATH : "$out/lib" --prefix PATH : "${ghostscript}/bin"
--    for i in 32 48 96; do
--      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
--      ln -s $out/res/icons/${pname}$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/${pname}.png
--    done
--    runHook postInstall
--  '';
-+  installPhase =
-+    let
-+      runtimeDeps = lib.makeBinPath [
-+        ghostscript # renders the manual
-+        htmldoc # renders HTML files in file browser
-+      ];
-+    in
-+    ''
-+      runHook preInstall
-+      perl make.pl install dir=$out
-+      wrapProgram $out/bin/eaglemode --set EM_DIR "$out" --prefix LD_LIBRARY_PATH : "$out/lib" --prefix PATH : "${runtimeDeps}"
-+      for i in 32 48 96; do
-+        mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
-+        ln -s $out/res/icons/${pname}$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/${pname}.png
-+      done
-+      runHook postInstall
-+    '';
+ stdenv.mkDerivation rec {
+@@ -81,10 +87,21 @@ stdenv.mkDerivation rec {
  
-   desktopItems = [
-     (makeDesktopItem {
+   installPhase =
+     let
+-      runtimeDeps = lib.makeBinPath [
+-        ghostscript # renders the manual
+-        htmldoc # renders HTML files in file browser
+-      ];
++      runtimeDeps = lib.makeBinPath (
++        [
++          ghostscript # renders the manual
++          htmldoc # renders HTML files in file browser
++          perl # various display scripts use Perl
++
++          # archive formats in the file browser:
++          binutils
++          gzip
++          p7zip
++          xz
++          zip
++        ]
++        ++ extraRuntimeDeps
++      );
+     in
+     ''
+       runHook preInstall

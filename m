@@ -1,15 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] microsoft-edge: 126.0.2592.102 -> 126.0.2592.113
-Date: Mon, 26 Aug 2024 23:21:04 +0000
-Message-ID: <331680.closed.1724714464@nixpkgs.nixlore.dev>
-In-Reply-To: <331680@nixpkgs.nixlore.dev>
-References: <331680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] musly: add patches for FFmpeg 7, C++17, and external deps; kissfft: build with CMake; libresample: 0.1.3 -> 0.1.4-unstable-2024-08-23
+Date: Tue, 27 Aug 2024 00:12:58 +0000
+Message-ID: <332035.merged.1724717578@nixpkgs.nixlore.dev>
+In-Reply-To: <332035@nixpkgs.nixlore.dev>
+References: <332035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331680
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332035
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0c7aafc7f5e69eabf9c8747e457711a129ce3173.

@@ -1,67 +1,37 @@
 From: "Edgar Vincent" <e-v@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] melodeon: init at 0.4.1
-Date: Tue, 27 Aug 2024 20:02:42 +0000
-Message-ID: <337782.patch.3cee65f2f0fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add edgar-vincent
+Date: Tue, 27 Aug 2024 20:02:43 +0000
+Message-ID: <337782.patch.f450e5517f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <337782@nixpkgs.nixlore.dev>
 References: <337782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337782/commits/3cee65f2f0fc792452cd54242607d9d9cf3c313c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337782/commits/f450e5517f0c55ea620971689eca5d576138c894
 X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/melodeon/package.nix | 42 ++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/me/melodeon/package.nix
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/me/melodeon/package.nix b/pkgs/by-name/me/melodeon/package.nix
-new file mode 100644
-index 000000000000..b7df31cebf79
---- /dev/null
-+++ b/pkgs/by-name/me/melodeon/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  qt6,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "melodeon";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "CDrummond";
-+    repo = "melodeon";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-k74iJ3tmkMGUh4f538tjD7cv4ZXxm3x6M/d5HU25yPQ=";
-+    fetchSubmodules = true;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ed5817f57801..c4d8d7ec2cfc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5767,6 +5767,14 @@
+     githubId = 119483;
+     name = "Matthew Brown";
+   };
++  edgar-vincent = {
++    name = "Edgar Vincent";
++    email = "e-v@posteo.net";
++    matrix = "@edgar.vincent:matrix.org";
++    github = "edgar-vincent";
++    githubId = 63352906;
++    keys = [ { fingerprint = "922F CA48 5FDB 20B1 ED1B  A61F 284D 11D3 33C4 D21B"; } ];
 +  };
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtwebengine
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
-+
-+  meta = {
-+    description = "QWebEngine wrapper for MaterialSkin on Lyrion Music Server (formerly Logitech Media Server)";
-+    mainProgram = "melodeon";
-+    homepage = "https://github.com/CDrummond/melodeon";
-+    changelog = "https://github.com/CDrummond/melodeon/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ edgar-vincent ];
-+  };
-+})
+   edlimerkaj = {
+     name = "Edli Merkaj";
+     email = "edli.merkaj@identinet.io";

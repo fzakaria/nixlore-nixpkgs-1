@@ -1,76 +1,31 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.psycopg2-binary: init at 2.9.9
-Date: Tue, 27 Aug 2024 03:57:30 +0000
-Message-ID: <337621.patch.d3e7844bbc92@nixpkgs.nixlore.dev>
-In-Reply-To: <337621@nixpkgs.nixlore.dev>
-References: <337621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] miscellaneous swig3 -> swig4 updates
+Date: Tue, 27 Aug 2024 03:57:57 +0000
+Message-ID: <337609.c2311521211@nixpkgs.nixlore.dev>
+In-Reply-To: <337609@nixpkgs.nixlore.dev>
+References: <337609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337621/commits/d3e7844bbc92f9ca715431397586d30dd2201293
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337609#issuecomment-2311521211
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pscycopg2-binary is normally used in Python development to avoid having to build psycopg2 from source.
-In nixpkgs we always want ot build from source whenever possible, but it can still be useful to provide a psycopg2-binary package.
+> (These results are from before the latest batch of commits.)
+> 
+> Result of `nixpkgs-review pr 337609` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 14 packages marked as broken and skipped:
+> 11 packages failed to build:
+> 151 packages built:
+> 
+> Result of `nixpkgs-review pr 337609` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 19 packages marked as broken and skipped:
+> 86 packages failed to build:
+> 45 packages built:
+> 
+> Linux looks to be in a good state. Darwin is doing badly, but my (naive) regression script points to `gdal` as the only new failure driving a cascade of other ones, but the failure doesn’t look like something obviously SWIG‐related. I’ll run the build again and see if it’s just flaky.
+> 
+> Can I ask your intentions for this PR – are you going to try and get everything not on `swig4` onto it one by one, or just handling some simple cases for now? I’m definitely in favour of switching the default, and I’d prefer the things pinned to `swig4` here lose their version pin once that happens, to reduce the likelihood of future spurious pins. I think it would be okay to just switch `swig` to `swig4` (presumably in the next staging cycle), pin what fails back to `swig3`, and then tackle that long tail, which might be easier than hunting down unnecessary pins one‐by‐one like this. But you’re the one doing the work here, so I’ll follow your lead; just let me know what your plans are :)
 
-This "fake" package exists to satisfy a dependency on psycopg2-binary, but still use the build from psycopg2.
-
-cc @misuzu https://github.com/nix-community/pyproject.nix/issues/143
----
- doc/languages-frameworks/python.section.md          |  5 ++++-
- .../python-modules/psycopg2-binary/default.nix      | 13 +++++++++++++
- pkgs/top-level/python-packages.nix                  |  2 ++
- 3 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/psycopg2-binary/default.nix
-
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index ce83102acd84..833ff45c746e 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -369,8 +369,11 @@ In nixpkgs this is used to package Python packages with split binary/source dist
- ```nix
- mkPythonMetaPackage {
-   pname = "pscycopg2-binary";
--  inherit (psycopg2) optional-dependencies version meta;
-+  inherit (psycopg2) optional-dependencies version;
-   dependencies = [ psycopg2 ];
-+  meta = {
-+    inherit (psycopg2.meta) description homepage;
-+  };
- }
- ```
- 
-diff --git a/pkgs/development/python-modules/psycopg2-binary/default.nix b/pkgs/development/python-modules/psycopg2-binary/default.nix
-new file mode 100644
-index 000000000000..bf6afbfa845c
---- /dev/null
-+++ b/pkgs/development/python-modules/psycopg2-binary/default.nix
-@@ -0,0 +1,13 @@
-+{
-+  mkPythonMetaPackage,
-+  psycopg2,
-+}:
-+mkPythonMetaPackage {
-+  pname = "pscycopg2-binary";
-+  inherit (psycopg2) version;
-+  dependencies = [ psycopg2 ];
-+  optional-dependencies = psycopg2.optional-dependencies or { };
-+  meta = {
-+    inherit (psycopg2.meta) description homepage;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ca278ddb429..5292ba1d907e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10952,6 +10952,8 @@ self: super: with self; {
- 
-   psycopg2cffi = callPackage ../development/python-modules/psycopg2cffi { };
- 
-+  psycopg2-binary = callPackage ../development/python-modules/psycopg2-binary { };
-+
-   psygnal = callPackage ../development/python-modules/psygnal { };
- 
-   ptable = callPackage ../development/python-modules/ptable { };
+I was thinking that approach of just bumping the default (~and maybe mass-unpinning remaining swig3, but probably not~ there are only a few explicit swig3 cases left) might make more sense rather than (finishing the current approach and then) doing a bunch of `swig4` -> `swig` replacements after bumping the default; happy to close this PR and do that instead.

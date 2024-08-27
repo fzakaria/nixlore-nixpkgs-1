@@ -1,19 +1,15 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "gou4shi1" <gou4shi1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multimonitor on wayland CRASHES (Nvidia/PRIME)
-Date: Mon, 26 Aug 2024 23:35:52 +0000
-Message-ID: <331013.c2311290345@nixpkgs.nixlore.dev>
-In-Reply-To: <331013@nixpkgs.nixlore.dev>
-References: <331013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.100 -> 550.107.02
+Date: Tue, 27 Aug 2024 11:05:01 +0000
+Message-ID: <330894.c2312233412@nixpkgs.nixlore.dev>
+In-Reply-To: <330894@nixpkgs.nixlore.dev>
+References: <330894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331013#issuecomment-2311290345
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330894#issuecomment-2312233412
+X-GitHub-Login: gou4shi1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is still present, I just had a one off where wayland suddenly worked, anyways here are some log files if this helps:
-Systemctl status:
-https://pastebin.com/tMMDs2jA
-Journalctl:
-https://pastebin.com/APq2ZcPv
+ok

@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/53] nixos/services.jboss: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:38 +0000
-Message-ID: <337799.patch.6b4cf1d0e7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/53] nixos/services.lighttpd.cgit: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:39 +0000
+Message-ID: <337799.patch.aee5a77b4663@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/6b4cf1d0e7cf79d5c224d691d99f4175be30dea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/aee5a77b466396947efc56290ce4f8503a8e19ce
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/jboss/default.nix    | 37 +++++++++----------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+ .../services/web-servers/lighttpd/cgit.nix    | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/jboss/default.nix b/nixos/modules/services/web-servers/jboss/default.nix
-index 88bd1071b35b..5db386861d37 100644
---- a/nixos/modules/services/web-servers/jboss/default.nix
-+++ b/nixos/modules/services/web-servers/jboss/default.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/web-servers/lighttpd/cgit.nix b/nixos/modules/services/web-servers/lighttpd/cgit.nix
+index fed636f62fa5..157ec94ccd1e 100644
+--- a/nixos/modules/services/web-servers/lighttpd/cgit.nix
++++ b/nixos/modules/services/web-servers/lighttpd/cgit.nix
+@@ -4,12 +4,9 @@
    pkgs,
    ...
  }:
@@ -28,81 +28,62 @@ index 88bd1071b35b..5db386861d37 100644
 -with lib;
 -
  let
+   cfg = config.services.lighttpd.cgit;
+-  pathPrefix = optionalString (stringLength cfg.subdir != 0) ("/" + cfg.subdir);
++  pathPrefix = lib.optionalString (lib.stringLength cfg.subdir != 0) ("/" + cfg.subdir);
+   configFile = pkgs.writeText "cgitrc" ''
+     # default paths to static assets
+     css=${pathPrefix}/cgit.css
+@@ -24,28 +21,28 @@ in
  
-   cfg = config.services.jboss;
-@@ -36,50 +33,50 @@ in
+   options.services.lighttpd.cgit = {
  
-     services.jboss = {
+-    enable = mkOption {
++    enable = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = ''
+         If true, enable cgit (fast web interface for git repositories) as a
+         sub-service in lighttpd.
+       '';
+     };
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether to enable JBoss. WARNING : this package is outdated and is known to have vulnerabilities.";
-       };
+-    subdir = mkOption {
++    subdir = lib.mkOption {
+       default = "cgit";
+       example = "";
+-      type = types.str;
++      type = lib.types.str;
+       description = ''
+         The subdirectory in which to serve cgit. The web application will be
+         accessible at http://yourserver/''${subdir}
+       '';
+     };
  
--      tempDir = mkOption {
-+      tempDir = lib.mkOption {
-         default = "/tmp";
--        type = types.str;
-+        type = lib.types.str;
-         description = "Location where JBoss stores its temp files";
-       };
+-    configText = mkOption {
++    configText = lib.mkOption {
+       default = "";
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         '''
+           source-filter=''${pkgs.cgit}/lib/cgit/filters/syntax-highlighting.py
+           about-filter=''${pkgs.cgit}/lib/cgit/filters/about-formatting.sh
+@@ -53,7 +50,7 @@ in
+           scan-path=/srv/git
+         '''
+       '';
+-      type = types.lines;
++      type = lib.types.lines;
+       description = ''
+         Verbatim contents of the cgit runtime configuration file. Documentation
+         (with cgitrc example file) is available in "man cgitrc". Or online:
+@@ -63,7 +60,7 @@ in
  
--      logDir = mkOption {
-+      logDir = lib.mkOption {
-         default = "/var/log/jboss";
--        type = types.str;
-+        type = lib.types.str;
-         description = "Location of the logfile directory of JBoss";
-       };
+   };
  
--      serverDir = mkOption {
-+      serverDir = lib.mkOption {
-         description = "Location of the server instance files";
-         default = "/var/jboss/server";
--        type = types.str;
-+        type = lib.types.str;
-       };
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
--      deployDir = mkOption {
-+      deployDir = lib.mkOption {
-         description = "Location of the deployment files";
-         default = "/nix/var/nix/profiles/default/server/default/deploy/";
--        type = types.str;
-+        type = lib.types.str;
-       };
- 
--      libUrl = mkOption {
-+      libUrl = lib.mkOption {
-         default = "file:///nix/var/nix/profiles/default/server/default/lib";
-         description = "Location where the shared library JARs are stored";
--        type = types.str;
-+        type = lib.types.str;
-       };
- 
--      user = mkOption {
-+      user = lib.mkOption {
-         default = "nobody";
-         description = "User account under which jboss runs.";
--        type = types.str;
-+        type = lib.types.str;
-       };
- 
--      useJK = mkOption {
--        type = types.bool;
-+      useJK = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether to use to connector to the Apache HTTP server";
-       };
-@@ -90,7 +87,7 @@ in
- 
-   ###### implementation
- 
--  config = mkIf config.services.jboss.enable {
-+  config = lib.mkIf config.services.jboss.enable {
-     systemd.services.jboss = {
-       description = "JBoss server";
-       script = "${jbossService}/bin/control start";
+     # make the cgitrc manpage available
+     environment.systemPackages = [ pkgs.cgit ];

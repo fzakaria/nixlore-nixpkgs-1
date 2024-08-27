@@ -1,46 +1,22 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "danjujan" <danjujan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] netbox: 3.7.8 -> 4.1.3
-Date: Tue, 27 Aug 2024 08:59:11 +0000
-Message-ID: <331750.c2311955142@nixpkgs.nixlore.dev>
-In-Reply-To: <331750@nixpkgs.nixlore.dev>
-References: <331750@nixpkgs.nixlore.dev>
+Subject: Re: Tor browser crashes when using bridges
+Date: Tue, 27 Aug 2024 10:31:34 +0000
+Message-ID: <331851.c2312155025@nixpkgs.nixlore.dev>
+In-Reply-To: <331851@nixpkgs.nixlore.dev>
+References: <331851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750#issuecomment-2311955142
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331851#issuecomment-2312155025
+X-GitHub-Login: danjujan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to report the nixpkgs-review is happy again :D
+I bisected this to https://github.com/NixOS/nixpkgs/pull/307068/commits/80be92660efcdacbaae1afd1d5d46c88968956ee using this little reproducer.
 
-Result of `nixpkgs-review pr 331750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```bash
+#!/usr/bin/env bash
+nix shell -I nixpkgs=. .#tor-browser -c bash -c '$(''dirname $(which tor-browser)'')/../share/tor-browser/TorBrowser/Tor/PluggableTransports/lyrebird --help || false'
+```
 
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  22 packages built:
-
-- disko
-- netbox
-- python311Packages.django-choices-field
-- python311Packages.django-choices-field.dist
-- python311Packages.django-htmx
-- python311Packages.django-htmx.dist
-- python311Packages.django-mptt
-- python311Packages.django-mptt.dist
-- python311Packages.netbox-reorder-rack
-- python311Packages.netbox-reorder-rack.dist
-- python311Packages.strawberry-django
-- python311Packages.strawberry-django.dist
-- python312Packages.django-choices-field
-- python312Packages.django-choices-field.dist
-- python312Packages.django-htmx
-- python312Packages.django-htmx.dist
-- python312Packages.django-mptt
-- python312Packages.django-mptt.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.strawberry-django
-- python312Packages.strawberry-django.dist
+https://github.com/NixOS/nixpkgs/pull/332617 seems to fix this.

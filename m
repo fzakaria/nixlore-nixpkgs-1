@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.40.0 -> 0.42.0
-Date: Tue, 27 Aug 2024 17:59:25 +0000
-Message-ID: <337639.merged.1724781565@nixpkgs.nixlore.dev>
-In-Reply-To: <337639@nixpkgs.nixlore.dev>
-References: <337639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/sddm: a bunch of kwin-related fixes
+Date: Tue, 27 Aug 2024 18:00:52 +0000
+Message-ID: <337749.r2264119899@nixpkgs.nixlore.dev>
+In-Reply-To: <337749@nixpkgs.nixlore.dev>
+References: <337749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337639
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337749#pullrequestreview-2264119899
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5faefcd8835d76b92d6ee296d4badb0e3c9c2528.
+Approved.
+
+The greeter still seems to work, and is not in English any more.
+
+Reviewed-by: alois31 <alois31@users.noreply.github.com>

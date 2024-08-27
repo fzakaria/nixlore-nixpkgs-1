@@ -1,31 +1,31 @@
 From: "diniamo" <diniamo53@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] obsidian: add meta.mainProgram
-Date: Tue, 27 Aug 2024 20:35:26 +0000
-Message-ID: <337794.patch.8992b4b4573f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] obsidian: remove reduant inherit
+Date: Tue, 27 Aug 2024 20:35:27 +0000
+Message-ID: <337794.patch.8e4470a74283@nixpkgs.nixlore.dev>
 In-Reply-To: <337794@nixpkgs.nixlore.dev>
 References: <337794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337794/commits/8992b4b4573f299ed1f66792e43923ce6877f04f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337794/commits/8e4470a74283aceb42d679947bc4340e693b1f74
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09e008349fc8bfd8044680c634bbaff0fb46f987)
+(cherry picked from commit 1335aeda7aca5be59e056896f887223ac0efe9bd)
 ---
- pkgs/applications/misc/obsidian/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/misc/obsidian/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 0523c0be1ba1..7fa1a1b62d58 100644
+index 7fa1a1b62d58..81d0be6e9de0 100644
 --- a/pkgs/applications/misc/obsidian/default.nix
 +++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -19,6 +19,7 @@ let
-     description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
-     homepage = "https://obsidian.md";
-     downloadPage = "https://github.com/obsidianmd/obsidian-releases/releases";
-+    mainProgram = "obsidian";
-     license = licenses.obsidian;
-     maintainers = with maintainers; [ atila conradmearns zaninime qbit kashw2 w-lfchen ];
-   };
+@@ -11,7 +11,6 @@
+ , commandLineArgs ? ""
+ }:
+ let
+-  inherit (stdenv.hostPlatform) system;
+   pname = "obsidian";
+   version = "1.6.7";
+   appname = "Obsidian";

@@ -1,49 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synology-drive-client: 3.5.0-16084 -> 3.5.1-16101
-Date: Tue, 27 Aug 2024 08:48:11 +0000
-Message-ID: <337661.patch.79ded6333985@nixpkgs.nixlore.dev>
-In-Reply-To: <337661@nixpkgs.nixlore.dev>
-References: <337661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] jellyfin, jellyfin-web: 10.9.7 -> 10.9.10
+Date: Tue, 27 Aug 2024 08:48:19 +0000
+Message-ID: <337662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337661/commits/79ded633398502b688666bedd31c09604fa5d8f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337662
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/synology-drive-client/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #337246.
 
-diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
-index 2fafbad3499e..0c2f6c1d5ae7 100644
---- a/pkgs/applications/networking/synology-drive-client/default.nix
-+++ b/pkgs/applications/networking/synology-drive-client/default.nix
-@@ -2,7 +2,7 @@
- let
-   pname = "synology-drive-client";
-   baseUrl = "https://global.synologydownload.com/download/Utility/SynologyDriveClient";
--  version = "3.5.0-16084";
-+  version = "3.5.1-16101";
-   buildNumber = lib.last (lib.splitString "-" version);
-   meta = with lib; {
-     description = "Desktop application to synchronize files and folders between the computer and the Synology Drive server";
-@@ -30,7 +30,7 @@ let
- 
-     src = fetchurl {
-       url = "${baseUrl}/${version}/Ubuntu/Installer/synology-drive-client-${buildNumber}.x86_64.deb";
--      sha256 = "sha256-Spl6DC+wf+JaXjwH2ecraySo1VtA+EiI3/TWw9UOSA8=";
-+      sha256 = "sha256-VeS5bPcMM4JDCSH5GXkl4OgQjrPKaNDh5PfX28/zqaU=";
-     };
- 
-     nativeBuildInputs = [ autoPatchelfHook dpkg ];
-@@ -60,7 +60,7 @@ let
- 
-     src = fetchurl {
-       url = "${baseUrl}/${version}/Mac/Installer/synology-drive-client-${buildNumber}.dmg";
--      sha256 = "sha256-NDYxUhWtAVUtpCf1WemqShZCFHGgLGwrkX6HldxOlH0=";
-+      sha256 = "sha256-VyhROpQCeVHNxxYgPUZdAlng15aJ1/IYadz30FThlsw=";
-     };
- 
-     nativeBuildInputs = [ cpio xar undmg ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337662
+base-commit: 36bae45077667aff5720e5b3f1a5458f51cf0776

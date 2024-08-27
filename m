@@ -1,30 +1,15 @@
-From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <dev@ntr.li>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: Add frederictobiasc as maintainer
-Date: Tue, 27 Aug 2024 11:12:24 +0000
-Message-ID: <337684.patch.9dc74ba4dc52@nixpkgs.nixlore.dev>
-In-Reply-To: <337684@nixpkgs.nixlore.dev>
-References: <337684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.235 -> 3.2.236
+Date: Tue, 27 Aug 2024 11:16:56 +0000
+Message-ID: <337678.merged.1724757416@nixpkgs.nixlore.dev>
+In-Reply-To: <337678@nixpkgs.nixlore.dev>
+References: <337678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337684/commits/9dc74ba4dc523f2a24aeda27baf6cd680d91d869
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337678
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 1daee20ff7cc..6534cdcc97b5 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -504,6 +504,7 @@ with lib.maintainers;
-     githubTeams = [ "k3s" ];
-     members = [
-       euank
-+      frederictobiasc
-       marcusramberg
-       mic92
-       rorosen
+Merged into master as 49264ec152e99a1ceba73e5ec98c3c4dddc120c2.

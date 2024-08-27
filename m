@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.rx: update disable test reason
-Date: Tue, 27 Aug 2024 12:06:30 +0000
-Message-ID: <336219.rc1732720664@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2024 12:30:07 +0000
+Message-ID: <336219.rc1732758240@nixpkgs.nixlore.dev>
 In-Reply-To: <336219.rc1727168860@nixpkgs.nixlore.dev>
 References: <336219@nixpkgs.nixlore.dev> <336219.rc1727168860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336219#discussion_r1732720664
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336219#discussion_r1732758240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  doCheck = false;
 > +  doCheck = false; # PyPI tarball does not provides tests
 
-I think this is outside the scope of this pr isn't it?
+That's not a valid reason. We can just disable the update bot.

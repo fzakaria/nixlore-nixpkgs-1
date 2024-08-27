@@ -1,15 +1,15 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoPatchelfHook adds incorrect rpath dependency on packaged libc outputs
-Date: Tue, 27 Aug 2024 16:03:50 +0000
-Message-ID: <333710.closed.1724774630@nixpkgs.nixlore.dev>
-In-Reply-To: <333710@nixpkgs.nixlore.dev>
-References: <333710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: fix build
+Date: Tue, 27 Aug 2024 16:04:29 +0000
+Message-ID: <333711.c2312967534@nixpkgs.nixlore.dev>
+In-Reply-To: <333711@nixpkgs.nixlore.dev>
+References: <333711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333711#issuecomment-2312967534
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+/cc @h7x4

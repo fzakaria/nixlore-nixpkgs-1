@@ -1,15 +1,20 @@
-From: "Cnly" <Cnly@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild's use of ssh -t corrupts terminal output when run in parallel
-Date: Tue, 27 Aug 2024 03:14:29 +0000
-Message-ID: <336967.c2311485740@nixpkgs.nixlore.dev>
-In-Reply-To: <336967@nixpkgs.nixlore.dev>
-References: <336967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsl: don't make first output conditional if build statically
+Date: Tue, 27 Aug 2024 06:12:58 +0000
+Message-ID: <336884.r2262232141@nixpkgs.nixlore.dev>
+In-Reply-To: <336884@nixpkgs.nixlore.dev>
+References: <336884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336967#issuecomment-2311485740
-X-GitHub-Login: Cnly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336884#pullrequestreview-2262232141
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth thanks for the input! I'll open a PR once I get it ready.
+Approved.
+
+![image](https://github.com/user-attachments/assets/efb9f5f9-e984-45ec-802b-688702ffe499)
+I have no idea how to review it but just LGTM
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

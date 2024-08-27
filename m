@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] djangorestframework: 3.15.1 -> 3.15.2, add support for django 5
-Date: Mon, 26 Aug 2024 14:26:25 +0000
-Message-ID: <331288.merged.1724682385@nixpkgs.nixlore.dev>
-In-Reply-To: <331288@nixpkgs.nixlore.dev>
-References: <331288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] maintainers/team-list: add cyberus team
+Date: Tue, 27 Aug 2024 13:23:20 +0000
+Message-ID: <331059.r2263349910@nixpkgs.nixlore.dev>
+In-Reply-To: <331059@nixpkgs.nixlore.dev>
+References: <331059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331288
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331059#pullrequestreview-2263349910
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8c3298133f0e755c26ced4995143594bfbcd630.
+Approved.
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>

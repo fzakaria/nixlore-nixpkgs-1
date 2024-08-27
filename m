@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.homematicip_local: 1.64.0 -> 1.65.0
-Date: Tue, 27 Aug 2024 10:03:30 +0000
-Message-ID: <337516.merged.1724753010@nixpkgs.nixlore.dev>
-In-Reply-To: <337516@nixpkgs.nixlore.dev>
-References: <337516@nixpkgs.nixlore.dev>
+Subject: Re: Mpv failed to start
+Date: Tue, 27 Aug 2024 10:39:41 +0000
+Message-ID: <337428.c2312169907@nixpkgs.nixlore.dev>
+In-Reply-To: <337428@nixpkgs.nixlore.dev>
+References: <337428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337428#issuecomment-2312169907
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 983200d62c3a6d5c9a5e523f05b9ec211fa4638d.
+nixgl isn't a supported solution and doesn't work a lot of the time; in general graphical apps from nixpkgs tend to work only on nixos

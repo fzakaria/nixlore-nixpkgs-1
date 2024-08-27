@@ -1,15 +1,21 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .
-Date: Tue, 27 Aug 2024 11:12:56 +0000
-Message-ID: <336186.closed.1724757176@nixpkgs.nixlore.dev>
-In-Reply-To: <336186@nixpkgs.nixlore.dev>
-References: <336186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.scipy: 1.14.0 -> 1.14.1
+Date: Tue, 27 Aug 2024 11:26:53 +0000
+Message-ID: <336290.r2263018084@nixpkgs.nixlore.dev>
+In-Reply-To: <336290@nixpkgs.nixlore.dev>
+References: <336290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336186
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336290#pullrequestreview-2263018084
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Could you use this opportunity to:
+- `nativeBuildInputs` -> `build-system`
+- `propagatedBuildInputs` -> `dependencies`
+- remove the `with lib;` from `meta`
+- Organize the inputs in [this style](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function)
+
+Not mandatory, but as we don't touch this derivation too often it might be a good idea.

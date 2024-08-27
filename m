@@ -1,68 +1,143 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.05] cups: fix socket-only usage after CVE-2024-35235
-Date: Tue, 27 Aug 2024 17:04:22 +0000
-Message-ID: <337748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cups: replace CVE-2024-35235 patch file with fetchpatch
+Date: Tue, 27 Aug 2024 17:04:23 +0000
+Message-ID: <337748.patch.dfe96032b8b0@nixpkgs.nixlore.dev>
+In-Reply-To: <337748@nixpkgs.nixlore.dev>
+References: <337748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337748/commits/dfe96032b8b02a9d3b3e07081178dbe331fbae2a
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The patch from commit
 
-With the [patch for CVE-2024-35235](https://github.com/NixOS/nixpkgs/pull/330650), cups refuses to start if only domain sockets (`Listen /path/to/unix.socket` in `cupsd.conf`) are used.  In NixOS, it can be triggered by setting `services.printing.listenAddresses = [];` (e.g. in the `cups-pdf` vm test).
+https://github.com/NixOS/nixpkgs/commit/bdf63d7dcb4c04ff2f17fbadc56d158eb318e097
 
-The pull request at hand does two thing:
-
-*   The patch file for the CVE is replaced by a `fetchpatch` that pulls the commit from the upstream repository.  This does not change the resulting C code -- the patches only differ w.r.t. comments in the code.
-*   Three more patches are added to cups, all fetched from upstream repository.  The first two of these three patches are required so that the third one (the actual fixup) applies cleanly.
-
-Reference: Upstream [issue](https://github.com/OpenPrinting/cups/issues/985) and [fixup](https://github.com/OpenPrinting/cups/pull/988).
-
-Notifying cups maintainer @matthewbauer and author of https://github.com/NixOS/nixpkgs/pull/330650 @risicle
-
-The pull request at hand (like https://github.com/NixOS/nixpkgs/pull/330650) targets `staging-24.05`, as changing cups causes a mass rebuild.
-
-The patches added here (like the patch from https://github.com/NixOS/nixpkgs/pull/330650) is already included in the cups version used on `master` branch, hence there is nothing to do for NixOS unstable.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Also:
-
-- [x] Successfully built `nixosTests.{printing-{service,socket},cups-pdf}` on both commits of this pull request
-- [x] Successfully built `nixosTests.cups-pdf` with `services.printing.listenAddresses = [];` added to the test configuration on the top-most commit of this pull request (the `printing-*` tests also check for port 631 and hence cannot be used to verify a socket-only configuration).
-
+is also available in the cups source repository
+(up to some variations in code comments).
 ---
+ pkgs/misc/cups/2.4.8-CVE-2024-35235.patch | 86 -----------------------
+ pkgs/misc/cups/default.nix                |  7 +-
+ 2 files changed, 6 insertions(+), 87 deletions(-)
+ delete mode 100644 pkgs/misc/cups/2.4.8-CVE-2024-35235.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337748
-base-commit: af0f23b05b732689917b096621bc9486fbe851c3
+diff --git a/pkgs/misc/cups/2.4.8-CVE-2024-35235.patch b/pkgs/misc/cups/2.4.8-CVE-2024-35235.patch
+deleted file mode 100644
+index 243be682ceb6..000000000000
+--- a/pkgs/misc/cups/2.4.8-CVE-2024-35235.patch
++++ /dev/null
+@@ -1,86 +0,0 @@
+-Based on upstream ff1f8a623e090dee8a8aadf12a6a4b25efac143d, adjusted to
+-apply to 2.4.8
+-
+-diff --git a/cups/http-addr.c b/cups/http-addr.c
+-index 6aeeb8074..73a6b2f37 100644
+---- a/cups/http-addr.c
+-+++ b/cups/http-addr.c
+-@@ -206,27 +206,30 @@ httpAddrListen(http_addr_t *addr,	/* I - Address to bind to */
+-     * Remove any existing domain socket file...
+-     */
+- 
+--    unlink(addr->un.sun_path);
+--
+--   /*
+--    * Save the current umask and set it to 0 so that all users can access
+--    * the domain socket...
+--    */
+--
+--    mask = umask(0);
+-+    // Remove any existing domain socket file...
+-+    if ((status = unlink(addr->un.sun_path)) < 0)
+-+    {
+-+      DEBUG_printf(("1httpAddrListen: Unable to unlink \"%s\": %s", addr->un.sun_path, strerror(errno)));
+- 
+--   /*
+--    * Bind the domain socket...
+--    */
+-+      if (errno == ENOENT)
+-+	status = 0;
+-+    }
+- 
+--    status = bind(fd, (struct sockaddr *)addr, (socklen_t)httpAddrLength(addr));
+-+    if (!status)
+-+    {
+-+      // Save the current umask and set it to 0 so that all users can access
+-+      // the domain socket...
+-+      mask = umask(0);
+- 
+--   /*
+--    * Restore the umask and fix permissions...
+--    */
+-+      // Bind the domain socket...
+-+      if ((status = bind(fd, (struct sockaddr *)addr, (socklen_t)httpAddrLength(addr))) < 0)
+-+      {
+-+	DEBUG_printf(("1httpAddrListen: Unable to bind domain socket \"%s\": %s", addr->un.sun_path, strerror(errno)));
+-+      }
+- 
+--    umask(mask);
+--    chmod(addr->un.sun_path, 0140777);
+-+      // Restore the umask...
+-+      umask(mask);
+-+    }
+-   }
+-   else
+- #endif /* AF_LOCAL */
+-diff --git a/scheduler/conf.c b/scheduler/conf.c
+-index defca78aa..ebf8ca8cc 100644
+---- a/scheduler/conf.c
+-+++ b/scheduler/conf.c
+-@@ -3083,6 +3083,26 @@ read_cupsd_conf(cups_file_t *fp)	/* I - File to read from */
+-       cupsd_listener_t	*lis;		/* New listeners array */
+- 
+- 
+-+     /*
+-+      * If we are launched on-demand, do not use domain sockets from the config
+-+      * file.  Also check that the domain socket path is not too long...
+-+      */
+-+
+-+#ifdef HAVE_ONDEMAND
+-+      if (*value == '/' && OnDemand)
+-+      {
+-+        if (strcmp(value, CUPS_DEFAULT_DOMAINSOCKET))
+-+          cupsdLogMessage(CUPSD_LOG_INFO, "Ignoring %s address %s at line %d - only using domain socket from launchd/systemd.", line, value, linenum);
+-+        continue;
+-+      }
+-+#endif // HAVE_ONDEMAND
+-+
+-+      if (*value == '/' && strlen(value) > (sizeof(addr->addr.un.sun_path) - 1))
+-+      {
+-+        cupsdLogMessage(CUPSD_LOG_INFO, "Ignoring %s address %s at line %d - too long.", line, value, linenum);
+-+        continue;
+-+      }
+-+
+-      /*
+-       * Get the address list...
+-       */
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 5d4b6f00acae..5735d193fe5f 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -19,6 +19,7 @@
+ , libpaper ? null
+ , coreutils
+ , nixosTests
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,7 +34,11 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "lib" "dev" "man" ];
+ 
+   patches = [
+-    ./2.4.8-CVE-2024-35235.patch
++    (fetchpatch {
++      name = "CVE-2024-35235.patch";
++      url = "https://github.com/OpenPrinting/cups/commit/b273a1f29bda87317c551614cf9ab6125f56e317.patch";
++      hash = "sha256-nzWKEMOEBKZMjqVPl2mcATtXZSrh++yhv9VMvbA+49E=";
++    })
+   ];
+ 
+   postPatch = ''

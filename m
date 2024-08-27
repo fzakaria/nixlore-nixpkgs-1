@@ -1,53 +1,60 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.matplotlib: remove upstreamed patch
-Date: Tue, 27 Aug 2024 18:20:02 +0000
-Message-ID: <337762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.matplotlib: remove upstreamed patch
+Date: Tue, 27 Aug 2024 18:20:03 +0000
+Message-ID: <337762.patch.8888333686f3@nixpkgs.nixlore.dev>
+In-Reply-To: <337762@nixpkgs.nixlore.dev>
+References: <337762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337762/commits/8888333686f3da12e2e65ea02512ae37667e8681
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes the build on Darwin.
 
 Fixes: 513074bb9b4d8f5c1f025300a9cbfaeba79efa92
-
-cc @K900
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../matplotlib/darwin-sandbox-crash.patch          | 14 --------------
+ .../python-modules/matplotlib/default.nix          |  6 ------
+ 2 files changed, 20 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/matplotlib/darwin-sandbox-crash.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337762
-base-commit: 903fa485a48a97dbae446953fd87b3b245c9c2d4
+diff --git a/pkgs/development/python-modules/matplotlib/darwin-sandbox-crash.patch b/pkgs/development/python-modules/matplotlib/darwin-sandbox-crash.patch
+deleted file mode 100644
+index 883f1edc8be0..000000000000
+--- a/pkgs/development/python-modules/matplotlib/darwin-sandbox-crash.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+---- a/lib/matplotlib/font_manager.py
+-+++ b/lib/matplotlib/font_manager.py
+-@@ -266,8 +266,11 @@ def _get_fontconfig_fonts():
+- @lru_cache
+- def _get_macos_fonts():
+-     """Cache and list the font paths known to ``system_profiler SPFontsDataType``."""
+--    d, = plistlib.loads(
+--        subprocess.check_output(["system_profiler", "-xml", "SPFontsDataType"]))
+-+    try:
+-+        d, = plistlib.loads(
+-+            subprocess.check_output(["system_profiler", "-xml", "SPFontsDataType"]))
+-+    except (OSError, subprocess.CalledProcessError, plistlib.InvalidFileException):
+-+        return []
+-     return [Path(entry["path"]) for entry in d["_items"]]
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 9282fe02f30f..2bcf4d246c45 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -100,12 +100,6 @@ buildPythonPackage rec {
+     hash = "sha256-3gaxm425XdM9DcF8kmx8nr7Z9XIHS2+sT2UGimgU0BA=";
+   };
+ 
+-  patches = lib.optionals stdenv.isDarwin [
+-    # Don't crash when running in Darwin sandbox
+-    # Submitted upstream: https://github.com/matplotlib/matplotlib/pull/28498
+-    ./darwin-sandbox-crash.patch
+-  ];
+-
+   env.XDG_RUNTIME_DIR = "/tmp";
+ 
+   # Matplotlib tries to find Tcl/Tk by opening a Tk window and asking the

@@ -1,35 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobuf_27: 27.3 -> 27.4
-Date: Tue, 27 Aug 2024 21:28:33 +0000
-Message-ID: <337804.patch.8c45ce78166c@nixpkgs.nixlore.dev>
-In-Reply-To: <337804@nixpkgs.nixlore.dev>
-References: <337804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flask-security: 5.5.0 -> 5.5.2
+Date: Tue, 27 Aug 2024 21:30:59 +0000
+Message-ID: <337583.c2313615261@nixpkgs.nixlore.dev>
+In-Reply-To: <337583@nixpkgs.nixlore.dev>
+References: <337583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337804/commits/8c45ce78166ccb9bc08eb9eb9eca67103b443dc1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337583#issuecomment-2313615261
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/protocolbuffers/protobuf/compare/v27.3...v27.4
+Result of `nixpkgs-review pr 337583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog:
-https://github.com/protocolbuffers/protobuf/releases/tag/v27.4
----
- pkgs/development/libraries/protobuf/27.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  12 packages built:
 
-diff --git a/pkgs/development/libraries/protobuf/27.nix b/pkgs/development/libraries/protobuf/27.nix
-index 258ae10bd83d..9945587daecc 100644
---- a/pkgs/development/libraries/protobuf/27.nix
-+++ b/pkgs/development/libraries/protobuf/27.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix ({
--  version = "27.3";
--  hash = "sha256-JZtRNGjAns1VJ+0831AzgOaBQkHAnnLxeXs4SoXlXpE=";
-+  version = "27.4";
-+  hash = "sha256-PejX1RlEw8ASU7vWMdpQ8WaPJrxURK01GXBx+pvwV4I=";
- } // args)
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python311Packages.flask-security
+- python311Packages.flask-security.dist
+- python311Packages.flask-sqlalchemy-lite
+- python311Packages.flask-sqlalchemy-lite.dist
+- python312Packages.flask-security
+- python312Packages.flask-security.dist
+- python312Packages.flask-sqlalchemy-lite
+- python312Packages.flask-sqlalchemy-lite.dist

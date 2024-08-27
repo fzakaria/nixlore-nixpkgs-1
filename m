@@ -1,36 +1,72 @@
 From: "Matteo Pacini" <m@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pcsx2-bin: 2.1.17 -> 2.1.116
-Date: Tue, 27 Aug 2024 15:28:46 +0000
-Message-ID: <337733.patch.23cd1324dcd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pcsx2-bin: simplified updateScript
+Date: Tue, 27 Aug 2024 15:28:47 +0000
+Message-ID: <337733.patch.ebaf3f00acf6@nixpkgs.nixlore.dev>
 In-Reply-To: <337733@nixpkgs.nixlore.dev>
 References: <337733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337733/commits/23cd1324dcd384b245ec6107844a646433f0f5a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337733/commits/ebaf3f00acf638862db61cf1852eddf53e476adb
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pc/pcsx2-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pc/pcsx2-bin/update.sh | 39 ++++++-----------------------
+ 1 file changed, 8 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/by-name/pc/pcsx2-bin/package.nix b/pkgs/by-name/pc/pcsx2-bin/package.nix
-index cb38ebac1c76..be8b07aab425 100644
---- a/pkgs/by-name/pc/pcsx2-bin/package.nix
-+++ b/pkgs/by-name/pc/pcsx2-bin/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/pc/pcsx2-bin/update.sh b/pkgs/by-name/pc/pcsx2-bin/update.sh
+index 872899694278..8748a75a3bbc 100755
+--- a/pkgs/by-name/pc/pcsx2-bin/update.sh
++++ b/pkgs/by-name/pc/pcsx2-bin/update.sh
+@@ -3,41 +3,18 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "pcsx2-bin";
--  version = "2.1.17";
-+  version = "2.1.116";
+ set -euo pipefail
  
-   src = fetchurl {
-     url = "https://github.com/PCSX2/pcsx2/releases/download/v${finalAttrs.version}/pcsx2-v${finalAttrs.version}-macos-Qt.tar.xz";
--    hash = "sha256-WuxvMcGuCyTAc99JkUjG0qcV7SXWy9fmaZR0+8iGepQ=";
-+    hash = "sha256-QKblXvqziToYOhSf7k9c/5J5NviRqo4NBLFCN1Q+0VA=";
-   };
+-ROOT="$(dirname "$(readlink -f "$0")")"
+-if [[ ! "$(basename "$ROOT")" == "pcsx2-bin" || ! -f "$ROOT/package.nix" ]]; then
+-    echo "error: Not in the pcsx2-bin folder" >&2
+-    exit 1
+-fi
+-
+-PACKAGE_NIX="$ROOT/package.nix"
++cd "$(dirname "$0")" || exit 1
  
-   nativeBuildInputs = [ makeWrapper ];
+-# Grab latest (pre)release version
+-PCSX2_LATEST_VER="$(curl --fail -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/PCSX2/pcsx2/releases" | jq -r '.[0].tag_name' | sed 's/^v//')"
+-PCSX2_CURRENT_VER="$(grep -oP 'version = "\K[^"]+' "$PACKAGE_NIX")"
++# Grab latest version, ignoring "latest" and "preview" tags
++LATEST_VER="$(curl --fail -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/PCSX2/pcsx2/releases" | jq -r '.[0].tag_name' | sed 's/^v//')"
++CURRENT_VER="$(grep -oP 'version = "\K[^"]+' package.nix)"
+ 
+-if [[ "$PCSX2_LATEST_VER" == "$PCSX2_CURRENT_VER" ]]; then
++if [[ "$LATEST_VER" == "$CURRENT_VER" ]]; then
+     echo "pcsx2-bin is up-to-date"
+     exit 0
+ fi
+ 
+-get_hash() {
+-    # $1: URL
+-    nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$1")"
+-}
+-
+-replace_hash_in_file() {
+-    # $1: file
+-    # $2: new hash
+-    sed -i "s#hash = \".*\"#hash = \"$2\"#g" "$1"
+-}
+-
+-replace_version_in_file() {
+-    # $1: file
+-    # $2: new version
+-    sed -i "s#version = \".*\";#version = \"$2\";#g" "$1"
+-}
+-
+-PCSX2_DARWIN_HASH="$(get_hash "https://github.com/PCSX2/pcsx2/releases/download/v${PCSX2_LATEST_VER}/pcsx2-v${PCSX2_LATEST_VER}-macos-Qt.tar.xz")"
++HASH="$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 "https://github.com/PCSX2/pcsx2/releases/download/v${LATEST_VER}/pcsx2-v${LATEST_VER}-macos-Qt.tar.xz")")"
+ 
+-replace_hash_in_file "$PACKAGE_NIX" "$PCSX2_DARWIN_HASH"
+-replace_version_in_file "$PACKAGE_NIX" "$PCSX2_LATEST_VER"
++sed -i "s#hash = \".*\"#hash = \"$HASH\"#g" package.nix
++sed -i "s#version = \".*\";#version = \"$LATEST_VER\";#g" package.nix

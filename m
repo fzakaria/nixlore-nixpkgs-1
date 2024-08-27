@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerpipe: 0.4.2 -> 0.4.3
-Date: Tue, 27 Aug 2024 20:46:58 +0000
-Message-ID: <337192.c2313504575@nixpkgs.nixlore.dev>
-In-Reply-To: <337192@nixpkgs.nixlore.dev>
-References: <337192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] obs-studio-plugins: updates 2024-08-25
+Date: Tue, 27 Aug 2024 20:47:04 +0000
+Message-ID: <337337.merged.1724791624@nixpkgs.nixlore.dev>
+In-Reply-To: <337337@nixpkgs.nixlore.dev>
+References: <337337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337192#issuecomment-2313504575
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337337
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337796
+Merged into master as 7e57f75b08215508cd511d37133a6d6df1984244.

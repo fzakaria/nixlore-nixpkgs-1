@@ -1,49 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mxwee" <mxwee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xdoctest: 1.1.6 -> 1.2.0
-Date: Tue, 27 Aug 2024 04:54:28 +0000
-Message-ID: <337629.patch.6b0fbdd01c54@nixpkgs.nixlore.dev>
-In-Reply-To: <337629@nixpkgs.nixlore.dev>
-References: <337629@nixpkgs.nixlore.dev>
+Subject: Package request: AppMenu Plugin for XFCE4 & Mate
+Date: Tue, 27 Aug 2024 04:57:25 +0000
+Message-ID: <337630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337629/commits/6b0fbdd01c541a6cb5b5515a00a8e1e44b29e4e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337630
+X-GitHub-Login: mxwee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xdoctest/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Vala Panel Application Menu is a Global Menu applet for use with Vala Panel, xfce4-panel and mate-panel.
 
-diff --git a/pkgs/development/python-modules/xdoctest/default.nix b/pkgs/development/python-modules/xdoctest/default.nix
-index 7965d1db3efa..db4865f48e29 100644
---- a/pkgs/development/python-modules/xdoctest/default.nix
-+++ b/pkgs/development/python-modules/xdoctest/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   setuptools,
-   wheel,
-   pytestCheckHook,
-@@ -10,16 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "xdoctest";
--  version = "1.1.6";
-+  version = "1.2.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "Erotemic";
-     repo = "xdoctest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-L/RtD/e0ubW3j4623HQGfowXQYZjl7dDfwwbfxm3ll8=";
-+    hash = "sha256-1c3wnQ30J2OfnBffzGfPPt9St8VpLGmFGbifzbw+cOc=";
-   };
- 
-   nativeBuildInputs = [
+**[Metadata](https://api.github.com/repos/rilian-la-te/vala-panel-appmenu)**
+
+* homepage URL: https://github.com/rilian-la-te/vala-panel-appmenu
+* source URL: https://github.com/rilian-la-te/vala-panel-appmenu.git
+* license: GNU LGPL-3
+* platforms: unix, linux, darwin, xfce4
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337630

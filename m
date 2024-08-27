@@ -1,30 +1,17 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] TEST
-Date: Tue, 27 Aug 2024 20:07:06 +0000
-Message-ID: <337784.patch.f5376de5cf5b@nixpkgs.nixlore.dev>
-In-Reply-To: <337784@nixpkgs.nixlore.dev>
-References: <337784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [24.05] Various Electron backports
+Date: Tue, 27 Aug 2024 20:07:27 +0000
+Message-ID: <337776.c2313412581@nixpkgs.nixlore.dev>
+In-Reply-To: <337776@nixpkgs.nixlore.dev>
+References: <337776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337784/commits/f5376de5cf5b149b410b683edce515aaa14536f7
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337776#issuecomment-2313412581
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Okay, I *think* I have all the relevant Electron commits in this now, but it could definitely use double‐checking…
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 611e8a43805c..0b8ee1a0d66e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -226411,6 +226411,7 @@ self: {
-        ];
-        description = "Haskell binding to OpenCV-3.x extra modules";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "opencv-raw" = callPackage
+I’ll work on getting the PRs for the software this would break backported.

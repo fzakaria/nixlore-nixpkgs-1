@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/53] nixos/services.fcgiwrap: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:34 +0000
-Message-ID: <337799.patch.4331b3bae40c@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/53] nixos/services.garage: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:35 +0000
+Message-ID: <337799.patch.23fc1ef99ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/4331b3bae40c7091ccfe2bee9850f7ae3d045ccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/23fc1ef99ab33edd9e26b259a5f59e98ec492eef
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-servers/fcgiwrap.nix | 63 +++++++++----------
- 1 file changed, 30 insertions(+), 33 deletions(-)
+ nixos/modules/services/web-servers/garage.nix | 47 +++++++++----------
+ 1 file changed, 22 insertions(+), 25 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/fcgiwrap.nix b/nixos/modules/services/web-servers/fcgiwrap.nix
-index 6824938fe5a0..f49f0a1fcefa 100644
---- a/nixos/modules/services/web-servers/fcgiwrap.nix
-+++ b/nixos/modules/services/web-servers/fcgiwrap.nix
-@@ -4,20 +4,17 @@
+diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+index bfc3fed4a2a5..757d6f01fe81 100644
+--- a/nixos/modules/services/web-servers/garage.nix
++++ b/nixos/modules/services/web-servers/garage.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
@@ -28,163 +28,116 @@ index 6824938fe5a0..f49f0a1fcefa 100644
 -with lib;
 -
  let
-   forEachInstance =
-     f:
--    flip mapAttrs' config.services.fcgiwrap.instances (
--      name: cfg: nameValuePair "fcgiwrap-${name}" (f cfg)
-+    lib.flip lib.mapAttrs' config.services.fcgiwrap.instances (
-+      name: cfg: lib.nameValuePair "fcgiwrap-${name}" (f cfg)
-     );
+   cfg = config.services.garage;
+   toml = pkgs.formats.toml { };
+@@ -14,22 +11,22 @@ let
  
+   anyHasPrefix =
+     prefix: strOrList:
+-    if isString strOrList then
+-      hasPrefix prefix strOrList
++    if lib.isString strOrList then
++      lib.hasPrefix prefix strOrList
+     else
+-      any ({ path, ... }: hasPrefix prefix path) strOrList;
++      lib.any ({ path, ... }: lib.hasPrefix prefix path) strOrList;
  in
  {
-   imports =
--    forEach
-+    lib.forEach
-       [
-         "enable"
-         "user"
-@@ -28,7 +25,7 @@ in
-       ]
-       (
-         attr:
--        mkRemovedOptionModule [ "services" "fcgiwrap" attr ] ''
-+        lib.mkRemovedOptionModule [ "services" "fcgiwrap" attr ] ''
-           The global shared fcgiwrap instance is no longer supported due to
-           security issues.
-           Isolated instances should instead be configured through
-@@ -36,22 +33,22 @@ in
-         ''
-       );
- 
--  options.services.fcgiwrap.instances = mkOption {
-+  options.services.fcgiwrap.instances = lib.mkOption {
-     description = "Configuration for fcgiwrap instances.";
-     default = { };
--    type = types.attrsOf (
--      types.submodule (
-+    type = lib.types.attrsOf (
-+      lib.types.submodule (
-         { config, ... }:
-         {
-           options = {
--            process.prefork = mkOption {
--              type = types.ints.positive;
-+            process.prefork = lib.mkOption {
-+              type = lib.types.ints.positive;
-               default = 1;
-               description = "Number of processes to prefork.";
-             };
- 
--            process.user = mkOption {
--              type = types.nullOr types.str;
-+            process.user = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-               default = null;
-               description = ''
-                 User as which this instance of fcgiwrap will be run.
-@@ -59,14 +56,14 @@ in
-               '';
-             };
- 
--            process.group = mkOption {
--              type = types.nullOr types.str;
-+            process.group = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-               default = null;
-               description = "Group as which this instance of fcgiwrap will be run.";
-             };
- 
--            socket.type = mkOption {
--              type = types.enum [
-+            socket.type = lib.mkOption {
-+              type = lib.types.enum [
-                 "unix"
-                 "tcp"
-                 "tcp6"
-@@ -75,8 +72,8 @@ in
-               description = "Socket type: 'unix', 'tcp' or 'tcp6'.";
-             };
- 
--            socket.address = mkOption {
--              type = types.str;
-+            socket.address = lib.mkOption {
-+              type = lib.types.str;
-               default = "/run/fcgiwrap-${config._module.args.name}.sock";
-               example = "1.2.3.4:5678";
-               description = ''
-@@ -85,26 +82,26 @@ in
-               '';
-             };
- 
--            socket.user = mkOption {
--              type = types.nullOr types.str;
-+            socket.user = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-               default = null;
-               description = ''
-                 User to be set as owner of the UNIX socket.
-               '';
-             };
- 
--            socket.group = mkOption {
--              type = types.nullOr types.str;
-+            socket.group = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-               default = null;
-               description = ''
-                 Group to be set as owner of the UNIX socket.
-               '';
-             };
- 
--            socket.mode = mkOption {
--              type = types.nullOr types.str;
-+            socket.mode = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-               default = if config.socket.type == "unix" then "0600" else null;
--              defaultText = literalExpression ''
-+              defaultText = lib.literalExpression ''
-                 if config.socket.type == "unix" then "0600" else null
-               '';
-               description = ''
-@@ -119,8 +116,8 @@ in
+   meta = {
+     doc = ./garage.md;
+-    maintainers = [ maintainers.mjm ];
++    maintainers = [ lib.maintainers.mjm ];
    };
  
-   config = {
--    assertions = concatLists (
--      mapAttrsToList (name: cfg: [
-+    assertions = lib.concatLists (
-+      lib.mapAttrsToList (name: cfg: [
-         {
-           assertion = cfg.socket.type == "unix" -> cfg.socket.user != null;
-           message = "Socket owner is required for the UNIX socket type.";
-@@ -146,17 +143,17 @@ in
+   options.services.garage = {
+-    enable = mkEnableOption "Garage Object Storage (S3 compatible)";
++    enable = lib.mkEnableOption "Garage Object Storage (S3 compatible)";
  
-     systemd.services = forEachInstance (cfg: {
-       after = [ "nss-user-lookup.target" ];
--      wantedBy = optional (cfg.socket.type != "unix") "multi-user.target";
-+      wantedBy = lib.optional (cfg.socket.type != "unix") "multi-user.target";
+-    extraEnvironment = mkOption {
+-      type = types.attrsOf types.str;
++    extraEnvironment = lib.mkOption {
++      type = lib.types.attrsOf lib.types.str;
+       description = "Extra environment variables to pass to the Garage server.";
+       default = { };
+       example = {
+@@ -37,14 +34,14 @@ in
+       };
+     };
  
-       serviceConfig =
-         {
-           ExecStart = ''
-             ${pkgs.fcgiwrap}/sbin/fcgiwrap ${
--              cli.toGNUCommandLineShell { } (
-+              lib.cli.toGNUCommandLineShell { } (
-                 {
-                   c = cfg.process.prefork;
-                 }
--                // (optionalAttrs (cfg.socket.type != "unix") {
-+                // (lib.optionalAttrs (cfg.socket.type != "unix") {
-                   s = "${cfg.socket.type}:${cfg.socket.address}";
-                 })
-               )
-@@ -178,7 +175,7 @@ in
+-    environmentFile = mkOption {
+-      type = types.nullOr types.path;
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       description = "File containing environment variables to be passed to the Garage server.";
+       default = null;
+     };
  
-     systemd.sockets = forEachInstance (
-       cfg:
--      mkIf (cfg.socket.type == "unix") {
-+      lib.mkIf (cfg.socket.type == "unix") {
-         wantedBy = [ "sockets.target" ];
-         socketConfig = {
-           ListenStream = cfg.socket.address;
+-    logLevel = mkOption {
+-      type = types.enum ([
++    logLevel = lib.mkOption {
++      type = lib.types.enum ([
+         "error"
+         "warn"
+         "info"
+@@ -56,18 +53,18 @@ in
+       description = "Garage log level, see <https://garagehq.deuxfleurs.fr/documentation/quick-start/#launching-the-garage-server> for examples.";
+     };
+ 
+-    settings = mkOption {
+-      type = types.submodule {
++    settings = lib.mkOption {
++      type = lib.types.submodule {
+         freeformType = toml.type;
+ 
+         options = {
+-          metadata_dir = mkOption {
++          metadata_dir = lib.mkOption {
+             default = "/var/lib/garage/meta";
+-            type = types.path;
++            type = lib.types.path;
+             description = "The metadata directory, put this on a fast disk (e.g. SSD) if possible.";
+           };
+ 
+-          data_dir = mkOption {
++          data_dir = lib.mkOption {
+             default = "/var/lib/garage/data";
+             example = [
+               {
+@@ -75,7 +72,7 @@ in
+                 capacity = "2T";
+               }
+             ];
+-            type = with types; either path (listOf attrs);
++            type = with lib.types; either path (listOf attrs);
+             description = ''
+               The directory in which Garage will store the data blocks of objects. This folder can be placed on an HDD.
+               Since v0.9.0, Garage supports multiple data directories, refer to https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#data_dir for the exact format.
+@@ -86,13 +83,13 @@ in
+       description = "Garage configuration, see <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/> for reference.";
+     };
+ 
+-    package = mkOption {
+-      type = types.package;
++    package = lib.mkOption {
++      type = lib.types.package;
+       description = "Garage package to use, needs to be set explicitly. If you are upgrading from a major version, please read NixOS and Garage release notes for upgrade instructions.";
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     environment.etc."garage.toml" = {
+       source = configFile;
+     };
+@@ -128,9 +125,9 @@ in
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/garage server";
+ 
+-        StateDirectory = mkIf (
++        StateDirectory = lib.mkIf (
+           anyHasPrefix "/var/lib/garage" cfg.settings.data_dir
+-          || hasPrefix "/var/lib/garage" cfg.settings.metadata_dir
++          || lib.hasPrefix "/var/lib/garage" cfg.settings.metadata_dir
+         ) "garage";
+         DynamicUser = lib.mkDefault true;
+         ProtectHome = true;

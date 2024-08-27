@@ -1,17 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [24.05] Various Electron backports
-Date: Tue, 27 Aug 2024 20:07:27 +0000
-Message-ID: <337776.c2313412581@nixpkgs.nixlore.dev>
-In-Reply-To: <337776@nixpkgs.nixlore.dev>
-References: <337776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
+Date: Tue, 27 Aug 2024 20:07:51 +0000
+Message-ID: <337781.rc1733452242@nixpkgs.nixlore.dev>
+In-Reply-To: <337781.patch.480915cd1515@nixpkgs.nixlore.dev>
+References: <337781@nixpkgs.nixlore.dev> <337781.patch.480915cd1515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337776#issuecomment-2313412581
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#discussion_r1733452242
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I *think* I have all the relevant Electron commits in this now, but it could definitely use double‐checking…
+> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "servo";
+> +  version = "unstable-2024-08-09";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "servo";
+> +    repo = pname;
 
-I’ll work on getting the PRs for the software this would break backported.
+```suggestion
+    repo = "servo";
+```
+#277994

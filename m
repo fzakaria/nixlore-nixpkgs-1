@@ -1,166 +1,292 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/53] nixos/services.matomo: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:10 +0000
-Message-ID: <337799.patch.f831cacddfee@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/53] nixos/services.mattermost: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:11 +0000
+Message-ID: <337799.patch.fbf818c416be@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/f831cacddfee8558e7c7e4955daac7c23db1415a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/fbf818c416beefa5a56f3eaa8e512cee1bcf3484
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/matomo.nix | 55 +++++++++++-----------
- 1 file changed, 27 insertions(+), 28 deletions(-)
+ .../modules/services/web-apps/mattermost.nix  | 109 +++++++++---------
+ 1 file changed, 53 insertions(+), 56 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index a4bc04edf064..d9287dcee1be 100644
---- a/nixos/modules/services/web-apps/matomo.nix
-+++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -1,5 +1,4 @@
- { config, lib, options, pkgs, ... }:
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index 4f12774327f2..4fd002edb6a0 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -4,9 +4,6 @@
+   lib,
+   ...
+ }:
+-
 -with lib;
+-
  let
-   cfg = config.services.matomo;
-   fpm = config.services.phpfpm.pools.${pool};
-@@ -14,12 +13,12 @@ let
  
- in {
-   imports = [
--    (mkRenamedOptionModule [ "services" "piwik" "enable" ] [ "services" "matomo" "enable" ])
--    (mkRenamedOptionModule [ "services" "piwik" "webServerUser" ] [ "services" "matomo" "webServerUser" ])
--    (mkRemovedOptionModule [ "services" "piwik" "phpfpmProcessManagerConfig" ] "Use services.phpfpm.pools.<name>.settings")
--    (mkRemovedOptionModule [ "services" "matomo" "phpfpmProcessManagerConfig" ] "Use services.phpfpm.pools.<name>.settings")
--    (mkRenamedOptionModule [ "services" "piwik" "nginx" ] [ "services" "matomo" "nginx" ])
--    (mkRenamedOptionModule [ "services" "matomo" "periodicArchiveProcessingUrl" ] [ "services" "matomo" "hostname" ])
-+    (lib.mkRenamedOptionModule [ "services" "piwik" "enable" ] [ "services" "matomo" "enable" ])
-+    (lib.mkRenamedOptionModule [ "services" "piwik" "webServerUser" ] [ "services" "matomo" "webServerUser" ])
-+    (lib.mkRemovedOptionModule [ "services" "piwik" "phpfpmProcessManagerConfig" ] "Use services.phpfpm.pools.<name>.settings")
-+    (lib.mkRemovedOptionModule [ "services" "matomo" "phpfpmProcessManagerConfig" ] "Use services.phpfpm.pools.<name>.settings")
-+    (lib.mkRenamedOptionModule [ "services" "piwik" "nginx" ] [ "services" "matomo" "nginx" ])
-+    (lib.mkRenamedOptionModule [ "services" "matomo" "periodicArchiveProcessingUrl" ] [ "services" "matomo" "hostname" ])
-   ];
+   cfg = config.services.mattermost;
+@@ -24,14 +21,14 @@ let
+       useSudo ? true,
+     }:
+     ''
+-      if ! test -e ${escapeShellArg "${statePath}/.db-created"}; then
+-        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${escapeShellArg config.services.postgresql.superUser} \\"}
++      if ! test -e ${lib.escapeShellArg "${statePath}/.db-created"}; then
++        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${lib.escapeShellArg config.services.postgresql.superUser} \\"}
+           ${postgresPackage}/bin/psql postgres -c \
+             "CREATE ROLE ${localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${localDatabasePassword}'"
+-        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${escapeShellArg config.services.postgresql.superUser} \\"}
++        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${lib.escapeShellArg config.services.postgresql.superUser} \\"}
+           ${postgresPackage}/bin/createdb \
+-            --owner ${escapeShellArg localDatabaseUser} ${escapeShellArg localDatabaseName}
+-        touch ${escapeShellArg "${statePath}/.db-created"}
++            --owner ${lib.escapeShellArg localDatabaseUser} ${lib.escapeShellArg localDatabaseName}
++        touch ${lib.escapeShellArg "${statePath}/.db-created"}
+       fi
+     '';
  
+@@ -88,7 +85,7 @@ let
+         preferLocalBuild = true;
+       };
+ 
+-  mattermostConfWithoutPlugins = recursiveUpdate {
++  mattermostConfWithoutPlugins = lib.recursiveUpdate {
+     ServiceSettings.SiteURL = cfg.siteUrl;
+     ServiceSettings.ListenAddress = cfg.listenAddress;
+     TeamSettings.SiteName = cfg.siteName;
+@@ -98,7 +95,7 @@ let
+     PluginSettings.ClientDirectory = "${cfg.statePath}/plugins/client";
+   } cfg.extraConfig;
+ 
+-  mattermostConf = recursiveUpdate mattermostConfWithoutPlugins (
++  mattermostConf = lib.recursiveUpdate mattermostConfWithoutPlugins (
+     lib.optionalAttrs (mattermostPlugins != null) {
+       PluginSettings = {
+         Enable = true;
+@@ -113,32 +110,32 @@ in
+ {
    options = {
-@@ -27,8 +26,8 @@ in {
-       # NixOS PR for database setup: https://github.com/NixOS/nixpkgs/pull/6963
-       # Matomo issue for automatic Matomo setup: https://github.com/matomo-org/matomo/issues/10257
-       # TODO: find a nice way to do this when more NixOS MySQL and / or Matomo automatic setup stuff is implemented.
--      enable = mkOption {
+     services.mattermost = {
+-      enable = mkEnableOption "Mattermost chat server";
++      enable = lib.mkEnableOption "Mattermost chat server";
+ 
+-      package = mkPackageOption pkgs "mattermost" { };
++      package = lib.mkPackageOption pkgs "mattermost" { };
+ 
+-      statePath = mkOption {
+-        type = types.str;
++      statePath = lib.mkOption {
++        type = lib.types.str;
+         default = "/var/lib/mattermost";
+         description = "Mattermost working directory";
+       };
+ 
+-      siteUrl = mkOption {
+-        type = types.str;
++      siteUrl = lib.mkOption {
++        type = lib.types.str;
+         example = "https://chat.example.com";
+         description = ''
+           URL this Mattermost instance is reachable under, without trailing slash.
+         '';
+       };
+ 
+-      siteName = mkOption {
+-        type = types.str;
++      siteName = lib.mkOption {
++        type = lib.types.str;
+         default = "Mattermost";
+         description = "Name of this Mattermost site.";
+       };
+ 
+-      listenAddress = mkOption {
+-        type = types.str;
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
+         default = ":8065";
+         example = "[::1]:8065";
+         description = ''
+@@ -146,8 +143,8 @@ in
+         '';
+       };
+ 
+-      mutableConfig = mkOption {
 -        type = types.bool;
-+      enable = lib.mkOption {
++      mutableConfig = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
          description = ''
-           Enable Matomo web analytics with php-fpm backend.
-@@ -36,10 +35,10 @@ in {
+           Whether the Mattermost config.json is writeable by Mattermost.
+@@ -163,8 +160,8 @@ in
          '';
        };
  
--      package = mkPackageOption pkgs "matomo" { };
-+      package = lib.mkPackageOption pkgs "matomo" { };
- 
--      webServerUser = mkOption {
--        type = types.nullOr types.str;
-+      webServerUser = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "lighttpd";
-         description = ''
-@@ -50,8 +49,8 @@ in {
-         '';
-       };
- 
--      periodicArchiveProcessing = mkOption {
+-      preferNixConfig = mkOption {
 -        type = types.bool;
-+      periodicArchiveProcessing = lib.mkOption {
++      preferNixConfig = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           If both mutableConfig and this option are set, the Nix configuration
+@@ -173,19 +170,19 @@ in
+         '';
+       };
+ 
+-      extraConfig = mkOption {
+-        type = types.attrs;
++      extraConfig = lib.mkOption {
++        type = lib.types.attrs;
+         default = { };
+         description = ''
+           Additional configuration options as Nix attribute set in config.json schema.
+         '';
+       };
+ 
+-      plugins = mkOption {
+-        type = types.listOf (
+-          types.oneOf [
+-            types.path
+-            types.package
++      plugins = lib.mkOption {
++        type = lib.types.listOf (
++          lib.types.oneOf [
++            lib.types.path
++            lib.types.package
+           ]
+         );
+         default = [ ];
+@@ -196,8 +193,8 @@ in
+           .tar.gz files.
+         '';
+       };
+-      environmentFile = mkOption {
+-        type = types.nullOr types.path;
++      environmentFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
+         default = null;
+         description = ''
+           Environment file (see {manpage}`systemd.exec(5)`
+@@ -213,48 +210,48 @@ in
+         '';
+       };
+ 
+-      localDatabaseCreate = mkOption {
+-        type = types.bool;
++      localDatabaseCreate = lib.mkOption {
 +        type = lib.types.bool;
          default = true;
          description = ''
-           Enable periodic archive processing, which generates aggregated reports from the visits.
-@@ -64,10 +63,10 @@ in {
+           Create a local PostgreSQL database for Mattermost automatically.
          '';
        };
  
--      hostname = mkOption {
+-      localDatabaseName = mkOption {
 -        type = types.str;
-+      hostname = lib.mkOption {
++      localDatabaseName = lib.mkOption {
 +        type = lib.types.str;
-         default = "${user}.${config.networking.fqdnOrHostName}";
--        defaultText = literalExpression ''
-+        defaultText = lib.literalExpression ''
-           "${user}.''${config.${options.networking.fqdnOrHostName}}"
-         '';
-         example = "matomo.yourdomain.org";
-@@ -77,9 +76,9 @@ in {
+         default = "mattermost";
+         description = ''
+           Local Mattermost database name.
          '';
        };
  
--      nginx = mkOption {
--        type = types.nullOr (types.submodule (
--          recursiveUpdate
-+      nginx = lib.mkOption {
-+        type = lib.types.nullOr (lib.types.submodule (
-+          lib.recursiveUpdate
-             (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
-             {
-               # enable encryption by default,
-@@ -90,7 +89,7 @@ in {
-         )
-         );
-         default = null;
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             serverAliases = [
-               "matomo.''${config.networking.domain}"
-@@ -112,8 +111,8 @@ in {
+-      localDatabaseUser = mkOption {
+-        type = types.str;
++      localDatabaseUser = lib.mkOption {
++        type = lib.types.str;
+         default = "mattermost";
+         description = ''
+           Local Mattermost database username.
+         '';
+       };
+ 
+-      localDatabasePassword = mkOption {
+-        type = types.str;
++      localDatabasePassword = lib.mkOption {
++        type = lib.types.str;
+         default = "mmpgsecret";
+         description = ''
+           Password for local Mattermost database user.
+         '';
+       };
+ 
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "mattermost";
+         description = ''
+           User which runs the Mattermost service.
+         '';
+       };
+ 
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "mattermost";
+         description = ''
+           Group which runs the Mattermost service.
+@@ -262,10 +259,10 @@ in
+       };
+ 
+       matterircd = {
+-        enable = mkEnableOption "Mattermost IRC bridge";
+-        package = mkPackageOption pkgs "matterircd" { };
+-        parameters = mkOption {
+-          type = types.listOf types.str;
++        enable = lib.mkEnableOption "Mattermost IRC bridge";
++        package = lib.mkPackageOption pkgs "matterircd" { };
++        parameters = lib.mkOption {
++          type = lib.types.listOf lib.types.str;
+           default = [ ];
+           example = [
+             "-mmserver chat.example.com"
+@@ -280,9 +277,9 @@ in
      };
    };
  
--  config = mkIf cfg.enable {
--    warnings = mkIf (cfg.nginx != null && cfg.webServerUser != null) [
-+  config = lib.mkIf cfg.enable {
-+    warnings = lib.mkIf (cfg.nginx != null && cfg.webServerUser != null) [
-       "If services.matomo.nginx is set, services.matomo.nginx.webServerUser is ignored and should be removed."
-     ];
- 
-@@ -210,7 +209,7 @@ in {
+-  config = mkMerge [
+-    (mkIf cfg.enable {
+-      users.users = optionalAttrs (cfg.user == "mattermost") {
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable {
++      users.users = lib.optionalAttrs (cfg.user == "mattermost") {
+         mattermost = {
+           group = cfg.group;
+           uid = config.ids.uids.mattermost;
+@@ -290,7 +287,7 @@ in
+         };
        };
-     };
  
--    systemd.timers.matomo-archive-processing = mkIf cfg.periodicArchiveProcessing {
-+    systemd.timers.matomo-archive-processing = lib.mkIf cfg.periodicArchiveProcessing {
-       description = "Automatically archive Matomo reports every hour";
+-      users.groups = optionalAttrs (cfg.group == "mattermost") {
++      users.groups = lib.optionalAttrs (cfg.group == "mattermost") {
+         mattermost.gid = config.ids.gids.mattermost;
+       };
  
-       wantedBy = [ "timers.target" ];
-@@ -241,7 +240,7 @@ in {
-           error_log = 'stderr'
-           log_errors = on
-         '';
--        settings = mapAttrs (name: mkDefault) {
-+        settings = lib.mapAttrs (name: lib.mkDefault) {
-           "listen.owner" = socketOwner;
-           "listen.group" = "root";
-           "listen.mode" = "0660";
-@@ -258,14 +257,14 @@ in {
-     };
- 
- 
--    services.nginx.virtualHosts = mkIf (cfg.nginx != null) {
-+    services.nginx.virtualHosts = lib.mkIf (cfg.nginx != null) {
-       # References:
-       # https://fralef.me/piwik-hardening-with-nginx-and-php-fpm.html
-       # https://github.com/perusio/piwik-nginx
--      "${cfg.hostname}" = mkMerge [ cfg.nginx {
-+      "${cfg.hostname}" = lib.mkMerge [ cfg.nginx {
-         # don't allow to override the root easily, as it will almost certainly break Matomo.
-         # disadvantage: not shown as default in docs.
--        root = mkForce "${cfg.package}/share";
-+        root = lib.mkForce "${cfg.package}/share";
- 
-         # define locations here instead of as the submodule option's default
-         # so that they can easily be extended with additional locations if required
+@@ -357,17 +354,17 @@ in
+           LimitNOFILE = "49152";
+           EnvironmentFile = cfg.environmentFile;
+         };
+-        unitConfig.JoinsNamespaceOf = mkIf cfg.localDatabaseCreate "postgresql.service";
++        unitConfig.JoinsNamespaceOf = lib.mkIf cfg.localDatabaseCreate "postgresql.service";
+       };
+     })
+-    (mkIf cfg.matterircd.enable {
++    (lib.mkIf cfg.matterircd.enable {
+       systemd.services.matterircd = {
+         description = "Mattermost IRC bridge service";
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           User = "nobody";
+           Group = "nogroup";
+-          ExecStart = "${cfg.matterircd.package}/bin/matterircd ${escapeShellArgs cfg.matterircd.parameters}";
++          ExecStart = "${cfg.matterircd.package}/bin/matterircd ${lib.escapeShellArgs cfg.matterircd.parameters}";
+           WorkingDirectory = "/tmp";
+           PrivateTmp = true;
+           Restart = "always";

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] viber: 21.8.0.11 -> 23.2.0.3
-Date: Tue, 27 Aug 2024 12:30:47 +0000
-Message-ID: <336969.merged.1724761847@nixpkgs.nixlore.dev>
-In-Reply-To: <336969@nixpkgs.nixlore.dev>
-References: <336969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protoc-gen-tonic: 0.4.0 -> 0.4.1, protoc-gen-prost: 0.3.1 -> 0.4.0, protoc-gen-prost-serde: 0.3.0 -> 0.3.1, protoc-gen-prost-crate: 0.4.0 -> 0.4.1
+Date: Tue, 27 Aug 2024 16:31:43 +0000
+Message-ID: <336979.merged.1724776303@nixpkgs.nixlore.dev>
+In-Reply-To: <336979@nixpkgs.nixlore.dev>
+References: <336979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336979
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b8104fddcf2eeb04c74b6653ece7de6544ebac.
+Merged into master as 2fc89ef2b462c683fc666ecbbb13a33e1662aac2.

@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add gitwatch module
-Date: Tue, 27 Aug 2024 05:19:32 +0000
-Message-ID: <337273.rc1732140929@nixpkgs.nixlore.dev>
-In-Reply-To: <337273.patch.de92f7dc040c@nixpkgs.nixlore.dev>
-References: <337273@nixpkgs.nixlore.dev> <337273.patch.de92f7dc040c@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2024 05:23:00 +0000
+Message-ID: <337273.rc1732143208@nixpkgs.nixlore.dev>
+In-Reply-To: <337273.rc1732140929@nixpkgs.nixlore.dev>
+References: <337273@nixpkgs.nixlore.dev> <337273.rc1732140929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337273#discussion_r1732140929
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337273#discussion_r1732143208
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH ';' ${
 > +        lib.makeBinPath [
 
-This is a minor nitpick, can the PATH be injected directly into the script rather than wrapping in an outer script?
+Can you please give me the link on how to do so?

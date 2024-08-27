@@ -1,27 +1,16 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefly-iii-data-importer: init at 1.5.4
-Date: Tue, 27 Aug 2024 19:54:19 +0000
-Message-ID: <331823.rc1733438506@nixpkgs.nixlore.dev>
-In-Reply-To: <331823.rc1704389569@nixpkgs.nixlore.dev>
-References: <331823@nixpkgs.nixlore.dev> <331823.rc1704389569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.7.1 -> 0.7.3
+Date: Tue, 27 Aug 2024 20:26:26 +0000
+Message-ID: <331868.c2313447210@nixpkgs.nixlore.dev>
+In-Reply-To: <331868@nixpkgs.nixlore.dev>
+References: <331868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823#discussion_r1733438506
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331868#issuecomment-2313447210
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    inherit phpPackage;
-> +    tests = nixosTests.firefly-iii-data-importer;
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  postInstall = ''
-> +    mv $out/share/php/${pname}/* $out/
-> +    rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
-
-@savyajha I think what @SuperSandro2000  meant is to first delete the files and then move them
+Successfully created backport PR for `release-24.05`:
+- #337789

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-alerts: 0.6.3 -> 0.6.4
-Date: Tue, 27 Aug 2024 14:25:12 +0000
-Message-ID: <337708.c2312722778@nixpkgs.nixlore.dev>
-In-Reply-To: <337708@nixpkgs.nixlore.dev>
-References: <337708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.149.5 -> 0.149.6
+Date: Tue, 27 Aug 2024 14:25:43 +0000
+Message-ID: <337711.merged.1724768743@nixpkgs.nixlore.dev>
+In-Reply-To: <337711@nixpkgs.nixlore.dev>
+References: <337711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337708#issuecomment-2312722778
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337711
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 76ae96c13cb34d3db160946bc5a27959abf9b6cd.

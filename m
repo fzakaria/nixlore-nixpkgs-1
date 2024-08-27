@@ -1,238 +1,32 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nvidia-container-toolkit: add initial set of tests to check closures
-Date: Tue, 27 Aug 2024 11:19:06 +0000
-Message-ID: <337685.patch.c6df7e8962cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] tests/nvidia-container-toolkit: more getExe
+Date: Tue, 27 Aug 2024 11:19:07 +0000
+Message-ID: <337685.patch.82da0644ffdc@nixpkgs.nixlore.dev>
 In-Reply-To: <337685@nixpkgs.nixlore.dev>
 References: <337685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337685/commits/c6df7e8962ccf3634d674b1e6eeae1bd4f7d465d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337685/commits/82da0644ffdcf6160a828264b819b7d4a678b20b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d665ca4fb2c6c5814a763fa0cd861730d89ef609)
+(cherry picked from commit 1b7f2fe883b0846b7cc99f0da81d50054d175860)
 ---
- .../nvidia-container-toolkit/default.nix      |   3 +
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/nvidia-container-toolkit.nix      | 177 ++++++++++++++++++
- 3 files changed, 181 insertions(+)
- create mode 100644 nixos/tests/nvidia-container-toolkit.nix
+ nixos/tests/nvidia-container-toolkit.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index bd12667a5647..d4645e343d15 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-@@ -60,6 +60,8 @@
-           /usr/local/nvidia/lib64.
-         '';
-       };
-+
-+      package = lib.mkPackageOption pkgs "nvidia-container-toolkit" { };
-     };
- 
-   };
-@@ -118,6 +120,7 @@
-           let
-             script = pkgs.callPackage ./cdi-generate.nix {
-               inherit (config.hardware.nvidia-container-toolkit) mounts;
-+              nvidia-container-toolkit = config.hardware.nvidia-container-toolkit.package;
-               nvidia-driver = config.hardware.nvidia.package;
-             };
-           in
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a15b0702f8d3..34108abdefc7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -671,6 +671,7 @@ in {
-   ntfy-sh = handleTest ./ntfy-sh.nix {};
-   ntfy-sh-migration = handleTest ./ntfy-sh-migration.nix {};
-   ntpd-rs = handleTest ./ntpd-rs.nix {};
-+  nvidia-container-toolkit = handleTest ./nvidia-container-toolkit.nix {};
-   nvmetcfg = handleTest ./nvmetcfg.nix {};
-   nzbget = handleTest ./nzbget.nix {};
-   nzbhydra2 = handleTest ./nzbhydra2.nix {};
 diff --git a/nixos/tests/nvidia-container-toolkit.nix b/nixos/tests/nvidia-container-toolkit.nix
-new file mode 100644
-index 000000000000..78d3751eef4d
---- /dev/null
+index 78d3751eef4d..aa174a8bd7cd 100644
+--- a/nixos/tests/nvidia-container-toolkit.nix
 +++ b/nixos/tests/nvidia-container-toolkit.nix
-@@ -0,0 +1,177 @@
-+import ./make-test-python.nix (
-+  {
-+    pkgs,
-+    lib,
-+    system,
-+    ...
-+  }:
-+  let
-+    testContainerImage =
-+      let
-+        testCDIScript = pkgs.writeShellScriptBin "test-cdi" ''
-+          die() {
-+            echo "$1"
-+            exit 1
-+          }
-+
-+          check_file_referential_integrity() {
-+            echo "checking $1 referential integrity"
-+            ( ${pkgs.glibc.bin}/bin/ldd "$1" | ${lib.getExe pkgs.gnugrep} "not found" &> /dev/null ) && return 1
-+            return 0
-+          }
-+
-+          check_directory_referential_integrity() {
-+            ${lib.getExe pkgs.findutils} "$1" -type f -print0 | while read -d $'\0' file; do
-+              if [[ $(${lib.getExe pkgs.file} "$file" | ${lib.getExe pkgs.gnugrep} ELF) ]]; then
-+                check_file_referential_integrity "$file" || exit 1
-+              else
-+                echo "skipping $file: not an ELF file"
-+              fi
-+            done
-+          }
-+
-+          check_directory_referential_integrity "/usr/bin" || exit 1
-+          check_directory_referential_integrity "${pkgs.addDriverRunpath.driverLink}" || exit 1
-+          check_directory_referential_integrity "/usr/local/nvidia" || exit 1
-+        '';
-+      in
-+      pkgs.dockerTools.buildImage {
-+        name = "cdi-test";
-+        tag = "latest";
-+        config = {
-+          Cmd = [ "${testCDIScript}/bin/test-cdi" ];
-+        };
-+        copyToRoot = (
-+          with pkgs.dockerTools;
-+          [
-+            usrBinEnv
-+            binSh
-+          ]
-+        );
-+      };
-+    emptyCDISpec = ''
-+      #! ${pkgs.runtimeShell}
-+      cat <<CDI_DOCUMENT
-+        {
-+          "cdiVersion": "0.5.0",
-+          "kind": "nvidia.com/gpu",
-+          "devices": [
-+            {
-+              "name": "all",
-+              "containerEdits": {
-+                "deviceNodes": [
-+                  {
-+                    "path": "/dev/urandom"
-+                  }
-+                ],
-+                "hooks": [],
-+                "mounts": []
-+              }
-+            }
-+          ],
-+          "containerEdits": {
-+            "deviceNodes": [],
-+            "hooks": [],
-+            "mounts": []
-+          }
-+        }
-+      CDI_DOCUMENT
-+    '';
-+    nvidia-container-toolkit = {
-+      enable = true;
-+      package = pkgs.stdenv.mkDerivation {
-+        name = "nvidia-ctk-dummy";
-+        version = "1.0.0";
-+        dontUnpack = true;
-+        dontBuild = true;
-+        installPhase = ''
-+          mkdir -p $out/bin
-+          cat <<EOF > $out/bin/nvidia-ctk
-+            ${emptyCDISpec}
-+          EOF
-+          chmod +x $out/bin/nvidia-ctk
-+        '';
-+      };
-+    };
-+  in
-+  {
-+    name = "nvidia-container-toolkit";
-+    meta = with lib.maintainers; {
-+      maintainers = [ ereslibre ];
-+    };
-+    nodes = {
-+      no-nvidia-gpus =
-+        { config, ... }:
-+        {
-+          environment.systemPackages = with pkgs; [ jq ];
-+          hardware = {
-+            inherit nvidia-container-toolkit;
-+            nvidia = {
-+              open = true;
-+              package = config.boot.kernelPackages.nvidiaPackages.stable.open;
-+            };
-+          };
-+        };
-+
-+      nvidia-one-gpu =
-+        { config, pkgs, ... }:
-+        {
-+          virtualisation.diskSize = 10240;
-+          environment.systemPackages = with pkgs; [
-+            jq
-+            podman
-+          ];
-+          hardware = {
-+            inherit nvidia-container-toolkit;
-+            nvidia = {
-+              open = true;
-+              package = config.boot.kernelPackages.nvidiaPackages.stable.open;
-+            };
-+            opengl.enable = true;
-+          };
-+          virtualisation.containers.enable = true;
-+        };
-+
-+      nvidia-one-gpu-invalid-host-paths =
-+        { config, pkgs, ... }:
-+        {
-+          virtualisation.diskSize = 10240;
-+          environment.systemPackages = with pkgs; [ jq ];
-+          hardware = {
-+            nvidia-container-toolkit = nvidia-container-toolkit // {
-+              mounts = [
-+                {
-+                  hostPath = "/non-existant-path";
-+                  containerPath = "/some/path";
-+                }
-+              ];
-+            };
-+            nvidia = {
-+              open = true;
-+              package = config.boot.kernelPackages.nvidiaPackages.stable.open;
-+            };
-+            opengl.enable = true;
-+          };
-+          virtualisation.containers.enable = true;
-+        };
-+    };
-+    testScript = ''
-+      start_all()
-+
-+      with subtest("Generate an empty CDI spec for a machine with no Nvidia GPUs"):
-+        no_nvidia_gpus.wait_for_unit("nvidia-container-toolkit-cdi-generator.service")
-+        no_nvidia_gpus.succeed("cat /var/run/cdi/nvidia-container-toolkit.json | jq")
-+
-+      with subtest("Podman loads the generated CDI spec for a machine with an Nvidia GPU"):
-+        nvidia_one_gpu.wait_for_unit("nvidia-container-toolkit-cdi-generator.service")
-+        nvidia_one_gpu.succeed("cat /var/run/cdi/nvidia-container-toolkit.json | jq")
-+        nvidia_one_gpu.succeed("podman load < ${testContainerImage}")
-+        print(nvidia_one_gpu.succeed("podman run --pull=never --device=nvidia.com/gpu=all -v /run/opengl-driver:/run/opengl-driver:ro cdi-test:latest"))
-+
-+      # Issue: https://github.com/NixOS/nixpkgs/issues/319201
-+      with subtest("The generated CDI spec skips specified non-existant paths in the host"):
-+        nvidia_one_gpu_invalid_host_paths.wait_for_unit("nvidia-container-toolkit-cdi-generator.service")
-+        nvidia_one_gpu_invalid_host_paths.fail("grep 'non-existant-path' /var/run/cdi/nvidia-container-toolkit.json")
-+    '';
-+  }
-+)
+@@ -39,7 +39,7 @@ import ./make-test-python.nix (
+         name = "cdi-test";
+         tag = "latest";
+         config = {
+-          Cmd = [ "${testCDIScript}/bin/test-cdi" ];
++          Cmd = [ (lib.getExe testCDIScript) ];
+         };
+         copyToRoot = (
+           with pkgs.dockerTools;

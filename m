@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picosnitch: mark as vulnerable
-Date: Tue, 27 Aug 2024 15:30:29 +0000
-Message-ID: <336449.c2312884631@nixpkgs.nixlore.dev>
-In-Reply-To: <336449@nixpkgs.nixlore.dev>
-References: <336449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/systemd/initrd: Fix emergencyAccess to work with `null`.
+Date: Tue, 27 Aug 2024 16:12:12 +0000
+Message-ID: <336418.merged.1724775132@nixpkgs.nixlore.dev>
+In-Reply-To: <336418@nixpkgs.nixlore.dev>
+References: <336418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336449#issuecomment-2312884631
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336418
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337734
+Merged into release-24.05 as 4797a4076908f2f05e565c94e27c09fd10f4cc08.

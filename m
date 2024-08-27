@@ -1,24 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages.hmr_enabler: init at 0-unstable-2024-08-24
-Date: Tue, 27 Aug 2024 17:42:39 +0000
-Message-ID: <328634.rc1733288212@nixpkgs.nixlore.dev>
-In-Reply-To: <328634.rc1717171744@nixpkgs.nixlore.dev>
-References: <328634@nixpkgs.nixlore.dev> <328634.rc1717171744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: support aarch64-darwin as a hostPlatform
+Date: Tue, 27 Aug 2024 20:42:29 +0000
+Message-ID: <328712.r2264414788@nixpkgs.nixlore.dev>
+In-Reply-To: <328712@nixpkgs.nixlore.dev>
+References: <328712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328634#discussion_r1733288212
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328712#pullrequestreview-2264414788
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
-> @@ -26,4 +32,5 @@ let packages = self:
->      lib.makeExtensible (_: lib.mapAttrs (pname: data: self.mkNextcloudDerivation { inherit pname; inherit data; }) pkgs))
->      generatedJson;
->  
-> -in (lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (selfNC: superNC: {})
-> +# Create exentsible scope and merge additional thirdparty apps
-> +in lib.recursiveUpdate ((lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (selfNC: superNC: {})) (callPackage ./thirdparty.nix {})
+Approved.
 
-Thanks this was helpful 👍
+Looks good, thanks!
+
+I think `lib.platforms.unix` sounds reasonable, so feel free to open another PR for that.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

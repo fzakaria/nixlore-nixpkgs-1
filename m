@@ -1,34 +1,47 @@
-From: "aleksana" <me@aleksana.moe>
+From: "heraplem" <heraplem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] video-trimmer: add aleksana to maintainers
-Date: Tue, 27 Aug 2024 09:17:55 +0000
-Message-ID: <337668.patch.59bd948ea0b8@nixpkgs.nixlore.dev>
-In-Reply-To: <337668@nixpkgs.nixlore.dev>
-References: <337668@nixpkgs.nixlore.dev>
+Subject: LANraragi: "Read-only file system" when generating thumbnails
+Date: Tue, 27 Aug 2024 09:22:01 +0000
+Message-ID: <337669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337668/commits/59bd948ea0b818648a139d7615c17dea6bf5955c
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337669
+X-GitHub-Login: heraplem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/video-trimmer/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### Describe the bug
+Any attempt to download or generate thumbails with LANraragi (using `services.lanraragi.enable`) fails with the message "Read-only file system".
 
-diff --git a/pkgs/by-name/vi/video-trimmer/package.nix b/pkgs/by-name/vi/video-trimmer/package.nix
-index 62c3c488ae45..dc94d051e4e7 100644
---- a/pkgs/by-name/vi/video-trimmer/package.nix
-+++ b/pkgs/by-name/vi/video-trimmer/package.nix
-@@ -71,7 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://gitlab.gnome.org/YaLTeR/video-trimmer";
-     description = "Trim videos quickly";
--    maintainers = with lib.maintainers; [ doronbehar ];
-+    maintainers = with lib.maintainers; [
-+      doronbehar
-+      aleksana
-+    ];
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
-     mainProgram = "video-trimmer";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable lanraragi
+2. Watch for error messages with `journalctl -fu lanraragi`
+3. Try to download an archive; alternatively, manually import an archive and try to generate thumbnails.
+
+### Expected behavior
+The archive should be successfully imported, or thumbnails should be generated.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.41, NixOS, 24.11 (Vicuna), 24.11.20240725.2122a9b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337669

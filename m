@@ -1,163 +1,75 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/56] nixos/services.xinetd: remove `with lib;`
-Date: Tue, 27 Aug 2024 19:58:57 +0000
-Message-ID: <337780.patch.34669b419ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/56] nixos/services.xl2tpd: remove `with lib;`
+Date: Tue, 27 Aug 2024 19:58:58 +0000
+Message-ID: <337780.patch.bd9e620d5b84@nixpkgs.nixlore.dev>
 In-Reply-To: <337780@nixpkgs.nixlore.dev>
 References: <337780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/34669b419ecc25cc9ef5dff684a7ba1a8d35e4b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/bd9e620d5b843c15d4874417bf7e8263aef4afaa
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xinetd.nix | 43 +++++++++-----------
- 1 file changed, 20 insertions(+), 23 deletions(-)
+ nixos/modules/services/networking/xl2tpd.nix | 23 +++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/services/networking/xinetd.nix b/nixos/modules/services/networking/xinetd.nix
-index f5d4cbeffabb..a8773a120332 100644
---- a/nixos/modules/services/networking/xinetd.nix
-+++ b/nixos/modules/services/networking/xinetd.nix
-@@ -4,9 +4,6 @@
-   pkgs,
+diff --git a/nixos/modules/services/networking/xl2tpd.nix b/nixos/modules/services/networking/xl2tpd.nix
+index fd234cec03a6..3d650fd84739 100644
+--- a/nixos/modules/services/networking/xl2tpd.nix
++++ b/nixos/modules/services/networking/xl2tpd.nix
+@@ -4,34 +4,31 @@
+   lib,
    ...
  }:
 -
 -with lib;
 -
- let
- 
-   cfg = config.services.xinetd;
-@@ -20,21 +17,21 @@ let
-       ${cfg.extraDefaults}
-     }
- 
--    ${concatMapStrings makeService cfg.services}
-+    ${lib.concatMapStrings makeService cfg.services}
-   '';
- 
-   makeService = srv: ''
-     service ${srv.name}
-     {
-       protocol    = ${srv.protocol}
--      ${optionalString srv.unlisted "type        = UNLISTED"}
--      ${optionalString (srv.flags != "") "flags = ${srv.flags}"}
-+      ${lib.optionalString srv.unlisted "type        = UNLISTED"}
-+      ${lib.optionalString (srv.flags != "") "flags = ${srv.flags}"}
-       socket_type = ${if srv.protocol == "udp" then "dgram" else "stream"}
--      ${optionalString (srv.port != 0) "port        = ${toString srv.port}"}
-+      ${lib.optionalString (srv.port != 0) "port        = ${toString srv.port}"}
-       wait        = ${if srv.protocol == "udp" then "yes" else "no"}
-       user        = ${srv.user}
-       server      = ${srv.server}
--      ${optionalString (srv.serverArgs != "") "server_args = ${srv.serverArgs}"}
-+      ${lib.optionalString (srv.serverArgs != "") "server_args = ${srv.serverArgs}"}
-       ${srv.extraConfig}
-     }
-   '';
-@@ -47,72 +44,72 @@ in
- 
+ {
    options = {
+     services.xl2tpd = {
+-      enable = mkEnableOption "xl2tpd, the Layer 2 Tunnelling Protocol Daemon";
++      enable = lib.mkEnableOption "xl2tpd, the Layer 2 Tunnelling Protocol Daemon";
  
--    services.xinetd.enable = mkEnableOption "the xinetd super-server daemon";
-+    services.xinetd.enable = lib.mkEnableOption "the xinetd super-server daemon";
+-      serverIp = mkOption {
+-        type = types.str;
++      serverIp = lib.mkOption {
++        type = lib.types.str;
+         description = "The server-side IP address.";
+         default = "10.125.125.1";
+       };
  
--    services.xinetd.extraDefaults = mkOption {
-+    services.xinetd.extraDefaults = lib.mkOption {
-       default = "";
--      type = types.lines;
-+      type = lib.types.lines;
-       description = ''
-         Additional configuration lines added to the default section of xinetd's configuration.
-       '';
+-      clientIpRange = mkOption {
+-        type = types.str;
++      clientIpRange = lib.mkOption {
++        type = lib.types.str;
+         description = "The range from which client IPs are drawn.";
+         default = "10.125.125.2-11";
+       };
+ 
+-      extraXl2tpOptions = mkOption {
+-        type = types.lines;
++      extraXl2tpOptions = lib.mkOption {
++        type = lib.types.lines;
+         description = "Adds extra lines to the xl2tpd configuration file.";
+         default = "";
+       };
+ 
+-      extraPppdOptions = mkOption {
+-        type = types.lines;
++      extraPppdOptions = lib.mkOption {
++        type = lib.types.lines;
+         description = "Adds extra lines to the pppd options file.";
+         default = "";
+         example = ''
+@@ -42,7 +39,7 @@ with lib;
      };
+   };
  
--    services.xinetd.services = mkOption {
-+    services.xinetd.services = lib.mkOption {
-       default = [ ];
-       description = ''
-         A list of services provided by xinetd.
-       '';
- 
-       type =
--        with types;
-+        with lib.types;
-         listOf (submodule ({
- 
-           options = {
- 
--            name = mkOption {
-+            name = lib.mkOption {
-               type = types.str;
-               example = "login";
-               description = "Name of the service.";
-             };
- 
--            protocol = mkOption {
-+            protocol = lib.mkOption {
-               type = types.str;
-               default = "tcp";
-               description = "Protocol of the service.  Usually `tcp` or `udp`.";
-             };
- 
--            port = mkOption {
-+            port = lib.mkOption {
-               type = types.port;
-               default = 0;
-               example = 123;
-               description = "Port number of the service.";
-             };
- 
--            user = mkOption {
-+            user = lib.mkOption {
-               type = types.str;
-               default = "nobody";
-               description = "User account for the service";
-             };
- 
--            server = mkOption {
-+            server = lib.mkOption {
-               type = types.str;
-               example = "/foo/bin/ftpd";
-               description = "Path of the program that implements the service.";
-             };
- 
--            serverArgs = mkOption {
-+            serverArgs = lib.mkOption {
-               type = types.separatedString " ";
-               default = "";
-               description = "Command-line arguments for the server program.";
-             };
- 
--            flags = mkOption {
-+            flags = lib.mkOption {
-               type = types.str;
-               default = "";
-               description = "";
-             };
- 
--            unlisted = mkOption {
-+            unlisted = lib.mkOption {
-               type = types.bool;
-               default = false;
-               description = ''
-@@ -122,7 +119,7 @@ in
-               '';
-             };
- 
--            extraConfig = mkOption {
-+            extraConfig = lib.mkOption {
-               type = types.lines;
-               default = "";
-               description = "Extra configuration-lines added to the section of the service.";
-@@ -138,7 +135,7 @@ in
- 
-   ###### implementation
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.xinetd = {
-       description = "xinetd server";
-       after = [ "network.target" ];
+-  config = mkIf config.services.xl2tpd.enable {
++  config = lib.mkIf config.services.xl2tpd.enable {
+     systemd.services.xl2tpd =
+       let
+         cfg = config.services.xl2tpd;

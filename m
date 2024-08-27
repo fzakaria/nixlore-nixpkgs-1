@@ -1,77 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [24.05] Various Electron backports
-Date: Tue, 27 Aug 2024 20:13:01 +0000
-Message-ID: <337776.c2313425536@nixpkgs.nixlore.dev>
-In-Reply-To: <337776@nixpkgs.nixlore.dev>
-References: <337776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-image-renderer: 3.11.1 -> 3.11.3
+Date: Tue, 27 Aug 2024 20:13:48 +0000
+Message-ID: <337786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337776#issuecomment-2313425536
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337786
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Final diff of the Electron directory compared to `master` now looks benign:
 
-```diff
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 07637d13e9..b884428cf8 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -1,11 +1,8 @@
--let
--  infoJson = builtins.fromJSON (builtins.readFile ./info.json);
--in
--
- { lib, callPackage }:
- 
- let
-   mkElectron = callPackage ./generic.nix { };
-+  infoJson = builtins.fromJSON (builtins.readFile ./info.json);
- in
- lib.mapAttrs' (majorVersion: info:
-   lib.nameValuePair
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index 1e86382771..311757ae1b 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -16,7 +16,7 @@
- , pipewire
- , libsecret
- , libpulseaudio
--, speechd-minimal
-+, speechd
- , info
- }:
- 
-@@ -49,7 +49,7 @@
- 
-   src = null;
- 
--  patches = base.patches ++ lib.optional (lib.versionOlder info.version "30")
-+  patches = base.patches ++ lib.optional (lib.versionAtLeast info.version "29" && lib.versionOlder info.version "30")
-     (substituteAll {
-       # disable a component that requires CIPD blobs
-       name = "disable-screen-ai.patch";
-@@ -171,8 +171,10 @@
-     use_qt = false;
-     v8_builtins_profiling_log_file = "";
-     enable_dangling_raw_ptr_checks = false;
-+  } // lib.optionalAttrs (lib.versionAtLeast info.version "28") {
-     dawn_use_built_dxc = false;
-     v8_enable_private_mapping_fork_optimization = true;
-+  } // lib.optionalAttrs (lib.versionAtLeast info.version "29") {
-     v8_expose_public_symbols = true;
-   } // lib.optionalAttrs (lib.versionOlder info.version "31") {
-     use_perfetto_client_library = false;
-@@ -204,7 +206,7 @@
-         stdenv.cc.cc.lib
-         libsecret
-         libpulseaudio
--        speechd-minimal
-+        speechd
-       ];
-     in
-   base.postFixup + ''
-```
+## Description of changes
+ChangeLog: https://github.com/grafana/grafana-image-renderer/releases/tag/v3.11.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337786
+base-commit: 58bd90220bca8cbf4925b7deff7a0dd8d428b707

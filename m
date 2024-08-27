@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/53] nixos/services.lighttpd.cgit: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:39 +0000
-Message-ID: <337799.patch.aee5a77b4663@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/53] nixos/services.lighttpd.collectd: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:40 +0000
+Message-ID: <337799.patch.a2291569df9c@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/aee5a77b466396947efc56290ce4f8503a8e19ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/a2291569df9c60dcb9f650d900958b884eeae533
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/lighttpd/cgit.nix    | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ .../services/web-servers/lighttpd/collectd.nix      | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/lighttpd/cgit.nix b/nixos/modules/services/web-servers/lighttpd/cgit.nix
-index fed636f62fa5..157ec94ccd1e 100644
---- a/nixos/modules/services/web-servers/lighttpd/cgit.nix
-+++ b/nixos/modules/services/web-servers/lighttpd/cgit.nix
-@@ -4,12 +4,9 @@
+diff --git a/nixos/modules/services/web-servers/lighttpd/collectd.nix b/nixos/modules/services/web-servers/lighttpd/collectd.nix
+index c34bb2c3706d..adf8a4984f77 100644
+--- a/nixos/modules/services/web-servers/lighttpd/collectd.nix
++++ b/nixos/modules/services/web-servers/lighttpd/collectd.nix
+@@ -5,9 +5,6 @@
    pkgs,
    ...
  }:
@@ -28,62 +28,31 @@ index fed636f62fa5..157ec94ccd1e 100644
 -with lib;
 -
  let
-   cfg = config.services.lighttpd.cgit;
--  pathPrefix = optionalString (stringLength cfg.subdir != 0) ("/" + cfg.subdir);
-+  pathPrefix = lib.optionalString (lib.stringLength cfg.subdir != 0) ("/" + cfg.subdir);
-   configFile = pkgs.writeText "cgitrc" ''
-     # default paths to static assets
-     css=${pathPrefix}/cgit.css
-@@ -24,28 +21,28 @@ in
+   cfg = config.services.lighttpd.collectd;
+   opt = options.services.lighttpd.collectd;
+@@ -31,12 +28,12 @@ in
  
-   options.services.lighttpd.cgit = {
+   options.services.lighttpd.collectd = {
  
--    enable = mkOption {
-+    enable = lib.mkOption {
-       default = false;
--      type = types.bool;
-+      type = lib.types.bool;
-       description = ''
-         If true, enable cgit (fast web interface for git repositories) as a
-         sub-service in lighttpd.
+-    enable = mkEnableOption "collectd subservice accessible at http://yourserver/collectd";
++    enable = lib.mkEnableOption "collectd subservice accessible at http://yourserver/collectd";
+ 
+-    collectionCgi = mkOption {
+-      type = types.path;
++    collectionCgi = lib.mkOption {
++      type = lib.types.path;
+       default = defaultCollectionCgi;
+-      defaultText = literalMD ''
++      defaultText = lib.literalMD ''
+         `config.${options.services.collectd.package}` configured for lighttpd
        '';
+       description = ''
+@@ -46,7 +43,7 @@ in
      };
- 
--    subdir = mkOption {
-+    subdir = lib.mkOption {
-       default = "cgit";
-       example = "";
--      type = types.str;
-+      type = lib.types.str;
-       description = ''
-         The subdirectory in which to serve cgit. The web application will be
-         accessible at http://yourserver/''${subdir}
-       '';
-     };
- 
--    configText = mkOption {
-+    configText = lib.mkOption {
-       default = "";
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         '''
-           source-filter=''${pkgs.cgit}/lib/cgit/filters/syntax-highlighting.py
-           about-filter=''${pkgs.cgit}/lib/cgit/filters/about-formatting.sh
-@@ -53,7 +50,7 @@ in
-           scan-path=/srv/git
-         '''
-       '';
--      type = types.lines;
-+      type = lib.types.lines;
-       description = ''
-         Verbatim contents of the cgit runtime configuration file. Documentation
-         (with cgitrc example file) is available in "man cgitrc". Or online:
-@@ -63,7 +60,7 @@ in
- 
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     # make the cgitrc manpage available
-     environment.systemPackages = [ pkgs.cgit ];
+     services.lighttpd.enableModules = [
+       "mod_cgi"
+       "mod_alias"

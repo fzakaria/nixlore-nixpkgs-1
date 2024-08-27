@@ -1,37 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.libknot: 3.3.8 -> 3.3.9
-Date: Tue, 27 Aug 2024 15:53:57 +0000
-Message-ID: <337740.patch.fec78fd61d13@nixpkgs.nixlore.dev>
-In-Reply-To: <337740@nixpkgs.nixlore.dev>
-References: <337740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.8.0 -> 2024.8.1
+Date: Tue, 27 Aug 2024 15:58:25 +0000
+Message-ID: <337563.c2312952703@nixpkgs.nixlore.dev>
+In-Reply-To: <337563@nixpkgs.nixlore.dev>
+References: <337563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337740/commits/fec78fd61d13ca28848c9646b83b097ecc14dbce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337563#issuecomment-2312952703
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libknot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
-index effdecfa624f..03f249969a00 100644
---- a/pkgs/development/python-modules/libknot/default.nix
-+++ b/pkgs/development/python-modules/libknot/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "libknot";
--  version = "3.3.8";
-+  version = "3.3.9";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RG2NOFQC6rxeutawn3ArZy9uNLn+gPmEqrv1E0YYJx4=";
-+    hash = "sha256-AAjH5+IQdkzTIp1+q638d9dzAfo7nXUudOLQm81P7lU=";
-   };
- 
-   postPatch = ''
+> Build failure on aarch64-linux:
+>
+> ```
+> npm error gyp info spawn args ]
+> npm error Traceback (most recent call last):
+> npm error   File "/build/source/node_modules/node-gyp/gyp/gyp_main.py", line 42, in <module>
+> npm error     import gyp  # noqa: E402
+> npm error     ^^^^^^^^^^
+> npm error   File "/build/source/node_modules/node-gyp/gyp/pylib/gyp/__init__.py", line 9, in <module>
+> npm error     import gyp.input
+> npm error   File "/build/source/node_modules/node-gyp/gyp/pylib/gyp/input.py", line 19, in <module>
+> npm error     from distutils.version import StrictVersion
+> npm error ModuleNotFoundError: No module named 'distutils'
+> ```
+I was able to reproduce that on x86_64-linux by setting `npm_config_build_from_source=true`.

@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lualine-nvim: add nvim-web-devicons dependency
-Date: Tue, 27 Aug 2024 06:10:09 +0000
-Message-ID: <337579.merged.1724739009@nixpkgs.nixlore.dev>
-In-Reply-To: <337579@nixpkgs.nixlore.dev>
-References: <337579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] bup: 0.33.3 -> 0.33.4
+Date: Tue, 27 Aug 2024 06:13:20 +0000
+Message-ID: <337643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337579
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337643
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ac49328a86116d9a4917baf828328dec594cd7d.
+Bot-based backport to `release-24.05`, triggered by a label in #337403.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337643
+base-commit: 36bae45077667aff5720e5b3f1a5458f51cf0776

@@ -1,47 +1,84 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] intel-graphics-compiler: 1.0.17193.4 -> 1.0.17384.11
-Date: Tue, 27 Aug 2024 21:52:25 +0000
-Message-ID: <337808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] intel-graphics-compiler: 1.0.17193.4 -> 1.0.17384.11
+Date: Tue, 27 Aug 2024 21:52:26 +0000
+Message-ID: <337808.patch.e2642a5ab210@nixpkgs.nixlore.dev>
+In-Reply-To: <337808@nixpkgs.nixlore.dev>
+References: <337808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337808/commits/e2642a5ab210ef69de42eaf4263cb3a54c1b0c5b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/intel/intel-graphics-compiler/releases/tag/igc-1.0.17384.11
 ---
+ .../intel-graphics-compiler/default.nix       | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337808
-base-commit: ca6b56cc50db1cf575de016b280a329cd529f0a2
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+index 27cd6acc3f17..ef3ff5ff4565 100644
+--- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
++++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, bash
+ , cmake
+ , runCommandLocal
+ , bison
+@@ -20,8 +21,8 @@ let
+   vc_intrinsics_src = fetchFromGitHub {
+     owner = "intel";
+     repo = "vc-intrinsics";
+-    rev = "v0.18.0";
+-    hash = "sha256-F2GR3TDUUiygEhdQN+PsMT/CIYBATMQX5wkvwrziS2E=";
++    rev = "v0.19.0";
++    hash = "sha256-vOK7xfOR+aDpdGd8oOFLJc1Ct1S5BCJmLN6Ubn5wlkQ=";
+   };
+ 
+   inherit (llvmPackages_14) lld llvm;
+@@ -31,16 +32,25 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-graphics-compiler";
+-  version = "1.0.17193.4";
++  version = "1.0.17384.11";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "intel-graphics-compiler";
+     rev = "igc-${version}";
+-    hash = "sha256-OOKj3kfl+0/dgeICFtbiOVE0nsYYvI4v97BLjcExAmc=";
++    hash = "sha256-O4uMaPauRv2aMgM2B7XdzCcjI5JghsjX5XbkeloLyck=";
+   };
+ 
+-  nativeBuildInputs = [ bison cmake flex (python3.withPackages (ps : with ps; [ mako ])) ];
++  postPatch = ''
++    substituteInPlace IGC/AdaptorOCL/igc-opencl.pc.in \
++      --replace-fail '/@CMAKE_INSTALL_INCLUDEDIR@' "/include" \
++      --replace-fail '/@CMAKE_INSTALL_LIBDIR@' "/lib"
++
++    chmod +x IGC/Scripts/igc_create_linker_script.sh
++    patchShebangs --build IGC/Scripts/igc_create_linker_script.sh
++  '';
++
++  nativeBuildInputs = [ bash bison cmake flex (python3.withPackages (ps : with ps; [ mako pyyaml ])) ];
+ 
+   buildInputs = [ lld llvm spirv-headers spirv-llvm-translator' spirv-tools ];
+ 
+@@ -49,12 +59,6 @@ stdenv.mkDerivation rec {
+   # testing is done via intel-compute-runtime
+   doCheck = false;
+ 
+-  postPatch = ''
+-    substituteInPlace IGC/AdaptorOCL/igc-opencl.pc.in \
+-      --replace '/@CMAKE_INSTALL_INCLUDEDIR@' "/include" \
+-      --replace '/@CMAKE_INSTALL_LIBDIR@' "/lib"
+-  '';
+-
+   # Handholding the braindead build script
+   # cmake requires an absolute path
+   prebuilds = runCommandLocal "igc-cclang-prebuilds" { } ''

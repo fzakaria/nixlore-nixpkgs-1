@@ -1,40 +1,36 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.soapysdr: unpin swig
-Date: Tue, 27 Aug 2024 04:35:36 +0000
-Message-ID: <337626.patch.5ac1c03aceb9@nixpkgs.nixlore.dev>
-In-Reply-To: <337626@nixpkgs.nixlore.dev>
-References: <337626@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_`libreoffice-fresh`_24.2.5.2_=E2=86=92_24.8?=
+Date: Tue, 27 Aug 2024 04:42:00 +0000
+Message-ID: <337627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337626/commits/5ac1c03aceb9b883c7481c996ce92ba8872d119e
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337627
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/soapysdr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: libreoffice-fresh
+- Latest released version: 24.8.0
 
-diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
-index 43e110b1ae3f..68d30ab73cfb 100644
---- a/pkgs/applications/radio/soapysdr/default.nix
-+++ b/pkgs/applications/radio/soapysdr/default.nix
-@@ -10,7 +10,7 @@
-   ncurses,
-   usePython ? false,
-   python ? null,
--  swig3,
-+  swig,
-   extraPackages ? [ ],
-   buildPackages,
-   testers,
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-     ++ lib.optionals usePython [
-       python
--      swig3
-+      swig
-     ];
- 
-   propagatedBuildInputs = lib.optionals usePython [ python.pkgs.numpy ];
+- Current version on the unstable channel: 24.2.5.2-wrapped
+- Current version on the stable/release channel: 24.2.5.2-wrapped
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@7c6f434c
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337627

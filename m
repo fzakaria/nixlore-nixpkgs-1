@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dxwil" <dxwil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove superherointj
-Date: Tue, 27 Aug 2024 06:41:57 +0000
-Message-ID: <337552.c2311694559@nixpkgs.nixlore.dev>
-In-Reply-To: <337552@nixpkgs.nixlore.dev>
-References: <337552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
+Date: Tue, 27 Aug 2024 06:53:30 +0000
+Message-ID: <337261.rc1732247714@nixpkgs.nixlore.dev>
+In-Reply-To: <337261.rc1732018131@nixpkgs.nixlore.dev>
+References: <337261@nixpkgs.nixlore.dev> <337261.rc1732018131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337552#issuecomment-2311694559
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#discussion_r1732247714
+X-GitHub-Login: dxwil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed him from the committers team, but I cannot manage the retired contributors team yet. I will ask for access.
+> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+> @@ -1,34 +1,74 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "AsahiLinux";
+> +      repo = "${name}";
+> +      rev = "7a3928fe1342fb07d96f61c2b094e3287588958b";
+> +      sha256 = "sha256-XI1y4pVNpXS+jqFs0KyVMrxcULOJ5rADsgvwfLF6e0Y=";
+> +    };
+> +
+> +    installPhase = ''
+
+Not really, but I'm not sure in what other way I could download the python script.

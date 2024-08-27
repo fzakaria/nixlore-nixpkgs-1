@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/53] nixos/services.gitweb: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:42 +0000
-Message-ID: <337799.patch.b55170bd8336@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/53] nixos/services.merecat: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:43 +0000
+Message-ID: <337799.patch.d8e90e3e5cec@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/b55170bd8336d3b8acdf65dee92a4011989b601e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/d8e90e3e5cecd39d9d40779e31dce5b4e1f258f1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-servers/lighttpd/gitweb.nix  | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ nixos/modules/services/web-servers/merecat.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/lighttpd/gitweb.nix b/nixos/modules/services/web-servers/lighttpd/gitweb.nix
-index 0b138bc5c26a..b20f01d2af74 100644
---- a/nixos/modules/services/web-servers/lighttpd/gitweb.nix
-+++ b/nixos/modules/services/web-servers/lighttpd/gitweb.nix
-@@ -4,13 +4,10 @@
+diff --git a/nixos/modules/services/web-servers/merecat.nix b/nixos/modules/services/web-servers/merecat.nix
+index a669acaedb7e..4ffefb2c7eb8 100644
+--- a/nixos/modules/services/web-servers/merecat.nix
++++ b/nixos/modules/services/web-servers/merecat.nix
+@@ -4,17 +4,14 @@
    pkgs,
    ...
  }:
@@ -28,31 +28,36 @@ index 0b138bc5c26a..b20f01d2af74 100644
 -with lib;
 -
  let
-   cfg = config.services.gitweb;
-   package = pkgs.gitweb.override (
--    optionalAttrs cfg.gitwebTheme {
-+    lib.optionalAttrs cfg.gitwebTheme {
-       gitwebTheme = true;
-     }
-   );
-@@ -20,9 +17,9 @@ in
+   cfg = config.services.merecat;
+   format = pkgs.formats.keyValue {
+-    mkKeyValue = generators.mkKeyValueDefault {
++    mkKeyValue = lib.generators.mkKeyValueDefault {
+       mkValueString =
+         v:
+         # In merecat.conf, booleans are "true" and "false"
+-        if builtins.isBool v then if v then "true" else "false" else generators.mkValueStringDefault { } v;
++        if builtins.isBool v then if v then "true" else "false" else lib.generators.mkValueStringDefault { } v;
+     } "=";
+   };
+   configFile = format.generate "merecat.conf" cfg.settings;
+@@ -24,9 +21,9 @@ in
  
-   options.services.lighttpd.gitweb = {
+   options.services.merecat = {
  
--    enable = mkOption {
-+    enable = lib.mkOption {
-       default = false;
--      type = types.bool;
-+      type = lib.types.bool;
+-    enable = mkEnableOption "Merecat HTTP server";
++    enable = lib.mkEnableOption "Merecat HTTP server";
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       inherit (format) type;
+       default = { };
        description = ''
-         If true, enable gitweb in lighttpd. Access it at http://yourserver/gitweb
-       '';
-@@ -30,7 +27,7 @@ in
+@@ -42,7 +39,7 @@ in
  
    };
  
--  config = mkIf config.services.lighttpd.gitweb.enable {
-+  config = lib.mkIf config.services.lighttpd.gitweb.enable {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     # declare module dependencies
-     services.lighttpd.enableModules = [
+     systemd.services.merecat = {
+       description = "Merecat HTTP server";

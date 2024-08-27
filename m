@@ -1,31 +1,15 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swig: swig3 -> swig4
-Date: Tue, 27 Aug 2024 04:17:06 +0000
-Message-ID: <337624.patch.1feaea91067b@nixpkgs.nixlore.dev>
-In-Reply-To: <337624@nixpkgs.nixlore.dev>
-References: <337624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] miscellaneous swig3 -> swig4 updates
+Date: Tue, 27 Aug 2024 04:17:35 +0000
+Message-ID: <337609.c2311537755@nixpkgs.nixlore.dev>
+In-Reply-To: <337609@nixpkgs.nixlore.dev>
+References: <337609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337624/commits/1feaea91067bd93947cba889f2479c1733908880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337609#issuecomment-2311537755
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adf61ba3d026..46084dc70a2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19018,7 +19018,7 @@ with pkgs;
- 
-   swig3 = callPackage ../development/tools/misc/swig/3.x.nix { };
-   swig4 = callPackage ../development/tools/misc/swig/4.nix { };
--  swig = swig3;
-+  swig = swig4;
-   swigWithJava = swig;
- 
-   c2ffi = callPackage ../development/tools/misc/c2ffi { };
+#337624

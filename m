@@ -1,50 +1,72 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "Fede Barcelona" <fede_rico_94@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysdig-cli-scanner: do not use `--dbpath` arg when `--iac` is set
-Date: Tue, 27 Aug 2024 15:36:24 +0000
-Message-ID: <337736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysdig-cli-scanner: do not use --dbpath arg when --iac is set
+Date: Tue, 27 Aug 2024 15:36:25 +0000
+Message-ID: <337736.patch.f7d992d6dde3@nixpkgs.nixlore.dev>
+In-Reply-To: <337736@nixpkgs.nixlore.dev>
+References: <337736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337736/commits/f7d992d6dde3a51a8dfea1486c3e56f59ea26ec0
 X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-If `--iac` is passed as parameter, we cannot use the `--dbpath` option, or it fails.
-If `--iac` is not passed as parameter, then we are in vulnerability scanning mode, and we need to pass `--dbpath`, or the program will try to download the dbpath in the same path as the binary. The binary is in the nix store though, and is not writable, so it will fail. Specifying `--dbpath` to `$HOME/.cache` is a workaround for this limitation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/sy/sysdig-cli-scanner/package.nix | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337736
-base-commit: cd5bb9cfb4ef51013243446b612bd934805c8a3e
+diff --git a/pkgs/by-name/sy/sysdig-cli-scanner/package.nix b/pkgs/by-name/sy/sysdig-cli-scanner/package.nix
+index cb976d6fd3bb..ca6d26eda280 100644
+--- a/pkgs/by-name/sy/sysdig-cli-scanner/package.nix
++++ b/pkgs/by-name/sy/sysdig-cli-scanner/package.nix
+@@ -2,29 +2,41 @@
+   stdenv,
+   lib,
+   fetchurl,
+-  makeWrapper,
++  writeShellScript,
+ }:
+ let
+   versionMetadata = import ./sysdig-cli-scanner.versions.nix;
+   fetchForSystem = versionMetadata.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
++
++  wrapper = writeShellScript "sysdig-cli-scanner-wrapper" ''
++    for arg in "$@"; do
++      # We must not pass --dbpath to the cli in case it has been called with --iac
++      # IaC Scanning does not make use of the vulnerability database
++      if [ "$arg" = "--iac" ]; then
++        exec @out@/libexec/sysdig-cli-scanner-unwrapped "$@"
++      fi
++    done
++
++    # --dbpath argument is needed for vulnerability scanning mode, otherwise it tries to download
++    # the vulnerability database in the same path as the binary, which is read-only in the case of the
++    # nix store
++    exec @out@/libexec/sysdig-cli-scanner-unwrapped \
++      --dbpath="$HOME/.cache/sysdig-cli-scanner/" "$@"
++  '';
+ in
+ stdenv.mkDerivation {
+   pname = "sysdig-cli-scanner";
+   version = versionMetadata.version;
+ 
+   src = fetchurl { inherit (fetchForSystem) url hash; };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+   dontUnpack = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm755 -T $src $out/bin/sysdig-cli-scanner
+-
+-    wrapProgram $out/bin/sysdig-cli-scanner \
+-      --add-flags --dbpath="\$HOME/.cache/sysdig-cli-scanner/"
++    install -Dm755 -T $src $out/libexec/sysdig-cli-scanner-unwrapped
++    install -Dm755 -T ${wrapper} $out/bin/sysdig-cli-scanner
++    substituteInPlace $out/bin/sysdig-cli-scanner --subst-var out
+ 
+     runHook postInstall
+   '';

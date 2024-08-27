@@ -1,17 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] eaglemode: 0.96.1 -> 0.96.2
-Date: Tue, 27 Aug 2024 14:27:09 +0000
-Message-ID: <337714.r2263561454@nixpkgs.nixlore.dev>
-In-Reply-To: <337714@nixpkgs.nixlore.dev>
-References: <337714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2024.5.9 -> 2024.8.13
+Date: Tue, 27 Aug 2024 14:27:39 +0000
+Message-ID: <337584.r2263563305@nixpkgs.nixlore.dev>
+In-Reply-To: <337584@nixpkgs.nixlore.dev>
+References: <337584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337714#pullrequestreview-2263561454
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337584#pullrequestreview-2263563305
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

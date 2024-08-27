@@ -1,51 +1,99 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/56] treewide/nixos: remove `with lib;` part 6
-Date: Tue, 27 Aug 2024 19:58:13 +0000
-Message-ID: <337780@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/56] nixos/installer.netboot: remove `with lib;`
+Date: Tue, 27 Aug 2024 19:58:14 +0000
+Message-ID: <337780.patch.7ba7678949be@nixpkgs.nixlore.dev>
+In-Reply-To: <337780@nixpkgs.nixlore.dev>
+References: <337780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/7ba7678949be4a492a8928b3c9392f6412d0e1ce
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #208242
-
-the CI forces me to make `nixfmt` commits as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../installer/netboot/netboot-base.nix        |  4 ----
+ nixos/modules/installer/netboot/netboot.nix   | 20 ++++++++-----------
+ 2 files changed, 8 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337780
-base-commit: 3884397d1883ab808ad9ff5234fb5d39f4acb2b7
+diff --git a/nixos/modules/installer/netboot/netboot-base.nix b/nixos/modules/installer/netboot/netboot-base.nix
+index 360ef5646996..95d7da27bfdf 100644
+--- a/nixos/modules/installer/netboot/netboot-base.nix
++++ b/nixos/modules/installer/netboot/netboot-base.nix
+@@ -1,10 +1,6 @@
+ # This module contains the basic configuration for building netboot
+ # images
+-
+ { lib, ... }:
+-
+-with lib;
+-
+ {
+   imports = [
+     ./netboot.nix
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index ae8655f407e6..326b5b013756 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -1,24 +1,20 @@
+ # This module creates netboot media containing the given NixOS
+ # configuration.
+-
+ { config, lib, pkgs, ... }:
+-
+-with lib;
+-
+ {
+   options = {
+ 
+-    netboot.squashfsCompression = mkOption {
++    netboot.squashfsCompression = lib.mkOption {
+       default = "zstd -Xcompression-level 19";
+       description = ''
+         Compression settings to use for the squashfs nix store.
+       '';
+       example = "zstd -Xcompression-level 6";
+-      type = types.str;
++      type = lib.types.str;
+     };
+ 
+-    netboot.storeContents = mkOption {
+-      example = literalExpression "[ pkgs.stdenv ]";
++    netboot.storeContents = lib.mkOption {
++      example = lib.literalExpression "[ pkgs.stdenv ]";
+       description = ''
+         This option lists additional derivations to be included in the
+         Nix store in the generated netboot image.
+@@ -32,27 +28,27 @@ with lib;
+     # here and it causes a cyclic dependency.
+     boot.loader.grub.enable = false;
+ 
+-    fileSystems."/" = mkImageMediaOverride
++    fileSystems."/" = lib.mkImageMediaOverride
+       { fsType = "tmpfs";
+         options = [ "mode=0755" ];
+       };
+ 
+     # In stage 1, mount a tmpfs on top of /nix/store (the squashfs
+     # image) to make this a live CD.
+-    fileSystems."/nix/.ro-store" = mkImageMediaOverride
++    fileSystems."/nix/.ro-store" = lib.mkImageMediaOverride
+       { fsType = "squashfs";
+         device = "../nix-store.squashfs";
+         options = [ "loop" ] ++ lib.optional (config.boot.kernelPackages.kernel.kernelAtLeast "6.2") "threads=multi";
+         neededForBoot = true;
+       };
+ 
+-    fileSystems."/nix/.rw-store" = mkImageMediaOverride
++    fileSystems."/nix/.rw-store" = lib.mkImageMediaOverride
+       { fsType = "tmpfs";
+         options = [ "mode=0755" ];
+         neededForBoot = true;
+       };
+ 
+-    fileSystems."/nix/store" = mkImageMediaOverride
++    fileSystems."/nix/store" = lib.mkImageMediaOverride
+       { overlay = {
+           lowerdir = [ "/nix/.ro-store" ];
+           upperdir = "/nix/.rw-store/store";

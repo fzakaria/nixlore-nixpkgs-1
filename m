@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [24.05] Various Electron backports
-Date: Tue, 27 Aug 2024 19:47:03 +0000
-Message-ID: <337776.c2313378166@nixpkgs.nixlore.dev>
-In-Reply-To: <337776@nixpkgs.nixlore.dev>
-References: <337776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] hydra_unstable: Fix CVE-2024-45049
+Date: Tue, 27 Aug 2024 19:49:00 +0000
+Message-ID: <337766.r2264318892@nixpkgs.nixlore.dev>
+In-Reply-To: <337766@nixpkgs.nixlore.dev>
+References: <337766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337776#issuecomment-2313378166
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337766#pullrequestreview-2264318892
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Also I do need to actually either backport the removals or mark the source packages as vulnerable too, of course… Drafting this for now.)
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

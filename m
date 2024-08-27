@@ -1,48 +1,53 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/filesystems: init bindfs
-Date: Tue, 27 Aug 2024 12:17:31 +0000
-Message-ID: <337697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/filesystems: init bindfs
+Date: Tue, 27 Aug 2024 12:17:32 +0000
+Message-ID: <337697.patch.8032f77462fb@nixpkgs.nixlore.dev>
+In-Reply-To: <337697@nixpkgs.nixlore.dev>
+References: <337697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337697/commits/8032f77462fbc681c0ca617102c37f97137641c4
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Similar to #279923 but for bindfs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/tasks/filesystems/bindfs.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 nixos/modules/tasks/filesystems/bindfs.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337697
-base-commit: 3b925a4feafd81b9439a299f440dea898f55e3af
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cf79c8b4792b..2f9081f9cea0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1643,6 +1643,7 @@
+   ./tasks/filesystems.nix
+   ./tasks/filesystems/apfs.nix
+   ./tasks/filesystems/bcachefs.nix
++  ./tasks/filesystems/bindfs.nix
+   ./tasks/filesystems/btrfs.nix
+   ./tasks/filesystems/cifs.nix
+   ./tasks/filesystems/ecryptfs.nix
+diff --git a/nixos/modules/tasks/filesystems/bindfs.nix b/nixos/modules/tasks/filesystems/bindfs.nix
+new file mode 100644
+index 000000000000..a99829a04a0a
+--- /dev/null
++++ b/nixos/modules/tasks/filesystems/bindfs.nix
+@@ -0,0 +1,15 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++{
++  config = lib.mkIf (config.boot.supportedFilesystems."fuse.bindfs" or false) {
++    system.fsPackages = [ pkgs.bindfs ];
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ Luflosi ];
++  };
++}

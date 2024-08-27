@@ -1,21 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: decomissionate urandom
-Date: Tue, 27 Aug 2024 01:01:59 +0000
-Message-ID: <337478.c2311371889@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2024 01:09:44 +0000
+Message-ID: <337478.c2311378613@nixpkgs.nixlore.dev>
 In-Reply-To: <337478@nixpkgs.nixlore.dev>
 References: <337478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311371889
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311378613
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything I can do to amend my failures on our interactions?
+> @emilazy while I appreciate that you're saying that you find my arguments too heated and my methods to crass, I'll ask you to not derail this conversation (admittedly happening on an already derailed PR) by going meta like this.
+> 
+> I'll be happy to answer for anything that you or anyone may feel I need to answer for, in a new thread, be it on discourse or zulip. It should also be easier to establish patterns this way, no?
 
-There are better venues to have this conversation (feel free to email me or PM me on Matrix), but my frustration boils down to this:
-
-> @AndersonTorres, you really need to get better at taking feedback on your actions and attitude in Nixpkgs. I’ve seen many people try to do so in various different ways but I’ve not seen your behaviour change as a result of any of it. You make a lot of valuable contributions to the project, but people find you difficult to work with, and I know there are multiple people who have burned out on the project in part because of your interactions.
-
-You're right that I probably shouldn't use such harsh words, but when your interactions with the project have never changed as a result of many comments from many people, I have no reason not to.
+No, thank you. I think someone had to say something and the behaviour from both parties here demanded comment but I’m content to have tried and I don’t think it’s my role to get into the weeds about this with you when you’ve already been warned about this kind of conduct recently by a member of the moderation team.

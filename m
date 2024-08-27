@@ -1,21 +1,27 @@
-From: "dxwil" <dxwil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
-Date: Tue, 27 Aug 2024 21:21:52 +0000
-Message-ID: <337261.c2313602221@nixpkgs.nixlore.dev>
-In-Reply-To: <337261@nixpkgs.nixlore.dev>
-References: <337261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bx-py-utils: 96 -> 98
+Date: Tue, 27 Aug 2024 21:22:12 +0000
+Message-ID: <337507.c2313602726@nixpkgs.nixlore.dev>
+In-Reply-To: <337507@nixpkgs.nixlore.dev>
+References: <337507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2313602221
-X-GitHub-Login: dxwil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337507#issuecomment-2313602726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unsure if I understand the question correctly, but to get `chromium` with `enableWideVine = true` from your local nixpkgs checkout, you can use
-> 
-> ```shell
-> NIXPKGS_ALLOW_UNFREE=1 nix-build -E "(import ./. {}).chromium.override { enableWideVine = true; }"
-> ```
+Result of `nixpkgs-review pr 337507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- [This](https://github.com/NixOS/nixpkgs/blob/d0e1602ddde669d5beb01aec49d71a51937ed7be/pkgs/applications/networking/browsers/chromium/default.nix#L81C3-L93C1) is the part that's responsible for enabling widevine in chromium, it would fetch `${widevine-cdm}` from upstream. How can I make it use a locally built version of widevine because upstream does not support aarch64, and would that also require for me to rebuild chromium?
+  9 packages built:
+
+- home-assistant-component-tests.abode
+- python311Packages.bx-py-utils
+- python311Packages.bx-py-utils.dist
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist
+- python312Packages.bx-py-utils
+- python312Packages.bx-py-utils.dist
+- python312Packages.jaraco-abode
+- python312Packages.jaraco-abode.dist

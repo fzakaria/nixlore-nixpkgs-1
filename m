@@ -1,145 +1,145 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/53] nixos/services.varnish: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:58 +0000
-Message-ID: <337799.patch.16272f2d51e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/53] nixos/services.clight: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:59 +0000
+Message-ID: <337799.patch.2752181c8f49@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/16272f2d51e06b9a86cd76e750598967067c11da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/2752181c8f49c9d78170d443fbe388bde6a040b4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/varnish/default.nix  | 47 +++++++++----------
- 1 file changed, 22 insertions(+), 25 deletions(-)
+ nixos/modules/services/x11/clight.nix | 53 +++++++++++++--------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/varnish/default.nix b/nixos/modules/services/web-servers/varnish/default.nix
-index d2b035b7cc5f..5d434550fb22 100644
---- a/nixos/modules/services/web-servers/varnish/default.nix
-+++ b/nixos/modules/services/web-servers/varnish/default.nix
-@@ -4,66 +4,63 @@
-   pkgs,
+diff --git a/nixos/modules/services/x11/clight.nix b/nixos/modules/services/x11/clight.nix
+index 03bcbf84f853..96943075f6f7 100644
+--- a/nixos/modules/services/x11/clight.nix
++++ b/nixos/modules/services/x11/clight.nix
+@@ -4,9 +4,6 @@
+   lib,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.varnish;
+   cfg = config.services.clight;
  
-   commandLine =
-     "-f ${pkgs.writeText "default.vcl" cfg.config}"
-     +
--      optionalString (cfg.extraModules != [ ])
-+      lib.optionalString (cfg.extraModules != [ ])
-         " -p vmod_path='${
--           makeSearchPathOutput "lib" "lib/varnish/vmods" ([ cfg.package ] ++ cfg.extraModules)
-+           lib.makeSearchPathOutput "lib" "lib/varnish/vmods" ([ cfg.package ] ++ cfg.extraModules)
-          }' -r vmod_path";
+@@ -14,46 +11,46 @@ let
+     v:
+     if builtins.isFloat v then
+       toString v
+-    else if isInt v then
++    else if lib.isInt v then
+       toString v
+-    else if isBool v then
+-      boolToString v
+-    else if isString v then
+-      ''"${escape [ ''"'' ] v}"''
+-    else if isList v then
+-      "[ " + concatMapStringsSep ", " toConf v + " ]"
+-    else if isAttrs v then
++    else if lib.isBool v then
++      lib.boolToString v
++    else if lib.isString v then
++      ''"${lib.escape [ ''"'' ] v}"''
++    else if lib.isList v then
++      "[ " + lib.concatMapStringsSep ", " toConf v + " ]"
++    else if lib.isAttrs v then
+       "\n{\n" + convertAttrs v + "\n}"
+     else
+       abort "clight.toConf: unexpected type (v = ${v})";
+ 
+-  getSep = v: if isAttrs v then ":" else "=";
++  getSep = v: if lib.isAttrs v then ":" else "=";
+ 
+   convertAttrs =
+     attrs:
+-    concatStringsSep "\n" (
+-      mapAttrsToList (name: value: "${toString name} ${getSep value} ${toConf value};") attrs
++    lib.concatStringsSep "\n" (
++      lib.mapAttrsToList (name: value: "${toString name} ${getSep value} ${toConf value};") attrs
+     );
+ 
+   clightConf = pkgs.writeText "clight.conf" (
+-    convertAttrs (filterAttrs (_: value: value != null) cfg.settings)
++    convertAttrs (lib.filterAttrs (_: value: value != null) cfg.settings)
+   );
  in
  {
-   options = {
-     services.varnish = {
--      enable = mkEnableOption "Varnish Server";
-+      enable = lib.mkEnableOption "Varnish Server";
+   options.services.clight = {
+-    enable = mkEnableOption "clight";
++    enable = lib.mkEnableOption "clight";
  
--      enableConfigCheck = mkEnableOption "checking the config during build time" // {
-+      enableConfigCheck = lib.mkEnableOption "checking the config during build time" // {
-         default = true;
-       };
- 
--      package = mkPackageOption pkgs "varnish" { };
-+      package = lib.mkPackageOption pkgs "varnish" { };
- 
--      http_address = mkOption {
--        type = types.str;
-+      http_address = lib.mkOption {
-+        type = lib.types.str;
-         default = "*:6081";
+     temperature = {
+-      day = mkOption {
+-        type = types.int;
++      day = lib.mkOption {
++        type = lib.types.int;
+         default = 5500;
          description = ''
-           HTTP listen address and port.
+           Colour temperature to use during the day, between
+           `1000` and `25000` K.
          '';
        };
- 
--      config = mkOption {
--        type = types.lines;
-+      config = lib.mkOption {
-+        type = lib.types.lines;
+-      night = mkOption {
+-        type = types.int;
++      night = lib.mkOption {
++        type = lib.types.int;
+         default = 3700;
          description = ''
-           Verbatim default.vcl configuration.
-         '';
+           Colour temperature to use at night, between
+@@ -65,7 +62,7 @@ in
+     settings =
+       let
+         validConfigTypes =
+-          with types;
++          with lib.types;
+           oneOf [
+             int
+             str
+@@ -73,14 +70,14 @@ in
+             float
+           ];
+         collectionTypes =
+-          with types;
++          with lib.types;
+           oneOf [
+             validConfigTypes
+             (listOf validConfigTypes)
+           ];
+       in
+-      mkOption {
+-        type = with types; attrsOf (nullOr (either collectionTypes (attrsOf collectionTypes)));
++      lib.mkOption {
++        type = with lib.types; attrsOf (nullOr (either collectionTypes (attrsOf collectionTypes)));
+         default = { };
+         example = {
+           captures = 20;
+@@ -99,7 +96,7 @@ in
        };
- 
--      stateDir = mkOption {
--        type = types.path;
-+      stateDir = lib.mkOption {
-+        type = lib.types.path;
-         default = "/run/varnish/${config.networking.hostName}";
--        defaultText = literalExpression ''"/run/varnish/''${config.networking.hostName}"'';
-+        defaultText = lib.literalExpression ''"/run/varnish/''${config.networking.hostName}"'';
-         description = ''
-           Directory holding all state for Varnish to run. Note that this should be a tmpfs in order to avoid performance issues and crashes.
-         '';
-       };
- 
--      extraModules = mkOption {
--        type = types.listOf types.package;
-+      extraModules = lib.mkOption {
-+        type = lib.types.listOf lib.types.package;
-         default = [ ];
--        example = literalExpression "[ pkgs.varnishPackages.geoip ]";
-+        example = lib.literalExpression "[ pkgs.varnishPackages.geoip ]";
-         description = ''
-           Varnish modules (except 'std').
-         '';
-       };
- 
--      extraCommandLine = mkOption {
--        type = types.str;
-+      extraCommandLine = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         example = "-s malloc,256M";
-         description = ''
-@@ -74,17 +71,17 @@ in
- 
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     assertions =
+       let
+         inRange =
+@@ -135,9 +132,9 @@ in
+             night
+           ];
+       }
+-      // (optionalAttrs (config.location.provider == "manual") {
+-        daytime.latitude = mkDefault config.location.latitude;
+-        daytime.longitude = mkDefault config.location.longitude;
++      // (lib.optionalAttrs (config.location.provider == "manual") {
++        daytime.latitude = lib.mkDefault config.location.latitude;
++        daytime.longitude = lib.mkDefault config.location.longitude;
+       });
  
-     systemd.services.varnish = {
-       description = "Varnish";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--      preStart = mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
-+      preStart = lib.mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
-         mkdir -p ${cfg.stateDir}
-         chown -R varnish:varnish ${cfg.stateDir}
-       '';
--      postStop = mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
-+      postStop = lib.mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
-         rm -rf ${cfg.stateDir}
-       '';
-       serviceConfig = {
-@@ -95,7 +92,7 @@ in
-         RestartSec = "5s";
-         User = "varnish";
-         Group = "varnish";
--        RuntimeDirectory = mkIf (lib.hasPrefix "/run/" cfg.stateDir) (
-+        RuntimeDirectory = lib.mkIf (lib.hasPrefix "/run/" cfg.stateDir) (
-           lib.removePrefix "/run/" cfg.stateDir
-         );
-         AmbientCapabilities = "cap_net_bind_service";
-@@ -107,7 +104,7 @@ in
-     environment.systemPackages = [ cfg.package ];
- 
-     # check .vcl syntax at compile time (e.g. before nixops deployment)
--    system.checks = mkIf cfg.enableConfigCheck [
-+    system.checks = lib.mkIf cfg.enableConfigCheck [
-       (pkgs.runCommand "check-varnish-syntax" { } ''
-         ${cfg.package}/bin/varnishd -C ${commandLine} 2> $out || (cat $out; exit 1)
-       '')
+     services.geoclue2.appConfig.clightc = {

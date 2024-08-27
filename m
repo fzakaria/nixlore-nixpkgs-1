@@ -1,144 +1,107 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/56] nixos/services.xrdp: remove `with lib;`
-Date: Tue, 27 Aug 2024 19:59:00 +0000
-Message-ID: <337780.patch.4d29342fb25a@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/56] nixos/services.zerobin: remove `with lib;`
+Date: Tue, 27 Aug 2024 19:59:01 +0000
+Message-ID: <337780.patch.e3b588a31909@nixpkgs.nixlore.dev>
 In-Reply-To: <337780@nixpkgs.nixlore.dev>
 References: <337780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/4d29342fb25a95407e64418e10dfd695979cfac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/e3b588a31909320a201cf785aa3173b369296ef4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xrdp.nix | 47 ++++++++++------------
- 1 file changed, 22 insertions(+), 25 deletions(-)
+ nixos/modules/services/networking/zerobin.nix | 31 +++++++++----------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
-index d571c6e4d88d..2ae5a8b41c3b 100644
---- a/nixos/modules/services/networking/xrdp.nix
-+++ b/nixos/modules/services/networking/xrdp.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
--
+diff --git a/nixos/modules/services/networking/zerobin.nix b/nixos/modules/services/networking/zerobin.nix
+index 35548f34f554..1c09d79dd946 100644
+--- a/nixos/modules/services/networking/zerobin.nix
++++ b/nixos/modules/services/networking/zerobin.nix
+@@ -4,7 +4,6 @@
+   lib,
+   ...
+ }:
 -with lib;
--
  let
-   cfg = config.services.xrdp;
+   cfg = config.services.zerobin;
  
-@@ -49,31 +46,31 @@ in
+@@ -17,34 +16,34 @@ in
+ {
+   options = {
+     services.zerobin = {
+-      enable = mkEnableOption "0bin";
++      enable = lib.mkEnableOption "0bin";
  
-     services.xrdp = {
- 
--      enable = mkEnableOption "xrdp, the Remote Desktop Protocol server";
-+      enable = lib.mkEnableOption "xrdp, the Remote Desktop Protocol server";
- 
--      package = mkPackageOption pkgs "xrdp" { };
-+      package = lib.mkPackageOption pkgs "xrdp" { };
- 
-       audio = {
--        enable = mkEnableOption "audio support for xrdp sessions. So far it only works with PulseAudio sessions on the server side. No PipeWire support yet";
--        package = mkPackageOption pkgs "pulseaudio-module-xrdp" {};
-+        enable = lib.mkEnableOption "audio support for xrdp sessions. So far it only works with PulseAudio sessions on the server side. No PipeWire support yet";
-+        package = lib.mkPackageOption pkgs "pulseaudio-module-xrdp" {};
-       };
- 
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 3389;
+-      dataDir = mkOption {
+-        type = types.str;
++      dataDir = lib.mkOption {
++        type = lib.types.str;
+         default = "/var/lib/zerobin";
          description = ''
-           Specifies on which port the xrdp daemon listens.
+           Path to the 0bin data directory
          '';
        };
  
--      openFirewall = mkOption {
-+      openFirewall = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = "Whether to open the firewall for the specified RDP port.";
-       };
- 
--      sslKey = mkOption {
+-      user = mkOption {
 -        type = types.str;
-+      sslKey = lib.mkOption {
++      user = lib.mkOption {
 +        type = lib.types.str;
-         default = "/etc/xrdp/key.pem";
-         example = "/path/to/your/key.pem";
+         default = "zerobin";
          description = ''
-@@ -82,8 +79,8 @@ in
+           The user 0bin should run as
          '';
        };
  
--      sslCert = mkOption {
+-      group = mkOption {
 -        type = types.str;
-+      sslCert = lib.mkOption {
++      group = lib.mkOption {
 +        type = lib.types.str;
-         default = "/etc/xrdp/cert.pem";
-         example = "/path/to/your/cert.pem";
+         default = "zerobin";
          description = ''
-@@ -92,8 +89,8 @@ in
+           The group 0bin should run as
          '';
        };
  
--      defaultWindowManager = mkOption {
--        type = types.str;
-+      defaultWindowManager = lib.mkOption {
-+        type = lib.types.str;
-         default = "xterm";
-         example = "xfce4-session";
+-      listenPort = mkOption {
+-        type = types.int;
++      listenPort = lib.mkOption {
++        type = lib.types.int;
+         default = 8000;
+         example = 1357;
          description = ''
-@@ -102,8 +99,8 @@ in
+@@ -52,8 +51,8 @@ in
          '';
        };
  
--      confDir = mkOption {
--        type = types.path;
-+      confDir = lib.mkOption {
-+        type = lib.types.path;
-         default = confDir;
-         internal = true;
+-      listenAddress = mkOption {
+-        type = types.str;
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "localhost";
+         example = "127.0.0.1";
          description = ''
-@@ -114,8 +111,8 @@ in
-         readOnly = true;
+@@ -61,8 +60,8 @@ in
+         '';
        };
  
--      extraConfDirCommands = mkOption {
--        type = types.str;
-+      extraConfDirCommands = lib.mkOption {
-+        type = lib.types.str;
+-      extraConfig = mkOption {
+-        type = types.lines;
++      extraConfig = lib.mkOption {
++        type = lib.types.lines;
          default = "";
-         description = ''
-           Extra commands to run on the default confDir derivation.
-@@ -132,15 +129,15 @@ in
-   ###### implementation
+         example = ''
+           MENU = (
+@@ -78,8 +77,8 @@ in
+     };
+   };
  
-   config = lib.mkMerge [
--    (mkIf cfg.audio.enable {
-+    (lib.mkIf cfg.audio.enable {
-       environment.systemPackages = [ cfg.audio.package ];  # needed for autostart
- 
-       hardware.pulseaudio.extraModules = [ cfg.audio.package ];
-     })
- 
--    (mkIf cfg.enable {
-+    (lib.mkIf cfg.enable {
- 
--      networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
-+      networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
- 
-       # xrdp can run X11 program even if "services.xserver.enable = false"
-       xdg = {
-@@ -150,7 +147,7 @@ in
-         icons.enable = true;
-       };
- 
--      fonts.enableDefaultPackages = mkDefault true;
-+      fonts.enableDefaultPackages = lib.mkDefault true;
- 
-       environment.etc."xrdp".source = "${confDir}/*";
- 
+-  config = mkIf (cfg.enable) {
+-    users.users.${cfg.user} = optionalAttrs (cfg.user == "zerobin") {
++  config = lib.mkIf (cfg.enable) {
++    users.users.${cfg.user} = lib.optionalAttrs (cfg.user == "zerobin") {
+       isSystemUser = true;
+       group = cfg.group;
+       home = cfg.dataDir;

@@ -1,15 +1,35 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vim-language-server on darwin
-Date: Tue, 27 Aug 2024 15:36:45 +0000
-Message-ID: <337666.c2312901441@nixpkgs.nixlore.dev>
-In-Reply-To: <337666@nixpkgs.nixlore.dev>
-References: <337666@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_zotero_7.0.0_=E2=86=92_7.0.3?=
+Date: Tue, 27 Aug 2024 15:40:39 +0000
+Message-ID: <337737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337666#issuecomment-2312901441
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337737
+X-GitHub-Login: stephenstubbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reproduced on 0fb7bd719437b1e35b38a692015e9fdabd98a30e
+- Package name: zotero
+- Latest released version: 7.0.3
+
+- Current version on the unstable channel: 7.0.0
+- Current version on the stable/release channel: 6.0.35
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337737

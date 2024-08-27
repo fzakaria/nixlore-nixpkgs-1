@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
-Date: Tue, 27 Aug 2024 15:15:14 +0000
-Message-ID: <337521.rc1733072775@nixpkgs.nixlore.dev>
-In-Reply-To: <337521.rc1731624574@nixpkgs.nixlore.dev>
-References: <337521@nixpkgs.nixlore.dev> <337521.rc1731624574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0-unstable-2024-07-21 -> 0-unstable-2024-08-27, fix darwin
+Date: Tue, 27 Aug 2024 15:20:25 +0000
+Message-ID: <337288.c2312861602@nixpkgs.nixlore.dev>
+In-Reply-To: <337288@nixpkgs.nixlore.dev>
+References: <337288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1733072775
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337288#issuecomment-2312861602
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-> @@ -14,13 +14,13 @@
->  # function correctly.
-
-Yeah, pnpm packages are actually simple to implement, now.
+No worries. This indeed seems to fix it for Linux, but on MacOS it still fails ([logs](https://github.com/eljamm/nix-rust-debug-info/actions/runs/10580835703/job/29316697096#step:5:1168)).

@@ -1,47 +1,49 @@
-From: "Florens Pauwels" <github@florens.be>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains.plugins: add vineflower
-Date: Tue, 27 Aug 2024 21:21:29 +0000
-Message-ID: <337803.patch.68d21f7d9dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <337803@nixpkgs.nixlore.dev>
-References: <337803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf_27: 27.3 -> 27.4
+Date: Tue, 27 Aug 2024 21:28:32 +0000
+Message-ID: <337804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337803/commits/68d21f7d9dcbfd940438a4b3dbda3e7724aeae62
-X-GitHub-Login: florensie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337804
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/plugins/plugins.json            | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-index 46b6d981c147..ad2534ce9bb9 100644
---- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
-+++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-@@ -626,6 +626,16 @@
-       },
-       "name": "github-copilot"
-     },
-+    "18032": {
-+      "compatible": [
-+        "idea-community",
-+        "idea-ultimate"
-+      ],
-+      "builds": {
-+        "242.21829.142": "https://plugins.jetbrains.com/files/18032/594467/vineflower-intellij-plugin-1.2.0.zip"
-+      },
-+      "name": "vineflower"
-+    },
-     "18444": {
-       "compatible": [
-         "clion",
-@@ -752,6 +762,7 @@
-     "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar": "sha256-eXInfAqY3yEZRXCAuv3KGldM1pNKEioNwPB0rIGgJFw=",
-     "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip": "sha256-uMIrYoZE16X/K96HuDJx8QMh6wUbi4+qSw+HJAq7ukI=",
-     "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip": "sha256-QNVo6sLKwj+jJ2PMcJ3P5cAr1LwhFpH2+uglWO9ncQE=",
-+    "https://plugins.jetbrains.com/files/18032/594467/vineflower-intellij-plugin-1.2.0.zip": "sha256-w92j6LAHFAikFAIrOUg8a5C7odVD624nIcQT050hLDo=",
-     "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip": "sha256-KrzZTKZMQqoEMw+vDUv2jjs0EX0leaPBkU8H/ecq/oI=",
-     "https://plugins.jetbrains.com/files/20123/563619/GdScript-2.5.6.zip": "sha256-pHmcD0gITA5E9vwHajnHfk+x7V6ijpXoTc4f/4xGRT4=",
-     "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip": "sha256-DUiIQYIzYoXmgtBakSLtMB+xxJMaR70Jgg9erySa3wQ=",
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v27.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337804
+base-commit: 718c73e4c59d75e24450d157a0eb95557f9eb250

@@ -1,39 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/35] haskellPackages.Cabal_3_{10_3,12_1}_0: use process 1.6.22.0
-Date: Tue, 27 Aug 2024 20:02:58 +0000
-Message-ID: <337783.patch.1816263f05c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/35] haskellPackages.feedback: use safe-coloured-text-layout 0.2.0.1
+Date: Tue, 27 Aug 2024 20:02:59 +0000
+Message-ID: <337783.patch.9aacff10553b@nixpkgs.nixlore.dev>
 In-Reply-To: <337783@nixpkgs.nixlore.dev>
 References: <337783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337783/commits/1816263f05c550874f22dae8ce996f1815f1abca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337783/commits/9aacff10553b648240b25c203875cdd7e6c7cfe3
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 478838c72090..5346f639557d 100644
+index 5346f639557d..4c613cbf222f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -27,14 +27,14 @@ self: super: {
-     Cabal-syntax = self.Cabal-syntax_3_10_3_0;
-   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-     # Use process core package when possible
--    process = self.process_1_6_20_0;
-+    process = self.process_1_6_22_0;
-   }));
- 
-   Cabal_3_12_1_0 = doDistribute (super.Cabal_3_12_1_0.override ({
-     Cabal-syntax = self.Cabal-syntax_3_12_1_0;
-   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-     # Use process core package when possible
--    process = self.process_1_6_20_0;
-+    process = self.process_1_6_22_0;
-   }));
- 
-   # hackage-security == 0.6.2.6 has a wider support range in theory, but it only
+@@ -3086,7 +3086,7 @@ self: super: {
+     # 2024-08-09: The stackage versions of safe-coloured-text* are old and broken
+     safe-coloured-text = unmarkBroken self.safe-coloured-text_0_3_0_2;
+     safe-coloured-text-gen = unmarkBroken self.safe-coloured-text-gen_0_0_0_3;
+-    safe-coloured-text-layout = unmarkBroken self.safe-coloured-text-layout_0_2_0_0;
++    safe-coloured-text-layout = unmarkBroken self.safe-coloured-text-layout_0_2_0_1;
+     safe-coloured-text-layout-gen = unmarkBroken self.safe-coloured-text-layout-gen_0_0_0_1;
+     safe-coloured-text-terminfo = unmarkBroken self.safe-coloured-text-terminfo_0_3_0_0;
+   })));

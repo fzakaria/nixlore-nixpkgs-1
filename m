@@ -1,65 +1,50 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syndicate-server: init 0.46.0
-Date: Tue, 27 Aug 2024 05:12:06 +0000
-Message-ID: <337634.patch.2747b96cbdff@nixpkgs.nixlore.dev>
-In-Reply-To: <337634@nixpkgs.nixlore.dev>
-References: <337634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.consult-gh: 1.0-unstable-2024-08-11 -> 20240824.2055 (Use from MELPA)
+Date: Tue, 27 Aug 2024 05:23:42 +0000
+Message-ID: <337635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337634/commits/2747b96cbdff62cd75407411485118ab97d38924
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337635
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.syndicate-lang.org/syndicate-lang/syndicate-rs
----
- pkgs/by-name/sy/syndicate-server/package.nix | 39 ++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/sy/syndicate-server/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/sy/syndicate-server/package.nix b/pkgs/by-name/sy/syndicate-server/package.nix
-new file mode 100644
-index 000000000000..581ba32caf14
---- /dev/null
-+++ b/pkgs/by-name/sy/syndicate-server/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitea,
-+  pkg-config,
-+  openssl,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "syndicate-server";
-+  version = "0.46.0";
-+  src = fetchFromGitea {
-+    domain = "git.syndicate-lang.org";
-+    owner = "syndicate-lang";
-+    repo = "syndicate-rs";
-+    rev = "${pname}-v${version}";
-+    sha256 = "sha256-bTteZIlBSoQ1o5shgd9NeKVvEhZTyG3i2zbeVojWiO8=";
-+  };
-+  cargoHash = "sha256-SIpdFXTk6MC/drjCLaaa49BbGsvCMNbPGCfTxAlCo9c=";
-+  nativeBuildInputs = [
-+    pkg-config
-+    versionCheckHook
-+  ];
-+  buildInputs = [ openssl ];
-+
-+  RUSTC_BOOTSTRAP = 1;
-+
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Syndicate broker server";
-+    homepage = "http://synit.org/";
-+    license = lib.licenses.asl20;
-+    mainProgram = "syndicate-server";
-+    maintainers = with lib.maintainers; [ ehmry ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+This package has been added to MELPA.
+Let's drop the manual package instead of merging https://github.com/NixOS/nixpkgs/pull/337465
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337635
+base-commit: 780a7d3fe0162bdd6fc996844189bd6ee536f26b

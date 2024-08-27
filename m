@@ -1,47 +1,62 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.waterproof: init at 2.1.1+8.18
-Date: Tue, 27 Aug 2024 13:40:09 +0000
-Message-ID: <337713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.waterproof: init at 2.1.1+8.18
+Date: Tue, 27 Aug 2024 13:40:10 +0000
+Message-ID: <337713.patch.27a31e52e3f7@nixpkgs.nixlore.dev>
+In-Reply-To: <337713@nixpkgs.nixlore.dev>
+References: <337713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337713/commits/27a31e52e3f7e6208c939b3b2d4bfc8cafe9eb38
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../coq-modules/waterproof/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/waterproof/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337713
-base-commit: 4c8deffe2f0a5b3b990e5a03eb0d0a0427f93b08
+diff --git a/pkgs/development/coq-modules/waterproof/default.nix b/pkgs/development/coq-modules/waterproof/default.nix
+new file mode 100644
+index 000000000000..7d9431c25c28
+--- /dev/null
++++ b/pkgs/development/coq-modules/waterproof/default.nix
+@@ -0,0 +1,24 @@
++{ lib, mkCoqDerivation, coq, version ? null }:
++
++mkCoqDerivation {
++  pname = "waterproof";
++  owner = "impermeable";
++  repo = "coq-waterproof";
++  inherit version;
++  defaultVersion = let inherit (lib.versions) range; in
++    lib.switch coq.coq-version [
++      { case = range "8.18" "8.18"; out = "2.1.1+8.18"; }
++    ] null;
++  release = {
++    "2.1.1+8.18".sha256  = "sha256-jYuQ9SPFRefNCUfn6+jEaJ4399EnU0gXPPkEDCpJYOI=";
++  };
++
++  mlPlugin = true;
++
++  useDune = true;
++
++  meta = {
++    description = "Coq proofs in a style that resembles non-mechanized mathematical proofs";
++    license = lib.licenses.lgpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index ecdbe8bd6eff..c6a6ce952f71 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -159,6 +159,7 @@ let
+             paco = self.paco.override { version = "4.1.2"; };
+           };
+        }));
++      waterproof = callPackage ../development/coq-modules/waterproof {};
+       zorns-lemma = callPackage ../development/coq-modules/zorns-lemma {};
+       filterPackages = doesFilter: if doesFilter then filterCoqPackages self else self;
+     };

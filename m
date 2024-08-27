@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] granian: init at 1.5.2
-Date: Tue, 27 Aug 2024 17:35:26 +0000
-Message-ID: <337746.r2264068761@nixpkgs.nixlore.dev>
-In-Reply-To: <337746@nixpkgs.nixlore.dev>
-References: <337746@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.armv7l-hf-multiplatform.gsoap
+Date: Tue, 27 Aug 2024 17:40:43 +0000
+Message-ID: <337742.c2313161174@nixpkgs.nixlore.dev>
+In-Reply-To: <337742@nixpkgs.nixlore.dev>
+References: <337742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337746#pullrequestreview-2264068761
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337742#issuecomment-2313161174
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for reporting. I don't have bandwidth to investigate, but can review patches.

@@ -1,383 +1,259 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/53] nixos/services.nginx.virtualHosts: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:50 +0000
-Message-ID: <337799.patch.47dfd77cb111@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/53] nixos/services.phpfpm: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:51 +0000
+Message-ID: <337799.patch.94baa9757414@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/47dfd77cb111f3bef49ef26ec72351bae754aa76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/94baa9757414e92046a5713a45003fcb77b0938b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web-servers/nginx/vhost-options.nix       | 139 +++++++++---------
- 1 file changed, 68 insertions(+), 71 deletions(-)
+ .../services/web-servers/phpfpm/default.nix   | 99 +++++++++----------
+ 1 file changed, 48 insertions(+), 51 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 895fa8499715..5d5013624224 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -2,14 +2,11 @@
- # main server configuration, and for the virtual hosts.  (The latter
- # has additional options that affect the web server as a whole, like
- # the user/group to run under.)
--
- { config, lib, ... }:
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 2312fab2702b..fce97936634e 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
- {
-   options = {
--    serverName = mkOption {
--      type = types.nullOr types.str;
-+    serverName = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         Name of this virtual host. Defaults to attribute name in virtualHosts.
-@@ -17,8 +14,8 @@ with lib;
-       example = "example.org";
-     };
+-
+ let
+   cfg = config.services.phpfpm;
  
--    serverAliases = mkOption {
--      type = types.listOf types.str;
-+    serverAliases = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [];
-       example = [ "www.example.org" "example.org" ];
-       description = ''
-@@ -26,14 +23,14 @@ with lib;
-       '';
-     };
+@@ -14,13 +11,13 @@ let
  
--    listen = mkOption {
--      type = with types; listOf (submodule {
-+    listen = lib.mkOption {
-+      type = with lib.types; listOf (submodule {
-         options = {
--          addr = mkOption {
-+          addr = lib.mkOption {
-             type = str;
-             description = "Listen address.";
-           };
--          port = mkOption {
-+          port = lib.mkOption {
-             type = types.nullOr port;
-             description = ''
-               Port number to listen on.
-@@ -41,17 +38,17 @@ with lib;
-             '';
-             default = null;
-           };
--          ssl = mkOption {
-+          ssl = lib.mkOption {
-             type = bool;
-             description = "Enable SSL.";
-             default = false;
-           };
--          proxyProtocol = mkOption {
-+          proxyProtocol = lib.mkOption {
-             type = bool;
-             description = "Enable PROXY protocol.";
-             default = false;
-           };
--          extraParameters = mkOption {
-+          extraParameters = lib.mkOption {
-             type = listOf str;
-             description = "Extra parameters of this listen directive.";
-             default = [ ];
-@@ -76,8 +73,8 @@ with lib;
-       '';
-     };
+   fpmCfgFile = pool: poolOpts: pkgs.writeText "phpfpm-${pool}.conf" ''
+     [global]
+-    ${concatStringsSep "\n" (mapAttrsToList (n: v: "${n} = ${toStr v}") cfg.settings)}
+-    ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
++    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = ${toStr v}") cfg.settings)}
++    ${lib.optionalString (cfg.extraConfig != null) cfg.extraConfig}
  
--    listenAddresses = mkOption {
--      type = with types; listOf str;
-+    listenAddresses = lib.mkOption {
-+      type = with lib.types; listOf str;
+     [${pool}]
+-    ${concatStringsSep "\n" (mapAttrsToList (n: v: "${n} = ${toStr v}") poolOpts.settings)}
+-    ${concatStringsSep "\n" (mapAttrsToList (n: v: "env[${n}] = ${toStr v}") poolOpts.phpEnv)}
+-    ${optionalString (poolOpts.extraConfig != null) poolOpts.extraConfig}
++    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = ${toStr v}") poolOpts.settings)}
++    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "env[${n}] = ${toStr v}") poolOpts.phpEnv)}
++    ${lib.optionalString (poolOpts.extraConfig != null) poolOpts.extraConfig}
+   '';
  
-       description = ''
-         Listen addresses for this virtual host.
-@@ -90,8 +87,8 @@ with lib;
-       example = [ "127.0.0.1" "[::1]" ];
-     };
- 
--    enableACME = mkOption {
--      type = types.bool;
-+    enableACME = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to ask Let's Encrypt to sign a certificate for this vhost.
-@@ -99,8 +96,8 @@ with lib;
-       '';
-     };
- 
--    useACMEHost = mkOption {
--      type = types.nullOr types.str;
-+    useACMEHost = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         A host of an existing Let's Encrypt certificate to use.
-@@ -111,8 +108,8 @@ with lib;
-       '';
-     };
- 
--    acmeRoot = mkOption {
--      type = types.nullOr types.str;
-+    acmeRoot = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = "/var/lib/acme/acme-challenge";
-       description = ''
-         Directory for the ACME challenge, which is **public**. Don't put certs or keys in here.
-@@ -120,8 +117,8 @@ with lib;
-       '';
-     };
- 
--    acmeFallbackHost = mkOption {
--      type = types.nullOr types.str;
-+    acmeFallbackHost = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = ''
-         Host which to proxy requests to if ACME challenge is not found. Useful
-@@ -133,8 +130,8 @@ with lib;
-       '';
-     };
- 
--    addSSL = mkOption {
--      type = types.bool;
-+    addSSL = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable HTTPS in addition to plain HTTP. This will set defaults for
-@@ -143,8 +140,8 @@ with lib;
-       '';
-     };
- 
--    onlySSL = mkOption {
--      type = types.bool;
-+    onlySSL = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable HTTPS and reject plain HTTP connections. This will set
-@@ -152,14 +149,14 @@ with lib;
-       '';
-     };
- 
--    enableSSL = mkOption {
--      type = types.bool;
-+    enableSSL = lib.mkOption {
-+      type = lib.types.bool;
-       visible = false;
-       default = false;
-     };
- 
--    forceSSL = mkOption {
--      type = types.bool;
-+    forceSSL = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to add a separate nginx server block that redirects (defaults
-@@ -170,8 +167,8 @@ with lib;
-       '';
-     };
- 
--    rejectSSL = mkOption {
--      type = types.bool;
-+    rejectSSL = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to listen for and reject all HTTPS connections to this vhost. Useful in
-@@ -182,8 +179,8 @@ with lib;
-       '';
-     };
- 
--    kTLS = mkOption {
--      type = types.bool;
-+    kTLS = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable kTLS support.
-@@ -193,27 +190,27 @@ with lib;
-       '';
-     };
- 
--    sslCertificate = mkOption {
--      type = types.path;
-+    sslCertificate = lib.mkOption {
-+      type = lib.types.path;
-       example = "/var/host.cert";
-       description = "Path to server SSL certificate.";
-     };
- 
--    sslCertificateKey = mkOption {
--      type = types.path;
-+    sslCertificateKey = lib.mkOption {
-+      type = lib.types.path;
-       example = "/var/host.key";
-       description = "Path to server SSL certificate key.";
-     };
- 
--    sslTrustedCertificate = mkOption {
--      type = types.nullOr types.path;
-+    sslTrustedCertificate = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
--      example = literalExpression ''"''${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"'';
-+      example = lib.literalExpression ''"''${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"'';
-       description = "Path to root SSL certificate for stapling and client certificates.";
-     };
- 
--    http2 = mkOption {
--      type = types.bool;
-+    http2 = lib.mkOption {
-+      type = lib.types.bool;
-       default = true;
-       description = ''
-         Whether to enable the HTTP/2 protocol.
-@@ -226,8 +223,8 @@ with lib;
-       '';
-     };
- 
--    http3 = mkOption {
--      type = types.bool;
-+    http3 = lib.mkOption {
-+      type = lib.types.bool;
-       default = true;
-       description = ''
-         Whether to enable the HTTP/3 protocol.
-@@ -241,8 +238,8 @@ with lib;
-       '';
-     };
- 
--    http3_hq = mkOption {
--      type = types.bool;
-+    http3_hq = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable the HTTP/0.9 protocol negotiation used in QUIC interoperability tests.
-@@ -255,8 +252,8 @@ with lib;
-       '';
-     };
- 
--    quic = mkOption {
--      type = types.bool;
-+    quic = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable the QUIC transport protocol.
-@@ -268,8 +265,8 @@ with lib;
-       '';
-     };
- 
--    reuseport = mkOption {
--      type = types.bool;
-+    reuseport = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Create an individual listening socket .
-@@ -277,8 +274,8 @@ with lib;
-       '';
-     };
- 
--    root = mkOption {
--      type = types.nullOr types.path;
-+    root = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       example = "/data/webserver/docs";
-       description = ''
-@@ -286,24 +283,24 @@ with lib;
-       '';
-     };
- 
--    default = mkOption {
--      type = types.bool;
-+    default = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Makes this vhost the default.
-       '';
-     };
- 
--    extraConfig = mkOption {
--      type = types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.lines;
-       default = "";
-       description = ''
-         These lines go to the end of the vhost verbatim.
-       '';
-     };
- 
--    globalRedirect = mkOption {
--      type = types.nullOr types.str;
-+    globalRedirect = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       example = "newserver.example.org";
-       description = ''
-@@ -312,8 +309,8 @@ with lib;
-       '';
-     };
- 
--    redirectCode = mkOption {
--      type = types.ints.between 300 399;
-+    redirectCode = lib.mkOption {
-+      type = lib.types.ints.between 300 399;
-       default = 301;
-       example = 308;
-       description = ''
-@@ -324,10 +321,10 @@ with lib;
-       '';
-     };
- 
--    basicAuth = mkOption {
--      type = types.attrsOf types.str;
-+    basicAuth = lib.mkOption {
-+      type = lib.types.attrsOf lib.types.str;
-       default = {};
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           user = "password";
+   phpIni = poolOpts: pkgs.runCommand "php.ini" {
+@@ -37,8 +34,8 @@ let
+     in
+     {
+       options = {
+-        socket = mkOption {
+-          type = types.str;
++        socket = lib.mkOption {
++          type = lib.types.str;
+           readOnly = true;
+           description = ''
+             Path to the unix socket file on which to accept FastCGI requests.
+@@ -50,8 +47,8 @@ let
+           example = "${runtimeDir}/<name>.sock";
          };
-@@ -340,8 +337,8 @@ with lib;
-       '';
+ 
+-        listen = mkOption {
+-          type = types.str;
++        listen = lib.mkOption {
++          type = lib.types.str;
+           default = "";
+           example = "/path/to/unix/socket";
+           description = ''
+@@ -59,29 +56,29 @@ let
+           '';
+         };
+ 
+-        phpPackage = mkOption {
+-          type = types.package;
++        phpPackage = lib.mkOption {
++          type = lib.types.package;
+           default = cfg.phpPackage;
+-          defaultText = literalExpression "config.services.phpfpm.phpPackage";
++          defaultText = lib.literalExpression "config.services.phpfpm.phpPackage";
+           description = ''
+             The PHP package to use for running this PHP-FPM pool.
+           '';
+         };
+ 
+-        phpOptions = mkOption {
+-          type = types.lines;
++        phpOptions = lib.mkOption {
++          type = lib.types.lines;
+           description = ''
+             "Options appended to the PHP configuration file {file}`php.ini` used for this PHP-FPM pool."
+           '';
+         };
+ 
+         phpEnv = lib.mkOption {
+-          type = with types; attrsOf str;
++          type = with lib.types; attrsOf str;
+           default = {};
+           description = ''
+             Environment variables used for this PHP-FPM pool.
+           '';
+-          example = literalExpression ''
++          example = lib.literalExpression ''
+             {
+               HOSTNAME = "$HOSTNAME";
+               TMP = "/tmp";
+@@ -91,18 +88,18 @@ let
+           '';
+         };
+ 
+-        user = mkOption {
+-          type = types.str;
++        user = lib.mkOption {
++          type = lib.types.str;
+           description = "User account under which this pool runs.";
+         };
+ 
+-        group = mkOption {
+-          type = types.str;
++        group = lib.mkOption {
++          type = lib.types.str;
+           description = "Group account under which this pool runs.";
+         };
+ 
+-        settings = mkOption {
+-          type = with types; attrsOf (oneOf [ str int bool ]);
++        settings = lib.mkOption {
++          type = with lib.types; attrsOf (oneOf [ str int bool ]);
+           default = {};
+           description = ''
+             PHP-FPM pool directives. Refer to the "List of pool directives" section of
+@@ -110,7 +107,7 @@ let
+             for details. Note that settings names must be enclosed in quotes (e.g.
+             `"pm.max_children"` instead of `pm.max_children`).
+           '';
+-          example = literalExpression ''
++          example = lib.literalExpression ''
+             {
+               "pm" = "dynamic";
+               "pm.max_children" = 75;
+@@ -122,8 +119,8 @@ let
+           '';
+         };
+ 
+-        extraConfig = mkOption {
+-          type = with types; nullOr lines;
++        extraConfig = lib.mkOption {
++          type = with lib.types; nullOr lines;
+           default = null;
+           description = ''
+             Extra lines that go into the pool configuration.
+@@ -135,10 +132,10 @@ let
+ 
+       config = {
+         socket = if poolOpts.listen == "" then "${runtimeDir}/${name}.sock" else poolOpts.listen;
+-        group = mkDefault poolOpts.user;
+-        phpOptions = mkBefore cfg.phpOptions;
++        group = lib.mkDefault poolOpts.user;
++        phpOptions = lib.mkBefore cfg.phpOptions;
+ 
+-        settings = mapAttrs (name: mkDefault){
++        settings = lib.mapAttrs (name: lib.mkDefault){
+           listen = poolOpts.socket;
+           user = poolOpts.user;
+           group = poolOpts.group;
+@@ -148,14 +145,14 @@ let
+ 
+ in {
+   imports = [
+-    (mkRemovedOptionModule [ "services" "phpfpm" "poolConfigs" ] "Use services.phpfpm.pools instead.")
+-    (mkRemovedOptionModule [ "services" "phpfpm" "phpIni" ] "")
++    (lib.mkRemovedOptionModule [ "services" "phpfpm" "poolConfigs" ] "Use services.phpfpm.pools instead.")
++    (lib.mkRemovedOptionModule [ "services" "phpfpm" "phpIni" ] "")
+   ];
+ 
+   options = {
+     services.phpfpm = {
+-      settings = mkOption {
+-        type = with types; attrsOf (oneOf [ str int bool ]);
++      settings = lib.mkOption {
++        type = with lib.types; attrsOf (oneOf [ str int bool ]);
+         default = {};
+         description = ''
+           PHP-FPM global directives. Refer to the "List of global php-fpm.conf directives" section of
+@@ -167,8 +164,8 @@ in {
+         '';
+       };
+ 
+-      extraConfig = mkOption {
+-        type = with types; nullOr lines;
++      extraConfig = lib.mkOption {
++        type = with lib.types; nullOr lines;
+         default = null;
+         description = ''
+           Extra configuration that should be put in the global section of
+@@ -179,10 +176,10 @@ in {
+         '';
+       };
+ 
+-      phpPackage = mkPackageOption pkgs "php" { };
++      phpPackage = lib.mkPackageOption pkgs "php" { };
+ 
+-      phpOptions = mkOption {
+-        type = types.lines;
++      phpOptions = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         example =
+           ''
+@@ -193,10 +190,10 @@ in {
+         '';
+       };
+ 
+-      pools = mkOption {
+-        type = types.attrsOf (types.submodule poolOpts);
++      pools = lib.mkOption {
++        type = lib.types.attrsOf (lib.types.submodule poolOpts);
+         default = {};
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+          {
+            mypool = {
+              user = "php";
+@@ -220,16 +217,16 @@ in {
+     };
+   };
+ 
+-  config = mkIf (cfg.pools != {}) {
++  config = lib.mkIf (cfg.pools != {}) {
+ 
+     warnings =
+-      mapAttrsToList (pool: poolOpts: ''
++      lib.mapAttrsToList (pool: poolOpts: ''
+         Using config.services.phpfpm.pools.${pool}.listen is deprecated and will become unsupported in a future release. Please reference the read-only option config.services.phpfpm.pools.${pool}.socket to access the path of your socket.
+-      '') (filterAttrs (pool: poolOpts: poolOpts.listen != "") cfg.pools) ++
+-      mapAttrsToList (pool: poolOpts: ''
++      '') (lib.filterAttrs (pool: poolOpts: poolOpts.listen != "") cfg.pools) ++
++      lib.mapAttrsToList (pool: poolOpts: ''
+         Using config.services.phpfpm.pools.${pool}.extraConfig is deprecated and will become unsupported in a future release. Please migrate your configuration to config.services.phpfpm.pools.${pool}.settings.
+-      '') (filterAttrs (pool: poolOpts: poolOpts.extraConfig != null) cfg.pools) ++
+-      optional (cfg.extraConfig != null) ''
++      '') (lib.filterAttrs (pool: poolOpts: poolOpts.extraConfig != null) cfg.pools) ++
++      lib.optional (cfg.extraConfig != null) ''
+         Using config.services.phpfpm.extraConfig is deprecated and will become unsupported in a future release. Please migrate your configuration to config.services.phpfpm.settings.
+       ''
+     ;
+@@ -248,8 +245,8 @@ in {
+       wantedBy = [ "multi-user.target" ];
      };
  
--    basicAuthFile = mkOption {
--      type = types.nullOr types.path;
-+    basicAuthFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         Basic Auth password file for a vhost.
-@@ -349,12 +346,12 @@ with lib;
-       '';
-     };
- 
--    locations = mkOption {
--      type = types.attrsOf (types.submodule (import ./location-options.nix {
-+    locations = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.submodule (import ./location-options.nix {
-         inherit lib config;
-       }));
-       default = {};
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           "/" = {
-             proxyPass = "http://localhost:3000";
+-    systemd.services = mapAttrs' (pool: poolOpts:
+-      nameValuePair "phpfpm-${pool}" {
++    systemd.services = lib.mapAttrs' (pool: poolOpts:
++      lib.nameValuePair "phpfpm-${pool}" {
+         description = "PHP FastCGI Process Manager service for pool ${pool}";
+         after = [ "network.target" ];
+         wantedBy = [ "phpfpm.target" ];

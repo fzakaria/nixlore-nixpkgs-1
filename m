@@ -1,85 +1,49 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.dde-qt-dbus-factory: 6.0.0 -> 6.0.1
-Date: Tue, 27 Aug 2024 06:50:54 +0000
-Message-ID: <337649.patch.68537989ced5@nixpkgs.nixlore.dev>
-In-Reply-To: <337649@nixpkgs.nixlore.dev>
-References: <337649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lms: 3.51.1 -> 3.56.0
+Date: Tue, 27 Aug 2024 06:53:49 +0000
+Message-ID: <337650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337649/commits/68537989ced520044acf76281cea360ada8627b0
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337650
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../library/dde-qt-dbus-factory/default.nix   | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix b/pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix
-index 9c14bf1379bb..bcfcef845b6e 100644
---- a/pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix
-+++ b/pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix
-@@ -2,32 +2,30 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  qmake,
--  qtbase,
--  wrapQtAppsHook,
-+  libsForQt5,
-   python3,
-   dtkcore,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "dde-qt-dbus-factory";
--  version = "6.0.0";
-+  version = "6.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-9r5thJJjEZAuDT0N/m1gcr0Faa8WpZOtGKDYuZEvJis=";
-+    hash = "sha256-B9SrApvjTIW2g9VayrmCsWXS9Gkg55Voi1kPP+KYp3s=";
-   };
- 
-   nativeBuildInputs = [
--    qmake
--    wrapQtAppsHook
-+    libsForQt5.qmake
-+    libsForQt5.wrapQtAppsHook
-     python3
-   ];
- 
-   buildInputs = [
--    qtbase
-+    libsForQt5.qtbase
-     dtkcore
-   ];
- 
-@@ -38,17 +36,16 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace libdframeworkdbus/libdframeworkdbus.pro \
--     --replace "/usr" ""
--
-+      --replace-fail "/usr" ""
-     substituteInPlace libdframeworkdbus/DFrameworkdbusConfig.in \
--      --replace "/usr/include" "$out/include"
-+      --replace-fail "/usr/include" "$out/include"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Repo of auto-generated D-Bus source code which DDE used";
-     homepage = "https://github.com/linuxdeepin/dde-qt-dbus-factory";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = teams.deepin.members;
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = lib.teams.deepin.members;
-   };
- }
+Just a minor version update.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337650
+base-commit: c32bd049ad54e6a8c1300164061a6e18de6781bc

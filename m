@@ -1,15 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.consult-gh: 1.0-unstable-2024-08-11 -> 1.0-unstable-2024-08-24
-Date: Tue, 27 Aug 2024 04:39:12 +0000
-Message-ID: <337465.c2311556756@nixpkgs.nixlore.dev>
-In-Reply-To: <337465@nixpkgs.nixlore.dev>
-References: <337465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.2.13 -> 4.3.0
+Date: Tue, 27 Aug 2024 04:41:59 +0000
+Message-ID: <337545.rc1732116971@nixpkgs.nixlore.dev>
+In-Reply-To: <337545.rc1732084350@nixpkgs.nixlore.dev>
+References: <337545@nixpkgs.nixlore.dev> <337545.rc1732084350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337465#issuecomment-2311556756
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#discussion_r1732116971
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I notice this package was added to MELPA a few days ago.  However, following the normal workflow of elisp packages, it will only be added to `emacs.pkgs.melpaPackages` in Nixpkgs after **the next** staging cycle😅.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -708,13 +711,27 @@ in {
+> [...]
+> +        if ! test -f /var/lib/mastodon/secrets/active-record-encryption-key-derivation-salt; then
+> +          mkdir -p /var/lib/mastodon/secrets
+> +          bin/rails db:encryption:init | grep --only-matching "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=[^ ]\+" | sed 's/^ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=//' > /var/lib/mastodon/secrets/active-record-encryption-key-derivation-salt
+> +        fi
+> +
+> +        if ! test -f /var/lib/mastodon/secrets/active-record-encryption-primary-key; then
+> +          mkdir -p /var/lib/mastodon/secrets
+> +          bin/rails db:encryption:init | grep --only-matching "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=[^ ]\+" | sed 's/^ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=//' > /var/lib/mastodon/secrets/active-record-encryption-deterministic-key
+
+Yeah, the keys are independent of each other.
+I haven't finished this piece of code yet.

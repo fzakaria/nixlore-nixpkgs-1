@@ -1,124 +1,66 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/53] nixos/services.powerdns-admin: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:20 +0000
-Message-ID: <337799.patch.ed0f450663cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/53] nixos/services.prosody-filer: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:21 +0000
+Message-ID: <337799.patch.0aa4aa9c3d71@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/ed0f450663cc843f5131afec5a2b87ad8f71eb7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/0aa4aa9c3d71aad4da70628aa0c9c08cf60c08f0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-apps/powerdns-admin.nix      | 35 +++++++++----------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+ nixos/modules/services/web-apps/prosody-filer.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/powerdns-admin.nix b/nixos/modules/services/web-apps/powerdns-admin.nix
-index 7c23cd10efad..5b45c74df424 100644
---- a/nixos/modules/services/web-apps/powerdns-admin.nix
-+++ b/nixos/modules/services/web-apps/powerdns-admin.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/web-apps/prosody-filer.nix b/nixos/modules/services/web-apps/prosody-filer.nix
+index 93bc37a5be54..e53d241d5ba1 100644
+--- a/nixos/modules/services/web-apps/prosody-filer.nix
++++ b/nixos/modules/services/web-apps/prosody-filer.nix
+@@ -4,8 +4,6 @@
    pkgs,
    ...
  }:
 -
 -with lib;
--
  let
-   cfg = config.services.powerdns-admin;
  
-@@ -14,23 +11,23 @@ let
-     ''
-       ${cfg.config}
-     ''
--    + optionalString (cfg.secretKeyFile != null) ''
-+    + lib.optionalString (cfg.secretKeyFile != null) ''
-       with open('${cfg.secretKeyFile}') as file:
-         SECRET_KEY = file.read()
-     ''
--    + optionalString (cfg.saltFile != null) ''
-+    + lib.optionalString (cfg.saltFile != null) ''
-       with open('${cfg.saltFile}') as file:
-         SALT = file.read()
-     '';
- in
- {
-   options.services.powerdns-admin = {
--    enable = mkEnableOption "the PowerDNS web interface";
-+    enable = lib.mkEnableOption "the PowerDNS web interface";
+   cfg = config.services.prosody-filer;
+@@ -17,9 +15,9 @@ in
  
--    extraArgs = mkOption {
--      type = types.listOf types.str;
-+    extraArgs = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         [ "-b" "127.0.0.1:8000" ]
-       '';
-       description = ''
-@@ -38,8 +35,8 @@ in
-       '';
-     };
+   options = {
+     services.prosody-filer = {
+-      enable = mkEnableOption "Prosody Filer XMPP upload file server";
++      enable = lib.mkEnableOption "Prosody Filer XMPP upload file server";
  
--    config = mkOption {
--      type = types.str;
-+    config = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
-       example = ''
-         BIND_ADDRESS = '127.0.0.1'
-@@ -53,8 +50,8 @@ in
-       '';
-     };
+-      settings = mkOption {
++      settings = lib.mkOption {
+         description = ''
+           Configuration for Prosody Filer.
+           Refer to <https://github.com/ThomasLeister/prosody-filer#configure-prosody-filer> for details on supported values.
+@@ -32,7 +30,7 @@ in
+           storeDir = "/srv/http/nginx/prosody-upload";
+         };
  
--    secretKeyFile = mkOption {
--      type = types.nullOr types.path;
-+    secretKeyFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       example = "/etc/powerdns-admin/secret";
-       description = ''
-         The secret used to create cookies.
-@@ -63,8 +60,8 @@ in
-       '';
-     };
- 
--    saltFile = mkOption {
--      type = types.nullOr types.path;
-+    saltFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       example = "/etc/powerdns-admin/salt";
-       description = ''
-         The salt used for serialization.
-@@ -74,7 +71,7 @@ in
+-        defaultText = literalExpression ''
++        defaultText = lib.literalExpression ''
+           {
+             listenport = mkDefault "127.0.0.1:5050";
+             uploadSubDir = mkDefault "upload/";
+@@ -42,10 +40,10 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.powerdns-admin = {
-       description = "PowerDNS web interface";
-       wantedBy = [ "multi-user.target" ];
-@@ -83,7 +80,7 @@ in
-       environment.FLASK_CONF = builtins.toFile "powerdns-admin-config.py" configText;
-       environment.PYTHONPATH = pkgs.powerdns-admin.pythonPath;
-       serviceConfig = {
--        ExecStart = "${pkgs.powerdns-admin}/bin/powerdns-admin --pid /run/powerdns-admin/pid ${escapeShellArgs cfg.extraArgs}";
-+        ExecStart = "${pkgs.powerdns-admin}/bin/powerdns-admin --pid /run/powerdns-admin/pid ${lib.escapeShellArgs cfg.extraArgs}";
-         # Set environment variables only for starting flask database upgrade
-         ExecStartPre = "${pkgs.coreutils}/bin/env FLASK_APP=${pkgs.powerdns-admin}/share/powerdnsadmin/__init__.py SESSION_TYPE= ${pkgs.python3Packages.flask}/bin/flask db upgrade -d ${pkgs.powerdns-admin}/share/migrations";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-@@ -101,8 +98,8 @@ in
-             "-/etc/hosts"
-             "-/etc/localtime"
-           ]
--          ++ (optional (cfg.secretKeyFile != null) cfg.secretKeyFile)
--          ++ (optional (cfg.saltFile != null) cfg.saltFile);
-+          ++ (lib.optional (cfg.secretKeyFile != null) cfg.secretKeyFile)
-+          ++ (lib.optional (cfg.saltFile != null) cfg.saltFile);
-         # ProtectClock= adds DeviceAllow=char-rtc r
-         DeviceAllow = "";
-         # Implies ProtectSystem=strict, which re-mounts all paths
+     services.prosody-filer.settings = {
+-      listenport = mkDefault "127.0.0.1:5050";
+-      uploadSubDir = mkDefault "upload/";
++      listenport = lib.mkDefault "127.0.0.1:5050";
++      uploadSubDir = lib.mkDefault "upload/";
+     };
+ 
+     users.users.prosody-filer = {

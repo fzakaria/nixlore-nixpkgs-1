@@ -1,232 +1,108 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/53] nixos/services.mobilizon: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:12 +0000
-Message-ID: <337799.patch.23a12b9474db@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/53] nixos/services.nexus: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:13 +0000
+Message-ID: <337799.patch.9d0758493246@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/23a12b9474db35cc14b90c6adc4860b15df0c78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/9d07584932462b2e75febb953b5573469b6e98fd
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mobilizon.nix | 63 +++++++++----------
- 1 file changed, 30 insertions(+), 33 deletions(-)
+ nixos/modules/services/web-apps/nexus.nix | 33 +++++++++++------------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-index d70c50d981de..13502d7570e2 100644
---- a/nixos/modules/services/web-apps/mobilizon.nix
-+++ b/nixos/modules/services/web-apps/mobilizon.nix
+diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
+index b3ad13f4102b..52e00c68f5fe 100644
+--- a/nixos/modules/services/web-apps/nexus.nix
++++ b/nixos/modules/services/web-apps/nexus.nix
 @@ -4,9 +4,6 @@
-   config,
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.mobilizon;
  
-@@ -64,7 +61,7 @@ in
+   cfg = config.services.nexus;
+@@ -15,44 +12,44 @@ in
  {
    options = {
-     services.mobilizon = {
--      enable = mkEnableOption "Mobilizon federated organization and mobilization platform";
-+      enable = lib.mkEnableOption "Mobilizon federated organization and mobilization platform";
+     services.nexus = {
+-      enable = mkEnableOption "Sonatype Nexus3 OSS service";
++      enable = lib.mkEnableOption "Sonatype Nexus3 OSS service";
  
-       nginx.enable = lib.mkOption {
-         type = lib.types.bool;
-@@ -75,21 +72,21 @@ in
-         '';
+       package = lib.mkPackageOption pkgs "nexus" { };
+ 
+       jdkPackage = lib.mkPackageOption pkgs "openjdk8" { };
+ 
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "nexus";
+         description = "User which runs Nexus3.";
        };
  
--      package = mkPackageOption pkgs "mobilizon" { };
-+      package = lib.mkPackageOption pkgs "mobilizon" { };
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "nexus";
+         description = "Group which runs Nexus3.";
+       };
  
--      settings = mkOption {
-+      settings = lib.mkOption {
-         type =
-           let
-             elixirTypes = settingsFormat.lib.types;
-           in
--          types.submodule {
-+          lib.types.submodule {
-             freeformType = settingsFormat.type;
+-      home = mkOption {
+-        type = types.str;
++      home = lib.mkOption {
++        type = lib.types.str;
+         default = "/var/lib/sonatype-work";
+         description = "Home directory of the Nexus3 instance.";
+       };
  
-             options = {
-               ":mobilizon" = {
+-      listenAddress = mkOption {
+-        type = types.str;
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "127.0.0.1";
+         description = "Address to listen on.";
+       };
  
-                 "Mobilizon.Web.Endpoint" = {
--                  url.host = mkOption {
-+                  url.host = lib.mkOption {
-                     type = elixirTypes.str;
-                     defaultText = lib.literalMD ''
-                       ''${settings.":mobilizon".":instance".hostname}
-@@ -100,14 +97,14 @@ in
-                   };
+-      listenPort = mkOption {
+-        type = types.int;
++      listenPort = lib.mkOption {
++        type = lib.types.int;
+         default = 8081;
+         description = "Port to listen on.";
+       };
  
-                   http = {
--                    port = mkOption {
-+                    port = lib.mkOption {
-                       type = elixirTypes.port;
-                       default = 4000;
-                       description = ''
-                         The port to run the server
-                       '';
-                     };
--                    ip = mkOption {
-+                    ip = lib.mkOption {
-                       type = elixirTypes.tuple;
-                       default = settingsFormat.lib.mkTuple [
-                         0
-@@ -125,7 +122,7 @@ in
-                     };
-                   };
- 
--                  has_reverse_proxy = mkOption {
-+                  has_reverse_proxy = lib.mkOption {
-                     type = elixirTypes.bool;
-                     default = true;
-                     description = ''
-@@ -135,23 +132,23 @@ in
-                 };
- 
-                 ":instance" = {
--                  name = mkOption {
-+                  name = lib.mkOption {
-                     type = elixirTypes.str;
-                     description = ''
-                       The fallback instance name if not configured into the admin UI
-                     '';
-                   };
- 
--                  hostname = mkOption {
-+                  hostname = lib.mkOption {
-                     type = elixirTypes.str;
-                     description = ''
-                       Your instance's hostname
-                     '';
-                   };
- 
--                  email_from = mkOption {
-+                  email_from = lib.mkOption {
-                     type = elixirTypes.str;
--                    defaultText = literalExpression ''
-+                    defaultText = lib.literalExpression ''
-                       noreply@''${settings.":mobilizon".":instance".hostname}
-                     '';
-                     description = ''
-@@ -159,9 +156,9 @@ in
-                     '';
-                   };
- 
--                  email_reply_to = mkOption {
-+                  email_reply_to = lib.mkOption {
-                     type = elixirTypes.str;
--                    defaultText = literalExpression ''
-+                    defaultText = lib.literalExpression ''
-                       ''${email_from}
-                     '';
-                     description = ''
-@@ -171,8 +168,8 @@ in
-                 };
- 
-                 "Mobilizon.Storage.Repo" = {
--                  socket_dir = mkOption {
--                    type = types.nullOr elixirTypes.str;
-+                  socket_dir = lib.mkOption {
-+                    type = lib.types.nullOr elixirTypes.str;
-                     default = postgresqlSocketDir;
-                     description = ''
-                       Path to the postgres socket directory.
-@@ -188,16 +185,16 @@ in
-                     '';
-                   };
- 
--                  username = mkOption {
--                    type = types.nullOr elixirTypes.str;
-+                  username = lib.mkOption {
-+                    type = lib.types.nullOr elixirTypes.str;
-                     default = user;
-                     description = ''
-                       User used to connect to the database
-                     '';
-                   };
- 
--                  database = mkOption {
--                    type = types.nullOr elixirTypes.str;
-+                  database = lib.mkOption {
-+                    type = lib.types.nullOr elixirTypes.str;
-                     default = "mobilizon_prod";
-                     description = ''
-                       Name of the database
-@@ -218,7 +215,7 @@ in
+-      jvmOpts = mkOption {
+-        type = types.lines;
++      jvmOpts = lib.mkOption {
++        type = lib.types.lines;
+         default = ''
+           -Xms1200M
+           -Xmx1200M
+@@ -72,7 +69,7 @@ in
+           -Dkaraf.startLocalConsole=false
+           -Djava.endorsed.dirs=${cfg.package}/lib/endorsed
+         '';
+-        defaultText = literalExpression ''
++        defaultText = lib.literalExpression ''
+           '''
+             -Xms1200M
+             -Xmx1200M
+@@ -103,7 +100,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     assertions = [
-       {
-@@ -244,7 +241,7 @@ in
-       ":mobilizon" = {
-         "Mobilizon.Web.Endpoint" = {
-           server = true;
--          url.host = mkDefault instanceSettings.hostname;
-+          url.host = lib.mkDefault instanceSettings.hostname;
-           secret_key_base = settingsFormat.lib.mkGetEnv { envVariable = "MOBILIZON_INSTANCE_SECRET"; };
-         };
- 
-@@ -253,16 +250,16 @@ in
-         };
- 
-         ":instance" = {
--          registrations_open = mkDefault false;
--          demo = mkDefault false;
--          email_from = mkDefault "noreply@${instanceSettings.hostname}";
--          email_reply_to = mkDefault instanceSettings.email_from;
-+          registrations_open = lib.mkDefault false;
-+          demo = lib.mkDefault false;
-+          email_from = lib.mkDefault "noreply@${instanceSettings.hostname}";
-+          email_reply_to = lib.mkDefault instanceSettings.email_from;
-         };
- 
-         "Mobilizon.Storage.Repo" = {
-           # Forced by upstream since it uses PostgreSQL-specific extensions
-           adapter = settingsFormat.lib.mkAtom "Ecto.Adapters.Postgres";
--          pool_size = mkDefault 10;
-+          pool_size = lib.mkDefault 10;
-         };
-       };
- 
-@@ -305,7 +302,7 @@ in
-         ProtectSystem = "full";
-         NoNewPrivileges = true;
- 
--        ReadWritePaths = mkIf isLocalPostgres postgresqlSocketDir;
-+        ReadWritePaths = lib.mkIf isLocalPostgres postgresqlSocketDir;
-       };
-     };
- 
-@@ -360,7 +357,7 @@ in
- 
-     # Add the required PostgreSQL extensions to the local PostgreSQL server,
-     # if local PostgreSQL is configured.
--    systemd.services.mobilizon-postgresql = mkIf isLocalPostgres {
-+    systemd.services.mobilizon-postgresql = lib.mkIf isLocalPostgres {
-       description = "Mobilizon PostgreSQL setup";
- 
-       after = [ "postgresql.service" ];
-@@ -398,7 +395,7 @@ in
-       "Z /var/lib/mobilizon 700 mobilizon mobilizon - -"
-     ];
- 
--    services.postgresql = mkIf isLocalPostgres {
-+    services.postgresql = lib.mkIf isLocalPostgres {
-       enable = true;
-       ensureDatabases = [ repoSettings.database ];
-       ensureUsers = [
+     users.users.${cfg.user} = {
+       isSystemUser = true;
+       inherit (cfg) group home;

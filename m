@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bup: 0.33.3 -> 0.33.4
-Date: Tue, 27 Aug 2024 06:13:21 +0000
-Message-ID: <337403.c2311655813@nixpkgs.nixlore.dev>
-In-Reply-To: <337403@nixpkgs.nixlore.dev>
-References: <337403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roddhjav-apparmor-rules: 0-unstable-2024-08-06 -> 0-unstable-2024-08-26
+Date: Tue, 27 Aug 2024 06:16:10 +0000
+Message-ID: <337550.merged.1724739370@nixpkgs.nixlore.dev>
+In-Reply-To: <337550@nixpkgs.nixlore.dev>
+References: <337550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337403#issuecomment-2311655813
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337550
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337643
+Merged into master as 1e359fcff80c02ed12277686649870adf506e6af.

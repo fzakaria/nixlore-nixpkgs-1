@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin, jellyfin-web: 10.9.7 -> 10.9.10
-Date: Tue, 27 Aug 2024 08:48:19 +0000
-Message-ID: <337246.c2311930959@nixpkgs.nixlore.dev>
-In-Reply-To: <337246@nixpkgs.nixlore.dev>
-References: <337246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.microsoft-kiota-serialization-json: 1.3.0 -> 1.3.1
+Date: Tue, 27 Aug 2024 08:49:39 +0000
+Message-ID: <337488.r2262598634@nixpkgs.nixlore.dev>
+In-Reply-To: <337488@nixpkgs.nixlore.dev>
+References: <337488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337246#issuecomment-2311930959
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337488#pullrequestreview-2262598634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337662
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

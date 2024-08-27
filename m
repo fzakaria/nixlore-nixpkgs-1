@@ -1,48 +1,39 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] nixos/services.rss-bridge: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:22 +0000
-Message-ID: <337799.patch.771f010d523b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] nixos/services.selfoss: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:23 +0000
+Message-ID: <337799.patch.0d67e450ac0a@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/771f010d523b2f47ff12d131a18ff52963446a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/0d67e450ac0ae9a505ae394d3b811151435901b8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/rss-bridge.nix  | 49 +++++++++----------
- 1 file changed, 24 insertions(+), 25 deletions(-)
+ nixos/modules/services/web-apps/selfoss.nix | 45 ++++++++++-----------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
-index f375635c94b6..b452f4601f52 100644
---- a/nixos/modules/services/web-apps/rss-bridge.nix
-+++ b/nixos/modules/services/web-apps/rss-bridge.nix
+diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
+index 81701f2cc001..d64ef116b812 100644
+--- a/nixos/modules/services/web-apps/selfoss.nix
++++ b/nixos/modules/services/web-apps/selfoss.nix
 @@ -4,7 +4,6 @@
    pkgs,
    ...
  }:
 -with lib;
  let
-   cfg = config.services.rss-bridge;
+   cfg = config.services.selfoss;
  
-@@ -28,7 +27,7 @@ let
- in
+@@ -33,18 +32,18 @@ in
  {
-   imports = [
--    (mkRenamedOptionModule
-+    (lib.mkRenamedOptionModule
-       [ "services" "rss-bridge" "whitelist" ]
-       [ "services" "rss-bridge" "config" "system" "enabled_bridges" ]
-     )
-@@ -36,26 +35,26 @@ in
- 
    options = {
-     services.rss-bridge = {
--      enable = mkEnableOption "rss-bridge";
-+      enable = lib.mkEnableOption "rss-bridge";
+     services.selfoss = {
+-      enable = mkEnableOption "selfoss";
++      enable = lib.mkEnableOption "selfoss";
  
 -      user = mkOption {
 -        type = types.str;
@@ -54,102 +45,99 @@ index f375635c94b6..b452f4601f52 100644
          '';
        };
  
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "nginx";
-         description = ''
-           Group under which the web-application run.
-         '';
-       };
- 
 -      pool = mkOption {
 -        type = types.str;
 +      pool = lib.mkOption {
 +        type = lib.types.str;
-         default = poolName;
+         default = "${poolName}";
          description = ''
            Name of existing phpfpm pool that is used to run web-application.
-@@ -64,8 +63,8 @@ in
-         '';
+@@ -54,8 +53,8 @@ in
        };
  
--      dataDir = mkOption {
--        type = types.str;
-+      dataDir = lib.mkOption {
-+        type = lib.types.str;
-         default = "/var/lib/rss-bridge";
-         description = ''
-           Location in which cache directory will be created.
-@@ -73,36 +72,36 @@ in
-         '';
-       };
- 
--      virtualHost = mkOption {
--        type = types.nullOr types.str;
-+      virtualHost = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = "rss-bridge";
-         description = ''
-           Name of the nginx virtualhost to use and setup. If null, do not setup any virtualhost.
-         '';
-       };
- 
--      config = mkOption {
--        type = types.submodule {
-+      config = lib.mkOption {
-+        type = lib.types.submodule {
-           freeformType = (pkgs.formats.ini { }).type;
-           options = {
-             system = {
--              enabled_bridges = mkOption {
--                type = with types; nullOr (either str (listOf str));
-+              enabled_bridges = lib.mkOption {
-+                type = with lib.types; nullOr (either str (listOf str));
-                 description = "Only enabled bridges are available for feed production";
-                 default = null;
-               };
-             };
-             FileCache = {
--              path = mkOption {
--                type = types.str;
-+              path = lib.mkOption {
-+                type = lib.types.str;
-                 description = "Directory where to store cache files (if cache.type = \"file\").";
-                 default = "${cfg.dataDir}/cache/";
--                defaultText = options.literalExpression "\${config.services.rss-bridge.dataDir}/cache/";
-+                defaultText = lib.literalExpression "\${config.services.rss-bridge.dataDir}/cache/";
-               };
-             };
-           };
+       database = {
+-        type = mkOption {
+-          type = types.enum [
++        type = lib.mkOption {
++          type = lib.types.enum [
+             "pgsql"
+             "mysql"
+             "sqlite"
+@@ -66,24 +65,24 @@ in
+           '';
          };
--        example = options.literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             system.enabled_bridges = [ "*" ];
-             error = {
-@@ -123,11 +122,11 @@ in
+ 
+-        host = mkOption {
+-          type = types.str;
++        host = lib.mkOption {
++          type = lib.types.str;
+           default = "localhost";
+           description = ''
+             Host of the database (has no effect if type is "sqlite").
+           '';
+         };
+ 
+-        name = mkOption {
+-          type = types.str;
++        name = lib.mkOption {
++          type = lib.types.str;
+           default = "tt_rss";
+           description = ''
+             Name of the existing database (has no effect if type is "sqlite").
+           '';
+         };
+ 
+-        user = mkOption {
+-          type = types.str;
++        user = lib.mkOption {
++          type = lib.types.str;
+           default = "tt_rss";
+           description = ''
+             The database user. The user must exist and has access to
+@@ -91,16 +90,16 @@ in
+           '';
+         };
+ 
+-        password = mkOption {
+-          type = types.nullOr types.str;
++        password = lib.mkOption {
++          type = lib.types.nullOr lib.types.str;
+           default = null;
+           description = ''
+             The database user's password (has no effect if type is "sqlite").
+           '';
+         };
+ 
+-        port = mkOption {
+-          type = types.nullOr types.int;
++        port = lib.mkOption {
++          type = lib.types.nullOr lib.types.int;
+           default = null;
+           description = ''
+             The database's port. If not set, the default ports will be
+@@ -109,8 +108,8 @@ in
+           '';
+         };
+       };
+-      extraConfig = mkOption {
+-        type = types.lines;
++      extraConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = ''
+           Extra configuration added to config.ini
+@@ -119,11 +118,11 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
--    services.phpfpm.pools = mkIf (cfg.pool == poolName) {
+-    services.phpfpm.pools = mkIf (cfg.pool == "${poolName}") {
 +  config = lib.mkIf cfg.enable {
-+    services.phpfpm.pools = lib.mkIf (cfg.pool == poolName) {
++    services.phpfpm.pools = lib.mkIf (cfg.pool == "${poolName}") {
        ${poolName} = {
-         user = cfg.user;
+         user = "nginx";
 -        settings = mapAttrs (name: mkDefault) {
 +        settings = lib.mapAttrs (name: lib.mkDefault) {
-           "listen.owner" = cfg.user;
-           "listen.group" = cfg.user;
+           "listen.owner" = "nginx";
+           "listen.group" = "nginx";
            "listen.mode" = "0600";
-@@ -150,7 +149,7 @@ in
-       };
-     };
- 
--    services.nginx = mkIf (cfg.virtualHost != null) {
-+    services.nginx = lib.mkIf (cfg.virtualHost != null) {
-       enable = true;
-       virtualHosts = {
-         ${cfg.virtualHost} = {

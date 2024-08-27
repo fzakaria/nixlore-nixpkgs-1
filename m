@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/53] nixos/services.uwsgi: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:57 +0000
-Message-ID: <337799.patch.fbf695c52acd@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/53] nixos/services.varnish: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:58 +0000
+Message-ID: <337799.patch.16272f2d51e0@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/fbf695c52acdc28a2076a3d8d5cbadbcbd67ae92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/16272f2d51e06b9a86cd76e750598967067c11da
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/uwsgi.nix | 69 ++++++++++----------
- 1 file changed, 33 insertions(+), 36 deletions(-)
+ .../services/web-servers/varnish/default.nix  | 47 +++++++++----------
+ 1 file changed, 22 insertions(+), 25 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
-index f35a2ba22977..0fcd95e4adaf 100644
---- a/nixos/modules/services/web-servers/uwsgi.nix
-+++ b/nixos/modules/services/web-servers/uwsgi.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/web-servers/varnish/default.nix b/nixos/modules/services/web-servers/varnish/default.nix
+index d2b035b7cc5f..5d434550fb22 100644
+--- a/nixos/modules/services/web-servers/varnish/default.nix
++++ b/nixos/modules/services/web-servers/varnish/default.nix
+@@ -4,66 +4,63 @@
    pkgs,
    ...
  }:
@@ -28,175 +28,118 @@ index f35a2ba22977..0fcd95e4adaf 100644
 -with lib;
 -
  let
-   cfg = config.services.uwsgi;
+   cfg = config.services.varnish;
  
-@@ -27,13 +24,13 @@ let
-     name: c:
-     let
-       plugins' =
--        if any (n: !any (m: m == n) cfg.plugins) (c.plugins or [ ]) then
-+        if lib.any (n: !lib.any (m: m == n) cfg.plugins) (c.plugins or [ ]) then
-           throw "`plugins` attribute in uWSGI configuration contains plugins not in config.services.uwsgi.plugins"
-         else
-           c.plugins or cfg.plugins;
--      plugins = unique plugins';
-+      plugins = lib.unique plugins';
- 
--      hasPython = v: filter (n: n == "python${v}") plugins != [ ];
-+      hasPython = v: lib.filter (n: n == "python${v}") plugins != [ ];
-       hasPython2 = hasPython "2";
-       hasPython3 = hasPython "3";
- 
-@@ -59,16 +56,16 @@ let
-               "type"
-               "pythonPackages"
-             ]
--            // optionalAttrs (python != null) {
-+            // lib.optionalAttrs (python != null) {
-               pyhome = "${pythonEnv}";
-               env =
-                 # Argh, uwsgi expects list of key-values there instead of a dictionary.
-                 let
--                  envs = partition (hasPrefix "PATH=") (c.env or [ ]);
--                  oldPaths = map (x: substring (stringLength "PATH=") (stringLength x) x) envs.right;
-+                  envs = lib.partition (lib.hasPrefix "PATH=") (c.env or [ ]);
-+                  oldPaths = map (x: lib.substring (lib.stringLength "PATH=") (lib.stringLength x) x) envs.right;
-                   paths = oldPaths ++ [ "${pythonEnv}/bin" ];
-                 in
--                [ "PATH=${concatStringsSep ":" paths}" ] ++ envs.wrong;
-+                [ "PATH=${lib.concatStringsSep ":" paths}" ] ++ envs.wrong;
-             }
-           else if isEmperor then
-             {
-@@ -78,7 +75,7 @@ let
-                 else
-                   pkgs.buildEnv {
-                     name = "vassals";
--                    paths = mapAttrsToList buildCfg c.vassals;
-+                    paths = lib.mapAttrsToList buildCfg c.vassals;
-                   };
-             }
-             // removeAttrs c [
-@@ -98,26 +95,26 @@ in
+   commandLine =
+     "-f ${pkgs.writeText "default.vcl" cfg.config}"
+     +
+-      optionalString (cfg.extraModules != [ ])
++      lib.optionalString (cfg.extraModules != [ ])
+         " -p vmod_path='${
+-           makeSearchPathOutput "lib" "lib/varnish/vmods" ([ cfg.package ] ++ cfg.extraModules)
++           lib.makeSearchPathOutput "lib" "lib/varnish/vmods" ([ cfg.package ] ++ cfg.extraModules)
+          }' -r vmod_path";
+ in
+ {
    options = {
-     services.uwsgi = {
+     services.varnish = {
+-      enable = mkEnableOption "Varnish Server";
++      enable = lib.mkEnableOption "Varnish Server";
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Enable uWSGI";
+-      enableConfigCheck = mkEnableOption "checking the config during build time" // {
++      enableConfigCheck = lib.mkEnableOption "checking the config during build time" // {
+         default = true;
        };
  
--      runDir = mkOption {
--        type = types.path;
-+      runDir = lib.mkOption {
-+        type = lib.types.path;
-         default = "/run/uwsgi";
-         description = "Where uWSGI communication sockets can live";
-       };
+-      package = mkPackageOption pkgs "varnish" { };
++      package = lib.mkPackageOption pkgs "varnish" { };
  
--      package = mkOption {
--        type = types.package;
-+      package = lib.mkOption {
-+        type = lib.types.package;
-         internal = true;
-       };
- 
--      instance = mkOption {
-+      instance = lib.mkOption {
-         type =
--          with types;
-+          with lib.types;
-           let
-             valueType =
-               nullOr (oneOf [
-@@ -143,7 +140,7 @@ in
-         default = {
-           type = "normal";
-         };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             type = "emperor";
-             vassals = {
-@@ -170,29 +167,29 @@ in
+-      http_address = mkOption {
+-        type = types.str;
++      http_address = lib.mkOption {
++        type = lib.types.str;
+         default = "*:6081";
+         description = ''
+           HTTP listen address and port.
          '';
        };
  
--      plugins = mkOption {
--        type = types.listOf types.str;
-+      plugins = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
+-      config = mkOption {
+-        type = types.lines;
++      config = lib.mkOption {
++        type = lib.types.lines;
+         description = ''
+           Verbatim default.vcl configuration.
+         '';
+       };
+ 
+-      stateDir = mkOption {
+-        type = types.path;
++      stateDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/run/varnish/${config.networking.hostName}";
+-        defaultText = literalExpression ''"/run/varnish/''${config.networking.hostName}"'';
++        defaultText = lib.literalExpression ''"/run/varnish/''${config.networking.hostName}"'';
+         description = ''
+           Directory holding all state for Varnish to run. Note that this should be a tmpfs in order to avoid performance issues and crashes.
+         '';
+       };
+ 
+-      extraModules = mkOption {
+-        type = types.listOf types.package;
++      extraModules = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
          default = [ ];
-         description = "Plugins used with uWSGI";
+-        example = literalExpression "[ pkgs.varnishPackages.geoip ]";
++        example = lib.literalExpression "[ pkgs.varnishPackages.geoip ]";
+         description = ''
+           Varnish modules (except 'std').
+         '';
        };
  
--      user = mkOption {
+-      extraCommandLine = mkOption {
 -        type = types.str;
-+      user = lib.mkOption {
++      extraCommandLine = lib.mkOption {
 +        type = lib.types.str;
-         default = "uwsgi";
-         description = "User account under which uWSGI runs.";
-       };
+         default = "";
+         example = "-s malloc,256M";
+         description = ''
+@@ -74,17 +71,17 @@ in
  
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "uwsgi";
-         description = "Group account under which uWSGI runs.";
-       };
- 
--      capabilities = mkOption {
--        type = types.listOf types.str;
--        apply = caps: caps ++ optionals isEmperor imperialPowers;
-+      capabilities = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        apply = caps: caps ++ lib.optionals isEmperor imperialPowers;
-         default = [ ];
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           [
-             "CAP_NET_BIND_SERVICE" # bind on ports <1024
-             "CAP_NET_RAW"          # open raw sockets
-@@ -217,8 +214,8 @@ in
-     };
    };
  
 -  config = mkIf cfg.enable {
--    systemd.tmpfiles.rules = optional (cfg.runDir != "/run/uwsgi") ''
 +  config = lib.mkIf cfg.enable {
-+    systemd.tmpfiles.rules = lib.optional (cfg.runDir != "/run/uwsgi") ''
-       d ${cfg.runDir} 775 ${cfg.user} ${cfg.group}
-     '';
  
-@@ -235,23 +232,23 @@ in
-         KillSignal = "SIGQUIT";
-         AmbientCapabilities = cfg.capabilities;
-         CapabilityBoundingSet = cfg.capabilities;
--        RuntimeDirectory = mkIf (cfg.runDir == "/run/uwsgi") "uwsgi";
-+        RuntimeDirectory = lib.mkIf (cfg.runDir == "/run/uwsgi") "uwsgi";
-       };
-     };
+     systemd.services.varnish = {
+       description = "Varnish";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+-      preStart = mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
++      preStart = lib.mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
+         mkdir -p ${cfg.stateDir}
+         chown -R varnish:varnish ${cfg.stateDir}
+       '';
+-      postStop = mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
++      postStop = lib.mkIf (!(lib.hasPrefix "/run/" cfg.stateDir)) ''
+         rm -rf ${cfg.stateDir}
+       '';
+       serviceConfig = {
+@@ -95,7 +92,7 @@ in
+         RestartSec = "5s";
+         User = "varnish";
+         Group = "varnish";
+-        RuntimeDirectory = mkIf (lib.hasPrefix "/run/" cfg.stateDir) (
++        RuntimeDirectory = lib.mkIf (lib.hasPrefix "/run/" cfg.stateDir) (
+           lib.removePrefix "/run/" cfg.stateDir
+         );
+         AmbientCapabilities = "cap_net_bind_service";
+@@ -107,7 +104,7 @@ in
+     environment.systemPackages = [ cfg.package ];
  
--    users.users = optionalAttrs (cfg.user == "uwsgi") {
-+    users.users = lib.optionalAttrs (cfg.user == "uwsgi") {
-       uwsgi = {
-         group = cfg.group;
-         uid = config.ids.uids.uwsgi;
-       };
-     };
- 
--    users.groups = optionalAttrs (cfg.group == "uwsgi") {
-+    users.groups = lib.optionalAttrs (cfg.group == "uwsgi") {
-       uwsgi.gid = config.ids.gids.uwsgi;
-     };
- 
-     services.uwsgi.package = pkgs.uwsgi.override {
--      plugins = unique cfg.plugins;
-+      plugins = lib.unique cfg.plugins;
-     };
-   };
- }
+     # check .vcl syntax at compile time (e.g. before nixops deployment)
+-    system.checks = mkIf cfg.enableConfigCheck [
++    system.checks = lib.mkIf cfg.enableConfigCheck [
+       (pkgs.runCommand "check-varnish-syntax" { } ''
+         ${cfg.package}/bin/varnishd -C ${commandLine} 2> $out || (cat $out; exit 1)
+       '')

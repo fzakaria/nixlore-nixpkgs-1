@@ -1,257 +1,166 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/56] nixos/services.strongswan-swanctl: remove `with lib;`
-Date: Tue, 27 Aug 2024 19:58:39 +0000
-Message-ID: <337780.patch.47cf2184eceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/56] nixos/services.strongswan-swanctl: fmt
+Date: Tue, 27 Aug 2024 19:58:40 +0000
+Message-ID: <337780.patch.7b4f0fd17738@nixpkgs.nixlore.dev>
 In-Reply-To: <337780@nixpkgs.nixlore.dev>
 References: <337780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/47cf2184eceb0fe802225ae2e7cdb18519f27232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/7b4f0fd177388707c28fbfd0874b2954849b0916
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/strongswan-swanctl/module.nix  | 16 ++++----
- .../strongswan-swanctl/param-constructors.nix | 37 +++++++++----------
- .../strongswan-swanctl/param-lib.nix          | 25 ++++++-------
- 3 files changed, 35 insertions(+), 43 deletions(-)
+ .../networking/strongswan-swanctl/module.nix  | 62 +++++++++++--------
+ .../strongswan-swanctl/param-constructors.nix |  3 +-
+ .../strongswan-swanctl/param-lib.nix          |  6 +-
+ 3 files changed, 42 insertions(+), 29 deletions(-)
 
 diff --git a/nixos/modules/services/networking/strongswan-swanctl/module.nix b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-index e6b5f6ffdeaf..42fa70ffe882 100644
+index 42fa70ffe882..3fa1cf8efad2 100644
 --- a/nixos/modules/services/networking/strongswan-swanctl/module.nix
 +++ b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-@@ -1,6 +1,4 @@
- { config, lib, pkgs, ... }:
--
--with lib;
+@@ -1,13 +1,19 @@
+-{ config, lib, pkgs, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
  with (import ./param-lib.nix lib);
  
  let
-@@ -11,12 +9,12 @@ let
+   cfg = config.services.strongswan-swanctl;
+-  configFile = pkgs.writeText "swanctl.conf"
+-      ( (paramsToConf cfg.swanctl swanctlParams)
+-      + (concatMapStrings (i: "\ninclude ${i}") cfg.includes));
++  configFile = pkgs.writeText "swanctl.conf" (
++    (paramsToConf cfg.swanctl swanctlParams) + (concatMapStrings (i: "\ninclude ${i}") cfg.includes)
++  );
    swanctlParams = import ./swanctl-params.nix lib;
- in  {
+-in  {
++in
++{
    options.services.strongswan-swanctl = {
--    enable = mkEnableOption "strongswan-swanctl service";
-+    enable = lib.mkEnableOption "strongswan-swanctl service";
+     enable = lib.mkEnableOption "strongswan-swanctl service";
  
--    package = mkPackageOption pkgs "strongswan" { };
-+    package = lib.mkPackageOption pkgs "strongswan" { };
- 
--    strongswan.extraConfig = mkOption {
--      type = types.str;
-+    strongswan.extraConfig = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
-       description = ''
-         Contents of the `strongswan.conf` file.
-@@ -24,8 +22,8 @@ in  {
-     };
- 
+@@ -24,7 +30,7 @@ in  {
      swanctl = paramsToOptions swanctlParams;
--    includes = mkOption {
--      type = types.listOf types.path;
-+    includes = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-       default = [];
+     includes = lib.mkOption {
+       type = lib.types.listOf lib.types.path;
+-      default = [];
++      default = [ ];
        description = ''
          Extra configuration files to include in the swanctl configuration. This can be used to provide secret values from outside the nix store.
-@@ -33,7 +31,7 @@ in  {
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+       '';
+@@ -34,7 +40,8 @@ in  {
+   config = lib.mkIf cfg.enable {
  
      assertions = [
-       { assertion = !config.services.strongswan.enable;
+-      { assertion = !config.services.strongswan.enable;
++      {
++        assertion = !config.services.strongswan.enable;
+         message = "cannot enable both services.strongswan and services.strongswan-swanctl. Choose either one.";
+       }
+     ];
+@@ -44,27 +51,32 @@ in  {
+     # The swanctl command complains when the following directories don't exist:
+     # See: https://wiki.strongswan.org/projects/strongswan/wiki/Swanctldirectory
+     systemd.tmpfiles.rules = [
+-      "d /etc/swanctl/x509 -"     # Trusted X.509 end entity certificates
+-      "d /etc/swanctl/x509ca -"   # Trusted X.509 Certificate Authority certificates
++      "d /etc/swanctl/x509 -" # Trusted X.509 end entity certificates
++      "d /etc/swanctl/x509ca -" # Trusted X.509 Certificate Authority certificates
+       "d /etc/swanctl/x509ocsp -"
+-      "d /etc/swanctl/x509aa -"   # Trusted X.509 Attribute Authority certificates
+-      "d /etc/swanctl/x509ac -"   # Attribute Certificates
+-      "d /etc/swanctl/x509crl -"  # Certificate Revocation Lists
+-      "d /etc/swanctl/pubkey -"   # Raw public keys
+-      "d /etc/swanctl/private -"  # Private keys in any format
+-      "d /etc/swanctl/rsa -"      # PKCS#1 encoded RSA private keys
+-      "d /etc/swanctl/ecdsa -"    # Plain ECDSA private keys
++      "d /etc/swanctl/x509aa -" # Trusted X.509 Attribute Authority certificates
++      "d /etc/swanctl/x509ac -" # Attribute Certificates
++      "d /etc/swanctl/x509crl -" # Certificate Revocation Lists
++      "d /etc/swanctl/pubkey -" # Raw public keys
++      "d /etc/swanctl/private -" # Private keys in any format
++      "d /etc/swanctl/rsa -" # PKCS#1 encoded RSA private keys
++      "d /etc/swanctl/ecdsa -" # Plain ECDSA private keys
+       "d /etc/swanctl/bliss -"
+-      "d /etc/swanctl/pkcs8 -"    # PKCS#8 encoded private keys of any type
+-      "d /etc/swanctl/pkcs12 -"   # PKCS#12 containers
++      "d /etc/swanctl/pkcs8 -" # PKCS#8 encoded private keys of any type
++      "d /etc/swanctl/pkcs12 -" # PKCS#12 containers
+     ];
+ 
+     systemd.services.strongswan-swanctl = {
+       description = "strongSwan IPsec IKEv1/IKEv2 daemon using swanctl";
+       wantedBy = [ "multi-user.target" ];
+-      wants    = [ "network-online.target" ];
+-      after    = [ "network-online.target" ];
+-      path     = with pkgs; [ kmod iproute2 iptables util-linux ];
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
++      path = with pkgs; [
++        kmod
++        iproute2
++        iptables
++        util-linux
++      ];
+       environment = {
+         STRONGSWAN_CONF = pkgs.writeTextFile {
+           name = "strongswan.conf";
+@@ -74,11 +86,11 @@ in  {
+       };
+       restartTriggers = [ config.environment.etc."swanctl/swanctl.conf".source ];
+       serviceConfig = {
+-        ExecStart     = "${cfg.package}/sbin/charon-systemd";
+-        Type          = "notify";
++        ExecStart = "${cfg.package}/sbin/charon-systemd";
++        Type = "notify";
+         ExecStartPost = "${cfg.package}/sbin/swanctl --load-all --noprompt";
+-        ExecReload    = "${cfg.package}/sbin/swanctl --reload";
+-        Restart       = "on-abnormal";
++        ExecReload = "${cfg.package}/sbin/swanctl --reload";
++        Restart = "on-abnormal";
+       };
+     };
+   };
 diff --git a/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix b/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
-index cb4ef1079016..6793a87943a8 100644
+index 6793a87943a8..ab38178804c8 100644
 --- a/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
 +++ b/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
-@@ -38,17 +38,14 @@
- # value -> string but a function from a value to an attribute set:
- # { "${name}" = string }. This allows parameters to change the attribute
- # name like in the previous example.
--
- lib:
--
--with lib;
- with (import ./param-lib.nix lib);
- 
- rec {
-   mkParamOfType = type: strongswanDefault: description: {
-     _type = "param";
--    option = mkOption {
--      type = types.nullOr type;
-+    option = lib.mkOption {
-+      type = lib.types.nullOr type;
-       default = null;
-       description = documentDefault description strongswanDefault;
-     };
-@@ -71,12 +68,12 @@ rec {
- 
-   single = f: name: value: { ${name} = f value; };
- 
--  mkStrParam = mkParamOfType types.str;
-+  mkStrParam = mkParamOfType lib.types.str;
-   mkOptionalStrParam = mkStrParam null;
- 
--  mkEnumParam = values: mkParamOfType (types.enum values);
-+  mkEnumParam = values: mkParamOfType (lib.types.enum values);
- 
--  mkIntParam = mkParamOfType types.int;
-+  mkIntParam = mkParamOfType lib.types.int;
-   mkOptionalIntParam = mkIntParam null;
- 
-   # We should have floats in Nix...
-@@ -92,8 +89,8 @@ rec {
- 
-   mkYesNoParam = strongswanDefault: description: {
-     _type = "param";
--    option = mkOption {
--      type = types.nullOr types.bool;
-+    option = lib.mkOption {
-+      type = lib.types.nullOr lib.types.bool;
-       default = null;
-       description = documentDefault description strongswanDefault;
-     };
-@@ -107,22 +104,22 @@ rec {
- 
-   mkSepListParam = sep: strongswanDefault: description: {
-     _type = "param";
--    option = mkOption {
--      type = types.nullOr (types.listOf types.str);
-+    option = lib.mkOption {
-+      type = lib.types.nullOr (lib.types.listOf lib.types.str);
-       default = null;
-       description = documentDefault description strongswanDefault;
-     };
+@@ -112,7 +112,8 @@ rec {
      render = single (value: concatStringsSep sep value);
    };
  
--  mkAttrsOfParams = params: mkAttrsOf params (types.submodule { options = paramsToOptions params; });
-+  mkAttrsOfParams = params: mkAttrsOf params (lib.types.submodule { options = paramsToOptions params; });
+-  mkAttrsOfParams = params: mkAttrsOf params (lib.types.submodule { options = paramsToOptions params; });
++  mkAttrsOfParams =
++    params: mkAttrsOf params (lib.types.submodule { options = paramsToOptions params; });
  
    mkAttrsOfParam = param: mkAttrsOf param param.option.type;
  
-   mkAttrsOf = param: option: description: {
-     _type = "param";
--    option = mkOption {
--      type = types.attrsOf option;
-+    option = lib.mkOption {
-+      type = lib.types.attrsOf option;
-       default = { };
-       description = description;
-     };
-@@ -130,14 +127,14 @@ rec {
-   };
- 
-   mkPrefixedAttrsOfParams =
--    params: mkPrefixedAttrsOf params (types.submodule { options = paramsToOptions params; });
-+    params: mkPrefixedAttrsOf params (lib.types.submodule { options = paramsToOptions params; });
- 
-   mkPrefixedAttrsOfParam = param: mkPrefixedAttrsOf param param.option.type;
- 
-   mkPrefixedAttrsOf = p: option: description: {
-     _type = "param";
--    option = mkOption {
--      type = types.attrsOf option;
-+    option = lib.mkOption {
-+      type = lib.types.attrsOf option;
-       default = { };
-       description = description;
-     };
-@@ -151,8 +148,8 @@ rec {
- 
-   mkPostfixedAttrsOfParams = params: description: {
-     _type = "param";
--    option = mkOption {
--      type = types.attrsOf (types.submodule { options = paramsToOptions params; });
-+    option = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.submodule { options = paramsToOptions params; });
-       default = { };
-       description = description;
-     };
 diff --git a/nixos/modules/services/networking/strongswan-swanctl/param-lib.nix b/nixos/modules/services/networking/strongswan-swanctl/param-lib.nix
-index 1619cb6cf089..8c7d7bf65f41 100644
+index 8c7d7bf65f41..5d7cf0a57677 100644
 --- a/nixos/modules/services/networking/strongswan-swanctl/param-lib.nix
 +++ b/nixos/modules/services/networking/strongswan-swanctl/param-lib.nix
-@@ -1,7 +1,4 @@
- lib:
--
--with lib;
--
- rec {
+@@ -1,5 +1,4 @@
+-lib:
+-rec {
++lib: rec {
    paramsToConf = cfg: ps: mkConf 0 (paramsToRenderedStrings cfg ps);
  
-@@ -20,7 +17,7 @@ rec {
-   #   }''
-   mkConf =
-     indent: ps:
--    concatMapStringsSep "\n" (
-+    lib.concatMapStringsSep "\n" (
-       name:
-       let
-         value = ps.${name};
-@@ -28,14 +25,14 @@ rec {
-       in
-       indentation
-       + (
--        if isAttrs value then
-+        if lib.isAttrs value then
-           "${name} {\n" + mkConf (indent + 2) value + "\n" + indentation + "}"
-         else
-           "${name} = ${value}"
-       )
--    ) (attrNames ps);
-+    ) (lib.attrNames ps);
- 
--  replicate = n: c: concatStrings (builtins.genList (_x: c) n);
-+  replicate = n: c: lib.concatStrings (builtins.genList (_x: c) n);
- 
-   # `paramsToRenderedStrings cfg ps` converts the NixOS configuration `cfg`
-   # (typically the "config" argument of a NixOS module) and the set of
-@@ -48,18 +45,18 @@ rec {
-       (mapParamsRecursive (
-         path: name: param:
-         let
--          value = attrByPath path null cfg;
-+          value = lib.attrByPath path null cfg;
-         in
--        optionalAttrs (value != null) (param.render name value)
-+        lib.optionalAttrs (value != null) (param.render name value)
-       ) ps)
-     );
- 
-   filterEmptySets =
-     set:
--    filterAttrs (n: v: (v != null)) (
--      mapAttrs (
-+    lib.filterAttrs (n: v: (v != null)) (
-+      lib.mapAttrs (
-         name: value:
--        if isAttrs value then
-+        if lib.isAttrs value then
-           let
-             value' = filterEmptySets value;
-           in
-@@ -80,7 +77,7 @@ rec {
-         let
-           g =
-             name: value:
--            if isAttrs value && cond value then
-+            if lib.isAttrs value && cond value then
-               { ${name} = recurse (path ++ [ name ]) value; }
-             else
-               f (path ++ [ name ]) name value;
-@@ -89,7 +86,7 @@ rec {
+   # mkConf takes an indentation level (which usually starts at 0) and a nested
+@@ -86,7 +85,8 @@ rec {
      in
      recurse [ ] set;
  
--  mapAttrs'' = f: set: foldl' (a: b: a // b) { } (map (attr: f attr set.${attr}) (attrNames set));
-+  mapAttrs'' = f: set: lib.foldl' (a: b: a // b) { } (map (attr: f attr set.${attr}) (lib.attrNames set));
+-  mapAttrs'' = f: set: lib.foldl' (a: b: a // b) { } (map (attr: f attr set.${attr}) (lib.attrNames set));
++  mapAttrs'' =
++    f: set: lib.foldl' (a: b: a // b) { } (map (attr: f attr set.${attr}) (lib.attrNames set));
  
    # Extract the options from the given set of parameters.
    paramsToOptions = ps: mapParamsRecursive (_path: name: param: { ${name} = param.option; }) ps;

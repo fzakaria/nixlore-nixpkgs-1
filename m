@@ -1,15 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtz: 0.5.3 -> 0.7.0
-Date: Tue, 27 Aug 2024 06:33:36 +0000
-Message-ID: <337471.c2311683206@nixpkgs.nixlore.dev>
-In-Reply-To: <337471@nixpkgs.nixlore.dev>
-References: <337471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: replace unlicensed Apple emoji
+Date: Tue, 27 Aug 2024 06:36:40 +0000
+Message-ID: <337161.merged.1724740600@nixpkgs.nixlore.dev>
+In-Reply-To: <337161@nixpkgs.nixlore.dev>
+References: <337161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337471#issuecomment-2311683206
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337161
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: additionally, I've proposed that rtz use the ` vendored` feature flag for `utoipa-swagger-ui` which would let us remove the hardcoded `swagger-ui` version (https://github.com/twitchax/rtz/pull/9).
+Merged into master as c32bd049ad54e6a8c1300164061a6e18de6781bc.

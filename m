@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.8.4 -> 0.8.5
-Date: Tue, 27 Aug 2024 07:10:57 +0000
-Message-ID: <337647.c2311739037@nixpkgs.nixlore.dev>
-In-Reply-To: <337647@nixpkgs.nixlore.dev>
-References: <337647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.13.2 -> 3.14.1
+Date: Tue, 27 Aug 2024 07:15:38 +0000
+Message-ID: <337631.r2262369267@nixpkgs.nixlore.dev>
+In-Reply-To: <337631@nixpkgs.nixlore.dev>
+References: <337631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337647#issuecomment-2311739037
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337631#pullrequestreview-2262369267
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337647` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- md-tui
-- vimPlugins.Preview-nvim
+Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>

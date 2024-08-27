@@ -1,17 +1,16 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-css: migrate from nodePackages
-Date: Sun, 25 Aug 2024 20:32:44 +0000
-Message-ID: <323474.r2259368322@nixpkgs.nixlore.dev>
-In-Reply-To: <323474@nixpkgs.nixlore.dev>
-References: <323474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.484.0 -> 3.3.551.0
+Date: Tue, 27 Aug 2024 20:28:32 +0000
+Message-ID: <323088.c2313452800@nixpkgs.nixlore.dev>
+In-Reply-To: <323088@nixpkgs.nixlore.dev>
+References: <323088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323474#pullrequestreview-2259368322
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323088#issuecomment-2313452800
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Successfully created backport PR for `release-24.05`:
+- #337790

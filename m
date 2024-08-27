@@ -1,40 +1,129 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] eaglemode: 0.96.1 -> 0.96.2
-Date: Tue, 27 Aug 2024 13:41:18 +0000
-Message-ID: <337714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] eaglemode: apply new RFC formatting
+Date: Tue, 27 Aug 2024 13:41:19 +0000
+Message-ID: <337714.patch.208f6c443c59@nixpkgs.nixlore.dev>
+In-Reply-To: <337714@nixpkgs.nixlore.dev>
+References: <337714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337714/commits/208f6c443c59ff98130ae30085f8507df381eca7
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates [Eagle Mode](https://eaglemode.sourceforge.net/) to the latest released version, which includes various minor bug fixes (for example, on my machine, ghostscript rendering for the manual finally started working).
-
-While here I've done some other related maintenance changes, see the commits for details.
-
-Tested locally on my machine (recent NixOS unstable, x86_64).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Drank enough coffee and zoomed into the eagle's eye
-
+I can't be bothered to do this manually, and even though the style is noisy,
+it'll be forced through eventually so might as well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/337714
-base-commit: 4c8deffe2f0a5b3b990e5a03eb0d0a0427f93b08
+ pkgs/applications/misc/eaglemode/default.nix | 73 +++++++++++++++++---
+ 1 file changed, 63 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
+index 414995f0c545..b40d6b579d92 100644
+--- a/pkgs/applications/misc/eaglemode/default.nix
++++ b/pkgs/applications/misc/eaglemode/default.nix
+@@ -1,7 +1,30 @@
+-{ lib, stdenv, fetchurl, perl, libX11, libXinerama, libjpeg, libpng, libtiff
+-, libwebp, pkg-config, librsvg, glib, gtk2, libXext, libXxf86vm, poppler, vlc
+-, ghostscript, makeWrapper, tzdata, makeDesktopItem, copyDesktopItems
+-, directoryListingUpdater }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  perl,
++  libX11,
++  libXinerama,
++  libjpeg,
++  libpng,
++  libtiff,
++  libwebp,
++  pkg-config,
++  librsvg,
++  glib,
++  gtk2,
++  libXext,
++  libXxf86vm,
++  poppler,
++  vlc,
++  ghostscript,
++  makeWrapper,
++  tzdata,
++  makeDesktopItem,
++  copyDesktopItems,
++  directoryListingUpdater,
++  htmldoc,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "eaglemode";
+@@ -17,9 +40,28 @@ stdenv.mkDerivation rec {
+     substituteInPlace src/emClock/emTimeZonesModel.cpp --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config makeWrapper copyDesktopItems ];
+-  buildInputs = [ perl libX11 libXinerama libjpeg libpng libtiff libwebp
+-    librsvg glib gtk2 libXxf86vm libXext poppler vlc ghostscript ];
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++    copyDesktopItems
++  ];
++  buildInputs = [
++    perl
++    libX11
++    libXinerama
++    libjpeg
++    libpng
++    libtiff
++    libwebp
++    librsvg
++    glib
++    gtk2
++    libXxf86vm
++    libXext
++    poppler
++    vlc
++    ghostscript
++  ];
+ 
+   # The program tries to dlopen Xxf86vm, Xext and Xinerama, so we use the
+   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
+@@ -32,7 +74,10 @@ stdenv.mkDerivation rec {
+ 
+   dontPatchELF = true;
+   # eaglemode expects doc to be in the root directory
+-  forceShare = [ "man" "info" ];
++  forceShare = [
++    "man"
++    "info"
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -52,7 +97,12 @@ stdenv.mkDerivation rec {
+       icon = pname;
+       desktopName = "Eagle Mode";
+       genericName = meta.description;
+-      categories = [ "Game" "Graphics" "System" "Utility" ];
++      categories = [
++        "Game"
++        "Graphics"
++        "System"
++        "Utility"
++      ];
+     })
+   ];
+ 
+@@ -66,7 +116,10 @@ stdenv.mkDerivation rec {
+     description = "Zoomable User Interface";
+     changelog = "https://eaglemode.sourceforge.net/ChangeLog.html";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ chuangzhu ehmry ];
++    maintainers = with maintainers; [
++      chuangzhu
++      ehmry
++    ];
+     platforms = platforms.linux;
+   };
+ }

@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/56] nixos/services.vsftpd: remove `with lib;`
-Date: Tue, 27 Aug 2024 19:58:44 +0000
-Message-ID: <337780.patch.347302b341e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/56] nixos/services.webhook: remove `with lib;`
+Date: Tue, 27 Aug 2024 19:58:45 +0000
+Message-ID: <337780.patch.d65a7880f092@nixpkgs.nixlore.dev>
 In-Reply-To: <337780@nixpkgs.nixlore.dev>
 References: <337780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/347302b341e529fab73a4107c6fcb7204ca5493c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780/commits/d65a7880f09287f223de02391d03d0779cdf697c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/vsftpd.nix | 85 ++++++++++----------
- 1 file changed, 41 insertions(+), 44 deletions(-)
+ nixos/modules/services/networking/webhook.nix | 89 +++++++++----------
+ 1 file changed, 43 insertions(+), 46 deletions(-)
 
-diff --git a/nixos/modules/services/networking/vsftpd.nix b/nixos/modules/services/networking/vsftpd.nix
-index e6ef14b2e3e4..60e2fcae9293 100644
---- a/nixos/modules/services/networking/vsftpd.nix
-+++ b/nixos/modules/services/networking/vsftpd.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+index 7a7c8e1e7095..ac7b0b9e52d7 100644
+--- a/nixos/modules/services/networking/webhook.nix
++++ b/nixos/modules/services/networking/webhook.nix
+@@ -4,29 +4,26 @@
    pkgs,
    ...
  }:
@@ -28,219 +28,228 @@ index e6ef14b2e3e4..60e2fcae9293 100644
 -with lib;
 -
  let
+   cfg = config.services.webhook;
+   defaultUser = "webhook";
  
-   /*
-@@ -26,15 +23,15 @@ let
-   inherit (pkgs) vsftpd;
+   hookFormat = pkgs.formats.json { };
  
-   yesNoOption = nixosName: vsftpdName: default: description: {
--    cfgText = "${vsftpdName}=${if getAttr nixosName cfg then "YES" else "NO"}";
-+    cfgText = "${vsftpdName}=${if lib.getAttr nixosName cfg then "YES" else "NO"}";
- 
-     nixosOption = {
--      type = types.bool;
-+      type = lib.types.bool;
-       name = nixosName;
--      value = mkOption {
-+      value = lib.mkOption {
-         description = description;
-         inherit default;
--        type = types.bool;
-+        type = lib.types.bool;
+-  hookType = types.submodule (
++  hookType = lib.types.submodule (
+     { name, ... }:
+     {
+       freeformType = hookFormat.type;
+       options = {
+-        id = mkOption {
+-          type = types.str;
++        id = lib.mkOption {
++          type = lib.types.str;
+           default = name;
+           description = ''
+             The ID of your hook. This value is used to create the HTTP endpoint (`protocol://yourserver:port/prefix/''${id}`).
+           '';
+         };
+-        execute-command = mkOption {
+-          type = types.str;
++        execute-command = lib.mkOption {
++          type = lib.types.str;
+           description = "The command that should be executed when the hook is triggered.";
+         };
        };
-     };
-   };
-@@ -109,15 +106,15 @@ let
-   ];
+@@ -34,8 +31,8 @@ let
+   );
  
-   configFile = pkgs.writeText "vsftpd.conf" ''
--    ${concatMapStrings (x: "${x.cfgText}\n") optionDescription}
--    ${optionalString (cfg.rsaCertFile != null) ''
-+    ${lib.concatMapStrings (x: "${x.cfgText}\n") optionDescription}
-+    ${lib.optionalString (cfg.rsaCertFile != null) ''
-       ssl_enable=YES
-       rsa_cert_file=${cfg.rsaCertFile}
-     ''}
--    ${optionalString (cfg.rsaKeyFile != null) ''
-+    ${lib.optionalString (cfg.rsaKeyFile != null) ''
-       rsa_private_key_file=${cfg.rsaKeyFile}
-     ''}
--    ${optionalString (cfg.userlistFile != null) ''
-+    ${lib.optionalString (cfg.userlistFile != null) ''
-       userlist_file=${cfg.userlistFile}
-     ''}
-     background=YES
-@@ -125,18 +122,18 @@ let
-     listen_ipv6=YES
-     nopriv_user=vsftpd
-     secure_chroot_dir=/var/empty
--    ${optionalString (cfg.localRoot != null) ''
-+    ${lib.optionalString (cfg.localRoot != null) ''
-       local_root=${cfg.localRoot}
-     ''}
-     syslog_enable=YES
--    ${optionalString (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ''
-+    ${lib.optionalString (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ''
-       seccomp_sandbox=NO
-     ''}
-     anon_umask=${cfg.anonymousUmask}
--    ${optionalString cfg.anonymousUser ''
-+    ${lib.optionalString cfg.anonymousUser ''
-       anon_root=${cfg.anonymousUserHome}
-     ''}
--    ${optionalString cfg.enableVirtualUsers ''
-+    ${lib.optionalString cfg.enableVirtualUsers ''
-       guest_enable=YES
-       guest_username=vsftpd
-     ''}
-@@ -154,18 +151,18 @@ in
+   hookFiles =
+-    mapAttrsToList (name: hook: hookFormat.generate "webhook-${name}.json" [ hook ]) cfg.hooks
+-    ++ mapAttrsToList (
++    lib.mapAttrsToList (name: hook: hookFormat.generate "webhook-${name}.json" [ hook ]) cfg.hooks
++    ++ lib.mapAttrsToList (
+       name: hook: pkgs.writeText "webhook-${name}.json.tmpl" "[${hook}]"
+     ) cfg.hooksTemplated;
  
-     services.vsftpd = {
+@@ -43,14 +40,14 @@ in
+ {
+   options = {
+     services.webhook = {
+-      enable = mkEnableOption ''
++      enable = lib.mkEnableOption ''
+         [Webhook](https://github.com/adnanh/webhook), a server written in Go that allows you to create HTTP endpoints (hooks),
+         which execute configured commands for any person or service that knows the URL
+       '';
  
--      enable = mkEnableOption "vsftpd";
-+      enable = lib.mkEnableOption "vsftpd";
- 
--      userlist = mkOption {
-+      userlist = lib.mkOption {
-         default = [ ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = "See {option}`userlistFile`.";
-       };
- 
--      userlistFile = mkOption {
--        type = types.path;
--        default = pkgs.writeText "userlist" (concatMapStrings (x: "${x}\n") cfg.userlist);
--        defaultText = literalExpression ''pkgs.writeText "userlist" (concatMapStrings (x: "''${x}\n") cfg.userlist)'';
-+      userlistFile = lib.mkOption {
-+        type = lib.types.path;
-+        default = pkgs.writeText "userlist" (lib.concatMapStrings (x: "${x}\n") cfg.userlist);
-+        defaultText = lib.literalExpression ''pkgs.writeText "userlist" (concatMapStrings (x: "''${x}\n") cfg.userlist)'';
+-      package = mkPackageOption pkgs "webhook" { };
+-      user = mkOption {
+-        type = types.str;
++      package = lib.mkPackageOption pkgs "webhook" { };
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = defaultUser;
          description = ''
-           Newline separated list of names to be allowed/denied if {option}`userlistEnable`
-           is `true`. Meaning see {option}`userlistDeny`.
-@@ -176,8 +173,8 @@ in
+           Webhook will be run under this user.
+@@ -58,8 +55,8 @@ in
+           If set, you must create this user yourself!
          '';
        };
- 
--      enableVirtualUsers = mkOption {
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = defaultUser;
+         description = ''
+           Webhook will be run under this group.
+@@ -67,8 +64,8 @@ in
+           If set, you must create this group yourself!
+         '';
+       };
+-      ip = mkOption {
+-        type = types.str;
++      ip = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0";
+         description = ''
+           The IP webhook should serve hooks on.
+@@ -76,37 +73,37 @@ in
+           The default means it can be reached on any interface if `openFirewall = true`.
+         '';
+       };
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 9000;
+         description = "The port webhook should be reachable from.";
+       };
+-      openFirewall = mkOption {
 -        type = types.bool;
-+      enableVirtualUsers = lib.mkOption {
++      openFirewall = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
          description = ''
-           Whether to enable the `pam_userdb`-based
-@@ -185,8 +182,8 @@ in
+           Open the configured port in the firewall for external ingress traffic.
+           Preferably the Webhook server is instead put behind a reverse proxy.
          '';
        };
- 
--      userDbPath = mkOption {
--        type = types.nullOr types.str;
-+      userDbPath = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         example = "/etc/vsftpd/userDb";
-         default = null;
+-      enableTemplates = mkOption {
+-        type = types.bool;
++      enableTemplates = lib.mkOption {
++        type = lib.types.bool;
+         default = cfg.hooksTemplated != { };
+-        defaultText = literalExpression "hooksTemplated != {}";
++        defaultText = lib.literalExpression "hooksTemplated != {}";
          description = ''
-@@ -219,8 +216,8 @@ in
+           Enable the generated hooks file to be parsed as a Go template.
+           See [the documentation](https://github.com/adnanh/webhook/blob/master/docs/Templates.md) for more information.
          '';
        };
- 
--      localRoot = mkOption {
--        type = types.nullOr types.str;
-+      localRoot = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "/var/www/$USER";
-         description = ''
-@@ -231,47 +228,47 @@ in
-         '';
-       };
- 
--      anonymousUserHome = mkOption {
--        type = types.path;
-+      anonymousUserHome = lib.mkOption {
-+        type = lib.types.path;
-         default = "/home/ftp/";
-         description = ''
-           Directory to consider the HOME of the anonymous user.
-         '';
-       };
- 
--      rsaCertFile = mkOption {
--        type = types.nullOr types.path;
-+      rsaCertFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = "RSA certificate file.";
-       };
- 
--      rsaKeyFile = mkOption {
--        type = types.nullOr types.path;
-+      rsaKeyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = "RSA private key file.";
-       };
- 
--      anonymousUmask = mkOption {
+-      urlPrefix = mkOption {
 -        type = types.str;
-+      anonymousUmask = lib.mkOption {
++      urlPrefix = lib.mkOption {
 +        type = lib.types.str;
-         default = "077";
-         example = "002";
-         description = "Anonymous write umask.";
+         default = "hooks";
+         description = ''
+           The URL path prefix to use for served hooks (`protocol://yourserver:port/''${prefix}/hook-id`).
+         '';
        };
- 
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         example = "ftpd_banner=Hello";
-         description = "Extra configuration to add at the bottom of the generated configuration file.";
+-      hooks = mkOption {
+-        type = types.attrsOf hookType;
++      hooks = lib.mkOption {
++        type = lib.types.attrsOf hookType;
+         default = { };
+         example = {
+           echo = {
+@@ -128,8 +125,8 @@ in
+           [project homepage]: https://github.com/adnanh/webhook#configuration
+         '';
        };
- 
--    } // (listToAttrs (catAttrs "nixosOption" optionDescription));
-+    } // (lib.listToAttrs (lib.catAttrs "nixosOption" optionDescription));
- 
+-      hooksTemplated = mkOption {
+-        type = types.attrsOf types.str;
++      hooksTemplated = lib.mkOption {
++        type = lib.types.attrsOf lib.types.str;
+         default = { };
+         example = {
+           echo-template = ''
+@@ -149,13 +146,13 @@ in
+           done by default if this option is set.
+         '';
+       };
+-      verbose = mkOption {
+-        type = types.bool;
++      verbose = lib.mkOption {
++        type = lib.types.bool;
+         default = true;
+         description = "Whether to show verbose output.";
+       };
+-      extraArgs = mkOption {
+-        type = types.listOf types.str;
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "-secure" ];
+         description = ''
+@@ -165,15 +162,15 @@ in
+           [parameters]: https://github.com/adnanh/webhook/blob/master/docs/Webhook-Parameters.md
+         '';
+       };
+-      environment = mkOption {
+-        type = types.attrsOf types.str;
++      environment = lib.mkOption {
++        type = lib.types.attrsOf lib.types.str;
+         default = { };
+         description = "Extra environment variables passed to webhook.";
+       };
+     };
    };
- 
-   ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     assertions =
+       let
+         overlappingHooks = builtins.intersectAttrs cfg.hooks cfg.hooksTemplated;
+@@ -185,11 +182,11 @@ in
+         }
+         {
+           assertion = overlappingHooks == { };
+-          message = "`services.webhook.hooks` and `services.webhook.hooksTemplated` have overlapping attribute(s): ${concatStringsSep ", " (builtins.attrNames overlappingHooks)}";
++          message = "`services.webhook.hooks` and `services.webhook.hooksTemplated` have overlapping attribute(s): ${lib.concatStringsSep ", " (builtins.attrNames overlappingHooks)}";
+         }
+       ];
  
-     assertions = [
-       {
-@@ -300,7 +297,7 @@ in
-               "/homeless-shelter";
-         };
-       }
--      // optionalAttrs cfg.anonymousUser {
-+      // lib.optionalAttrs cfg.anonymousUser {
-         "ftp" = {
-           name = "ftp";
-           uid = config.ids.uids.ftp;
-@@ -315,11 +312,11 @@ in
- 
-     # If you really have to access root via FTP use mkOverride or userlistDeny
-     # = false and whitelist root
--    services.vsftpd.userlist = optional cfg.userlistDeny "root";
-+    services.vsftpd.userlist = lib.optional cfg.userlistDeny "root";
- 
-     systemd = {
-       tmpfiles.rules =
--        optional cfg.anonymousUser
-+        lib.optional cfg.anonymousUser
-           #Type Path                       Mode User   Gr    Age Arg
-           "d    '${builtins.toString cfg.anonymousUserHome}' 0555 'ftp'  'ftp' -   -";
-       services.vsftpd = {
-@@ -333,7 +330,7 @@ in
+-    users.users = mkIf (cfg.user == defaultUser) {
++    users.users = lib.mkIf (cfg.user == defaultUser) {
+       ${defaultUser} = {
+         isSystemUser = true;
+         group = cfg.group;
+@@ -197,11 +194,11 @@ in
        };
      };
  
--    security.pam.services.vsftpd.text = mkIf (cfg.enableVirtualUsers && cfg.userDbPath != null) ''
-+    security.pam.services.vsftpd.text = lib.mkIf (cfg.enableVirtualUsers && cfg.userDbPath != null) ''
-       auth required pam_userdb.so db=${cfg.userDbPath}
-       account required pam_userdb.so db=${cfg.userDbPath}
-     '';
+-    users.groups = mkIf (cfg.user == defaultUser && cfg.group == defaultUser) {
++    users.groups = lib.mkIf (cfg.user == defaultUser && cfg.group == defaultUser) {
+       ${defaultUser} = { };
+     };
+ 
+-    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+ 
+     systemd.services.webhook = {
+       description = "Webhook service";
+@@ -219,16 +216,16 @@ in
+               "-urlprefix"
+               cfg.urlPrefix
+             ]
+-            ++ concatMap (hook: [
++            ++ lib.concatMap (hook: [
+               "-hooks"
+               hook
+             ]) hookFiles
+-            ++ optional cfg.enableTemplates "-template"
+-            ++ optional cfg.verbose "-verbose"
++            ++ lib.optional cfg.enableTemplates "-template"
++            ++ lib.optional cfg.verbose "-verbose"
+             ++ cfg.extraArgs;
+         in
+         ''
+-          ${cfg.package}/bin/webhook ${escapeShellArgs args}
++          ${cfg.package}/bin/webhook ${lib.escapeShellArgs args}
+         '';
+       serviceConfig = {
+         Restart = "on-failure";

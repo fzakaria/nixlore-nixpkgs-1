@@ -1,17 +1,15 @@
-From: "textshell" <textshell@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termpaint: init at 0.3.0
-Date: Tue, 27 Aug 2024 16:50:16 +0000
-Message-ID: <335576.r2263985805@nixpkgs.nixlore.dev>
-In-Reply-To: <335576@nixpkgs.nixlore.dev>
-References: <335576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antares: 0.7.24 -> 0.7.28
+Date: Tue, 27 Aug 2024 19:15:42 +0000
+Message-ID: <335924.merged.1724786142@nixpkgs.nixlore.dev>
+In-Reply-To: <335924@nixpkgs.nixlore.dev>
+References: <335924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335576#pullrequestreview-2263985805
-X-GitHub-Login: textshell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: textshell <textshell@users.noreply.github.com>
+Merged into master as 730ba31fad8d7190e33fedd18fb3f276873180ea.

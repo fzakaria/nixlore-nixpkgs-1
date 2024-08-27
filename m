@@ -1,47 +1,103 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghc910.haskell-language-server: fix package
-Date: Tue, 27 Aug 2024 14:07:01 +0000
-Message-ID: <337720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghc910.haskell-language-server: fix package
+Date: Tue, 27 Aug 2024 14:07:02 +0000
+Message-ID: <337720.patch.c4f8cd1a4498@nixpkgs.nixlore.dev>
+In-Reply-To: <337720@nixpkgs.nixlore.dev>
+References: <337720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337720/commits/c4f8cd1a4498e9803ef00b77ba9a6ea8e7884a4a
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-ghc-9.10.x.nix    | 13 ++++++++++---
+ .../configuration-hackage2nix/main.yaml             |  1 +
+ .../haskell-modules/hackage-packages.nix            | 13 +++++++++++++
+ 3 files changed, 24 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337720
-base-commit: 6cdc8ac1f718779f05af11c69ad25d7ada78190b
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index a41e2cebc2bf..0dd47690b4dc 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -68,11 +68,14 @@ self: super: {
+   apply-refact = doDistribute self.apply-refact_0_14_0_0;
+   attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_2_0;
+   extensions = doDistribute self.extensions_0_1_0_2;
++  fourmolu = doDistribute self.fourmolu_0_16_2_0;
+   hashable = doDistribute self.hashable_1_4_7_0;
+   integer-conversion = doDistribute self.integer-conversion_0_1_1;
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_1_20240511;
++  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
+   lens = doDistribute self.lens_5_3_2;
+   lukko = doDistribute self.lukko_0_1_2;
++  ormolu = doDistribute self.ormolu_0_7_7_0;
+   primitive = doDistribute (dontCheck self.primitive_0_9_0_0); # tests introduce a recursive dependency via hspec
+   quickcheck-instances = doDistribute self.quickcheck-instances_0_3_31;
+   rebase = doDistribute self.rebase_1_21_1;
+@@ -83,15 +86,15 @@ self: super: {
+   uuid-types = doDistribute self.uuid-types_1_0_6;
+ 
+   # A given major version of ghc-exactprint only supports one version of GHC.
+-  ghc-exactprint = doDistribute self.ghc-exactprint_1_10_0_0;
+-  ghc-exactprint_1_10_0_0 = addBuildDepends [
++  ghc-exactprint = doDistribute self.ghc-exactprint_1_9_0_0;
++  ghc-exactprint_1_9_0_0 = addBuildDepends [
+     self.Diff
+     self.extra
+     self.ghc-paths
+     self.silently
+     self.syb
+     self.HUnit
+-  ] super.ghc-exactprint_1_10_0_0;
++  ] super.ghc-exactprint_1_9_0_0;
+ 
+   #
+   # Jailbreaks
+@@ -120,4 +123,8 @@ self: super: {
+   lukko_0_1_2 = dontCheck super.lukko_0_1_2; # doesn't compile with tasty ==1.4.*
+   resolv = dontCheck super.resolv; # doesn't compile with filepath ==1.5.*
+   primitive-unlifted = dontCheck super.primitive-unlifted; # doesn't compile with primitive ==0.9.*
++
++  haskell-language-server = disableCabalFlag "retrie" (disableCabalFlag "hlint" (disableCabalFlag "stylishhaskel" (super.haskell-language-server.override {stylish-haskell = null;retrie = null;apply-refact=null;hlint = null;})));
++
++
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index bac7d621854b..cb0e9538c901 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -66,6 +66,7 @@ extra-packages:
+   - ghc-exactprint == 1.5.*             # 2023-03-30: needed for GHC == 9.2
+   - ghc-exactprint == 1.6.*             # 2023-03-30: needed for GHC == 9.4
+   - ghc-exactprint == 1.8.*             # 2024-05-20: needed for GHC == 9.8
++  - ghc-exactprint == 1.9.*             # 2024-08-27: needed for GHC == 9.10
+   - ghc-lib == 9.2.*                    # 2022-02-17: preserve for GHC 8.10, 9.0
+   - ghc-lib == 9.8.*                    # 2024-05-19: preserve for GHC 9.8
+   - ghc-lib-parser == 9.2.*             # 2022-02-17: preserve for GHC 8.10, 9.0
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8c71a28fcfdd..917fa6657031 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -120625,6 +120625,19 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
++  "ghc-exactprint_1_9_0_0" = callPackage
++    ({ mkDerivation }:
++     mkDerivation {
++       pname = "ghc-exactprint";
++       version = "1.9.0.0";
++       sha256 = "195y3yy7bjrx3b21nqrhxrnbxidaydb9g28i37wqx5glv8y65v51";
++       isLibrary = true;
++       isExecutable = true;
++       description = "ExactPrint for GHC";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "ghc-exactprint_1_10_0_0" = callPackage
+     ({ mkDerivation }:
+      mkDerivation {

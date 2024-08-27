@@ -1,17 +1,28 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postcss-cli: fix darwin hashes
-Date: Tue, 27 Aug 2024 14:29:29 +0000
-Message-ID: <336091.r2263569351@nixpkgs.nixlore.dev>
-In-Reply-To: <336091@nixpkgs.nixlore.dev>
-References: <336091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.scipy: 1.14.0 -> 1.14.1
+Date: Tue, 27 Aug 2024 15:30:29 +0000
+Message-ID: <336290.c2312884606@nixpkgs.nixlore.dev>
+In-Reply-To: <336290@nixpkgs.nixlore.dev>
+References: <336290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336091#pullrequestreview-2263569351
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336290#issuecomment-2312884606
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Could you use this opportunity to:
+> 
+>     * `nativeBuildInputs` -> `build-system`
+> 
+>     * `propagatedBuildInputs` -> `dependencies`
+> 
+>     * remove the `with lib;` from `meta`
+> 
+>     * Organize the inputs in [this style](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function)
+> 
+> 
+> Not mandatory, but as we don't touch this derivation too often it might be a good idea.
 
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Good idea. Thanks :) Will merge when CI is mostly green.

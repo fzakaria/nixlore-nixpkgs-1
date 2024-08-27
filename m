@@ -1,27 +1,17 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
-Date: Tue, 27 Aug 2024 20:09:40 +0000
-Message-ID: <337781.rc1733454090@nixpkgs.nixlore.dev>
-In-Reply-To: <337781.rc1733451462@nixpkgs.nixlore.dev>
-References: <337781@nixpkgs.nixlore.dev> <337781.rc1733451462@nixpkgs.nixlore.dev>
+Subject: Re: Enabling Steam with `programs.steam.enable` now fails due to path collision in `environment.systemPackages`
+Date: Tue, 27 Aug 2024 20:12:37 +0000
+Message-ID: <337768.c2313422932@nixpkgs.nixlore.dev>
+In-Reply-To: <337768@nixpkgs.nixlore.dev>
+References: <337768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#discussion_r1733454090
-X-GitHub-Login: supinie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337768#issuecomment-2313422932
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +  wayland,
-> +  libGL,
-> +  gnumake42,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "servo";
-> +  version = "unstable-2024-08-09";
-
-This is still a draft and will be cleaned up before submitted. Opened as a draft for tracking purposes only at this stage.
+That's not how you enable udev rules.
+You enable them by adding packages to `services.udev.packages`.
+Adding packages to `environment.systemPackages` links in paths that are listed in `environment.pathsToLink`, which is a different mechanism.

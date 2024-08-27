@@ -1,15 +1,20 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.bbv: init at 1.5
-Date: Tue, 27 Aug 2024 08:50:34 +0000
-Message-ID: <337663.c2311935784@nixpkgs.nixlore.dev>
-In-Reply-To: <337663@nixpkgs.nixlore.dev>
-References: <337663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] knot-dns: 3.3.8 -> 3.3.9
+Date: Tue, 27 Aug 2024 08:52:49 +0000
+Message-ID: <337664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337663#issuecomment-2311935784
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337664
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl successfully tested on https://github.com/coq-community/coq-nix-toolbox/pull/252
+Bot-based backport to `release-24.05`, triggered by a label in #337413.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337664
+base-commit: 36bae45077667aff5720e5b3f1a5458f51cf0776

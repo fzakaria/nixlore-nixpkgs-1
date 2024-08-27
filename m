@@ -1,292 +1,232 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/53] nixos/services.mattermost: remove `with lib;`
-Date: Tue, 27 Aug 2024 20:59:11 +0000
-Message-ID: <337799.patch.fbf818c416be@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/53] nixos/services.mobilizon: remove `with lib;`
+Date: Tue, 27 Aug 2024 20:59:12 +0000
+Message-ID: <337799.patch.23a12b9474db@nixpkgs.nixlore.dev>
 In-Reply-To: <337799@nixpkgs.nixlore.dev>
 References: <337799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/fbf818c416beefa5a56f3eaa8e512cee1bcf3484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337799/commits/23a12b9474db35cc14b90c6adc4860b15df0c78b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/mattermost.nix  | 109 +++++++++---------
- 1 file changed, 53 insertions(+), 56 deletions(-)
+ nixos/modules/services/web-apps/mobilizon.nix | 63 +++++++++----------
+ 1 file changed, 30 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index 4f12774327f2..4fd002edb6a0 100644
---- a/nixos/modules/services/web-apps/mattermost.nix
-+++ b/nixos/modules/services/web-apps/mattermost.nix
+diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+index d70c50d981de..13502d7570e2 100644
+--- a/nixos/modules/services/web-apps/mobilizon.nix
++++ b/nixos/modules/services/web-apps/mobilizon.nix
 @@ -4,9 +4,6 @@
-   lib,
+   config,
    ...
  }:
 -
 -with lib;
 -
  let
+   cfg = config.services.mobilizon;
  
-   cfg = config.services.mattermost;
-@@ -24,14 +21,14 @@ let
-       useSudo ? true,
-     }:
-     ''
--      if ! test -e ${escapeShellArg "${statePath}/.db-created"}; then
--        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${escapeShellArg config.services.postgresql.superUser} \\"}
-+      if ! test -e ${lib.escapeShellArg "${statePath}/.db-created"}; then
-+        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${lib.escapeShellArg config.services.postgresql.superUser} \\"}
-           ${postgresPackage}/bin/psql postgres -c \
-             "CREATE ROLE ${localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${localDatabasePassword}'"
--        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${escapeShellArg config.services.postgresql.superUser} \\"}
-+        ${lib.optionalString useSudo "${pkgs.sudo}/bin/sudo -u ${lib.escapeShellArg config.services.postgresql.superUser} \\"}
-           ${postgresPackage}/bin/createdb \
--            --owner ${escapeShellArg localDatabaseUser} ${escapeShellArg localDatabaseName}
--        touch ${escapeShellArg "${statePath}/.db-created"}
-+            --owner ${lib.escapeShellArg localDatabaseUser} ${lib.escapeShellArg localDatabaseName}
-+        touch ${lib.escapeShellArg "${statePath}/.db-created"}
-       fi
-     '';
- 
-@@ -88,7 +85,7 @@ let
-         preferLocalBuild = true;
-       };
- 
--  mattermostConfWithoutPlugins = recursiveUpdate {
-+  mattermostConfWithoutPlugins = lib.recursiveUpdate {
-     ServiceSettings.SiteURL = cfg.siteUrl;
-     ServiceSettings.ListenAddress = cfg.listenAddress;
-     TeamSettings.SiteName = cfg.siteName;
-@@ -98,7 +95,7 @@ let
-     PluginSettings.ClientDirectory = "${cfg.statePath}/plugins/client";
-   } cfg.extraConfig;
- 
--  mattermostConf = recursiveUpdate mattermostConfWithoutPlugins (
-+  mattermostConf = lib.recursiveUpdate mattermostConfWithoutPlugins (
-     lib.optionalAttrs (mattermostPlugins != null) {
-       PluginSettings = {
-         Enable = true;
-@@ -113,32 +110,32 @@ in
+@@ -64,7 +61,7 @@ in
  {
    options = {
-     services.mattermost = {
--      enable = mkEnableOption "Mattermost chat server";
-+      enable = lib.mkEnableOption "Mattermost chat server";
+     services.mobilizon = {
+-      enable = mkEnableOption "Mobilizon federated organization and mobilization platform";
++      enable = lib.mkEnableOption "Mobilizon federated organization and mobilization platform";
  
--      package = mkPackageOption pkgs "mattermost" { };
-+      package = lib.mkPackageOption pkgs "mattermost" { };
- 
--      statePath = mkOption {
--        type = types.str;
-+      statePath = lib.mkOption {
-+        type = lib.types.str;
-         default = "/var/lib/mattermost";
-         description = "Mattermost working directory";
-       };
- 
--      siteUrl = mkOption {
--        type = types.str;
-+      siteUrl = lib.mkOption {
-+        type = lib.types.str;
-         example = "https://chat.example.com";
-         description = ''
-           URL this Mattermost instance is reachable under, without trailing slash.
+       nginx.enable = lib.mkOption {
+         type = lib.types.bool;
+@@ -75,21 +72,21 @@ in
          '';
        };
  
--      siteName = mkOption {
--        type = types.str;
-+      siteName = lib.mkOption {
-+        type = lib.types.str;
-         default = "Mattermost";
-         description = "Name of this Mattermost site.";
-       };
+-      package = mkPackageOption pkgs "mobilizon" { };
++      package = lib.mkPackageOption pkgs "mobilizon" { };
  
--      listenAddress = mkOption {
--        type = types.str;
-+      listenAddress = lib.mkOption {
-+        type = lib.types.str;
-         default = ":8065";
-         example = "[::1]:8065";
-         description = ''
-@@ -146,8 +143,8 @@ in
-         '';
-       };
+-      settings = mkOption {
++      settings = lib.mkOption {
+         type =
+           let
+             elixirTypes = settingsFormat.lib.types;
+           in
+-          types.submodule {
++          lib.types.submodule {
+             freeformType = settingsFormat.type;
  
--      mutableConfig = mkOption {
--        type = types.bool;
-+      mutableConfig = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether the Mattermost config.json is writeable by Mattermost.
-@@ -163,8 +160,8 @@ in
-         '';
-       };
+             options = {
+               ":mobilizon" = {
  
--      preferNixConfig = mkOption {
--        type = types.bool;
-+      preferNixConfig = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           If both mutableConfig and this option are set, the Nix configuration
-@@ -173,19 +170,19 @@ in
-         '';
-       };
+                 "Mobilizon.Web.Endpoint" = {
+-                  url.host = mkOption {
++                  url.host = lib.mkOption {
+                     type = elixirTypes.str;
+                     defaultText = lib.literalMD ''
+                       ''${settings.":mobilizon".":instance".hostname}
+@@ -100,14 +97,14 @@ in
+                   };
  
--      extraConfig = mkOption {
--        type = types.attrs;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.attrs;
-         default = { };
-         description = ''
-           Additional configuration options as Nix attribute set in config.json schema.
-         '';
-       };
+                   http = {
+-                    port = mkOption {
++                    port = lib.mkOption {
+                       type = elixirTypes.port;
+                       default = 4000;
+                       description = ''
+                         The port to run the server
+                       '';
+                     };
+-                    ip = mkOption {
++                    ip = lib.mkOption {
+                       type = elixirTypes.tuple;
+                       default = settingsFormat.lib.mkTuple [
+                         0
+@@ -125,7 +122,7 @@ in
+                     };
+                   };
  
--      plugins = mkOption {
--        type = types.listOf (
--          types.oneOf [
--            types.path
--            types.package
-+      plugins = lib.mkOption {
-+        type = lib.types.listOf (
-+          lib.types.oneOf [
-+            lib.types.path
-+            lib.types.package
-           ]
-         );
-         default = [ ];
-@@ -196,8 +193,8 @@ in
-           .tar.gz files.
-         '';
-       };
--      environmentFile = mkOption {
--        type = types.nullOr types.path;
-+      environmentFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = ''
-           Environment file (see {manpage}`systemd.exec(5)`
-@@ -213,48 +210,48 @@ in
-         '';
-       };
+-                  has_reverse_proxy = mkOption {
++                  has_reverse_proxy = lib.mkOption {
+                     type = elixirTypes.bool;
+                     default = true;
+                     description = ''
+@@ -135,23 +132,23 @@ in
+                 };
  
--      localDatabaseCreate = mkOption {
--        type = types.bool;
-+      localDatabaseCreate = lib.mkOption {
-+        type = lib.types.bool;
-         default = true;
-         description = ''
-           Create a local PostgreSQL database for Mattermost automatically.
-         '';
-       };
+                 ":instance" = {
+-                  name = mkOption {
++                  name = lib.mkOption {
+                     type = elixirTypes.str;
+                     description = ''
+                       The fallback instance name if not configured into the admin UI
+                     '';
+                   };
  
--      localDatabaseName = mkOption {
--        type = types.str;
-+      localDatabaseName = lib.mkOption {
-+        type = lib.types.str;
-         default = "mattermost";
-         description = ''
-           Local Mattermost database name.
-         '';
-       };
+-                  hostname = mkOption {
++                  hostname = lib.mkOption {
+                     type = elixirTypes.str;
+                     description = ''
+                       Your instance's hostname
+                     '';
+                   };
  
--      localDatabaseUser = mkOption {
--        type = types.str;
-+      localDatabaseUser = lib.mkOption {
-+        type = lib.types.str;
-         default = "mattermost";
-         description = ''
-           Local Mattermost database username.
-         '';
-       };
+-                  email_from = mkOption {
++                  email_from = lib.mkOption {
+                     type = elixirTypes.str;
+-                    defaultText = literalExpression ''
++                    defaultText = lib.literalExpression ''
+                       noreply@''${settings.":mobilizon".":instance".hostname}
+                     '';
+                     description = ''
+@@ -159,9 +156,9 @@ in
+                     '';
+                   };
  
--      localDatabasePassword = mkOption {
--        type = types.str;
-+      localDatabasePassword = lib.mkOption {
-+        type = lib.types.str;
-         default = "mmpgsecret";
-         description = ''
-           Password for local Mattermost database user.
-         '';
-       };
+-                  email_reply_to = mkOption {
++                  email_reply_to = lib.mkOption {
+                     type = elixirTypes.str;
+-                    defaultText = literalExpression ''
++                    defaultText = lib.literalExpression ''
+                       ''${email_from}
+                     '';
+                     description = ''
+@@ -171,8 +168,8 @@ in
+                 };
  
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = "mattermost";
-         description = ''
-           User which runs the Mattermost service.
-         '';
-       };
+                 "Mobilizon.Storage.Repo" = {
+-                  socket_dir = mkOption {
+-                    type = types.nullOr elixirTypes.str;
++                  socket_dir = lib.mkOption {
++                    type = lib.types.nullOr elixirTypes.str;
+                     default = postgresqlSocketDir;
+                     description = ''
+                       Path to the postgres socket directory.
+@@ -188,16 +185,16 @@ in
+                     '';
+                   };
  
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "mattermost";
-         description = ''
-           Group which runs the Mattermost service.
-@@ -262,10 +259,10 @@ in
-       };
+-                  username = mkOption {
+-                    type = types.nullOr elixirTypes.str;
++                  username = lib.mkOption {
++                    type = lib.types.nullOr elixirTypes.str;
+                     default = user;
+                     description = ''
+                       User used to connect to the database
+                     '';
+                   };
  
-       matterircd = {
--        enable = mkEnableOption "Mattermost IRC bridge";
--        package = mkPackageOption pkgs "matterircd" { };
--        parameters = mkOption {
--          type = types.listOf types.str;
-+        enable = lib.mkEnableOption "Mattermost IRC bridge";
-+        package = lib.mkPackageOption pkgs "matterircd" { };
-+        parameters = lib.mkOption {
-+          type = lib.types.listOf lib.types.str;
-           default = [ ];
-           example = [
-             "-mmserver chat.example.com"
-@@ -280,9 +277,9 @@ in
+-                  database = mkOption {
+-                    type = types.nullOr elixirTypes.str;
++                  database = lib.mkOption {
++                    type = lib.types.nullOr elixirTypes.str;
+                     default = "mobilizon_prod";
+                     description = ''
+                       Name of the database
+@@ -218,7 +215,7 @@ in
      };
    };
  
--  config = mkMerge [
--    (mkIf cfg.enable {
--      users.users = optionalAttrs (cfg.user == "mattermost") {
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable {
-+      users.users = lib.optionalAttrs (cfg.user == "mattermost") {
-         mattermost = {
-           group = cfg.group;
-           uid = config.ids.uids.mattermost;
-@@ -290,7 +287,7 @@ in
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+ 
+     assertions = [
+       {
+@@ -244,7 +241,7 @@ in
+       ":mobilizon" = {
+         "Mobilizon.Web.Endpoint" = {
+           server = true;
+-          url.host = mkDefault instanceSettings.hostname;
++          url.host = lib.mkDefault instanceSettings.hostname;
+           secret_key_base = settingsFormat.lib.mkGetEnv { envVariable = "MOBILIZON_INSTANCE_SECRET"; };
+         };
+ 
+@@ -253,16 +250,16 @@ in
+         };
+ 
+         ":instance" = {
+-          registrations_open = mkDefault false;
+-          demo = mkDefault false;
+-          email_from = mkDefault "noreply@${instanceSettings.hostname}";
+-          email_reply_to = mkDefault instanceSettings.email_from;
++          registrations_open = lib.mkDefault false;
++          demo = lib.mkDefault false;
++          email_from = lib.mkDefault "noreply@${instanceSettings.hostname}";
++          email_reply_to = lib.mkDefault instanceSettings.email_from;
+         };
+ 
+         "Mobilizon.Storage.Repo" = {
+           # Forced by upstream since it uses PostgreSQL-specific extensions
+           adapter = settingsFormat.lib.mkAtom "Ecto.Adapters.Postgres";
+-          pool_size = mkDefault 10;
++          pool_size = lib.mkDefault 10;
          };
        };
  
--      users.groups = optionalAttrs (cfg.group == "mattermost") {
-+      users.groups = lib.optionalAttrs (cfg.group == "mattermost") {
-         mattermost.gid = config.ids.gids.mattermost;
-       };
+@@ -305,7 +302,7 @@ in
+         ProtectSystem = "full";
+         NoNewPrivileges = true;
  
-@@ -357,17 +354,17 @@ in
-           LimitNOFILE = "49152";
-           EnvironmentFile = cfg.environmentFile;
-         };
--        unitConfig.JoinsNamespaceOf = mkIf cfg.localDatabaseCreate "postgresql.service";
-+        unitConfig.JoinsNamespaceOf = lib.mkIf cfg.localDatabaseCreate "postgresql.service";
+-        ReadWritePaths = mkIf isLocalPostgres postgresqlSocketDir;
++        ReadWritePaths = lib.mkIf isLocalPostgres postgresqlSocketDir;
        };
-     })
--    (mkIf cfg.matterircd.enable {
-+    (lib.mkIf cfg.matterircd.enable {
-       systemd.services.matterircd = {
-         description = "Mattermost IRC bridge service";
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           User = "nobody";
-           Group = "nogroup";
--          ExecStart = "${cfg.matterircd.package}/bin/matterircd ${escapeShellArgs cfg.matterircd.parameters}";
-+          ExecStart = "${cfg.matterircd.package}/bin/matterircd ${lib.escapeShellArgs cfg.matterircd.parameters}";
-           WorkingDirectory = "/tmp";
-           PrivateTmp = true;
-           Restart = "always";
+     };
+ 
+@@ -360,7 +357,7 @@ in
+ 
+     # Add the required PostgreSQL extensions to the local PostgreSQL server,
+     # if local PostgreSQL is configured.
+-    systemd.services.mobilizon-postgresql = mkIf isLocalPostgres {
++    systemd.services.mobilizon-postgresql = lib.mkIf isLocalPostgres {
+       description = "Mobilizon PostgreSQL setup";
+ 
+       after = [ "postgresql.service" ];
+@@ -398,7 +395,7 @@ in
+       "Z /var/lib/mobilizon 700 mobilizon mobilizon - -"
+     ];
+ 
+-    services.postgresql = mkIf isLocalPostgres {
++    services.postgresql = lib.mkIf isLocalPostgres {
+       enable = true;
+       ensureDatabases = [ repoSettings.database ];
+       ensureUsers = [

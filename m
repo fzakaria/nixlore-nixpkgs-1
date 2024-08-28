@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: use unique path for devicetree blob
-Date: Wed, 28 Aug 2024 16:36:20 +0000
-Message-ID: <336263.merged.1724862980@nixpkgs.nixlore.dev>
-In-Reply-To: <336263@nixpkgs.nixlore.dev>
-References: <336263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.marimo: 0.7.20 -> 0.8.3
+Date: Wed, 28 Aug 2024 18:16:03 +0000
+Message-ID: <336176.merged.1724868963@nixpkgs.nixlore.dev>
+In-Reply-To: <336176@nixpkgs.nixlore.dev>
+References: <336176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336263
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336176
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf1936297455119701da3e7efa7eea9e115d56a4.
+Merged into master as 1cd29bab812b17eeecbe7b9a5f159f3a9a85cefd.

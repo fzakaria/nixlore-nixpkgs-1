@@ -1,33 +1,21 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "abueide" <abueide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] feishin: 0.7.1 -> 0.7.3
-Date: Wed, 28 Aug 2024 01:37:25 +0000
-Message-ID: <337789.r2264815586@nixpkgs.nixlore.dev>
-In-Reply-To: <337789@nixpkgs.nixlore.dev>
-References: <337789@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor vulkan errors on non-nixos distros
+Date: Wed, 28 Aug 2024 01:38:13 +0000
+Message-ID: <337761.c2313918223@nixpkgs.nixlore.dev>
+In-Reply-To: <337761@nixpkgs.nixlore.dev>
+References: <337761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337789#pullrequestreview-2264815586
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337761#issuecomment-2313918223
+X-GitHub-Login: abueide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@niklaskorz i did try that but I get this and it does feel slow. Does nixVulkanIntel support amd integrated gpus? is it running in software rendering, it does feel kinda slow maybe I'm dumb
 
-Tested the basics on `x86_64-linux` and `x86_64-darwin`, LGTM! :+1:
+![image](https://github.com/user-attachments/assets/b18f9351-74d3-4a9b-8159-37ed0a71e854)
 
---
-Result of `nixpkgs-review pr 337789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- feishin
-
---
-Result of `nixpkgs-review pr 337789` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- feishin
-
-Reviewed-by: jlbribeiro <jlbribeiro@users.noreply.github.com>
+```
+[2024-08-27T20:35:24-05:00 ERROR assistant] no worktrees when constructing ProjectLspAdapterDelegate
+```

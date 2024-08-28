@@ -1,23 +1,16 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
-Date: Wed, 28 Aug 2024 19:44:44 +0000
-Message-ID: <337521.rc1735205434@nixpkgs.nixlore.dev>
-In-Reply-To: <337521.rc1734295768@nixpkgs.nixlore.dev>
-References: <337521@nixpkgs.nixlore.dev> <337521.rc1734295768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: add missing fonttools dependency
+Date: Wed, 28 Aug 2024 20:19:16 +0000
+Message-ID: <337512.r2267191271@nixpkgs.nixlore.dev>
+In-Reply-To: <337512@nixpkgs.nixlore.dev>
+References: <337512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1735205434
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337512#pullrequestreview-2267191271
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-> @@ -168,8 +168,6 @@
->  , "prebuild-install"
->  , "prettier"
->  , "prettier-plugin-toml"
-> -, "prisma"
-> -, "@prisma/language-server"
-
-I wonder how useful it is when the version differs to the `prisma` package. And I couldn't find any references to it so it's not used by anything within nixpkgs. Though I guess it would be less controversial to keep it.
+Thanks for the steps.
+It does clear the error, but it doesn't seem to add the font. I'm unsure what to check next as there's no error/stacktrace

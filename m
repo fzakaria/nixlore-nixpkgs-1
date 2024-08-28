@@ -1,27 +1,17 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scopehal-apps: init at 0-unstable-2024-08-22
-Date: Wed, 28 Aug 2024 16:28:37 +0000
-Message-ID: <336646.rc1734980739@nixpkgs.nixlore.dev>
-In-Reply-To: <336646.patch.05c82673cae3@nixpkgs.nixlore.dev>
-References: <336646@nixpkgs.nixlore.dev> <336646.patch.05c82673cae3@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 16:29:26 +0000
+Message-ID: <336646.r2266747111@nixpkgs.nixlore.dev>
+In-Reply-To: <336646@nixpkgs.nixlore.dev>
+References: <336646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646#discussion_r1734980739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646#pullrequestreview-2266747111
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scopehal-apps/package.nix b/pkgs/by-name/sc/scopehal-apps/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    vulkan-tools
-> +    spirv-tools
-> +    glslang
-> +    shaderc
-> +    ffts
-> +  ];
-> +
-> +  enableParallelBuilding = true;
+Changes requested.
 
-Do we have a rationale for enabling this? Does the compilation takes too long without parallel building?
+Thanks for helping package ngscopeclient, it is a really cool piece of software.

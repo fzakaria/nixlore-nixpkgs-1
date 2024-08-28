@@ -1,15 +1,17 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Kitty
-Date: Wed, 28 Aug 2024 20:20:31 +0000
-Message-ID: <337987.c2316181054@nixpkgs.nixlore.dev>
-In-Reply-To: <337987@nixpkgs.nixlore.dev>
-References: <337987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdash: 0.6.0 -> 0.6.1
+Date: Wed, 28 Aug 2024 20:21:47 +0000
+Message-ID: <337994.r2267195607@nixpkgs.nixlore.dev>
+In-Reply-To: <337994@nixpkgs.nixlore.dev>
+References: <337994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337987#issuecomment-2316181054
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337994#pullrequestreview-2267195607
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe in darwin the font is not searched with fontconfig? Sorry, but I don't have a mac to test.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,53 +1,97 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [WIP] libcapsule: init at 0.20240806.0; libglcapsule: init; libGL: point to libglcapsule and make supporting changes
-Date: Wed, 28 Aug 2024 18:23:38 +0000
-Message-ID: <337995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libcapsule: init at 0.20240806.0
+Date: Wed, 28 Aug 2024 18:23:39 +0000
+Message-ID: <337995.patch.4acf1d010901@nixpkgs.nixlore.dev>
+In-Reply-To: <337995@nixpkgs.nixlore.dev>
+References: <337995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337995/commits/4acf1d01090190377587d4693d900fdfdf954c36
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/9415
-
-Fixes https://github.com/NixOS/nixpkgs/issues/31189
-
-This will allow for applications that depend on libGL to be run on non-NixOS platforms. This will particularly be useful in the context of nix bundlers, such as https://github.com/ralismark/nix-appimage.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libcapsule/package.nix | 72 ++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/li/libcapsule/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337995
-base-commit: 0557b36057905983970a34f3c0e6bd3196dde97e
+diff --git a/pkgs/by-name/li/libcapsule/package.nix b/pkgs/by-name/li/libcapsule/package.nix
+new file mode 100644
+index 000000000000..bd1cfc564fc2
+--- /dev/null
++++ b/pkgs/by-name/li/libcapsule/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  autoreconfHook,
++  autoconf-archive,
++  elfutils,
++  getopt,
++  gtk-doc,
++  intltool,
++  libtool,
++  makeWrapper,
++  patchelf,
++  pkg-config,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libcapsule";
++  version = "0.20240806.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.collabora.com";
++    owner = "vivek";
++    repo = "libcapsule";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-aJV1u047hCVZhuLvAKe8JvoLe/vGkuuCs/LvD+bLTGU=";
++  };
++  
++  postPatch = ''
++    patchShebangs data
++  '';
++
++  configureFlags = [ "--enable-host-prefix=no" ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    autoconf-archive
++    getopt
++    gtk-doc
++    intltool
++    libtool
++    makeWrapper
++    patchelf
++    pkg-config
++  ];
++
++  buildInputs = [
++    elfutils
++  ];
++
++  postInstall = ''
++    # Manually remove /build/source/tests/.libs from the rpath of this specific test binary
++    patchelf --shrink-rpath --allowed-rpath-prefixes /nix/store $out/libexec/installed-tests/libcapsule/tests/libcapsule-test-dependent-runpath.so.1
++
++    # Tell programs where to find files
++    wrapProgram $out/bin/capsule-init-project \
++      --prefix PATH : ${lib.makeBinPath [ getopt pkg-config ]} \
++      --set CAPSULE_MKINC $out/share/libcapsule/ \
++      --set CAPSULE_SYMBOLS_TOOL $out/bin/capsule-symbols \
++      --set CAPSULE_VERSION_TOOL $out/bin/capsule-version
++    wrapProgram $out/bin/capsule-mkstublib \
++      --prefix PATH : ${lib.makeBinPath [ pkg-config ]} \
++      --set CAPSULE_SYMBOLS_TOOL $out/bin/capsule-symbols
++  '';
++
++  meta = {
++    description = "Segregated dynamic linking library";
++    homepage = "https://gitlab.collabora.com/vivek/libcapsule";
++    mainProgram = "capsule-init-project";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++})

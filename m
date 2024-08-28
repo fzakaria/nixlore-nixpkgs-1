@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
-Date: Wed, 28 Aug 2024 15:04:04 +0000
-Message-ID: <331150.c2315620037@nixpkgs.nixlore.dev>
-In-Reply-To: <331150@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyviz: init at 2.0.0a2
+Date: Wed, 28 Aug 2024 15:10:30 +0000
+Message-ID: <331290.c2315635271@nixpkgs.nixlore.dev>
+In-Reply-To: <331290@nixpkgs.nixlore.dev>
+References: <331290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2315620037
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331290#issuecomment-2315635271
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon it looks like it's still trying to use `pname = "Avalonia"; version = "11.1.0-rc1";` from nuget.
-
-I have some changes that will force it to use packages from nixpkgs instead of nuget.  We may also need to upgrade Avalonia.  I'll get that other PR updated soon and maybe test this myself.
+@Cyberczy thank you very much for your contribution!
+Could you please consider removing the 144b4dc70652a15cca80f31fa9cd140bce7a66e4 merge commit from your PR, to keep it clean (i.e. only with your changes)?
+Thank you!

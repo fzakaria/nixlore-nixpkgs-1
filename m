@@ -1,43 +1,28 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eza: 0.19.0 -> 0.19.1
-Date: Wed, 28 Aug 2024 12:22:13 +0000
-Message-ID: <337922.patch.ef341c6cfafe@nixpkgs.nixlore.dev>
-In-Reply-To: <337922@nixpkgs.nixlore.dev>
-References: <337922@nixpkgs.nixlore.dev>
+Subject: Re: imagemagic "label" option doesn't produce text
+Date: Wed, 28 Aug 2024 12:25:09 +0000
+Message-ID: <337834.c2315182427@nixpkgs.nixlore.dev>
+In-Reply-To: <337834@nixpkgs.nixlore.dev>
+References: <337834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337922/commits/ef341c6cfafef43c7c8920f56a6f3cf6274435f1
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337834#issuecomment-2315182427
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/eza-community/eza/releases/tag/v0.19.1
----
- pkgs/by-name/ez/eza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Interesting, as I can't reproduce on my NixOS 24.05 machine. You definetely should get at least an error message.
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 84007106dcf8..7a784afcd26b 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "eza";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
-     rev = "v${version}";
--    hash = "sha256-FhtgqfPQRUsnyi/qEe0PPtRfJIUa4UaNbvrkPvZpsQk=";
-+    hash = "sha256-VV8tqVJq+bsgfdNSxSzo1vqYtYT37D2pBX4HydY6cKs=";
-   };
- 
--  cargoHash = "sha256-z1jrCUstQk272EEeqcjGhm5b/YaxTFw21F+AbguMdmo=";
-+  cargoHash = "sha256-SUvQxW3STsP1VrPJKK2NYbApuoGfbmfUiywZILvcvj4=";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
-   buildInputs = [ zlib ]
+What is your NixOS `fonts.*` configuration?
+
+Running your command in a Nix sandbox fails btw, probably due to a missing `/etc/fonts`. Not sure wether that behaviour is acceptable or not, but it seems to be different from your problem.
+
+```
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+magick: unable to read font `' @ error/annotate.c/RenderFreetype/1654.
+```

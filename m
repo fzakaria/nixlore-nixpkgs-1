@@ -1,408 +1,54 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services.autorandr: remove `with lib;`
-Date: Wed, 28 Aug 2024 20:38:43 +0000
-Message-ID: <338018.patch.fd12a262713f@nixpkgs.nixlore.dev>
-In-Reply-To: <338018@nixpkgs.nixlore.dev>
-References: <338018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [24.05] zitadel: add CVE-2024-41952 & CVE-2024-41953 to knownVulnerabilities
+Date: Wed, 28 Aug 2024 20:40:11 +0000
+Message-ID: <338019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338018/commits/fd12a262713f8c185aeb73c8867ad03d083acc5c
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338019
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/autorandr.nix | 185 +++++++++++-----------
- 1 file changed, 91 insertions(+), 94 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index 1dbfc4caa31d..f0490d63ad7f 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -1,32 +1,29 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
- let
- 
-   cfg = config.services.autorandr;
--  hookType = types.lines;
-+  hookType = lib.types.lines;
- 
-   matrixOf = n: m: elemType:
--  mkOptionType rec {
-+  lib.mkOptionType rec {
-     name = "matrixOf";
-     description =
-       "${toString n}×${toString m} matrix of ${elemType.description}s";
-     check = xss:
--      let listOfSize = l: xs: isList xs && length xs == l;
-+      let listOfSize = l: xs: lib.isList xs && lib.length xs == l;
-       in listOfSize n xss
--      && all (xs: listOfSize m xs && all elemType.check xs) xss;
--    merge = mergeOneOption;
-+      && lib.all (xs: listOfSize m xs && lib.all elemType.check xs) xss;
-+    merge = lib.mergeOneOption;
-     getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "*" "*" ]);
-     getSubModules = elemType.getSubModules;
-     substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
--    functor = (defaultFunctor name) // { wrapped = elemType; };
-+    functor = (lib.defaultFunctor name) // { wrapped = elemType; };
-   };
- 
--  profileModule = types.submodule {
-+  profileModule = lib.types.submodule {
-     options = {
--      fingerprint = mkOption {
--        type = types.attrsOf types.str;
-+      fingerprint = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.str;
-         description = ''
-           Output name to EDID mapping.
-           Use `autorandr --fingerprint` to get current setup values.
-@@ -34,13 +31,13 @@ let
-         default = { };
-       };
- 
--      config = mkOption {
--        type = types.attrsOf configModule;
-+      config = lib.mkOption {
-+        type = lib.types.attrsOf configModule;
-         description = "Per output profile configuration.";
-         default = { };
-       };
- 
--      hooks = mkOption {
-+      hooks = lib.mkOption {
-         type = hooksModule;
-         description = "Profile hook scripts.";
-         default = { };
-@@ -48,66 +45,66 @@ let
-     };
-   };
- 
--  configModule = types.submodule {
-+  configModule = lib.types.submodule {
-     options = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         description = "Whether to enable the output.";
-         default = true;
-       };
- 
--      crtc = mkOption {
--        type = types.nullOr types.ints.unsigned;
-+      crtc = lib.mkOption {
-+        type = lib.types.nullOr lib.types.ints.unsigned;
-         description = "Output video display controller.";
-         default = null;
-         example = 0;
-       };
- 
--      primary = mkOption {
--        type = types.bool;
-+      primary = lib.mkOption {
-+        type = lib.types.bool;
-         description = "Whether output should be marked as primary";
-         default = false;
-       };
- 
--      position = mkOption {
--        type = types.str;
-+      position = lib.mkOption {
-+        type = lib.types.str;
-         description = "Output position";
-         default = "";
-         example = "5760x0";
-       };
- 
--      mode = mkOption {
--        type = types.str;
-+      mode = lib.mkOption {
-+        type = lib.types.str;
-         description = "Output resolution.";
-         default = "";
-         example = "3840x2160";
-       };
- 
--      rate = mkOption {
--        type = types.str;
-+      rate = lib.mkOption {
-+        type = lib.types.str;
-         description = "Output framerate.";
-         default = "";
-         example = "60.00";
-       };
- 
--      gamma = mkOption {
--        type = types.str;
-+      gamma = lib.mkOption {
-+        type = lib.types.str;
-         description = "Output gamma configuration.";
-         default = "";
-         example = "1.0:0.909:0.833";
-       };
- 
--      rotate = mkOption {
--        type = types.nullOr (types.enum [ "normal" "left" "right" "inverted" ]);
-+      rotate = lib.mkOption {
-+        type = lib.types.nullOr (lib.types.enum [ "normal" "left" "right" "inverted" ]);
-         description = "Output rotate configuration.";
-         default = null;
-         example = "left";
-       };
- 
--      transform = mkOption {
--        type = types.nullOr (matrixOf 3 3 types.float);
-+      transform = lib.mkOption {
-+        type = lib.types.nullOr (matrixOf 3 3 lib.types.float);
-         default = null;
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           [
-             [ 0.6 0.0 0.0 ]
-             [ 0.0 0.6 0.0 ]
-@@ -121,30 +118,30 @@ let
-         '';
-       };
- 
--      dpi = mkOption {
--        type = types.nullOr types.ints.positive;
-+      dpi = lib.mkOption {
-+        type = lib.types.nullOr lib.types.ints.positive;
-         description = "Output DPI configuration.";
-         default = null;
-         example = 96;
-       };
- 
--      scale = mkOption {
--        type = types.nullOr (types.submodule {
-+      scale = lib.mkOption {
-+        type = lib.types.nullOr (lib.types.submodule {
-           options = {
--            method = mkOption {
--              type = types.enum [ "factor" "pixel" ];
-+            method = lib.mkOption {
-+              type = lib.types.enum [ "factor" "pixel" ];
-               description = "Output scaling method.";
-               default = "factor";
-               example = "pixel";
-             };
- 
--            x = mkOption {
--              type = types.either types.float types.ints.positive;
-+            x = lib.mkOption {
-+              type = lib.types.either lib.types.float lib.types.ints.positive;
-               description = "Horizontal scaling factor/pixels.";
-             };
- 
--            y = mkOption {
--              type = types.either types.float types.ints.positive;
-+            y = lib.mkOption {
-+              type = lib.types.either lib.types.float lib.types.ints.positive;
-               description = "Vertical scaling factor/pixels.";
-             };
-           };
-@@ -164,7 +161,7 @@ let
-           exclusive.
-         '';
-         default = null;
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             x = 1.25;
-             y = 1.25;
-@@ -174,22 +171,22 @@ let
-     };
-   };
- 
--  hooksModule = types.submodule {
-+  hooksModule = lib.types.submodule {
-     options = {
--      postswitch = mkOption {
--        type = types.attrsOf hookType;
-+      postswitch = lib.mkOption {
-+        type = lib.types.attrsOf hookType;
-         description = "Postswitch hook executed after mode switch.";
-         default = { };
-       };
- 
--      preswitch = mkOption {
--        type = types.attrsOf hookType;
-+      preswitch = lib.mkOption {
-+        type = lib.types.attrsOf hookType;
-         description = "Preswitch hook executed before mode switch.";
-         default = { };
-       };
- 
--      predetect = mkOption {
--        type = types.attrsOf hookType;
-+      predetect = lib.mkOption {
-+        type = lib.types.attrsOf hookType;
-         description = ''
-           Predetect hook executed before autorandr attempts to run xrandr.
-         '';
-@@ -199,37 +196,37 @@ let
-   };
- 
-   hookToFile = folder: name: hook:
--    nameValuePair "xdg/autorandr/${folder}/${name}" {
-+    lib.nameValuePair "xdg/autorandr/${folder}/${name}" {
-       source = "${pkgs.writeShellScriptBin "hook" hook}/bin/hook";
-     };
-   profileToFiles = name: profile:
-     with profile;
--    mkMerge ([
-+    lib.mkMerge ([
-       {
--        "xdg/autorandr/${name}/setup".text = concatStringsSep "\n"
--          (mapAttrsToList fingerprintToString fingerprint);
-+        "xdg/autorandr/${name}/setup".text = lib.concatStringsSep "\n"
-+          (lib.mapAttrsToList fingerprintToString fingerprint);
-         "xdg/autorandr/${name}/config".text =
--          concatStringsSep "\n" (mapAttrsToList configToString profile.config);
-+          lib.concatStringsSep "\n" (lib.mapAttrsToList configToString profile.config);
-       }
--      (mapAttrs' (hookToFile "${name}/postswitch.d") hooks.postswitch)
--      (mapAttrs' (hookToFile "${name}/preswitch.d") hooks.preswitch)
--      (mapAttrs' (hookToFile "${name}/predetect.d") hooks.predetect)
-+      (lib.mapAttrs' (hookToFile "${name}/postswitch.d") hooks.postswitch)
-+      (lib.mapAttrs' (hookToFile "${name}/preswitch.d") hooks.preswitch)
-+      (lib.mapAttrs' (hookToFile "${name}/predetect.d") hooks.predetect)
-     ]);
-   fingerprintToString = name: edid: "${name} ${edid}";
-   configToString = name: config:
-     if config.enable then
--      concatStringsSep "\n" ([ "output ${name}" ]
--        ++ optional (config.position != "") "pos ${config.position}"
--        ++ optional (config.crtc != null) "crtc ${toString config.crtc}"
--        ++ optional config.primary "primary"
--        ++ optional (config.dpi != null) "dpi ${toString config.dpi}"
--        ++ optional (config.gamma != "") "gamma ${config.gamma}"
--        ++ optional (config.mode != "") "mode ${config.mode}"
--        ++ optional (config.rate != "") "rate ${config.rate}"
--        ++ optional (config.rotate != null) "rotate ${config.rotate}"
--        ++ optional (config.transform != null) ("transform "
--          + concatMapStringsSep "," toString (flatten config.transform))
--        ++ optional (config.scale != null)
-+      lib.concatStringsSep "\n" ([ "output ${name}" ]
-+        ++ lib.optional (config.position != "") "pos ${config.position}"
-+        ++ lib.optional (config.crtc != null) "crtc ${toString config.crtc}"
-+        ++ lib.optional config.primary "primary"
-+        ++ lib.optional (config.dpi != null) "dpi ${toString config.dpi}"
-+        ++ lib.optional (config.gamma != "") "gamma ${config.gamma}"
-+        ++ lib.optional (config.mode != "") "mode ${config.mode}"
-+        ++ lib.optional (config.rate != "") "rate ${config.rate}"
-+        ++ lib.optional (config.rotate != null) "rotate ${config.rotate}"
-+        ++ lib.optional (config.transform != null) ("transform "
-+          + lib.concatMapStringsSep "," toString (lib.flatten config.transform))
-+        ++ lib.optional (config.scale != null)
-         ((if config.scale.method == "factor" then "scale" else "scale-from")
-           + " ${toString config.scale.x}x${toString config.scale.y}"))
-     else ''
-@@ -242,11 +239,11 @@ in {
-   options = {
- 
-     services.autorandr = {
--      enable = mkEnableOption "handling of hotplug and sleep events by autorandr";
-+      enable = lib.mkEnableOption "handling of hotplug and sleep events by autorandr";
- 
--      defaultTarget = mkOption {
-+      defaultTarget = lib.mkOption {
-         default = "default";
--        type = types.str;
-+        type = lib.types.str;
-         description = ''
-           Fallback if no monitor layout can be detected. See the docs
-           (https://github.com/phillipberndt/autorandr/blob/v1.0/README.md#how-to-use)
-@@ -254,23 +251,23 @@ in {
-         '';
-       };
- 
--      ignoreLid = mkOption {
-+      ignoreLid = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = "Treat outputs as connected even if their lids are closed";
-       };
- 
--      matchEdid = mkOption {
-+      matchEdid = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = "Match displays based on edid instead of name";
-       };
- 
--      hooks = mkOption {
-+      hooks = lib.mkOption {
-         type = hooksModule;
-         description = "Global hook scripts";
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             postswitch = {
-               "notify-i3" = "''${pkgs.i3}/bin/i3-msg restart";
-@@ -296,11 +293,11 @@ in {
-           }
-         '';
-       };
--      profiles = mkOption {
--        type = types.attrsOf profileModule;
-+      profiles = lib.mkOption {
-+        type = lib.types.attrsOf profileModule;
-         description = "Autorandr profiles specification.";
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             "work" = {
-               fingerprint = {
-@@ -330,17 +327,17 @@ in {
- 
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
- 
-     services.udev.packages = [ pkgs.autorandr ];
- 
-     environment = {
-       systemPackages = [ pkgs.autorandr ];
--      etc = mkMerge ([
--        (mapAttrs' (hookToFile "postswitch.d") cfg.hooks.postswitch)
--        (mapAttrs' (hookToFile "preswitch.d") cfg.hooks.preswitch)
--        (mapAttrs' (hookToFile "predetect.d") cfg.hooks.predetect)
--        (mkMerge (mapAttrsToList profileToFiles cfg.profiles))
-+      etc = lib.mkMerge ([
-+        (lib.mapAttrs' (hookToFile "postswitch.d") cfg.hooks.postswitch)
-+        (lib.mapAttrs' (hookToFile "preswitch.d") cfg.hooks.preswitch)
-+        (lib.mapAttrs' (hookToFile "predetect.d") cfg.hooks.predetect)
-+        (lib.mkMerge (lib.mapAttrsToList profileToFiles cfg.profiles))
-       ]);
-     };
- 
-@@ -357,8 +354,8 @@ in {
-             --batch \
-             --change \
-             --default ${cfg.defaultTarget} \
--            ${optionalString cfg.ignoreLid "--ignore-lid"} \
--            ${optionalString cfg.matchEdid "--match-edid"}
-+            ${lib.optionalString cfg.ignoreLid "--ignore-lid"} \
-+            ${lib.optionalString cfg.matchEdid "--match-edid"}
-         '';
-         Type = "oneshot";
-         RemainAfterExit = false;
-@@ -368,5 +365,5 @@ in {
- 
-   };
- 
--  meta.maintainers = with maintainers; [ alexnortung ];
-+  meta.maintainers = with lib.maintainers; [ alexnortung ];
- }
+https://nvd.nist.gov/vuln/detail/CVE-2024-41952
+https://nvd.nist.gov/vuln/detail/CVE-2024-41953
+
+Official support only goes as far back as 2.52 series for these vulnerabilities. The CVE-2024-41953 patch is quite straightforward to backport. CVE-2024-41952 I'm a lot less confident about, so have added it to `knownVulnerabilities`.
+
+Both already addressed in unstable.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338019
+base-commit: 66b58d0e1d08395781fd7c3f77093de4e4584c03

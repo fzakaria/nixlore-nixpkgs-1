@@ -1,15 +1,17 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpt4all: 2.8.0 -> 3.2.1
-Date: Wed, 28 Aug 2024 17:31:44 +0000
-Message-ID: <337747.c2315908020@nixpkgs.nixlore.dev>
-In-Reply-To: <337747@nixpkgs.nixlore.dev>
-References: <337747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatblade: 0.6.2 -> 0.6.3
+Date: Wed, 28 Aug 2024 17:33:15 +0000
+Message-ID: <337920.r2266886867@nixpkgs.nixlore.dev>
+In-Reply-To: <337920@nixpkgs.nixlore.dev>
+References: <337920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337747#issuecomment-2315908020
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337920#pullrequestreview-2266886867
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 does it all look good to you now?
+Changes requested.
+
+Many dependencies can be dropped.

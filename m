@@ -1,26 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.pyopencl: try to enable tests
-Date: Wed, 28 Aug 2024 13:28:29 +0000
-Message-ID: <337923.rc1734680046@nixpkgs.nixlore.dev>
-In-Reply-To: <337923.patch.53cdf12e18fd@nixpkgs.nixlore.dev>
-References: <337923@nixpkgs.nixlore.dev> <337923.patch.53cdf12e18fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gsoap: fix cross compilation
+Date: Wed, 28 Aug 2024 13:29:14 +0000
+Message-ID: <337935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337923#discussion_r1734680046
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337935
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-> @@ -71,10 +71,11 @@ buildPythonPackage rec {
->      rm -rf pyopencl
->    '';
->  
-> -  # gcc: error: pygpu_language_opencl.cpp: No such file or directory
-> -  doCheck = false;
-> -
-> -  pythonImportsCheck = [ "pyopencl" ];
-> +  pythonImportsCheck = [
+## Description of changes
 
-Do we maybe need to cd into $out in preCheck? Did you already try that?
+gsoap requires a soapcpp2 for the build platform when cross compiling.
+fixes #337742
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+    - `pkgsCross.armv7l-hf-multiplatform.gsoap`
+    - `pkgsCross.aarch64-multiplatform.gsoap`
+    - `gsoap`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @jemand771 @bjornfor
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337935
+base-commit: 83d01bef7bde0676a771f74f81db657ece2fd1d5

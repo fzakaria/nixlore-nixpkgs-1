@@ -1,43 +1,34 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zfs_unstable: remove unused param
-Date: Wed, 28 Aug 2024 13:18:05 +0000
-Message-ID: <337933.patch.52a7570e09fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linux: add passthru.isVanilla
+Date: Wed, 28 Aug 2024 13:18:06 +0000
+Message-ID: <337933.patch.222e62af5414@nixpkgs.nixlore.dev>
 In-Reply-To: <337933@nixpkgs.nixlore.dev>
 References: <337933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337933/commits/52a7570e09faacdf81ff5f876491bcc3cb3a61df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337933/commits/222e62af5414b43afaaed5009c062f9ae5a735a9
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For use by consumers that want to iterate over all Linux Kernel packages
+to, e.g., find the latest “vanilla” version that matches some version
+constraint. (E.g. This will soon be used by ZFS’s
+latestCompatibleLinuxPackages)
 ---
- pkgs/os-specific/linux/zfs/generic.nix  | 1 -
- pkgs/os-specific/linux/zfs/unstable.nix | 1 -
- 2 files changed, 2 deletions(-)
+ pkgs/os-specific/linux/kernel/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index 3adcb97f6a69..51149ce36a0c 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -27,7 +27,6 @@ let
-   , kernelModuleAttribute
-   , extraPatches ? []
-   , rev ? "zfs-${version}"
--  , isUnstable ? false
-   , latestCompatibleLinuxPackages
-   , kernelCompatible ? null
-   , maintainers ? (with lib.maintainers; [ amarshall ])
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 50e1cc1459e9..6996c0e77df0 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -26,7 +26,6 @@ callPackage ./generic.nix args {
-   version = "2.2.5";
-   # rev = "";
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 74e603623412..a6067439a8f3 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -230,6 +230,7 @@ kernel.overrideAttrs (finalAttrs: previousAttrs: {
+   passthru = previousAttrs.passthru or { } // basicArgs // {
+     features = kernelFeatures;
+     inherit commonStructuredConfig structuredExtraConfig extraMakeFlags isZen isHardened isLibre;
++    isVanilla = !(isHardened || isLibre || isZen);
+     isXen = lib.warn "The isXen attribute is deprecated. All Nixpkgs kernels that support it now have Xen enabled." true;
  
--  isUnstable = true;
-   tests = [
-     nixosTests.zfs.unstable
-   ];
+     # Adds dependencies needed to edit the config:

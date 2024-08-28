@@ -1,41 +1,52 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: expose 'enable-md2' option
-Date: Wed, 28 Aug 2024 07:47:18 +0000
-Message-ID: <337885.patch.6be6702d45f3@nixpkgs.nixlore.dev>
-In-Reply-To: <337885@nixpkgs.nixlore.dev>
-References: <337885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix build: sdimage
+Date: Wed, 28 Aug 2024 07:51:19 +0000
+Message-ID: <337886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337885/commits/6be6702d45f339801a6a04a0d9414bfafafe2e43
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337886
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed e.g. to build `onlyoffice-documentserver` from source
----
- pkgs/development/libraries/openssl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 5ddb26798af5..c565d9084ee2 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -4,6 +4,7 @@
- , withZlib ? false, zlib
- , enableSSL2 ? false
- , enableSSL3 ? false
-+, enableMD2 ? false
- , enableKTLS ? stdenv.isLinux
- , static ? stdenv.hostPlatform.isStatic
- # path to openssl.cnf file. will be placed in $etc/etc/ssl/openssl.cnf to replace the default
-@@ -128,7 +129,8 @@ let
-     ] ++ lib.optionals withCryptodev [
-       "-DHAVE_CRYPTODEV"
-       "-DUSE_CRYPTODEV_DIGESTS"
--    ] ++ lib.optional enableSSL2 "enable-ssl2"
-+    ] ++ lib.optional enableMD2 "enable-md2"
-+      ++ lib.optional enableSSL2 "enable-ssl2"
-       ++ lib.optional enableSSL3 "enable-ssl3"
-       # We select KTLS here instead of the configure-time detection (which we patch out).
-       # KTLS should work on FreeBSD 13+ as well, so we could enable it if someone tests it.
+## Description of changes
+Fixes https://github.com/NixOS/nixpkgs/issues/337884
+Increase extra space to 20% to accommodate file system overhead.
+Align image size to 1 MiB.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337886
+base-commit: 05ea779b12946be35634cbb516d698fd95a97ea0

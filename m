@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [24.05] obsidian: backports
-Date: Wed, 28 Aug 2024 14:03:31 +0000
-Message-ID: <337794.merged.1724853811@nixpkgs.nixlore.dev>
-In-Reply-To: <337794@nixpkgs.nixlore.dev>
-References: <337794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: fix build
+Date: Wed, 28 Aug 2024 14:07:14 +0000
+Message-ID: <337916.c2315423751@nixpkgs.nixlore.dev>
+In-Reply-To: <337916@nixpkgs.nixlore.dev>
+References: <337916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337794
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337916#issuecomment-2315423751
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ee3f4c33e7b0e7e65bc1e43e078e6b2a1b345671.
+@ofborg build surrealdb

@@ -1,17 +1,27 @@
-From: "dxwil" <dxwil@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
-Date: Wed, 28 Aug 2024 08:57:16 +0000
-Message-ID: <337261.c2314740217@nixpkgs.nixlore.dev>
-In-Reply-To: <337261@nixpkgs.nixlore.dev>
-References: <337261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
+Date: Wed, 28 Aug 2024 08:57:34 +0000
+Message-ID: <337521.rc1734282241@nixpkgs.nixlore.dev>
+In-Reply-To: <337521.rc1733329272@nixpkgs.nixlore.dev>
+References: <337521@nixpkgs.nixlore.dev> <337521.rc1733329272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2314740217
-X-GitHub-Login: dxwil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1734282241
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did a quick look at Tidal HiFi and we'll have to build from source instead of the prebuilt x86_64 binary. 
+> diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +      cp -r $package/{node_modules,package.json} $out/lib/node_modules/prisma/$package
+> +
+> +      if [ -d $package/dist ]; then
+> +        cp -r $package/dist $out/lib/node_modules/prisma/$package
+> +      elif [ -d $package/build ]; then
+> +        cp -r $package/build $out/lib/node_modules/prisma/$package
+> +      fi
 
-Could u elaborate?
+Also I don't think we have to copy every package; at least previously this package only packaged the CLI.

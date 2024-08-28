@@ -1,23 +1,46 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ffmpeg: ffmpeg_6 -> ffmpeg_7
-Date: Wed, 28 Aug 2024 13:36:10 +0000
-Message-ID: <337855.rc1734692865@nixpkgs.nixlore.dev>
-In-Reply-To: <337855.rc1734013957@nixpkgs.nixlore.dev>
-References: <337855@nixpkgs.nixlore.dev> <337855.rc1734013957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scotch: 7.0.4 -> 7.0.5
+Date: Wed, 28 Aug 2024 13:37:50 +0000
+Message-ID: <337565.c2315345835@nixpkgs.nixlore.dev>
+In-Reply-To: <337565@nixpkgs.nixlore.dev>
+References: <337565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337855#discussion_r1734692865
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337565#issuecomment-2315345835
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
-> @@ -17,16 +17,16 @@
->  
->  buildPythonPackage rec {
->    pname = "av";
-> -  version = "12.3.0";
-> +  version = "12.3.0-unstable-2024-08-19";
+Result of `nixpkgs-review pr 337565` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yep, per the PR and commit message – it’s scheduled for the start of September, before the next staging cycle will start, hence this being a draft for now. The reason to do this at the same time is to deal with the vast majority of FFmpeg 7 problems at once, Python system included, rather than stretching it out over multiple cycles.
+  28 packages built:
+
+- bonmin
+- casadi
+- crocoddyl
+- ipopt
+- openturns
+- pinocchio
+- python311Packages.aerosandbox
+- python311Packages.aerosandbox.dist
+- python311Packages.casadi
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.fenics
+- python311Packages.fenics.dist
+- python311Packages.neuralfoil
+- python311Packages.neuralfoil.dist
+- python311Packages.openturns
+- python311Packages.pinocchio
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.casadi
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.openturns
+- python312Packages.pinocchio

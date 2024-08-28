@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove srgom
-Date: Wed, 28 Aug 2024 12:54:12 +0000
-Message-ID: <337369.c2315241814@nixpkgs.nixlore.dev>
-In-Reply-To: <337369@nixpkgs.nixlore.dev>
-References: <337369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: rename from cockroachdb-bin, set meta.sourceProvenance
+Date: Wed, 28 Aug 2024 13:03:34 +0000
+Message-ID: <337456.merged.1724850214@nixpkgs.nixlore.dev>
+In-Reply-To: <337456@nixpkgs.nixlore.dev>
+References: <337456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337369#issuecomment-2315241814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337456
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That account has been inactive for 4 years. It can be removed with no bad feelings.
+Merged into master as 9709b53b11e12a63bd84ffcbc82de4a13d2b792a.

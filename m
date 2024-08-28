@@ -1,93 +1,74 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.python-socketio-v4: init at 4.6.1
-Date: Wed, 28 Aug 2024 16:00:09 +0000
-Message-ID: <337965.patch.d56a9accad4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pycontrol4: 1.1.2 -> 1.2.0
+Date: Wed, 28 Aug 2024 16:00:10 +0000
+Message-ID: <337965.patch.c8c4f3855c99@nixpkgs.nixlore.dev>
 In-Reply-To: <337965@nixpkgs.nixlore.dev>
 References: <337965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337965/commits/d56a9accad4ef794279d0d7f617e58849ddd3130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337965/commits/c8c4f3855c993b6d9f1cee09f5d7d11b51239c8a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-socketio-v4/default.nix            | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-socketio-v4/default.nix
+Diff: https://github.com/lawtancool/pyControl4/compare/refs/tags/v1.1.2...v1.2.0
 
-diff --git a/pkgs/development/python-modules/python-socketio-v4/default.nix b/pkgs/development/python-modules/python-socketio-v4/default.nix
-new file mode 100644
-index 000000000000..3f2e17685581
---- /dev/null
-+++ b/pkgs/development/python-modules/python-socketio-v4/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchPypi,
-+  lib,
-+  python-engineio-v3,
-+  requests,
-+  setuptools,
-+  six,
-+  websocket-client,
-+  websockets,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-socketio-v4";
-+  version = "4.6.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-3VzLPYT4p4Uh2U4DMpxu6kq1NPZXlOqWOljLOe0bM40=";
-+  };
-+
+Changelog: https://github.com/lawtancool/pyControl4/releases/tag/v1.2.0
+---
+ .../python-modules/pycontrol4/default.nix      | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycontrol4/default.nix b/pkgs/development/python-modules/pycontrol4/default.nix
+index e2ced48ec29a..7363381bdecd 100644
+--- a/pkgs/development/python-modules/pycontrol4/default.nix
++++ b/pkgs/development/python-modules/pycontrol4/default.nix
+@@ -6,13 +6,13 @@
+   setuptools,
+   aiohttp,
+   xmltodict,
+-  python-socketio,
++  python-socketio-v4,
+   websocket-client,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pycontrol4";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -22,20 +22,15 @@ buildPythonPackage rec {
+     owner = "lawtancool";
+     repo = "pyControl4";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-oKKc9s3/fO7cFMjOeKtpvEwmfglxI2lxlN3EIva7zR8=";
++    hash = "sha256-1gZebYseuEBI0dlXlD72f/uozNuoxHPqVsc8AWJV148=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "python-socketio>=4,<5" "python-socketio>=4"
+-  '';
 +  build-system = [ setuptools ];
-+
+ 
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [
 +  dependencies = [
-+    python-engineio-v3
-+    six
-+  ];
-+
-+  optional-dependencies = {
-+    client = [
-+      requests
-+      websocket-client
-+    ];
-+    asyncio_client = [
-+      aiohttp
-+      websockets
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "socketio_v4" ];
-+
-+  # no tests on PyPI
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Socket.IO server";
-+    homepage = "https://github.com/bdraco/python-socketio-v4";
-+    license = lib.licenses.mit;
-+    longDescription = "This is a release of 4.6.1 under the “socketio_v4” namespace for old systems.";
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1fe9b334f571..0afe30a34bbd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13088,6 +13088,8 @@ self: super: with self; {
+     aiohttp
+     xmltodict
+-    python-socketio
++    python-socketio-v4
+     websocket-client
+   ];
  
-   python-socketio = callPackage ../development/python-modules/python-socketio { };
+@@ -50,6 +45,7 @@ buildPythonPackage rec {
+   ];
  
-+  python-socketio-v4 = callPackage ../development/python-modules/python-socketio-v4 { };
-+
-   python-socks = callPackage ../development/python-modules/python-socks { };
- 
-   python-sql = callPackage ../development/python-modules/python-sql { };
+   meta = with lib; {
++    changelog = "https://github.com/lawtancool/pyControl4/releases/tag/v${version}";
+     description = "Python 3 asyncio package for interacting with Control4 systems";
+     homepage = "https://github.com/lawtancool/pyControl4";
+     license = licenses.asl20;

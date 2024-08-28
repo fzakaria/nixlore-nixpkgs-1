@@ -1,17 +1,15 @@
-From: "PierreBeucher" <PierreBeucher@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] novops: add autocompletion
-Date: Wed, 28 Aug 2024 12:47:17 +0000
-Message-ID: <337813.r2266157467@nixpkgs.nixlore.dev>
-In-Reply-To: <337813@nixpkgs.nixlore.dev>
-References: <337813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.rewriter: init at 0.0.11
+Date: Wed, 28 Aug 2024 12:47:41 +0000
+Message-ID: <337925.c2315227517@nixpkgs.nixlore.dev>
+In-Reply-To: <337925@nixpkgs.nixlore.dev>
+References: <337925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337813#pullrequestreview-2266157467
-X-GitHub-Login: PierreBeucher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337925#issuecomment-2315227517
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PierreBeucher <PierreBeucher@users.noreply.github.com>
+Thanks!

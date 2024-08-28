@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Wed, 28 Aug 2024 09:56:16 +0000
-Message-ID: <331011.rc1734367327@nixpkgs.nixlore.dev>
-In-Reply-To: <331011.patch.3fc45e16ab9b@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev> <331011.patch.3fc45e16ab9b@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 15:48:12 +0000
+Message-ID: <331011.rc1734926309@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.rc1734367327@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.rc1734367327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1734367327
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1734926309
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      bootstrapHashes = {
 > +        "linux-aarch64" = "sha256:00m6nxp64nf6pwq407by52l8i0f2m4mw6hj17jbjdjd267b6sgri";
 
-Can we use sri hashes here?
+SRI hashes with the bootstrap? I think I've tried that but the fetch builtin being used doesn't like that.

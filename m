@@ -1,15 +1,15 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mypy: 1.10.1 -> 1.11.2
-Date: Wed, 28 Aug 2024 01:19:29 +0000
-Message-ID: <336875.c2313898866@nixpkgs.nixlore.dev>
-In-Reply-To: <336875@nixpkgs.nixlore.dev>
-References: <336875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hxtools: init at 2023122
+Date: Wed, 28 Aug 2024 07:45:31 +0000
+Message-ID: <337016.merged.1724831131@nixpkgs.nixlore.dev>
+In-Reply-To: <337016@nixpkgs.nixlore.dev>
+References: <337016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336875#issuecomment-2313898866
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Done, and updated to the recently released 1.11.2
+Merged into master as 05ea779b12946be35634cbb516d698fd95a97ea0.

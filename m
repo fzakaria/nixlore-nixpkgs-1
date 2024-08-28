@@ -1,34 +1,26 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_paperless-ngx_2.11.4_=E2=86=92_2.11.6?=
-Date: Wed, 28 Aug 2024 18:56:52 +0000
-Message-ID: <338000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
+Date: Wed, 28 Aug 2024 19:05:13 +0000
+Message-ID: <337953.c2316063434@nixpkgs.nixlore.dev>
+In-Reply-To: <337953@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338000
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#issuecomment-2316063434
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `paperless-ngx`
-- Latest released version: 2.11.6
-- Current version on the unstable channel: 2.11.4
-- Current version on the stable/release channel: 2.10.2
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Hi, welcome, and thank you for contributing! Since this seems to be your first derivation in the repo, I've added the "First Time Contribution" label so reviewers will know to give you extra help.
 
-**Notify maintainers**
-@lukegb @gador @erikarvstedt @leona-ya 
+Stuff you should do:
 
------
+1. Run an interactive rebase on your branch and "squash" the commits together. When done, use `git push --force-with-lease`to update. See [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests)
+2. Make sure you're keeping up with the `master` branch. The CONTRIBUTING link above will tell you how.
 
-Note for maintainers: Please tag this issue in your PR.
+Nice to have:
 
----
+1. As someone who has used `fetchPyPi` in derivations here, it's generally considered better to `fetchFromGitHub` and build from source. Source builds will run unit tests while PyPi packages often exclude the tests. Here's an example: [langchain-aws](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/langchain-aws/default.nix)
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/338000
+And expect *many* little change requests from reviewers this first time out.

@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `pnpmInstallHook`?
-Date: Mon, 26 Aug 2024 02:46:56 +0000
-Message-ID: <317927.c2309195154@nixpkgs.nixlore.dev>
-In-Reply-To: <317927@nixpkgs.nixlore.dev>
-References: <317927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
+Date: Wed, 28 Aug 2024 17:39:20 +0000
+Message-ID: <317858.r2266898992@nixpkgs.nixlore.dev>
+In-Reply-To: <317858@nixpkgs.nixlore.dev>
+References: <317858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317927#issuecomment-2309195154
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317858#pullrequestreview-2266898992
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best solution would probably be to have both hooks and a builder function that uses them -- [`buildNpmPackage`](https://github.com/NixOS/nixpkgs/tree/aabb78cb7ade02af5b8d4b07b534531972a91c0f/pkgs/build-support/node/build-npm-package) does this for example
+Approved.
+
+Correctly identified all versions I tried to dump on it.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

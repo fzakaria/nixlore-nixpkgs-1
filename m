@@ -1,30 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.pyopencl: mark as broken on aarch64-darwin
-Date: Wed, 28 Aug 2024 12:29:14 +0000
-Message-ID: <337923.patch.c722683f9a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.pyopencl: updated comments regarding tests
+Date: Wed, 28 Aug 2024 12:29:15 +0000
+Message-ID: <337923.patch.53cdf12e18fd@nixpkgs.nixlore.dev>
 In-Reply-To: <337923@nixpkgs.nixlore.dev>
 References: <337923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337923/commits/c722683f9a932f00a3469242ca4c81a3cb5d0c52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337923/commits/53cdf12e18fdd60733b5543b1da2fbbbd9e6b3c6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pyopencl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index eaa336e933c8..4662b86f1e2c 100644
+index 4662b86f1e2c..6ec97843fa8f 100644
 --- a/pkgs/development/python-modules/pyopencl/default.nix
 +++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -90,5 +90,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/inducer/pyopencl/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-+    # ld: symbol(s) not found for architecture arm64
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+@@ -68,11 +68,12 @@ buildPythonPackage rec {
+   preCheck = ''
+     export HOME=$(mktemp -d)
+ 
+-    # import from $out
+-    rm -r pyopencl
++    # https://github.com/NixOS/nixpkgs/issues/255262
++    cd $out
+   '';
+ 
+-  # pyopencl._cl.LogicError: clGetPlatformIDs failed: PLATFORM_NOT_FOUND_KHR
++  # https://github.com/inducer/pyopencl/issues/784 Note that these failing
++  # tests are all the tests that are available.
+   doCheck = false;
+ 
+   pythonImportsCheck = [

@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-town: 15.1.0 -> 16.0.0
-Date: Wed, 28 Aug 2024 00:59:04 +0000
-Message-ID: <337826.patch.521d3eb8c458@nixpkgs.nixlore.dev>
-In-Reply-To: <337826@nixpkgs.nixlore.dev>
-References: <337826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc910.haskell-language-server: fix package
+Date: Wed, 28 Aug 2024 00:59:54 +0000
+Message-ID: <337720.rc1733735888@nixpkgs.nixlore.dev>
+In-Reply-To: <337720.rc1733584414@nixpkgs.nixlore.dev>
+References: <337720@nixpkgs.nixlore.dev> <337720.rc1733584414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337826/commits/521d3eb8c458c919d06d8cd588be472f3faa7135
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337720#discussion_r1733735888
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-town/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -226391,7 +226411,6 @@ self: {
+>         ];
+>         description = "Haskell binding to OpenCV-3.x extra modules";
+>         license = lib.licenses.bsd3;
+> -       hydraPlatforms = lib.platforms.none;
 
-diff --git a/pkgs/applications/version-management/git-town/default.nix b/pkgs/applications/version-management/git-town/default.nix
-index 3654aadaf156..12b52ec042b8 100644
---- a/pkgs/applications/version-management/git-town/default.nix
-+++ b/pkgs/applications/version-management/git-town/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "git-town";
--  version = "15.1.0";
-+  version = "16.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
-     rev = "v${version}";
--    hash = "sha256-e4lOyYQHsVOmOYKQ+3B2EdneWL8NEzboTlRKtO8Wdjg=";
-+    hash = "sha256-aSnUJLoHq5byILuiNRrguawfBzL5as7u7ekAbuAmUgM=";
-   };
- 
-   vendorHash = null;
+So, `opencv-extra` *does* list `opencv` as a dependency in `hackage-packages.nix`. Is it… picking up the native library, instead of the Haskell package that it depends on? And somehow that’s different now to before my PRs and makes it no longer seem transitively broken to the machinery?

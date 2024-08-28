@@ -1,19 +1,17 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.28.5 -> 0.28.6
-Date: Wed, 28 Aug 2024 16:38:00 +0000
-Message-ID: <337809.r2266778960@nixpkgs.nixlore.dev>
-In-Reply-To: <337809@nixpkgs.nixlore.dev>
-References: <337809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix lints `Arg to lib.optional is a list` `*Flags not a list`
+Date: Wed, 28 Aug 2024 16:38:57 +0000
+Message-ID: <337743.r2266780924@nixpkgs.nixlore.dev>
+In-Reply-To: <337743@nixpkgs.nixlore.dev>
+References: <337743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337809#pullrequestreview-2266778960
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337743#pullrequestreview-2266780924
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-tested OK with login and export
-
-Reviewed-by: hauskens <hauskens@users.noreply.github.com>
+Well the darwin rebuild count is over 5000 so either this needs to target staging or this needs to be fixed to rebuild 0. I'd prefer the latter.

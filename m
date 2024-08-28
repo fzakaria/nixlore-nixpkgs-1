@@ -1,21 +1,21 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "sylv-io" <sylv-io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support embedding recipe of MELPA packages when generating the index (`recipes-archive-melpa.json`)
-Date: Wed, 28 Aug 2024 12:13:28 +0000
-Message-ID: <334888.c2315158935@nixpkgs.nixlore.dev>
-In-Reply-To: <334888@nixpkgs.nixlore.dev>
-References: <334888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: 1.10.6 -> 1.13.4
+Date: Wed, 28 Aug 2024 12:23:37 +0000
+Message-ID: <334626.c2315179362@nixpkgs.nixlore.dev>
+In-Reply-To: <334626@nixpkgs.nixlore.dev>
+References: <334626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334888#issuecomment-2315158935
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334626#issuecomment-2315179362
+X-GitHub-Login: sylv-io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be a good idea to create a `pkgs.formats.melpa-recipe` generator?
+This package update is still too hacky for my taste. But I was not sure how the Nix idiomatic way is to approach this problem:
 
-What is the motivation?
+chipsec adds a file to the installation (`chipsec/library/module_ids.json`) which must be writable.
 
-When this issue is resolved, for generated packages, recipe content strings are used.  For manual packages, probably only setting `:files` is enough.
+Currently, I solved this by adding commands to the program wrapper to create this file in a location in `/var/lib` based on an initial one, and adding a symbol link to avoid having to add additional patches.
 
-In addition, one goal of this issue is to avoid using a derivation for recipe.  However, the protocol of `pkgs.formats` must use a derivation.
+@JohnAZoidberg @erdnaxe: Do you know a more elegant way to implement this?

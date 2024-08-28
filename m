@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for name change from: gnome.gnome-backgrounds to: gnome-backgrounds
-Date: Wed, 28 Aug 2024 13:41:55 +0000
-Message-ID: <332210.closed.1724852515@nixpkgs.nixlore.dev>
-In-Reply-To: <332210@nixpkgs.nixlore.dev>
-References: <332210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flake8: 7.1.0 -> 7.1.1
+Date: Wed, 28 Aug 2024 23:48:41 +0000
+Message-ID: <332433.merged.1724888921@nixpkgs.nixlore.dev>
+In-Reply-To: <332433@nixpkgs.nixlore.dev>
+References: <332433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332210
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332433
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as f15f397bdf06f20f148127a29d8719f6404bbccf.

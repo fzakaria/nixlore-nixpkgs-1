@@ -1,50 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.syrupy: 4.6.1 -> 4.7.1
-Date: Wed, 28 Aug 2024 17:04:20 +0000
-Message-ID: <337975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.syrupy: 4.6.1 -> 4.7.1
+Date: Wed, 28 Aug 2024 17:04:21 +0000
+Message-ID: <337975.patch.1fbcc232c1c5@nixpkgs.nixlore.dev>
+In-Reply-To: <337975@nixpkgs.nixlore.dev>
+References: <337975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337975/commits/1fbcc232c1c5d0dc5a941fd06daca1e27a36699b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/tophat/syrupy/compare/refs/tags/v4.6.1...v4.7.1
 
 Changelog: https://github.com/tophat/syrupy/releases/tag/v4.7.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/syrupy/default.nix         | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337975
-base-commit: a96a49338e3eea6042ff81b855512b2c8e7625a7
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index 379091993e0a..60cf1380d560 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -5,30 +5,27 @@
+   python,
+   poetry-core,
+   pytest,
+-  colored,
+   invoke,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "syrupy";
+-  version = "4.6.1";
+-  format = "pyproject";
++  version = "4.7.1";
++  pyproject = true;
+ 
+   disabled = lib.versionOlder python.version "3.8.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "tophat";
++    owner = "syrupy-project";
+     repo = "syrupy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-NBJJqQsZqqKHOdqGa/j/2KQvlenLCEJBqlfdjtFK00U=";
++    hash = "sha256-dTUugNqzaMuKV6ZwxRSf9df7tsnmZUBhgqwgGxBhirw=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+   buildInputs = [ pytest ];
+ 
+-  propagatedBuildInputs = [ colored ];
+-
+   nativeCheckInputs = [
+     invoke
+     pytest
+@@ -43,11 +40,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "syrupy" ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/tophat/syrupy/releases/tag/v${version}";
++  meta = {
++    changelog = "https://github.com/syrupy-project/syrupy/blob/${src.rev}/CHANGELOG.md";
+     description = "Pytest Snapshot Test Utility";
+-    homepage = "https://github.com/tophat/syrupy";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    homepage = "https://github.com/syrupy-project/syrupy";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }

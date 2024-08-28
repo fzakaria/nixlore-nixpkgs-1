@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smatch: clang build fix
-Date: Tue, 27 Aug 2024 21:15:29 +0000
-Message-ID: <336811.c2313593655@nixpkgs.nixlore.dev>
-In-Reply-To: <336811@nixpkgs.nixlore.dev>
-References: <336811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mypy: 1.10.1 -> 1.11.2
+Date: Wed, 28 Aug 2024 01:19:29 +0000
+Message-ID: <336875.c2313898866@nixpkgs.nixlore.dev>
+In-Reply-To: <336875@nixpkgs.nixlore.dev>
+References: <336875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336811#issuecomment-2313593655
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336875#issuecomment-2313898866
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4475
+@dotlambda Done, and updated to the recently released 1.11.2

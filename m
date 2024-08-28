@@ -1,28 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Wed, 28 Aug 2024 10:00:39 +0000
-Message-ID: <333545.rc1734373593@nixpkgs.nixlore.dev>
-In-Reply-To: <333545.rc1720977656@nixpkgs.nixlore.dev>
-References: <333545@nixpkgs.nixlore.dev> <333545.rc1720977656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/foot: init
+Date: Wed, 28 Aug 2024 11:05:39 +0000
+Message-ID: <333390.rc1734471708@nixpkgs.nixlore.dev>
+In-Reply-To: <333390.patch.89f10dc1a8b5@nixpkgs.nixlore.dev>
+References: <333390@nixpkgs.nixlore.dev> <333390.patch.89f10dc1a8b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1734373593
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333390#discussion_r1734471708
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
-> @@ -23,6 +23,9 @@ let packages = self:
-> [...]
->        }) {};
->  
-> +
-> +    recognize = (pkgs.callPackage ./adapted/nextcloud-app-recognize.nix { });
-> +
->    } // lib.mapAttrs (type: pkgs:
->      lib.makeExtensible (_: lib.mapAttrs (pname: data: self.mkNextcloudDerivation { inherit pname; inherit data; }) pkgs))
->      generatedJson;
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -193,6 +193,7 @@
+>    ./programs/fish.nix
+>    ./programs/flashrom.nix
+>    ./programs/flexoptix-app.nix
+> +  ./programs/foot
 
-We should download those files at build time if possible.
-We can verify if the right version was downloaded with grep or so.
+Please add a release note entry.

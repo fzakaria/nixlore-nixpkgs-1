@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix lints `Arg to lib.optional is a list` `*Flags not a list`
-Date: Wed, 28 Aug 2024 15:07:51 +0000
-Message-ID: <337743.c2315629477@nixpkgs.nixlore.dev>
-In-Reply-To: <337743@nixpkgs.nixlore.dev>
-References: <337743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edl: 3.52.1-unstable-2024-07-05 -> 3.52.1-unstable-2024-08-27
+Date: Wed, 28 Aug 2024 15:08:11 +0000
+Message-ID: <337802.merged.1724857691@nixpkgs.nixlore.dev>
+In-Reply-To: <337802@nixpkgs.nixlore.dev>
+References: <337802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337743#issuecomment-2315629477
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337802
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is missing some explanation - shouldn't these which add a list with a single element not keep `lib.optional`, but remove the surrounding list?
+Merged into master as e707cae54d393ca276bc4178c0f8189479a9b0b5.

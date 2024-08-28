@@ -1,17 +1,15 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] databricks-sql-cli: 0.1.4 -> 0.3.3
-Date: Wed, 28 Aug 2024 06:45:21 +0000
-Message-ID: <333007.r2265307442@nixpkgs.nixlore.dev>
-In-Reply-To: <333007@nixpkgs.nixlore.dev>
-References: <333007@nixpkgs.nixlore.dev>
+Subject: Re: Installation of whitesur-kde package breaks plasma desktop
+Date: Wed, 28 Aug 2024 07:59:00 +0000
+Message-ID: <332846.closed.1724831940@nixpkgs.nixlore.dev>
+In-Reply-To: <332846@nixpkgs.nixlore.dev>
+References: <332846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333007#pullrequestreview-2265307442
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: harvidsen <harvidsen@users.noreply.github.com>
+Closed.

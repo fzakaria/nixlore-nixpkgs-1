@@ -1,27 +1,38 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
-Date: Wed, 28 Aug 2024 08:58:45 +0000
-Message-ID: <337521.rc1734284020@nixpkgs.nixlore.dev>
-In-Reply-To: <337521.patch.dcbcaee4cf05@nixpkgs.nixlore.dev>
-References: <337521@nixpkgs.nixlore.dev> <337521.patch.dcbcaee4cf05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystac-client: init at 0.8.3
+Date: Wed, 28 Aug 2024 09:02:37 +0000
+Message-ID: <337434.c2314751997@nixpkgs.nixlore.dev>
+In-Reply-To: <337434@nixpkgs.nixlore.dev>
+References: <337434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1734284020
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337434#issuecomment-2314751997
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    hash = "sha256-lgdJk7HCfX3cAvdEI8xG/IVBiLWezdUN0q+e/0LtVUQ=";
-> +  };
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    jq --arg version $version '.version = $version' packages/cli/package.json > packages/cli/package.json.new
-> +    mv packages/cli/package.json.new packages/cli/package.json
+> Advice: pytest-benchmark in nativeCheckInputs
+>     ╭─[pkgs/development/python-modules/pystac-client/default.nix:41:5]
+>     │
+>  40 │ ╭─▶   nativeCheckInputs = [
+>  41 │ │       pytest-benchmark
+>     │ │       ────────┬───────  
+>     │ │               ╰───────── remove this from nativeCheckInputs or pass `--benchmark-disable` to pytestFlagsArray
+>     ┆ ┆   
+>  47 │ ├─▶   ];
+>     │ │          
+>     │ ╰────────── part of this list
+> ────╯
 
-Should we patch the other `package.json` files too just in case?
+Removal of `pytest-benchmark` is causing following error:
+
+```
+       > Executing pytestCheckPhase
+       > ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
+       > __main__.py: error: unrecognized arguments: --benchmark-skip
+       >   inifile: /build/source/pyproject.toml
+       >   rootdir: /build/source
+```
+
+`--benchmark-skip` is set in `pyproject.toml`.

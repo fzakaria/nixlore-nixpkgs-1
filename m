@@ -1,19 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] microcodeIntel: 20240531 -> 20240813
-Date: Wed, 28 Aug 2024 08:56:29 +0000
-Message-ID: <335589.r2265617825@nixpkgs.nixlore.dev>
-In-Reply-To: <335589@nixpkgs.nixlore.dev>
-References: <335589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maestro: update from 1.36.0 to 1.37.9
+Date: Wed, 28 Aug 2024 09:10:13 +0000
+Message-ID: <335888.r2265650854@nixpkgs.nixlore.dev>
+In-Reply-To: <335888@nixpkgs.nixlore.dev>
+References: <335888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335589#pullrequestreview-2265617825
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335888#pullrequestreview-2265650854
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Let's get this in?
-
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>

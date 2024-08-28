@@ -1,21 +1,15 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `zeromq` package is missing optional features provided by other distributions
-Date: Wed, 28 Aug 2024 14:58:59 +0000
-Message-ID: <337508.c2315605886@nixpkgs.nixlore.dev>
-In-Reply-To: <337508@nixpkgs.nixlore.dev>
-References: <337508@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.qtdeclarative: qmllint & qmllsp do not find the QML module
+Date: Wed, 28 Aug 2024 15:04:20 +0000
+Message-ID: <337502.c2315620728@nixpkgs.nixlore.dev>
+In-Reply-To: <337502@nixpkgs.nixlore.dev>
+References: <337502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337508#issuecomment-2315605886
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337502#issuecomment-2315620728
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> override_dh_auto_configure:
-> 	dh_auto_configure -- --with-pgm --with-libsodium --with-norm=yes \
-> 		--with-libgssapi_krb5=yes --disable-Werror
-> ```
-
-Is OpenPGM or NORM even present in `nixpkgs`? I don't think that we can enable these.
+I agree with making it part of the standard hooks thing.

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.qt6:_drop_in_favor_of_the_top-l?= =?utf-8?q?evel_attribute_to_redu=E2=80=A6?=
-Date: Wed, 28 Aug 2024 08:03:02 +0000
-Message-ID: <331181.c2314610965@nixpkgs.nixlore.dev>
-In-Reply-To: <331181@nixpkgs.nixlore.dev>
-References: <331181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lspce: 1.1.0-unstable-2024-07-14 -> 1.1.0-unstable-2024-07-29
+Date: Wed, 28 Aug 2024 08:31:30 +0000
+Message-ID: <331497.merged.1724833890@nixpkgs.nixlore.dev>
+In-Reply-To: <331497@nixpkgs.nixlore.dev>
+References: <331497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331181#issuecomment-2314610965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331497
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What left to be done here?
+Merged into master as d3894eda509c9333561cd2072c499425b6ef38d2.

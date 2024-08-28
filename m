@@ -1,25 +1,23 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Pureref
-Date: Wed, 28 Aug 2024 19:34:50 +0000
-Message-ID: <335376.c2316108356@nixpkgs.nixlore.dev>
-In-Reply-To: <335376@nixpkgs.nixlore.dev>
-References: <335376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-notifications: unstable-2024-01-05 -> 1.0.0-alpha.1
+Date: Wed, 28 Aug 2024 19:39:34 +0000
+Message-ID: <335395.r2267114038@nixpkgs.nixlore.dev>
+In-Reply-To: <335395@nixpkgs.nixlore.dev>
+References: <335395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335376#issuecomment-2316108356
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335395#pullrequestreview-2267114038
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I am the maintainer of pureref) Jumping on this issue, but even with 1.11.1 the pureref package is now broken. It seems like the pureref team has silently changed the binary for the old version.
+Approved.
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/i7qx0faca3fnznkxh0mq9rd8b372zx3c-PureRef-1.11.1_x64.Appimage.drv':
-         specified: sha256-da/dH0ruI562JylpvE9f2zMUSJ56+T7Y0xlP/xr3yhY=
-            got:    sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
-```
+Result of `nixpkgs-review pr 335395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll try and put together a PR to bump pureref to the latest 2.0.2 today.
+  1 package built:
 
-@wramzo In future please ping maintainers when opening an issue as mentioned in the issue template, thanks!
+- cosmic-notifications
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

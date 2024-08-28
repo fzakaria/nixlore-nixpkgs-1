@@ -1,15 +1,16 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.7.20 -> 0.8.2
-Date: Wed, 28 Aug 2024 13:01:23 +0000
-Message-ID: <336891.c2315257857@nixpkgs.nixlore.dev>
-In-Reply-To: <336891@nixpkgs.nixlore.dev>
-References: <336891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: 2.8.0 -> 2.9.0
+Date: Wed, 28 Aug 2024 14:17:50 +0000
+Message-ID: <336970.c2315469958@nixpkgs.nixlore.dev>
+In-Reply-To: <336970@nixpkgs.nixlore.dev>
+References: <336970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336891#issuecomment-2315257857
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336970#issuecomment-2315469958
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Successfully created backport PR for `release-24.05`:
+- #337947

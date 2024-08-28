@@ -1,40 +1,30 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] uwsm: 0.18.0 -> 0.18.2
-Date: Wed, 28 Aug 2024 18:55:33 +0000
-Message-ID: <337999.patch.d9cb51800cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <337999@nixpkgs.nixlore.dev>
-References: <337999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lz-n: 2.2.0 -> 2.5.2
+Date: Wed, 28 Aug 2024 18:56:29 +0000
+Message-ID: <337934.c2316048756@nixpkgs.nixlore.dev>
+In-Reply-To: <337934@nixpkgs.nixlore.dev>
+References: <337934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337999/commits/d9cb51800cd03bbf85c8e31f840d242f108c7a92
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337934#issuecomment-2316048756
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Vladimir-csp/uwsm/compare/v0.18.0...v0.18.2
-(cherry picked from commit 1399e2551ace82f624d690b67162d4b4bb585ea9)
----
- pkgs/by-name/uw/uwsm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 337934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index 9659dbdee0da..fa5ad6f3692b 100644
---- a/pkgs/by-name/uw/uwsm/package.nix
-+++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsm";
--  version = "0.18.0";
-+  version = "0.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "Vladimir-csp";
-     repo = "uwsm";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-VGywdMRHJaQgWD9EurYdMTlbOo8Wu8NWiLuiY7xJh4M=";
-+    hash = "sha256-/LmSc1AKNZ/VZ2rkUsOvwqpJmPgb6dThTtOu44BriQs=";
-   };
- 
-   nativeBuildInputs = [
+  12 packages built:
+
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require

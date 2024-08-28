@@ -1,49 +1,40 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "Joel Holdsworth" <joel@airwebreathe.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conan: 2.5.0 -> 2.6.0
-Date: Wed, 28 Aug 2024 21:46:59 +0000
-Message-ID: <338037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conan: 2.5.0 -> 2.6.0
+Date: Wed, 28 Aug 2024 21:47:00 +0000
+Message-ID: <338037.patch.f6a054afd285@nixpkgs.nixlore.dev>
+In-Reply-To: <338037@nixpkgs.nixlore.dev>
+References: <338037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338037/commits/f6a054afd28541a1d413cdacac05fead62b3d1c0
 X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/conan-io/conan/releases/tag/2.6.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/conan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338037
-base-commit: 767e7289013703ea41bec035e04b6a8463df185f
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 5e7a0e866cff..face72145260 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -10,14 +10,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "conan";
+-  version = "2.5.0";
++  version = "2.6.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4GCLmPEoCX1Cw+H6Bo1KA4+9GX35HgONAmMF/WNX6ag=";
++    hash = "sha256-knwxK/raC3Y6VngCZ4XVKGPuKFKyo+0ALo4zP+bCN5g=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [

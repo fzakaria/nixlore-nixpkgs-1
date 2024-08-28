@@ -1,77 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.curio-compat: init at 1.6.7
-Date: Wed, 28 Aug 2024 16:52:45 +0000
-Message-ID: <337971.patch.f61300e2b9d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pytest-aio: update dependencies
+Date: Wed, 28 Aug 2024 16:52:46 +0000
+Message-ID: <337971.patch.ec8e0d5178a9@nixpkgs.nixlore.dev>
 In-Reply-To: <337971@nixpkgs.nixlore.dev>
 References: <337971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337971/commits/f61300e2b9d7a28bec40942b3f9f835481cf528c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337971/commits/ec8e0d5178a99d95e0b443d8639c7e38b247ecaf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/curio-compat/default.nix   | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/curio-compat/default.nix
+ .../python-modules/pytest-aio/default.nix     | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/curio-compat/default.nix b/pkgs/development/python-modules/curio-compat/default.nix
-new file mode 100644
-index 000000000000..6ea4da8feb3f
---- /dev/null
-+++ b/pkgs/development/python-modules/curio-compat/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "curio-compat";
-+  version = "1.6.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "klen";
-+    repo = "curio";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Crd9r4Icwga85wvtXaePbE56R192o+FXU9Zn+Lc7trI=";
+diff --git a/pkgs/development/python-modules/pytest-aio/default.nix b/pkgs/development/python-modules/pytest-aio/default.nix
+index 5706ffce5ce9..b76cd96230d2 100644
+--- a/pkgs/development/python-modules/pytest-aio/default.nix
++++ b/pkgs/development/python-modules/pytest-aio/default.nix
+@@ -2,16 +2,16 @@
+   lib,
+   anyio,
+   buildPythonPackage,
+-  curio,
++  curio-compat,
+   fetchFromGitHub,
+   hypothesis,
+   pytest,
+   pytestCheckHook,
+   pythonOlder,
+   poetry-core,
+-  sniffio,
+   trio,
+   trio-asyncio,
++  uvloop,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   version = "1.9.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "klen";
+@@ -32,16 +32,18 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ pytest ];
+ 
+-  dependencies = [
++  optional-dependencies = {
++    curio = [ curio-compat ];
++    trio = [ trio ];
++    uvloop = [ uvloop ];
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "curio" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    # contacts google.com
-+    "test_ssl_outgoing"
-+  ];
-+
-+  meta = {
-+    description = "Coroutine-based library for concurrent systems programming";
-+    homepage = "https://github.com/klen/curio";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9320c4ec1ff9..5ff18c9d75fc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2719,6 +2719,8 @@ self: super: with self; {
++  nativeCheckInputs = [
+     anyio
+-    curio
+     hypothesis
+-    sniffio
+-    trio
++    pytestCheckHook
+     trio-asyncio
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
  
-   curio = callPackage ../development/python-modules/curio { };
+   pythonImportsCheck = [ "pytest_aio" ];
  
-+  curio-compat = callPackage ../development/python-modules/curio-compat { };
-+
-   curlify = callPackage ../development/python-modules/curlify { };
- 
-   curl-cffi = callPackage ../development/python-modules/curl-cffi { };

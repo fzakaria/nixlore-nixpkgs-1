@@ -1,15 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqttx-cli: init at 1.11.0
-Date: Wed, 28 Aug 2024 06:48:23 +0000
-Message-ID: <337730.c2314454318@nixpkgs.nixlore.dev>
-In-Reply-To: <337730@nixpkgs.nixlore.dev>
-References: <337730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 10.2.2 -> 11.0
+Date: Wed, 28 Aug 2024 06:50:15 +0000
+Message-ID: <337853.r2265316111@nixpkgs.nixlore.dev>
+In-Reply-To: <337853@nixpkgs.nixlore.dev>
+References: <337853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337730#issuecomment-2314454318
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337853#pullrequestreview-2265316111
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added version test
+Approved.
+
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>

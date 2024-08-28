@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.19.0 -> 0.19.1
-Date: Wed, 28 Aug 2024 17:29:43 +0000
-Message-ID: <337922.merged.1724866183@nixpkgs.nixlore.dev>
-In-Reply-To: <337922@nixpkgs.nixlore.dev>
-References: <337922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netmaker-full: 0.24.3 -> 0.25.0
+Date: Wed, 28 Aug 2024 17:31:20 +0000
+Message-ID: <337957.c2315907305@nixpkgs.nixlore.dev>
+In-Reply-To: <337957@nixpkgs.nixlore.dev>
+References: <337957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337922
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337957#issuecomment-2315907305
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 978e22fa1bfb059da0240c3d1cf884edf118ed31.
+@ofborg build

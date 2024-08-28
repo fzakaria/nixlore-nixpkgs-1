@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There are errors in native compliation of emacsPackages.consult-gh
-Date: Wed, 28 Aug 2024 01:48:11 +0000
-Message-ID: <335411.closed.1724809691@nixpkgs.nixlore.dev>
-In-Reply-To: <335411@nixpkgs.nixlore.dev>
-References: <335411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oracle-instantclient: support aarch64-darwin
+Date: Wed, 28 Aug 2024 03:32:32 +0000
+Message-ID: <335529.c2314131071@nixpkgs.nixlore.dev>
+In-Reply-To: <335529@nixpkgs.nixlore.dev>
+References: <335529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335411
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335529#issuecomment-2314131071
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4477

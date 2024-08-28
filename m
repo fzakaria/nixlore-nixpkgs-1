@@ -1,97 +1,104 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libcapsule: init at 0.20240806.0
-Date: Wed, 28 Aug 2024 18:23:39 +0000
-Message-ID: <337995.patch.4acf1d010901@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mkCapsule: init builder
+Date: Wed, 28 Aug 2024 18:23:40 +0000
+Message-ID: <337995.patch.7e1488f3ca0b@nixpkgs.nixlore.dev>
 In-Reply-To: <337995@nixpkgs.nixlore.dev>
 References: <337995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337995/commits/4acf1d01090190377587d4693d900fdfdf954c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337995/commits/7e1488f3ca0b30ce59e384d17ddfc98d0186796c
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcapsule/package.nix | 72 ++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/li/libcapsule/package.nix
+ pkgs/by-name/li/libcapsule/mkCapsule.nix | 65 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/li/libcapsule/mkCapsule.nix
 
-diff --git a/pkgs/by-name/li/libcapsule/package.nix b/pkgs/by-name/li/libcapsule/package.nix
+diff --git a/pkgs/by-name/li/libcapsule/mkCapsule.nix b/pkgs/by-name/li/libcapsule/mkCapsule.nix
 new file mode 100644
-index 000000000000..bd1cfc564fc2
+index 000000000000..e9e05a0b1868
 --- /dev/null
-+++ b/pkgs/by-name/li/libcapsule/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/li/libcapsule/mkCapsule.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
++  runCommand,
 +  autoreconfHook,
-+  autoconf-archive,
-+  elfutils,
++  autoconf,
++  automake,
 +  getopt,
-+  gtk-doc,
-+  intltool,
-+  libtool,
-+  makeWrapper,
-+  patchelf,
 +  pkg-config,
++  libcapsule,
++  libtool,
 +}:
++
++{
++  pname,
++  dependencies,
++  objects,
++  meta ? {},
++}@args:
++
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libcapsule";
-+  version = "0.20240806.0";
++  inherit pname;
++  inherit (libcapsule) version;
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.collabora.com";
-+    owner = "vivek";
-+    repo = "libcapsule";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-aJV1u047hCVZhuLvAKe8JvoLe/vGkuuCs/LvD+bLTGU=";
-+  };
-+  
-+  postPatch = ''
-+    patchShebangs data
++  outputs = [ "out" "dev" ];
++
++  src = runCommand "${pname}-src" {
++    nativeBuildInputs = [
++      autoconf
++      automake
++      libtool
++      pkg-config
++    ];
++    buildInputs = [
++      libcapsule
++    ];
++    LD_LIBRARY_PATH = lib.makeLibraryPath dependencies;
++  } ''
++    capsule-init-project --destination=$out --package-name=${pname} --runtime-tree="/" ${lib.concatStringsSep " " objects}
 +  '';
-+
-+  configureFlags = [ "--enable-host-prefix=no" ];
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
-+    autoconf-archive
-+    getopt
-+    gtk-doc
-+    intltool
-+    libtool
-+    makeWrapper
-+    patchelf
 +    pkg-config
++    getopt
 +  ];
-+
 +  buildInputs = [
-+    elfutils
++    libcapsule
 +  ];
 +
++  # Do hacky stuff to pull dev outputs from dependencies that have them
 +  postInstall = ''
-+    # Manually remove /build/source/tests/.libs from the rpath of this specific test binary
-+    patchelf --shrink-rpath --allowed-rpath-prefixes /nix/store $out/libexec/installed-tests/libcapsule/tests/libcapsule-test-dependent-runpath.so.1
-+
-+    # Tell programs where to find files
-+    wrapProgram $out/bin/capsule-init-project \
-+      --prefix PATH : ${lib.makeBinPath [ getopt pkg-config ]} \
-+      --set CAPSULE_MKINC $out/share/libcapsule/ \
-+      --set CAPSULE_SYMBOLS_TOOL $out/bin/capsule-symbols \
-+      --set CAPSULE_VERSION_TOOL $out/bin/capsule-version
-+    wrapProgram $out/bin/capsule-mkstublib \
-+      --prefix PATH : ${lib.makeBinPath [ pkg-config ]} \
-+      --set CAPSULE_SYMBOLS_TOOL $out/bin/capsule-symbols
-+  '';
++    mkdir -p $dev/include $dev/lib/pkgconfig
++  '' + (lib.concatStringsSep "\n" (builtins.map (dep: ''
++    cp -r ${dep.dev}/include/. $dev/include/
++    for pc in $(find ${dep.dev}/lib/pkgconfig -printf "%P\n"); do
++      cat "${dep.dev}/lib/pkgconfig/$pc" | sed "s|${dep}|$out|g" | sed "s|${dep.dev}|$dev|g" > $dev/lib/pkgconfig/$pc
++    done
++  '') (builtins.filter (dep: builtins.hasAttr "dev" dep) dependencies)));
 +
 +  meta = {
-+    description = "Segregated dynamic linking library";
-+    homepage = "https://gitlab.collabora.com/vivek/libcapsule";
-+    mainProgram = "capsule-init-project";
++    description = "libcapsule-wrapped ${lib.concatStringsSep ", " objects}";
 +    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ pandapip1 ];
-+  };
++  } // meta;
 +})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6215f373cde0..9250a6a6ae22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10093,6 +10093,8 @@ with pkgs;
+     faslExt = "fas";
+   };
+ 
++  mkCapsule = callPackage ../../pkgs/by-name/li/libcapsule/mkCapsule.nix { };
++
+   # Steel Bank Common Lisp
+   sbcl_2_4_6 = wrapLisp {
+     pkg = callPackage ../development/compilers/sbcl { version = "2.4.6"; };

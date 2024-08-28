@@ -1,17 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.scipy: 1.14.0 -> 1.14.1
-Date: Wed, 28 Aug 2024 07:03:17 +0000
-Message-ID: <336290.c2314480569@nixpkgs.nixlore.dev>
-In-Reply-To: <336290@nixpkgs.nixlore.dev>
-References: <336290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] microsoft-edge: 126.0.2592.102 -> 127.0.2651.86
+Date: Wed, 28 Aug 2024 09:45:37 +0000
+Message-ID: <336149.r2265732004@nixpkgs.nixlore.dev>
+In-Reply-To: <336149@nixpkgs.nixlore.dev>
+References: <336149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336290#issuecomment-2314480569
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336149#pullrequestreview-2265732004
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW since I noticed you have an affinity to scientific Python packages, maybe you'd like to share your opinion on #327437 ?
+Approved.
 
-Sure, I will have a look later :)
+Result of `nixpkgs-review pr 336149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- microsoft-edge
+- microsoft-edge-beta
+- microsoft-edge-dev
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

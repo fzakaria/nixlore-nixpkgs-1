@@ -1,17 +1,26 @@
-From: "confusedalex" <confusedalex@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] angryoxide: init at 0.8.28
-Date: Wed, 28 Aug 2024 22:20:37 +0000
-Message-ID: <329021.r2267366152@nixpkgs.nixlore.dev>
-In-Reply-To: <329021@nixpkgs.nixlore.dev>
-References: <329021@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 22:53:57 +0000
+Message-ID: <329021.rc1735370994@nixpkgs.nixlore.dev>
+In-Reply-To: <329021.patch.fee2c0bcb434@nixpkgs.nixlore.dev>
+References: <329021@nixpkgs.nixlore.dev> <329021.patch.fee2c0bcb434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329021#pullrequestreview-2267366152
-X-GitHub-Login: confusedalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329021#discussion_r1735370994
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7051,6 +7051,12 @@
+>      githubId = 12715461;
+>      name = "Anders Bo Rasmussen";
+>    };
+> +  fvckgrimm = {
+> +    email = "nixpkgs@grimm.wtf";
+> +    github = "fvkgrimm";
 
-Reviewed-by: confusedalex <confusedalex@users.noreply.github.com>
+```suggestion
+    github = "fvckgrimm";
+```

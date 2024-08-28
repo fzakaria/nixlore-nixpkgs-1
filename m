@@ -1,23 +1,45 @@
-From: "71zenith" <71zenith@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: add missing fonttools dependency
-Date: Wed, 28 Aug 2024 05:56:42 +0000
-Message-ID: <337512.c2314379584@nixpkgs.nixlore.dev>
-In-Reply-To: <337512@nixpkgs.nixlore.dev>
-References: <337512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
+Date: Wed, 28 Aug 2024 06:26:50 +0000
+Message-ID: <337212.rc1734066365@nixpkgs.nixlore.dev>
+In-Reply-To: <337212.rc1733174292@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev> <337212.rc1733174292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337512#issuecomment-2314379584
-X-GitHub-Login: 71zenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1734066365
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steps
-1. Download the [sample-epub](https://github.com/IDPF/epub3-samples/releases/download/20230704/accessible_epub_3.epub)
-2. Open file in calibre. Right-click on the file and Click on "Edit Book"
-3. Go to tools from the top menu and click "Manage Fonts"
-4. Try to "Install font" and add any font file [e.g.](https://github.com/openmaptiles/fonts/raw/master/noto-sans/NotoSans-Regular.ttf). It will result with error such as
+> diff --git a/nixos/tests/amazon-cloudwatch-agent.nix b/nixos/tests/amazon-cloudwatch-agent.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      };
+> +
+> +    testScript = ''
+> +      start_all()
+> +
+> +      machine.wait_for_file("/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json")
+> +      machine.wait_for_file("/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.d/placeholder.json")
+> +      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
+
+Hmm have `config-translator` working now, but the service starts and immediately crashes with this error:
+
+```text
+2024-08-28T06:06:41Z E! [telegraf] Error running agent: cannot resolve the configuration: cannot retrieve the configuration: unable to read the file file:/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.yaml: open /run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.yaml: no such file or directory
 ```
-ERROR: Unhandled exception: <b>FileNotFoundError</b>:[Errno 2] No such file or directory: '/home/zen/.config/calibre/fonts/Poppins-Regular.ttf'
-```
-5. Now try the above with fonttools as a listed python dependency
+
+Emitted from here:
+
+https://github.com/aws/amazon-cloudwatch-agent/blob/v1.300045.0/cmd/amazon-cloudwatch-agent/amazon-cloudwatch-agent.go#L187
+
+If I temporarily set `RuntimeDirectoryPreserve = true` so `/run/amazon-cloudwatch-agent` stays despite the constant restarts, only `amazon-cloudwatch-agent.toml` and `env-config.json` exist.
+
+This is because `amazon-cloudwatch-agent.yaml` is deleted by `config-translator` if it generates one that just contains `null` (i.e. nothing in the JSON configuration is mapped to the YAML file).
+
+https://github.com/aws/amazon-cloudwatch-agent/blob/v1.300045.0/cmd/config-translator/translator.go#L130
+
+https://github.com/aws/amazon-cloudwatch-agent/blob/v1.300045.0/translator/cmdutil/translatorutil.go#L237
+
+I don't see `start-amazon-cloudwatch-agent` excluding the `-otelconfig` option when this happens, so this isn't handled there either.

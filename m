@@ -1,125 +1,86 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] deepin.dde-control-center: 6.0.59 -> 6.0.65
-Date: Wed, 28 Aug 2024 02:15:51 +0000
-Message-ID: <337842.patch.01a5ae814a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] deepin.dde-network-core: 2.0.32 -> 2.0.34
+Date: Wed, 28 Aug 2024 02:15:52 +0000
+Message-ID: <337842.patch.3a0cc443ac9f@nixpkgs.nixlore.dev>
 In-Reply-To: <337842@nixpkgs.nixlore.dev>
 References: <337842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337842/commits/01a5ae814a7415b6250ee31724b303da8ea13c40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337842/commits/3a0cc443ac9ff34b3b7a5d2b2ea02dfefa20495a
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core/dde-control-center/default.nix       | 51 ++++++-------------
- 1 file changed, 16 insertions(+), 35 deletions(-)
+ .../deepin/core/dde-network-core/default.nix  | 28 ++++++++-----------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-control-center/default.nix b/pkgs/desktops/deepin/core/dde-control-center/default.nix
-index a3a3b52c2389..6600df5b7964 100644
---- a/pkgs/desktops/deepin/core/dde-control-center/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-control-center/default.nix
-@@ -4,35 +4,28 @@
+diff --git a/pkgs/desktops/deepin/core/dde-network-core/default.nix b/pkgs/desktops/deepin/core/dde-network-core/default.nix
+index 422b239edf18..9d5272df7266 100644
+--- a/pkgs/desktops/deepin/core/dde-network-core/default.nix
++++ b/pkgs/desktops/deepin/core/dde-network-core/default.nix
+@@ -3,44 +3,40 @@
+   lib,
    fetchFromGitHub,
    cmake,
-   pkg-config,
 -  qttools,
-   doxygen,
+   pkg-config,
 -  wrapQtAppsHook,
--  wrapGAppsHook3,
-   wayland-scanner,
-+  wayland,
-   dtkwidget,
-   qt5integration,
-   qt5platform-plugins,
-+  libsForQt5,
-   deepin-pw-check,
 -  qtbase,
--  qtx11extras,
--  qtmultimedia,
--  polkit-qt,
-   libxcrypt,
--  librsvg,
+-  qtsvg,
+   dtkwidget,
+   dde-control-center,
+   dde-session-shell,
+-  networkmanager-qt,
++  libsForQt5,
+   glib,
    gtest,
-   runtimeShell,
--  dbus,
  }:
  
  stdenv.mkDerivation rec {
-   pname = "dde-control-center";
--  version = "6.0.59";
-+  version = "6.0.65";
+   pname = "dde-network-core";
+-  version = "2.0.32";
++  version = "2.0.34";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    hash = "sha256-OniY/B/9319AYYFFPnsUMNrnc0yVGG3rfCLPjgNFyag=";
-+    hash = "sha256-9v2UtLjQQ3OX69UxMknLlrQhorahDI4Z4EEHItBs7G0=";
+-    hash = "sha256-dXLvBCNitlV07dH/rPatsbP6DFf8SZQ7hcDUYtqt2FA=";
++    hash = "sha256-bS/PkutP5BQtqZ6MzeImFyGKoztoTswXhXaEftEv0FI=";
    };
  
-   postPatch = ''
-@@ -43,24 +36,22 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
      cmake
-     pkg-config
 -    qttools
 +    libsForQt5.qttools
-     doxygen
+     pkg-config
 -    wrapQtAppsHook
--    wrapGAppsHook3
 +    libsForQt5.wrapQtAppsHook
-     wayland-scanner
    ];
--  dontWrapGApps = true;
  
    buildInputs = [
-+    wayland
-     dtkwidget
-     qt5platform-plugins
-+    qt5integration
-     deepin-pw-check
 -    qtbase
--    qtx11extras
--    qtmultimedia
--    polkit-qt
+-    qtsvg
 +    libsForQt5.qtbase
-+    libsForQt5.qtmultimedia
-+    libsForQt5.polkit-qt
-     libxcrypt
--    librsvg
++    libsForQt5.qtsvg
+     dtkwidget
+     dde-control-center
+     dde-session-shell
+-    networkmanager-qt
++    libsForQt5.networkmanager-qt
+     glib
      gtest
    ];
+@@ -49,11 +45,11 @@ stdenv.mkDerivation rec {
  
-@@ -79,17 +70,7 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     # qt.qpa.plugin: Could not find the Qt platform plugin "minimal"
-     # A workaround is to set QT_PLUGIN_PATH explicitly
--    export QT_PLUGIN_PATH=${qtbase.bin}/${qtbase.qtPluginPrefix}
--  '';
--
--  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
--  qtWrapperArgs = [
--    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
--    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ librsvg ]}"
--  ];
--
--  preFixup = ''
--    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    export QT_PLUGIN_PATH=${libsForQt5.qtbase.bin}/${libsForQt5.qtbase.qtPluginPrefix}
-   '';
- 
-   outputs = [
-@@ -97,12 +78,12 @@ stdenv.mkDerivation rec {
-     "dev"
-   ];
+   strictDeps = true;
  
 -  meta = with lib; {
 +  meta = {
-     description = "Control panel of Deepin Desktop Environment";
-     mainProgram = "dde-control-center";
-     homepage = "https://github.com/linuxdeepin/dde-control-center";
+     description = "DDE network library framework";
+     homepage = "https://github.com/linuxdeepin/dde-network-core";
 -    license = licenses.gpl3Plus;
 -    platforms = platforms.linux;
 -    maintainers = teams.deepin.members;

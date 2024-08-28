@@ -1,15 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] microsoft-edge: 126.0.2592.102 -> 127.0.2651.86
-Date: Wed, 28 Aug 2024 09:45:43 +0000
-Message-ID: <336149.merged.1724838343@nixpkgs.nixlore.dev>
-In-Reply-To: <336149@nixpkgs.nixlore.dev>
-References: <336149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: use `finalAttrs`
+Date: Wed, 28 Aug 2024 11:43:58 +0000
+Message-ID: <336221.rc1734529861@nixpkgs.nixlore.dev>
+In-Reply-To: <336221.rc1724337281@nixpkgs.nixlore.dev>
+References: <336221@nixpkgs.nixlore.dev> <336221.rc1724337281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336149
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336221#discussion_r1734529861
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 5d0f7fb37665f3f5963672273a7cb664edb2bca7.
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -10,11 +10,10 @@
+> [...]
+> -  nexusmods-app,
+>    runCommand,
+>    pname ? "nexusmods-app",
+>  }:
+> -buildDotnetModule rec {
+> +buildDotnetModule (finalAttrs: rec {
+>    inherit pname;
+>    version = "0.4.1";
+
+This is fine like it is.

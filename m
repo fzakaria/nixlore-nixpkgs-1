@@ -1,55 +1,55 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] deepin.dde-shell: 0.0.43 -> 1.0.2
-Date: Wed, 28 Aug 2024 02:15:48 +0000
-Message-ID: <337842.patch.13f792017966@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] deepin.dde-launchpad; 0.8.4 -> 1.0.2
+Date: Wed, 28 Aug 2024 02:15:49 +0000
+Message-ID: <337842.patch.a13a80723e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <337842@nixpkgs.nixlore.dev>
 References: <337842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337842/commits/13f79201796625cb6e987a24b8be78b631ead665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337842/commits/a13a80723e5cc52e0731ae3d625d17b642c404c5
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/core/dde-shell/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/desktops/deepin/core/dde-launchpad/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-shell/default.nix b/pkgs/desktops/deepin/core/dde-shell/default.nix
-index 4f4a3f0f71e6..a27406db9892 100644
---- a/pkgs/desktops/deepin/core/dde-shell/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-shell/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   extra-cmake-modules,
-   pkg-config,
-@@ -23,22 +22,17 @@
+diff --git a/pkgs/desktops/deepin/core/dde-launchpad/default.nix b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+index 44d46a0c9fae..1a7b2cb5107c 100644
+--- a/pkgs/desktops/deepin/core/dde-launchpad/default.nix
++++ b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+@@ -13,13 +13,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dde-shell";
--  version = "0.0.43";
+ stdenv.mkDerivation rec {
+   pname = "dde-launchpad";
+-  version = "0.8.4";
 +  version = "1.0.2";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
-     repo = "dde-shell";
-     rev = finalAttrs.version;
--    hash = "sha256-wSk1gEJbTxKUPZ6DiTeVw2qyX+CwANA37ZP0tXnz0J0=";
-+    hash = "sha256-I3z6HL1h3qmLfOrwhyLhtSz3og4kHcAdlHJx4+SgPRo=";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-MPOzKAgwhJa7pMO6EZ6vYyYgZSD/SbU/L0L1dkN9/po=";
++    hash = "sha256-kczdSd9+ZmMZQ2fWg3SRW+CS/aWktYLz/H+Ky81TwVM=";
    };
  
-   patches = [
-     ./fix-path-for-nixos.diff
--    (fetchpatch {
--      name = "fix-libdock-plugin_so-contains-a-forbidden-reference.diff";
--      url = "https://github.com/linuxdeepin/dde-shell/commit/bf9a0472bc44748a3c389d796d144dad6b13617b.patch";
--      hash = "sha256-cP5zMsfPyi4FIR1OIbVSnn+Z+KqRuIK7a214VjVb/7w=";
--    })
-   ];
+   nativeBuildInputs = [
+@@ -45,12 +45,12 @@ stdenv.mkDerivation rec {
  
-   postPatch = ''
+   cmakeFlags = [ "-DSYSTEMD_USER_UNIT_DIR=${placeholder "out"}/lib/systemd/user" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "'launcher' or 'start menu' component for DDE";
+     mainProgram = "dde-launchpad";
+     homepage = "https://github.com/linuxdeepin/dde-launchpad";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = teams.deepin.members;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.deepin.members;
+   };
+ }

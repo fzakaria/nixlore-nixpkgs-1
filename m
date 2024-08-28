@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: propagate nss.tools from nss.dev
-Date: Wed, 28 Aug 2024 05:45:34 +0000
-Message-ID: <331229.c2314366541@nixpkgs.nixlore.dev>
-In-Reply-To: <331229@nixpkgs.nixlore.dev>
-References: <331229@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.qt6:_drop_in_favor_of_the_top-l?= =?utf-8?q?evel_attribute_to_redu=E2=80=A6?=
+Date: Wed, 28 Aug 2024 08:03:02 +0000
+Message-ID: <331181.c2314610965@nixpkgs.nixlore.dev>
+In-Reply-To: <331181@nixpkgs.nixlore.dev>
+References: <331181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331229#issuecomment-2314366541
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331181#issuecomment-2314610965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC `meta.outputsToInstall` is only for environments (nix-env), not e.g. for nix-shell or normal builds.  And overall it hasn't caught on much, I think.
+What left to be done here?

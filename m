@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.24.1 -> 0.26.3
-Date: Wed, 28 Aug 2024 00:15:01 +0000
-Message-ID: <327101.merged.1724804101@nixpkgs.nixlore.dev>
-In-Reply-To: <327101@nixpkgs.nixlore.dev>
-References: <327101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: add update script
+Date: Wed, 28 Aug 2024 07:57:15 +0000
+Message-ID: <327267.c2314596589@nixpkgs.nixlore.dev>
+In-Reply-To: <327267@nixpkgs.nixlore.dev>
+References: <327267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327101
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327267#issuecomment-2314596589
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e2372a2ec51ef1cb62d873831de8d67207660ea.
+Thanks!

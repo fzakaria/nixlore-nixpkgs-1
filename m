@@ -1,76 +1,49 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gnulibBootstrapHook: init
-Date: Wed, 28 Aug 2024 15:44:44 +0000
-Message-ID: <337961.patch.83d9424cd459@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gnulib: 20231109 -> 1.0
+Date: Wed, 28 Aug 2024 15:44:45 +0000
+Message-ID: <337961.patch.fdfca6bd6cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <337961@nixpkgs.nixlore.dev>
 References: <337961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337961/commits/83d9424cd459270b64cda89991c6203de804ffc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337961/commits/fdfca6bd6cd8988274217305ab62b45f2a19ce6e
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/gnulib-bootstrap.sh           | 20 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 19 ++++++++++++++++++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/build-support/setup-hooks/gnulib-bootstrap.sh
+ pkgs/development/tools/gnulib/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/gnulib-bootstrap.sh b/pkgs/build-support/setup-hooks/gnulib-bootstrap.sh
-new file mode 100644
-index 000000000000..92a6a6a74b79
---- /dev/null
-+++ b/pkgs/build-support/setup-hooks/gnulib-bootstrap.sh
-@@ -0,0 +1,20 @@
-+preConfigurePhases+=(gnulibBootstrapPhase)
-+
-+gnulibBootstrapPhase() {
-+    runHook preGnulibBootstrap
-+
-+    local -a flagsArray=()
-+    concatTo flagsArray gnulibBootstrapFlags
-+
-+    # For Gnulib’s build-aux/git-version-gen.
-+    if [[ -z ${gnulibBootstrapDontWriteTarballVersion-} && -n ${version-} ]]; then
-+        printf %s "$version" >.tarball-version
-+    fi
-+
-+    cp @gnulib@/build-aux/bootstrap .
-+    GNULIB_SRCDIR=@gnulib@ sh bootstrap \
-+        --bootstrap-sync --no-git --gen \
-+        "${flagsArray[@]}"
-+
-+    runHook postGnulibBootstrap
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42fdf5062dfe..4bd4f1ba908f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -184,6 +184,25 @@ with pkgs;
-     autoconf = autoconf271;
+diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
+index 1a5f173317d1..ed5866f5b2b6 100644
+--- a/pkgs/development/tools/gnulib/default.nix
++++ b/pkgs/development/tools/gnulib/default.nix
+@@ -1,13 +1,13 @@
+-{ lib, stdenv, fetchFromSavannah, python3, perl }:
++{ lib, stdenv, fetchFromSavannah, python3Minimal, perl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnulib";
+-  version = "20231109";
++  version = "1.0";
+ 
+   src = fetchFromSavannah {
+     repo = "gnulib";
+-    rev = "2dd1a7984c6b3e6056cef7e3f9933e0039c21634";
+-    hash = "sha256-QtWf3mljEnr0TTogkoKN63Y5HTm14A2e/sIXX3xe2SE=";
++    rev = "v${version}";
++    hash = "sha256-8c/qz58w93PU4EiEKRLeSBLQ6eA6o1BdIOtiM9fs5g4=";
    };
  
-+  gnulibBootstrapHook = callPackage (
-+    {
-+      makeSetupHook,
-+      gnulib,
-+      autoconf,
-+      automake,
-+    }:
-+    makeSetupHook {
-+      name = "gnulib-bootstrap-hook";
-+      propagatedBuildInputs = [
-+        autoconf
-+        automake
-+      ];
-+      substitutions = {
-+        inherit gnulib;
-+      };
-+    } ../build-support/setup-hooks/gnulib-bootstrap.sh
-+  ) { };
-+
-   autorestic = callPackage ../tools/backup/autorestic { };
+   postPatch = ''
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     --replace-fail 'exec perl' 'exec ${lib.getExe perl}'
+   '';
  
-   autoPatchelfHook = makeSetupHook {
+-  buildInputs = [ python3 ];
++  buildInputs = [ python3Minimal ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin

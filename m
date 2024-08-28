@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfhummus: 4.6.6 -> 4.6.7
-Date: Wed, 28 Aug 2024 16:29:53 +0000
-Message-ID: <337944.merged.1724862593@nixpkgs.nixlore.dev>
-In-Reply-To: <337944@nixpkgs.nixlore.dev>
-References: <337944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add mattpolzin for idris2Packages
+Date: Wed, 28 Aug 2024 16:30:34 +0000
+Message-ID: <337967.c2315799303@nixpkgs.nixlore.dev>
+In-Reply-To: <337967@nixpkgs.nixlore.dev>
+References: <337967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337944
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337967#issuecomment-2315799303
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a93ca371e8cb0e7cffb8311208ca10b98bb2953.
+I'm not sure what the consequences of CODEOWNERS are vs package maintainers, but I'm happy to have you take more ownership over the idris2 packages.

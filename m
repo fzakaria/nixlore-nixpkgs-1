@@ -1,17 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.mqtt2influxdb: remove `with lib;`
-Date: Wed, 28 Aug 2024 21:04:52 +0000
-Message-ID: <338026.r2267267090@nixpkgs.nixlore.dev>
-In-Reply-To: <338026@nixpkgs.nixlore.dev>
-References: <338026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bucketstore: fix build, 0.2.2 -> 0.3.0
+Date: Wed, 28 Aug 2024 21:05:04 +0000
+Message-ID: <337779.c2316250584@nixpkgs.nixlore.dev>
+In-Reply-To: <337779@nixpkgs.nixlore.dev>
+References: <337779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338026#pullrequestreview-2267267090
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337779#issuecomment-2316250584
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 337779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.bucketstore
+- python311Packages.bucketstore.dist
+- python312Packages.bucketstore
+- python312Packages.bucketstore.dist

@@ -1,27 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] firefly-iii-data-importer: init at 1.5.4
-Date: Tue, 27 Aug 2024 20:41:51 +0000
-Message-ID: <331823.rc1733490944@nixpkgs.nixlore.dev>
-In-Reply-To: <331823.rc1704389569@nixpkgs.nixlore.dev>
-References: <331823@nixpkgs.nixlore.dev> <331823.rc1704389569@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 06:29:32 +0000
+Message-ID: <331823.merged.1724826572@nixpkgs.nixlore.dev>
+In-Reply-To: <331823@nixpkgs.nixlore.dev>
+References: <331823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823#discussion_r1733490944
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    inherit phpPackage;
-> +    tests = nixosTests.firefly-iii-data-importer;
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  postInstall = ''
-> +    mv $out/share/php/${pname}/* $out/
-> +    rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
-
-@bachp Made the changes
+Merged into master as 781791a2da7f49b9362bc652e99db484d87f1c4a.

@@ -1,28 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.37.0 -> 1.38.0
-Date: Wed, 28 Aug 2024 15:06:46 +0000
-Message-ID: <337443.c2315626602@nixpkgs.nixlore.dev>
-In-Reply-To: <337443@nixpkgs.nixlore.dev>
-References: <337443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
+Date: Wed, 28 Aug 2024 15:42:48 +0000
+Message-ID: <337109.rc1734919165@nixpkgs.nixlore.dev>
+In-Reply-To: <337109.patch.57805cab6449@nixpkgs.nixlore.dev>
+References: <337109@nixpkgs.nixlore.dev> <337109.patch.57805cab6449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337443#issuecomment-2315626602
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1734919165
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337443` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/torrent/qbittorrent-nox.md b/nixos/modules/services/torrent/qbittorrent-nox.md
+> @@ -0,0 +1,20 @@
+> +# qBittorrent-nox {#module-services-torrent-qbittorrent-nox}
+> +
+> +qBittorrent-nox is available as a standalone package as `qbittorrent-nox`, it can be installed to test the program before setting up the service.
+> +
+> +## Configuration {#module-services-torrent-qbittorrent-nox-configuration}
+> +
+> +Options can be decleared like the following. Check the documentation for more options.
 
-  10 packages built:
+> Check the documentation for more options.
 
-- buf
-- dart-sass
-- dart-sass.pubcache
-- ignite-cli
-- jekyll
-- jsonnet
-- jsonnet.doc
-- quarto
-- quartoMinimal
-- shopware-cli
+Which documentation? This text will be on the NixOS manual and it is the documentation.

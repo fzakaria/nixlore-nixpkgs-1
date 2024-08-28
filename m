@@ -1,46 +1,19 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsoap: fix cross compilation
-Date: Wed, 28 Aug 2024 17:54:01 +0000
-Message-ID: <337986.patch.4d3347c4ced1@nixpkgs.nixlore.dev>
-In-Reply-To: <337986@nixpkgs.nixlore.dev>
-References: <337986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: srgom from meta.maintainers
+Date: Wed, 28 Aug 2024 17:58:22 +0000
+Message-ID: <337930.c2315953216@nixpkgs.nixlore.dev>
+In-Reply-To: <337930@nixpkgs.nixlore.dev>
+References: <337930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337986/commits/4d3347c4ced1de907648bc7edac2b3a9e06b4e81
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337930#issuecomment-2315953216
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gsoap requires a soapcpp2 for the build platform when cross compiling.
+@bendlas I understand you want to control the format of writing the request for removal of maintainers for reasons of how you think it would make the inactive maintainer feel better. IMO, the way you are approaching this is bad. Like you have [pinged me 10 times](https://github.com/NixOS/nixpkgs/pull/337478) for a past that is gone, instead of tackling the future. Here you have the present. But so far, your `ideal template of notification` is not yet settled. Go pursue that, open your RFC for this and debate to exhaustion there.
 
-(cherry picked from commit c8acbfccd9cb3fe0247e3fd612ff84e785ba9e68)
----
- pkgs/development/libraries/gsoap/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+The upkeep action being taken here is because these INACTIVE maintainers [create issues](https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2310872210) like delayed reviews/merges, unknown status of upkeep of packages, packages not getting removed when broken because the inactive maintainer is still there.
 
-diff --git a/pkgs/development/libraries/gsoap/default.nix b/pkgs/development/libraries/gsoap/default.nix
-index 08b8146ac0a8..1a40b87c01aa 100644
---- a/pkgs/development/libraries/gsoap/default.nix
-+++ b/pkgs/development/libraries/gsoap/default.nix
-@@ -1,7 +1,8 @@
--{ lib, stdenv, fetchurl, autoreconfHook, unzip, m4, bison, flex, openssl, zlib }:
-+{ lib, stdenv, fetchurl, autoreconfHook, unzip, m4, bison, flex, openssl, zlib, buildPackages }:
- 
- let
-   majorVersion = "2.8";
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
- 
- in stdenv.mkDerivation rec {
-   pname = "gsoap";
-@@ -22,6 +23,10 @@ in stdenv.mkDerivation rec {
-   prePatch = ''
-     substituteInPlace configure.ac \
-       --replace 'AM_INIT_AUTOMAKE([foreign])' 'AM_INIT_AUTOMAKE([foreign subdir-objects])'
-+    ${lib.optionalString isCross ''
-+      substituteInPlace gsoap/wsdl/Makefile.am \
-+        --replace-fail 'SOAP=$(top_builddir)/gsoap/src/soapcpp2$(EXEEXT)' 'SOAP=${lib.getExe' buildPackages.gsoap "soapcpp2"}'
-+    ''}
-   '';
- 
-   meta = with lib; {
+If you [don't have the experience](https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311310187) to understand this, stop bothering the people that can understand this. You are not helping in doing that (closing multiple valid PRs, resurrecting merged PRs, etc). And the people that do work (of reviews/merging/assuming responsibility) are already [spread too thin](https://github.com/NixOS/nixpkgs/pull/337552) if you don't realize it.

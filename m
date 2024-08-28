@@ -1,30 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lz-n: 2.2.0 -> 2.5.2
-Date: Wed, 28 Aug 2024 13:42:58 +0000
-Message-ID: <337934.c2315357903@nixpkgs.nixlore.dev>
-In-Reply-To: <337934@nixpkgs.nixlore.dev>
-References: <337934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: srgom from meta.maintainers
+Date: Wed, 28 Aug 2024 13:46:24 +0000
+Message-ID: <337930.c2315366798@nixpkgs.nixlore.dev>
+In-Reply-To: <337930@nixpkgs.nixlore.dev>
+References: <337930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337934#issuecomment-2315357903
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337930#issuecomment-2315366798
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I also don't agree with the closing of #337369.
 
-  12 packages built:
+Figures. This PR has almost all of the same problems as that one:
+- no link to any kind of overarching consensus or at least discussion of how maintainer inactivity is to be handled and how that would justify this removal
+- no thank you or other personal note to the maintainer being removed (even as a standardized text block)
+- no advice on how to pick maintainership back up
+- just an off the cuff remark from supersandro2000, and one that could be read as disparaging at that
+- otherwise just the standard PR template, geared towards package builds
 
-- lua51Packages.lz-n
-- lua51Packages.lzn-auto-require
-- lua52Packages.lz-n
-- lua52Packages.lzn-auto-require
-- lua53Packages.lz-n
-- lua53Packages.lzn-auto-require
-- lua54Packages.lz-n
-- lua54Packages.lzn-auto-require
-- luajitPackages.lz-n
-- luajitPackages.lzn-auto-require
-- vimPlugins.lz-n
-- vimPlugins.lzn-auto-require
+I don't want this to be the way we treat our maintainers. Even long-time inactive ones. Even if they might never read it.

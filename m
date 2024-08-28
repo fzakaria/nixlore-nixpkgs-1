@@ -1,15 +1,15 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11
-Date: Wed, 28 Aug 2024 13:10:46 +0000
-Message-ID: <332350.c2315279732@nixpkgs.nixlore.dev>
-In-Reply-To: <332350@nixpkgs.nixlore.dev>
-References: <332350@nixpkgs.nixlore.dev>
+Subject: Re: Request for name change from: gnome.gnome-backgrounds to: gnome-backgrounds
+Date: Wed, 28 Aug 2024 13:41:55 +0000
+Message-ID: <332210.c2315355288@nixpkgs.nixlore.dev>
+In-Reply-To: <332210@nixpkgs.nixlore.dev>
+References: <332210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332350#issuecomment-2315279732
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332210#issuecomment-2315355288
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to nvidia forum, this [patch](https://forums.developer.nvidia.com/t/gpl-only-symbols-follow-pte-and-rcu-read-unlock-prevent-470-256-02-to-build-with-kernel-6-10/300052/6) can help to fix build failure on 6.10 kernels with 470 driver.
+This should have been closed by https://github.com/NixOS/nixpkgs/pull/333917 if the [correct syntax](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) is used. :)

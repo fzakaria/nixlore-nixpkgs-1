@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.rewriter: init at 0.0.11
-Date: Wed, 28 Aug 2024 12:36:18 +0000
-Message-ID: <337925.c2315204449@nixpkgs.nixlore.dev>
-In-Reply-To: <337925@nixpkgs.nixlore.dev>
-References: <337925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2411: Don't mention nemo layer-shell change
+Date: Wed, 28 Aug 2024 12:39:39 +0000
+Message-ID: <337854.merged.1724848779@nixpkgs.nixlore.dev>
+In-Reply-To: <337854@nixpkgs.nixlore.dev>
+References: <337854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337925#issuecomment-2315204449
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337854
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl successfully tested on https://github.com/coq-community/coq-nix-toolbox/pull/254
+Merged into master as ce95ecae1a32750cb8c871eeaa3e2a0491f159ab.

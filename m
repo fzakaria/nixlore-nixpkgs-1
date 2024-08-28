@@ -1,60 +1,40 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nitrokey-start-firmware: init at 13
-Date: Wed, 28 Aug 2024 15:31:28 +0000
-Message-ID: <337956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.renault-api: 0.2.5 -> 0.2.6
+Date: Wed, 28 Aug 2024 15:31:29 +0000
+Message-ID: <337955.patch.72f2aca7736a@nixpkgs.nixlore.dev>
+In-Reply-To: <337955@nixpkgs.nixlore.dev>
+References: <337955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337956
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337955/commits/72f2aca7736a3822efdfce15fa263a787fd2fba0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is the firmware for the Nitrokey Start key, the packaging of which was continued during the Summer of Nix 2024 with sponsorship by NLNET.
-
-This is not an executable, but a binary firmware that can be flashed onto such keys. According to a discourse thread, inclusion of such artifacts in nixpkgs shouldn't be an issue.
-
-cc @amerinor01 @jleightcap @imadnyc @RCoeurjoly @fricklerhandwerk
-
-Related PRs:
-
-- #337966
-- #337959
-- #337956
-- #337954
-- #337951
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/renault-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337956
-base-commit: 842d84cdcc779f2e3ad1950f19cab533833ba0ea
+diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
+index 2613136ddde5..ec46ea720f4d 100644
+--- a/pkgs/development/python-modules/renault-api/default.nix
++++ b/pkgs/development/python-modules/renault-api/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "renault-api";
+-  version = "0.2.5";
++  version = "0.2.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "hacf-fr";
+     repo = "renault-api";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-PBNiYfWcPx3AorpYmNiPGC8MAE8efQOwdtaY8dH1wTs=";
++    hash = "sha256-opxEQIpZkaSWglPh4gwLJIi89B/ooHlwc9nKZRIS/j8=";
+   };
+ 
+   build-system = [ poetry-core ];

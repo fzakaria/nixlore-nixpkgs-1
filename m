@@ -1,35 +1,17 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharpier: 0.28.2 -> 0.29.1
-Date: Wed, 28 Aug 2024 20:36:03 +0000
-Message-ID: <338016.patch.787e0e1bf69c@nixpkgs.nixlore.dev>
-In-Reply-To: <338016@nixpkgs.nixlore.dev>
-References: <338016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.8.0 -> 1.8.1
+Date: Wed, 28 Aug 2024 20:38:15 +0000
+Message-ID: <337619.c2316209938@nixpkgs.nixlore.dev>
+In-Reply-To: <337619@nixpkgs.nixlore.dev>
+References: <337619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338016/commits/787e0e1bf69c37d37f11ade5f1f1b640db958ef2
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337619#issuecomment-2316209938
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csharpier/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @NickCao Is there usually a large delay between PRs getting merged here and the corresponding update showing up in NixOS Pkg Search portal? https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=clusterctl still shows the latest version being 1.8.0
 
-diff --git a/pkgs/by-name/cs/csharpier/package.nix b/pkgs/by-name/cs/csharpier/package.nix
-index 69ac2ade35b1..ab9c003e2765 100644
---- a/pkgs/by-name/cs/csharpier/package.nix
-+++ b/pkgs/by-name/cs/csharpier/package.nix
-@@ -2,10 +2,10 @@
- 
- buildDotnetGlobalTool {
-   pname = "csharpier";
--  version = "0.28.2";
-+  version = "0.29.1";
-   executables = "dotnet-csharpier";
- 
--  nugetHash = "sha256-fXyE25niM80pPXCLC80Hm9XEHGUMx0XZOMxdVoA0h18=";
-+  nugetHash = "sha256-VW9QzbQfbY3Tz+Gz3hQ7VC4wOtwfIYV1Yq2WJz6bL04=";
- 
-   meta = with lib; {
-     description = "Opinionated code formatter for C#";
+It depends, I don't know how often does the search page update, but the PR has to make its way into the nixos-unstable channel first, and the progress can be checked at https://nixpk.gs/pr-tracker.html?pr=337619

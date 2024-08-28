@@ -1,15 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xca: 2.6.0 -> 2.7.0
-Date: Wed, 28 Aug 2024 12:06:48 +0000
-Message-ID: <337850.merged.1724846808@nixpkgs.nixlore.dev>
-In-Reply-To: <337850@nixpkgs.nixlore.dev>
-References: <337850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch: add README.md
+Date: Wed, 28 Aug 2024 12:07:01 +0000
+Message-ID: <337917.rc1734558284@nixpkgs.nixlore.dev>
+In-Reply-To: <337917.patch.5ce85be993e3@nixpkgs.nixlore.dev>
+References: <337917@nixpkgs.nixlore.dev> <337917.patch.5ce85be993e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337850
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337917#discussion_r1734558284
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2568a1f9bcccda7f2a6e904f28c65cd8466d2eed.
+> diff --git a/pkgs/applications/emulators/retroarch/README.md b/pkgs/applications/emulators/retroarch/README.md
+> @@ -0,0 +1,68 @@
+> [...]
+> +Just run:
+> +
+> +```console
+> +# From the root of your nixpkgs directory
+> +./pkgs/applications/emulators/retroarch/update_cores.nix
+> +```
+> +
+> +Keep in mind that thanks to the huge amount of cores that we have, it is
+
+```suggestion
+Keep in mind that because of the huge amount of cores that we package here, it is
+```
+
+Same here (yes I am reviewing from the EOF).

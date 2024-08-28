@@ -1,15 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling Steam with `programs.steam.enable` now fails due to path collision in `environment.systemPackages`
-Date: Wed, 28 Aug 2024 05:25:11 +0000
-Message-ID: <337768.closed.1724822711@nixpkgs.nixlore.dev>
-In-Reply-To: <337768@nixpkgs.nixlore.dev>
-References: <337768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spoofdpi: init at 0.10.12
+Date: Wed, 28 Aug 2024 05:28:53 +0000
+Message-ID: <337795.rc1734012926@nixpkgs.nixlore.dev>
+In-Reply-To: <337795.patch.39190e44d41b@nixpkgs.nixlore.dev>
+References: <337795@nixpkgs.nixlore.dev> <337795.patch.39190e44d41b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337768
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337795#discussion_r1734012926
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/sp/spoofdpi/package.nix b/pkgs/by-name/sp/spoofdpi/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "SpoofDPI";
+> +  version = "0.10.12";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xvzc";
+> +    repo = "${pname}";
+
+```suggestion
+    repo = "SpoofDPI";
+```

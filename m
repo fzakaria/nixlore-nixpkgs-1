@@ -1,73 +1,63 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ffmpeg: ffmpeg_6 -> ffmpeg_7
-Date: Wed, 28 Aug 2024 03:40:07 +0000
-Message-ID: <337855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ffmpeg: ffmpeg_6 -> ffmpeg_7
+Date: Wed, 28 Aug 2024 03:40:08 +0000
+Message-ID: <337855.patch.92b0f7cb13eb@nixpkgs.nixlore.dev>
+In-Reply-To: <337855@nixpkgs.nixlore.dev>
+References: <337855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337855/commits/92b0f7cb13eb6d28cc5f929a32d7a294da2896c4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It’s finally time! 🎉
-
-This PR is pretty mundane; the main points for review are the changes to the release notes and the comments about updating and pinning FFmpeg, which are based on my experiences getting rid of old FFmpeg dependencies over the past however long it’s been. The real fun will come during the staging cycle. I’ve documented my procedure for handling FFmpeg version problems below for the benefit of people working on the cycle.
-
-I have successfully built `ffmpeg{,4,6}{,-headless,-full}` and `python{311,312}Packages.{av,ffmpeg-python}` on `aarch64-linux`, and am in the process of building them on the other major platforms.
-
-I hope that FFmpeg 6 won’t stick around as long as previous versions have. Major distros like Arch have already moved over to FFmpeg 7 and removed FFmpeg 6, so I anticipate that the vast majority of packages won’t be stuck on 6 for long. I intend to do my bit to ensure we can remove it as soon as possible, although I suspect there’ll be enough stragglers that the 24.11 release will still include it.
-
-### How to fix things this change breaks
-
-First off, everything this breaks should be able to be fixed by pinning FFmpeg 6. If you don’t have the time, just change the dependency to one of the `ffmpeg_6` packages and be done with it. **Please ping me, on Matrix or GitHub, if you notice any suspiciously FFmpeg‐looking failures, or if you open a PR to fix one,** so that I can review and keep track of what packages need looking into.
-
-If you want to do your part to get the package working on FFmpeg 7, though, here’s my procedure:
-
-1. Check if there’s a new upstream stable release that builds with the newer FFmpeg.
-
-2. Check if there’s unreleased upstream commits that fix the build with the newer FFmpeg that we can either patch in or bump to.
-
-3. Check if any other distributions have made downstream patches for FFmpeg support. [Repology](https://repology.org) is good for finding packages here. Arch, Debian, and even Cygwin have helped me here in the past.
-
-4. Check if there are any open pull requests upstream to add support that look high‐quality enough for us to vendor.
-
-5. Consider patching in support yourself, sending it upstream, and vendoring the changes in Nixpkgs for now. FFmpeg breaking changes are rarely very involved to fix, just tedious. (There’s some sharp edges for this bump, though; the channel layout stuff touches on their options API, which is not statically checked, so it’s easy to miss things.)
-
-6. Give up and pin the older version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 11 ++++++++---
+ pkgs/development/libraries/ffmpeg/default.nix     |  6 +++---
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337855
-base-commit: 5310eaa51e7a55d18743205483bd3e9b47301f60
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 92f690772ea6..ee749a2185d7 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -391,9 +391,6 @@
+ - The `services.mxisd` module has been removed as both [mxisd](https://github.com/kamax-matrix/mxisd) and [ma1sd](https://github.com/ma1uta/ma1sd) are not maintained any longer.
+   Consequently the package `pkgs.ma1sd` has also been removed.
+ 
+-- `ffmpeg_5` has been removed. Please use the unversioned `ffmpeg`,
+-  pin a newer version, or if necessary pin `ffmpeg_4` for compatibility.
+-
+ - The `xdg.portal.gtkUsePortal` option has been removed, as it had been deprecated for over 2 years. Using the `GTK_USE_PORTAL` environment variable in this manner is not intended nor encouraged by the GTK developers, but can still be done manually via `environment.sessionVariables`.
+ 
+ - The `services.trust-dns` module has been renamed to `services.hickory-dns`.
+@@ -425,6 +422,14 @@
+ - Minimal installer ISOs are no longer built on the small channel.
+   Please obtain installer images from the full release channels.
+ 
++- The default FFmpeg version is now 7, and FFmpeg 5 has been removed.
++  Please prefer using the package variants without a version suffix,
++  or pin FFmpeg 6 or 4 if necessary for compatibility.
++  Note that we keep old versions around only as required
++  to support packages in the tree,
++  and FFmpeg 4 especially should be avoided in favour of newer versions
++  as it may be removed soon.
++
+ ## Other Notable Changes {#sec-release-24.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index f6a6403435e8..35964e0b202b 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -54,7 +54,7 @@ rec {
+   # update to ffmpeg
+   # Packages which use ffmpeg as a library, should pin to the relevant major
+   # version number which the upstream support.
+-  ffmpeg = ffmpeg_6;
+-  ffmpeg-headless = ffmpeg_6-headless;
+-  ffmpeg-full = ffmpeg_6-full;
++  ffmpeg = ffmpeg_7;
++  ffmpeg-headless = ffmpeg_7-headless;
++  ffmpeg-full = ffmpeg_7-full;
+ }

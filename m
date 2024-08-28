@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rclone:_stop_using_LD=5FLIBRARY=5FPATH_for_fuse?= =?utf-8?q?_library_and_match_version=E2=80=A6?=
-Date: Wed, 28 Aug 2024 16:07:59 +0000
-Message-ID: <337474.merged.1724861279@nixpkgs.nixlore.dev>
-In-Reply-To: <337474@nixpkgs.nixlore.dev>
-References: <337474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-signal: 0.6.3 -> 0.7.0
+Date: Wed, 28 Aug 2024 16:17:01 +0000
+Message-ID: <337534.c2315775015@nixpkgs.nixlore.dev>
+In-Reply-To: <337534@nixpkgs.nixlore.dev>
+References: <337534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337534#issuecomment-2315775015
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aa37d999899c5c499564b39047664ba38b83710.
+Please also add an info about the breaking config changes to https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md#backward-incompatibilities-sec-release-2411-incompatibilities
+
+Edit: you were faster than me, thanks! :)

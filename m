@@ -1,104 +1,104 @@
 From: "Coosis" <1159727122@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] codelldb: init at 1.10.0
-Date: Wed, 28 Aug 2024 03:13:49 +0000
-Message-ID: <337849.patch.1442d1abf827@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] codelldb: init at 1.10.0
+Date: Wed, 28 Aug 2024 03:13:50 +0000
+Message-ID: <337849.patch.3a9c7f56fcb0@nixpkgs.nixlore.dev>
 In-Reply-To: <337849@nixpkgs.nixlore.dev>
 References: <337849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337849/commits/1442d1abf827541da0bedabab94aee52ff314b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337849/commits/3a9c7f56fcb02cdfe8fc39d7a7f272e776a9c7eb
 X-GitHub-Login: Coosis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codelldb/package.nix | 79 ++++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/co/codelldb/package.nix
+ pkgs/by-name/co/codelldb/default.nix | 66 ----------------------------
+ pkgs/by-name/co/codelldb/package.nix |  4 +-
+ 2 files changed, 3 insertions(+), 67 deletions(-)
+ delete mode 100644 pkgs/by-name/co/codelldb/default.nix
 
+diff --git a/pkgs/by-name/co/codelldb/default.nix b/pkgs/by-name/co/codelldb/default.nix
+deleted file mode 100644
+index aa51479dbd56..000000000000
+--- a/pkgs/by-name/co/codelldb/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{}:
+-
+-let
+-  pkgs = import <nixpkgs> {};
+-  stdenv = pkgs.stdenv;
+-  lib = pkgs.lib;
+-  binary = with stdenv; if stdenv.isLinux then
+-    if stdenv.system == "x86_64-linux" then {
+-      url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-x86_64-linux.vsix";
+-      sha256 = "1jhjs2na8cjhd4yqib1vij33094sgf6lsxg9i13f2x0rh4czyayi";
+-    } else if stdenv.system == "aarch64-linux" then {
+-      url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-aarch64-linux.vsix";
+-      sha256 = "01kxnbj9kq6sczcqp31g6xmx4l5dm4pawyqba8vlax9lg1hzd08a";
+-    } else if stdenv.system == "arm-linux" then {
+-      url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-arm-linux.vsix";
+-      sha256 = "1jb8mx5l06zg418qnw9v53yn4ni4yhkcg3yglfdrqdflagkmxz2b";
+-    } else {
+-      url = "";
+-      sha256 = "";
+-    }
+-  else if stdenv.isDarwin then
+-    if stdenv.system == "x86_64-darwin" then {
+-      url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-x86_64-darwin.vsix";
+-      sha256 = "1kzm0hrg6ji2wjxhnsj45g49dq5kll8vb760131k8154f1b0vcci";
+-    } else if stdenv.system == "aarch64-darwin" then {
+-      url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-aarch64-darwin.vsix";
+-      sha256 = "0hbs2rr4r8zlii3srbc9xbmn5wm3p88cdsx85xp2vibbf9d7kc2a";
+-    } else {
+-      url = "";
+-      sha256 = "";
+-    }
+-  else {
+-    url = "";
+-    sha256 = "";
+-  };
+-in
+-pkgs.stdenv.mkDerivation {
+-  pname = "codelldb";
+-  version = "1.10.0";
+-
+-  nativeBuildInputs = [ pkgs.unzip ];
+-
+-  src = pkgs.fetchurl {
+-    url = binary.url;
+-    sha256 = binary.sha256;
+-  };
+-
+-  unpackPhase = ''
+-    mkdir -p $out/bin
+-    unzip $src -d $out/bin
+-  '';
+-
+-  installPhase = ''
+-    ln -s $out/bin/extension/adapter/codelldb $out/bin/codelldb
+-    chmod +x $out/bin/extension/adapter/codelldb
+-    chmod +x $out/bin/codelldb
+-  '';
+-
+-  meta = {
+-    description = "CodeLLDB executable, solely for use with nvim-dap plugin of neovim";
+-    homepage = "https://github.com/vadimcn/vscode-lldb";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-  };
+-}
+-
 diff --git a/pkgs/by-name/co/codelldb/package.nix b/pkgs/by-name/co/codelldb/package.nix
-new file mode 100644
-index 000000000000..93d42cb9d5bd
---- /dev/null
+index 93d42cb9d5bd..947765b701e1 100644
+--- a/pkgs/by-name/co/codelldb/package.nix
 +++ b/pkgs/by-name/co/codelldb/package.nix
-@@ -0,0 +1,79 @@
-+{ pkgs ? import <nixpkgs> {} }:
-+
-+let
-+  stdenv = pkgs.stdenv;
-+  lib = pkgs.lib;
-+  binary =
-+    with stdenv;
-+    if stdenv.isLinux then
-+      if stdenv.system == "x86_64-linux" then
-+        {
-+          url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-x86_64-linux.vsix";
-+          sha256 = "1jhjs2na8cjhd4yqib1vij33094sgf6lsxg9i13f2x0rh4czyayi";
-+        }
-+      else if stdenv.system == "aarch64-linux" then
-+        {
-+          url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-aarch64-linux.vsix";
-+          sha256 = "01kxnbj9kq6sczcqp31g6xmx4l5dm4pawyqba8vlax9lg1hzd08a";
-+        }
-+      else if stdenv.system == "arm-linux" then
-+        {
-+          url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-arm-linux.vsix";
-+          sha256 = "1jb8mx5l06zg418qnw9v53yn4ni4yhkcg3yglfdrqdflagkmxz2b";
-+        }
-+      else
-+        {
-+          url = "";
-+          sha256 = "";
-+        }
-+    else if stdenv.isDarwin then
-+      if stdenv.system == "x86_64-darwin" then
-+        {
-+          url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-x86_64-darwin.vsix";
-+          sha256 = "1kzm0hrg6ji2wjxhnsj45g49dq5kll8vb760131k8154f1b0vcci";
-+        }
-+      else if stdenv.system == "aarch64-darwin" then
-+        {
-+          url = "https://github.com/vadimcn/codelldb/releases/download/v1.10.0/codelldb-aarch64-darwin.vsix";
-+          sha256 = "0hbs2rr4r8zlii3srbc9xbmn5wm3p88cdsx85xp2vibbf9d7kc2a";
-+        }
-+      else
-+        {
-+          url = "";
-+          sha256 = "";
-+        }
-+    else
-+      {
-+        url = "";
-+        sha256 = "";
-+      };
-+in
-+pkgs.stdenv.mkDerivation {
-+  pname = "codelldb";
-+  version = "1.10.0";
-+
-+  nativeBuildInputs = [ pkgs.unzip ];
-+
-+  src = pkgs.fetchurl {
-+    url = binary.url;
-+    sha256 = binary.sha256;
-+  };
-+
-+  unpackPhase = ''
-+    mkdir -p $out/bin
-+    unzip $src -d $out/bin
-+  '';
-+
-+  installPhase = ''
-+    ln -s $out/bin/extension/adapter/codelldb $out/bin/codelldb
-+    chmod +x $out/bin/extension/adapter/codelldb
-+    chmod +x $out/bin/codelldb
-+  '';
-+
-+  meta = {
-+    description = "CodeLLDB executable, solely for use with nvim-dap plugin of neovim";
-+    homepage = "https://github.com/vadimcn/vscode-lldb";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+}
+@@ -1,4 +1,6 @@
+-{ pkgs ? import <nixpkgs> {} }:
++{
++  pkgs ? import <nixpkgs> { },
++}:
+ 
+ let
+   stdenv = pkgs.stdenv;

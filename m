@@ -1,35 +1,49 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm: require big-parallel for building
-Date: Wed, 28 Aug 2024 22:28:07 +0000
-Message-ID: <338041.patch.9d0e41430ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <338041@nixpkgs.nixlore.dev>
-References: <338041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fonts.fontconfig: remove `with lib;`
+Date: Wed, 28 Aug 2024 22:28:10 +0000
+Message-ID: <338042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338041/commits/9d0e41430ac6daa89cf07d4cc4cf0763c29d8b5d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338042
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build has timed out and been killed multiple times on hydra builds. This forces users to attempt to build it themselves, which they cannot due without sufficient resources.
+## Description of changes
 
-(cherry picked from commit b95b048fbe2c365a13b90ad4a567a49c88cb04f7)
+part of #208242
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ka/kanidm/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ka/kanidm/package.nix b/pkgs/by-name/ka/kanidm/package.nix
-index 405fbfffd781..13a20f05e70b 100644
---- a/pkgs/by-name/ka/kanidm/package.nix
-+++ b/pkgs/by-name/ka/kanidm/package.nix
-@@ -100,6 +100,9 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
- 
-+  # can take over 4 hours on 2 cores and needs 16GB+ RAM
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-   meta = with lib; {
-     changelog = "https://github.com/kanidm/kanidm/releases/tag/v${version}";
-     description = "A simple, secure and fast identity management platform";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338042
+base-commit: c819a6d5bb2e53fe2e0256f5fa8fa13ed204c612

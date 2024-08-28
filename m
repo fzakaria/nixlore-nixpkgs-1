@@ -1,44 +1,24 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland-autoname-workspaces: 1.1.14 -> 1.1.15
-Date: Wed, 28 Aug 2024 21:16:08 +0000
-Message-ID: <338031.patch.9facf7de8d00@nixpkgs.nixlore.dev>
-In-Reply-To: <338031@nixpkgs.nixlore.dev>
-References: <338031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: require big-parallel for building
+Date: Wed, 28 Aug 2024 21:16:12 +0000
+Message-ID: <338001.rc1735299918@nixpkgs.nixlore.dev>
+In-Reply-To: <338001.patch.b95b048fbe2c@nixpkgs.nixlore.dev>
+References: <338001@nixpkgs.nixlore.dev> <338001.patch.b95b048fbe2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338031/commits/9facf7de8d00b40d2cb87ad33d5f8fbc66137323
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338001#discussion_r1735299918
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/hyprland-autoname-workspaces/default.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ka/kanidm/package.nix b/pkgs/by-name/ka/kanidm/package.nix
+> @@ -78,6 +78,9 @@ rustPlatform.buildRustPackage rec {
+>      rust-jemalloc-sys
+>    ];
+>  
+> +  # can take over 4 hours on 2 cores and needs 16GB+ RAM
+> +  requiredSystemFeatures = [ "big-parallel" ];
+> +
 
-diff --git a/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix b/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix
-index 1bec06a38c99..9655ad5c2308 100644
---- a/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix
-+++ b/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix
-@@ -5,16 +5,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyprland-autoname-workspaces";
--  version = "1.1.14";
-+  version = "1.1.15";
- 
-   src = fetchFromGitHub {
-     owner = "hyprland-community";
-     repo = "hyprland-autoname-workspaces";
-     rev = version;
--    hash = "sha256-RTx4fmamjydrQzC1CpgbuvV6kg0S6Jyj/0Q9FrfrMlU=";
-+    hash = "sha256-oXVKee3YAMXtVJBqJGt1SpH0KFzvIB278EN69A2OeXY=";
-   };
- 
--  cargoHash = "sha256-Te3nBgr3uq8km8lX3AkCAS28leolZLXEF68phIEpg5k=";
-+  cargoHash = "sha256-Ub7jU9c0I/w4h1DBFvimP7SjkabkP9EF+qtHAPtdPFI=";
-+
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "Automatically rename workspaces with icons of started applications";
+nitpick: In most packages, this is placed before `passthru` or `meta`, currently it’s a bit in the middle between build-recipe related things.

@@ -1,15 +1,30 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] `adwaita-icon-theme-legacy` should be used instead of `adwaita-icon-theme`
-Date: Wed, 28 Aug 2024 19:45:50 +0000
-Message-ID: <338008.c2316125552@nixpkgs.nixlore.dev>
-In-Reply-To: <338008@nixpkgs.nixlore.dev>
-References: <338008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lz-n: 2.2.0 -> 2.5.2
+Date: Wed, 28 Aug 2024 19:48:57 +0000
+Message-ID: <337934.c2316130259@nixpkgs.nixlore.dev>
+In-Reply-To: <337934@nixpkgs.nixlore.dev>
+References: <337934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338008#issuecomment-2316125552
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337934#issuecomment-2316130259
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @NixOS/gnome @jtojnar @bobby285271 #316416
+Result of `nixpkgs-review pr 337934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua52Packages.lz-n
+- lua52Packages.lzn-auto-require
+- lua53Packages.lz-n
+- lua53Packages.lzn-auto-require
+- lua54Packages.lz-n
+- lua54Packages.lzn-auto-require
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require

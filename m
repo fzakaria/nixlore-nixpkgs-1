@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Limited number of Nextcloud apps available
-Date: Wed, 28 Aug 2024 08:00:47 +0000
-Message-ID: <332780.closed.1724832047@nixpkgs.nixlore.dev>
-In-Reply-To: <332780@nixpkgs.nixlore.dev>
-References: <332780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.0.0 -> 2.1.0
+Date: Wed, 28 Aug 2024 09:05:44 +0000
+Message-ID: <332817.r2265640604@nixpkgs.nixlore.dev>
+In-Reply-To: <332817@nixpkgs.nixlore.dev>
+References: <332817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332817#pullrequestreview-2265640604
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>

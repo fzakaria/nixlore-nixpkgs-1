@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvidia-container-toolkit: only mount existing paths in the host
-Date: Tue, 27 Aug 2024 11:19:05 +0000
-Message-ID: <319772.c2312284802@nixpkgs.nixlore.dev>
-In-Reply-To: <319772@nixpkgs.nixlore.dev>
-References: <319772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Update octoprint plugins
+Date: Wed, 28 Aug 2024 13:09:20 +0000
+Message-ID: <319931.merged.1724850560@nixpkgs.nixlore.dev>
+In-Reply-To: <319931@nixpkgs.nixlore.dev>
+References: <319931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319772#issuecomment-2312284802
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319931
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337685
+Merged into master as 2df5923cbe93fc6f25d62c5a3a8f13267a0523bf.

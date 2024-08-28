@@ -1,37 +1,40 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "bolives-hax" <bolives-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: 1.11.75 -> 1.11.76
-Date: Wed, 28 Aug 2024 09:25:41 +0000
-Message-ID: <337906.patch.b3dbb7ef6419@nixpkgs.nixlore.dev>
-In-Reply-To: <337906@nixpkgs.nixlore.dev>
-References: <337906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openblas: Enable s390x-linux
+Date: Wed, 28 Aug 2024 09:25:48 +0000
+Message-ID: <337907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337906/commits/b3dbb7ef6419ee69fb92ca258612201b5110711d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337907
+X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27d1923480b060691adf5c671778a8ccceda521f)
----
- .../networking/instant-messengers/element/pin.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 2387b6ce5db6..ea86d807aafa 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.75";
-+  "version" = "1.11.76";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-bO23E1xG3FfizBBAWh0kCN+5JYbiX5V/wxLlY6ljWVQ=";
-+    "desktopSrcHash" = "sha256-oG1nzOSXl2vjxvxdVg2o5ssKbAqrYHS4pnLCPJsIBCQ=";
-     "desktopYarnHash" = "0bl78yd7apd5qbsqyhxnwj7lwrjx5820zh22rzgn9jqkcv25jwgw";
--    "webSrcHash" = "sha256-cDayCoznbmALOiPg9FUYrfdFjzg0NV1NY9/b2KzTvMs=";
--    "webYarnHash" = "04si1x663z70nxj6nfaq7m2wcd8r4l3vdpirnjhc13wrj1kb8r8x";
-+    "webSrcHash" = "sha256-1hmSdefNChRcUnwbxS00NYrEexMyg8FIL0BXdEbwm+s=";
-+    "webYarnHash" = "0bnxd7kig2a5scgdsd0yhhmanf7zqi2gd2si6kgnr0v2kc0akc0b";
-   };
- }
+adding support for the s390x -> ZARCH_GENERIC target for openblas as openblas does support the "System Z"
+mainframe architecture as of: https://github.com/OpenMathLib/OpenBLAS/blob/485027563ea3c5f609c75df186d403df4eaec318/TargetList.txt#L116
+target list.
+
+without the proposed changes the package can't be build not just as of the assert at
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/science/math/openblas/default.nix#L123
+but also as `TARGET` wouldn't be set to the correct value `ZARCH_GENERIC`
+
+### reasoning for TARGET="ZARCH_GENERIC"/DYNAMIC_ARCH=true
+
+Since members of the Z cpu series (eg z9 z10 ... z16) are all s390x hosts adding ZARCH_GENERIC here is pretty much
+the same as adding s390x. Because its not clear which mainframe arch the user may run their code on (in my case z10)
+and because openblas only recognizes Z13 and Z14 as target platforms (besides GENERIC) it makes sense to select GENERIC here to cover models other than z13 and 14.  
+
+setting the TARGET to `"ZARCH_GENERIC"` while setting `DYNAMIC_ARCH=true` satisfies the assumption that the
+oldest/worst CPU target that is to initially be assumed to run on is ZARCH_GENERIC while still allowing optimized non-generic acceleration paths to be taken in case we find it running on (in this case Z13 Z14 or future versions when added to openblas)
+
+## meta: 
+
+- Built on platform(s)
+- [x] s390x-linux
+- [x] `sandbox = true`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337907
+base-commit: bbbe271c79c5819c3f212eba94c157114a3d7c57

@@ -1,19 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.9.0 -> 1.3.9.1
-Date: Tue, 27 Aug 2024 15:40:38 +0000
-Message-ID: <332469.r2263808897@nixpkgs.nixlore.dev>
-In-Reply-To: <332469@nixpkgs.nixlore.dev>
-References: <332469@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Wed, 28 Aug 2024 13:10:46 +0000
+Message-ID: <332350.c2315279732@nixpkgs.nixlore.dev>
+In-Reply-To: <332350@nixpkgs.nixlore.dev>
+References: <332350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332469#pullrequestreview-2263808897
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332350#issuecomment-2315279732
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and passes test
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+According to nvidia forum, this [patch](https://forums.developer.nvidia.com/t/gpl-only-symbols-follow-pte-and-rcu-read-unlock-prevent-470-256-02-to-build-with-kernel-6-10/300052/6) can help to fix build failure on 6.10 kernels with 470 driver.

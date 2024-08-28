@@ -1,60 +1,92 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nitrokey-pro-firmware: init at 0.15
-Date: Wed, 28 Aug 2024 15:21:48 +0000
-Message-ID: <337954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nitrokey-pro-firmware: init at 0.15
+Date: Wed, 28 Aug 2024 15:21:49 +0000
+Message-ID: <337954.patch.f5d40dac128f@nixpkgs.nixlore.dev>
+In-Reply-To: <337954@nixpkgs.nixlore.dev>
+References: <337954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337954/commits/f5d40dac128fb0f77b2d73ec70f3673b465e02c6
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is the firmware for the Nitrokey Pro key, the packaging of which was continued during the Summer of Nix 2024 with sponsorship by NLNET.
-
-This is not an executable, but a binary firmware that can be flashed onto such keys. According to a discourse thread, inclusion of such artifacts in nixpkgs shouldn't be an issue.
-
-cc @amerinor01 @jleightcap @imadnyc @RCoeurjoly @fricklerhandwerk
-
-Related PRs:
-
-- #337966
-- #337959
-- #337956
-- #337954
-- #337951
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Simon Bruder <simon@sbruder.de>
+Co-authored-by: Abdullah Imad <me@imad.nyc>
+Co-authored-by: Alberto Merino <amerinor01@gmail.com>
+Co-authored-by: Enric Morales <me@enric.me>
+Co-authored-by: Jack Leightcap <jack@leightcap.com>
+Co-authored-by: Roland Coeurjoly <rolandcoeurjoly@gmail.com>
 ---
+ .../ni/nitrokey-pro-firmware/package.nix      | 61 +++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nitrokey-pro-firmware/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337954
-base-commit: 81118d306de4e8dae904d8cf56e89b0e27408fc4
+diff --git a/pkgs/by-name/ni/nitrokey-pro-firmware/package.nix b/pkgs/by-name/ni/nitrokey-pro-firmware/package.nix
+new file mode 100644
+index 000000000000..8c14178fc744
+--- /dev/null
++++ b/pkgs/by-name/ni/nitrokey-pro-firmware/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  writeShellScriptBin,
++  python3,
++  srecord,
++  gcc-arm-embedded,
++}:
++
++let
++  version = "0.15";
++
++  # The firmware version is pulled from `git` so we stub it here to avoid pulling the whole program.
++  fakeGit = writeShellScriptBin "git" ''
++    echo "${version}.nitrokey"
++  '';
++
++in
++
++stdenv.mkDerivation {
++  pname = "nitrokey-pro-firmware";
++  inherit version;
++  src = fetchFromGitHub {
++    owner = "Nitrokey";
++    repo = "nitrokey-pro-firmware";
++    rev = "v${version}";
++    hash = "sha256-q+kbEOLA05xR6weAWDA1hx4fVsaN9UNKiOXGxPRfXuI=";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    patchShebangs dapboot/libopencm3/scripts
++  '';
++
++  nativeBuildInputs = [
++    fakeGit
++    gcc-arm-embedded
++    python3
++    srecord
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -D build/gcc/bootloader.hex $out/bootloader.hex
++    install -D build/gcc/nitrokey-pro-firmware.hex $out/firmware.hex
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Firmware for the Nitrokey Pro device";
++    homepage = "https://github.com/Nitrokey/nitrokey-pro-firmware";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      imadnyc
++      kiike
++      amerino
++    ];
++    platforms = lib.platforms.unix;
++  };
++}

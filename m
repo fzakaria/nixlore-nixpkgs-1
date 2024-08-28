@@ -1,42 +1,44 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linuxPackages_latest.broadcom_sta: use `hash` instead of `sha256`
-Date: Wed, 28 Aug 2024 14:28:44 +0000
-Message-ID: <337948.patch.b9817f06fb8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linuxPackages_latest.broadcom_sta: add missing phase hooks
+Date: Wed, 28 Aug 2024 14:28:45 +0000
+Message-ID: <337948.patch.c385d2acf6c6@nixpkgs.nixlore.dev>
 In-Reply-To: <337948@nixpkgs.nixlore.dev>
 References: <337948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337948/commits/b9817f06fb8ae0ecfa7f18082dc742c0c750492b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337948/commits/c385d2acf6c6c6acc2407f6883505202eaa90829
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/broadcom-sta/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/broadcom-sta/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-index e4bff6169834..7f7bd58a01b9 100644
+index 7f7bd58a01b9..e7911bd99b09 100644
 --- a/pkgs/os-specific/linux/broadcom-sta/default.nix
 +++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
-@@ -3,8 +3,8 @@
- let
-   version = "6.30.223.271";
-   hashes = {
--    i686-linux   = "1kaqa2dw3nb8k23ffvx46g8jj3wdhz8xa6jp1v3wb35cjfr712sg";
--    x86_64-linux = "1gj485qqr190idilacpxwgqyw21il03zph2rddizgj7fbd6pfyaz";
-+    i686-linux   = "sha256-T4twspOsjMXHDlca1dGHjQ8p0TOkb+eGmGjZwZtQWM0=";
-+    x86_64-linux = "sha256-X3l3TVvuyPdja1nA+wegMQju8eP9MkVjiyCFjHFBRL4=";
-   };
+@@ -54,17 +54,21 @@ stdenv.mkDerivation {
+   makeFlags = [ "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}" ];
  
-   arch = lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") "_64";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+   unpackPhase = ''
++    runHook preUnpack
+     sourceRoot=broadcom-sta
+     mkdir "$sourceRoot"
+     tar xvf "$src" -C "$sourceRoot"
++    runHook postUnpack
+   '';
  
-   src = fetchurl {
-     url = "https://docs.broadcom.com/docs-and-downloads/docs/linux_sta/${tarball}";
--    sha256 = hashes.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+    hash = hashes.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+   installPhase = ''
++    runHook preInstall
+     binDir="$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+     docDir="$out/share/doc/broadcom-sta/"
+     mkdir -p "$binDir" "$docDir"
+     cp wl.ko "$binDir"
+     cp lib/LICENSE.txt "$docDir"
++    runHook postInstall
+   '';
  
-   hardeningDisable = [ "pic" ];
+   meta = {

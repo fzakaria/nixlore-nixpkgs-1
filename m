@@ -1,26 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NoidoDev" <NoidoDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-tree-sitter: init at 1.1.2
-Date: Wed, 28 Aug 2024 01:37:23 +0000
-Message-ID: <333951.r2264815548@nixpkgs.nixlore.dev>
-In-Reply-To: <333951@nixpkgs.nixlore.dev>
-References: <333951@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: 'lisp-modules' in the nixpkgs
+Date: Wed, 28 Aug 2024 04:09:51 +0000
+Message-ID: <334006.c2314193620@nixpkgs.nixlore.dev>
+In-Reply-To: <334006@nixpkgs.nixlore.dev>
+References: <334006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333951#pullrequestreview-2264815548
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334006#issuecomment-2314193620
+X-GitHub-Login: NoidoDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 333951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- kak-tree-sitter
-- kak-tree-sitter-unwrapped
-
-Final hint: add a test version.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Thanks, I was confused about it being a Nix issue, but I will try to deactivate all Lisp related packages and re-install them later.

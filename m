@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Wed, 28 Aug 2024 15:40:51 +0000
-Message-ID: <337953.r2266653621@nixpkgs.nixlore.dev>
-In-Reply-To: <337953@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 15:41:21 +0000
+Message-ID: <337953.rc1734917138@nixpkgs.nixlore.dev>
+In-Reply-To: <337953.rc1734915038@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev> <337953.rc1734915038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#pullrequestreview-2266653621
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1734917138
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/matrixzulipbridge/default.nix b/pkgs/development/python-modules/matrixzulipbridge/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pname = "MatrixZulipBridge";
+> +  version = "0.4.1";
+> +
+> +  disabled = pythonOlder "3.10";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = lib.fakeSha256;
+
+I did not obtain it by now. Sadly, I have no idea how to test this, could you help me out here?
+
+(`nix-build -A matrixzulipbridge` did not work)

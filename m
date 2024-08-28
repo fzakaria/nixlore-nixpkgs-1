@@ -1,18 +1,16 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/homepage-dashboard: set an explicit cache dir
-Date: Wed, 28 Aug 2024 09:04:29 +0000
-Message-ID: <337902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] homepage-dashboard: patch to avoid unwritable prerender cache
+Date: Wed, 28 Aug 2024 09:04:30 +0000
+Message-ID: <337902.patch.41f0ed5c0ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <337902@nixpkgs.nixlore.dev>
+References: <337902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337902/commits/41f0ed5c0ef5345b53a6b1ad0b188fe6347cbee2
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
-
-Fixes #328621 (I think!).
 
 This commit introduces the patching of the `dist` directory
 of NextJS. Without this, homepage-dashboard errors when trying to
@@ -21,37 +19,77 @@ write its prerender cache.
 This patch ensures that the cache implementation respects the env
 variable `HOMEPAGE_CACHE_DIR`, which is set by default in the
 wrapper below.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/homepage-dashboard/default.nix    | 17 +++++++++++++++--
+ .../prerender_cache_path.patch                 | 18 ++++++++++++++++++
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/homepage-dashboard/prerender_cache_path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337902
-base-commit: 0a17551b589c670eaf679385cbfa9f2ef80108d5
+diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+index 03fd2a3efe3a..788cd01d067a 100644
+--- a/pkgs/servers/homepage-dashboard/default.nix
++++ b/pkgs/servers/homepage-dashboard/default.nix
+@@ -10,6 +10,7 @@
+   nixosTests,
+   enableLocalIcons ? false,
+   nix-update-script,
++  git,
+ }:
+ let
+   dashboardIcons = fetchFromGitHub {
+@@ -49,7 +50,7 @@ buildNpmPackage rec {
+     patchShebangs .next/standalone/server.js
+   '';
+ 
+-  nativeBuildInputs = lib.optionals stdenv.isDarwin [ cctools ];
++  nativeBuildInputs = [ git ] ++ lib.optionals stdenv.isDarwin [ cctools ];
+ 
+   buildInputs = [ nodePackages.node-gyp-build ] ++ lib.optionals stdenv.isDarwin [ IOKit ];
+ 
+@@ -68,9 +69,21 @@ buildNpmPackage rec {
+ 
+     chmod +x $out/share/homepage/server.js
+ 
++    # This patch must be applied here, as it's patching the `dist` directory
++    # of NextJS. Without this, homepage-dashboard errors when trying to
++    # write its prerender cache.
++    #
++    # This patch ensures that the cache implementation respects the env
++    # variable `HOMEPAGE_CACHE_DIR`, which is set by default in the
++    # wrapper below.
++    pushd $out
++    git apply ${./prerender_cache_path.patch}
++    popd
++
+     makeWrapper $out/share/homepage/server.js $out/bin/homepage \
+       --set-default PORT 3000 \
+-      --set-default HOMEPAGE_CONFIG_DIR /var/lib/homepage-dashboard
++      --set-default HOMEPAGE_CONFIG_DIR /var/lib/homepage-dashboard \
++      --set-default HOMEPAGE_CACHE_DIR /var/cache/homepage-dashboard
+ 
+     ${if enableLocalIcons then installLocalIcons else ""}
+ 
+diff --git a/pkgs/servers/homepage-dashboard/prerender_cache_path.patch b/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
+new file mode 100644
+index 000000000000..05746b5601c4
+--- /dev/null
++++ b/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
+@@ -0,0 +1,18 @@
++diff --git a/share/homepage/node_modules/next/dist/server/lib/incremental-cache/file-system-cache.js b/share/homepage/node_modules/next/dist/server/lib/incremental-cache/file-system-cache.js
++index b1b74d8..a46c80b 100644
++--- a/share/homepage/node_modules/next/dist/server/lib/incremental-cache/file-system-cache.js
+++++ b/share/homepage/node_modules/next/dist/server/lib/incremental-cache/file-system-cache.js
++@@ -5,11 +5,12 @@ Object.defineProperty(exports, "__esModule", {
++ exports.default = void 0;
++ var _lruCache = _interopRequireDefault(require("next/dist/compiled/lru-cache"));
++ var _path = _interopRequireDefault(require("../../../shared/lib/isomorphic/path"));
+++var path = require('node:path');
++ class FileSystemCache {
++     constructor(ctx){
++         this.fs = ctx.fs;
++         this.flushToDisk = ctx.flushToDisk;
++-        this.serverDistDir = ctx.serverDistDir;
+++        this.serverDistDir = path.join(process.env.HOMEPAGE_CACHE_DIR, "homepage");
++         this.appDir = !!ctx._appDir;
++         if (ctx.maxMemoryCacheSize) {
++             this.memoryCache = new _lruCache.default({

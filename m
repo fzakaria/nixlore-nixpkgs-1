@@ -1,27 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.pyopencl: 2024.2.6 -> 2024.2.7
-Date: Wed, 28 Aug 2024 07:28:32 +0000
-Message-ID: <337876.rc1734137887@nixpkgs.nixlore.dev>
-In-Reply-To: <337876.patch.87b7cfadb37a@nixpkgs.nixlore.dev>
-References: <337876@nixpkgs.nixlore.dev> <337876.patch.87b7cfadb37a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.8.5 -> 0.8.6
+Date: Wed, 28 Aug 2024 07:29:15 +0000
+Message-ID: <337879.c2314535926@nixpkgs.nixlore.dev>
+In-Reply-To: <337879@nixpkgs.nixlore.dev>
+References: <337879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337876#discussion_r1734137887
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337879#issuecomment-2314535926
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-> @@ -60,32 +64,29 @@ buildPythonPackage rec {
-> [...]
-> -  pythonImportsCheck = [ "pyopencl" ];
-> +  pythonImportsCheck = [
-> +    "pyopencl"
-> +    "pyopencl.array"
-> +    "pyopencl.compyte"
-> +  ];
->  
-> -  meta = with lib; {
+Result of `nixpkgs-review pr 337879` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'd put that in a separate commit.
+  2 packages built:
+
+- md-tui
+- vimPlugins.Preview-nvim

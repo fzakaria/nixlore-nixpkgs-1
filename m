@@ -1,37 +1,25 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.17.0 -> 1.17.1
-Date: Wed, 28 Aug 2024 15:56:23 +0000
-Message-ID: <337964.c2315734064@nixpkgs.nixlore.dev>
-In-Reply-To: <337964@nixpkgs.nixlore.dev>
-References: <337964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix lints `Arg to lib.optional is a list` `*Flags not a list`
+Date: Wed, 28 Aug 2024 15:58:33 +0000
+Message-ID: <337743.c2315738592@nixpkgs.nixlore.dev>
+In-Reply-To: <337743@nixpkgs.nixlore.dev>
+References: <337743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337964#issuecomment-2315734064
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337743#issuecomment-2315738592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-cat << EOF > test.py; ./result/bin/basedpyright --version; ./result/bin/basedpyright test.py
-import sys
+> Why are we not rebuild 0 here?
 
-if sys.platform == "win32":
-    a = "a" + 1
+probably because some nix variables where turned into bash strings and the type of those changed?
 
-print(3)
-noprint(3)
+> This is missing some explanation - shouldn't these which add a list with a single element not keep `lib.optional`, but remove the surrounding list?
 
-EOF
+IMO doesn't really matter in the end. Removing the [] could cause a bigger diff because they are sometimes not on one line.
 
-```
-Output:
-```
-basedpyright 1.17.1
-based on pyright 1.1.378
-/home/kiike/nixpkgs/test.py
-  /home/kiike/nixpkgs/test.py:4:5 - error: Type of "a" is unknown (reportUnknownVariableType)
-  /home/kiike/nixpkgs/test.py:4:9 - error: Operator "+" not supported for types "Literal['a']" and "Literal[1]" (reportOperatorIssue)
-  /home/kiike/nixpkgs/test.py:7:1 - error: "noprint" is not defined (reportUndefinedVariable)
-3 errors, 0 warnings, 0 notes
-```
+---
+
+PS: Before anyone gets the idea to make a treewide PR to convert lib.optional to lib.optionals [ ]. Just don't there is no benefit and just noise which will crawl into many open PRs.

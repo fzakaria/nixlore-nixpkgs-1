@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.asana: 5.0.9 -> 5.0.10
-Date: Wed, 28 Aug 2024 20:44:40 +0000
-Message-ID: <338023.patch.58408ce69996@nixpkgs.nixlore.dev>
-In-Reply-To: <338023@nixpkgs.nixlore.dev>
-References: <338023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.autorandr: remove `with lib;`
+Date: Wed, 28 Aug 2024 20:45:21 +0000
+Message-ID: <338018.rc1735270397@nixpkgs.nixlore.dev>
+In-Reply-To: <338018.patch.fd12a262713f@nixpkgs.nixlore.dev>
+References: <338018@nixpkgs.nixlore.dev> <338018.patch.fd12a262713f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338023/commits/58408ce69996bb00999893dd3361834bae1dfc9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338018#discussion_r1735270397
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asana/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+> @@ -199,37 +196,37 @@ let
+> [...]
+>  
+>    hookToFile = folder: name: hook:
+> -    nameValuePair "xdg/autorandr/${folder}/${name}" {
+> +    lib.nameValuePair "xdg/autorandr/${folder}/${name}" {
+>        source = "${pkgs.writeShellScriptBin "hook" hook}/bin/hook";
+>      };
+>    profileToFiles = name: profile:
+>      with profile;
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-index 95e3889e05a3..1dd20ac22d82 100644
---- a/pkgs/development/python-modules/asana/default.nix
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "asana";
--  version = "5.0.9";
-+  version = "5.0.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "asana";
-     repo = "python-asana";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7qJdPIk2xSF909chvjwT9zdSQ6NA6cgwefJGaBw1BQY=";
-+    hash = "sha256-nuBvRqrs00OIY3UzN7bF5dB15TZqeE43o1BIpBaJZcQ=";
-   };
- 
-   build-system = [ setuptools ];
+careful, you won't get notifications for breakage under this `with`

@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.iterfzf: 1.4.0.51.0 -> 1.4.0.54.3
-Date: Wed, 28 Aug 2024 09:06:05 +0000
-Message-ID: <337427.merged.1724835965@nixpkgs.nixlore.dev>
-In-Reply-To: <337427@nixpkgs.nixlore.dev>
-References: <337427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
+Date: Wed, 28 Aug 2024 09:06:40 +0000
+Message-ID: <337521.rc1734295768@nixpkgs.nixlore.dev>
+In-Reply-To: <337521.patch.dcbcaee4cf05@nixpkgs.nixlore.dev>
+References: <337521@nixpkgs.nixlore.dev> <337521.patch.dcbcaee4cf05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337427
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1734295768
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e71c48a0f44da87ecc41ecd438f34f9699de84f0.
+> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+> @@ -168,8 +168,6 @@
+>  , "prebuild-install"
+>  , "prettier"
+>  , "prettier-plugin-toml"
+> -, "prisma"
+> -, "@prisma/language-server"
+
+Why was `@prisma/language-server` removed? It's not part of the https://github.com/prisma/prisma monorepo and is not packaged in this PR.

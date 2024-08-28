@@ -1,17 +1,39 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/azure: add Gen 2 VM, aarch64 and accelerated networking support
-Date: Wed, 28 Aug 2024 13:33:08 +0000
-Message-ID: <333508.c2315333041@nixpkgs.nixlore.dev>
-In-Reply-To: <333508@nixpkgs.nixlore.dev>
-References: <333508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/foot: init
+Date: Wed, 28 Aug 2024 13:41:52 +0000
+Message-ID: <333390.rc1734704195@nixpkgs.nixlore.dev>
+In-Reply-To: <333390.rc1734610257@nixpkgs.nixlore.dev>
+References: <333390@nixpkgs.nixlore.dev> <333390.rc1734610257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508#issuecomment-2315333041
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333390#discussion_r1734704195
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for your work!
+> diff --git a/nixos/modules/programs/foot/default.nix b/nixos/modules/programs/foot/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +      description = ''
+> +        Include theme from https://codeberg.org/dnkl/foot/src/branch/master/themes.
+> +      '';
+> +    };
+> +
+> +    enableBashIntergration = lib.mkEnableOption "foot bash integration";
+> +    enableFishIntergration = lib.mkEnableOption "foot fish integration";
+> +    enableZshIntergration = lib.mkEnableOption "foot zsh integration";
 
-Given the modules haven't been touched since 2016, I propose to merge your work once you confirm that everything is working as intended.
+To be clear, I mean `lib.mkEnableOption "foot bash integration" // { enable = true; }`.
+
+Hmm, I only find two NixOS modules with similar options: `programs.nix-index` and `nixos/modules/config/vte.nix`.  The former defaults to `true` while the latter defaults to `false`.
+
+> Some of them enable it when the shell is enabled.
+
+Could you give me some examples?
+
+If you mean `lib.mkEnableOption "foot fish integration" // { enable = config.programs.fish.enable; }`, then it equals to my suggestion.
+
+> Others have options for that.
+
+I do not follow.  Could you give me some examples?

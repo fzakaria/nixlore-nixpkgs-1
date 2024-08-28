@@ -1,21 +1,15 @@
-From: "abueide" <abueide@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor vulkan errors on non-nixos distros
-Date: Wed, 28 Aug 2024 01:38:13 +0000
-Message-ID: <337761.c2313918223@nixpkgs.nixlore.dev>
-In-Reply-To: <337761@nixpkgs.nixlore.dev>
-References: <337761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonDS: 0.9.5-unstable-2024-08-19 -> 0.9.5-unstable-2024-08-21
+Date: Wed, 28 Aug 2024 01:40:24 +0000
+Message-ID: <337687.c2313920289@nixpkgs.nixlore.dev>
+In-Reply-To: <337687@nixpkgs.nixlore.dev>
+References: <337687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337761#issuecomment-2313918223
-X-GitHub-Login: abueide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337687#issuecomment-2313920289
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niklaskorz i did try that but I get this and it does feel slow. Does nixVulkanIntel support amd integrated gpus? is it running in software rendering, it does feel kinda slow maybe I'm dumb
-
-![image](https://github.com/user-attachments/assets/b18f9351-74d3-4a9b-8159-37ed0a71e854)
-
-```
-[2024-08-27T20:35:24-05:00 ERROR assistant] no worktrees when constructing ProjectLspAdapterDelegate
-```
+@NixOS/nixpkgs-merge-bot merge

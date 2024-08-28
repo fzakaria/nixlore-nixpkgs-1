@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "HelgeGehring" <HelgeGehring@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Wed, 28 Aug 2024 21:59:03 +0000
-Message-ID: <332612.r2267342165@nixpkgs.nixlore.dev>
-In-Reply-To: <332612@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klayout: 0.28.12 -> 0.29.6
+Date: Wed, 28 Aug 2024 23:36:48 +0000
+Message-ID: <332860.c2316410851@nixpkgs.nixlore.dev>
+In-Reply-To: <332860@nixpkgs.nixlore.dev>
+References: <332860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#pullrequestreview-2267342165
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332860#issuecomment-2316410851
+X-GitHub-Login: HelgeGehring
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I intend to merge after doing a set of sample builds.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@knedlsepp Is there something we'd need to maunally do for the cicd to complete? It's my first PR to nixpkgs :)

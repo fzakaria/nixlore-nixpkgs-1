@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.unstructured: 0.15.7 -> 0.15.8
-Date: Wed, 28 Aug 2024 03:57:01 +0000
-Message-ID: <337860.patch.ca67b4ded51f@nixpkgs.nixlore.dev>
-In-Reply-To: <337860@nixpkgs.nixlore.dev>
-References: <337860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-cli: 0.4.11 -> 0.4.12
+Date: Wed, 28 Aug 2024 04:01:33 +0000
+Message-ID: <337840.r2265078797@nixpkgs.nixlore.dev>
+In-Reply-To: <337840@nixpkgs.nixlore.dev>
+References: <337840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337860/commits/ca67b4ded51f307069da0c24094280d0c8a390fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337840#pullrequestreview-2265078797
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 06f4ccc6b58d..0c87b41ba848 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -57,7 +57,7 @@
-   grpcio,
- }:
- let
--  version = "0.15.7";
-+  version = "0.15.8";
-   optional-dependencies = {
-     huggingflace = [
-       langdetect
-@@ -100,7 +100,7 @@ buildPythonPackage {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Tcb9Mv60T6WztFGKfSgfQdxegK9OAjeArmEQAVvLbEQ=";
-+    hash = "sha256-smNbkSBntGRaJuzJRcp0J5vdjf/xWMqF1IaHMAKPXjw=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

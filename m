@@ -1,27 +1,27 @@
 From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
-Date: Wed, 28 Aug 2024 08:57:34 +0000
-Message-ID: <337521.rc1734282241@nixpkgs.nixlore.dev>
-In-Reply-To: <337521.rc1733329272@nixpkgs.nixlore.dev>
-References: <337521@nixpkgs.nixlore.dev> <337521.rc1733329272@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 08:58:45 +0000
+Message-ID: <337521.rc1734284020@nixpkgs.nixlore.dev>
+In-Reply-To: <337521.patch.dcbcaee4cf05@nixpkgs.nixlore.dev>
+References: <337521@nixpkgs.nixlore.dev> <337521.patch.dcbcaee4cf05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1734282241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1734284020
 X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
-> @@ -0,0 +1,77 @@
+> @@ -0,0 +1,88 @@
 > [...]
+> +    hash = "sha256-lgdJk7HCfX3cAvdEI8xG/IVBiLWezdUN0q+e/0LtVUQ=";
+> +  };
 > +
-> +      cp -r $package/{node_modules,package.json} $out/lib/node_modules/prisma/$package
+> +  buildPhase = ''
+> +    runHook preBuild
 > +
-> +      if [ -d $package/dist ]; then
-> +        cp -r $package/dist $out/lib/node_modules/prisma/$package
-> +      elif [ -d $package/build ]; then
-> +        cp -r $package/build $out/lib/node_modules/prisma/$package
-> +      fi
+> +    jq --arg version $version '.version = $version' packages/cli/package.json > packages/cli/package.json.new
+> +    mv packages/cli/package.json.new packages/cli/package.json
 
-Also I don't think we have to copy every package; at least previously this package only packaged the CLI.
+Should we patch the other `package.json` files too just in case?

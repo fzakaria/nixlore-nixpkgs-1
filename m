@@ -1,26 +1,25 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "asumbek" <asumbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfs: dynamically determine latestCompatibleLinuxPackages
-Date: Wed, 28 Aug 2024 21:29:03 +0000
-Message-ID: <337933.rc1735311911@nixpkgs.nixlore.dev>
-In-Reply-To: <337933.patch.7fa05c77b7d5@nixpkgs.nixlore.dev>
-References: <337933@nixpkgs.nixlore.dev> <337933.patch.7fa05c77b7d5@nixpkgs.nixlore.dev>
+Subject: Package request: plutolang
+Date: Wed, 28 Aug 2024 21:29:11 +0000
+Message-ID: <338035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337933#discussion_r1735311911
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338035
+X-GitHub-Login: asumbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -199,7 +198,13 @@ let
->      outputs = [ "out" ] ++ optionals buildUser [ "dev" ];
->  
->      passthru = {
-> -      inherit enableMail latestCompatibleLinuxPackages kernelModuleAttribute;
-> +      inherit enableMail kernelModuleAttribute;
-> +      latestCompatibleLinuxPackages = lib.pipe linuxKernel.packages [
-> +        builtins.attrValues
-> +        (builtins.filter (kPkgs: (builtins.tryEval kPkgs).success && kPkgs ? kernel && kPkgs.kernel.passthru.isVanilla && kernelCompatible kPkgs.kernel))
+**Project description**
 
-For my learning: Is there a particular difference between using `kPkgs.kernel.passthru.isVanilla` and `kPkgs.kernel.isVanilla`?
+A superset of Lua 5.4 with a focus on general-purpose programming.
+
+**Metadata**
+
+* homepage URL: https://plutolang.org
+* source URL: https://github.com/plutolang/pluto
+* license: MIT
+* platforms: Unix, Linux, Darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338035

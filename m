@@ -1,15 +1,17 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into lact-module
-Date: Wed, 28 Aug 2024 23:02:29 +0000
-Message-ID: <338059.patch.3546ebb80204@nixpkgs.nixlore.dev>
-In-Reply-To: <338059@nixpkgs.nixlore.dev>
-References: <338059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python312Packages.pyopencl: 2024.2.6 -> 2024.2.7"
+Date: Wed, 28 Aug 2024 23:44:13 +0000
+Message-ID: <338060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338059/commits/3546ebb8020476cddd6beaff0f3b9188d9ab31ad
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338060
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3546ebb8020476cddd6beaff0f3b9188d9ab31ad is a merge and has no patch of its own.]
+Reverts NixOS/nixpkgs#337876
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338060
+base-commit: b6619716e8bd5e7a8fe87a23ca28fc31f03f718a

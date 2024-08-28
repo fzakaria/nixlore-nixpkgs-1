@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.46.1 -> 1.46.3
-Date: Wed, 28 Aug 2024 19:48:02 +0000
-Message-ID: <336910.closed.1724874482@nixpkgs.nixlore.dev>
-In-Reply-To: <336910@nixpkgs.nixlore.dev>
-References: <336910@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.11.0_=E2=86=92_5.11.1?=
+Date: Wed, 28 Aug 2024 19:59:00 +0000
+Message-ID: <336895.c2316145980@nixpkgs.nixlore.dev>
+In-Reply-To: <336895@nixpkgs.nixlore.dev>
+References: <336895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336910
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336895#issuecomment-2316145980
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4483

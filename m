@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.9.37 -> 0.9.38
-Date: Wed, 28 Aug 2024 20:10:18 +0000
-Message-ID: <337927.c2316164017@nixpkgs.nixlore.dev>
-In-Reply-To: <337927@nixpkgs.nixlore.dev>
-References: <337927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sc: init at 2024-08-15
+Date: Wed, 28 Aug 2024 20:12:30 +0000
+Message-ID: <337985.rc1735235681@nixpkgs.nixlore.dev>
+In-Reply-To: <337985.rc1735176265@nixpkgs.nixlore.dev>
+References: <337985@nixpkgs.nixlore.dev> <337985.rc1735176265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337927#issuecomment-2316164017
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337985#discussion_r1735235681
+X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/sc/sc/package.nix b/pkgs/by-name/sc/sc/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "n-t-roff";
+> +    rev = "e029bc0fb5fa29da1fd23b04fa2a97039a96d2ba";
+> +    hash = "sha256-JQY+ixHL+TpP4YRpgB9GP4jO5+PBMS/v5Ad3Ux0+yuQ=";
+> +  };
+> +
+> +  buildInputs = [ ncurses ];
+> +
+> +  nativeBuildInputs = [ yacc ];
+
+It didn't work so reverted with new force-push

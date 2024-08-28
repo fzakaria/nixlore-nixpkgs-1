@@ -1,31 +1,44 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Wed, 28 Aug 2024 00:16:06 +0000
-Message-ID: <337212.rc1733661613@nixpkgs.nixlore.dev>
-In-Reply-To: <337212.rc1733174292@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev> <337212.rc1733174292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
+Date: Wed, 28 Aug 2024 00:23:38 +0000
+Message-ID: <337289.c2313802016@nixpkgs.nixlore.dev>
+In-Reply-To: <337289@nixpkgs.nixlore.dev>
+References: <337289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1733661613
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2313802016
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/amazon-cloudwatch-agent.nix b/nixos/tests/amazon-cloudwatch-agent.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      };
-> +
-> +    testScript = ''
-> +      start_all()
-> +
-> +      machine.wait_for_file("/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json")
-> +      machine.wait_for_file("/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.d/placeholder.json")
-> +      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
+Is it possible that this is causing breakage, by removing the default value for `hardware.nvidia.open`?
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.337212&attempt_id=eeca2e0e-3caa-4928-9802-617bb85390c2
+I'm seeing
+```
+       … while evaluating the option `hardware.nvidia.gsp.enable':
+```
+```
+       … while evaluating the option `hardware.nvidia.open':
+       error: The option `hardware.nvidia.open' is used but not defined.
+```
 
-System service is failing to come up due to some missing configurations required when running in on-premises mode (what it thinks the NixOS VM is).
+(See `nix eval --show-trace github:jcaesar/sysflake/943e73289543eba136640505343ef4cfcacd6b8f#nixosConfigurations.korsika.config.system.build.toplevel` for the full error I'm seeing on my flake.)
 
-Also looks like using the parent directory for `writeText` isn't behaving as expected. Should probably use `writeTextDir` or `runCommand` instead.
+Re-adding that makes the error go away:
+```diff
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -256,6 +256,7 @@ in
+
+       open = lib.mkOption {
+         example = true;
++        default = false;
+         description = "Whether to enable the open source NVIDIA kernel module.";
+         type = lib.types.bool;
+         defaultText = lib.literalExpression ''
+```
+
+Was removing the default intentional? If not, I'll do a PR.
+
+(For now, I'll just set `config.hardware.nvidia.open = false;` in my flake. It's a bit odd that I seem to be the only one?)

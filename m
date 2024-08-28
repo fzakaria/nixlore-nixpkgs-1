@@ -1,19 +1,69 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Tiecoon" <Tiecoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: srgom from meta.maintainers
-Date: Wed, 28 Aug 2024 17:58:22 +0000
-Message-ID: <337930.c2315953216@nixpkgs.nixlore.dev>
-In-Reply-To: <337930@nixpkgs.nixlore.dev>
-References: <337930@nixpkgs.nixlore.dev>
+Subject: Build failure: Kitty
+Date: Wed, 28 Aug 2024 18:00:51 +0000
+Message-ID: <337987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337930#issuecomment-2315953216
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337987
+X-GitHub-Login: Tiecoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas I understand you want to control the format of writing the request for removal of maintainers for reasons of how you think it would make the inactive maintainer feel better. IMO, the way you are approaching this is bad. Like you have [pinged me 10 times](https://github.com/NixOS/nixpkgs/pull/337478) for a past that is gone, instead of tackling the future. Here you have the present. But so far, your `ideal template of notification` is not yet settled. Go pursue that, open your RFC for this and debate to exhaustion there.
+### Steps To Reproduce
 
-The upkeep action being taken here is because these INACTIVE maintainers [create issues](https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2310872210) like delayed reviews/merges, unknown status of upkeep of packages, packages not getting removed when broken because the inactive maintainer is still there.
+Steps to reproduce the behavior:
+1. build kitty on aarch64-darwin targeting nixpkgs current master (6f8da97) and nixpkgs-unstable
 
-If you [don't have the experience](https://github.com/NixOS/nixpkgs/pull/337478#issuecomment-2311310187) to understand this, stop bothering the people that can understand this. You are not helping in doing that (closing multiple valid PRs, resurrecting merged PRs, etc). And the people that do work (of reviews/merging/assuming responsibility) are already [spread too thin](https://github.com/NixOS/nixpkgs/pull/337552) if you don't realize it.
+### Build log
+
+```
+error: builder for '/nix/store/awnxsi0x2wap2wb0pqlgbrjsxdsilm4g-kitty-0.36.1.drv' failed with exit code 1;
+        last 10 log lines:
+        > applying patch /nix/store/pq4w6nf0p1wrcwqmy1v4c1xybz2m11w4-disable-test_ssh_bootstrap_with_different_launchers.patch
+        > patching file kitty_tests/ssh.py
+        > Hunk #1 succeeded at 150 (offset -16 lines).
+        > Running phase: updateAutotoolsGnuConfigScriptsPhase
+        > install: skipping file '/dev/fd/63', as it was replaced while being copied
+        > Running phase: configurePhase
+        > install: skipping file '/dev/fd/63', as it was replaced while being copied
+        > Running phase: buildPhase
+        > install: skipping file '/dev/fd/63', as it was replaced while being copied
+        > The font 'Symbols NERD Font Mono' was not found on your system, please install it
+        For full logs, run 'nix log /nix/store/awnxsi0x2wap2wb0pqlgbrjsxdsilm4g-kitty-0.36.1.drv'.
+```
+
+### Additional context
+
+Possibly due to nerdfont package variations on darwin
+
+nerdfonts added by #336332 
+
+### Notify maintainers
+
+@fpletz @leiserfg 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+nix-shell -p nix-info --run "nix-info -m"
+  - system: "aarch64-darwin"
+  - host os: Darwin 23.5.0, macOS 14.5
+  - multi-user?: yes
+  - sandbox: no
+  - version: nix-env (Nix) 2.18.4
+  - channels(root): "nixpkgs"
+  - nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixpkgs
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/337987

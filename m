@@ -1,22 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
-Date: Wed, 28 Aug 2024 17:53:19 +0000
-Message-ID: <337109.rc1735083800@nixpkgs.nixlore.dev>
-In-Reply-To: <337109.rc1735068068@nixpkgs.nixlore.dev>
-References: <337109@nixpkgs.nixlore.dev> <337109.rc1735068068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] flyctl: 0.2.114 -> 0.2.120
+Date: Wed, 28 Aug 2024 17:55:56 +0000
+Message-ID: <337523.r2266929382@nixpkgs.nixlore.dev>
+In-Reply-To: <337523@nixpkgs.nixlore.dev>
+References: <337523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1735083800
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337523#pullrequestreview-2266929382
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -91,6 +91,8 @@
->  
->  - [Proton Mail bridge](https://proton.me/mail/bridge), a desktop application that runs in the background, encrypting and decrypting messages as they enter and leave your computer. It lets you add your Proton Mail account to your favorite email client via IMAP/SMTP by creating a local email server on your computer.
->  
-> +- [qBittorrent-nox](https://github.com/qbittorrent/qBittorrent/wiki/Running-qBittorrent-without-X-server-(WebUI-only,-systemd-service-set-up,-Ubuntu-15.04-or-newer)), a headless web ui for qBittorrent. That allows a torrent client to run as a daemon on your computer. Available as [services.qbittorrent-nix](#opt-services.qbittorrent-nix.enable).
+Approved.
 
-oops
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

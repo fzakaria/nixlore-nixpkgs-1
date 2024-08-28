@@ -1,17 +1,20 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stamina: 24.2.0 -> 24.3.0
-Date: Wed, 28 Aug 2024 07:39:22 +0000
-Message-ID: <337845.r2265416227@nixpkgs.nixlore.dev>
-In-Reply-To: <337845@nixpkgs.nixlore.dev>
-References: <337845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.8.5 -> 0.8.6
+Date: Wed, 28 Aug 2024 07:40:20 +0000
+Message-ID: <337879.c2314559856@nixpkgs.nixlore.dev>
+In-Reply-To: <337879@nixpkgs.nixlore.dev>
+References: <337879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337845#pullrequestreview-2265416227
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337879#issuecomment-2314559856
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 337879` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: mbalatsko <mbalatsko@users.noreply.github.com>
+  2 packages built:
+
+- md-tui
+- vimPlugins.Preview-nvim

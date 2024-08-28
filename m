@@ -1,15 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wstunnel: 9.7.4 -> 10.0.1
-Date: Wed, 28 Aug 2024 08:56:59 +0000
-Message-ID: <335185.merged.1724835419@nixpkgs.nixlore.dev>
-In-Reply-To: <335185@nixpkgs.nixlore.dev>
-References: <335185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
+Date: Wed, 28 Aug 2024 09:26:54 +0000
+Message-ID: <335545.rc1734325451@nixpkgs.nixlore.dev>
+In-Reply-To: <335545.patch.57cdcf290910@nixpkgs.nixlore.dev>
+References: <335545@nixpkgs.nixlore.dev> <335545.patch.57cdcf290910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335185
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#discussion_r1734325451
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8912137a3c6c6eef99680e494ed7460a8ede145.
+> diff --git a/pkgs/development/python-modules/usb-monitor/default.nix b/pkgs/development/python-modules/usb-monitor/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "usb_monitor";
+> +    hash = "sha256-M+BUmbNxQWcULFECexTnp55EZiJ6y3bYCEtSwqKldAk=";
+> +  };
+> +
+> +  dependencies = [ pyudev ];
+> +
+
+```suggestion
+
+  # has no tests
+  doCheck = false;
+
+```

@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-screenshot: unstable-2023-11-08 -> 1.0.0-alpha.1
-Date: Wed, 28 Aug 2024 19:42:36 +0000
-Message-ID: <335381.merged.1724874156@nixpkgs.nixlore.dev>
-In-Reply-To: <335381@nixpkgs.nixlore.dev>
-References: <335381@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Pureref
+Date: Wed, 28 Aug 2024 22:23:42 +0000
+Message-ID: <335376.c2316346621@nixpkgs.nixlore.dev>
+In-Reply-To: <335376@nixpkgs.nixlore.dev>
+References: <335376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335381
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335376#issuecomment-2316346621
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc86dfd80b311a7f04b2ee573c9beb369e41353e.
+@wramzo 2.0.2 should be merged soon https://github.com/NixOS/nixpkgs/pull/338039

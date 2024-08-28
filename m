@@ -1,17 +1,19 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.0.0 -> 2.1.0
-Date: Wed, 28 Aug 2024 09:05:44 +0000
-Message-ID: <332817.r2265640604@nixpkgs.nixlore.dev>
-In-Reply-To: <332817@nixpkgs.nixlore.dev>
-References: <332817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
+Date: Wed, 28 Aug 2024 21:59:03 +0000
+Message-ID: <332612.r2267342165@nixpkgs.nixlore.dev>
+In-Reply-To: <332612@nixpkgs.nixlore.dev>
+References: <332612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332817#pullrequestreview-2265640604
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#pullrequestreview-2267342165
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+I intend to merge after doing a set of sample builds.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

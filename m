@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor vulkan errors on non-nixos distros
-Date: Wed, 28 Aug 2024 17:09:33 +0000
-Message-ID: <337761.c2315869470@nixpkgs.nixlore.dev>
-In-Reply-To: <337761@nixpkgs.nixlore.dev>
-References: <337761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ttn-client: 1.2.0 -> 1.2.1
+Date: Wed, 28 Aug 2024 17:11:18 +0000
+Message-ID: <337825.r2266845475@nixpkgs.nixlore.dev>
+In-Reply-To: <337825@nixpkgs.nixlore.dev>
+References: <337825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337761#issuecomment-2315869470
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337825#pullrequestreview-2266845475
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixVulkanIntel` is for any mesa-supported GPU drivers, including AMD. But yes, llvmpipe unfortunately means software rendering. Does the [upstream binary](https://github.com/zed-industries/zed/releases/download/v0.150.4/zed-linux-x86_64.tar.gz) provided by Zed itself work on your system?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

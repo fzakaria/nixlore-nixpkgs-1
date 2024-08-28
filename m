@@ -1,15 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _86Box: 4.1.1 -> 4.2
-Date: Wed, 28 Aug 2024 09:37:40 +0000
-Message-ID: <337701.merged.1724837860@nixpkgs.nixlore.dev>
-In-Reply-To: <337701@nixpkgs.nixlore.dev>
-References: <337701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-bg: subtituteInPlace use --replace-fail
+Date: Wed, 28 Aug 2024 09:39:40 +0000
+Message-ID: <337905.c2314833313@nixpkgs.nixlore.dev>
+In-Reply-To: <337905@nixpkgs.nixlore.dev>
+References: <337905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337701
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337905#issuecomment-2314833313
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5325e93151b80b22a056e7304b9ba21f1870f8a9.
+Result of `nixpkgs-review pr 337905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cosmic-bg

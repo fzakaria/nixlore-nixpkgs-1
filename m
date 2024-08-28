@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra: 2024-08-20 -> 2024-08-21; nixos/hydra: use configured compression in hydra-compress-logs service
-Date: Wed, 28 Aug 2024 05:38:38 +0000
-Message-ID: <333212.r2265196696@nixpkgs.nixlore.dev>
-In-Reply-To: <333212@nixpkgs.nixlore.dev>
-References: <333212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flutter_3.22.x_=E2=86=92_3.24.0?=
+Date: Wed, 28 Aug 2024 05:59:44 +0000
+Message-ID: <333197.closed.1724824784@nixpkgs.nixlore.dev>
+In-Reply-To: <333197@nixpkgs.nixlore.dev>
+References: <333197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212#pullrequestreview-2265196696
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333197
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Closed.

@@ -1,116 +1,76 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pkgs/stdenv/linux: bootstrap fetchurl earlier
-Date: Wed, 28 Aug 2024 15:44:43 +0000
-Message-ID: <337961.patch.f9ec0cf7aa26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gnulibBootstrapHook: init
+Date: Wed, 28 Aug 2024 15:44:44 +0000
+Message-ID: <337961.patch.83d9424cd459@nixpkgs.nixlore.dev>
 In-Reply-To: <337961@nixpkgs.nixlore.dev>
 References: <337961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337961/commits/f9ec0cf7aa264b8626c53afb57fbfc99b71e1c5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337961/commits/83d9424cd459270b64cda89991c6203de804ffc0
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change bootstraps fetchurl earlier in the pkgs/stdenv/linux stages
-for use with other fetchers like fetchzip.
 ---
- pkgs/stdenv/linux/default.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../setup-hooks/gnulib-bootstrap.sh           | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 19 ++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/gnulib-bootstrap.sh
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index c5e0498de66a..a6128f248581 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -146,8 +146,11 @@ let
-     isFromBootstrapFiles = true;
+diff --git a/pkgs/build-support/setup-hooks/gnulib-bootstrap.sh b/pkgs/build-support/setup-hooks/gnulib-bootstrap.sh
+new file mode 100644
+index 000000000000..92a6a6a74b79
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/gnulib-bootstrap.sh
+@@ -0,0 +1,20 @@
++preConfigurePhases+=(gnulibBootstrapPhase)
++
++gnulibBootstrapPhase() {
++    runHook preGnulibBootstrap
++
++    local -a flagsArray=()
++    concatTo flagsArray gnulibBootstrapFlags
++
++    # For Gnulib’s build-aux/git-version-gen.
++    if [[ -z ${gnulibBootstrapDontWriteTarballVersion-} && -n ${version-} ]]; then
++        printf %s "$version" >.tarball-version
++    fi
++
++    cp @gnulib@/build-aux/bootstrap .
++    GNULIB_SRCDIR=@gnulib@ sh bootstrap \
++        --bootstrap-sync --no-git --gen \
++        "${flagsArray[@]}"
++
++    runHook postGnulibBootstrap
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42fdf5062dfe..4bd4f1ba908f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -184,6 +184,25 @@ with pkgs;
+     autoconf = autoconf271;
    };
  
--  getLibc = stage: stage.${localSystem.libc};
-+  fetchurlBoot = import ../../build-support/fetchurl/boot.nix {
-+    inherit system;
-+  };
- 
-+  getLibc = stage: stage.${localSystem.libc};
- 
-   # This function builds the various standard environments used during
-   # the bootstrap.  In all stages, we build an stdenv and the package
-@@ -173,9 +176,7 @@ let
-         shell = "${bootstrapTools}/bin/bash";
-         initialPath = [bootstrapTools];
- 
--        fetchurlBoot = import ../../build-support/fetchurl/boot.nix {
--          inherit system;
--        };
-+        inherit fetchurlBoot;
- 
-         cc = if prevStage.gcc-unwrapped == null
-              then null
-@@ -202,7 +203,7 @@ let
-           '';
-         });
- 
--        overrides = self: super: (overrides self super) // { fetchurl = thisStdenv.fetchurlBoot; };
-+        inherit overrides;
-       };
- 
-     in {
-@@ -268,6 +269,7 @@ in
-       };
-       coreutils = bootstrapTools;
-       gnugrep = bootstrapTools;
-+      fetchurl = fetchurlBoot;
-     };
-   })
- 
-@@ -309,6 +311,8 @@ in
-       # won't be included in the final stdenv and won't be exported to
-       # top-level pkgs as an override either.
-       perl = super.perl.override { enableThreading = false; enableCrypt = false; };
++  gnulibBootstrapHook = callPackage (
++    {
++      makeSetupHook,
++      gnulib,
++      autoconf,
++      automake,
++    }:
++    makeSetupHook {
++      name = "gnulib-bootstrap-hook";
++      propagatedBuildInputs = [
++        autoconf
++        automake
++      ];
++      substitutions = {
++        inherit gnulib;
++      };
++    } ../build-support/setup-hooks/gnulib-bootstrap.sh
++  ) { };
 +
-+      fetchurl = fetchurlBoot;
-     };
+   autorestic = callPackage ../tools/backup/autorestic { };
  
-     # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
-@@ -397,6 +401,8 @@ in
-               find $lib/lib/ -name \*.so\* -exec patchelf --shrink-rpath {} \; || true
-             '';
-           });
-+
-+        fetchurl = fetchurlBoot;
-       };
- 
-       # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
-@@ -481,6 +487,7 @@ in
-           NIX_CFLAGS_COMPILE = (previousAttrs.NIX_CFLAGS_COMPILE or "") + " -static-libstdc++";
-         });
- 
-+      fetchurl = fetchurlBoot;
-     };
- 
-     # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
-@@ -522,6 +529,7 @@ in
-         # so we can add them to allowedRequisites below
-         passthru = a.passthru // { inherit (self) gmp mpfr libmpc isl; };
-       });
-+      fetchurl = fetchurlBoot;
-     };
-     extraNativeBuildInputs = [
-       prevStage.patchelf
-@@ -601,6 +609,7 @@ in
-     assert isBuiltByNixpkgsCompiler prevStage.patchelf;
-     {
-     inherit config overlays;
-+
-     stdenv = import ../generic rec {
-       name = "stdenv-linux";
- 
-@@ -624,7 +633,7 @@ in
- 
-       shell = cc.shell;
- 
--      inherit (prevStage.stdenv) fetchurlBoot;
-+      inherit fetchurlBoot;
- 
-       extraAttrs = {
-         inherit bootstrapTools;
+   autoPatchelfHook = makeSetupHook {

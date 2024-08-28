@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.qtdeclarative: qmllint & qmllsp do not find the QML module
-Date: Wed, 28 Aug 2024 15:04:20 +0000
-Message-ID: <337502.c2315620728@nixpkgs.nixlore.dev>
-In-Reply-To: <337502@nixpkgs.nixlore.dev>
-References: <337502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.37.0 -> 1.38.0
+Date: Wed, 28 Aug 2024 15:06:46 +0000
+Message-ID: <337443.c2315626602@nixpkgs.nixlore.dev>
+In-Reply-To: <337443@nixpkgs.nixlore.dev>
+References: <337443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337502#issuecomment-2315620728
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337443#issuecomment-2315626602
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with making it part of the standard hooks thing.
+Result of `nixpkgs-review pr 337443` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- buf
+- dart-sass
+- dart-sass.pubcache
+- ignite-cli
+- jekyll
+- jsonnet
+- jsonnet.doc
+- quarto
+- quartoMinimal
+- shopware-cli

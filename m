@@ -1,50 +1,47 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] feishin: change `${pname}` to string literal
-Date: Wed, 28 Aug 2024 14:29:13 +0000
-Message-ID: <337949.patch.21a75e0916ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] feishin: use electron_31
+Date: Wed, 28 Aug 2024 14:29:14 +0000
+Message-ID: <337949.patch.5a1c3f5557dd@nixpkgs.nixlore.dev>
 In-Reply-To: <337949@nixpkgs.nixlore.dev>
 References: <337949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337949/commits/21a75e0916edc7268ac0b7aad178a800304e4ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337949/commits/5a1c3f5557ddfc7eee8ba5c75f7063c76db6564b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a831099452985732c8725c6b693bb0f93522294)
+As originally mentioned in #331868, feishin now [1] depends on Electron v31,
+which was not packaged at the time (#325428).
+It has since been fixed (by #333907).
+
+[1]: https://github.com/jeffvli/feishin/blob/f2beeef/package.json#L234
+
+(cherry picked from commit 3d159512d943d3868b393c2050776c01b828daa6)
 ---
- pkgs/by-name/fe/feishin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fe/feishin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index c506b2e3747b..d3f9e50deece 100644
+index d3f9e50deece..b0c1d682f305 100644
 --- a/pkgs/by-name/fe/feishin/package.nix
 +++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -15,7 +15,7 @@ let
- 
-   src = fetchFromGitHub {
-     owner = "jeffvli";
--    repo = pname;
-+    repo = "feishin";
-     rev = "v${version}";
+@@ -3,7 +3,7 @@
+   stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  electron_30,
++  electron_31,
+   darwin,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -20,7 +20,7 @@ let
      hash = "sha256-UOY0wjWGK7sal/qQbbkHjFUIA49QtbO+Ei6hSTOyHWk=";
    };
-@@ -123,7 +123,7 @@ buildNpmPackage {
-         mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-         ln -s \
-           $out/share/feishin/resources/assets/icons/"$size"x"$size".png \
--          $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
-+          $out/share/icons/hicolor/"$size"x"$size"/apps/feishin.png
-       done
-     ''
-     + ''
-@@ -135,7 +135,7 @@ buildNpmPackage {
-       name = "feishin";
-       desktopName = "Feishin";
-       comment = "Full-featured Subsonic/Jellyfin compatible desktop music player";
--      icon = pname;
-+      icon = "feishin";
-       exec = "feishin %u";
-       categories = [
-         "Audio"
+ 
+-  electron = electron_30;
++  electron = electron_31;
+ in
+ buildNpmPackage {
+   inherit pname version;

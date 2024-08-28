@@ -1,38 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pystac-client: init at 0.8.3
-Date: Wed, 28 Aug 2024 08:56:37 +0000
-Message-ID: <337434.rc1734280429@nixpkgs.nixlore.dev>
-In-Reply-To: <337434.rc1731354304@nixpkgs.nixlore.dev>
-References: <337434@nixpkgs.nixlore.dev> <337434.rc1731354304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
+Date: Wed, 28 Aug 2024 08:57:00 +0000
+Message-ID: <337521.rc1734281219@nixpkgs.nixlore.dev>
+In-Reply-To: <337521.rc1733329272@nixpkgs.nixlore.dev>
+References: <337521@nixpkgs.nixlore.dev> <337521.rc1733329272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337434#discussion_r1734280429
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#discussion_r1734281219
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pystac-client/default.nix b/pkgs/development/python-modules/pystac-client/default.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
+> @@ -0,0 +1,77 @@
 > [...]
 > +
-> +  build-system = [ setuptools ];
+> +      cp -r $package/{node_modules,package.json} $out/lib/node_modules/prisma/$package
 > +
-> +  propagatedBuildInputs = [
-> +    pystac
-> +    python-dateutil
-> +    requests
-> +  ];
+> +      if [ -d $package/dist ]; then
+> +        cp -r $package/dist $out/lib/node_modules/prisma/$package
+> +      elif [ -d $package/build ]; then
+> +        cp -r $package/build $out/lib/node_modules/prisma/$package
+> +      fi
 
-This doesn't work. 
-
-```
-       error: attribute 'optional-dependencies' missing
-
-       at /home/imincik/Projects/nix/nixpkgs/code/pkgs/development/python-modules/pystac-client/default.nix:38:8:
-
-           37|     requests
-           38|   ] ++ pystac.optional-dependencies.validation;
-             |        ^
-           39|
-```
+No, the list of files necessary for each package is specified in the `files` property in the corresponding `package.json`.

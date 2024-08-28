@@ -1,29 +1,22 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Wed, 28 Aug 2024 07:42:34 +0000
-Message-ID: <337212.rc1734156704@nixpkgs.nixlore.dev>
-In-Reply-To: <337212.rc1733174292@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev> <337212.rc1733174292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-d2: add comment for disabling tests
+Date: Wed, 28 Aug 2024 07:52:49 +0000
+Message-ID: <337327.rc1734171544@nixpkgs.nixlore.dev>
+In-Reply-To: <337327.rc1730430800@nixpkgs.nixlore.dev>
+References: <337327@nixpkgs.nixlore.dev> <337327.rc1730430800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1734156704
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337327#discussion_r1734171544
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/amazon-cloudwatch-agent.nix b/nixos/tests/amazon-cloudwatch-agent.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      };
-> +
-> +    testScript = ''
-> +      start_all()
-> +
-> +      machine.wait_for_file("/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json")
-> +      machine.wait_for_file("/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.d/placeholder.json")
-> +      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
+> diff --git a/pkgs/by-name/md/mdbook-d2/package.nix b/pkgs/by-name/md/mdbook-d2/package.nix
+> @@ -17,6 +17,7 @@ rustPlatform.buildRustPackage rec {
+>    };
+>  
+>    cargoHash = "sha256-lZ92vvRYXEBMx6ka8RP1wXctf73QNp5rNE8n7O96AEc=";
+> +  # disabling tests because integration tests don't pass
 
-Opened an issue upstream: https://github.com/aws/amazon-cloudwatch-agent/issues/1320
-
-Will see if we can get away with either just touching that file to create an empty one or adding a logs configuration (not sure if it'll crash due to fake AWS credentials).
+Are we maybe missing to pretending $out/bin to PATH?

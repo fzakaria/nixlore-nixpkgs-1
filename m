@@ -1,62 +1,39 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ijq: 1.1.1 -> 1.1.2
-Date: Wed, 28 Aug 2024 15:52:19 +0000
-Message-ID: <337963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ijq: add update script
+Date: Wed, 28 Aug 2024 15:52:20 +0000
+Message-ID: <337963.patch.a2a5c1948adb@nixpkgs.nixlore.dev>
+In-Reply-To: <337963@nixpkgs.nixlore.dev>
+References: <337963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337963/commits/a2a5c1948adbaf5bd8218477453c33c05c0f50da
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add an update script.
-- Update from 1.1.1 -> 1.1.2 (https://git.sr.ht/~gpanders/ijq/refs/v1.1.2).
-
-## Things done
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ijq
-
-Result of `nixpkgs-review pr 337963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ijq
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ij/ijq/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/337963
-base-commit: 74c9f065d7c5d9bdefdecc71294e66e7f789aa9a
+diff --git a/pkgs/by-name/ij/ijq/package.nix b/pkgs/by-name/ij/ijq/package.nix
+index 69514ad3c648..b9f9680608f9 100644
+--- a/pkgs/by-name/ij/ijq/package.nix
++++ b/pkgs/by-name/ij/ijq/package.nix
+@@ -6,6 +6,7 @@
+   installShellFiles,
+   makeBinaryWrapper,
+   scdoc,
++  nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+@@ -43,6 +44,8 @@ buildGoModule rec {
+       --prefix PATH : "${lib.makeBinPath [ jq ]}"
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Interactive wrapper for jq";
+     mainProgram = "ijq";

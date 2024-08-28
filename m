@@ -1,24 +1,29 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
-Date: Wed, 28 Aug 2024 17:15:16 +0000
-Message-ID: <337109.rc1735038291@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 17:24:01 +0000
+Message-ID: <337109.rc1735048779@nixpkgs.nixlore.dev>
 In-Reply-To: <337109.patch.57805cab6449@nixpkgs.nixlore.dev>
 References: <337109@nixpkgs.nixlore.dev> <337109.patch.57805cab6449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1735038291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1735048779
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -91,6 +91,8 @@
->  
->  - [Proton Mail bridge](https://proton.me/mail/bridge), a desktop application that runs in the background, encrypting and decrypting messages as they enter and leave your computer. It lets you add your Proton Mail account to your favorite email client via IMAP/SMTP by creating a local email server on your computer.
->  
-> +- [qBittorrent-nox](https://github.com/qbittorrent/qBittorrent/wiki/Running-qBittorrent-without-X-server-(WebUI-only,-systemd-service-set-up,-Ubuntu-15.04-or-newer)), a headless web ui for qBittorrent. That allows a torrent client to run as a daemon on your computer.
+> diff --git a/nixos/modules/services/torrent/qbittorrent-nox.md b/nixos/modules/services/torrent/qbittorrent-nox.md
+> @@ -0,0 +1,17 @@
+> +# qBittorrent-nox {#module-services-torrent-qbittorrent-nox}
+> +
+> +qBittorrent-nox is available as a standalone package as `qbittorrent-nox`, it can be installed to test the program before setting up the service.
+> +
+> +## Configuration {#module-services-torrent-qbittorrent-nox-configuration}
+> +
 
 ```suggestion
-- [qBittorrent-nox](https://github.com/qbittorrent/qBittorrent/wiki/Running-qBittorrent-without-X-server-(WebUI-only,-systemd-service-set-up,-Ubuntu-15.04-or-newer)), a headless web ui for qBittorrent. That allows a torrent client to run as a daemon on your computer. Available as [services.qbittorrent-nox](#opt-services.qbittorrent-nox.enable).
 ```
+
+This can be removed to avoid one-entry "Table of Contents"
+
+You can also build the manual and look at it: `NIX_PATH=nixpkgs=$(pwd) nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux`

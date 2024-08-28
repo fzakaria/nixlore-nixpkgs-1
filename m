@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gimme-aws-creds: fix build override fido2 dependency
-Date: Wed, 28 Aug 2024 11:40:08 +0000
-Message-ID: <324373.rc1734523576@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 19:19:56 +0000
+Message-ID: <324373.rc1735178894@nixpkgs.nixlore.dev>
 In-Reply-To: <324373.rc1687093174@nixpkgs.nixlore.dev>
 References: <324373@nixpkgs.nixlore.dev> <324373.rc1687093174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373#discussion_r1734523576
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373#discussion_r1735178894
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >          format = "setuptools";
 > +        pyproject = null;
 
-Can we try to keep pyproject = true?
+@SuperSandro2000 OK. I think I found the way to make it work with pyproject. I added `build-system = [ super.setuptools-scm ];` in the override. So it uses setuptools.
+I also found that `ctap-keyring-device`, a dependency of `gimme-aws-creds` had the same problem for `fido2` so I also fixed that one.

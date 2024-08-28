@@ -1,130 +1,34 @@
-From: "fqidz" <meowthful127@gmail.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sfcgal: init at 1.5.2
-Date: Wed, 28 Aug 2024 22:46:24 +0000
-Message-ID: <338058.patch.4cc4221e41b8@nixpkgs.nixlore.dev>
-In-Reply-To: <338058@nixpkgs.nixlore.dev>
-References: <338058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/lact: init module
+Date: Wed, 28 Aug 2024 23:02:27 +0000
+Message-ID: <338059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338058/commits/4cc4221e41b8a421a1e4ff6a66db7fff4423551c
-X-GitHub-Login: fqidz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338059
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        |  6 ++++
- pkgs/by-name/sf/sfcgal/cmake-fix.patch | 37 +++++++++++++++++++++++
- pkgs/by-name/sf/sfcgal/package.nix     | 42 ++++++++++++++++++++++++++
- 3 files changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/sf/sfcgal/cmake-fix.patch
- create mode 100644 pkgs/by-name/sf/sfcgal/package.nix
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bfe5e59b86dd..82b1bdf62f91 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6994,6 +6994,12 @@
-     githubId = 1202014;
-     name = "Falco Peijnenburg";
-   };
-+  fqidz = {
-+    email = "faidz.arante@gmail.com";
-+    github = "fqidz";
-+    githubId = 82884264;
-+    name = "Faidz Arante";
-+  };
-   fragamus = {
-     email = "innovative.engineer@gmail.com";
-     github = "fragamus";
-diff --git a/pkgs/by-name/sf/sfcgal/cmake-fix.patch b/pkgs/by-name/sf/sfcgal/cmake-fix.patch
-new file mode 100644
-index 000000000000..7ba92b0cf1c4
---- /dev/null
-+++ b/pkgs/by-name/sf/sfcgal/cmake-fix.patch
-@@ -0,0 +1,37 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index a3babfae..11ea637c 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -209,7 +209,7 @@ if(NOT DEFINED CMAKE_INSTALL_LIBDIR)
-+   set(CMAKE_INSTALL_LIBDIR "${_LIBDIR_DEFAULT}" CACHE PATH "object code libraries (${_LIBDIR_DEFAULT})")
-+ endif()
-+ 
-+-SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}")
-++SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
-+ SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
-+ #SET(CMAKE_MACOSX_RPATH ON)
-+ 
-+diff --git a/sfcgal-config.in b/sfcgal-config.in
-+index a0e992c5..49615c13 100755
-+--- a/sfcgal-config.in
-++++ b/sfcgal-config.in
-+@@ -1,6 +1,6 @@
-+ #!/bin/sh
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-+ 
-+ usage()
-+ {
-+diff --git a/sfcgal.pc.in b/sfcgal.pc.in
-+index 968cb407..bf517d02 100644
-+--- a/sfcgal.pc.in
-++++ b/sfcgal.pc.in
-+@@ -1,6 +1,6 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+ exec_prefix=${prefix}
-+-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-+ includedir=${prefix}/include
-+ 
-+ Name: sfcgal
-diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
-new file mode 100644
-index 000000000000..50efa9ac749e
---- /dev/null
-+++ b/pkgs/by-name/sf/sfcgal/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  cmake,
-+  cgal,
-+  boost,
-+  mpfr,
-+  gmp,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sfcgal";
-+  version = "1.5.2";
-+
-+  src = fetchFromGitLab {
-+    owner = "sfcgal";
-+    repo = "SFCGAL";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-fK1PfLm6n05PhH/sT6N/hQtH5Z6+Xc1nUCS1NYpLDcY=";
-+  };
-+
-+  buildInputs = [
-+    cgal
-+    boost
-+    mpfr
-+    gmp
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  patches = [ ./cmake-fix.patch ];
-+
-+  meta = {
-+    description = "C++ wrapper library around CGAL with the aim of supporting ISO 191007:2013 and OGC Simple Features for 3D operations";
-+    homepage = "https://sfcgal.gitlab.io/SFCGAL/";
-+    changelog = "https://gitlab.com/sfcgal/SFCGAL/-/releases/v${finalAttrs.version}";
-+    license = lib.licenses.lgpl2;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.fqidz ];
-+  };
-+})
+Adds a module for LACT, with settings, and an option for enabling GPU overclocking.
+
+Supersedes #317611.
+
+## Things done
+
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338059
+base-commit: 4694fa695ce7195446b07d507c2f1ffe3b3037fc

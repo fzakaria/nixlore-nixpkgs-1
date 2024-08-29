@@ -1,15 +1,27 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-fido2-firmware: init at 2.4.1
-Date: Thu, 29 Aug 2024 16:59:39 +0000
-Message-ID: <337951.c2318382567@nixpkgs.nixlore.dev>
-In-Reply-To: <337951@nixpkgs.nixlore.dev>
-References: <337951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: fix darwin builds
+Date: Thu, 29 Aug 2024 17:00:32 +0000
+Message-ID: <337681.rc1736729154@nixpkgs.nixlore.dev>
+In-Reply-To: <337681.patch.af241d460784@nixpkgs.nixlore.dev>
+References: <337681@nixpkgs.nixlore.dev> <337681.patch.af241d460784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337951#issuecomment-2318382567
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337681#discussion_r1736729154
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, [I initially packaged the nitrokey firmware](https://github.com/ngi-nix/nitrokey-firmware/commits?author=sbruder) as part of Summer of Nix 2022. It’s great to see it now being included into nixpkgs. Could you please include me as a co-author of the commits of this and the related PRs that are based on the previous work? That would be great to indicate the provenance of the code, as there is nothing right now that links the new PRs to the initial work from 2022. However, I don’t have the time to continue working on this, so I can’t be a maintainer for the packages.
+> diff --git a/pkgs/development/python-modules/raylib-python-cffi/default.nix b/pkgs/development/python-modules/raylib-python-cffi/default.nix
+> @@ -9,9 +11,19 @@
+> [...]
+> +  inherit (darwin.apple_sdk.frameworks)
+> +    OpenGL
+> +    Cocoa
+> +    IOKit
+> +    CoreFoundation
+> +    CoreVideo
+> +    ;
+> +in
+
+The more common way to do this is to take each of these as arguments to the expression instead of `darwin` and then inherit them when calling this package similarly to here: https://github.com/mattpolzin/nixpkgs/blob/master//pkgs/top-level/python-packages.nix#L78..L80

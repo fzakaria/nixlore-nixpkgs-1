@@ -1,21 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teams-for-linux: 1.4.27 -> 1.9.5
-Date: Thu, 29 Aug 2024 00:43:45 +0000
-Message-ID: <337868.rc1735432696@nixpkgs.nixlore.dev>
-In-Reply-To: <337868.rc1735426578@nixpkgs.nixlore.dev>
-References: <337868@nixpkgs.nixlore.dev> <337868.rc1735426578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] textpieces: 4.0.6 -> 4.1.0
+Date: Thu, 29 Aug 2024 00:51:24 +0000
+Message-ID: <337865.r2267488434@nixpkgs.nixlore.dev>
+In-Reply-To: <337865@nixpkgs.nixlore.dev>
+References: <337865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337868#discussion_r1735432696
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337865#pullrequestreview-2267488434
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-> @@ -0,0 +1,128 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
+Approved.
 
-You're right, looks like buildNpmPackage already uses stdenv.
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

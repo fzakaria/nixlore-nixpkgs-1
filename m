@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-emacs-bindings: init at 2016-10-07
-Date: Thu, 22 Aug 2024 21:30:11 +0000
-Message-ID: <267414.merged.1724362211@nixpkgs.nixlore.dev>
-In-Reply-To: <267414@nixpkgs.nixlore.dev>
-References: <267414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init Modular Portable Service Layer, proof of concept
+Date: Thu, 29 Aug 2024 20:04:55 +0000
+Message-ID: <267111.c2318850916@nixpkgs.nixlore.dev>
+In-Reply-To: <267111@nixpkgs.nixlore.dev>
+References: <267111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267414
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267111#issuecomment-2318850916
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a1c8b8257524ef1ca0eb00f4a0f1b293790e8d9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/announcing-services-flake/41338/13

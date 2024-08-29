@@ -1,49 +1,31 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.phply: use python conventions
-Date: Thu, 29 Aug 2024 16:18:13 +0000
-Message-ID: <338217.patch.6228b8ea76c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python3Packages.translate-toolkit: use hash
+Date: Thu, 29 Aug 2024 16:18:14 +0000
+Message-ID: <338217.patch.ab987a64e53b@nixpkgs.nixlore.dev>
 In-Reply-To: <338217@nixpkgs.nixlore.dev>
 References: <338217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338217/commits/6228b8ea76c5d4f91b5639fa01add7ff84e5ccfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338217/commits/ab987a64e53b15befe9870697feea0d0ffd47de9
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phply/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/translate-toolkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/phply/default.nix b/pkgs/development/python-modules/phply/default.nix
-index 5844e92d2807..b3550f79a49f 100644
---- a/pkgs/development/python-modules/phply/default.nix
-+++ b/pkgs/development/python-modules/phply/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   ply,
-   pytestCheckHook,
- }:
-@@ -10,12 +11,15 @@ buildPythonPackage rec {
-   pname = "phply";
-   version = "1.2.6";
- 
-+  pyproject = true;
-+
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
+index 0db2168149a6..89bc4a2fde54 100644
+--- a/pkgs/development/python-modules/translate-toolkit/default.nix
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
    src = fetchPypi {
--    pname = "phply";
--    inherit version;
--    sha256 = "sha256-Cyd3TShfUHo0RYBaBfj7KZj1bXCScPeLiSCLZbDYSRc=";
-+    inherit pname version;
-+    hash = "sha256-Cyd3TShfUHo0RYBaBfj7KZj1bXCScPeLiSCLZbDYSRc=";
+     pname = "translate_toolkit";
+     inherit version;
+-    sha256 = "sha256-95zIAelFSNK5+f1GY8DUgHPDQBS5K+9ULjXaSaa0wWM=";
++    hash = "sha256-95zIAelFSNK5+f1GY8DUgHPDQBS5K+9ULjXaSaa0wWM=";
    };
  
-+  build-system = [ setuptools ];
-+
-   dependencies = [ ply ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+   dependencies = [

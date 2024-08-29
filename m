@@ -1,15 +1,17 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsCross.mingwW64.abseil-cpp` and `pkgsCross.mingw32.abseil-cpp`
-Date: Thu, 29 Aug 2024 11:57:04 +0000
-Message-ID: <338152.c2317439944@nixpkgs.nixlore.dev>
-In-Reply-To: <338152@nixpkgs.nixlore.dev>
-References: <338152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-08-24 -> 2024-08-29
+Date: Thu, 29 Aug 2024 12:00:58 +0000
+Message-ID: <338126.r2268513133@nixpkgs.nixlore.dev>
+In-Reply-To: <338126@nixpkgs.nixlore.dev>
+References: <338126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338152#issuecomment-2317439944
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338126#pullrequestreview-2268513133
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to note - I also have a flake that uses nixpkgs with `crossSystem.config` set to `x86-w64-mingw32` and have the same issue.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>

@@ -1,47 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 9.5.8 -> 9.5.9
-Date: Thu, 29 Aug 2024 19:25:40 +0000
-Message-ID: <338252.patch.48b042c485ee@nixpkgs.nixlore.dev>
-In-Reply-To: <338252@nixpkgs.nixlore.dev>
-References: <338252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use a consistent meta.priority default
+Date: Thu, 29 Aug 2024 19:26:48 +0000
+Message-ID: <338223.rc1737000925@nixpkgs.nixlore.dev>
+In-Reply-To: <338223.rc1736710248@nixpkgs.nixlore.dev>
+References: <338223@nixpkgs.nixlore.dev> <338223.rc1736710248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338252/commits/48b042c485eee3af4bc6f338995fe45dda5d21b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338223#discussion_r1737000925
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/fonts/powerline-symbols/default.nix b/pkgs/data/fonts/powerline-symbols/default.nix
+> @@ -5,7 +5,7 @@ let
+>  in runCommand "powerline-symbols-${version}" {
+>    meta = {
+>      inherit (powerline.meta) license;
+> -    priority = (powerline.meta.priority or 0) + 1;
+> +    priority = (powerline.meta.priority or lib.meta.defaultPriority) + 1;
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 666e812a691b..fd66967da051 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -12,13 +12,13 @@ buildGoModule rec {
-   # See https://docs.mattermost.com/upgrade/extended-support-release.html
-   # When a new ESR version is available (e.g. 8.1.x -> 9.5.x), update
-   # the version regex in passthru.updateScript as well.
--  version = "9.5.8";
-+  version = "9.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost";
-     rev = "v${version}";
--    hash = "sha256-WK3O1t2mMqftH8EB12g1/xzQnnmJxSsBjaGrRk0Hypw=";
-+    hash = "sha256-mGTLn1aV6pB/ubqtYYF1zNRAaLj5IsdQTLhf1LzcNho=";
-   };
- 
-   # Needed because buildGoModule does not support go workspaces yet.
-@@ -34,7 +34,7 @@ buildGoModule rec {
- 
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    hash = "sha256-gUp/Y0hI3oZkyTnEvyNXtHtPx77MC5zz+Z4b0FdrsqM=";
-+    hash = "sha256-TgaRDIxGBoow1//99bGpp91HNYgdWRnoS09EDAFcHDs=";
-   };
- 
-   # Makes nix-update-script pick up the fetchurl for the webapp.
+I think it's meant to make the powerline symbols not cause a conflict with the Python powerline application, from which they're copied.
+
+They're the same:
+
+```
+$ nix-build --no-out-link -A powerline -A powerline-symbols | xargs fd -tf 'otf|conf' | xargs sha1sum | sort | rg -A1 -- -symbols-2.8.3
+15dc17df4158eef4e0605d3637b903269aa61754  /nix/store/23alb0rgiixp6n4s2givj5406j7xv2fq-powerline-symbols-2.8.3/etc/fonts/conf.d/10-powerline-symbols.conf
+15dc17df4158eef4e0605d3637b903269aa61754  /nix/store/2dcvqi45pdi191y5rkqa1igz6988xjkc-python3.12-powerline-2.8.3/etc/fonts/conf.d/10-powerline-symbols.conf
+--
+b5eff3c621132f75195c2cef18ba06d65547646b  /nix/store/23alb0rgiixp6n4s2givj5406j7xv2fq-powerline-symbols-2.8.3/share/fonts/OTF/PowerlineSymbols.otf
+b5eff3c621132f75195c2cef18ba06d65547646b  /nix/store/2dcvqi45pdi191y5rkqa1igz6988xjkc-python3.12-powerline-2.8.3/share/fonts/OTF/PowerlineSymbols.otf
+```
+
+So I think we're restoring the author's intent. If there's a conflict between these packages, prefer the source package over the derived package.

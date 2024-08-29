@@ -1,47 +1,53 @@
-From: "cgahr" <cgahr@users.noreply.github.com>
+From: "Constantin Gahr" <constantin.gahr@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dwl: 0.6 -> 0.7
-Date: Thu, 29 Aug 2024 16:35:26 +0000
-Message-ID: <338222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dwl: 0.6 -> 0.7
+Date: Thu, 29 Aug 2024 16:35:27 +0000
+Message-ID: <338222.patch.415ba70c9d98@nixpkgs.nixlore.dev>
+In-Reply-To: <338222@nixpkgs.nixlore.dev>
+References: <338222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338222/commits/415ba70c9d985d0be1491e46cb946b98e65d0f17
 X-GitHub-Login: cgahr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dw/dwl/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338222
-base-commit: f88fcce1ab93691f5cbdcbfab2a5da6df426c092
+diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
+index 152d5000c22d..24bf5a7ca242 100644
+--- a/pkgs/by-name/dw/dwl/package.nix
++++ b/pkgs/by-name/dw/dwl/package.nix
+@@ -38,14 +38,14 @@
+ assert withCustomConfigH -> (configH != null);
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dwl";
+-  version = "0.6";
++  version = "0.7";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "dwl";
+     repo = "dwl";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-fygUzEi4bgopesvHByfpatkLFYI98qozJOUBNM2t9Mg=";
++    hash = "sha256-7SoCITrbMrlfL4Z4hVyPpjB9RrrjLXHP9C5t1DVXBBA=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4be7ec3ca2cd..d2b52af80284 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29540,7 +29540,7 @@ with pkgs;
+   dyff = callPackage ../development/tools/dyff { };
+ 
+   dwl = callPackage ../by-name/dw/dwl/package.nix {
+-    wlroots = wlroots_0_17;
++    wlroots = wlroots_0_18;
+   };
+ 
+   dwm = callPackage ../applications/window-managers/dwm {

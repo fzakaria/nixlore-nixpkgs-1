@@ -1,13 +1,13 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wl-restart: init at 0.2.0
-Date: Thu, 29 Aug 2024 04:27:56 +0000
-Message-ID: <337887.rc1735551023@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 04:32:00 +0000
+Message-ID: <337887.rc1735553229@nixpkgs.nixlore.dev>
 In-Reply-To: <337887.rc1735548928@nixpkgs.nixlore.dev>
 References: <337887@nixpkgs.nixlore.dev> <337887.rc1735548928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337887#discussion_r1735551023
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337887#discussion_r1735553229
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    install -Dt $out/bin wl-restart
 
-@dotlambda Only docs install by cmake automaticly.
+That's simply not true.

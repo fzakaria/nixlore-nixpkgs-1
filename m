@@ -1,32 +1,15 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: fix disallowedRequisites check
-Date: Thu, 29 Aug 2024 20:38:12 +0000
-Message-ID: <338261.patch.deec4c2213f8@nixpkgs.nixlore.dev>
-In-Reply-To: <338261@nixpkgs.nixlore.dev>
-References: <338261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: Re-enable some tests
+Date: Thu, 29 Aug 2024 20:42:10 +0000
+Message-ID: <338070.c2318944009@nixpkgs.nixlore.dev>
+In-Reply-To: <338070@nixpkgs.nixlore.dev>
+References: <338070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338261/commits/deec4c2213f8bbe95c517403d96f0f8864c22d5c
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338070#issuecomment-2318944009
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://nix.dev/manual/nix/2.18/release-notes/rl-2.2 or https://nix.dev/manual/nix/2.18/language/advanced-attributes#adv-attr-outputChecks
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index b40ffac4a3a6..674d714c84dc 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -147,7 +147,7 @@ in {
-       find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
-     '';
-     # check that the above patching actually works
--    disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
-+    outputChecks.out.disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
- 
-     cmakeFlagsArray = [
-       # Don't use downloaded dependencies. At the end of the configurePhase one
+FYI ultimately the issue is because 1) zsh is not isolated (is it because macos has sandbox = false by default?) and 2) nix-darwin configures zshenv so that when $HOME is not ~, it will dump to stderr from gpg-connect-agent. So while this fix should unblock the package builds on darwin, the IN_NIX_SHELL part may be unnecessary once https://github.com/LnL7/nix-darwin/pull/1051 is merged. (The patch that removes unnecessary test skips is still useful regardless.)

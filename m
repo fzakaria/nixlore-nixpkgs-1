@@ -1,30 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.68 -> 0.69
-Date: Thu, 29 Aug 2024 05:38:00 +0000
-Message-ID: <337880.c2316754005@nixpkgs.nixlore.dev>
-In-Reply-To: <337880@nixpkgs.nixlore.dev>
-References: <337880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
+Date: Thu, 29 Aug 2024 05:38:07 +0000
+Message-ID: <338010.rc1735595184@nixpkgs.nixlore.dev>
+In-Reply-To: <338010.patch.eb93347a3b01@nixpkgs.nixlore.dev>
+References: <338010@nixpkgs.nixlore.dev> <338010.patch.eb93347a3b01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337880#issuecomment-2316754005
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010#discussion_r1735595184
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will need an `iwd` update. Otherwise fails to build on `gcc-15` as:
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+> @@ -1,67 +1,58 @@
+> [...]
+> +      ert-runner
+> +      f
+> +      git
+> +      noflet
+> +      package-build
+> +      s
+> +      servant
+> +      shell-split-string
 
-```
-iwd>   CC       src/common.o
-iwd> wired/ethdev.c: In function 'ethdev_init':
-iwd> wired/ethdev.c:765:30: error: passing argument 2 of 'l_netlink_send' makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
-iwd>   765 |         l_netlink_send(rtnl, RTM_GETLINK, NLM_F_DUMP, &msg, sizeof(msg),
-iwd>       |                              ^~~~~~~~~~~
-iwd>       |                              |
-iwd>       |                              int
-iwd> In file included from /nix/store/q7gxd3jrkpkfrwmjchprvn5fg8di0dz6-ell-0.68-dev/include/ell/ell.h:36,
-iwd>                  from wired/ethdev.c:38:
-iwd> /nix/store/q7gxd3jrkpkfrwmjchprvn5fg8di0dz6-ell-0.68-dev/include/ell/netlink.h:34:59: note: expected 'struct l_netlink_message *' but argument is of type 'int'
-iwd>    34 |                                 struct l_netlink_message *message,
-iwd>       |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
-```
+Usually, elisp packages are directly listed as parameters at the top of this file and added as `packageRequires`.  Is there a reason to break the convention here?

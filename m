@@ -1,30 +1,34 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkPythonMetaPackage: init meta package function (and psycopg2-binary)
-Date: Thu, 29 Aug 2024 15:19:30 +0000
-Message-ID: <337621.rc1736467010@nixpkgs.nixlore.dev>
-In-Reply-To: <337621.rc1736335355@nixpkgs.nixlore.dev>
-References: <337621@nixpkgs.nixlore.dev> <337621.rc1736335355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.pyopencl: try to enable tests
+Date: Thu, 29 Aug 2024 15:24:50 +0000
+Message-ID: <337923.c2318132203@nixpkgs.nixlore.dev>
+In-Reply-To: <337923@nixpkgs.nixlore.dev>
+References: <337923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337621#discussion_r1736467010
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337923#issuecomment-2318132203
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/meta-package.nix b/pkgs/development/interpreters/python/meta-package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +}:
-> +{
-> +  pname,
-> +  version,
-> +  dependencies ? [ ],
-> +  optional-dependencies ? { },
-> +  passthru ? { },
-> +  meta ? { },
+Result of `nixpkgs-review pr 337923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's a bit of a philosophical question :sweat_smile: 
+  16 packages built:
 
-Either we consider it as `psycopg2-binary` functionality provided by `psycopg2`, under the license terms of `psycopg2`.
-Or we leave it empty, just inheriting homepage & description. I'm OK with either.
+- python311Packages.loopy
+- python311Packages.loopy.dist
+- python311Packages.pyopencl
+- python311Packages.pyopencl.dist
+- python311Packages.reikna
+- python311Packages.reikna.dist
+- python311Packages.sasmodels
+- python311Packages.sasmodels.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist

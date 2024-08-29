@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.factorio: remove `with lib;`
-Date: Thu, 29 Aug 2024 22:42:22 +0000
-Message-ID: <338052.merged.1724971342@nixpkgs.nixlore.dev>
-In-Reply-To: <338052@nixpkgs.nixlore.dev>
-References: <338052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: Fix ignoring
+Date: Thu, 29 Aug 2024 22:43:56 +0000
+Message-ID: <337591.r2270377630@nixpkgs.nixlore.dev>
+In-Reply-To: <337591@nixpkgs.nixlore.dev>
+References: <337591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338052
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337591#pullrequestreview-2270377630
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e65bab0ec883ed2d7a2281cc6dd386ab9da9cba3.
+Changes requested.
+
+Agree with @tie; requesting changes for that.

@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
-Date: Thu, 29 Aug 2024 17:33:37 +0000
-Message-ID: <337109.r2269626824@nixpkgs.nixlore.dev>
-In-Reply-To: <337109@nixpkgs.nixlore.dev>
-References: <337109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
+Date: Thu, 29 Aug 2024 18:25:30 +0000
+Message-ID: <337289.c2318571311@nixpkgs.nixlore.dev>
+In-Reply-To: <337289@nixpkgs.nixlore.dev>
+References: <337289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#pullrequestreview-2269626824
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2318571311
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Heh, I guess I expected a nicer error message. Anyway, I quickly found it in the release notes so maybe that's good enough.

@@ -1,13 +1,13 @@
-From: "rcmlz" <rcmlz@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filius: init at 2.6.1
-Date: Thu, 29 Aug 2024 13:03:40 +0000
-Message-ID: <326102.rc1736168127@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 13:47:26 +0000
+Message-ID: <326102.rc1736248403@nixpkgs.nixlore.dev>
 In-Reply-To: <326102.rc1735367085@nixpkgs.nixlore.dev>
 References: <326102@nixpkgs.nixlore.dev> <326102.rc1735367085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#discussion_r1736168127
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#discussion_r1736248403
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # - Unselect "Save Error Pages" and hit "Save Page" again.
 > +  # - Wait for the archive link to be generated and copy it to the url field - adjust hash accordingly.
 
-Thank you @donovanglover for your support. Do you suggest we build the application from source instead of downloading the .jar ? (from https://www.lernsoftware-filius.de/Herunterladen)
+well that's what my pr was trying to do ;-;

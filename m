@@ -1,15 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgraphs: 0.6.13 -> 0.6.17
-Date: Thu, 29 Aug 2024 00:29:51 +0000
-Message-ID: <333191.merged.1724891391@nixpkgs.nixlore.dev>
-In-Reply-To: <333191@nixpkgs.nixlore.dev>
-References: <333191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.blis: 0.7.11 -> 1.0.0
+Date: Thu, 29 Aug 2024 00:42:05 +0000
+Message-ID: <333221.c2316506774@nixpkgs.nixlore.dev>
+In-Reply-To: <333221@nixpkgs.nixlore.dev>
+References: <333221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333191
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333221#issuecomment-2316506774
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8c6bddde1057fd8bf899f2529519f5bafbfb50d.
+> > It breaks thinc
+> 
+> Then we need an overlay there
+
+Thinc is a Python package, that won't work.

@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Thu, 29 Aug 2024 04:47:22 +0000
-Message-ID: <325541.rc1735562293@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.rc1735463231@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.rc1735463231@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 08:42:42 +0000
+Message-ID: <325541.c2317041303@nixpkgs.nixlore.dev>
+In-Reply-To: <325541@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1735562293
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#issuecomment-2317041303
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +      ${python.pythonOnBuildForHost.interpreter} manage.py collectstatic --no-input
-> +      ${python.pythonOnBuildForHost.interpreter} manage.py compress
-> +    '';
-> +
-> +  dependencies = with python.pkgs; [
-> +    aeidon
-> +    ahocorasick-rs
-> +    borgbackup
-
-Another alternative would be removing the dependency outright and adding borgbackup to the module's `$PATH`.
+I did, though at the time I wasn't aware of the newer Python package conventions. (missing the `sha256` to `hash` was an oversight though)

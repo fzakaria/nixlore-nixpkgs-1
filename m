@@ -1,13 +1,13 @@
-From: "rcmlz" <rcmlz@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filius: init at 2.6.1
-Date: Thu, 29 Aug 2024 14:58:59 +0000
-Message-ID: <326102.rc1736414562@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 17:59:50 +0000
+Message-ID: <326102.rc1736841398@nixpkgs.nixlore.dev>
 In-Reply-To: <326102.rc1735367085@nixpkgs.nixlore.dev>
 References: <326102@nixpkgs.nixlore.dev> <326102.rc1735367085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#discussion_r1736414562
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#discussion_r1736841398
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # - Unselect "Save Error Pages" and hit "Save Page" again.
 > +  # - Wait for the archive link to be generated and copy it to the url field - adjust hash accordingly.
 
-Updating the jar-download from 2.5.1 to 2.6.1 took me 5 Minutes. I guess I would have to invest much more time to go down the build-ourself-road.
+I'm not familiar with Java packaging so I don't know why building from source would be difficult here. Try finding a reviewer that recently merged a Java program like this.
 
-I suppose updating yearly before school starts to a new version is enough for a start. Most teacher would not switch to a new version of a software during a term anyway - just to be save.
-
-I would prefer to simply use the .jar file and not build from gitlab.
+Fun fact: Last time I used Java was when [Java 8](https://javaalmanac.io/jdk/8/) was new

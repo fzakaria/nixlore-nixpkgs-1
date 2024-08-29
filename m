@@ -1,27 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 4
-Date: Thu, 29 Aug 2024 23:16:28 +0000
-Message-ID: <335631.rc1737461873@nixpkgs.nixlore.dev>
-In-Reply-To: <335631.rc1737459366@nixpkgs.nixlore.dev>
-References: <335631@nixpkgs.nixlore.dev> <335631.rc1737459366@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 23:21:02 +0000
+Message-ID: <335631.r2270584729@nixpkgs.nixlore.dev>
+In-Reply-To: <335631@nixpkgs.nixlore.dev>
+References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#discussion_r1737461873
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#pullrequestreview-2270584729
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
-> @@ -1,27 +1,23 @@
-> [...]
->    cfg = config.virtualisation.xen;
->  in
->  
->  {
->    imports = [
-> -    (mkRemovedOptionModule [ "virtualisation" "xen" "qemu" ] "You don't need this option anymore, it will work without it.")
-> -    (mkRenamedOptionModule [ "virtualisation" "xen" "qemu-package" ] [ "virtualisation" "xen" "package-qemu" ])
-> +    (lib.mkRemovedOptionModule [ "virtualisation" "xen" "qemu" ] "You don't need this option lib.anymore, it will work without it.")
+Approved.
 
-then I will leave it out for now. thanks for the heads up.
+whew
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

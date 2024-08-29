@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal-hifi: 5.15.0 -> 5.16.0, closes #333713
-Date: Thu, 29 Aug 2024 05:17:17 +0000
-Message-ID: <336516.c2316734148@nixpkgs.nixlore.dev>
-In-Reply-To: <336516@nixpkgs.nixlore.dev>
-References: <336516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.05] kanidm: 1.2.3 -> 1.3.3
+Date: Thu, 29 Aug 2024 08:25:21 +0000
+Message-ID: <336528.c2317006687@nixpkgs.nixlore.dev>
+In-Reply-To: <336528@nixpkgs.nixlore.dev>
+References: <336528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336516#issuecomment-2316734148
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336528#issuecomment-2317006687
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force-pushed with the change for `wrapsGAppsHook3`, ready for merge after checks pass
+@adamcstephens Timed out again on Hydra. The build itself finishes in one hour but the check phase gets stuck compiling the tests apparently.

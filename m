@@ -1,17 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "not522" <not522@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustlings: init at 6.2.0
-Date: Thu, 29 Aug 2024 02:46:07 +0000
-Message-ID: <334610.r2267575501@nixpkgs.nixlore.dev>
-In-Reply-To: <334610@nixpkgs.nixlore.dev>
-References: <334610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.boto3-stubs: 1.34.160 -> 1.34.161, python312Packages.botocore-stubs: 1.34.160 -> 1.34.161
+Date: Thu, 29 Aug 2024 03:28:32 +0000
+Message-ID: <334781.c2316643870@nixpkgs.nixlore.dev>
+In-Reply-To: <334781@nixpkgs.nixlore.dev>
+References: <334781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334610#pullrequestreview-2267575501
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781#issuecomment-2316643870
+X-GitHub-Login: not522
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> optuna has upstream issue for supporting python3.12 so until that, we can disable for 3.12
+> https://github.com/optuna/optuna/issues/5000
 
-Basic functionality tested; works.
+Hi, I'm one of the maintainers of Optuna.
+Optuna already supports Python 3.12, and the issue just tracks maintainers' tasks.
+If you have any trouble with Optuna, please let me know.

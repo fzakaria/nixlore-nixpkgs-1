@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.pyopencl: try to enable tests
-Date: Thu, 29 Aug 2024 15:14:36 +0000
-Message-ID: <337923.rc1736452587@nixpkgs.nixlore.dev>
-In-Reply-To: <337923.rc1734680046@nixpkgs.nixlore.dev>
-References: <337923@nixpkgs.nixlore.dev> <337923.rc1734680046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spoofdpi: init at 0.10.12
+Date: Thu, 29 Aug 2024 15:15:55 +0000
+Message-ID: <337795.c2318054048@nixpkgs.nixlore.dev>
+In-Reply-To: <337795@nixpkgs.nixlore.dev>
+References: <337795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337923#discussion_r1736452587
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337795#issuecomment-2318054048
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-> @@ -71,10 +71,11 @@ buildPythonPackage rec {
->      rm -rf pyopencl
->    '';
->  
-> -  # gcc: error: pygpu_language_opencl.cpp: No such file or directory
-> -  doCheck = false;
-> -
-> -  pythonImportsCheck = [ "pyopencl" ];
-> +  pythonImportsCheck = [
+> i'll do a "update" draft PR bc newer version released.
 
-Well, it has been fixed in https://github.com/NixOS/nixpkgs/pull/336885.
-This PR has became quite minor.
+It's better to - Update the package here, squash the commits, then force push.

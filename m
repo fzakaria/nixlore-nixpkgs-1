@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
-Date: Thu, 29 Aug 2024 12:52:23 +0000
-Message-ID: <332413.c2317573256@nixpkgs.nixlore.dev>
-In-Reply-To: <332413@nixpkgs.nixlore.dev>
-References: <332413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediawiki: add resetUserEmail script
+Date: Thu, 29 Aug 2024 14:04:54 +0000
+Message-ID: <332325.merged.1724940294@nixpkgs.nixlore.dev>
+In-Reply-To: <332325@nixpkgs.nixlore.dev>
+References: <332325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#issuecomment-2317573256
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332325
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should, but there's no rush on that.
+Merged into master as 58ac9a4a4ec8387b494f7845bbaa549f72a5bc00.

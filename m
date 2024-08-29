@@ -1,37 +1,64 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] taler-wallet-core: 0.12.12 -> 0.13.1
-Date: Thu, 29 Aug 2024 13:25:32 +0000
-Message-ID: <338184.patch.d7eba9f04bdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] taler-exchange: use `finalAttrs`, remove `with lib;`
+Date: Thu, 29 Aug 2024 13:25:33 +0000
+Message-ID: <338184.patch.ff66c8df7cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <338184@nixpkgs.nixlore.dev>
 References: <338184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338184/commits/d7eba9f04bdd6626dd7f454f66dee17bf5ff1ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338184/commits/ff66c8df7cd451cbb819b4597ec9bca2c5d20f3c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taler-wallet-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/taler-exchange/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
-index 7e1434e64aed..fd92ccb2a577 100644
---- a/pkgs/by-name/ta/taler-wallet-core/package.nix
-+++ b/pkgs/by-name/ta/taler-wallet-core/package.nix
-@@ -37,12 +37,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taler-wallet-core";
--  version = "0.12.12";
-+  version = "0.13.1";
+diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
+index 5460db04a5e4..cc604913c6ea 100644
+--- a/pkgs/by-name/ta/taler-exchange/package.nix
++++ b/pkgs/by-name/ta/taler-exchange/package.nix
+@@ -20,16 +20,13 @@
+   texinfo,
+ }:
+ 
+-let
+-  version = "0.12.0";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "taler-exchange";
+-  inherit version;
++  version = "0.12.0";
  
    src = fetchgit {
-     url = "https://git.taler.net/wallet-core.git";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-36P74gRFSdDzyas/OFyjdwnoIT3sjVmSs/N4ozld7sE=";
-+    hash = "sha256-1TM2kD4HfL3QPzZ3Xzq5Sfycevf94Pkw7HpEoMkujN8=";
+     url = "https://git.taler.net/exchange.git";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     hash = "sha256-yHRRMlqFA2OiFg0rBVzn7130wyVaxKn2dChFTPnVtbs=";
    };
+@@ -80,7 +77,7 @@ stdenv.mkDerivation {
  
-   nativeBuildInputs = [
+   checkTarget = "check";
+ 
+-  meta = with lib; {
++  meta = {
+     description = ''
+       Taler is an electronic payment system providing the ability to pay
+       anonymously using digital cash.  Taler consists of a network protocol
+@@ -93,8 +90,8 @@ stdenv.mkDerivation {
+     '';
+     homepage = "https://taler.net/";
+     changelog = "https://git.taler.net/exchange.git/tree/ChangeLog";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ astro ];
+-    platforms = platforms.linux;
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ astro ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

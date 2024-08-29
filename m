@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apple-cursor: 2.0.0 -> 2.0.1
-Date: Thu, 29 Aug 2024 15:25:57 +0000
-Message-ID: <336881.c2318142479@nixpkgs.nixlore.dev>
-In-Reply-To: <336881@nixpkgs.nixlore.dev>
-References: <336881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webmesh: 0.1.2 -> 0.17.1
+Date: Thu, 29 Aug 2024 16:52:24 +0000
+Message-ID: <336948.r2269512211@nixpkgs.nixlore.dev>
+In-Reply-To: <336948@nixpkgs.nixlore.dev>
+References: <336948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336881#issuecomment-2318142479
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336948#pullrequestreview-2269512211
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4487
+Result of `nixpkgs-review pr 336948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- webmesh
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

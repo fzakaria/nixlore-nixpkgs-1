@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.vector: 1.4.1 -> 1.5.1
-Date: Thu, 29 Aug 2024 22:35:45 +0000
-Message-ID: <337651.c2319178464@nixpkgs.nixlore.dev>
-In-Reply-To: <337651@nixpkgs.nixlore.dev>
-References: <337651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.foundationdb: remove `with lib;`
+Date: Thu, 29 Aug 2024 22:40:43 +0000
+Message-ID: <338047.merged.1724971243@nixpkgs.nixlore.dev>
+In-Reply-To: <338047@nixpkgs.nixlore.dev>
+References: <338047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337651#issuecomment-2319178464
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338047
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337651` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+Merged into master as 4ab494051401717a3e1768ac8dea4596c7cb0436.

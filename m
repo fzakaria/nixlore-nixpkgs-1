@@ -1,45 +1,70 @@
-From: "Dovydas Kersys" <dovydas@kersys.lt>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tidal-hifi: 5.15.0 -> 5.16.0
-Date: Thu, 29 Aug 2024 16:55:09 +0000
-Message-ID: <338226.patch.4066d40822a7@nixpkgs.nixlore.dev>
-In-Reply-To: <338226@nixpkgs.nixlore.dev>
-References: <338226@nixpkgs.nixlore.dev>
+Subject: maintainers/scripts/build.nix isn't ignoring empty dirs in pkg/by-name
+Date: Thu, 29 Aug 2024 16:55:57 +0000
+Message-ID: <338227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338226/commits/4066d40822a7310d3152adec7574b5481ed8f9f6
-X-GitHub-Login: dxwil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338227
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tidal-hifi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-index c76c6c6a4f86..46a00ab1acee 100644
---- a/pkgs/applications/audio/tidal-hifi/default.nix
-+++ b/pkgs/applications/audio/tidal-hifi/default.nix
-@@ -37,11 +37,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tidal-hifi";
--  version = "5.15.0";
-+  version = "5.16.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${finalAttrs.version}/tidal-hifi_${finalAttrs.version}_amd64.deb";
--    sha256 = "sha256-0OXNynf56On+emLO0ZfNIcoT3GEhSXdoQhfxapLYYic=";
-+    sha256 = "sha256-gDinm7kILm4SKlWmaJ1grwRuketGs/aWlJfNEF+AIRo=";
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/Mastermindzh/tidal-hifi";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ qbit spikespaz ];
--    platforms = lib.platforms.linux;
-+    platforms = [ "x86_64-linux" ];
-     mainProgram = "tidal-hifi";
-   };
- })
+maintainers/scripts/build.nix fails if there is an empty directory in pkgs/by-name:
+```
+error:
+       … while calling the 'concatMap' builtin
+
+         at /home/katexochen/katexochen/nixpkgs/lib/lists.nix:433:10:
+
+          432|     if isList x
+          433|     then concatMap (y: flatten y) x
+             |          ^
+          434|     else [x];
+
+       … while evaluating a branch condition
+
+         at /home/katexochen/katexochen/nixpkgs/lib/lists.nix:432:5:
+
+          431|   flatten = x:
+          432|     if isList x
+             |     ^
+          433|     then concatMap (y: flatten y) x
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: getting status of '/home/katexochen/katexochen/nixpkgs/pkgs/by-name/fo/foobar/package.nix': No such file or directory
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. mkdir -p pkgs/by-name/fo/foobar
+2. nix-build maintainers/scripts/build.nix --argstr maintainer katexochen
+
+### Expected behavior
+
+Ignore the empty directory. As it is basically non-existing for git, one often runs into situations when switching branches etc. where there is an empty directory left.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338227

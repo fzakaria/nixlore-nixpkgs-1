@@ -1,22 +1,28 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: home-manager problem with gtk settings
-Date: Thu, 29 Aug 2024 17:25:23 +0000
-Message-ID: <338209.c2318439606@nixpkgs.nixlore.dev>
-In-Reply-To: <338209@nixpkgs.nixlore.dev>
-References: <338209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycaption: 2.2.11 -> 2.2.12
+Date: Thu, 29 Aug 2024 17:27:04 +0000
+Message-ID: <338219.rc1736780021@nixpkgs.nixlore.dev>
+In-Reply-To: <338219.patch.5f5e0589c809@nixpkgs.nixlore.dev>
+References: <338219@nixpkgs.nixlore.dev> <338219.patch.5f5e0589c809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338209#issuecomment-2318439606
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338219#discussion_r1736780021
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-**sie 29 17:28:33 87a9f8f3b6a231 hm-activate-vo7[4222]: Existing file '/home/vo7/.config/gtk-4.0/settings.ini' is in the way of '/nix/store/n7940bc89z3nrl5rzdcmny1a54kvq00s-home-manager-files>
-sie 29 17:28:34 87a9f8f3b6a231 hm-activate-vo7[4222]: Existing file '/home/vo7/.config/gtk-3.0/settings.ini' is in the way of '/nix/store/n7940bc89z3nrl5rzdcmny1a54kvq00s-home-manager-files>**
-```
+> diff --git a/pkgs/development/python-modules/pycaption/default.nix b/pkgs/development/python-modules/pycaption/default.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>      owner = "pbs";
+>      repo = "pycaption";
+>      rev = "refs/tags/${version}";
+> -    hash = "sha256-ae3aldx/8nRnqut7py2KmqETQuAUt2wpDwFA/30UiGg=";
+> +    hash = "sha256-vdSoqNWEubK0np14EiI/hRbrEx0722qg6Ggcpmhz8FM=";
+>    };
+>  
+>    nativeBuildInputs = [ setuptools ];
 
-You will need to move or remove these two files before rebuilding your home-manager configuration.
-
-Also, issues with home-manager should be reported on their tracker.
+```suggestion
+  build-system = [ setuptools ];
+```

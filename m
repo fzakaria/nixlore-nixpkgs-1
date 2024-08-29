@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
-Date: Thu, 29 Aug 2024 18:25:30 +0000
-Message-ID: <337289.c2318571311@nixpkgs.nixlore.dev>
-In-Reply-To: <337289@nixpkgs.nixlore.dev>
-References: <337289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic: 0.7.0-unstable-2024-08-10 -> 0.8.0
+Date: Thu, 29 Aug 2024 18:35:41 +0000
+Message-ID: <337535.r2269797893@nixpkgs.nixlore.dev>
+In-Reply-To: <337535@nixpkgs.nixlore.dev>
+References: <337535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2318571311
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337535#pullrequestreview-2269797893
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, I guess I expected a nicer error message. Anyway, I quickly found it in the release notes so maybe that's good enough.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

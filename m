@@ -1,127 +1,68 @@
-From: "akesson" <akesson@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DVC: No module named 'google.auth'
-Date: Thu, 29 Aug 2024 09:52:22 +0000
-Message-ID: <338146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/ec2-nixops: fix build
+Date: Thu, 29 Aug 2024 09:54:23 +0000
+Message-ID: <338147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338146
-X-GitHub-Login: akesson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338147
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After adding
-```nix
-buildInputs = [
-   (dvc.override { enableGoogle = true; })
-   # ... 
-]
+## Description of changes
+
+- change image format to qcow2
+- add 10 minute meta.timeout
+- add 2 minute timeout to ssh check
+
+Image format change is needed to fix build, after #226214 it seem to only accept qcow2 here:
+https://www.github.com/NixOS/nixpkgs/blob/4dfe798decc582285d0d4e3ec426db524ca1b10f/nixos/tests/common/ec2.nix#L40-L41
+
+Timeout for ssh may not be necessary, but I had one off run that was somehow stuck there.
+This should fail early and skip ~8 minutes of just waiting for it if happens again (full test run only lasts 1 minute on average).
+
+Fixes build of `nixosTests.ec2-nixops` (last successful run was `2021-01-22`):
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.ec2-nixops.x86_64-linux
+https://hydra.nixos.org/build/270756187
+
+Error log:
+```text
+qemu-img: /build/tmp/vm-state-machine/machine.qcow2: Image is not in qcow2 format
+Could not open backing image.
+...
+subprocess.CalledProcessError: Command '['qemu-img', 'create', '-f', 'qcow2', '-F', 'qcow2', '-o', 'backing_file=/nix/store/6icvvcj844r8c70fy4lwnbm9ccw419a4-nixos-amazon-image-24.11pre-git-x86_64-linux/nixos-amazon-image-24.11pre-git-x86_64-linux.vhd', '/build/tmp/vm-state-machine/machine.qcow2']' returned non-zero exit status 1.
 ```
-to my `flake.nix` and loading it with `nix develop`
+## Things done
 
-it works fine, except for:
-`dvc push` which returns with:
-> unexpected error - No module named 'google.auth'
-
-### Steps To Reproduce
-See above
-
-### Expected behavior
-It should be able to load the google.auth module (well, it should work...)
-
-### Additional context
-
-I don't know much about Nix, but from what I can see [dvc-gs](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/python-modules/dvc-gs/default.nix) uses [gcsfs](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/python-modules/gcsfs/default.nix) which uses google-auth.
-
-What stands out to me is that **gcsfs** sets `propagatedBuildInputs` to include `google-auth` and **dvc-gs** set it to include `gcsfs` but **dvc** doesn't set it at all. I don't know if that is important or not...
-
-Output of dvc push -v
-<pre>
-024-08-29 11:32:00,539 DEBUG: v3.54.1, CPython 3.12.4 on macOS-14.6.1-arm64-arm-64bit
-2024-08-29 11:32:00,539 DEBUG: command: /nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/bin/dvc push -v
-2024-08-29 11:32:01,302 ERROR: unexpected error - No module named 'google.auth'
-Traceback (most recent call last):
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/cli/__init__.py", line 211, in main
-    ret = cmd.do_run()
-          ^^^^^^^^^^^^
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/cli/command.py", line 27, in do_run
-    return self.run()
-           ^^^^^^^^^^
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/commands/data_sync.py", line 64, in run
-    processed_files_count = self.repo.push(
-                            ^^^^^^^^^^^^^^^
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/repo/__init__.py", line 58, in wrapper
-    return f(repo, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/repo/push.py", line 92, in push
-    _remote = self.cloud.get_remote(name=remote)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/data_cloud.py", line 92, in get_remote
-    cls, config, fs_path = get_cloud_fs(self.repo.config, name=name)
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/x8hrn3qa32v37wn7jg4b7lzbh3d4q2n7-python3.12-dvc-3.54.1/lib/python3.12/site-packages/dvc/fs/__init__.py", line 167, in get_cloud_fs
-    extras = cls._get_kwargs_from_urls(url)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/azq2r0n0bri6b44an6zb7bfil05msybf-python3.12-dvc-gs-3.0.1/lib/python3.12/site-packages/dvc_gs/__init__.py", line 90, in _get_kwargs_from_urls
-    from gcsfs import GCSFileSystem
-  File "/nix/store/dfa0mv20v9i7a4vqbr5mljyf32li15ps-python3.12-gcsfs-2024.2.0/lib/python3.12/site-packages/gcsfs/__init__.py", line 5, in <module>
-    from .core import GCSFileSystem
-  File "/nix/store/dfa0mv20v9i7a4vqbr5mljyf32li15ps-python3.12-gcsfs-2024.2.0/lib/python3.12/site-packages/gcsfs/core.py", line 25, in <module>
-    from .checkers import get_consistency_checker
-  File "/nix/store/dfa0mv20v9i7a4vqbr5mljyf32li15ps-python3.12-gcsfs-2024.2.0/lib/python3.12/site-packages/gcsfs/checkers.py", line 6, in <module>
-    from .retry import ChecksumError
-  File "/nix/store/dfa0mv20v9i7a4vqbr5mljyf32li15ps-python3.12-gcsfs-2024.2.0/lib/python3.12/site-packages/gcsfs/retry.py", line 7, in <module>
-    import google.auth.exceptions
-ModuleNotFoundError: No module named 'google.auth'
-
-2024-08-29 11:32:01,328 DEBUG: Version info for developers:
-DVC version: 3.54.1
--------------------
-Platform: Python 3.12.4 on macOS-14.6.1-arm64-arm-64bit
-Subprojects:
-        dvc_data = 3.16.5
-        dvc_objects = 5.1.0
-        dvc_render = 1.0.2
-        dvc_task = 0.4.0
-        scmrepo = 3.3.7
-Supports:
-        gs (gcsfs = 2024.2.0),
-        http (aiohttp = 3.10.2, aiohttp-retry = 2.8.3),
-        https (aiohttp = 3.10.2, aiohttp-retry = 2.8.3)
-Config:
-        Global: /Users/hakesson/Library/Application Support/dvc
-        System: /Library/Application Support/dvc
-Cache types: reflink, hardlink, symlink
-Cache directory: apfs on /dev/disk3s1s1
-Caches: local
-Remotes: gs
-Workspace directory: apfs on /dev/disk3s1s1
-Repo: dvc, git
-Repo.site_cache_dir: /Library/Caches/dvc/repo/0c097259c25324814e8f324c880871d4
-
-</pre>
-
-### Notify maintainers
-
-@fabaff @CMCDragonkai
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.6.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.23.3`
- - nixpkgs: `/nix/store/h1v7aq3k9wy0i5l53cirm7kka7fsipji-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338146
+GitHub: https://github.com/NixOS/nixpkgs/pull/338147
+base-commit: dd6c0ee128ae96cbb32855741ec85576a1368c1c

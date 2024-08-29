@@ -1,15 +1,28 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spoofdpi: init at 0.10.12
-Date: Thu, 29 Aug 2024 19:56:21 +0000
-Message-ID: <337795.c2318828334@nixpkgs.nixlore.dev>
-In-Reply-To: <337795@nixpkgs.nixlore.dev>
-References: <337795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: fix darwin builds
+Date: Thu, 29 Aug 2024 20:07:44 +0000
+Message-ID: <337681.c2318857394@nixpkgs.nixlore.dev>
+In-Reply-To: <337681@nixpkgs.nixlore.dev>
+References: <337681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337795#issuecomment-2318828334
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337681#issuecomment-2318857394
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TYSM, y'all!
+Result of `nixpkgs-review pr 337681` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- eepers
+
+  6 packages built:
+
+- python311Packages.raylib-python-cffi
+- python311Packages.raylib-python-cffi.dist
+- python312Packages.raylib-python-cffi
+- python312Packages.raylib-python-cffi.dist
+- raylib
+- raylib-games

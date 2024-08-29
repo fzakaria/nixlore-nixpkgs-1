@@ -1,67 +1,53 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] zeromq: create and install man pages
-Date: Thu, 29 Aug 2024 00:17:46 +0000
-Message-ID: <338064.patch.774ed1996184@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zeromq: add passthru.tests
+Date: Thu, 29 Aug 2024 00:17:47 +0000
+Message-ID: <338064.patch.a0eb45841d2b@nixpkgs.nixlore.dev>
 In-Reply-To: <338064@nixpkgs.nixlore.dev>
 References: <338064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064/commits/774ed19961843d91316b9020e925e390b3caeeef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064/commits/a0eb45841d2b9fb312968a5a8f31be3c7e43c55e
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zeromq/4.x.nix | 25 +++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/development/libraries/zeromq/4.x.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
-index be4bf7575868..3c3933e400c5 100644
+index 3c3933e400c5..c5738c77a08a 100644
 --- a/pkgs/development/libraries/zeromq/4.x.nix
 +++ b/pkgs/development/libraries/zeromq/4.x.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   libsodium,
+@@ -8,6 +8,13 @@
    asciidoc,
-+  xmlto,
+   xmlto,
    enableDrafts ? false,
++  # for passthru.tests
++  azmq,
++  cppzmq,
++  czmq,
++  zmqpp,
++  ffmpeg,
++  python3,
  }:
  
-@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     asciidoc
-+    xmlto
-   ];
- 
-   buildInputs = [ libsodium ];
-@@ -40,6 +42,29 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace '$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
+ stdenv.mkDerivation (finalAttrs: {
+@@ -65,6 +72,17 @@ stdenv.mkDerivation (finalAttrs: {
+     install -vDm644 -t "$out/share/man/man7" ../doc/*.7
    '';
  
-+  postBuild = ''
-+    # From https://gitlab.archlinux.org/archlinux/packaging/packages/zeromq/-/blob/main/PKGBUILD
-+    # man pages aren't created when using cmake
-+    # https://github.com/zeromq/libzmq/issues/4160
-+    pushd ../doc
-+    for FILE in *.txt; do
-+        asciidoc \
-+            -d manpage \
-+            -b docbook \
-+            -f asciidoc.conf \
-+            -a zmq_version="${finalAttrs.version}" \
-+            "''${FILE}"
-+        xmlto --skip-validation man "''${FILE%.txt}.xml"
-+    done
-+    popd
-+  '';
-+
-+  postInstall = ''
-+    # Install manually created man pages
-+    install -vDm644 -t "$out/share/man/man3" ../doc/*.3
-+    install -vDm644 -t "$out/share/man/man7" ../doc/*.7
-+  '';
++  passthru.tests = {
++    inherit
++      azmq
++      cppzmq
++      czmq
++      zmqpp
++      ;
++    pyzmq = python3.pkgs.pyzmq;
++    ffmpeg = ffmpeg.override { withZmq = true; };
++  };
 +
    meta = {
      branch = "4";

@@ -1,29 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Thu, 29 Aug 2024 01:50:22 +0000
-Message-ID: <325541.rc1735466464@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.patch.a3645d08b40a@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.patch.a3645d08b40a@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 01:50:49 +0000
+Message-ID: <325541.rc1735466665@nixpkgs.nixlore.dev>
+In-Reply-To: <325541.patch.1bcf1661fc37@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev> <325541.patch.1bcf1661fc37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1735466464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1735466665
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/development/python-modules/translation-finder/default.nix b/pkgs/development/python-modules/translation-finder/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
 > +
-> +  pyproject = true;
-> +  build-system = [ setuptools-scm ];
+> +buildPythonPackage rec {
+> +  pname = "translation-finder";
+> +  version = "2.16";
 > +
 > +  src = fetchPypi {
-> +    pname = "translate_toolkit";
+> +    pname = "translation-finder";
 > +    inherit version;
-> +    sha256 = "sha256-95zIAelFSNK5+f1GY8DUgHPDQBS5K+9ULjXaSaa0wWM=";
 
 ```suggestion
-    hash = "sha256-95zIAelFSNK5+f1GY8DUgHPDQBS5K+9ULjXaSaa0wWM=";
+    inherit pname version;
 ```

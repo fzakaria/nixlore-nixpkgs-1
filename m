@@ -1,13 +1,13 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gpt4all: 2.8.0 -> 3.2.1
-Date: Thu, 29 Aug 2024 14:50:09 +0000
-Message-ID: <337747.rc1736392194@nixpkgs.nixlore.dev>
-In-Reply-To: <337747.patch.abcf14644a7a@nixpkgs.nixlore.dev>
-References: <337747@nixpkgs.nixlore.dev> <337747.patch.abcf14644a7a@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 14:58:53 +0000
+Message-ID: <337747.rc1736414323@nixpkgs.nixlore.dev>
+In-Reply-To: <337747.rc1736392194@nixpkgs.nixlore.dev>
+References: <337747@nixpkgs.nixlore.dev> <337747.rc1736392194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337747#discussion_r1736392194
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337747#discussion_r1736414323
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "-DKOMPUTE_OPT_USE_BUILT_IN_FMT=OFF"
 > +    "-DLOCAL_EMBEDDING_MODEL_PATH=${finalAttrs.embed_model}"
 
-This line is probably unnecessary with the CMakeLists.txt changes.
+Removed.

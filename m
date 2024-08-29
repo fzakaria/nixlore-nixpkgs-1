@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "git-aven" <git-aven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcpkg: 2024.07.12 -> 2024.08.23
-Date: Thu, 29 Aug 2024 04:45:38 +0000
-Message-ID: <338103.patch.f50034b1bb30@nixpkgs.nixlore.dev>
-In-Reply-To: <338103@nixpkgs.nixlore.dev>
-References: <338103@nixpkgs.nixlore.dev>
+Subject: Package request: Navicat Premium Lite
+Date: Thu, 29 Aug 2024 04:50:07 +0000
+Message-ID: <338104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338103/commits/f50034b1bb304341f1e8dd85d2e0f4988de24ea1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338104
+X-GitHub-Login: git-aven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vc/vcpkg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-index 98c040af0d25..703ff4d0600d 100644
---- a/pkgs/by-name/vc/vcpkg/package.nix
-+++ b/pkgs/by-name/vc/vcpkg/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "vcpkg";
--  version = "2024.07.12";
-+  version = "2024.08.23";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vcpkg";
-     rev = finalAttrs.version;
--    hash = "sha256-WE+BeF9BYR9/Gmi60g6ApXsWQ2vch2N6XhH1A9HAHsc=";
-+    hash = "sha256-cJOy7DG5Ea5cpnHvUiv70FV2ULrevs64Bu5eBJi9BLs=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
+Navicat Premium Lite is a compact version of Navicat, packed with the core features needed for users who primarily need to perform basic database operations.
+
+**Metadata**
+
+* homepage URL: https://navicat.com
+* source URL: https://navicat.com/en/products/navicat-premium-lite
+* license:
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338104

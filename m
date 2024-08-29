@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
-Date: Thu, 29 Aug 2024 16:25:12 +0000
-Message-ID: <337109.c2318292248@nixpkgs.nixlore.dev>
-In-Reply-To: <337109@nixpkgs.nixlore.dev>
-References: <337109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syshud: 0-unstable-2024-08-10 -> 0-unstable-2024-08-24
+Date: Thu, 29 Aug 2024 16:26:39 +0000
+Message-ID: <337415.merged.1724948799@nixpkgs.nixlore.dev>
+In-Reply-To: <337415@nixpkgs.nixlore.dev>
+References: <337415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#issuecomment-2318292248
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337415
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What kind of test would you want sense this a a ui?
-
-Something like this: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/bittorrent.nix
+Merged into master as a1a0f19f00dec364495697c2a8891ed8cff6e0b9.

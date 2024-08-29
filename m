@@ -1,31 +1,25 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.6.2 -> 0.6.3
-Date: Thu, 29 Aug 2024 16:35:41 +0000
-Message-ID: <338204.c2318317932@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 16:36:17 +0000
+Message-ID: <338204.c2318319538@nixpkgs.nixlore.dev>
 In-Reply-To: <338204@nixpkgs.nixlore.dev>
 References: <338204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338204#issuecomment-2318317932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338204#issuecomment-2318319538
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338204` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 338204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
-- open-webui
-- open-webui.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 
-  97 packages built:
+  103 packages built:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
@@ -33,6 +27,8 @@ Result of `nixpkgs-review pr 338204` run on aarch64-linux [1](https://github.com
 - marimo.dist (python312Packages.marimo.dist)
 - nbqa
 - nbqa.dist
+- open-webui
+- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.instructor
@@ -42,6 +38,8 @@ Result of `nixpkgs-review pr 338204` run on aarch64-linux [1](https://github.com
 - python311Packages.langchain-aws.dist
 - python311Packages.langchain-azure-dynamic-sessions
 - python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
@@ -86,6 +84,8 @@ Result of `nixpkgs-review pr 338204` run on aarch64-linux [1](https://github.com
 - python312Packages.langchain-aws.dist
 - python312Packages.langchain-azure-dynamic-sessions
 - python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core

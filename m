@@ -1,15 +1,29 @@
-From: "bjk2k" <bjk2k@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: darwin-fix
-Date: Thu, 29 Aug 2024 17:51:56 +0000
-Message-ID: <338033.c2318495921@nixpkgs.nixlore.dev>
-In-Reply-To: <338033@nixpkgs.nixlore.dev>
-References: <338033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spoofdpi: init at 0.10.12
+Date: Thu, 29 Aug 2024 17:55:46 +0000
+Message-ID: <337795.rc1736834293@nixpkgs.nixlore.dev>
+In-Reply-To: <337795.rc1736570484@nixpkgs.nixlore.dev>
+References: <337795@nixpkgs.nixlore.dev> <337795.rc1736570484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338033#issuecomment-2318495921
-X-GitHub-Login: bjk2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337795#discussion_r1736834293
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this 👍🏻
+> diff --git a/pkgs/by-name/sp/spoofdpi/package.nix b/pkgs/by-name/sp/spoofdpi/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  vendorHash = "sha256-47Gt5SI6VXq4+1T0LxFvQoYNk+JqTt3DonDXLfmFBzw=";
+> +
+> +  meta = {
+> +    homepage = "https://github.com/xvzc/SpoofDPI";
+> +    description = "A simple and fast anti-censorship tool written in Go";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.all;
+
+It's actually this
+
+https://github.com/NixOS/nixpkgs/blob/91b1ab3465a334c2de084e6945238e88c2d1a302/pkgs/build-support/go/module.nix#L314

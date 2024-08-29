@@ -1,24 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add function to generate a config file with out of band values
-Date: Wed, 28 Aug 2024 17:34:32 +0000
-Message-ID: <328472.r2266889234@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 03:22:14 +0000
+Message-ID: <328472.c2316638823@nixpkgs.nixlore.dev>
 In-Reply-To: <328472@nixpkgs.nixlore.dev>
 References: <328472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472#pullrequestreview-2266889234
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472#issuecomment-2316638823
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ElvishJerricco TBH I though about doing that before starting the PR but I didn’t think the PR would grow that big. It makes sense to have one now.
 
-I find this difficult to review, and not just because of the parts that ought to be separate PRs. I don't have a clear understanding of:
+But also I wanted to use the PR as a testing ground. Personally I like to write code to get a feel for a feature. But that’s why the PR is still draft also.
 
-- Why we need this
-- Why it's so complex
-- Why it has to add options to systemd services
-- How this is better than what we already do
-
-I think this needs a design document, bordering on the scale of an RFC, to define its motivation, design, and consideration of alternatives.
+I’ll explain in the RFC what’s the rationale between everything in the PR.

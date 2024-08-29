@@ -1,15 +1,15 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "gilest" <gilest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqld: 0.17.2 -> 0.22.22
-Date: Fri, 23 Aug 2024 21:44:53 +0000
-Message-ID: <290473.c2307849502@nixpkgs.nixlore.dev>
-In-Reply-To: <290473@nixpkgs.nixlore.dev>
-References: <290473@nixpkgs.nixlore.dev>
+Subject: Re: Service configuration for keyd is missing CAP_SETGID
+Date: Thu, 29 Aug 2024 02:41:54 +0000
+Message-ID: <290161.c2316606235@nixpkgs.nixlore.dev>
+In-Reply-To: <290161@nixpkgs.nixlore.dev>
+References: <290161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290473#issuecomment-2307849502
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290161#issuecomment-2316606235
+X-GitHub-Login: gilest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dit7ya Did you manage up update this package?
+Ran into the same issue today and can confirm that the suggested resolution fixes this issue

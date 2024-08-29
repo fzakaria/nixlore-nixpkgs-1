@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users.mysql: remove `with lib;`
-Date: Thu, 29 Aug 2024 21:41:11 +0000
-Message-ID: <338043.merged.1724967671@nixpkgs.nixlore.dev>
-In-Reply-To: <338043@nixpkgs.nixlore.dev>
-References: <338043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-include: 1.3.3 -> 1.4.0
+Date: Thu, 29 Aug 2024 21:46:01 +0000
+Message-ID: <337636.rc1737246608@nixpkgs.nixlore.dev>
+In-Reply-To: <337636.rc1732187955@nixpkgs.nixlore.dev>
+References: <337636@nixpkgs.nixlore.dev> <337636.rc1732187955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338043
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337636#discussion_r1737246608
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958348782dff7afc90c5f6112b3263bcb823754e.
+> diff --git a/pkgs/tools/misc/pandoc-include/default.nix b/pkgs/tools/misc/pandoc-include/default.nix
+> @@ -10,14 +10,14 @@
+> [...]
+>      owner = "DCsunset";
+>      repo = "pandoc-include";
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-8eTK7jTwxgSjlxEzjFlL5mzt4tBolmS6fSRnbXDWYJc=";
+> +    hash = "sha256-rhA+mPjwMoWwX0VIoSZ3aRmlgUy88eGyjSuM3BhyAAQ=";
+>    };
+>  
+>    nativeBuildInputs = [
+
+Yes

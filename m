@@ -1,47 +1,145 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notation: 1.1.1 -> 1.2.0
-Date: Thu, 29 Aug 2024 07:11:23 +0000
-Message-ID: <338121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notation: move to by-name
+Date: Thu, 29 Aug 2024 07:11:24 +0000
+Message-ID: <338121.patch.d931a1bebc81@nixpkgs.nixlore.dev>
+In-Reply-To: <338121@nixpkgs.nixlore.dev>
+References: <338121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338121/commits/d931a1bebc8128781495afb51672d35b647aad57
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/no/notation/package.nix     | 49 ++++++++++++++++++++++++
+ pkgs/tools/security/notation/default.nix | 49 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/no/notation/package.nix
+ delete mode 100644 pkgs/tools/security/notation/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338121
-base-commit: 0e80ac9b8f3b3f9265daf2b4e9ebeab5950591bc
+diff --git a/pkgs/by-name/no/notation/package.nix b/pkgs/by-name/no/notation/package.nix
+new file mode 100644
+index 000000000000..3afd7bd27f2f
+--- /dev/null
++++ b/pkgs/by-name/no/notation/package.nix
+@@ -0,0 +1,49 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, notation }:
++
++buildGoModule rec {
++  pname = "notation";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "notaryproject";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Pi4Ddlx8G4dRDz79yTiPBf6gf0wsvoE9CuyeVGrHst0=";
++  };
++
++  vendorHash = "sha256-REJPSBLXzIPAmxwzckufTqJvZCWUUkJLBmHTx2nv9QM=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  # This is a Go sub-module and cannot be built directly (e2e tests).
++  excludedPackages = [ "./test" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/notaryproject/notation/internal/version.Version=${version}"
++    "-X github.com/notaryproject/notation/internal/version.BuildMetadata="
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd notation \
++      --bash <($out/bin/notation completion bash) \
++      --fish <($out/bin/notation completion fish) \
++      --zsh <($out/bin/notation completion zsh)
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = notation;
++    command = "notation version";
++  };
++
++  meta = with lib; {
++    description = "CLI tool to sign and verify OCI artifacts and container images";
++    homepage = "https://notaryproject.dev/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ aaronjheng ];
++    mainProgram = "notation";
++  };
++}
+diff --git a/pkgs/tools/security/notation/default.nix b/pkgs/tools/security/notation/default.nix
+deleted file mode 100644
+index 3afd7bd27f2f..000000000000
+--- a/pkgs/tools/security/notation/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, notation }:
+-
+-buildGoModule rec {
+-  pname = "notation";
+-  version = "1.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "notaryproject";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-Pi4Ddlx8G4dRDz79yTiPBf6gf0wsvoE9CuyeVGrHst0=";
+-  };
+-
+-  vendorHash = "sha256-REJPSBLXzIPAmxwzckufTqJvZCWUUkJLBmHTx2nv9QM=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  # This is a Go sub-module and cannot be built directly (e2e tests).
+-  excludedPackages = [ "./test" ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/notaryproject/notation/internal/version.Version=${version}"
+-    "-X github.com/notaryproject/notation/internal/version.BuildMetadata="
+-  ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd notation \
+-      --bash <($out/bin/notation completion bash) \
+-      --fish <($out/bin/notation completion fish) \
+-      --zsh <($out/bin/notation completion zsh)
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = notation;
+-    command = "notation version";
+-  };
+-
+-  meta = with lib; {
+-    description = "CLI tool to sign and verify OCI artifacts and container images";
+-    homepage = "https://notaryproject.dev/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ aaronjheng ];
+-    mainProgram = "notation";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 00d7e4813468..974fd41b140f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10779,8 +10779,6 @@ with pkgs;
+ 
+   noisetorch = callPackage ../applications/audio/noisetorch { };
+ 
+-  notation = callPackage ../tools/security/notation { };
+-
+   notify-osd = callPackage ../applications/misc/notify-osd { };
+ 
+   notes = qt6Packages.callPackage ../applications/office/notes {

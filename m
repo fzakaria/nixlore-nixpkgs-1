@@ -1,27 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.deutschebahn: init at 3.0.3
-Date: Thu, 29 Aug 2024 16:09:02 +0000
-Message-ID: <338192.rc1736604538@nixpkgs.nixlore.dev>
-In-Reply-To: <338192.rc1736329831@nixpkgs.nixlore.dev>
-References: <338192@nixpkgs.nixlore.dev> <338192.rc1736329831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] openvpn-auth-ldap: Fix CVE-2024-28820
+Date: Thu, 29 Aug 2024 16:10:00 +0000
+Message-ID: <338216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338192#discussion_r1736604538
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338216
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/deutschebahn/default.nix b/pkgs/servers/home-assistant/custom-components/deutschebahn/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    schiene
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Unofficial HA DB Integration, due to removal as of Home Assistant 2022.11";
-> +    homepage = "https://github.com/FaserF/deutschebahn";
+Bot-based backport to `release-24.05`, triggered by a label in #337962.
 
-Ah, good catch!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338216
+base-commit: 63cd8b868cee0f1bb67392bc6a183d8ac778dc78

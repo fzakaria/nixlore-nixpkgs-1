@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.10.5-zen1 -> 6.10.7-zen1; linuxKernel.kernels.linux_lqx: 6.10.5-lqx1 -> 6.10.6-lqx1
-Date: Thu, 29 Aug 2024 07:12:48 +0000
-Message-ID: <338081.c2316875092@nixpkgs.nixlore.dev>
-In-Reply-To: <338081@nixpkgs.nixlore.dev>
-References: <338081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] _86Box: 4.1.1 -> 4.2
+Date: Thu, 29 Aug 2024 07:20:22 +0000
+Message-ID: <338116.c2316887744@nixpkgs.nixlore.dev>
+In-Reply-To: <338116@nixpkgs.nixlore.dev>
+References: <338116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338081#issuecomment-2316875092
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338116#issuecomment-2316887744
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build linuxKernels.kernels.linux_lqx
+Result of `nixpkgs-review pr 338116` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- _86Box
+- _86Box-with-roms

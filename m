@@ -1,17 +1,17 @@
-From: "bolives-hax" <bolives-hax@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libuv
-Date: Thu, 29 Aug 2024 06:52:33 +0000
-Message-ID: <338114.c2316843478@nixpkgs.nixlore.dev>
-In-Reply-To: <338114@nixpkgs.nixlore.dev>
-References: <338114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: 2.20.1 -> 2.20.2
+Date: Thu, 29 Aug 2024 06:52:58 +0000
+Message-ID: <338110.r2267829906@nixpkgs.nixlore.dev>
+In-Reply-To: <338110@nixpkgs.nixlore.dev>
+References: <338110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338114#issuecomment-2316843478
-X-GitHub-Login: bolives-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338110#pullrequestreview-2267829906
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sometimes filesystems cause issues, in some derivations tests relying on any fs related things are disabled for that reason. disabling a test should be pretty simple. This package fails on s390x for me as of `signal_multiple_loops`  just adding the test that fails for you in a likewise fashion to toDisable  = [ ... ] should work, your issuess seems to be highly fs dependent though.
+Approved.
 
-it may make sense to disable that test for everyone as to not make assumptions on fs syscalls/operations
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

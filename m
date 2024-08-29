@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testlib: init at 0.9.41
-Date: Thu, 29 Aug 2024 03:34:17 +0000
-Message-ID: <338072.rc1735523281@nixpkgs.nixlore.dev>
-In-Reply-To: <338072.patch.3495206296cf@nixpkgs.nixlore.dev>
-References: <338072@nixpkgs.nixlore.dev> <338072.patch.3495206296cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teams-for-linux: 1.4.27 -> 1.9.5
+Date: Thu, 29 Aug 2024 03:35:01 +0000
+Message-ID: <338089.r2267614820@nixpkgs.nixlore.dev>
+In-Reply-To: <338089@nixpkgs.nixlore.dev>
+References: <338089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338072#discussion_r1735523281
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338089#pullrequestreview-2267614820
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/testlib/package.nix b/pkgs/by-name/te/testlib/package.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +  fetchFromGitHub,
-> +  stdenv,
-> +  lib,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
+Approved.
 
-```suggestion
-stdenvNoCC.mkDerivation (finalAttrs: {
-```
+Result of `nixpkgs-review pr 338089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- teams-for-linux
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

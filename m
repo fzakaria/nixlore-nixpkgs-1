@@ -1,81 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: replace all pytest-cov patching outside of pythonPackages with pytest-cov-stub
-Date: Thu, 29 Aug 2024 02:17:24 +0000
-Message-ID: <336777.c2316585069@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 02:17:38 +0000
+Message-ID: <336777.merged.1724897858@nixpkgs.nixlore.dev>
 In-Reply-To: <336777@nixpkgs.nixlore.dev>
 References: <336777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336777#issuecomment-2316585069
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336777
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages failed to build:
-
-- ansible-later
-- ansible-later.dist
-- dep-scan
-- dep-scan.dist
-- telepresence
-- telepresence.dist
-
-  54 packages built:
-
-- authentik
-- autosuspend
-- autosuspend.dist
-- cmake-lint
-- cmake-lint.dist
-- codespell
-- codespell.dist
-- esphome
-- esphome.dist
-- gato
-- gato.dist
-- git-archive-all
-- git-archive-all.dist
-- git-pw
-- git-pw.dist
-- gpodder
-- home-assistant-custom-components.govee-lan
-- home-assistant-custom-components.mass
-- ioc-scan
-- ioc-scan.dist
-- kb
-- kb.dist
-- kube-hunter
-- kube-hunter.dist
-- makejinja
-- makejinja.dist
-- marge-bot
-- marge-bot.dist
-- paperless-ngx
-- pretalx
-- pretalx.dist
-- pretalx.static
-- protonvpn-gui
-- protonvpn-gui.dist
-- python311Packages.typed-settings
-- python311Packages.typed-settings.dist
-- python312Packages.typed-settings
-- python312Packages.typed-settings.dist
-- refurb
-- refurb.dist
-- snapcraft
-- snapcraft.dist
-- sshuttle
-- sshuttle.dist
-- sublime-music
-- sublime-music.dist
-- troubadix
-- troubadix.dist
-- trustymail
-- trustymail.dist
-- wapiti
-- wapiti.dist
-- zfs-replicate
-- zfs-replicate.dist
+Merged into master as c477a48699ef53d8195073914b3057d196a39540.

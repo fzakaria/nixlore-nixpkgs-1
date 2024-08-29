@@ -1,29 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "rcmlz" <rcmlz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli-extensions: Expose `mkAzExtension`
-Date: Thu, 29 Aug 2024 08:02:24 +0000
-Message-ID: <326519.c2316961882@nixpkgs.nixlore.dev>
-In-Reply-To: <326519@nixpkgs.nixlore.dev>
-References: <326519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius: init at 2.6.1
+Date: Thu, 29 Aug 2024 13:03:40 +0000
+Message-ID: <326102.rc1736168127@nixpkgs.nixlore.dev>
+In-Reply-To: <326102.rc1735367085@nixpkgs.nixlore.dev>
+References: <326102@nixpkgs.nixlore.dev> <326102.rc1735367085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326519#issuecomment-2316961882
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#discussion_r1736168127
+X-GitHub-Login: rcmlz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about this again, actually there isn't much magic about `mkAzExtension`. I'd assume that `.meta` isn't widely used outside of nixpkgs, so packaging an extension that isn't available in nixpkgs is as easy as 
+> diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +  # - Open https://www.lernsoftware-filius.de/Herunterladen and copy download link to clipboard.
+> +  #   (e.g. https://www.lernsoftware-filius.de/downloads/Setup/filius-2.5.1.zip)
+> +  # - identify the new version string.
+> +  version = "2.5.1";
+> +
+> +  # - Open http://web.archive.org and paste download link from clipboard into "Save Page Now" field and hit the "Save Page" button.
+> +  # - Unselect "Save Error Pages" and hit "Save Page" again.
+> +  # - Wait for the archive link to be generated and copy it to the url field - adjust hash accordingly.
 
-```nix
-myExt = python3.pkgs.buildPythonPackage {
-    pname = "";
-    version = "";
-    format = "wheel";
-    src = fetchurl {
-        url = "";
-        sha256 = "";
-    }
-}
-```
-
-You can just put that into `azure-cli.withExtensions [ myExt ]` and it will work as expected.
+Thank you @donovanglover for your support. Do you suggest we build the application from source instead of downloading the .jar ? (from https://www.lernsoftware-filius.de/Herunterladen)

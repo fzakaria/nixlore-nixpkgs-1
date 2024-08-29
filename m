@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-by-name: Mention who to ping for trouble
-Date: Thu, 29 Aug 2024 12:57:28 +0000
-Message-ID: <337120.merged.1724936248@nixpkgs.nixlore.dev>
-In-Reply-To: <337120@nixpkgs.nixlore.dev>
-References: <337120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
+Date: Thu, 29 Aug 2024 13:31:21 +0000
+Message-ID: <337289.c2317668695@nixpkgs.nixlore.dev>
+In-Reply-To: <337289@nixpkgs.nixlore.dev>
+References: <337289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337120
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2317668695
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b305dc2006b6882311e2996338e8df70d9cde690.
+> [...] It's a bit odd that I seem to be the only one?)
+
+Nope.
+
+![image](https://github.com/user-attachments/assets/ba57198e-3c34-427c-86e2-17799aae0846)

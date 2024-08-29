@@ -1,44 +1,49 @@
-From: "Burgess Chang" <bsc@brsvh.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-git: 0.7.0 -> 0.8.0
-Date: Thu, 29 Aug 2024 01:42:43 +0000
-Message-ID: <338074.patch.2bfd9aaa04dd@nixpkgs.nixlore.dev>
-In-Reply-To: <338074@nixpkgs.nixlore.dev>
-References: <338074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 2024.8.0 -> 2024.8.1
+Date: Thu, 29 Aug 2024 01:45:47 +0000
+Message-ID: <338075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338074/commits/2bfd9aaa04dd3873dfd49e66d924664f42f5800b
-X-GitHub-Login: brsvh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338075
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Burgess Chang <bsc@brsvh.org>
----
- pkgs/development/guile-modules/guile-git/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+https://github.com/esphome/esphome/releases/tag/2024.8.1
 
-diff --git a/pkgs/development/guile-modules/guile-git/default.nix b/pkgs/development/guile-modules/guile-git/default.nix
-index d2f6e8e5b2cb..b91d13a63745 100644
---- a/pkgs/development/guile-modules/guile-git/default.nix
-+++ b/pkgs/development/guile-modules/guile-git/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "guile-git";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitLab {
-     owner = "guile-git";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7xKs5Biq9HHOJbNILLU1oX8oPuEbti0uLMiobKz//bU=";
-+    hash = "sha256-EZ2uGyk1K2YCl/U7EzTKri6CEe8CGDRy4pNRVjp7ZZY=";
-   };
- 
-   strictDeps = true;
-@@ -48,4 +48,3 @@ stdenv.mkDerivation rec {
-     platforms = guile.meta.platforms;
-   };
- }
--
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338075
+base-commit: b1caafea3d2d88bfa3e925821dc34ac4df452d9b

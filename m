@@ -1,32 +1,32 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "ahydronous" <57762816+ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `tmp.nix`: mount `/tmp` on a `tmpfs`
-Date: Thu, 29 Aug 2024 13:18:18 +0000
-Message-ID: <338181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmp.nix: mount `/tmp` in a `tmpfs`
+Date: Thu, 29 Aug 2024 13:18:19 +0000
+Message-ID: <338181.patch.94d970d3e07d@nixpkgs.nixlore.dev>
+In-Reply-To: <338181@nixpkgs.nixlore.dev>
+References: <338181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338181/commits/94d970d3e07d384515eb96ca8dd0dd79ba53c27f
 X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Change the default config to clean `/tmp/` on boot, to be more in line with both the File Hierarchy Standard (FHS) and behavior of other large distros.
-
-## Things done
-`boot.tmp.cleanOnBoot` has had its default changed from `false` to `true`.
-
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/tmp.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338181
-base-commit: ce5c0904330b44954ad5983711fb33a791e7be90
+diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+index 150f4adaf3ee..ebef9ffdfcf3 100644
+--- a/nixos/modules/system/boot/tmp.nix
++++ b/nixos/modules/system/boot/tmp.nix
+@@ -33,7 +33,8 @@ in
+ 
+       useTmpfs = mkOption {
+         type = types.bool;
+-        default = false;
++        default = lib.versionAtLeast config.system.stateVersion "24.11";
++        defaultText = literalExpression "`true` if stateVersion is at least 24.11";
+         description = ''
+            Whether to mount a tmpfs on {file}`/tmp` during boot.
+ 

@@ -1,41 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.tellduslive: 0.10.11 -> 0.10.12
-Date: Thu, 29 Aug 2024 07:52:15 +0000
-Message-ID: <338130.patch.82469d4f7f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.tellduslive: refactor
+Date: Thu, 29 Aug 2024 07:52:16 +0000
+Message-ID: <338130.patch.e9b2c37d30d9@nixpkgs.nixlore.dev>
 In-Reply-To: <338130@nixpkgs.nixlore.dev>
 References: <338130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338130/commits/82469d4f7f1475faabe176cca05dd0e7db0896bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338130/commits/e9b2c37d30d93cee37bcd12a590b3a5b5dc3ecae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/molobrakos/tellduslive/compare/v0.10.11...v0.10.12
 ---
- pkgs/development/python-modules/tellduslive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tellduslive/default.nix      | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tellduslive/default.nix b/pkgs/development/python-modules/tellduslive/default.nix
-index 44fd11d24342..4ebfe1e62676 100644
+index 4ebfe1e62676..32382d635c7d 100644
 --- a/pkgs/development/python-modules/tellduslive/default.nix
 +++ b/pkgs/development/python-modules/tellduslive/default.nix
-@@ -10,7 +10,7 @@
+@@ -6,38 +6,41 @@
+   requests,
+   requests-oauthlib,
+   pythonOlder,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
    pname = "tellduslive";
--  version = "0.10.11";
-+  version = "0.10.12";
-   format = "setuptools";
+   version = "0.10.12";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "molobrakos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0aqhj6fq2z2qb4jyk23ygjicf5nlj8lkya7blkyqb7jra5k1gyg0";
-+    sha256 = "sha256-fWL+VSvoT+dT0jzD8DZEMxzTlqj4TYGCJPLpeui5q64=";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "tellduslive";
++    rev = "refs/tags/v${version}";
+     sha256 = "sha256-fWL+VSvoT+dT0jzD8DZEMxzTlqj4TYGCJPLpeui5q64=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     docopt
+     requests
+     requests-oauthlib
+   ];
+ 
+-  # Project has no tests
++  # Module has no tests
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "tellduslive" ];
+ 
+   meta = with lib; {
+     description = "Python module to communicate with Telldus Live";
+-    mainProgram = "tellduslive";
+     homepage = "https://github.com/molobrakos/tellduslive";
+-    license = with licenses; [ unlicense ];
++    license = licenses.unlicense;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "tellduslive";
+   };
+ }

@@ -1,17 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.22.19 -> 0.22.20
-Date: Thu, 29 Aug 2024 20:07:56 +0000
-Message-ID: <338028.r2270083878@nixpkgs.nixlore.dev>
-In-Reply-To: <338028@nixpkgs.nixlore.dev>
-References: <338028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ell: 0.68 -> 0.69
+Date: Thu, 29 Aug 2024 20:30:07 +0000
+Message-ID: <337880.c2318914600@nixpkgs.nixlore.dev>
+In-Reply-To: <337880@nixpkgs.nixlore.dev>
+References: <337880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338028#pullrequestreview-2270083878
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337880#issuecomment-2318914600
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Adding `iwd-2.20` on top should fix it.

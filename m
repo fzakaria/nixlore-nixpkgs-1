@@ -1,15 +1,29 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/modules/services/logging: Remove top-level with lib;
-Date: Wed, 28 Aug 2024 19:04:45 +0000
-Message-ID: <325936.c2316062391@nixpkgs.nixlore.dev>
-In-Reply-To: <325936@nixpkgs.nixlore.dev>
-References: <325936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] otb: init at 9.0.0
+Date: Thu, 29 Aug 2024 02:03:07 +0000
+Message-ID: <325630.rc1735473508@nixpkgs.nixlore.dev>
+In-Reply-To: <325630.rc1675561286@nixpkgs.nixlore.dev>
+References: <325630@nixpkgs.nixlore.dev> <325630.rc1675561286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325936#issuecomment-2316062391
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325630#discussion_r1735473508
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still looking for a review on this. It's been ready to merge for a month with no objections as far as I can see.
+> diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +      "-DOTB_BUILD_SAR=ON"
+> +      "-DOTB_BUILD_Segmentation=ON"
+> +      "-DOTB_BUILD_StereoProcessing=ON"
+> +      "-DBUILD_TESTING=OFF"
+> +    ];
+> +
+> +
+> +    propagatedBuildInputs = [
+
+Thanks @SuperSandro2000 !
+
+Currently those modules are not built with nix.

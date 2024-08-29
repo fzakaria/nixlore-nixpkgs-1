@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Wed, 28 Aug 2024 15:48:12 +0000
-Message-ID: <331011.rc1734926309@nixpkgs.nixlore.dev>
-In-Reply-To: <331011.rc1734367327@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev> <331011.rc1734367327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wp-cli: fix wrapper environment
+Date: Thu, 29 Aug 2024 00:29:09 +0000
+Message-ID: <331050.merged.1724891349@nixpkgs.nixlore.dev>
+In-Reply-To: <331050@nixpkgs.nixlore.dev>
+References: <331050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1734926309
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331050
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +}:
-> +let
-> +  versions = {
-> +    "0.9.0" = {
-> +      llvmPackages = llvmPackages_13;
-> +      hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
-> +      bootstrapHashes = {
-> +        "linux-aarch64" = "sha256:00m6nxp64nf6pwq407by52l8i0f2m4mw6hj17jbjdjd267b6sgri";
-
-SRI hashes with the bootstrap? I think I've tried that but the fetch builtin being used doesn't like that.
+Merged into master as eed04f24d5db24dcb9eba24604aba9930f5542e8.

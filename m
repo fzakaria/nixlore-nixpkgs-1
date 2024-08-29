@@ -1,28 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 2
-Date: Thu, 29 Aug 2024 23:01:00 +0000
-Message-ID: <335618.rc1737402867@nixpkgs.nixlore.dev>
-In-Reply-To: <335618.patch.0db184a1321a@nixpkgs.nixlore.dev>
-References: <335618@nixpkgs.nixlore.dev> <335618.patch.0db184a1321a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 4
+Date: Thu, 29 Aug 2024 23:06:44 +0000
+Message-ID: <335631.rc1737432522@nixpkgs.nixlore.dev>
+In-Reply-To: <335631.rc1735332242@nixpkgs.nixlore.dev>
+References: <335631@nixpkgs.nixlore.dev> <335631.rc1735332242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618#discussion_r1737402867
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#discussion_r1737432522
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/appservice-discord.nix b/nixos/modules/services/matrix/appservice-discord.nix
-> @@ -13,14 +10,14 @@ let
+> diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+> @@ -1,38 +1,35 @@
 > [...]
-> +      package = lib.mkPackageOption pkgs "matrix-appservice-discord" { };
+>            Whether to delete all files in {file}`/tmp` during boot.
+>          '';
+>        };
 >  
-> -      settings = mkOption rec {
-> -        # TODO: switch to types.config.json as prescribed by RFC42 once it's implemented
-> -        type = types.attrs;
-> -        apply = recursiveUpdate default;
-> +      settings = lib.mkOption rec {
-> +        # TODO: switch to lib.types.config.json as prescribed by RFC42 once it's implemented
+> -      tmpfsSize = mkOption {
+> -        type = types.oneOf [ types.str types.types.ints.positive ];
+> +      tmpfsSize = lib.mkOption {
+> +        type = lib.types.oneOf [ lib.types.str lib.types.types.ints.positive ];
 
-# 🔥 
-Interesting TODO...
+changed to `lib.types.ints.positive`

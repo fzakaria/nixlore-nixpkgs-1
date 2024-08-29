@@ -1,26 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: darwin-fix
-Date: Thu, 29 Aug 2024 08:20:13 +0000
-Message-ID: <338033.rc1735780951@nixpkgs.nixlore.dev>
-In-Reply-To: <338033.rc1735777253@nixpkgs.nixlore.dev>
-References: <338033@nixpkgs.nixlore.dev> <338033.rc1735777253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: 1.1.377 -> 1.1.378
+Date: Thu, 29 Aug 2024 08:27:25 +0000
+Message-ID: <337893.merged.1724920045@nixpkgs.nixlore.dev>
+In-Reply-To: <337893@nixpkgs.nixlore.dev>
+References: <337893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338033#discussion_r1735780951
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337893
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -132,6 +131,11 @@ buildPythonApplication rec {
->      '';
->    in ''
->      runHook preBuild
-> +
-> +    # Add the font by hand because fontconfig does not finds it in darwin
-> +    mkdir ./fonts/
-> +    cp "${(nerdfonts.override {fonts = ["NerdFontsSymbolsOnly"];})}/share/fonts/truetype/NerdFonts/SymbolsNerdFontMono-Regular.ttf" ./fonts/
-
-I'm not using macos, but someone is complaining about it here:
-https://github.com/NixOS/nixpkgs/issues/337987
+Merged into master as ee2a36db7a5c61aa5393cf910f099d71482ec21a.

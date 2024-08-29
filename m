@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2024.8.0 -> 2024.8.1
-Date: Thu, 29 Aug 2024 02:24:04 +0000
-Message-ID: <337755.c2316590201@nixpkgs.nixlore.dev>
-In-Reply-To: <337755@nixpkgs.nixlore.dev>
-References: <337755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-restart: init at 0.2.0
+Date: Thu, 29 Aug 2024 02:24:27 +0000
+Message-ID: <337887.rc1735485067@nixpkgs.nixlore.dev>
+In-Reply-To: <337887.patch.9a2f97a16b2a@nixpkgs.nixlore.dev>
+References: <337887@nixpkgs.nixlore.dev> <337887.patch.9a2f97a16b2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337755#issuecomment-2316590201
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337887#discussion_r1735485067
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #338082
+> diff --git a/pkgs/by-name/wl/wl-restart/package.nix b/pkgs/by-name/wl/wl-restart/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    hash = "sha256-pMsYLU9pjN2cgz7FxJJwkDHKJt1mIAuagJSBjrPUMAM=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp wl-restart $out/bin
+
+```suggestion
+    install -Dt $out/bin wl-restart
+```

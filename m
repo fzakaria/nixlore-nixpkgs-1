@@ -1,30 +1,21 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphidget22: init at 0-unstable-2024-04-11
-Date: Thu, 29 Aug 2024 15:51:48 +0000
-Message-ID: <337398.rc1736555666@nixpkgs.nixlore.dev>
-In-Reply-To: <337398.patch.7732e956a82f@nixpkgs.nixlore.dev>
-References: <337398@nixpkgs.nixlore.dev> <337398.patch.7732e956a82f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
+Date: Thu, 29 Aug 2024 15:56:09 +0000
+Message-ID: <337261.c2318220579@nixpkgs.nixlore.dev>
+In-Reply-To: <337261@nixpkgs.nixlore.dev>
+References: <337261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337398#discussion_r1736555666
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2318220579
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libphidget22/package.nix b/pkgs/by-name/li/libphidget22/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    automake
-> +    libusb1
-> +  ];
-> +
-> +  meta = with lib; {
+> Could u elaborate?
 
-```suggestion
-  meta = {
-```
-We don't use `with lib;` for `meta` anymore. See https://github.com/NixOS/nixpkgs/issues/208242
+Can't easily run x64 binaries on arm64
+
+> Comparing to the x64 version, we're only applying one patch, that's the whole difference.
+
+Well, it's to a proprietary executable. That executable contains video decoders which are proprietary as well. As long as the binary isn't redistributed there doesn't seem to be any legal concerns.

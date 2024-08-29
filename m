@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gsoap: fix cross compilation
-Date: Thu, 29 Aug 2024 16:40:30 +0000
-Message-ID: <337986.merged.1724949630@nixpkgs.nixlore.dev>
-In-Reply-To: <337986@nixpkgs.nixlore.dev>
-References: <337986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-fido2-firmware: init at 2.4.1
+Date: Thu, 29 Aug 2024 16:59:39 +0000
+Message-ID: <337951.c2318382567@nixpkgs.nixlore.dev>
+In-Reply-To: <337951@nixpkgs.nixlore.dev>
+References: <337951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337986
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337951#issuecomment-2318382567
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 88940ce4f1c20b438e624b41bd09b4b030456873.
+Hey, [I initially packaged the nitrokey firmware](https://github.com/ngi-nix/nitrokey-firmware/commits?author=sbruder) as part of Summer of Nix 2022. It’s great to see it now being included into nixpkgs. Could you please include me as a co-author of the commits of this and the related PRs that are based on the previous work? That would be great to indicate the provenance of the code, as there is nothing right now that links the new PRs to the initial work from 2022. However, I don’t have the time to continue working on this, so I can’t be a maintainer for the packages.

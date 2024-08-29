@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.home-assistant: remove `with lib;`
-Date: Thu, 29 Aug 2024 23:41:20 +0000
-Message-ID: <338055.c2319466996@nixpkgs.nixlore.dev>
-In-Reply-To: <338055@nixpkgs.nixlore.dev>
-References: <338055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.22.19 -> 0.22.20
+Date: Thu, 29 Aug 2024 23:46:22 +0000
+Message-ID: <338028.merged.1724975182@nixpkgs.nixlore.dev>
+In-Reply-To: <338028@nixpkgs.nixlore.dev>
+References: <338028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338055#issuecomment-2319466996
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338028
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll provide something else.
+Merged into master as 86fb5cc19b51e934f72daa669ec99c47891a771e.

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtwayland: unbork
-Date: Thu, 29 Aug 2024 07:22:36 +0000
-Message-ID: <338118.rc1735699294@nixpkgs.nixlore.dev>
-In-Reply-To: <338118.patch.416d4d536a3a@nixpkgs.nixlore.dev>
-References: <338118@nixpkgs.nixlore.dev> <338118.patch.416d4d536a3a@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 07:29:20 +0000
+Message-ID: <338118.rc1735707869@nixpkgs.nixlore.dev>
+In-Reply-To: <338118.rc1735699294@nixpkgs.nixlore.dev>
+References: <338118@nixpkgs.nixlore.dev> <338118.rc1735699294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338118#discussion_r1735699294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338118#discussion_r1735707869
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedNativeBuildInputs = [ wayland ];
 > +  propagatedBuildInputs = [ qtbase qtdeclarative wayland-scanner ];
 
-Maybe worth a comment
+Good idea, done.

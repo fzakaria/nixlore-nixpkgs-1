@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 128.0.6613.84 -> 128.0.6613.113
-Date: Thu, 29 Aug 2024 16:07:46 +0000
-Message-ID: <338198.c2318249999@nixpkgs.nixlore.dev>
-In-Reply-To: <338198@nixpkgs.nixlore.dev>
-References: <338198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.deutschebahn: init at 3.0.3
+Date: Thu, 29 Aug 2024 16:09:02 +0000
+Message-ID: <338192.rc1736604538@nixpkgs.nixlore.dev>
+In-Reply-To: <338192.rc1736329831@nixpkgs.nixlore.dev>
+References: <338192@nixpkgs.nixlore.dev> <338192.rc1736329831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338198#issuecomment-2318249999
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338192#discussion_r1736604538
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #338215
+> diff --git a/pkgs/servers/home-assistant/custom-components/deutschebahn/default.nix b/pkgs/servers/home-assistant/custom-components/deutschebahn/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    schiene
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Unofficial HA DB Integration, due to removal as of Home Assistant 2022.11";
+> +    homepage = "https://github.com/FaserF/deutschebahn";
+
+Ah, good catch!

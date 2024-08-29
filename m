@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gvm-libs: 22.10.0 -> 22.11.0
-Date: Thu, 29 Aug 2024 13:15:41 +0000
-Message-ID: <338178.patch.28c3267b5e28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pg-gvm: fix build
+Date: Thu, 29 Aug 2024 13:15:42 +0000
+Message-ID: <338178.patch.4621ef449fdb@nixpkgs.nixlore.dev>
 In-Reply-To: <338178@nixpkgs.nixlore.dev>
 References: <338178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338178/commits/28c3267b5e28498742c3e3fc27f836e112d14941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338178/commits/4621ef449fdbdc173b71fdf5253c112989997930
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gvm-libs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pg/pg-gvm/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
-index a6d2c884f8a7..c3e5e278b590 100644
---- a/pkgs/development/libraries/gvm-libs/default.nix
-+++ b/pkgs/development/libraries/gvm-libs/default.nix
-@@ -25,13 +25,13 @@
+diff --git a/pkgs/by-name/pg/pg-gvm/package.nix b/pkgs/by-name/pg/pg-gvm/package.nix
+index 96aa7a2f68b9..dca83ea0bdd6 100644
+--- a/pkgs/by-name/pg/pg-gvm/package.nix
++++ b/pkgs/by-name/pg/pg-gvm/package.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    postgresql
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "gvm-libs";
--  version = "22.10.0";
-+  version = "22.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "gvm-libs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o86bNwoGUw6VLESkaamWXPOfrdbFipJZmQCL6W5+nfk=";
-+    hash = "sha256-VYFAy6VVASNOBLs39qukePYr5pV0IR1qjztv+veNCVc=";
-   };
- 
-   postPatch = ''
+   buildInputs = [

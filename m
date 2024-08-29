@@ -1,15 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radio-cli: init at 2.3.1
-Date: Thu, 29 Aug 2024 02:42:35 +0000
-Message-ID: <330817.c2316606776@nixpkgs.nixlore.dev>
-In-Reply-To: <330817@nixpkgs.nixlore.dev>
-References: <330817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
+Date: Thu, 29 Aug 2024 12:33:22 +0000
+Message-ID: <331011.rc1736117361@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.rc1734364679@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.rc1734364679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330817#issuecomment-2316606776
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1736117361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24647,26 +24647,21 @@ with pkgs;
+> [...]
+> +  inherit (rec {
+> +    zigPackages = recurseIntoAttrs (callPackage ../development/compilers/zig {});
+> +
+> +    zig_0_9 = zigPackages."0.9";
+> +    zig_0_10 = zigPackages."0.10";
+> +    zig_0_11 = zigPackages."0.11";
+> +    zig_0_12 = zigPackages."0.12";
+> +    zig_0_13 = zigPackages."0.13";
+
+Maybe but that's something for another PR.

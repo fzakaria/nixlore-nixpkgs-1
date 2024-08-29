@@ -1,51 +1,54 @@
-From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
+From: "ozwaldorf" <self@ossian.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sgxs-tools: init at version 0.8.6
-Date: Thu, 29 Aug 2024 23:58:04 +0000
-Message-ID: <338282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sgxs-tools: init at version 0.8.6
+Date: Thu, 29 Aug 2024 23:58:05 +0000
+Message-ID: <338282.patch.3e332e4f1035@nixpkgs.nixlore.dev>
+In-Reply-To: <338282@nixpkgs.nixlore.dev>
+References: <338282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338282/commits/3e332e4f103526fc46ee77dbd3295195e249478b
 X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds sgxs-tools, which contains utilities for working with sgx binary streams, including sgx-detect utility to detect platform features, and sgxs-sign to sign sgx binaries.
-
-https://github.com/fortanix/rust-sgx/tree/master/intel-sgx/sgxs-tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sg/sgxs-tools/package.nix | 29 ++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/sg/sgxs-tools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338282
-base-commit: 91790fcc6ea7fe1594ae44d7593fccd8ded8e782
+diff --git a/pkgs/by-name/sg/sgxs-tools/package.nix b/pkgs/by-name/sg/sgxs-tools/package.nix
+new file mode 100644
+index 000000000000..1364c2ac0689
+--- /dev/null
++++ b/pkgs/by-name/sg/sgxs-tools/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  fetchCrate,
++  rustPlatform,
++  pkg-config,
++  openssl_3,
++  protobuf,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "sgxs-tools";
++  version = "0.8.6";
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++  ];
++  buildInputs = [ openssl_3 ];
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-24lUhi4IPv+asM51/BfufkOUYVellXoXsbWXWN/zoBw=";
++  };
++  cargoHash = "sha256-vtuOCLo7qBOfqMynykqf9folmlETx3or35+CuTurh3s=";
++  meta = {
++    description = "Utilities for working with the SGX stream format";
++    homepage = "https://github.com/fortanix/rust-sgx";
++    maintainers = [ lib.maintainers.ozwaldorf ];
++    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.mpl20;
++  };
++}

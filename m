@@ -1,15 +1,29 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-fido2-firmware: init at 2.4.1
-Date: Thu, 29 Aug 2024 17:38:36 +0000
-Message-ID: <337951.c2318468185@nixpkgs.nixlore.dev>
-In-Reply-To: <337951@nixpkgs.nixlore.dev>
-References: <337951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spoofdpi: init at 0.10.12
+Date: Thu, 29 Aug 2024 17:42:30 +0000
+Message-ID: <337795.rc1736809897@nixpkgs.nixlore.dev>
+In-Reply-To: <337795.rc1736570484@nixpkgs.nixlore.dev>
+References: <337795@nixpkgs.nixlore.dev> <337795.rc1736570484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337951#issuecomment-2318468185
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337795#discussion_r1736809897
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sbruder I can't believe we didn't include you earlier! Could you message `@amerino:matrix.org` or `@kiike:matrix.org` on matrix or email me@imad.nyc for the rest of the groups info? I can't seem to find it anywhere on the internet.
+> diff --git a/pkgs/by-name/sp/spoofdpi/package.nix b/pkgs/by-name/sp/spoofdpi/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  vendorHash = "sha256-47Gt5SI6VXq4+1T0LxFvQoYNk+JqTt3DonDXLfmFBzw=";
+> +
+> +  meta = {
+> +    homepage = "https://github.com/xvzc/SpoofDPI";
+> +    description = "A simple and fast anti-censorship tool written in Go";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.all;
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix
+
+eh

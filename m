@@ -1,32 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "dxwil" <dxwil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphidget22: init at 0-unstable-2024-04-11
-Date: Thu, 29 Aug 2024 16:06:37 +0000
-Message-ID: <337398.rc1736598712@nixpkgs.nixlore.dev>
-In-Reply-To: <337398.patch.7732e956a82f@nixpkgs.nixlore.dev>
-References: <337398@nixpkgs.nixlore.dev> <337398.patch.7732e956a82f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
+Date: Thu, 29 Aug 2024 16:06:58 +0000
+Message-ID: <337261.c2318248102@nixpkgs.nixlore.dev>
+In-Reply-To: <337261@nixpkgs.nixlore.dev>
+References: <337261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337398#discussion_r1736598712
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261#issuecomment-2318248102
+X-GitHub-Login: dxwil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libphidget22/package.nix b/pkgs/by-name/li/libphidget22/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  automake,
-> +  libusb1,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "libphidget22";
-> +  version = "0-unstable-2024-04-11";
-> +  src = fetchurl {
+I tried tidal-hifi and it obviously doesn't launch because it's only downloading the x64 binaries, I don't know why the nix package shows support for aarch64, it shouldn't in the first place.
 
-```suggestion
-  version = "0-unstable-2024-04-11";
-
-  src = fetchurl {
-```
-Nit: Convention is to put an empty line between `version` and `src`
+Would you say the chrome install as done now is figured out and good enough to merge? I would still like to come up with something for Firefox as well as proper versioning though.

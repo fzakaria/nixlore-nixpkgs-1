@@ -1,53 +1,56 @@
 From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] chez-srfi: v1.0 -> v1.1
-Date: Thu, 29 Aug 2024 09:17:18 +0000
-Message-ID: <338142.patch.fc6c50e76a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] chez-mit: 0.1 -> 0.2
+Date: Thu, 29 Aug 2024 09:17:19 +0000
+Message-ID: <338142.patch.cd111171444d@nixpkgs.nixlore.dev>
 In-Reply-To: <338142@nixpkgs.nixlore.dev>
 References: <338142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338142/commits/fc6c50e76a1a0996bbe91e1592aff77725853761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338142/commits/cd111171444d1bc7697b9d84916db49a949e6feb
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../chez-modules/chez-srfi/default.nix           | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/development/chez-modules/chez-mit/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/chez-modules/chez-srfi/default.nix b/pkgs/development/chez-modules/chez-srfi/default.nix
-index d821e6d01556..317ce8f713ba 100644
---- a/pkgs/development/chez-modules/chez-srfi/default.nix
-+++ b/pkgs/development/chez-modules/chez-srfi/default.nix
-@@ -1,25 +1,19 @@
- { stdenv, lib, fetchFromGitHub, chez }:
+diff --git a/pkgs/development/chez-modules/chez-mit/default.nix b/pkgs/development/chez-modules/chez-mit/default.nix
+index 285ee7f14ec9..154c7362de18 100644
+--- a/pkgs/development/chez-modules/chez-mit/default.nix
++++ b/pkgs/development/chez-modules/chez-mit/default.nix
+@@ -2,18 +2,22 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "chez-srfi";
--  version = "1.0";
-+  version = "1.1";
+ stdenv.mkDerivation rec {
+   pname = "chez-mit";
+-  version = "0.1";
++  version = "0.2";
  
    src = fetchFromGitHub {
      owner = "fedeinthemix";
-     repo = "chez-srfi";
--    rev = "5770486c2a85d0e3dd4ac62a97918e7c394ea507";
--    sha256 = "sha256-8icdkbYmpTpossirFoulUhJY/8Jo+2eeaMwDftbZh+g=";
-+    rev = "v${version}";
-+    sha256 = "sha256-yBhRNfoEt1LOn3/zd/yOWwfErN/qG/tQZnDRqEf8j/0=";
+     repo = "chez-mit";
+     rev = "v${version}";
+-    sha256 = "sha256-YM4/Sj8otuWJCrUBsglVnihxRGI32F6tSbODFM0a8TA=";
++    sha256 = "sha256-TmoLA0zLETKE+PsrGS5dce9xLQUIKwSNixRSVjbrOlk=";
    };
  
-   buildInputs = [ chez ];
+   buildInputs = [ chez chez-srfi ];
  
--  buildPhase = ''
--    make PREFIX=$out CHEZ=${chez}/bin/scheme
--  '';
--
--  installPhase = ''
--    make install PREFIX=$out CHEZ=${chez}/bin/scheme
--  '';
-+  makeFlags = [ "CHEZ=${lib.getExe chez}" "PREFIX=$(out)" ];
+-  makeFlags = [ "CHEZ=${lib.getExe chez}" ];
++  makeFlags = [
++    "CHEZ=${lib.getExe chez}"
++    "PREFIX=$(out)"
++    "CHEZSCHEMELIBDIRS=${chez-srfi}/lib/csv${lib.versions.majorMinor chez.version}-site"
++  ];
  
    doCheck = false;
  
+@@ -22,7 +26,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/fedeinthemix/chez-mit/";
+     maintainers = [ maintainers.jitwit ];
+     license = licenses.gpl3Plus;
+-    broken = true;
+   };
+ 
+ }

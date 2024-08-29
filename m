@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 2.9.8 -> 2.9.9
-Date: Thu, 29 Aug 2024 08:20:46 +0000
-Message-ID: <338125.c2316997679@nixpkgs.nixlore.dev>
-In-Reply-To: <338125@nixpkgs.nixlore.dev>
-References: <338125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.23.1 -> 1.24.0
+Date: Thu, 29 Aug 2024 08:25:17 +0000
+Message-ID: <338105.merged.1724919917@nixpkgs.nixlore.dev>
+In-Reply-To: <338105@nixpkgs.nixlore.dev>
+References: <338105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338125#issuecomment-2316997679
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338105
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.cyclopts
-- python311Packages.cyclopts.dist
-- python312Packages.cyclopts
-- python312Packages.cyclopts.dist
+Merged into master as dcddf4c6863588049dc44dd68818189b7297d209.

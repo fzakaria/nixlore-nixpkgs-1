@@ -1,20 +1,27 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nvidia: various fixes
-Date: Thu, 29 Aug 2024 19:18:20 +0000
-Message-ID: <337289.c2318685319@nixpkgs.nixlore.dev>
-In-Reply-To: <337289@nixpkgs.nixlore.dev>
-References: <337289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
+Date: Thu, 29 Aug 2024 19:38:31 +0000
+Message-ID: <337542.rc1737044962@nixpkgs.nixlore.dev>
+In-Reply-To: <337542.rc1735763908@nixpkgs.nixlore.dev>
+References: <337542@nixpkgs.nixlore.dev> <337542.rc1735763908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2318685319
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#discussion_r1737044962
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that proprietary drivers will go away some time, wouldn't it better to set default value of `nvidia.open` to `nvidia.package.preferOpen` (This flag does not yet exists, it should be added and set to `true` for recent versions) depending on `stateVersion`?
-Thus making all the new installations default to open-source driver for new gpus, and remain closed for older gpus
+> diff --git a/pkgs/development/python-modules/pyunormalize/default.nix b/pkgs/development/python-modules/pyunormalize/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-z0qHRRoPHLdpEaqX9DL0V54fVkovDITOSIxzpzkBtsE=";
+> +  };
+> +
+> +  # do not run tests
+> +  doCheck = false;
 
-```nix
-config.nvidia.open = mkDefault (config.system.stateVersion > "24.XX" && config.nvidia.package.preferOpen);
-```
+Done. Please check everything again.

@@ -1,29 +1,50 @@
-From: "voidus" <voidus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow specific versions of playwright browsers
-Date: Thu, 29 Aug 2024 20:12:48 +0000
-Message-ID: <338255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.safety: 3.2.6 -> 3.2.7
+Date: Thu, 29 Aug 2024 20:13:00 +0000
+Message-ID: <338256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338255
-X-GitHub-Login: voidus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338256
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am maintaining a project that installs playwright via python package management independent of nix. Since installing browsers via playwright is a pain, we've been setting `PLAYWRIGHT_BROWSERS_PATH` in our devShell with great success.
+## Description of changes
+Diff: https://github.com/pyupio/safety/compare/refs/tags/3.2.6...3.2.7
 
-The downside here is that our playwright version is now subject to the version in nixpkgs. Usually that is not causing much issues, but since playwright 1.38 depends on greenlet 2, which isn't compatible with python 3.12, we're seeing some annoying ripple effects.
+Changelog: https://github.com/pyupio/safety/blob/3.2.7/CHANGELOG.md
 
-It would be great if the playwright browsers code could be restructured in a way that allowed me to specify the version that I need, something like  `PLAYWRIGHT_BROWSERS_PATH = playwright-driver.browsersForVersion "1.46.0"`.
+## Things done
 
-There are multiple PRs in flight that touch this code, so I didn't want to try it myself right now, but it seems doable as far as I can tell and would benefit projects like mine greatly.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338255
+GitHub: https://github.com/NixOS/nixpkgs/pull/338256
+base-commit: 80d361979e47a7a77427332f5b9af0c8ec4b085c

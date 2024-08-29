@@ -1,50 +1,47 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zram has optional recompressionn and memory tracking features (since kernel 6.2), but this is not exposed in NixOS
-Date: Thu, 29 Aug 2024 18:14:33 +0000
-Message-ID: <338166.c2318547334@nixpkgs.nixlore.dev>
-In-Reply-To: <338166@nixpkgs.nixlore.dev>
-References: <338166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.graphrag: 0.3.1 -> 0.3.2
+Date: Thu, 29 Aug 2024 18:21:19 +0000
+Message-ID: <338243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338166#issuecomment-2318547334
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338243
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The zramSwap module is just a wrapper around zram-generator: https://github.com/systemd/zram-generator
+## Description of changes
 
-is it possible this is an upstream limitation? I can't find anywhere to set these options with zram-generator yet, but you can set the compression algorithm, memory limits, etc.
+## Things done
 
-That said, I can't replicate @KCynk's issue in my setup. I can see max_comp_streams and other options just fine. It's just the nixpkgs module that doesn't have it as an option yet.
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@aly ➜ ~ cat /sys/block/zram0/comp_algorithm 
-───────┬─────────────────────────────────────────────────────────────────
-       │ File: /sys/block/zram0/comp_algorithm
-───────┼─────────────────────────────────────────────────────────────────
-   1   │ lzo lzo-rle lz4 lz4hc 842 [zstd] 
-───────┴─────────────────────────────────────────────────────────────────
-@aly ➜ ~ cat /sys/block/zram0/max_comp_streams 
-───────┬─────────────────────────────────────────────────────────────────
-       │ File: /sys/block/zram0/max_comp_streams
-───────┼─────────────────────────────────────────────────────────────────
-   1   │ 12
-───────┴─────────────────────────────────────────────────────────────────
-@aly ➜ ~ cat /sys/block/zram0/writeback_limit  
-───────┬─────────────────────────────────────────────────────────────────
-       │ File: /sys/block/zram0/writeback_limit
-───────┼─────────────────────────────────────────────────────────────────
-   1   │ 0
-───────┴─────────────────────────────────────────────────────────────────
-@aly ➜ ~ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.01 MiB download, 0.05 MiB unpacked):
-  /nix/store/bc0as359y5y067dfp7afrq1f011m9ny3-stdenv-linux
-copying path '/nix/store/bc0as359y5y067dfp7afrq1f011m9ny3-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.5, NixOS, 24.05 (Uakari), 24.05.20240822.797f7dc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/5z81la6av4j0ckp0w1949lxiwjyyykks-source`
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338243
+base-commit: 05d8b74b04f1b16898c4b81da8eef65ac432e4e3

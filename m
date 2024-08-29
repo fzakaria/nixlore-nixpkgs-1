@@ -1,29 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
-Date: Thu, 29 Aug 2024 16:56:58 +0000
-Message-ID: <333225.rc1736722611@nixpkgs.nixlore.dev>
-In-Reply-To: <333225.patch.47eadc8f5616@nixpkgs.nixlore.dev>
-References: <333225@nixpkgs.nixlore.dev> <333225.patch.47eadc8f5616@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 16:57:10 +0000
+Message-ID: <333225.rc1736723057@nixpkgs.nixlore.dev>
+In-Reply-To: <333225.patch.ec1d5dfecb57@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev> <333225.patch.ec1d5dfecb57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1736722611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1736723057
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slapd/default.nix b/pkgs/development/python-modules/slapd/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/python-modules/sqlalchemy-json/default.nix b/pkgs/development/python-modules/sqlalchemy-json/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +  '';
+> +  inherit version;
 > +
-> +  pythonImportsCheck = [ "slapd" ];
+> +  disabled = pythonOlder "3.6";
 > +
-> +  meta = with lib; {
-> +    description = "Controls a slapd process in a pythonic way";
-> +    homepage = "https://github.com/python-ldap/python-slapd/tree/main";
-> +    changelog = "https://github.com/python-ldap/python-slapd/blob/main/CHANGES.rst";
+> +  src = fetchFromGitHub {
+> +    owner = "edelooff";
+> +    repo = "sqlalchemy-json";
+> +    rev = "v${version}";
 
 ```suggestion
-    changelog = "https://github.com/python-ldap/python-slapd/blob/${src.rev}/CHANGES.rst";
+    rev = "refs/tags/v${version}";
 ```

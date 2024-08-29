@@ -1,38 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mctc-lib: 0.3.1 -> 0.3.2
-Date: Thu, 29 Aug 2024 13:38:29 +0000
-Message-ID: <338185.patch.55b0e52fa825@nixpkgs.nixlore.dev>
-In-Reply-To: <338185@nixpkgs.nixlore.dev>
-References: <338185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pretix: 2024.7.1 -> 2024.8.0
+Date: Thu, 29 Aug 2024 13:38:59 +0000
+Message-ID: <338156.c2317689045@nixpkgs.nixlore.dev>
+In-Reply-To: <338156@nixpkgs.nixlore.dev>
+References: <338156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338185/commits/55b0e52fa8255bb7a574138e520e2ac78484e449
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338156#issuecomment-2317689045
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/chemistry/mctc-lib/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 338156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix b/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
-index 58c1fdaf04e2..3021cf8f437d 100644
---- a/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mctc-lib";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "grimme-lab";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-AXjg/ZsitdDf9fNoGVmVal1iZ4/sxjJb7A9W4yye/rg=";
-+    hash = "sha256-dJYKnGlcc4N40h1RnP6MJyBj70/8kb1q4OyKTmlvS70=";
-   };
- 
-   nativeBuildInputs = [ gfortran meson ninja pkg-config python3 ];
+  16 packages failed to build:
+
+- python311Packages.wagtail
+- python311Packages.wagtail-factories
+- python311Packages.wagtail-factories.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- python311Packages.wagtail-modeladmin
+- python311Packages.wagtail-modeladmin.dist
+- python311Packages.wagtail.dist
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+
+  36 packages built:
+
+- authentik
+- netbox (netbox_3_7)
+- paperless-ngx
+- peering-manager
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python311Packages.django-countries
+- python311Packages.django-countries.dist
+- python311Packages.django-filter
+- python311Packages.django-filter.dist
+- python311Packages.django-graphiql-debug-toolbar
+- python311Packages.django-graphiql-debug-toolbar.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular.dist
+- python311Packages.graphene-django
+- python311Packages.graphene-django.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.django-countries
+- python312Packages.django-countries.dist
+- python312Packages.django-filter
+- python312Packages.django-filter.dist
+- python312Packages.django-graphiql-debug-toolbar
+- python312Packages.django-graphiql-debug-toolbar.dist
+- python312Packages.drf-spectacular
+- python312Packages.drf-spectacular.dist
+- python312Packages.graphene-django
+- python312Packages.graphene-django.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- weblate
+- weblate.dist
+- weblate.static

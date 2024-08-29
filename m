@@ -1,30 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teams-for-linux: 1.4.27 -> 1.9.5
-Date: Thu, 29 Aug 2024 02:29:06 +0000
-Message-ID: <337868.rc1735487932@nixpkgs.nixlore.dev>
-In-Reply-To: <337868.patch.3ff5f76c247c@nixpkgs.nixlore.dev>
-References: <337868@nixpkgs.nixlore.dev> <337868.patch.3ff5f76c247c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: 1.11.1 -> 2.0.2
+Date: Thu, 29 Aug 2024 02:29:20 +0000
+Message-ID: <338039.c2316595389@nixpkgs.nixlore.dev>
+In-Reply-To: <338039@nixpkgs.nixlore.dev>
+References: <338039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337868#discussion_r1735487932
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338039#issuecomment-2316595389
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +  copyDesktopItems,
-> +  electron_30,
-> +  alsa-utils,
-> +  which,
-> +  nix-update-script,
-> +  versionCheckHook,
-> +}:
-> +buildNpmPackage rec {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-
-buildNpmPackage rec {
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1928

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] importNpmLock.buildNodeModules: init
-Date: Thu, 29 Aug 2024 13:36:24 +0000
-Message-ID: <333137.merged.1724938584@nixpkgs.nixlore.dev>
-In-Reply-To: <333137@nixpkgs.nixlore.dev>
-References: <333137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freerdp: 3.6.3 -> 3.7.0
+Date: Thu, 29 Aug 2024 14:05:36 +0000
+Message-ID: <333469.merged.1724940336@nixpkgs.nixlore.dev>
+In-Reply-To: <333469@nixpkgs.nixlore.dev>
+References: <333469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333137
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 543931cdbf2b2313479c391d956edb5347362744.
+Merged into master as 8e649f23539b42b695b4c8d638f7164db1337a56.

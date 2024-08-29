@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] formatjson5: add passthru.update-script
-Date: Thu, 29 Aug 2024 08:49:16 +0000
-Message-ID: <338136.patch.ff236364ef93@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] igvm-tooling: add passthru.update-script
+Date: Thu, 29 Aug 2024 08:49:17 +0000
+Message-ID: <338136.patch.c6f02dd30908@nixpkgs.nixlore.dev>
 In-Reply-To: <338136@nixpkgs.nixlore.dev>
 References: <338136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338136/commits/ff236364ef93ceea0b32f2ca03658058142c6f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338136/commits/c6f02dd309085d4c9560b8ebca5ce2bce258d555
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/by-name/fo/formatjson5/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/ig/igvm-tooling/package.nix | 47 ++++++++++++++----------
+ 1 file changed, 28 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/fo/formatjson5/package.nix b/pkgs/by-name/fo/formatjson5/package.nix
-index 6adfece33862..852b4096254c 100644
---- a/pkgs/by-name/fo/formatjson5/package.nix
-+++ b/pkgs/by-name/fo/formatjson5/package.nix
-@@ -1,8 +1,10 @@
+diff --git a/pkgs/by-name/ig/igvm-tooling/package.nix b/pkgs/by-name/ig/igvm-tooling/package.nix
+index e5cb4a564b79..6cdc3e786a6c 100644
+--- a/pkgs/by-name/ig/igvm-tooling/package.nix
++++ b/pkgs/by-name/ig/igvm-tooling/package.nix
+@@ -1,9 +1,11 @@
 -{ lib
--, rustPlatform
+-, python3
 -, fetchFromGitHub
--, stdenv
--, darwin
+-, fetchpatch
+-, which
+-, acpica-tools
 +{
 +  lib,
-+  rustPlatform,
++  python3,
 +  fetchFromGitHub,
-+  stdenv,
-+  darwin,
++  fetchpatch,
++  which,
++  acpica-tools,
 +  nix-update-script,
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -19,13 +21,9 @@ rustPlatform.buildRustPackage rec {
+ python3.pkgs.buildPythonApplication rec {
+@@ -38,18 +40,20 @@ python3.pkgs.buildPythonApplication rec {
  
-   cargoHash = "sha256-zPgaZPDyNVPmBXz6QwOYnmh/sbJ8aPST8znLMfIWejk=";
+   nativeBuildInputs = [ acpica-tools ];
  
--  buildInputs = lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.Security
+-  propagatedBuildInputs = (with python3.pkgs; [
+-    setuptools
+-    ecdsa
+-    cstruct
+-    pyelftools
+-    pytest
+-    cached-property
+-    frozendict
+-  ]) ++ [
+-    acpica-tools
+-    which
 -  ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
++  propagatedBuildInputs =
++    (with python3.pkgs; [
++      setuptools
++      ecdsa
++      cstruct
++      pyelftools
++      pytest
++      cached-property
++      frozendict
++    ])
++    ++ [
++      acpica-tools
++      which
++    ];
  
--  cargoBuildFlags = [
--    "--example formatjson5"
--  ];
-+  cargoBuildFlags = [ "--example formatjson5" ];
- 
-   postInstall =
-     let
-@@ -35,6 +33,8 @@ rustPlatform.buildRustPackage rec {
-       install -D target/${cargoTarget}/release/examples/formatjson5 $out/bin/formatjson5
-     '';
+   postInstall = ''
+     mkdir -p $out/share/igvm-tooling/acpi/acpi-clh
+@@ -58,11 +62,16 @@ python3.pkgs.buildPythonApplication rec {
+     find $out/share/igvm-tooling/acpi -name "*.dsl" -exec iasl -f {} \;
+   '';
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "JSON5 formatter";
-     homepage = "https://github.com/google/json5format";
+     description = "IGVM Image Generator";
+     homepage = "https://github.com/microsoft/igvm-tooling";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ malt3 katexochen ];
++    maintainers = with lib.maintainers; [
++      malt3
++      katexochen
++    ];
+     changelog = "https://github.com/microsoft/igvm-tooling/releases/tag/igvm-${version}";
+     mainProgram = "igvmgen";
+     platforms = lib.platforms.all;

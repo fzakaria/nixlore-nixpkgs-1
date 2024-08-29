@@ -1,16 +1,29 @@
-From: "71zenith" <71zenith@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: add missing fonttools dependency
-Date: Thu, 29 Aug 2024 09:59:42 +0000
-Message-ID: <337512.c2317210472@nixpkgs.nixlore.dev>
-In-Reply-To: <337512@nixpkgs.nixlore.dev>
-References: <337512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jumper: init at 0-unstable-2024-08-26
+Date: Thu, 29 Aug 2024 10:02:17 +0000
+Message-ID: <337490.rc1735927129@nixpkgs.nixlore.dev>
+In-Reply-To: <337490.rc1735482313@nixpkgs.nixlore.dev>
+References: <337490@nixpkgs.nixlore.dev> <337490.rc1735482313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337512#issuecomment-2317210472
-X-GitHub-Login: 71zenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337490#discussion_r1735927129
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will need to "Change Selected font" and enter the font you have installed previously. Without fonttools, it would straight up fail stating it "It does not exist". 
-With fonttools, you will be able to change the font given that you have gone through "install fonts" previously. Rest, if you want to see the font in action, you can try to remove all the other font and only keeping the one you installed.
+> diff --git a/pkgs/by-name/ju/jumper/package.nix b/pkgs/by-name/ju/jumper/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    install -Dm755 jumper -T $out/bin/jumper
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    mainProgram = "jumper";
+> +    description = "Jumper helps you jump into directories and files that you frequently visit";
+
+```suggestion
+    description = "Jump into directories and files that you frequently visit";
+```

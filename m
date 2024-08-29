@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teams-for-linux: 1.4.27 -> 1.9.5
-Date: Thu, 29 Aug 2024 02:35:25 +0000
-Message-ID: <337868.rc1735491533@nixpkgs.nixlore.dev>
-In-Reply-To: <337868.rc1735488443@nixpkgs.nixlore.dev>
-References: <337868@nixpkgs.nixlore.dev> <337868.rc1735488443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micro: 2.0.13 -> 2.0.14
+Date: Thu, 29 Aug 2024 02:37:46 +0000
+Message-ID: <337832.merged.1724899066@nixpkgs.nixlore.dev>
+In-Reply-To: <337832@nixpkgs.nixlore.dev>
+References: <337832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337868#discussion_r1735491533
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337832
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +      for image in *png; do
-> +        mkdir -p $out/share/icons/hicolor/''${image%.png}/apps
-> +        cp -r $image $out/share/icons/hicolor/''${image%.png}/apps/teams-for-linux.png
-> +      done
-> +      popd
-> +
-> +      # Linux needs 'aplay' for notification sounds
-> +      makeWrapper '${electron_30}/bin/electron' "$out/bin/teams-for-linux" \
-
-lol had this locally, but apparently didn't push. thanks
+Merged into master as 2bdf561b1f629eb626bd1e32a1e200d7e935719c.

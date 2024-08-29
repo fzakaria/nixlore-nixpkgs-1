@@ -1,85 +1,51 @@
-From: "commiterate" <111539270+commiterate@users.noreply.github.com>
+From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nesting: init at 0.3.0
-Date: Thu, 29 Aug 2024 23:57:34 +0000
-Message-ID: <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
-In-Reply-To: <338281@nixpkgs.nixlore.dev>
-References: <338281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sgxs-tools: init at version 0.8.6
+Date: Thu, 29 Aug 2024 23:58:04 +0000
+Message-ID: <338282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281/commits/321281bb0c94008ae351aca2a2ea5ac1d0f7b428
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338282
+X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nesting/package.nix | 60 +++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/ne/nesting/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ne/nesting/package.nix b/pkgs/by-name/ne/nesting/package.nix
-new file mode 100644
-index 000000000000..1fbc3af9007b
---- /dev/null
-+++ b/pkgs/by-name/ne/nesting/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  stdenv,
-+  # Need macOS 15+ for nested virtualization.
-+  apple-sdk_15,
-+  buildGoModule,
-+  fetchFromGitLab,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule rec {
-+  pname = "nesting";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitLab {
-+    group = "gitlab-org";
-+    owner = "fleeting";
-+    repo = "nesting";
-+    tag = "v${version}";
-+    hash = "sha256-ejoLld1TmwaqTlSyuzyEVEqLyEehu6g7yc0H0Cvkqp4=";
-+  };
-+
-+  vendorHash = "sha256-CyXlK/0VWMFlwSfisoaNCRdknasp8faN/K/zdyRhAQQ=";
-+
-+  subPackages = [ "cmd/nesting" ];
-+
-+  # See https://gitlab.com/gitlab-org/fleeting/nesting/-/blob/v0.3.0/Makefile?ref_type=tags#L22-24.
-+  #
-+  # Needed for "nesting version" to not show "dev".
-+  ldflags = [
-+    "-X gitlab.com/gitlab-org/fleeting/nesting.NAME=nesting"
-+    "-X gitlab.com/gitlab-org/fleeting/nesting.VERSION=v${version}"
-+    "-X gitlab.com/gitlab-org/fleeting/nesting.REVISION=${src.rev}"
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  versionCheckProgramArg = "version";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Basic and opinionated daemon that sits in front of virtualization platforms";
-+    homepage = "https://gitlab.com/gitlab-org/fleeting/nesting";
-+    license = lib.licenses.mit;
-+    mainProgram = "nesting";
-+    maintainers = with lib.maintainers; [ commiterate ];
-+    badPlatforms = [
-+      # Only supports AArch64 for Darwin.
-+      "x86_64-darwin"
-+    ];
-+  };
-+}
+Adds sgxs-tools, which contains utilities for working with sgx binary streams, including sgx-detect utility to detect platform features, and sgxs-sign to sign sgx binaries.
+
+https://github.com/fortanix/rust-sgx/tree/master/intel-sgx/sgxs-tools
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338282
+base-commit: 91790fcc6ea7fe1594ae44d7593fccd8ded8e782

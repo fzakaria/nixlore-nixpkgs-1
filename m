@@ -1,24 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: home-manager problem with gtk settings
-Date: Thu, 29 Aug 2024 18:04:43 +0000
-Message-ID: <338209.c2318525323@nixpkgs.nixlore.dev>
-In-Reply-To: <338209@nixpkgs.nixlore.dev>
-References: <338209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inshellisense: 0.0.1-rc.15 -> 0.0.1-rc.16
+Date: Thu, 29 Aug 2024 18:05:28 +0000
+Message-ID: <338240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338209#issuecomment-2318525323
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338240
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> **sie 29 17:28:33 87a9f8f3b6a231 hm-activate-vo7[4222]: Existing file '/home/vo7/.config/gtk-4.0/settings.ini' is in the way of '/nix/store/n7940bc89z3nrl5rzdcmny1a54kvq00s-home-manager-files>
-> sie 29 17:28:34 87a9f8f3b6a231 hm-activate-vo7[4222]: Existing file '/home/vo7/.config/gtk-3.0/settings.ini' is in the way of '/nix/store/n7940bc89z3nrl5rzdcmny1a54kvq00s-home-manager-files>**
-> ```
-> 
-> You will need to move or remove these two files before rebuilding your home-manager configuration.
-> 
-> Also, issues with home-manager should be reported on their tracker.
+## Description of changes
 
-I know I commented this lines, where is their tracker,? is it possible to route this issue to their tracker?
+Update to latest version. No changes that effect build.
+
+Diff: https://github.com/microsoft/inshellisense/compare/refs/tags/0.0.1-rc.15...0.0.1-rc.16
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338240
+base-commit: 65bf97a942c6e5b9984dc14680e479b246eae99f

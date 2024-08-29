@@ -1,27 +1,19 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spoofdpi: init at 0.10.12
-Date: Thu, 29 Aug 2024 15:58:33 +0000
-Message-ID: <337795.rc1736576927@nixpkgs.nixlore.dev>
-In-Reply-To: <337795.rc1736570484@nixpkgs.nixlore.dev>
-References: <337795@nixpkgs.nixlore.dev> <337795.rc1736570484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn-auth-ldap: Fix CVE-2024-28820
+Date: Thu, 29 Aug 2024 16:09:00 +0000
+Message-ID: <337962.r2269366666@nixpkgs.nixlore.dev>
+In-Reply-To: <337962@nixpkgs.nixlore.dev>
+References: <337962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337795#discussion_r1736576927
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337962#pullrequestreview-2269366666
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoofdpi/package.nix b/pkgs/by-name/sp/spoofdpi/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  vendorHash = "sha256-47Gt5SI6VXq4+1T0LxFvQoYNk+JqTt3DonDXLfmFBzw=";
-> +
-> +  meta = {
-> +    homepage = "https://github.com/xvzc/SpoofDPI";
-> +    description = "A simple and fast anti-censorship tool written in Go";
-> +    license = lib.licenses.asl20;
-> +    platforms = lib.platforms.all;
+Approved.
 
-i've took some pakcages written on go like `gat` and saw standart meta. :D
+Wow, thank you for noticing this one.  If this upstream repo is as abandoned as it looks, we might eventually have to drop it from nixpkgs, unless there's a fork somewhere that is still maintained.
+
+Reviewed-by: benley <benley@users.noreply.github.com>

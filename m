@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] codelldb: init at 1.10.0
-Date: Thu, 29 Aug 2024 13:40:24 +0000
-Message-ID: <337849.c2317692747@nixpkgs.nixlore.dev>
-In-Reply-To: <337849@nixpkgs.nixlore.dev>
-References: <337849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-{meta,signal,whatsapp}: build with goolm
+Date: Thu, 29 Aug 2024 14:03:06 +0000
+Message-ID: <337571.r2268877624@nixpkgs.nixlore.dev>
+In-Reply-To: <337571@nixpkgs.nixlore.dev>
+References: <337571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337849#issuecomment-2317692747
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337571#pullrequestreview-2268877624
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4486
+Given the current issues with this flag we should add a warning as comment above. Given that these flags aren't discoverable at all, you'll see the warning when you learn about the flag (by reading the expression).

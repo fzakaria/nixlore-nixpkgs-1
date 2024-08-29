@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lammps: 2Aug2023_update3 -> 2Aug2023_update4
-Date: Thu, 29 Aug 2024 03:27:41 +0000
-Message-ID: <338092.patch.4858b86101f7@nixpkgs.nixlore.dev>
-In-Reply-To: <338092@nixpkgs.nixlore.dev>
-References: <338092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/power.ups: remove `with lib;`
+Date: Thu, 29 Aug 2024 03:28:25 +0000
+Message-ID: <338056.rc1735520453@nixpkgs.nixlore.dev>
+In-Reply-To: <338056.patch.d27bffefab5e@nixpkgs.nixlore.dev>
+References: <338056@nixpkgs.nixlore.dev> <338056.patch.d27bffefab5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338092/commits/4858b86101f7a43338d4c89a6f8c0722010ec7d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338056#discussion_r1735520453
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/lammps/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
+> @@ -444,51 +441,51 @@ in
+> [...]
+>  
+> -  config = mkIf cfg.enable {
+> +  config = lib.mkIf cfg.enable {
+>  
+>      assertions = [
+>        (let
+> -        totalPowerValue = foldl' add 0 (map (monitor: monitor.powerValue) (attrValues cfg.upsmon.monitor));
+> +        totalPowerValue = lib.foldl' lib.add 0 (map (monitor: monitor.powerValue) (lib.attrValues cfg.upsmon.monitor));
 
-diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 2474998450cb..30253dfe493a 100644
---- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -46,14 +46,14 @@
- stdenv.mkDerivation (finalAttrs: {
-   # LAMMPS has weird versioning convention. Updates should go smoothly with:
-   # nix-update --commit lammps --version-regex 'stable_(.*)'
--  version = "2Aug2023_update3";
-+  version = "2Aug2023_update4";
-   pname = "lammps";
- 
-   src = fetchFromGitHub {
-     owner = "lammps";
-     repo = "lammps";
-     rev = "stable_${finalAttrs.version}";
--    hash = "sha256-jx0hkiYxQlnE2sa4WTvluEgphF//sNbK91VGAQJMwjw=";
-+    hash = "sha256-4y41kRO1iKFoCDVe6Dap4njcFa3z+9acKomoxOL7ipI=";
-   };
-   preConfigure = ''
-     cd cmake
+`lib.add` 👀

@@ -1,17 +1,32 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_meli_0.8.6_=E2=86=92_0.8.7?=
-Date: Thu, 29 Aug 2024 20:34:43 +0000
-Message-ID: <338191.c2318926335@nixpkgs.nixlore.dev>
-In-Reply-To: <338191@nixpkgs.nixlore.dev>
-References: <338191@nixpkgs.nixlore.dev>
+Subject: Package request: radiosonde_auto_rx
+Date: Thu, 29 Aug 2024 20:37:55 +0000
+Message-ID: <338260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338191#issuecomment-2318926335
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338260
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, do you want to PR an update?
+**Project description**
+Automatically Track Radiosonde Launches using RTLSDR.
+Contains Python and C++. Requires an SDR for running.
 
-I created https://github.com/NixOS/nixpkgs/pull/338258.  It builds, but tests failed locally with "`m4` executable not found in PATH".  In addition to fixing that I also need to work through https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md.
+**Metadata**
+
+* homepage URL: https://github.com/projecthorus/radiosonde_auto_rx
+* source URL: https://github.com/projecthorus/radiosonde_auto_rx
+* license: mit, gpl3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338260

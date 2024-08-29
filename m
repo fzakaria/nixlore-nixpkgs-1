@@ -1,51 +1,53 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: Re-enable some tests
-Date: Thu, 29 Aug 2024 01:26:55 +0000
-Message-ID: <338070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: re-enable some tests
+Date: Thu, 29 Aug 2024 01:26:56 +0000
+Message-ID: <338070.patch.0b1ffdb47af4@nixpkgs.nixlore.dev>
+In-Reply-To: <338070@nixpkgs.nixlore.dev>
+References: <338070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338070/commits/0b1ffdb47af4c870febdc3f79c33c909e294f6de
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+These tests were disabled because of failures on nix-darwin systems due
+to zshenv producing spurious output in some scenarios:
 
-The patch re-enables some tests after nix-darwin was fixed to not produce spurious stderr / stdout messages on some setups.
+https://github.com/LnL7/nix-darwin/pull/1051
 
-Related: https://github.com/NixOS/nixpkgs/issues/312692
+The linked bug is fixed in nix-darwin, and it should be now possible to
+run the tests on a fresh nix-darwin system.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Related: #312692
 ---
+ .../terminal-emulators/kitty/default.nix            | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338070
-base-commit: 9371a01b172afce704f6c17402b9e78781a75c34
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index cf5614d399a5..725b4dca03a6 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -172,20 +172,9 @@ buildPythonApplication rec {
+ 
+   # skip failing tests due to darwin sandbox
+   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # can be re-enabled with the next kitty release, see https://github.com/kovidgoyal/kitty/pull/7939
+     substituteInPlace kitty_tests/file_transmission.py \
+-      --replace test_file_get dont_test_file_get \
+-      --replace test_path_mapping_receive dont_test_path_mapping_receive \
+       --replace test_transfer_send dont_test_transfer_send
+-    substituteInPlace kitty_tests/shell_integration.py \
+-      --replace test_fish_integration dont_test_fish_integration
+-    substituteInPlace kitty_tests/shell_integration.py \
+-      --replace test_bash_integration dont_test_bash_integration
+-    substituteInPlace kitty_tests/open_actions.py \
+-      --replace test_parsing_of_open_actions dont_test_parsing_of_open_actions
+-    substituteInPlace kitty_tests/ssh.py \
+-      --replace test_ssh_connection_data dont_test_ssh_connection_data
+-    substituteInPlace kitty_tests/fonts.py \
+-      --replace 'class Rendering(BaseTest)' 'class Rendering'
+     # theme collection test starts an http server
+     rm tools/themes/collection_test.go
+     # passwd_test tries to exec /usr/bin/dscl

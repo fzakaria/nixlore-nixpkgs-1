@@ -1,92 +1,68 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zeromq: modernize
-Date: Thu, 29 Aug 2024 00:17:45 +0000
-Message-ID: <338064.patch.48d2e61a94da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zeromq: create and install man pages
+Date: Thu, 29 Aug 2024 00:17:46 +0000
+Message-ID: <338064.patch.774ed1996184@nixpkgs.nixlore.dev>
 In-Reply-To: <338064@nixpkgs.nixlore.dev>
 References: <338064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064/commits/48d2e61a94dadce25aacd58d169c7c7fd4bc47bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064/commits/774ed19961843d91316b9020e925e390b3caeeef
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zeromq/4.x.nix | 44 +++++++++++++----------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+ pkgs/development/libraries/zeromq/4.x.nix | 25 +++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
-index d8509c8fc3f4..be4bf7575868 100644
+index be4bf7575868..3c3933e400c5 100644
 --- a/pkgs/development/libraries/zeromq/4.x.nix
 +++ b/pkgs/development/libraries/zeromq/4.x.nix
-@@ -1,30 +1,38 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, asciidoc
--, pkg-config
--, libsodium
--, enableDrafts ? false
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  libsodium,
-+  asciidoc,
-+  enableDrafts ? false,
+@@ -6,6 +6,7 @@
+   pkg-config,
+   libsodium,
+   asciidoc,
++  xmlto,
+   enableDrafts ? false,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zeromq";
-   version = "4.3.5";
+@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     pkg-config
+     asciidoc
++    xmlto
+   ];
  
-   src = fetchFromGitHub {
-     owner = "zeromq";
-     repo = "libzmq";
--    rev = "v${version}";
--    sha256 = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
-   };
- 
--  nativeBuildInputs = [ cmake asciidoc pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    asciidoc
-+  ];
-+
    buildInputs = [ libsodium ];
- 
-   doCheck = false; # fails all the tests (ctest)
- 
--  cmakeFlags = lib.optional enableDrafts "-DENABLE_DRAFTS=ON";
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_DRAFTS" enableDrafts)
-+  ];
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-@@ -32,12 +40,12 @@ stdenv.mkDerivation rec {
+@@ -40,6 +42,29 @@ stdenv.mkDerivation (finalAttrs: {
        --replace '$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
    '';
  
--  meta = with lib; {
-+  meta = {
++  postBuild = ''
++    # From https://gitlab.archlinux.org/archlinux/packaging/packages/zeromq/-/blob/main/PKGBUILD
++    # man pages aren't created when using cmake
++    # https://github.com/zeromq/libzmq/issues/4160
++    pushd ../doc
++    for FILE in *.txt; do
++        asciidoc \
++            -d manpage \
++            -b docbook \
++            -f asciidoc.conf \
++            -a zmq_version="${finalAttrs.version}" \
++            "''${FILE}"
++        xmlto --skip-validation man "''${FILE%.txt}.xml"
++    done
++    popd
++  '';
++
++  postInstall = ''
++    # Install manually created man pages
++    install -vDm644 -t "$out/share/man/man3" ../doc/*.3
++    install -vDm644 -t "$out/share/man/man7" ../doc/*.7
++  '';
++
+   meta = {
      branch = "4";
      homepage = "http://www.zeromq.org";
-     description = "Intelligent Transport Layer";
--    license = licenses.mpl20;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ fpletz ];
-+    license = lib.licenses.mpl20;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ fpletz ];
-   };
--}
-+})

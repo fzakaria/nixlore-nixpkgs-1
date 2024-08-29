@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wl-restart: init at 0.2.0
-Date: Thu, 29 Aug 2024 04:24:23 +0000
-Message-ID: <337887.rc1735548928@nixpkgs.nixlore.dev>
-In-Reply-To: <337887.patch.9a2f97a16b2a@nixpkgs.nixlore.dev>
-References: <337887@nixpkgs.nixlore.dev> <337887.patch.9a2f97a16b2a@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 04:27:22 +0000
+Message-ID: <337887.rc1735550687@nixpkgs.nixlore.dev>
+In-Reply-To: <337887.rc1735548928@nixpkgs.nixlore.dev>
+References: <337887@nixpkgs.nixlore.dev> <337887.rc1735548928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337887#discussion_r1735548928
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337887#discussion_r1735550687
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    install -Dt $out/bin wl-restart
 
-Why did you keep this?
+Copy binary file to correct path.

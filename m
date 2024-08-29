@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
-Date: Thu, 29 Aug 2024 16:39:08 +0000
-Message-ID: <333225.c2318327136@nixpkgs.nixlore.dev>
-In-Reply-To: <333225@nixpkgs.nixlore.dev>
-References: <333225@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 16:49:46 +0000
+Message-ID: <333225.rc1736704344@nixpkgs.nixlore.dev>
+In-Reply-To: <333225.patch.8be168eb6bdc@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev> <333225.patch.8be168eb6bdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#issuecomment-2318327136
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1736704344
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Do you think you can have a look at this?
+> diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +  nixosTests,
+> +}:
+> +
+> +let
+> +  python = python3.override {
+> +    packageOverrides = final: prev: {
+> +      sentry-sdk = prev.sentry-sdk.overridePythonAttrs (old: {
+> +        dependencies = old.dependencies ++ prev.sentry-sdk.optional-dependencies.flask;
+
+Why?

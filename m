@@ -1,51 +1,61 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signalbackup-tools: 20240816 -> 20240830
-Date: Thu, 29 Aug 2024 19:37:45 +0000
-Message-ID: <338253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signalbackup-tools: 20240816 -> 20240830
+Date: Thu, 29 Aug 2024 19:37:46 +0000
+Message-ID: <338253.patch.a76f741b31c6@nixpkgs.nixlore.dev>
+In-Reply-To: <338253@nixpkgs.nixlore.dev>
+References: <338253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338253/commits/a76f741b31c62bd060d9b68856937eb5e35ae994
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upadate to latest version. Add new Darwin specific framework dependency and update to using `cmake`.
-
 Diff: https://github.com/bepaald/signalbackup-tools/compare/20240816...20240830
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../signalbackup-tools/default.nix            | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338253
-base-commit: f79ee9d6f2fac5e8223fd49cf35b19ada3555a7a
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index 0b226e78d40b..6cc2cc3d401c 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -1,27 +1,24 @@
+-{ lib, stdenv, fetchFromGitHub, openssl, sqlite }:
++{ lib, stdenv, fetchFromGitHub, cmake, darwin, openssl, sqlite }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20240816";
++  version = "20240830";
+ 
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = "signalbackup-tools";
+     rev = version;
+-    hash = "sha256-8r3XpKqCR2ElfQnRuuBaDDIUwAASTTfGSihOounIVZQ=";
++    hash = "sha256-d93f/kKOd7D7FdtgrhrJhQS1DxiUKsdcf2JuUTmRDrw=";
+   };
+ 
+-  postPatch = ''
+-    patchShebangs BUILDSCRIPT_MULTIPROC.bash44
+-  '';
+-
+-  buildInputs = [ openssl sqlite ];
++  nativeBuildInputs = [ cmake ];
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-    ./BUILDSCRIPT_MULTIPROC.bash44${lib.optionalString stdenv.isDarwin " --config nixpkgs-darwin"}
+-    runHook postBuild
+-  '';
++  buildInputs = [
++    openssl
++    sqlite
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk_11_0.frameworks.Security
++  ];
+ 
+   installPhase = ''
+     runHook preInstall

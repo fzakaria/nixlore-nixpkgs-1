@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] widevine-cdm: add aarch64 support
-Date: Thu, 29 Aug 2024 16:17:07 +0000
-Message-ID: <337261.merged.1724948227@nixpkgs.nixlore.dev>
-In-Reply-To: <337261@nixpkgs.nixlore.dev>
-References: <337261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] av1an: 0.4.2 -> 0.4.3
+Date: Thu, 29 Aug 2024 16:17:28 +0000
+Message-ID: <337381.merged.1724948248@nixpkgs.nixlore.dev>
+In-Reply-To: <337381@nixpkgs.nixlore.dev>
+References: <337381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337261
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337381
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83ad4713d265a4338912b4000f0022e5437c5035.
+Merged into master as c0172b6d21f6b0171d350c3bcf6a0881c81fafde.

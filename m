@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: replace all pytest-cov patching outside of pythonPackages with pytest-cov-stub
-Date: Thu, 29 Aug 2024 02:17:38 +0000
-Message-ID: <336777.merged.1724897858@nixpkgs.nixlore.dev>
-In-Reply-To: <336777@nixpkgs.nixlore.dev>
-References: <336777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.81.1 -> 1.83.0
+Date: Thu, 29 Aug 2024 02:44:00 +0000
+Message-ID: <336726.r2267574200@nixpkgs.nixlore.dev>
+In-Reply-To: <336726@nixpkgs.nixlore.dev>
+References: <336726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336777
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336726#pullrequestreview-2267574200
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c477a48699ef53d8195073914b3057d196a39540.
+Approved.
+
+Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>

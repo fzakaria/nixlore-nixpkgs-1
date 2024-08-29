@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlscript: 0.1.72 -> 0.1.73
+Subject: [PATCH 0/1] [Backport release-24.05] skypeforlinux: 8.126.0.208 -> 8.127.0.200
 Date: Thu, 29 Aug 2024 21:12:52 +0000
-Message-ID: <338270.patch.4750b9e80e67@nixpkgs.nixlore.dev>
-In-Reply-To: <338270@nixpkgs.nixlore.dev>
-References: <338270@nixpkgs.nixlore.dev>
+Message-ID: <338271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338270/commits/4750b9e80e67d26eddeeb0aa50daf7a42ea75781
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338271
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #330625.
 
-diff --git a/pkgs/by-name/ya/yamlscript/package.nix b/pkgs/by-name/ya/yamlscript/package.nix
-index e9e221b946e7..14c9bbb5326d 100644
---- a/pkgs/by-name/ya/yamlscript/package.nix
-+++ b/pkgs/by-name/ya/yamlscript/package.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "yamlscript";
--  version = "0.1.72";
-+  version = "0.1.73";
- 
-   src = fetchurl {
-     url = "https://github.com/yaml/yamlscript/releases/download/${version}/yamlscript.cli-${version}-standalone.jar";
--    hash = "sha256-Qp2/Bifh+KXUjpcW/Lct6nGBv50TUEOGTjVPkXGbD54=";
-+    hash = "sha256-FXw476RXIFnjnK8cz/Kxni4dZ58LJvevcxiotDO7+bQ=";
-   };
- 
-   executable = "ys";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338271
+base-commit: 28f84c7936f26e5b7a54ee2d4745574938510f91

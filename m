@@ -1,23 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra: 2024-08-20 -> 2024-08-21; nixos/hydra: use configured compression in hydra-compress-logs service
-Date: Thu, 29 Aug 2024 04:11:23 +0000
-Message-ID: <333212.c2316677334@nixpkgs.nixlore.dev>
-In-Reply-To: <333212@nixpkgs.nixlore.dev>
-References: <333212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.blis: 0.7.11 -> 1.0.0
+Date: Thu, 29 Aug 2024 07:40:42 +0000
+Message-ID: <333221.r2267925141@nixpkgs.nixlore.dev>
+In-Reply-To: <333221@nixpkgs.nixlore.dev>
+References: <333221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212#issuecomment-2316677334
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333221#pullrequestreview-2267925141
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's get rid of this one
+Approved.
 
-> maybe time to move to by-name
+LGTM, can be merged of war resolve the question above this
 
-> So that would be the script in `maintainers/scripts/haskell/hydra-report.hs`. 
-
-> Also this started conflicting due to the CVE fixes
-
-Opened another PR to include these changes: https://github.com/NixOS/nixpkgs/pull/338097
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

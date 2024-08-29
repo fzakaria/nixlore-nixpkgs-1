@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pyjwt: test oauthlib in passthru
-Date: Thu, 29 Aug 2024 11:55:39 +0000
-Message-ID: <338168.patch.92134fa6c741@nixpkgs.nixlore.dev>
-In-Reply-To: <338168@nixpkgs.nixlore.dev>
-References: <338168@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `pkgsCross.mingwW64.abseil-cpp` and `pkgsCross.mingw32.abseil-cpp`
+Date: Thu, 29 Aug 2024 11:57:04 +0000
+Message-ID: <338152.c2317439944@nixpkgs.nixlore.dev>
+In-Reply-To: <338152@nixpkgs.nixlore.dev>
+References: <338152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338168/commits/92134fa6c7417a28b326c4feb8d49988dc3929d9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338152#issuecomment-2317439944
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyjwt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index 2dee3c550a12..daffbcb6d70c 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -9,6 +9,7 @@
-   sphinxHook,
-   sphinx-rtd-theme,
-   zope-interface,
-+  oauthlib,
- }:
- 
- buildPythonPackage rec {
-@@ -49,6 +50,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "jwt" ];
- 
-+  passthru.tests = {
-+    inherit oauthlib;
-+  };
-+
-   meta = with lib; {
-     changelog = "https://github.com/jpadilla/pyjwt/blob/${version}/CHANGELOG.rst";
-     description = "JSON Web Token implementation in Python";
+Just to note - I also have a flake that uses nixpkgs with `crossSystem.config` set to `x86-w64-mingw32` and have the same issue.

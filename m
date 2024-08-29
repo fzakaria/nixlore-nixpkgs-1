@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 2.33.1 -> 2.34.1
-Date: Thu, 29 Aug 2024 23:08:28 +0000
-Message-ID: <337992.merged.1724972908@nixpkgs.nixlore.dev>
-In-Reply-To: <337992@nixpkgs.nixlore.dev>
-References: <337992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpt4all: 2.8.0 -> 3.2.1
+Date: Thu, 29 Aug 2024 23:12:34 +0000
+Message-ID: <337747.r2270565892@nixpkgs.nixlore.dev>
+In-Reply-To: <337747@nixpkgs.nixlore.dev>
+References: <337747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337992
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337747#pullrequestreview-2270565892
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0de85efa962e01952366c9141b031bb578df454.
+Approved.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

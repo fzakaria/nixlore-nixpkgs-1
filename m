@@ -1,24 +1,48 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feat: Support multiple FRP instances / arbitrary config path
-Date: Thu, 29 Aug 2024 23:24:38 +0000
-Message-ID: <338277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sgx-dcap-default-qpl: init at version 1.21
+Date: Thu, 29 Aug 2024 23:30:29 +0000
+Message-ID: <338278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338277
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338278
+X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
 
-The current implementation of the FRP module only supports one instance at a time. Depending on the use case, it is often desirable to have more than one FRP instance. This is useful e.g. if you are reverse tunneling encrypted traffic between multiple servers to combine the traffic into one frontend, or if you need to chain multiple FRP client/FRP server together on one device, etc.
+Aesmd supports loading in different `libdcap_quoteprov.so` provider plugins. Of which, Intel provides a default quote provisioning library for DCAP remote attestations. However currently, nixpkgs only provides `sgx-azure-dcap-client`.
 
-I therefore suggest implementing a multi-instance module, such as in the [WordPress module](https://search.nixos.org/options?channel=24.05&show=services.wordpress.sites.%3Cname%3E&from=0&size=50&sort=relevance).  For convienence, the implementation for that can be found [here](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/services/web-apps/wordpress.nix).
+The intel-provided ubuntu package for the default provider can be found here: https://download.01.org/intel-sgx/sgx_repo/ubuntu/pool/main/libs/libsgx-dcap-default-qpl/
 
-On a side note (perhaps off-topic) it would probably also be wise to provide an override mechanism that lets you pass in an arbitrary config path instead of configuring with the `services.frp.settings`. This is useful for a number of reasons, one of which is that FRP currently [offers no ability to separate secrets from config](https://github.com/fatedier/frp/issues/4353), which means the user has to use something like a [sops-nix template](https://github.com/Mic92/sops-nix) if they want to avoid leaking the token into the Nix store. For precedence on this API, see e.g. [services.caddy.configFile](https://search.nixos.org/options?channel=24.05&show=services.caddy.configFile&from=0&size=50&sort=relevance&type=packages&query=caddy).
+## Things done
 
-Relevant to: @zaldnoay
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338277
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338278
+base-commit: d3baaf296366efdea6737124f05b65d1cf25fa7c

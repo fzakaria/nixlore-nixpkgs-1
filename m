@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "laycookie" <laycookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorestic: 1.8.2 -> 1.8.3
-Date: Thu, 29 Aug 2024 00:41:02 +0000
-Message-ID: <338068.patch.b0559cac2d60@nixpkgs.nixlore.dev>
-In-Reply-To: <338068@nixpkgs.nixlore.dev>
-References: <338068@nixpkgs.nixlore.dev>
+Subject: Upgrading to unstable is causing system to be stuck on the boot screen
+Date: Thu, 29 Aug 2024 01:21:17 +0000
+Message-ID: <338069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338068/commits/b0559cac2d60a09090b3c556724ecf486f4225b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338069
+X-GitHub-Login: laycookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/autorestic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+System is stuck on boot when upgraded to unstable.
 
-diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
-index 5c718603fa98..2d0f5b019626 100644
---- a/pkgs/tools/backup/autorestic/default.nix
-+++ b/pkgs/tools/backup/autorestic/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "autorestic";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "cupcakearmy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-g7P/q29LMZEibEP6Pmve2WwuxdmSpdqQpwG6/RPDMAM=";
-+    sha256 = "sha256-rladzcW6l5eR6ICj4kKd4e2R9vRIV/1enCzHLFdQDlk=";
-   };
- 
--  vendorHash = "sha256-1ya1h/v5uEVoZpPVugxXQC3FCH5GKPhcHIDm8rSY9OU=";
-+  vendorHash = "sha256-riAjjIrG00vJweaFHc3ArhaAQb08v6cYUJsNys4Hwio=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update to unstable
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+From what I assume this is a driver issue with NVIDIA 1000 series graphics card, I have gtx 1080 in my computer. I have my drivers set to `nvidiaPackages.stable`
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+IMPORTANT NOTE: I had to downgrade from unstable to 24.05 in order to run nix-info, otherwise I'm unable to access the console.
+
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.44, NixOS, 24.05 (Uakari), 24.05.20240805.883180e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/79j6vc975md1w3f2fgli3xw657zyxxyc-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338069

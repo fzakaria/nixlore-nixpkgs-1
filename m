@@ -1,13 +1,13 @@
-From: "KristianAN" <KristianAN@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bleep: init at 0.0.7
-Date: Thu, 29 Aug 2024 08:47:48 +0000
-Message-ID: <321599.rc1735821714@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 18:51:16 +0000
+Message-ID: <321599.rc1736929759@nixpkgs.nixlore.dev>
 In-Reply-To: <321599.rc1735500705@nixpkgs.nixlore.dev>
 References: <321599@nixpkgs.nixlore.dev> <321599.rc1735500705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321599#discussion_r1735821714
-X-GitHub-Login: KristianAN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321599#discussion_r1736929759
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = hash;
 > +  };
 
-I changed to NoCC. Bleep builds bleep itself (including graalvm-native-image packaging) and I have no idea on how I would bootstrap this.
+> Bleep builds bleep itself
+
+That seems... flawed. AFAIK only lower-level compilers like GCC bootstrap themselves.

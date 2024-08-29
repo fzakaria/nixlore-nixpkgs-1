@@ -1,42 +1,30 @@
-From: "toastal" <toastal@posteo.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "vimPlugins.lualine-nvim: add nvim-web-devicons dependency"
-Date: Thu, 29 Aug 2024 11:40:39 +0000
-Message-ID: <338164.patch.7d2defc583b7@nixpkgs.nixlore.dev>
-In-Reply-To: <338164@nixpkgs.nixlore.dev>
-References: <338164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.protobuf5: 5.27.2 -> 5.28.0
+Date: Thu, 29 Aug 2024 11:40:51 +0000
+Message-ID: <338157.c2317405764@nixpkgs.nixlore.dev>
+In-Reply-To: <338157@nixpkgs.nixlore.dev>
+References: <338157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338164/commits/7d2defc583b7a14aec61c22776f7e94cffe08f6a
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338157#issuecomment-2317405764
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7bbb7d34a1912e67dd249ef099a175c0b071e5f3 @
-https://github.com/NixOS/nixpkgs/pull/337579
+Result of `nixpkgs-review pr 338157` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The premise that the docs shows this as a requirement is incorrect. The
-docs state that it is optional saying
+  12 packages built:
 
-> " If you want to have icons in your statusline choose one of these
-
-*If* is the keyword here.
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 9a0d63d42db6..fe85fcf4b567 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1004,10 +1004,6 @@
-     dependencies = with self; [ plenary-nvim ];
-   };
- 
--  lualine-nvim = super.lualine-nvim.overrideAttrs {
--    dependencies = with self; [ nvim-web-devicons ];
--  };
--
-   luasnip = super.luasnip.overrideAttrs {
-     dependencies = with self; [ luaPackages.jsregexp ];
-   };
+- mitmproxy (python312Packages.mitmproxy)
+- mitmproxy.dist (python312Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python311Packages.mitmproxy
+- python311Packages.mitmproxy.dist
+- python311Packages.protobuf5
+- python311Packages.protobuf5.dist
+- python312Packages.protobuf5
+- python312Packages.protobuf5.dist
+- wapiti
+- wapiti.dist

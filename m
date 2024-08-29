@@ -1,53 +1,49 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "koalp" <koalp@alpaga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudcompare: Use qlas instead of qpdal for las/laz
-Date: Thu, 29 Aug 2024 15:09:05 +0000
-Message-ID: <338200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudcompare: use qlas instead of qpdal for las/laz
+Date: Thu, 29 Aug 2024 15:09:06 +0000
+Message-ID: <338200.patch.7f304760fbf3@nixpkgs.nixlore.dev>
+In-Reply-To: <338200@nixpkgs.nixlore.dev>
+References: <338200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338200/commits/7f304760fbf31066885a23d9b2ba4388b04489e8
 X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR replaces qPDALIO with qPDALIO.
-
-qPDALIO has been deprecated for opening las/laz files. The new plugin is qLASIO : https://github.com/CloudCompare/CloudCompare/blob/22125bad81b74b689f70cb2b87f175faf608e80c/BUILD.md#io-plugins
-
-Moreover, the qPDALIO fails to open some las files.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+qPDALIO has been deprecated for opening las/laz files. The new plugin is
+qLASIO.
 ---
+ pkgs/applications/graphics/cloudcompare/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338200
-base-commit: 09f65d78bdbd99235c890088ece0cffc60ea3c4a
+diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
+index 37543db1babd..738ce255a4cf 100644
+--- a/pkgs/applications/graphics/cloudcompare/default.nix
++++ b/pkgs/applications/graphics/cloudcompare/default.nix
+@@ -12,7 +12,6 @@
+ , gmp
+ , laszip
+ , mpfr
+-, pdal
+ , pcl
+ , qtbase
+ , qtsvg
+@@ -49,7 +48,6 @@ mkDerivation rec {
+     gmp
+     laszip
+     mpfr
+-    pdal
+     pcl
+     qtbase
+     qtsvg
+@@ -72,7 +70,7 @@ mkDerivation rec {
+     "-DPLUGIN_IO_QCSV_MATRIX=ON"
+     "-DPLUGIN_IO_QE57=ON"
+     "-DPLUGIN_IO_QFBX=OFF" # Autodesk FBX SDK is gratis+proprietary; not packaged in nixpkgs
+-    "-DPLUGIN_IO_QPDAL=ON" # required for .las/.laz support
++    "-DPLUGIN_IO_QLAS=ON" # required for .las/.laz support
+     "-DPLUGIN_IO_QPHOTOSCAN=ON"
+     "-DPLUGIN_IO_QRDB=OFF" # Riegl rdblib is proprietary; not packaged in nixpkgs
+ 

@@ -1,50 +1,67 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pyfuse3: 3.3.0 -> 3.4.0
-Date: Thu, 29 Aug 2024 01:57:09 +0000
-Message-ID: <338079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pyfuse3: 3.3.0 -> 3.4.0
+Date: Thu, 29 Aug 2024 01:57:10 +0000
+Message-ID: <338079.patch.da43f0a6af17@nixpkgs.nixlore.dev>
+In-Reply-To: <338079@nixpkgs.nixlore.dev>
+References: <338079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338079/commits/da43f0a6af170ea51e45437d73c76226807ae8b3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/libfuse/pyfuse3/compare/refs/tags/3.3.0...3.4.0
 
 Changelog: https://github.com/libfuse/pyfuse3/blob/3.4.0/Changes.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyfuse3/default.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338079
-base-commit: 8b088e1ed0d7d983201d1f9ffa774fa4d49f90af
+diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
+index 971551608979..27cc23a31774 100644
+--- a/pkgs/development/python-modules/pyfuse3/default.nix
++++ b/pkgs/development/python-modules/pyfuse3/default.nix
+@@ -16,33 +16,33 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyfuse3";
+-  version = "3.3.0";
++  version = "3.4.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  format = "pyproject";
+-
+   src = fetchFromGitHub {
+     owner = "libfuse";
+     repo = "pyfuse3";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-GLGuTFdTA16XnXKSBD7ET963a8xH9EG/JfPNu6/3DOg=";
++    hash = "sha256-J4xHiaV8GCtUQ9GJS8YRXpMsuzuwbtnzspvuIonHT24=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "'pkg-config'" "'$(command -v $PKG_CONFIG)'"
++      --replace-fail "'pkg-config'" "'$(command -v $PKG_CONFIG)'"
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+-    pkg-config
+     setuptools
+   ];
+ 
++  nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [ fuse3 ];
+ 
+-  propagatedBuildInputs = [ trio ];
++  dependencies = [ trio ];
+ 
+   preBuild = ''
+     ${python.pythonOnBuildForHost.interpreter} setup.py build_cython

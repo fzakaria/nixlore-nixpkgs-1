@@ -1,17 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpt4all: 2.8.0 -> 3.2.1
-Date: Thu, 29 Aug 2024 23:12:34 +0000
-Message-ID: <337747.r2270565892@nixpkgs.nixlore.dev>
-In-Reply-To: <337747@nixpkgs.nixlore.dev>
-References: <337747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.athens: remove `with lib;`
+Date: Thu, 29 Aug 2024 23:23:05 +0000
+Message-ID: <338050.merged.1724973785@nixpkgs.nixlore.dev>
+In-Reply-To: <338050@nixpkgs.nixlore.dev>
+References: <338050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337747#pullrequestreview-2270565892
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338050
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Merged into master as 48e082adeabe9d08bbd5c0c41ccd1c8ebc3bef5a.

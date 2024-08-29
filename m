@@ -1,23 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove srgom
-Date: Thu, 29 Aug 2024 01:11:52 +0000
-Message-ID: <337369.c2316530082@nixpkgs.nixlore.dev>
-In-Reply-To: <337369@nixpkgs.nixlore.dev>
-References: <337369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jumper: init at 0-unstable-2024-08-26
+Date: Thu, 29 Aug 2024 02:19:15 +0000
+Message-ID: <337490.rc1735482313@nixpkgs.nixlore.dev>
+In-Reply-To: <337490.patch.199acd6d8c62@nixpkgs.nixlore.dev>
+References: <337490@nixpkgs.nixlore.dev> <337490.patch.199acd6d8c62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337369#issuecomment-2316530082
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337490#discussion_r1735482313
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not opposed to getting stale maintainers out.
+> diff --git a/pkgs/by-name/ju/jumper/package.nix b/pkgs/by-name/ju/jumper/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    install -Dm755 jumper -T $out/bin/jumper
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    mainProgram = "jumper";
+> +    description = "Jumper helps you jump into directories and files that you frequently visit";
 
-Okay...
-
-> I am opposed to doing it the way it's being done in these PRs.
-
-You are only opposed to the wording of the description of the pull request, correct?
-
-Since the PR **content** was right then. You should have never closed all these PRs, without asking first.
+doesn't follow guidelines: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

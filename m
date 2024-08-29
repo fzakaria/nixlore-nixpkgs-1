@@ -1,23 +1,23 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: use a consistent meta.priority default
-Date: Thu, 29 Aug 2024 16:52:06 +0000
-Message-ID: <338223.rc1736711291@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 16:52:10 +0000
+Message-ID: <338223.rc1736711480@nixpkgs.nixlore.dev>
 In-Reply-To: <338223.patch.ae92f312bf0f@nixpkgs.nixlore.dev>
 References: <338223@nixpkgs.nixlore.dev> <338223.patch.ae92f312bf0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338223#discussion_r1736711291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338223#discussion_r1736711480
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/wrapper-radian.nix b/pkgs/development/r-modules/wrapper-radian.nix
-> @@ -22,7 +22,7 @@ runCommand (radian.name + "-wrapper") {
->      # To prevent builds on hydra
->      hydraPlatforms = [ ];
->      # prefer wrapper over the package
-> -    priority = (radian.meta.priority or 0) - 1;
-> +    priority = (radian.meta.priority or lib.meta.defaultPriority) - 1;
+> diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
+> @@ -26,6 +26,6 @@ symlinkJoin {
+>        # To prevent builds on hydra
+>        hydraPlatforms = [];
+>        # prefer wrapper over the package
+> -      priority = (R.meta.priority or 0) - 1;
+> +      priority = (R.meta.priority or lib.meta.defaultPriority) - 1;
 
 this priority is now 4 instead of -1

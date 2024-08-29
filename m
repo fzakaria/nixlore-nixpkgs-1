@@ -1,108 +1,85 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Excessive CPU/Memory utilization evaluating cross-compiled packages causing OOMs during evaluation
-Date: Thu, 29 Aug 2024 17:20:45 +0000
-Message-ID: <338231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matterbridge: 1.26.0 -> 1.26.0-unstable-2024-08-27
+Date: Thu, 29 Aug 2024 17:21:24 +0000
+Message-ID: <338232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338231
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338232
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Evaluating certain cross-compiled packages uses an order or two of magnitude more resources than their native counterparts. See the discourse post and subsequent `nix` investigation below.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use this flake:
-```nix
-{
-  inputs.nixpkgs.url = "github:nixos/nixpkgs?rev=c374d94f1536013ca8e92341b540eba4c22f9c62";
+Found this due to the high number of vulnerabilities when [scanning nixpkgs](https://github.com/katexochen/govulncheck-nixpkgs):
 
-  outputs = {
-    self,
-    nixpkgs,
-  }: let
-    # pkgsSet is written in a way that it also works as a non-flake
-    # default.nix without modifications, issue persists in non flake context
-    pkgsSet = {
-      nixpkgs ? <nixpkgs>,
-      localSystem ? builtins.currentSystem,
-    }: let
-      # ensure we're cross compiling
-      crossSystem = {
-          "x86_64-linux" = "aarch64-linux";
-          "aarch64-linux" = "x86_64-linux";
-        }.${localSystem};
+https://pkg.go.dev/vuln/GO-2024-3032
+https://pkg.go.dev/vuln/GO-2024-3031
+https://pkg.go.dev/vuln/GO-2024-3030
+https://pkg.go.dev/vuln/GO-2024-3028
+https://pkg.go.dev/vuln/GO-2024-3025
+https://pkg.go.dev/vuln/GO-2024-3024
+https://pkg.go.dev/vuln/GO-2024-3023
+https://pkg.go.dev/vuln/GO-2024-3022
+https://pkg.go.dev/vuln/GO-2024-3020
+https://pkg.go.dev/vuln/GO-2024-2958
+https://pkg.go.dev/vuln/GO-2024-2707
+https://pkg.go.dev/vuln/GO-2024-2706
+https://pkg.go.dev/vuln/GO-2024-2696
+https://pkg.go.dev/vuln/GO-2024-2695
+https://pkg.go.dev/vuln/GO-2024-2687
+https://pkg.go.dev/vuln/GO-2024-2635
+https://pkg.go.dev/vuln/GO-2024-2595
+https://pkg.go.dev/vuln/GO-2024-2594
+https://pkg.go.dev/vuln/GO-2024-2593
+https://pkg.go.dev/vuln/GO-2024-2592
+https://pkg.go.dev/vuln/GO-2024-2591
+https://pkg.go.dev/vuln/GO-2024-2590
+https://pkg.go.dev/vuln/GO-2024-2589
+https://pkg.go.dev/vuln/GO-2024-2588
+https://pkg.go.dev/vuln/GO-2024-2566
+https://pkg.go.dev/vuln/GO-2024-2541
+https://pkg.go.dev/vuln/GO-2024-2450
+https://pkg.go.dev/vuln/GO-2024-2448
+https://pkg.go.dev/vuln/GO-2024-2446
+https://pkg.go.dev/vuln/GO-2024-2444
+https://pkg.go.dev/vuln/GO-2023-2402
+https://pkg.go.dev/vuln/GO-2023-2074
+https://pkg.go.dev/vuln/GO-2023-1571
 
-      pkgs = import nixpkgs {
-        system = localSystem;
-      };
+There wasn't a release in over a year, but dependencies were recently updated on main.
 
-      pkgsCross = import nixpkgs {
-        inherit crossSystem localSystem;
-      };
+## Things done
 
-      mkLargePython = pkgs:
-        pkgs.python3.withPackages (ps:
-          builtins.attrValues {
-            inherit (ps) numpy matplotlib requests pandas;
-          });
-    in {
-      python = mkLargePython pkgs; # native, no problem
-      hello = pkgsCross.hello; # small cross, no problem
-      pythonCross = mkLargePython pkgsCross; # big cross, ooms during evaluation
-    };
-  in {
-    packages = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-linux"] (system:
-      pkgsSet {
-        inherit nixpkgs;
-        localSystem = system;
-      });
-  };
-}
-```
-2. `nix eval --no-eval-cache .#python` and look at memory usage
-3. `nix eval --no-eval-cache .#pythonCross` and look at memory usage (if this doesn't OOM)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-Both of these should evaluate in reasonable time.
-
-### Screenshots
-On my machine I have the following results:
-
-| python | pythonCross |
-|-|-|
-| 1.84 secs | 23.77 secs |
-| 232 MB | 7,445 MB |
-
-### Additional context
-https://discourse.nixos.org/t/unexpected-massive-memory-usage-when-evaluating-a-derivation-from-a-cross-compiling-nixpkgs/51039/2
-https://github.com/NixOS/nix/issues/7698#issuecomment-2307773779
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.45, NixOS, 24.11 (Vicuna), 24.11.20240814.c3aa7b8`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.2`
- - channels(root): `"nixos"`
- - channels(jkolb): `""`
- - nixpkgs: `/nix/store/sfycwi72zfjsspidinx56ajaiffpyh17-source`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338231
+GitHub: https://github.com/NixOS/nixpkgs/pull/338232
+base-commit: 04dfd1b4f009eaf0c9753a1267864057800afc92

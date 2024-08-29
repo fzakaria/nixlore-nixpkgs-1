@@ -1,27 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-include: 1.3.3 -> 1.4.0
-Date: Thu, 29 Aug 2024 21:46:01 +0000
-Message-ID: <337636.rc1737246608@nixpkgs.nixlore.dev>
-In-Reply-To: <337636.rc1732187955@nixpkgs.nixlore.dev>
-References: <337636@nixpkgs.nixlore.dev> <337636.rc1732187955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vector: 1.4.1 -> 1.5.1
+Date: Thu, 29 Aug 2024 21:54:05 +0000
+Message-ID: <337651.c2319100566@nixpkgs.nixlore.dev>
+In-Reply-To: <337651@nixpkgs.nixlore.dev>
+References: <337651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337636#discussion_r1737246608
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337651#issuecomment-2319100566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pandoc-include/default.nix b/pkgs/tools/misc/pandoc-include/default.nix
-> @@ -10,14 +10,14 @@
-> [...]
->      owner = "DCsunset";
->      repo = "pandoc-include";
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-8eTK7jTwxgSjlxEzjFlL5mzt4tBolmS6fSRnbXDWYJc=";
-> +    hash = "sha256-rhA+mPjwMoWwX0VIoSZ3aRmlgUy88eGyjSuM3BhyAAQ=";
->    };
->  
->    nativeBuildInputs = [
+Result of `nixpkgs-review pr 337651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes
+  8 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.vector
+- python312Packages.vector.dist

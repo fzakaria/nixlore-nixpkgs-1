@@ -1,18 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.rangehttpserver: 1.3.3 -> 1.4.0
-Date: Thu, 29 Aug 2024 07:47:35 +0000
-Message-ID: <338128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.peaqevcore: 19.11.0 -> 19.11.1
+Date: Thu, 29 Aug 2024 07:47:44 +0000
+Message-ID: <338129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338129
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danvk/RangeHTTPServer/compare/refs/tags/1.3.3...1.4.0
-
-Changelog: https://github.com/danvk/RangeHTTPServer/releases/tag/1.4.0
+Changelog: https://github.com/elden1337/peaqev-core/releases/tag/19.11.1
 
 ## Description of changes
 
@@ -47,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/338128
-base-commit: ee2a36db7a5c61aa5393cf910f099d71482ec21a
+GitHub: https://github.com/NixOS/nixpkgs/pull/338129
+base-commit: 4a5700956ea91ba9e79d71be3a6416b3fc01e643

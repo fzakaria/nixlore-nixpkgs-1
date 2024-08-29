@@ -1,15 +1,15 @@
 From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nitrokey-pro: init at 0.15
-Date: Thu, 29 Aug 2024 16:03:11 +0000
-Message-ID: <336572.closed.1724947391@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 16:04:21 +0000
+Message-ID: <336572.c2318241326@nixpkgs.nixlore.dev>
 In-Reply-To: <336572@nixpkgs.nixlore.dev>
 References: <336572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336572#issuecomment-2318241326
 X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #337954

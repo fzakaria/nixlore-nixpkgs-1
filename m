@@ -1,15 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex: 1.35.3 -> 1.35.4
-Date: Fri, 30 Aug 2024 11:38:57 +0000
-Message-ID: <338371.merged.1725017937@nixpkgs.nixlore.dev>
-In-Reply-To: <338371@nixpkgs.nixlore.dev>
-References: <338371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlmap: 1.8.7.post1 -> 1.8.8
+Date: Fri, 30 Aug 2024 11:41:46 +0000
+Message-ID: <338384.c2320961177@nixpkgs.nixlore.dev>
+In-Reply-To: <338384@nixpkgs.nixlore.dev>
+References: <338384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338371
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338384#issuecomment-2320961177
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ba5b4cafba758770e4350cb2063b0b48ba7010e.
+Result of `nixpkgs-review pr 338384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.sqlmap
+- python311Packages.sqlmap.dist
+- sqlmap (python312Packages.sqlmap)
+- sqlmap.dist (python312Packages.sqlmap.dist)

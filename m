@@ -1,105 +1,119 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] bashate: enable `pyproject = true`
-Date: Fri, 30 Aug 2024 21:20:20 +0000
-Message-ID: <338474.patch.8cad130f389f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python311Packages.stevedore: 5.2.0 -> 5.3.0
+Date: Fri, 30 Aug 2024 21:20:21 +0000
+Message-ID: <338474.patch.fc470cc822a8@nixpkgs.nixlore.dev>
 In-Reply-To: <338474@nixpkgs.nixlore.dev>
 References: <338474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338474/commits/8cad130f389f4e347a7c0d67f0398ebd4026dd47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338474/commits/fc470cc822a802568f8fb9d9d4a50225c299c545
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/openstack/stevedore/compare/5.2.0...5.3.0
 ---
- pkgs/development/tools/bashate/default.nix | 37 ++++++++++++----------
- pkgs/top-level/all-packages.nix            |  4 ++-
- 2 files changed, 23 insertions(+), 18 deletions(-)
+ .../python-modules/stevedore/default.nix      | 29 +++++++++++++------
+ .../python-modules/stevedore/tests.nix        | 29 +++++++++++++++++++
+ 2 files changed, 49 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/python-modules/stevedore/tests.nix
 
-diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
-index fd4161499c72..3cbf97398953 100644
---- a/pkgs/development/tools/bashate/default.nix
-+++ b/pkgs/development/tools/bashate/default.nix
-@@ -1,39 +1,42 @@
--{ lib
--, babel
--, buildPythonApplication
--, fetchPypi
--, fixtures
--, mock
--, pbr
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, testtools
-+{
-+  lib,
-+  fetchPypi,
-+  python3Packages,
+diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
+index b1642c4df199..5d6c048ecfb4 100644
+--- a/pkgs/development/python-modules/stevedore/default.nix
++++ b/pkgs/development/python-modules/stevedore/default.nix
+@@ -1,38 +1,49 @@
+ {
+   lib,
+   buildPythonPackage,
++  callPackage,
+   fetchPypi,
+   pythonOlder,
+   importlib-metadata,
+   pbr,
+   setuptools,
+-  six,
  }:
  
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "bashate";
-   version = "2.1.1";
--  disabled = pythonOlder "3.5";
+ buildPythonPackage rec {
+   pname = "stevedore";
+-  version = "5.2.0";
+-  format = "setuptools";
+-  disabled = pythonOlder "3.6";
++  version = "5.3.0";
 +  pyproject = true;
 +
-+  disabled = python3Packages.pythonOlder "3.5";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
-     hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
+-    hash = "sha256-Rrk8pA4RFM6pPXOKbB42U5aYG7a7eMJwRbdYfJRzVE0=";
++    hash = "sha256-mmQmX0BgMSgoFRwgTvvpt6mFKg2SKHVjRNvH5AI+N1o=";
    };
  
 -  propagatedBuildInputs = [
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-     babel
++  build-system = [
      pbr
      setuptools
-   ];
+-    six
+-  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++  ];
++
++  dependencies = [
++    importlib-metadata
++    setuptools
++  ];
  
--  nativeCheckInputs = [
-+  nativeCheckInputs = with python3Packages; [
-     fixtures
-     mock
--    pytestCheckHook
++  # Checks moved to 'passthru.tests' to workaround infinite recursion
+   doCheck = false;
++
++  passthru.tests = {
++    tests = callPackage ./tests.nix { };
++  };
++
+   pythonImportsCheck = [ "stevedore" ];
+ 
+   meta = with lib; {
+     description = "Manage dynamic plugins for Python applications";
+     homepage = "https://docs.openstack.org/stevedore/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    maintainers = teams.openstack.members ++ (with maintainers; [ fab ]);
+   };
+ }
+diff --git a/pkgs/development/python-modules/stevedore/tests.nix b/pkgs/development/python-modules/stevedore/tests.nix
+new file mode 100644
+index 000000000000..7ae013a6e241
+--- /dev/null
++++ b/pkgs/development/python-modules/stevedore/tests.nix
+@@ -0,0 +1,29 @@
++{
++  buildPythonPackage,
++  docutils,
++  sphinx,
++  stestr,
++  stevedore,
++}:
++
++buildPythonPackage {
++  pname = "stevedore-tests";
++  inherit (stevedore) version src;
++  format = "other";
++
++  dontBuild = true;
++  dontInstall = true;
++
++  nativeCheckInputs = [
++    docutils
++    sphinx
 +    stestr
-     testtools
-   ];
- 
++    stevedore
++  ];
++
 +  checkPhase = ''
 +    runHook preCheck
 +    stestr run
 +    runHook postCheck
 +  '';
-+
-   pythonImportsCheck = [ "bashate" ];
- 
-   meta = with lib; {
-@@ -41,6 +44,6 @@ buildPythonApplication rec {
-     mainProgram = "bashate";
-     homepage = "https://opendev.org/openstack/bashate";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
-+    maintainers = teams.openstack.members ++ (with maintainers; [ fab ]);
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d87ceb14e4e8..16bf44e616ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3371,7 +3371,9 @@ with pkgs;
- 
-   base16384 = callPackage ../tools/text/base16384 { };
- 
--  bashate = python3Packages.callPackage ../development/tools/bashate { };
-+  bashate = python3Packages.callPackage ../development/tools/bashate {
-+    python3Packages = python311Packages;
-+  };
- 
-   bash-my-aws = callPackage ../tools/admin/bash-my-aws { };
- 
++}

@@ -1,13 +1,13 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] argyllcms: refactor and fix build on darwin
-Date: Fri, 30 Aug 2024 15:18:23 +0000
-Message-ID: <327321.rc1738913155@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 19:21:24 +0000
+Message-ID: <327321.rc1739302068@nixpkgs.nixlore.dev>
 In-Reply-To: <327321.rc1684075671@nixpkgs.nixlore.dev>
 References: <327321@nixpkgs.nixlore.dev> <327321.rc1684075671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321#discussion_r1738913155
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321#discussion_r1739302068
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''}
 >    '';
 
-@afh, is there anything else you'd like to see addressed here?
+Thanks for the ping, @zaninime, I've decided to direct my time and attention to other matters and kindly request for another person to take over.

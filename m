@@ -1,48 +1,79 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/os-release: add additional info
-Date: Fri, 30 Aug 2024 19:39:31 +0000
-Message-ID: <338461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/os-release: add additional info
+Date: Fri, 30 Aug 2024 19:39:32 +0000
+Message-ID: <338461.patch.3dec4d4a9e42@nixpkgs.nixlore.dev>
+In-Reply-To: <338461@nixpkgs.nixlore.dev>
+References: <338461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338461/commits/3dec4d4a9e42564a2f952c2899a1a81249587f6a
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added a few more options to os-release from https://www.freedesktop.org/software/systemd/man/latest/os-release.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/version.nix | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338461
-base-commit: 1c6b4e3121433a365bb791f25edceb9767c33760
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index db917f73a064..5fe9b6c1c700 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -22,21 +22,26 @@ let
+     {
+       NAME = "${cfg.distroName}";
+       ID = "${cfg.distroId}";
++      ID_LIKE = optionalString (!isNixos) "nixos";
++      VENDOR_NAME = cfg.vendorName;
+       VERSION = "${cfg.release} (${cfg.codeName})";
+       VERSION_CODENAME = toLower cfg.codeName;
+       VERSION_ID = cfg.release;
+       BUILD_ID = cfg.version;
+       PRETTY_NAME = "${cfg.distroName} ${cfg.release} (${cfg.codeName})";
++      CPE_NAME = "cpe:/o:${cfg.vendorId}:${cfg.distroId}:${cfg.release}";
+       LOGO = "nix-snowflake";
+       HOME_URL = optionalString isNixos "https://nixos.org/";
++      VENDOR_URL = optionalString isNixos "https://nixos.org/";
+       DOCUMENTATION_URL = optionalString isNixos "https://nixos.org/learn.html";
+       SUPPORT_URL = optionalString isNixos "https://nixos.org/community.html";
+       BUG_REPORT_URL = optionalString isNixos "https://github.com/NixOS/nixpkgs/issues";
+       ANSI_COLOR = optionalString isNixos "1;34";
+       IMAGE_ID = optionalString (config.system.image.id != null) config.system.image.id;
+       IMAGE_VERSION = optionalString (config.system.image.version != null) config.system.image.version;
+-    } // lib.optionalAttrs (cfg.variant_id != null) {
+-      VARIANT_ID = cfg.variant_id;
++      VARIANT = optionalString (cfg.variantName != null) cfg.variantName;
++      VARIANT_ID = optionalString (cfg.variant_id != null) cfg.variant_id;
++      DEFAULT_HOSTNAME = config.networking.fqdnOrHostName;
+     };
+ 
+   initrdReleaseContents = (removeAttrs osReleaseContents [ "BUILD_ID" ]) // {
+@@ -116,6 +121,27 @@ in
+         description = "A lower-case string identifying a specific variant or edition of the operating system";
+         example = "installer";
+       };
++
++      variantName = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "A string identifying a specific variant or edition of the operating system suitable for presentation to the user";
++        example = "NixOS Installer Image";
++      };
++
++      vendorId = mkOption {
++        internal = true;
++        type = types.str;
++        default = "nixos";
++        description = "The id of the operating system vendor";
++      };
++
++      vendorName = mkOption {
++        internal = true;
++        type = types.str;
++        default = "NixOS";
++        description = "The name of the operating system vendor";
++      };
+     };
+ 
+     image = {

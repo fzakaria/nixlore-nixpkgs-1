@@ -1,49 +1,96 @@
-From: "MichaelCDormann" <MichaelCDormann@users.noreply.github.com>
+From: "Michael Dormann" <michael.c.dormann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roon-tui: 0.3.0 -> 0.3.2
-Date: Fri, 30 Aug 2024 17:57:17 +0000
-Message-ID: <338442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roon-tui: 0.3.0 -> 0.3.2
+Date: Fri, 30 Aug 2024 17:57:18 +0000
+Message-ID: <338442.patch.ed22b9d67d67@nixpkgs.nixlore.dev>
+In-Reply-To: <338442@nixpkgs.nixlore.dev>
+References: <338442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338442/commits/ed22b9d67d672da3337ed6284ebd9b4e5753486d
 X-GitHub-Login: MichaelCDormann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes [332957](https://github.com/NixOS/nixpkgs/issues/332957) by updating to a version with the updated time crate.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/roon-tui/Cargo.lock  | 18 +++++++++++++-----
+ pkgs/by-name/ro/roon-tui/package.nix |  4 ++--
+ 2 files changed, 15 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338442
-base-commit: bccb6af50cd95272fab4603c6b3428e45f9199e1
+diff --git a/pkgs/by-name/ro/roon-tui/Cargo.lock b/pkgs/by-name/ro/roon-tui/Cargo.lock
+index fa20b80d0bd7..b92893cbc2fc 100644
+--- a/pkgs/by-name/ro/roon-tui/Cargo.lock
++++ b/pkgs/by-name/ro/roon-tui/Cargo.lock
+@@ -608,6 +608,12 @@ dependencies = [
+  "windows-sys 0.48.0",
+ ]
+ 
++[[package]]
++name = "num-conv"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
++
+ [[package]]
+ name = "num-traits"
+ version = "0.2.17"
+@@ -834,7 +840,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "roon-tui"
+-version = "0.3.0"
++version = "0.3.2"
+ dependencies = [
+  "any_ascii",
+  "chrono",
+@@ -1075,13 +1081,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "time"
+-version = "0.3.30"
++version = "0.3.36"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c4a34ab300f2dee6e562c10a046fc05e358b29f9bf92277f30c3c8d82275f6f5"
++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+ dependencies = [
+  "deranged",
+  "itoa",
+  "libc",
++ "num-conv",
+  "num_threads",
+  "powerfmt",
+  "serde",
+@@ -1097,10 +1104,11 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+ 
+ [[package]]
+ name = "time-macros"
+-version = "0.2.15"
++version = "0.2.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ad70d68dba9e1f8aceda7aa6711965dfec1cac869f311a51bd08b3a2ccbce20"
++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+ dependencies = [
++ "num-conv",
+  "time-core",
+ ]
+ 
+diff --git a/pkgs/by-name/ro/roon-tui/package.nix b/pkgs/by-name/ro/roon-tui/package.nix
+index 6964f46eda32..5f3157cd70bd 100644
+--- a/pkgs/by-name/ro/roon-tui/package.nix
++++ b/pkgs/by-name/ro/roon-tui/package.nix
+@@ -5,13 +5,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "roon-tui";
+-  version = "0.3.0";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "TheAppgineer";
+     repo = "roon-tui";
+     rev = version;
+-    hash = "sha256-rwZPUa6NyKs+jz0+JQC0kSrw0T/EL+ms2m+AzHvrI7o=";
++    hash = "sha256-ocPSqj9/xJ2metetn6OY+IEFWysbstPmh2N5Jd8NDPM=";
+   };
+ 
+   cargoLock = {

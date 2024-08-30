@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyblu: 1.0.0 -> 1.0.1
-Date: Fri, 30 Aug 2024 00:00:14 +0000
-Message-ID: <338100.merged.1724976014@nixpkgs.nixlore.dev>
-In-Reply-To: <338100@nixpkgs.nixlore.dev>
-References: <338100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb-zed: 0.20.0 -> 0.21.0
+Date: Fri, 30 Aug 2024 00:00:30 +0000
+Message-ID: <338099.r2270647130@nixpkgs.nixlore.dev>
+In-Reply-To: <338099@nixpkgs.nixlore.dev>
+References: <338099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338099#pullrequestreview-2270647130
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8045092a15dfeb50128ae6e1bf9ebb32d94279f9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

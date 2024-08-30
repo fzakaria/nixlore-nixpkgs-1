@@ -1,15 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NikodemMarek" <NikodemMarek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
-Date: Fri, 30 Aug 2024 15:49:55 +0000
-Message-ID: <335277.merged.1725032995@nixpkgs.nixlore.dev>
-In-Reply-To: <335277@nixpkgs.nixlore.dev>
-References: <335277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: init at 1.4.14
+Date: Fri, 30 Aug 2024 19:19:43 +0000
+Message-ID: <335359.c2322198098@nixpkgs.nixlore.dev>
+In-Reply-To: <335359@nixpkgs.nixlore.dev>
+References: <335359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335359#issuecomment-2322198098
+X-GitHub-Login: NikodemMarek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 322e57fa6b4a6ec394ebbeebf8134f8a441b616d.
+Encountered an isuue `> go: go.mod requires go >= 1.22.5 (running go 1.22.3; GOTOOLCHAIN=local)`
+fixed by changing `buildGoModule` to `buildGo123Module`

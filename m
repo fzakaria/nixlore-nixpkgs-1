@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lspce: 1.1.0-unstable-2024-07-29 -> 0.3.0-unstable-2024-08-24
-Date: Fri, 30 Aug 2024 17:21:48 +0000
-Message-ID: <338438.patch.27827e5f89dd@nixpkgs.nixlore.dev>
-In-Reply-To: <338438@nixpkgs.nixlore.dev>
-References: <338438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Fri, 30 Aug 2024 17:25:49 +0000
+Message-ID: <338264.c2322025136@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338438/commits/27827e5f89ddb8b627ec8d8ff22a694b1baef60a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2322025136
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/manual-packages/lspce/module.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Your perspective even without the additional context is valuable, because it tells me this probably does not clear the bar for needing to split the package further. I'm now leaning toward upgrading the existing package in place.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
-index cd2ed9b87368..cc28d0967216 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/module.nix
-@@ -10,16 +10,16 @@ let
- in
- rustPlatform.buildRustPackage {
-   pname = "lspce-module";
--  version = "1.1.0-unstable-2024-07-29";
-+  version = "0.3.0-unstable-2024-08-24";
- 
-   src = fetchFromGitHub {
-     owner = "zbelial";
-     repo = "lspce";
--    rev = "e954e4d77aeb45deb14182631f3d5aa9bcc9e587";
--    hash = "sha256-9AUffkdgvVbHRIrHQPVl36plIfGxf3vsN9JCuFe0P6Q=";
-+    rev = "3c82140d31957e6ef8c15dba2afb15974021688a";
-+    hash = "sha256-1locQgxWVKX2aLZUhmXSlP9luddIPtPS3qTQhgRoocE=";
-   };
- 
--  cargoHash = "sha256-wrrdXX/rEVxmHdyblm4I9iHD3bPoDd1KlBe3ODeGFeM=";
-+  cargoHash = "sha256-8fXf5d7PG4+IJdXA5okJlC10K1pl6fqtaeAtAug48Z8=";
- 
-   checkFlags = [
-     # flaky test
+Bazel tends to do big feature development in minor versions while gating them behind flags that are disabled by default, and a lot of major version changes are simply flipping the flags to enable the feature by default, so minor versions can come with big feature updates on their own. It would be okay for us to have separate minor versions, I believe, if that were something we absolutely needed to do, but I'm more certain that we don't need to do it in this case.
+
+I think a better fetcher might be a preferable solution in the long run simply because we care a lot more about the reproducibility of deps, but I thought it was more important to have a working Bazel 7.3 since we had to skip over 7.2. It's also possible that we see less volatility with the deps for this package in particular, but I am also thinking about a way forward for things like `buildBazelPackage` that have a prescribed-enough deps fetch that it should work out of the box for most people. This has been and continues to be a common pain point for building Bazel packages with nix, and a custom fetcher is probably optimal, but I'm afraid it will be a lot of work, and it is hard to have a good development loop for these gigantic FODs that are difficult or impossible to decompose.

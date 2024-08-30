@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/azure: add Gen 2 VM, aarch64 and accelerated networking support
-Date: Fri, 30 Aug 2024 08:59:49 +0000
-Message-ID: <333508.merged.1725008389@nixpkgs.nixlore.dev>
-In-Reply-To: <333508@nixpkgs.nixlore.dev>
-References: <333508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
+Date: Fri, 30 Aug 2024 10:36:22 +0000
+Message-ID: <333225.rc1738394579@nixpkgs.nixlore.dev>
+In-Reply-To: <333225.rc1736704344@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev> <333225.rc1736704344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1738394579
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e9fccb79f34f4d6d9399a6280e251a5e75b3378.
+> diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +  nixosTests,
+> +}:
+> +
+> +let
+> +  python = python3.override {
+> +    packageOverrides = final: prev: {
+> +      sentry-sdk = prev.sentry-sdk.overridePythonAttrs (old: {
+> +        dependencies = old.dependencies ++ prev.sentry-sdk.optional-dependencies.flask;
+
+Because upstream requires `sentry-sdk[flask]`.

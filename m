@@ -1,48 +1,98 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] deepin desktop environment: 2024.09 update
-Date: Fri, 30 Aug 2024 13:13:04 +0000
-Message-ID: <338402@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] deepin.dde-tray-loader: init at 0.0.5
+Date: Fri, 30 Aug 2024 13:13:05 +0000
+Message-ID: <338402.patch.7f57fc4424b1@nixpkgs.nixlore.dev>
+In-Reply-To: <338402@nixpkgs.nixlore.dev>
+References: <338402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338402/commits/7f57fc4424b1c6df1d4b4bff9daa9fa9fcc32faf
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-![image](https://github.com/user-attachments/assets/e907fcdd-5eb6-44f9-888e-e0e11f98e60c)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../deepin/core/dde-tray-loader/default.nix   | 60 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-tray-loader/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338402
-base-commit: e042d59f64cbef2d3847f2fb7407c702153f3272
+diff --git a/pkgs/desktops/deepin/core/dde-tray-loader/default.nix b/pkgs/desktops/deepin/core/dde-tray-loader/default.nix
+new file mode 100644
+index 000000000000..d5e7c1779ce6
+--- /dev/null
++++ b/pkgs/desktops/deepin/core/dde-tray-loader/default.nix
+@@ -0,0 +1,60 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  extra-cmake-modules,
++  pkg-config,
++  dtkwidget,
++  dde-qt-dbus-factory,
++  wayland,
++  wayland-scanner,
++  xorg,
++  libsForQt5,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dde-tray-loader";
++  version = "0.0.5";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = "dde-tray-loader";
++    rev = "${finalAttrs.version}";
++    hash = "sha256-ssgDLBzDFDs8FgtMHwa2k+3E3wOc8i0sVvYiYkb7lyE=";
++  };
++
++  postPatch = ''
++    substituteInPlace plugins/dde-dock/CMakeLists.txt \
++      --replace 'add_subdirectory("eye-comfort-mode")' " "
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    pkg-config
++    libsForQt5.wrapQtAppsHook
++    libsForQt5.qttools
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    dtkwidget
++    dde-qt-dbus-factory
++    libsForQt5.qtbase
++    libsForQt5.qtwayland
++    libsForQt5.networkmanager-qt
++    libsForQt5.libdbusmenu
++    wayland
++    xorg.libXcursor
++    xorg.libXtst
++  ];
++
++  meta = {
++    description = "Tray plugins that integrated into task bar";
++    homepage = "https://github.com/linuxdeepin/dde-tray-loader";
++    license = with lib.licenses; [ gpl3Plus ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ rewine ];
++  };
++})
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 4280b290a3e6..52f917a9c996 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -62,6 +62,7 @@ let
+       dde-widgets = callPackage ./core/dde-widgets { };
+       dde-shell = callPackage ./core/dde-shell { };
+       dde-grand-search = callPackage ./core/dde-grand-search { };
++      dde-tray-loader = callPackage ./core/dde-tray-loader { };
+ 
+       #### Dtk Application
+       deepin-album = callPackage ./apps/deepin-album { };

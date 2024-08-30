@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] microcodeAmd-platomav: init at 0-unstable-2025-04-13
-Date: Fri, 30 Aug 2024 08:24:22 +0000
-Message-ID: <336331.c2320469069@nixpkgs.nixlore.dev>
-In-Reply-To: <336331@nixpkgs.nixlore.dev>
-References: <336331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.05] kanidm: 1.2.3 -> 1.3.3
+Date: Fri, 30 Aug 2024 09:24:52 +0000
+Message-ID: <336528.c2320629198@nixpkgs.nixlore.dev>
+In-Reply-To: <336528@nixpkgs.nixlore.dev>
+References: <336528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336331#issuecomment-2320469069
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336528#issuecomment-2320629198
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4488
+Oops, my bad. I upgraded to 1.3.3 and then *downgraded* to 1.2.3 again. No wonder my installation crashed :see_no_evil:

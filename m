@@ -1,49 +1,78 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant-custom-lovelace-modules.weather-chart-card: init at 2.4.9
-Date: Fri, 30 Aug 2024 11:42:23 +0000
-Message-ID: <338388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant-custom-lovelace-modules.weather-chart-card: init at 2.4.9
+Date: Fri, 30 Aug 2024 11:42:24 +0000
+Message-ID: <338388.patch.751b475ea563@nixpkgs.nixlore.dev>
+In-Reply-To: <338388@nixpkgs.nixlore.dev>
+References: <338388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338388/commits/751b475ea563c11655c051abf985eb1eb9e6ee38
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@mweinelt I am not 100% sure whether we need the `cp -r icons` stuff in the `installPhase`... I am new to this part of nixpkgs, so please tell me whether this is correct :wink:
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ .../custom-lovelace-modules/default.nix       |  2 +
+ .../weather-chart-card/default.nix            | 39 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/weather-chart-card/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338388
-base-commit: 5ba5b4cafba758770e4350cb2063b0b48ba7010e
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+index 5af0caced5ef..b7e56d86aa33 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+@@ -32,5 +32,7 @@
+ 
+   valetudo-map-card = callPackage ./valetudo-map-card { };
+ 
++  weather-chart-card = callPackage ./weather-chart-card { };
++
+   zigbee2mqtt-networkmap = callPackage ./zigbee2mqtt-networkmap { };
+ }
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-chart-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-chart-card/default.nix
+new file mode 100644
+index 000000000000..6a073fe4731d
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-chart-card/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++}:
++
++buildNpmPackage rec {
++  pname = "weather-chart-card";
++  version = "2.4.9";
++
++  src = fetchFromGitHub {
++    owner = "mlamberts78";
++    repo = "weather-chart-card";
++    rev = "V${version}";
++    hash = "sha256-1wOIbA1tRlnbWJ/p/wAUpeDnz/Wzu+GmUammJ6VFxHc=";
++  };
++
++  npmDepsHash = "sha256-1HHbOt9HW+zJAhHEDy2V5eYyLv4e3OrUbnzqeJasSng=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp dist/weather-chart-card.js $out/
++    cp -r dist/icons $out/
++    cp -r dist/icons2 $out/
++
++    runHook postInstall
++  '';
++
++  passthru.entrypoint = "weather-chart-card.js";
++
++  meta = with lib; {
++    description = "Custom weather card with charts";
++    homepage = "https://github.com/mlamberts78/weather-chart-card";
++    license = licenses.mit;
++    maintainers = with maintainers; [ matthiasbeyer ];
++    platforms = platforms.all;
++  };
++}

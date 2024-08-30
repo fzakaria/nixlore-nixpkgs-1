@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapper: 0.11.1 -> 0.11.2
-Date: Fri, 30 Aug 2024 15:02:24 +0000
-Message-ID: <338421.patch.f327af18f0b9@nixpkgs.nixlore.dev>
-In-Reply-To: <338421@nixpkgs.nixlore.dev>
-References: <338421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.hourly-weather: init at 6.1.0
+Date: Fri, 30 Aug 2024 15:02:52 +0000
+Message-ID: <338391.rc1738877627@nixpkgs.nixlore.dev>
+In-Reply-To: <338391.rc1738501458@nixpkgs.nixlore.dev>
+References: <338391@nixpkgs.nixlore.dev> <338391.rc1738501458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338421/commits/f327af18f0b921391c7445793a7c12900bd49e1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338391#discussion_r1738877627
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/snapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    repo = "lovelace-hourly-weather";
+> +    rev = version;
+> +    hash = "sha256-IvwWeksEnq44PhCpUXVufYb8w5XEX9Dk0LMLLeM7Dps=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-4uQfaYMg533xZobAl6+/9+FsHAFBm03wrF01nDa53Qg=";
+> +
+> +  env.CYPRESS_INSTALL_BINARY = "0";
 
-diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
-index d80bf5312a9c..41184f33ae41 100644
---- a/pkgs/tools/misc/snapper/default.nix
-+++ b/pkgs/tools/misc/snapper/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snapper";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "openSUSE";
-     repo = "snapper";
-     rev = "v${version}";
--    sha256 = "sha256-gD5GsD36KNqoJHFHjNkAUq5M7UZS9Fi176OXgGfqjQ8=";
-+    sha256 = "sha256-U948AmyQ6c5+FCrDijOVLc/p2wwbq5IWwS66x+O960Y=";
-   };
- 
-   strictDeps = true;
+I think that is fine.

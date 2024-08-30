@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.81.1 -> 1.83.0
-Date: Fri, 30 Aug 2024 00:23:33 +0000
-Message-ID: <336726.merged.1724977413@nixpkgs.nixlore.dev>
-In-Reply-To: <336726@nixpkgs.nixlore.dev>
-References: <336726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zwave-js-ui: init at 9.27.8; nixos/zwave-js-ui: init module
+Date: Fri, 30 Aug 2024 00:30:36 +0000
+Message-ID: <336623.c2319546413@nixpkgs.nixlore.dev>
+In-Reply-To: <336623@nixpkgs.nixlore.dev>
+References: <336623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336726
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336623#issuecomment-2319546413
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d436c8bbdad8463815aa87fd4f3f0d7c11282a1.
+Rebased onto latest master due to documentation conflict

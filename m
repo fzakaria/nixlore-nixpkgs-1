@@ -1,42 +1,49 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cplex: 12.08 -> 22.11
-Date: Fri, 30 Aug 2024 06:29:36 +0000
-Message-ID: <338332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cplex: 12.08 -> 22.11
+Date: Fri, 30 Aug 2024 06:29:37 +0000
+Message-ID: <338332.patch.666fbc2a5600@nixpkgs.nixlore.dev>
+In-Reply-To: <338332@nixpkgs.nixlore.dev>
+References: <338332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338332/commits/666fbc2a56009daf5ec6aa767e186cb6e4f7bc7d
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to allow installation of versions >= 22. Fixes #194585
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/338332
-base-commit: 33b95d073c3de8866da1f3e3d0c23c61f4e5205e
+ pkgs/applications/science/math/cplex/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
+index ddc950b30664..e80444b70b27 100644
+--- a/pkgs/applications/science/math/cplex/default.nix
++++ b/pkgs/applications/science/math/cplex/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cplex";
+-  version = "128";
++  version = "22.11";
+ 
+   src =
+     if releasePath == null then
+       throw ''
+         This nix expression requires that the cplex installer is already
+         downloaded to your machine. Get it from IBM:
+-        https://developer.ibm.com/docloud/blog/2017/12/20/cplex-optimization-studio-12-8-now-available/
++        https://www.ibm.com/support/pages/downloading-ibm-ilog-cplex-optimization-studio-2211
+ 
+         Set `cplex.releasePath = /path/to/download;` in your
+         ~/.config/nixpkgs/config.nix for `nix-*` commands, or
+@@ -36,7 +36,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   buildPhase = ''
+-    sh $name -i silent -DLICENSE_ACCEPTED=TRUE -DUSER_INSTALL_DIR=$out
++     export JAVA_TOOL_OPTIONS=-Djdk.util.zip.disableZip64ExtraFieldValidation=true
++     sh $name LAX_VM ${openjdk}/bin/java -i silent -DLICENSE_ACCEPTED=TRUE -DUSER_INSTALL_DIR=$out
+   '';
+ 
+   installPhase = ''

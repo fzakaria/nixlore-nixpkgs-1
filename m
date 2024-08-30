@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.webassets: drop nose dependency
-Date: Thu, 29 Aug 2024 22:35:25 +0000
-Message-ID: <334483.rc1737297609@nixpkgs.nixlore.dev>
-In-Reply-To: <334483.rc1727141196@nixpkgs.nixlore.dev>
-References: <334483@nixpkgs.nixlore.dev> <334483.rc1727141196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.stravalib:_1.6_=E2=86=92_2.0?=
+Date: Fri, 30 Aug 2024 07:41:38 +0000
+Message-ID: <334398.merged.1725003698@nixpkgs.nixlore.dev>
+In-Reply-To: <334398@nixpkgs.nixlore.dev>
+References: <334398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334483#discussion_r1737297609
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334398
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/webassets/default.nix b/pkgs/development/python-modules/webassets/default.nix
-> @@ -2,40 +2,66 @@
-> [...]
-> +  postPatch = ''
-> +    # Fix thread attribute "isAlive"
-> +    substituteInPlace tests/test_script.py \
-> +      --replace-fail "isAlive" "is_alive"
-> +  '';
-> +
-> +  disabledTestPaths = [
-> +    "tests/test_filters.py" # no module "distutils"
-
-Try adding `distutils` to `dependencies` or `nativeCheckInputs` as appropriate.
+Merged into master as 5b585569eb4fee44c3d8caf995897fea2806d685.

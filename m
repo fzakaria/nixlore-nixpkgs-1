@@ -1,48 +1,55 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.mozc: 2.29.5374.102 -> 2.30.5544.102
-Date: Fri, 30 Aug 2024 18:53:37 +0000
-Message-ID: <338454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.mozc: 2.29.5374.102 -> 2.30.5544.102
+Date: Fri, 30 Aug 2024 18:53:38 +0000
+Message-ID: <338454.patch.15b2c71bd0db@nixpkgs.nixlore.dev>
+In-Reply-To: <338454@nixpkgs.nixlore.dev>
+References: <338454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338454/commits/15b2c71bd0db6e836e63fbb5c4305d0da24c0d81
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update ibus-engines.mozc.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../inputmethods/ibus-engines/ibus-mozc/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338454
-base-commit: 963ea288f4a82f4945813037d4e8d1bfd149c3e5
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+index 4c19fd9abc01..c251c3441440 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+@@ -12,19 +12,19 @@ let
+   zip-codes = fetchFromGitHub {
+     owner = "musjj";
+     repo = "jp-zip-codes";
+-    rev = "119c888a38032a92e139c52cd26f45bb495c4d54";
+-    hash = "sha256-uyAL2TcFJsYZACFDAxIQ4LE40Hi4PVrQRnJl5O5+RmU=";
++    rev = "94139331b79d8e23cd089fb9ad511ce55079154a";
++    hash = "sha256-e+wsJv2cP2wUwVNimWy0eYr32pr7YUy8pJAYDYbk0zo=";
+   };
+ in
+ buildBazelPackage rec {
+   pname = "ibus-mozc";
+-  version = "2.29.5374.102";
++  version = "2.30.5544.102";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "mozc";
+     rev = version;
+-    hash = "sha256-AcIN5sWPBe4JotAUYv1fytgQw+mJzdFhKuVPLR48soA=";
++    hash = "sha256-w0bjoMmq8gL7DSehEG7cKqp5e4kNOXnCYLW31Zl9FRs=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -38,7 +38,7 @@ buildBazelPackage rec {
+   inherit bazel;
+ 
+   fetchAttrs = {
+-    sha256 = "sha256-ToBLVJpAQErL/P1bfWJca2FjhDW5XTrwuJQLquwlrhA=";
++    sha256 = "sha256-+N7AhSemcfhq6j0IUeWZ0DyVvr1l5FbAkB+kahTy3pM=";
+ 
+     # remove references of buildInputs and zip code files
+     preInstall = ''

@@ -1,15 +1,20 @@
-From: "extrange" <extrange@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azuredatastudio URL not reproducible
-Date: Fri, 30 Aug 2024 02:16:06 +0000
-Message-ID: <332630.closed.1724984166@nixpkgs.nixlore.dev>
-In-Reply-To: <332630@nixpkgs.nixlore.dev>
-References: <332630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] userborn: init at 0.1.0
+Date: Fri, 30 Aug 2024 10:17:26 +0000
+Message-ID: <332719.r2271856766@nixpkgs.nixlore.dev>
+In-Reply-To: <332719@nixpkgs.nixlore.dev>
+References: <332719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332630
-X-GitHub-Login: extrange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332719#pullrequestreview-2271856766
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Great work! I tried this out on an existing workstation installation and it works just as I'd expect.
++1 to this being opt-in, I'll go ahead and merge
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>

@@ -1,34 +1,60 @@
 From: "Jonas" <git@finkler.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sirius: init at 7.6.0
-Date: Fri, 30 Aug 2024 12:28:53 +0000
-Message-ID: <338395.patch.c2f9a2c471a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] umpire: Add cuda support
+Date: Fri, 30 Aug 2024 12:28:54 +0000
+Message-ID: <338395.patch.585af9ec70b6@nixpkgs.nixlore.dev>
 In-Reply-To: <338395@nixpkgs.nixlore.dev>
 References: <338395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338395/commits/c2f9a2c471a7c372597b4e0b93740b56d2f849e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338395/commits/585af9ec70b6048639bfc492163875aed3c11e55
 X-GitHub-Login: Jonas-Finkler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/um/umpire/package.nix | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index adf16544281c..5b289889f965 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14532,6 +14532,11 @@ self: super: with self; {
+diff --git a/pkgs/by-name/um/umpire/package.nix b/pkgs/by-name/um/umpire/package.nix
+index 17fae99e313f..54340d3fdeca 100644
+--- a/pkgs/by-name/um/umpire/package.nix
++++ b/pkgs/by-name/um/umpire/package.nix
+@@ -2,8 +2,13 @@
+ , lib
+ , fetchFromGitHub
+ , cmake
++, config
++, cudaSupport ? config.cudaSupport
++, cudaPackages ? null
+ }:
  
-   sipyco = callPackage ../development/python-modules/sipyco { };
- 
-+  sirius = toPythonModule (pkgs.sirius.override {
-+    enablePython = true;
-+    pythonPackages = self;
-+  });
++assert cudaSupport -> cudaPackages != null;
 +
-   sismic = callPackage ../development/python-modules/sismic { };
+ stdenv.mkDerivation rec {
+   pname = "umpire";
+   version = "2024.07.0";
+@@ -16,7 +21,22 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
  
-   sisyphus-control = callPackage ../development/python-modules/sisyphus-control { };
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++  ] ++ lib.optionals cudaSupport [
++    cudaPackages.cuda_nvcc
++  ];
++
++  buildInputs = lib.optionals cudaSupport (with cudaPackages; [
++    cudatoolkit
++    cuda_cudart
++  ]);
++
++  cmakeFlags = lib.optionals cudaSupport [
++    "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}"
++    "-DENABLE_CUDA=ON"
++    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
++  ];
+ 
+   meta = with lib; {
+     description = "Application-focused API for memory management on NUMA & GPU architectures";

@@ -1,33 +1,34 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv: inherit meta from src.meta
-Date: Fri, 30 Aug 2024 09:45:57 +0000
-Message-ID: <338366.patch.2bcfeccb1aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fetchFromGitHub: add computed meta.changelog
+Date: Fri, 30 Aug 2024 09:45:58 +0000
+Message-ID: <338366.patch.69c77332ed99@nixpkgs.nixlore.dev>
 In-Reply-To: <338366@nixpkgs.nixlore.dev>
 References: <338366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338366/commits/2bcfeccb1aedb63cbd039ecf645cdebc30fd66fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338366/commits/69c77332ed9985c992d5979fa0e3f90c94f61161
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This opens the road to removing a lot of the repetition we see in the
-meta attributes. Most of the time, computed values such as the changelog
-URL are already known from the source fetcher.
+Assume that the changelog is attached to the release.
 ---
- pkgs/stdenv/generic/check-meta.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/fetchgithub/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 502343f01fb3..27db9c42ddc3 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -481,6 +481,7 @@ let
-         ]
-         ++ optional (hasOutput "man") "man";
-     }
-+    // attrs.src.meta or { }
-     // attrs.meta or { }
-     # Fill `meta.position` to identify the source location of the package.
-     // optionalAttrs (pos != null) {
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 4ce3c6e84d76..21ddeb2cbfc0 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -17,7 +17,9 @@ let
+     else builtins.unsafeGetAttrPos "rev" args
+   );
+   baseUrl = "https://${githubBase}/${owner}/${repo}";
+-  newMeta = meta // {
++  newMeta = {
++    changelog = "${baseUrl}/releases/tag/${lib.removePrefix "refs/tags/" rev}";
++  } // meta // {
+     homepage = meta.homepage or baseUrl;
+   } // lib.optionalAttrs (position != null) {
+     # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation

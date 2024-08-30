@@ -1,29 +1,27 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scopehal-apps: init at 0-unstable-2024-08-22
-Date: Fri, 30 Aug 2024 08:31:30 +0000
-Message-ID: <336646.rc1738204735@nixpkgs.nixlore.dev>
-In-Reply-To: <336646.patch.30a4e6db2a30@nixpkgs.nixlore.dev>
-References: <336646@nixpkgs.nixlore.dev> <336646.patch.30a4e6db2a30@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 08:32:41 +0000
+Message-ID: <336646.rc1738206992@nixpkgs.nixlore.dev>
+In-Reply-To: <336646.patch.05c82673cae3@nixpkgs.nixlore.dev>
+References: <336646@nixpkgs.nixlore.dev> <336646.patch.05c82673cae3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646#discussion_r1738204735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336646#discussion_r1738206992
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ff/ffts/package.nix b/pkgs/by-name/ff/ffts/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/sc/scopehal-apps/package.nix b/pkgs/by-name/sc/scopehal-apps/package.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    git
-> +  ];
-> +  buildInputs = [ ];
-> +
-> +  cmakeFlags = [
-> +    "-DCURRENT_GIT_VERSION=${lib.substring 0 7 src.rev}"
+> +  systemd,
+> +  shaderc,
+> +  vulkan-headers,
+> +  vulkan-loader,
+> +  vulkan-tools,
+> +  glslang,
+> +  spirv-tools,
+> +  ffts,
 
-```suggestion
-```
-Unused.
+Same as ffts, please format with `nixpkgs-fmt`.

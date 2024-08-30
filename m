@@ -1,49 +1,70 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "PopeRigby" <poperigby@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.tssorter-nvim: init at 2024-08-16
-Date: Fri, 30 Aug 2024 04:40:18 +0000
-Message-ID: <338321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.tssorter-nvim: init at 2024-08-16
+Date: Fri, 30 Aug 2024 04:40:19 +0000
+Message-ID: <338321.patch.892944ffa7bc@nixpkgs.nixlore.dev>
+In-Reply-To: <338321@nixpkgs.nixlore.dev>
+References: <338321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338321/commits/892944ffa7bc20447f0e04ada7cdd8496a699eaf
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added https://github.com/mtrajano/tssorter.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338321
-base-commit: e760d095a7f31a345c79cef93d2032964a350019
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c053f5c669c1..73507e69308a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11655,6 +11655,18 @@ final: prev:
+     meta.homepage = "https://github.com/jgdavey/tslime.vim/";
+   };
+ 
++  tssorter-nvim = buildVimPlugin {
++    pname = "tssorter.nvim";
++    version = "2024-08-16";
++    src = fetchFromGitHub {
++      owner = "mtrajano";
++      repo = "tssorter.nvim";
++      rev = "74fa4102cb3272dcc8fd5696fd3240358f19c090";
++      sha256 = "1y64w5aggh0k5xf0y8xsjbkzinn8gx2qhhqlww89k43dblq07pa4";
++    };
++    meta.homepage = "https://github.com/mtrajano/tssorter.nvim/";
++  };
++
+   tsuquyomi = buildVimPlugin {
+     pname = "tsuquyomi";
+     version = "2023-10-03";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index fe85fcf4b567..a8e585b4d14f 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1741,6 +1741,10 @@
+     nvimRequireCheck = "todo-comments";
+   };
+ 
++  tssorter-nvim = super.tssorter-nvim.overrideAttrs {
++    dependencies = with self; [ nvim-treesitter ];
++  };
++
+   tup =
+     let
+       # Based on the comment at the top of https://github.com/gittup/tup/blob/master/contrib/syntax/tup.vim
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 9bd304b4d384..fd093cc58487 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -979,6 +979,7 @@ https://github.com/Pocco81/true-zen.nvim/,,
+ https://github.com/tesaguri/trust.vim/,HEAD,
+ https://github.com/folke/ts-comments.nvim/,HEAD,
+ https://github.com/jgdavey/tslime.vim/,,
++https://github.com/mtrajano/tssorter.nvim/,HEAD,
+ https://github.com/Quramy/tsuquyomi/,,
+ https://github.com/folke/twilight.nvim/,,
+ https://github.com/pmizio/typescript-tools.nvim/,,

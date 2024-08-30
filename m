@@ -1,29 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbcsr: fix libxsmm discovery
-Date: Fri, 30 Aug 2024 11:11:42 +0000
-Message-ID: <337940.rc1738439886@nixpkgs.nixlore.dev>
-In-Reply-To: <337940.rc1737156889@nixpkgs.nixlore.dev>
-References: <337940@nixpkgs.nixlore.dev> <337940.rc1737156889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxsuite: 0.6.6 -> 0.6.7
+Date: Fri, 30 Aug 2024 11:26:00 +0000
+Message-ID: <337673.c2320917412@nixpkgs.nixlore.dev>
+In-Reply-To: <337673@nixpkgs.nixlore.dev>
+References: <337673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337940#discussion_r1738439886
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337673#issuecomment-2320917412
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxsmm/default.nix b/pkgs/development/libraries/libxsmm/default.nix
-> @@ -35,10 +35,23 @@ stdenv.mkDerivation rec {
-> [...]
->      mkdir -p $dev/lib/pkgconfig
->      mv $out/lib/*.pc $dev/lib/pkgconfig
->  
-> +    # Set rpath for all binaries and shared libraries explicitly.
-> +    # Otherwise the rpath contains /build/source/lib paths
-> +    for F in $out/bin/* $out/lib/*.so*; do
-> +      patchelf --set-rpath ${rpath} $F
-> +    done
+Result of `nixpkgs-review pr 337673` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> Had to adapt a little bit for release 1.17 and not master, but yes, this is much better.
+  19 packages built:
 
-Strange, I generated that patch from the 1.17 release tag of libxsmm with `git diff`. Does the binary in `$out/bin` work without the first part?
+- casadi
+- crocoddyl
+- pinocchio
+- python311Packages.aerosandbox
+- python311Packages.aerosandbox.dist
+- python311Packages.casadi
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.neuralfoil
+- python311Packages.neuralfoil.dist
+- python311Packages.pinocchio
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.casadi
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.pinocchio

@@ -1,17 +1,19 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.phonenumberslite: init at 8.13.39
-Date: Fri, 30 Aug 2024 06:13:53 +0000
-Message-ID: <338283.r2271280628@nixpkgs.nixlore.dev>
-In-Reply-To: <338283@nixpkgs.nixlore.dev>
-References: <338283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedroidrpg: 0.16.1 -> 1.0
+Date: Fri, 30 Aug 2024 06:14:37 +0000
+Message-ID: <338329.c2320182307@nixpkgs.nixlore.dev>
+In-Reply-To: <338329@nixpkgs.nixlore.dev>
+References: <338329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338283#pullrequestreview-2271280628
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338329#issuecomment-2320182307
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 338329` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: DerDennisOP <DerDennisOP@users.noreply.github.com>
+  1 package built:
+
+- freedroidrpg

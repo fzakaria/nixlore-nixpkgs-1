@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] src.meta.changelog
-Date: Fri, 30 Aug 2024 17:34:36 +0000
-Message-ID: <338366.c2322036864@nixpkgs.nixlore.dev>
-In-Reply-To: <338366@nixpkgs.nixlore.dev>
-References: <338366@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: defaults to google search engine
+Date: Fri, 30 Aug 2024 17:38:10 +0000
+Message-ID: <338439.c2322041567@nixpkgs.nixlore.dev>
+In-Reply-To: <338439@nixpkgs.nixlore.dev>
+References: <338439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338366#issuecomment-2322036864
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338439#issuecomment-2322041567
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think exposing broken changelog URLs to users would be kind of bad, but I like the idea of `inherit (src.meta) changelog;`.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/librewolf-suddenly-defaulting-to-google-search-why/51372/9

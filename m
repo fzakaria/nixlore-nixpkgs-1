@@ -1,61 +1,59 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python311Packages.python-cinderclient: 9.5.0 -> 9.6.0
-Date: Fri, 30 Aug 2024 21:20:12 +0000
-Message-ID: <338474.patch.4ba44026b4ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python311Packages.python-keystoneclient: 5.4.0 -> 5.5.0
+Date: Fri, 30 Aug 2024 21:20:13 +0000
+Message-ID: <338474.patch.d95f47992b90@nixpkgs.nixlore.dev>
 In-Reply-To: <338474@nixpkgs.nixlore.dev>
 References: <338474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338474/commits/4ba44026b4ce40ec96e1d389bb40008c6137ad40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338474/commits/d95f47992b90b0a8b4b18ad25a6e0c4a99c27aef
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/python-cinderclient/compare/9.5.0...9.6.0
+https://github.com/openstack/python-keystoneclient/compare/5.4.0...5.5.0
 ---
- .../python-cinderclient/default.nix              | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../python-keystoneclient/default.nix               | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-cinderclient/default.nix b/pkgs/development/python-modules/python-cinderclient/default.nix
-index b942574c6e9c..cad6609e3c78 100644
---- a/pkgs/development/python-modules/python-cinderclient/default.nix
-+++ b/pkgs/development/python-modules/python-cinderclient/default.nix
-@@ -10,7 +10,9 @@
+diff --git a/pkgs/development/python-modules/python-keystoneclient/default.nix b/pkgs/development/python-modules/python-keystoneclient/default.nix
+index e8f19e2a01a2..3c25f946ea2e 100644
+--- a/pkgs/development/python-modules/python-keystoneclient/default.nix
++++ b/pkgs/development/python-modules/python-keystoneclient/default.nix
+@@ -9,6 +9,7 @@
    pbr,
-   requests,
-   prettytable,
-+  pythonOlder,
+   pythonOlder,
    requests-mock,
 +  setuptools,
-   simplejson,
    stestr,
-   stevedore,
-@@ -18,15 +20,19 @@
+   testresources,
+   testscenarios,
+@@ -16,17 +17,19 @@
  
  buildPythonPackage rec {
-   pname = "python-cinderclient";
--  version = "9.5.0";
+   pname = "python-keystoneclient";
+-  version = "5.4.0";
 -  format = "setuptools";
-+  version = "9.6.0";
++  version = "5.5.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
+ 
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-G51xev+TytQgBF+2xS9jdqty8IX4GTEwiSAg7EbJNVU=";
-+    hash = "sha256-P+/eJoJS5S4w/idz9lgienjG3uN4/LEy0xyG5uybojg=";
+-    hash = "sha256-srS9vp2vews1O4gHZy7u0B+H3QO0+LQtDQYbCbiTH0E=";
++    hash = "sha256-wvWTT5VXaTbJjkW/WZrUi8sKxFFZPl+DROv1LLD0EfU=";
    };
  
 -  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-     simplejson
      keystoneauth1
-     oslo-i18n
-@@ -45,7 +51,9 @@ buildPythonPackage rec {
+     oslo-config
+     oslo-serialization
+@@ -42,7 +45,9 @@ buildPythonPackage rec {
    ];
  
    checkPhase = ''
@@ -64,4 +62,4 @@ index b942574c6e9c..cad6609e3c78 100644
 +    runHook postCheck
    '';
  
-   pythonImportsCheck = [ "cinderclient" ];
+   pythonImportsCheck = [ "keystoneclient" ];

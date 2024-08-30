@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgl: 0.60.8 -> 0.60.9
-Date: Fri, 30 Aug 2024 13:04:24 +0000
-Message-ID: <336131.c2321191221@nixpkgs.nixlore.dev>
-In-Reply-To: <336131@nixpkgs.nixlore.dev>
-References: <336131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.05] vivaldi: 6.8.3381.46 -> 6.9.3447.37
+Date: Fri, 30 Aug 2024 20:53:36 +0000
+Message-ID: <336151.c2322322918@nixpkgs.nixlore.dev>
+In-Reply-To: <336151@nixpkgs.nixlore.dev>
+References: <336151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336131#issuecomment-2321191221
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336151#issuecomment-2322322918
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 336131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cgl
+I added #337400 to the list of cherry-picked commits but the 6.9 upgrade should go into unstable to be backported.

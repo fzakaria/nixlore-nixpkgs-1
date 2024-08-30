@@ -1,15 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psycopg2-binary: Fix pname spelling
-Date: Fri, 30 Aug 2024 04:12:07 +0000
-Message-ID: <338307.merged.1724991127@nixpkgs.nixlore.dev>
-In-Reply-To: <338307@nixpkgs.nixlore.dev>
-References: <338307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
+Date: Fri, 30 Aug 2024 04:12:23 +0000
+Message-ID: <338317.rc1737886161@nixpkgs.nixlore.dev>
+In-Reply-To: <338317.r2271110126@nixpkgs.nixlore.dev>
+References: <338317@nixpkgs.nixlore.dev> <338317.r2271110126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338307
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#discussion_r1737886161
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bdd702b7548c27a8f0378eea7a5975ffc24b21b.
+> diff --git a/pkgs/tools/misc/overturemaps/default.nix b/pkgs/tools/misc/overturemaps/default.nix
+> @@ -0,0 +1,37 @@
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  pkgs,
+> +  setuptools,
+> +  wheel,
+
+```suggestion
+  python3Packages,
+  fetchFromGitHub,
+```
+never pass `pkgs` to a package

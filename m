@@ -1,30 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pretix: unpin django-phonenumber-field
-Date: Fri, 30 Aug 2024 00:36:04 +0000
-Message-ID: <338283.patch.2206f617d570@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python312Packages.django-payments: use phonenumberslite
+Date: Fri, 30 Aug 2024 00:36:05 +0000
+Message-ID: <338283.patch.7d969b9fd69f@nixpkgs.nixlore.dev>
 In-Reply-To: <338283@nixpkgs.nixlore.dev>
 References: <338283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338283/commits/2206f617d5705837ac2d930020eee41e6fb0973d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338283/commits/7d969b9fd69f8b96670ed762998515aedc75449f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pretix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../development/python-modules/django-payments/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index c1942a668ca4..2c6e7ccc16db 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -90,6 +90,7 @@ python.pkgs.buildPythonApplication rec {
-   ];
+diff --git a/pkgs/development/python-modules/django-payments/default.nix b/pkgs/development/python-modules/django-payments/default.nix
+index 935808b32c79..d601d778f009 100644
+--- a/pkgs/development/python-modules/django-payments/default.nix
++++ b/pkgs/development/python-modules/django-payments/default.nix
+@@ -30,11 +30,6 @@ buildPythonPackage rec {
+     hash = "sha256-6WPV08CV+rko/tRnsT5GyTGYaJbiIKTvpisfRwizBIo=";
+   };
  
-   pythonRelaxDeps = [
-+    "django-phonenumber-field"
-     "importlib-metadata"
-     "kombu"
-     "markdown"
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "django-phonenumber-field[phonenumberslite]" "django-phonenumber-field"
+-  '';
+-
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -44,7 +39,7 @@ buildPythonPackage rec {
+     django
+     django-phonenumber-field
+     requests
+-  ] ++ django-phonenumber-field.optional-dependencies.phonenumbers;
++  ] ++ django-phonenumber-field.optional-dependencies.phonenumberslite;
+ 
+   # require internet connection
+   doCheck = false;

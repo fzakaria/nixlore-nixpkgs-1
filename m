@@ -1,19 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancement: syncthing w/ CAP_CHOWN and CAP_FOWNER
-Date: Fri, 30 Aug 2024 22:12:32 +0000
-Message-ID: <338485.c2322436482@nixpkgs.nixlore.dev>
-In-Reply-To: <338485@nixpkgs.nixlore.dev>
-References: <338485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.8.1 -> 5.9.0
+Date: Fri, 30 Aug 2024 22:20:19 +0000
+Message-ID: <338441.c2322463130@nixpkgs.nixlore.dev>
+In-Reply-To: <338441@nixpkgs.nixlore.dev>
+References: <338441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338485#issuecomment-2322436482
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338441#issuecomment-2322463130
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix does not permit setcap, so that's not possible.
-What is possible is, if you use NixOS, use `security.wrappers` options accordingly.
-This could potentially be done in the main module but I'd want reviewers/maintainers to look into the security risks with that.
+Result of `nixpkgs-review pr 338441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you're not on NixOS, this is would not be handled by nixpkgs at all.
+  8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist

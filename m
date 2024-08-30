@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 2.12.1 -> 2.12.2
-Date: Fri, 30 Aug 2024 07:19:13 +0000
-Message-ID: <338343.patch.53be3b87ffa7@nixpkgs.nixlore.dev>
-In-Reply-To: <338343@nixpkgs.nixlore.dev>
-References: <338343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.neo4j: 5.23.1 -> 5.24.0
+Date: Fri, 30 Aug 2024 07:22:32 +0000
+Message-ID: <338341.c2320320745@nixpkgs.nixlore.dev>
+In-Reply-To: <338341@nixpkgs.nixlore.dev>
+References: <338341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338343/commits/53be3b87ffa76747d3f8c2e234ec0e9836a9ad28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338341#issuecomment-2320320745
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 338341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index fda748573616..a767658d8d24 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -21,14 +21,14 @@ in
- pythonPackages.buildPythonApplication rec {
-   pname = "picard";
-   # nix-update --commit picard --version-regex 'release-(.*)'
--  version = "2.12.1";
-+  version = "2.12.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = "picard";
-     rev = "refs/tags/release-${version}";
--    hash = "sha256-wKPE4lj3DIlY+X5A/MqhnwyrhPTXGjmUnLK1VWXUOas=";
-+    hash = "sha256-m0cFJKkYNH01YzcRrbKgkXpjlZ9ZEymwGDnOFQfZKv0=";
-   };
- 
-   nativeBuildInputs = [
+  14 packages built:
+
+- ad-miner
+- ad-miner.dist
+- autobloody
+- autobloody.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.neo4j
+- python311Packages.neo4j.dist
+- python312Packages.neo4j
+- python312Packages.neo4j.dist

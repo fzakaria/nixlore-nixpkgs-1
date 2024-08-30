@@ -1,20 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.238 -> 3.2.239
-Date: Fri, 30 Aug 2024 07:02:29 +0000
-Message-ID: <338333.c2320276221@nixpkgs.nixlore.dev>
-In-Reply-To: <338333@nixpkgs.nixlore.dev>
-References: <338333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
+Date: Fri, 30 Aug 2024 07:03:20 +0000
+Message-ID: <338267.rc1738066794@nixpkgs.nixlore.dev>
+In-Reply-To: <338267.rc1737464879@nixpkgs.nixlore.dev>
+References: <338267@nixpkgs.nixlore.dev> <338267.rc1737464879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338333#issuecomment-2320276221
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r1738066794
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -312,17 +379,84 @@ let
+>      badPlatforms = platforms;
+>    };
+>  
+> -  checkMetaAttr = k: v:
+> -    if metaTypes?${k} then
+> -      if typeCheck metaTypes.${k} v then
+> +  # Type of a meta.problems.* value
+> +  problemTypes = with lib.types; {
 
-  2 packages built:
-
-- checkov
-- checkov.dist
+I believe I kept the change from the PR that you made, marking this as resolved

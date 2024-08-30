@@ -1,17 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: fix build
-Date: Fri, 30 Aug 2024 09:08:17 +0000
-Message-ID: <337916.c2320582137@nixpkgs.nixlore.dev>
-In-Reply-To: <337916@nixpkgs.nixlore.dev>
-References: <337916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scotch: 7.0.4 -> 7.0.5
+Date: Fri, 30 Aug 2024 09:40:28 +0000
+Message-ID: <337565.r2271762937@nixpkgs.nixlore.dev>
+In-Reply-To: <337565@nixpkgs.nixlore.dev>
+References: <337565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337916#issuecomment-2320582137
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337565#pullrequestreview-2271762937
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Its weird to me that the ofborg builds are skipped.
+Approved.
 
-That's because bsl11 license is unfree. So that's ok.
+I could not run nixpkgs-review as it seems that one of the packages to build makes the load of my laptop go weird and triggs oom-killer
+Anyway, the commits LGTM
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>

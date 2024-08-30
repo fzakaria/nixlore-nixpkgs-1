@@ -1,38 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [staging-next] nixos/fontconfig: hack to put everyone's fonts back
-Date: Fri, 30 Aug 2024 05:54:57 +0000
-Message-ID: <338326.patch.49d33d4a6b15@nixpkgs.nixlore.dev>
-In-Reply-To: <338326@nixpkgs.nixlore.dev>
-References: <338326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.8.13 -> 1.8.14
+Date: Fri, 30 Aug 2024 05:57:28 +0000
+Message-ID: <338324.r2271253465@nixpkgs.nixlore.dev>
+In-Reply-To: <338324@nixpkgs.nixlore.dev>
+References: <338324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338326/commits/49d33d4a6b15330b492a194edc4b67fb20a15fa1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338324#pullrequestreview-2271253465
+X-GitHub-Login: lukas-mertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/fonts/fontconfig.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-index 9a9ac08eefeb..a44b1fecd29a 100644
---- a/nixos/modules/config/fonts/fontconfig.nix
-+++ b/nixos/modules/config/fonts/fontconfig.nix
-@@ -180,8 +180,14 @@ let
-     mkdir -p $dst
- 
-     # fonts.conf
--    ln -s ${pkg.out}/etc/fonts/fonts.conf \
-+    cp ${pkg.out}/etc/fonts/fonts.conf \
-           $dst/../fonts.conf
-+
-+    # horrible sed hack to add the line that was accidentally removed
-+    # from the default config in #324516
-+    # FIXME: fix that, revert this
-+    sed "5i <include ignore_missing="yes">/etc/fonts/conf.d</include>" -i $dst/../fonts.conf
-+
-     # TODO: remove this legacy symlink once people stop using packages built before #95358 was merged
-     mkdir -p $out/etc/fonts/2.11
-     ln -s /etc/fonts/fonts.conf \
+Reviewed-by: lukas-mertens <lukas-mertens@users.noreply.github.com>

@@ -1,19 +1,19 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpnote: 1.24.7 -> 1.24.8
-Date: Fri, 30 Aug 2024 10:43:20 +0000
-Message-ID: <337046.c2320814882@nixpkgs.nixlore.dev>
-In-Reply-To: <337046@nixpkgs.nixlore.dev>
-References: <337046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvc: 1.13.2 -> 1.13.3
+Date: Fri, 30 Aug 2024 12:48:37 +0000
+Message-ID: <337050.c2321141705@nixpkgs.nixlore.dev>
+In-Reply-To: <337050@nixpkgs.nixlore.dev>
+References: <337050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337046#issuecomment-2320814882
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337050#issuecomment-2321141705
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that: 
+Result of `nixpkgs-review pr 337050` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
- > OfBorg / tpnote, tpnote.passthru.tests on aarch64-darwin Started 2024-08-24 19:24:07 ago 
+  1 package built:
 
-did not start. Does the test block this PR?
+- nvc

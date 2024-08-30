@@ -1,19 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 9.7.0 -> 9.9.1
-Date: Fri, 30 Aug 2024 08:56:33 +0000
-Message-ID: <337888.r2271651181@nixpkgs.nixlore.dev>
-In-Reply-To: <337888@nixpkgs.nixlore.dev>
-References: <337888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
+Date: Fri, 30 Aug 2024 09:01:43 +0000
+Message-ID: <337953.rc1738254757@nixpkgs.nixlore.dev>
+In-Reply-To: <337953.rc1734915038@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev> <337953.rc1734915038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337888#pullrequestreview-2271651181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1738254757
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/matrixzulipbridge/default.nix b/pkgs/development/python-modules/matrixzulipbridge/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pname = "MatrixZulipBridge";
+> +  version = "0.4.1";
+> +
+> +  disabled = pythonOlder "3.10";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = lib.fakeSha256;
 
-otherwise LGTM
+```bash
+➜  MatrixZulipBridge git:(package/MatrixZulipBridge) nix-build -A matrixzulipbridge
+error: attribute 'matrixzulipbridge' in selection path 'matrixzulipbridge' not found
+```
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It does not work :( is there anything that I need to add additionally to the `package.nix` and `python-packages.nix`?

@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] matomo_5: 5.0.2 -> 5.1.1
-Date: Fri, 30 Aug 2024 11:07:40 +0000
-Message-ID: <338383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add laalsaas to FC team
+Date: Fri, 30 Aug 2024 11:07:41 +0000
+Message-ID: <338383.patch.b5b154eba1ba@nixpkgs.nixlore.dev>
+In-Reply-To: <338383@nixpkgs.nixlore.dev>
+References: <338383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338383/commits/b5b154eba1ba6a14b75a257bfc0a0aeaf50b15ad
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #331030.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7b6fa3f33e15a9951293d8379b93c44032099f34)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/338383
-base-commit: 0fa50d204e29fe2c5660c48f47bf37e6bca5134e
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index dde771f14fe9..cd13c1207a2e 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -306,6 +306,7 @@ with lib.maintainers;
+       leona
+       osnyx
+       ma27
++      laalsaas
+     ];
+     scope = "Team for Flying Circus employees who collectively maintain packages.";
+     shortName = "Flying Circus employees";

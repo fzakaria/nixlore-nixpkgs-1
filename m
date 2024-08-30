@@ -1,98 +1,75 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "electric-castle" <electric-castle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tandoor-recipes: Default storage configuration is prone to sqlite database leaks
-Date: Fri, 30 Aug 2024 06:56:34 +0000
-Message-ID: <338339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] igv: only replace actual java commands with the full path
+Date: Fri, 30 Aug 2024 06:58:06 +0000
+Message-ID: <338340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338339
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338340
+X-GitHub-Login: electric-castle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future readers, this has been published as a security advisory under GHSA-g8w3-p77x-mmxh and CVE-2026-23838
+## Description of changes
 
+The installPhase script for IGV patches multiple shell scripts (included in the [upstream package](https://github.com/igvteam/igv/blob/main/scripts/igv.sh#L30)) with full paths to the Java binary. Unfortunately, the regex used for that is too broad, and unintentionally overwrites parameters containing the "java" substring.
 
-### Describe the bug
-Tandoor Recipes' (TR) default media folder as well as its working directory is at `/var/lib/tandoor-recipes`.[[1]][[2]] Unless a Postgres connection is configured, TR is going to create a SQLite 3 database in its working directory.[[3]] But as media is also stored in the same directory, most users are going to blindly expose that directory to the network using Nginx or even by setting `GUNICORN_MEDIA=true`. This means that without special care, users will expose their SQLite database to the network too.
+This change updates the regex to only match on word boundaries.
 
-### Steps To Reproduce
-```nix
-{
-  services.tandoor-recipes = {
-    enable = true;
-    port = 1234;
-    extraConfig = {
-      # Alternatively expose /var/lib/tandoor-recipes as recommended in TR's docs
-      # See https://docs.tandoor.dev/install/manual/#nginx
-      GUNICORN_MEDIA = true;
-    };
-  };
-}
+Before:
 ```
-
-```console
-$ ls /var/lib/tandoor-recipes
-db.sqlite3  tandoor-recipes-manage
-
-$ curl --head http://localhost/media/db.sqlite3
-HTTP/2 200 
-content-disposition: inline; filename="db.sqlite3"
-content-language: en
-content-type: application/vnd.sqlite3
-server: gunicorn
-content-length: 1667072
-...
+# Check if there is a user-specified Java arguments file
+if [ -e "$HOME/.igv//nix/store/9d9qfkz7c68wxx5ip31bxkl8jsqqqnrg-openjdk-17.0.7+7/bin/java_arguments" ]; then
+    /nix/store/9d9qfkz7c68wxx5ip31bxkl8jsqqqnrg-openjdk-17.0.7+7/bin/java --module-path="${prefix}/lib" -Xmx8g \
+        @"${prefix}/igv.args" \
+        -Dapple.laf.useScreenMenuBar=true \
+        -D/nix/store/9d9qfkz7c68wxx5ip31bxkl8jsqqqnrg-openjdk-17.0.7+7/bin/java.net.preferIPv4Stack=true \
+        -D/nix/store/9d9qfkz7c68wxx5ip31bxkl8jsqqqnrg-openjdk-17.0.7+7/bin/java.net.useSystemProxies=true \
+        @"$HOME/.igv//nix/store/9d9qfkz7c68wxx5ip31bxkl8jsqqqnrg-openjdk-17.0.7+7/bin/java_arguments" \
+        --module=org.igv/org.broad.igv.ui.Main "$@"
 ```
-
-### Expected behavior
-The database should not be stored in the same directory as media.
-
-### Screenshots
-N/A
-
-### Additional context
-This problem does not manifest itself, if TR is deployed with a Postgres database instead.
-
-The upstream docker image seems to use a working directory separate from the media path.
-
-### Notify maintainers
-
-@ambroisie
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240828.71e91c4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.0
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /root/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/root/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/root/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/root/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/apms7kqjgl9lxb1gqmhj4kxcbvlnfg4w-lix-2.91.0/share`
- - channels(root): `"nixos-22.11, nixos-hardware"`
- - nixpkgs: `/etc/nix/channels/nixpkgs`
-
+after:
 ```
+# Check if there is a user-specified Java arguments file
+if [ -e "$HOME/.igv/java_arguments" ]; then
+    /nix/store/zv325ff26ahbywl59q8cj9vm63sisna6-openjdk-17.0.11+9/bin/java --module-path="${prefix}/lib" -Xmx8g \
+        @"${prefix}/igv.args" \
+        -Dapple.laf.useScreenMenuBar=true \
+        -Djava.net.preferIPv4Stack=true \
+        -Djava.net.useSystemProxies=true \
+        @"$HOME/.igv/java_arguments" \
+        --module=org.igv/org.broad.igv.ui.Main "$@"
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-[1]: https://github.com/NixOS/nixpkgs/blob/589aab59f1e2d1916fd601603d79414b3ce9129c/nixos/modules/services/misc/tandoor-recipes.nix#L13C5-L13C45
-[2]: https://github.com/NixOS/nixpkgs/blob/589aab59f1e2d1916fd601603d79414b3ce9129c/nixos/modules/services/misc/tandoor-recipes.nix#L90
-[3]: https://github.com/TandoorRecipes/recipes/blob/754b7c33764504fc62af32e5c543c5dffd8f5f43/recipes/settings.py#L419
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338339
+GitHub: https://github.com/NixOS/nixpkgs/pull/338340
+base-commit: b96f849e725333eb2b1c7f1cb84ff102062468ba

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-settings-daemon: 8.0.0 -> 8.1.0
-Date: Fri, 30 Aug 2024 05:37:10 +0000
-Message-ID: <338325.patch.71334dce17bd@nixpkgs.nixlore.dev>
-In-Reply-To: <338325@nixpkgs.nixlore.dev>
-References: <338325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: 10.0.1 -> 10.1.0
+Date: Fri, 30 Aug 2024 05:43:07 +0000
+Message-ID: <338259.c2320124962@nixpkgs.nixlore.dev>
+In-Reply-To: <338259@nixpkgs.nixlore.dev>
+References: <338259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338325/commits/71334dce17bdee772c2863275cd249ee67155404
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338259#issuecomment-2320124962
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/services/elementary-settings-daemon/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index d2780cdcfe65..744c546987b5 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-settings-daemon";
--  version = "8.0.0";
-+  version = "8.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "settings-daemon";
-     rev = version;
--    sha256 = "sha256-e70OVdvyKzzF+W7epzj23/Q1lsJiSJd7z1fj41sWfWU=";
-+    sha256 = "sha256-w5dRQPRsM52wqusTLLPmKmVwoBFS+pHOokfDmCDxVWM=";
-   };
- 
-   nativeBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge

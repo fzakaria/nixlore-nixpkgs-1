@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [release-24.05] buildkite-agent: 3.59.0 -> 3.77.0
-Date: Fri, 30 Aug 2024 02:45:35 +0000
-Message-ID: <336755.r2270850308@nixpkgs.nixlore.dev>
-In-Reply-To: <336755@nixpkgs.nixlore.dev>
-References: <336755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flameshot: fix build on Darwin
+Date: Fri, 30 Aug 2024 04:33:41 +0000
+Message-ID: <336647.r2271139026@nixpkgs.nixlore.dev>
+In-Reply-To: <336647@nixpkgs.nixlore.dev>
+References: <336647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336755#pullrequestreview-2270850308
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336647#pullrequestreview-2271139026
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Can we keep the reformatting to be its own commit? It makes it easier to review the changes (and the formatting commit can then be excluded via `.git-blame-ignore-revs`)

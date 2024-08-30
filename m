@@ -1,15 +1,29 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] userborn: init at 0.1.0
-Date: Fri, 30 Aug 2024 10:22:54 +0000
-Message-ID: <332719.merged.1725013374@nixpkgs.nixlore.dev>
-In-Reply-To: <332719@nixpkgs.nixlore.dev>
-References: <332719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bilibili: refactor
+Date: Fri, 30 Aug 2024 10:39:58 +0000
+Message-ID: <332733.rc1738398655@nixpkgs.nixlore.dev>
+In-Reply-To: <332733.patch.c671a808fedf@nixpkgs.nixlore.dev>
+References: <332733@nixpkgs.nixlore.dev> <332733.patch.c671a808fedf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332719
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#discussion_r1738398655
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c169763c3087b02a8308e2f8a9bba77c428dcca1.
+> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
+> @@ -1,29 +1,41 @@
+> [...]
+> -
+> +  src =
+> +    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "bilibili";
+> +  inherit src;
+> +  inherit version;
+
+```suggestion
+  inherit src version;
+```

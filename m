@@ -1,19 +1,19 @@
-From: "MayNoii" <MayNoii@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxPackages.nvidiaPackages.beta: 555.52.04 -> 560.28.03
-Date: Thu, 29 Aug 2024 22:37:44 +0000
-Message-ID: <329450.c2319182334@nixpkgs.nixlore.dev>
-In-Reply-To: <329450@nixpkgs.nixlore.dev>
-References: <329450@nixpkgs.nixlore.dev>
+Subject: Re: Enabling Geoclue2 should enable services.avahi
+Date: Fri, 30 Aug 2024 02:16:46 +0000
+Message-ID: <329522.c2319698294@nixpkgs.nixlore.dev>
+In-Reply-To: <329522@nixpkgs.nixlore.dev>
+References: <329522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329450#issuecomment-2319182334
-X-GitHub-Login: MayNoii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329522#issuecomment-2319698294
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Currently, there seems to be no assertion prompting you that you need to manually set whether to use the open driver. It will fail with `` The option `hardware.nvidia.open' is used but not defined ``
-> 
-> I think that's enough to prompt you to set the option? Albeit the wording is some what vague.
+The current working premise implied by https://github.com/NixOS/nixpkgs/issues/329522#issuecomment-2246679016 is that the author of the issue is using the nmea provider, which to the best of my knowledge is the only provider which requires the avahi service. If they were using the wifi provider (the only provider affected by the Mozilla Location Service (MLS) changes), avahi isn't relevant.
 
-It definitely is not clear enough to get an inexperienced user to know what this means (source: myself). Thankfully, I have learned by this point that the best way to troubleshoot NixOS is to search the issues in this repo. Heck, even the option name is a bit confusing: I did not immediately realize the _open_ meant _open source_.
+The PR https://github.com/NixOS/nixpkgs/pull/329654 adds the static (and compass) source(s), allowing one to circumvent the MLS issues with manual intervention. I initially included the unrelated fix to enable avahi when nmea is enabled since it was simple, but I've since removed it due to the concerns in https://github.com/NixOS/nixpkgs/issues/329522#issuecomment-2249569279.
+
+Re: MLS I already mentioned this in my 4th point of https://github.com/NixOS/nixpkgs/issues/329522#issuecomment-2249622510.

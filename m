@@ -1,20 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fierce: 1.5.0 -> 1.6.0
-Date: Fri, 30 Aug 2024 09:38:25 +0000
-Message-ID: <338363.c2320664394@nixpkgs.nixlore.dev>
-In-Reply-To: <338363@nixpkgs.nixlore.dev>
-References: <338363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: improve error message when option is being accessed that isn't defined
+Date: Fri, 30 Aug 2024 09:43:29 +0000
+Message-ID: <338362.rc1738322502@nixpkgs.nixlore.dev>
+In-Reply-To: <338362.patch.ab8bf8c35beb@nixpkgs.nixlore.dev>
+References: <338362@nixpkgs.nixlore.dev> <338362.patch.ab8bf8c35beb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338363#issuecomment-2320664394
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338362#discussion_r1738322502
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -861,7 +861,7 @@ let
+>        else
+>          # (nixos-option detects this specific error message and gives it special
+>          # handling.  If changed here, please change it there too.)
+> -        throw "The option `${showOption loc}' is used but not defined.";
+> +        throw "The option `${showOption loc}' is being accessed but has no value defined. Try setting the option.";
 
-  2 packages built:
-
-- fierce
-- fierce.dist
+```suggestion
+        throw "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
+```

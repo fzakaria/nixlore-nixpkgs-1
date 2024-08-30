@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] git-workspace: 1.4.0 -> 1.5.0
-Date: Fri, 30 Aug 2024 18:52:31 +0000
-Message-ID: <334171.c2322153444@nixpkgs.nixlore.dev>
-In-Reply-To: <334171@nixpkgs.nixlore.dev>
-References: <334171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 127.0.2651.86 -> 128.0.2739.42
+Date: Fri, 30 Aug 2024 22:03:32 +0000
+Message-ID: <334244.r2273556388@nixpkgs.nixlore.dev>
+In-Reply-To: <334244@nixpkgs.nixlore.dev>
+References: <334244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334171#issuecomment-2322153444
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334244#pullrequestreview-2273556388
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4493
+"Builds", no issue identified during a quick browsing session.
+
+Result of `nixpkgs-review pr 334244` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- microsoft-edge
+- microsoft-edge-beta
+- microsoft-edge-dev
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,51 +1,119 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] winbox4: init at 4.0beta9
-Date: Fri, 30 Aug 2024 07:55:08 +0000
-Message-ID: <338351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] winbox4: init at 4.0beta9
+Date: Fri, 30 Aug 2024 07:55:09 +0000
+Message-ID: <338351.patch.36f91fc73f75@nixpkgs.nixlore.dev>
+In-Reply-To: <338351@nixpkgs.nixlore.dev>
+References: <338351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338351/commits/36f91fc73f755a55d8aa045b00e791de49dc4475
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://forum.mikrotik.com/viewtopic.php?t=210505
-
-4.0 beta release has official Linux support!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/wi/winbox4/package.nix | 78 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  3 +-
+ 2 files changed, 80 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/wi/winbox4/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338351
-base-commit: def08aa2e3c3b55cf82ddad427bb345d99107c19
+diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
+new file mode 100644
+index 000000000000..ed5975f3d5e8
+--- /dev/null
++++ b/pkgs/by-name/wi/winbox4/package.nix
+@@ -0,0 +1,78 @@
++{
++  autoPatchelfHook,
++  copyDesktopItems,
++  fetchurl,
++  fontconfig,
++  freetype,
++  lib,
++  libGL,
++  libxkbcommon,
++  makeDesktopItem,
++  stdenvNoCC,
++  unzip,
++  xorg,
++  zlib,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "winbox";
++  version = "4.0beta9";
++
++  src = fetchurl {
++    name = "WinBox_Linux-${finalAttrs.version}.zip";
++    url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/WinBox_Linux.zip";
++    hash = "sha256-129ejj3WxYx5kQTy6EOLtBolhx076yMVb5ymkAoXrwc=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    unzip
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    libGL
++    libxkbcommon
++    xorg.libxcb
++    xorg.xcbutilimage
++    xorg.xcbutilkeysyms
++    xorg.xcbutilrenderutil
++    xorg.xcbutilwm
++    zlib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 "assets/img/winbox.png" "$out/share/pixmaps/winbox.png"
++    install -Dm755 "WinBox" $out/bin/WinBox
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "winbox";
++      desktopName = "Winbox";
++      comment = "GUI administration for Mikrotik RouterOS";
++      exec = "WinBox";
++      icon = "winbox";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  meta = {
++    description = "Graphical configuration utility for RouterOS-based devices";
++    homepage = "https://mikrotik.com";
++    downloadPage = "https://mikrotik.com/download";
++    changelog = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/CHANGELOG";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    mainProgram = "WinBox";
++    maintainers = with lib.maintainers; [ Scrumplex yrd ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 207b82ffe11f..68c282b1caa8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2025,7 +2025,8 @@ with pkgs;
+ 
+   vrrtest = callPackage ../tools/video/vrrtest { };
+ 
+-  winbox = callPackage ../tools/admin/winbox {
++  winbox = winbox3;
++  winbox3 = callPackage ../tools/admin/winbox {
+     wine = wineWowPackages.stable;
+   };
+ 

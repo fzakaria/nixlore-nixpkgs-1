@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313FreeThreading: fix build
-Date: Fri, 30 Aug 2024 16:07:50 +0000
-Message-ID: <337791.c2321802023@nixpkgs.nixlore.dev>
-In-Reply-To: <337791@nixpkgs.nixlore.dev>
-References: <337791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks_bootstrap: Fix build
+Date: Fri, 30 Aug 2024 17:24:15 +0000
+Message-ID: <337752.merged.1725038655@nixpkgs.nixlore.dev>
+In-Reply-To: <337752@nixpkgs.nixlore.dev>
+References: <337752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337791#issuecomment-2321802023
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337752
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #338430
+Merged into staging as 2ca3062cf7027b661cc1c7bda43ae0fcb14faab9.

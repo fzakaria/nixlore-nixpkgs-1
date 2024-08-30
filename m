@@ -1,123 +1,84 @@
 From: "Matthieu Baechler" <matthieu@baechler-craftsmanship.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] libppd: init at 2.0.0
-Date: Fri, 30 Aug 2024 10:20:20 +0000
-Message-ID: <338374.patch.00002c5d7393@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pappl-retrofit: init at 1.0b1
+Date: Fri, 30 Aug 2024 10:20:21 +0000
+Message-ID: <338374.patch.5fcfd768aba2@nixpkgs.nixlore.dev>
 In-Reply-To: <338374@nixpkgs.nixlore.dev>
 References: <338374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338374/commits/00002c5d73936bc4520262fada92bd7931d29c5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338374/commits/5fcfd768aba2ef9f36ca39620e0c1d54d7d5b0ca
 X-GitHub-Login: mbaechler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libppd/libppd-libc-compat.patch        | 13 ++++
- pkgs/by-name/li/libppd/libppd-zlib.patch      | 25 +++++++
- pkgs/by-name/li/libppd/package.nix            | 70 +++++++++++++++++++
- 3 files changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/li/libppd/libppd-libc-compat.patch
- create mode 100644 pkgs/by-name/li/libppd/libppd-zlib.patch
- create mode 100644 pkgs/by-name/li/libppd/package.nix
+ .../pappl-retrofit/cups-headers-include.patch | 23 ++++++++
+ pkgs/by-name/pa/pappl-retrofit/package.nix    | 52 +++++++++++++++++++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pappl-retrofit/cups-headers-include.patch
+ create mode 100644 pkgs/by-name/pa/pappl-retrofit/package.nix
 
-diff --git a/pkgs/by-name/li/libppd/libppd-libc-compat.patch b/pkgs/by-name/li/libppd/libppd-libc-compat.patch
+diff --git a/pkgs/by-name/pa/pappl-retrofit/cups-headers-include.patch b/pkgs/by-name/pa/pappl-retrofit/cups-headers-include.patch
 new file mode 100644
-index 000000000000..fd38fda74904
+index 000000000000..46391984faa0
 --- /dev/null
-+++ b/pkgs/by-name/li/libppd/libppd-libc-compat.patch
-@@ -0,0 +1,13 @@
-+--- result/ppd/ppd-collection.cxx	1970-01-01 01:00:01.000000000 +0100
-++++ mod/ppd/ppd-collection.cxx	2023-02-11 00:16:33.057044216 +0100
-+@@ -24,6 +24,10 @@
-+ #include "array-private.h"
++++ b/pkgs/by-name/pa/pappl-retrofit/cups-headers-include.patch
+@@ -0,0 +1,23 @@
++From 0317fae79cef0c2ed47850183bf64116004ad3c7 Mon Sep 17 00:00:00 2001
++From: Till Kamppeter <till.kamppeter@gmail.com>
++Date: Thu, 27 Apr 2023 20:18:48 +0200
++Subject: [PATCH] pappl-retrofit-private.h: Add "#include <cups/sidechannel.h>"
++
++Seems that some other *.h file, of CUPS or PAPPL most probably,
++does not include cups/sidechannel.h any more.
++---
++ pappl-retrofit/pappl-retrofit-private.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/pappl-retrofit/pappl-retrofit-private.h b/pappl-retrofit/pappl-retrofit-private.h
++index 86dd010..efa8311 100644
++--- a/pappl-retrofit/pappl-retrofit-private.h
+++++ b/pappl-retrofit/pappl-retrofit-private.h
++@@ -31,6 +31,7 @@
++ #include <cupsfilters/ieee1284.h>
++ #include <cups/cups.h>
++ #include <cups/dir.h>
+++#include <cups/sidechannel.h>
++ #include <limits.h>
++ #include <poll.h>
 + #include <regex.h>
-+ #include <sys/wait.h>
-++#include <signal.h>
-++#include <libgen.h>
-++
-++extern char **environ;
-+ 
-+ 
-+ //
-diff --git a/pkgs/by-name/li/libppd/libppd-zlib.patch b/pkgs/by-name/li/libppd/libppd-zlib.patch
+diff --git a/pkgs/by-name/pa/pappl-retrofit/package.nix b/pkgs/by-name/pa/pappl-retrofit/package.nix
 new file mode 100644
-index 000000000000..104a34b8c689
+index 000000000000..8d164d84a524
 --- /dev/null
-+++ b/pkgs/by-name/li/libppd/libppd-zlib.patch
-@@ -0,0 +1,25 @@
-+--- a/Makefile.am	1970-01-01 01:00:01.000000000 +0100
-++++ b/Makefile.am	2023-02-11 00:18:59.837436258 +0100
-+@@ -117,9 +117,11 @@
-+ 	$(pkgppdinclude_DATA) \
-+ 	$(pkgppddefs_DATA)
-+ libppd_la_LIBADD = \
-++	$(ZLIB_LIBS) \
-+ 	$(LIBCUPSFILTERS_LIBS) \
-+ 	$(CUPS_LIBS)
-+ libppd_la_CFLAGS = \
-++	$(ZLIB_CFLAGS) \
-+ 	$(LIBCUPSFILTERS_CFLAGS) \
-+ 	$(CUPS_CFLAGS)
-+ libppd_la_LDFLAGS = \
-+--- a/configure.ac	1970-01-01 01:00:01.000000000 +0100
-++++ b/configure.ac	2023-02-11 00:19:48.327581295 +0100
-+@@ -124,6 +124,8 @@
-+ # ========================
-+ PKG_CHECK_MODULES([LIBCUPSFILTERS], [libcupsfilters])
-+ 
-++PKG_CHECK_MODULES([ZLIB], [zlib])
-++
-+ # =======================================================
-+ # Check for whether we want to install the ppdc utilities
-+ # =======================================================
-diff --git a/pkgs/by-name/li/libppd/package.nix b/pkgs/by-name/li/libppd/package.nix
-new file mode 100644
-index 000000000000..b78f39e50e47
---- /dev/null
-+++ b/pkgs/by-name/li/libppd/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/pa/pappl-retrofit/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  autoreconfHook,
++  pkg-config,
 +  cups,
 +  libcupsfilters,
-+  ghostscript,
-+  pkg-config,
-+  poppler_utils,
-+  mupdf,
-+  zlib,
++  libppd,
++  pappl,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libppd";
-+  version = "2.0.0";
++  pname = "pappl-retrofit";
++  version = "1.0b1";
 +
 +  src = fetchFromGitHub {
 +    owner = "OpenPrinting";
-+    repo = "libppd";
++    repo = "pappl-retrofit";
 +    rev = version;
-+    hash = "sha256-Pg64zBHZ7vDxMRpJB+JPrj2DwoRPYKF35oE20ipgTjU=";
++    hash = "sha256-B39pSTn37iVu3BxlwN/6OmyV9Kvf2KeZnvGGrNeoq1M=";
 +  };
 +
-+  patches = lib.optionals (stdenv.hostPlatform.libc != "glibc") [
-+    # Fix missing includes on darwin
-+    ./libppd-libc-compat.patch
-+    ./libppd-zlib.patch
-+  ];
-+
-+  configureFlags = [
-+    "--with-mutool-path=${lib.getBin mupdf}/bin/mutool"
-+    "--with-pdftops=pdftops"
-+    "--with-pdftops-path=${lib.getBin poppler_utils}/bin/pdftops"
-+    "--with-gs-path=${lib.getExe ghostscript}"
-+    "--with-pdftocairo-path=${lib.getBin poppler_utils}/bin/pdftocairo"
-+    "--with-ippfind-path=${lib.getBin cups}/bin/ippfind"
-+    "--disable-acroread"
-+    "--localstatedir=/var"
-+    "--sysconfdir=/etc"
++  patches = [
++    ./cups-headers-include.patch
 +  ];
 +
 +  nativeBuildInputs = [
@@ -127,21 +88,19 @@ index 000000000000..b78f39e50e47
 +
 +  buildInputs = [
 +    cups
-+    ghostscript
-+    poppler_utils
-+    mupdf
++    pappl
 +    libcupsfilters
-+    zlib
++    libppd
 +  ];
 +
 +  postInstall = ''
-+    rmdir $out/bin
++    rm -rf $out/var
 +  '';
 +
 +  meta = {
-+    description = "Legacy support library for PPD files";
-+    homepage = "https://github.com/OpenPrinting/libppd";
-+    changelog = "https://github.com/OpenPrinting/libppd/releases/tag/${version}";
++    description = "PPD/Classic CUPS driver retro-fit Printer Application Library";
++    homepage = "https://github.com/OpenPrinting/pappl-retrofit";
++    changelog = "https://github.com/OpenPrinting/pappl-retrofit/releases/tag/${version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ tmarkus ];
 +    platforms = lib.platforms.unix;

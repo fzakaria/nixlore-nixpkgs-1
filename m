@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.126.0.208 -> 8.127.0.200
-Date: Thu, 29 Aug 2024 21:12:52 +0000
-Message-ID: <330625.c2319011693@nixpkgs.nixlore.dev>
-In-Reply-To: <330625@nixpkgs.nixlore.dev>
-References: <330625@nixpkgs.nixlore.dev>
+Subject: Re: Package request: harper
+Date: Fri, 30 Aug 2024 02:31:37 +0000
+Message-ID: <330920.c2319719920@nixpkgs.nixlore.dev>
+In-Reply-To: <330920@nixpkgs.nixlore.dev>
+References: <330920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330625#issuecomment-2319011693
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330920#issuecomment-2319719920
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #338271
+@Feel-ix-343 you can close this now. It was merged: https://github.com/NixOS/nixpkgs/pull/335659

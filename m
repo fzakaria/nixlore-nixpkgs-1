@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MrAwesome1996" <MrAwesome1996@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-udev-rules: 20240625 -> 20240829
-Date: Fri, 30 Aug 2024 00:43:00 +0000
-Message-ID: <338286.patch.09c9c83e7bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <338286@nixpkgs.nixlore.dev>
-References: <338286@nixpkgs.nixlore.dev>
+Subject: Package request: lsb_release with name corrected
+Date: Fri, 30 Aug 2024 00:43:06 +0000
+Message-ID: <338287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338286/commits/09c9c83e7bd593ca06071f1c7e8bccce4933cd77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338287
+X-GitHub-Login: MrAwesome1996
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/android-udev-rules/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
-index 6c890b075f17..b0a4c378ecd6 100644
---- a/pkgs/os-specific/linux/android-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "android-udev-rules";
--  version = "20240625";
-+  version = "20240829";
- 
-   src = fetchFromGitHub {
-     owner = "M0Rf30";
-     repo = "android-udev-rules";
-     rev = version;
--    hash = "sha256-SlUZElep8ZBkYl+5VPDESZ5sKwIQ+xa0+pB4WmJkNt8=";
-+    hash = "sha256-QrWEvNcPKSEJghQc0tqb/L71IqeMUmuJLyA0NtzacyY=";
-   };
- 
-   installPhase = ''
+There is an existing package for lsb_release but it is incorrectly named "lsb-release". Note the _dash_ (-) instead of an _underscore_ (_). This led me on a wild goose chase trying to figure out why, even though the package exists, I kept getting " error: undefined variable 'lsb_release' " on attempt to rebuild.
+
+**Metadata**
+
+Duplicate the contents of   [pkgs/os-specific/linux/lsb-release](https://github.com/NixOS/nixpkgs/tree/a0d6390cb3e82062a35d0288979c45756e481f60/pkgs/os-specific/linux/lsb-release)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338287

@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.std-uritemplate: 1.0.5 -> 1.0.6
-Date: Fri, 30 Aug 2024 15:09:02 +0000
-Message-ID: <338424.patch.8b885ac63373@nixpkgs.nixlore.dev>
-In-Reply-To: <338424@nixpkgs.nixlore.dev>
-References: <338424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
+Date: Fri, 30 Aug 2024 15:12:18 +0000
+Message-ID: <338317.rc1738899726@nixpkgs.nixlore.dev>
+In-Reply-To: <338317.rc1737896359@nixpkgs.nixlore.dev>
+References: <338317@nixpkgs.nixlore.dev> <338317.rc1737896359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338424/commits/8b885ac63373ccc9f7833dd1291568113a4823ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#discussion_r1738899726
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/std-uritemplate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/overturemaps/default.nix b/pkgs/tools/misc/overturemaps/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "OvertureMaps";
+> +    repo = "overturemaps-py";
+> +    rev = "55a15da30ef8c63f48770a822bbbeab58b124f33";
+> +    sha256 = "sha256-X3LBibmvh4dGrV4AVmiOZI4Vh+9/2WehA2DwNf+semk=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/std-uritemplate/default.nix b/pkgs/development/python-modules/std-uritemplate/default.nix
-index 12e58966b017..b6c195ebf9d4 100644
---- a/pkgs/development/python-modules/std-uritemplate/default.nix
-+++ b/pkgs/development/python-modules/std-uritemplate/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "std-uritemplate";
--  version = "1.0.5";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "std_uritemplate";
-     inherit version;
--    hash = "sha256-bqMecvlqsrVNk8d03iF1zlNQqDP798AkuzcYo6U59gU=";
-+    hash = "sha256-m+1iEgSp27R/ieqVjJfEY9FfKLzLyAGquMmw11cZ7GI=";
-   };
- 
-   build-system = [ poetry-core ];
+I read some advice somewhere to prefer the option that allows for the possibility of running tests, often included in a source repo and not in packaged releases. Happy to change this though.

@@ -1,17 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: 3.3.2 -> 4.0.0
-Date: Fri, 30 Aug 2024 19:52:16 +0000
-Message-ID: <338327.r2273404200@nixpkgs.nixlore.dev>
-In-Reply-To: <338327@nixpkgs.nixlore.dev>
-References: <338327@nixpkgs.nixlore.dev>
+Subject: Re: "SDL2_image" package does not have access to SDL.h header
+Date: Fri, 30 Aug 2024 19:55:55 +0000
+Message-ID: <338423.c2322243183@nixpkgs.nixlore.dev>
+In-Reply-To: <338423@nixpkgs.nixlore.dev>
+References: <338423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338327#pullrequestreview-2273404200
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338423#issuecomment-2322243183
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+Ah, no problem! `nixpkgs` is full of such subtle magic.

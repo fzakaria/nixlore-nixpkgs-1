@@ -1,27 +1,15 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "ClementBaziret" <ClementBaziret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
-Date: Fri, 30 Aug 2024 15:13:37 +0000
-Message-ID: <338317.rc1738902728@nixpkgs.nixlore.dev>
-In-Reply-To: <338317.rc1737884416@nixpkgs.nixlore.dev>
-References: <338317@nixpkgs.nixlore.dev> <338317.rc1737884416@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `teams-for-linux`
+Date: Fri, 30 Aug 2024 15:13:54 +0000
+Message-ID: <338394.c2321573547@nixpkgs.nixlore.dev>
+In-Reply-To: <338394@nixpkgs.nixlore.dev>
+References: <338394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#discussion_r1738902728
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338394#issuecomment-2321573547
+X-GitHub-Login: ClementBaziret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4226,6 +4226,13 @@
-> [...]
->    };
-> +  crimeminister = {
-> +    email = "robert@crimeminister.org";
-> +    name = "Robert Medeiros";
-> +    github = "crimeminister";
-> +    githubId = 29072;
-> +    keys = [ { fingerprint = "E3BD A35E 590A 8D29 701A  9723 F448 7FA0 4BC6 44F2"; } ];
-> +  };
-
-Fixed!
+I had the same problem

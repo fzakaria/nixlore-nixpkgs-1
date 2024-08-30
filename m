@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot remount /etc while rebuilding with `etc.overlay` enabled
-Date: Sun, 25 Aug 2024 14:27:15 +0000
-Message-ID: <303262.c2308873023@nixpkgs.nixlore.dev>
-In-Reply-To: <303262@nixpkgs.nixlore.dev>
-References: <303262@nixpkgs.nixlore.dev>
+Subject: Re: Build against an older libc, keep the newest in the runtime closure
+Date: Fri, 30 Aug 2024 12:20:46 +0000
+Message-ID: <303405.c2321062417@nixpkgs.nixlore.dev>
+In-Reply-To: <303405@nixpkgs.nixlore.dev>
+References: <303405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303262#issuecomment-2308873023
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303405#issuecomment-2321062417
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. This looks different than expected. I would have expected a mount system call, but  it seemed to have failed in a different syscall.
+@SomeoneSerge Is there a plan to do this or an outline of the steps needed? I am running into this issue building software against 22.05 (that I cannot easily upgrade) and running on 24.04.

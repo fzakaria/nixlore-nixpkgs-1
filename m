@@ -1,19 +1,19 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {prisma,prisma-engines}: 5.16.1 -> 5.18.0
-Date: Fri, 30 Aug 2024 19:10:15 +0000
-Message-ID: <337521.c2322179968@nixpkgs.nixlore.dev>
-In-Reply-To: <337521@nixpkgs.nixlore.dev>
-References: <337521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
+Date: Fri, 30 Aug 2024 20:02:32 +0000
+Message-ID: <337331.c2322252641@nixpkgs.nixlore.dev>
+In-Reply-To: <337331@nixpkgs.nixlore.dev>
+References: <337331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337521#issuecomment-2322179968
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#issuecomment-2322252641
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I resolved all the issues.
+Result of `nixpkgs-review pr 337331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Installing workspace packages is really janky without `pnpm deploy`. This was the best I could do given my knowledge of `pnpm`/`npm`.
+  1 package built:
 
-I'm keeping the package at `v5.18.0` until https://github.com/prisma/prisma-engines/pull/4992 is tagged.
+- code-cursor

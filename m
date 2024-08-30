@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.blis: 0.7.11 -> 1.0.0
-Date: Fri, 30 Aug 2024 13:37:20 +0000
-Message-ID: <333221.rc1738688101@nixpkgs.nixlore.dev>
-In-Reply-To: <333221.rc1737995289@nixpkgs.nixlore.dev>
-References: <333221@nixpkgs.nixlore.dev> <333221.rc1737995289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
+Date: Fri, 30 Aug 2024 15:42:42 +0000
+Message-ID: <333225.rc1738973414@nixpkgs.nixlore.dev>
+In-Reply-To: <333225.rc1736704344@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev> <333225.rc1736704344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333221#discussion_r1738688101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1738973414
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -3,46 +3,54 @@
+> diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+> @@ -0,0 +1,133 @@
 > [...]
->      setuptools
-> -    cython_0
-> +    cython
-> +    numpy
->    ];
-> 
-> -  propagatedBuildInputs = [ numpy ];
-> +  dependencies = [ numpy ];
+> +  nixosTests,
+> +}:
+> +
+> +let
+> +  python = python3.override {
+> +    packageOverrides = final: prev: {
+> +      sentry-sdk = prev.sentry-sdk.overridePythonAttrs (old: {
+> +        dependencies = old.dependencies ++ prev.sentry-sdk.optional-dependencies.flask;
 
-That's what upstream specifies. IIRC numpy is imported in setup.py.
+But then that should be added to the package that requires sentry-sdk[flask] instead.

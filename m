@@ -1,33 +1,42 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] python312Packages.scipy: build against numpy_2 by default
-Date: Fri, 30 Aug 2024 06:40:53 +0000
-Message-ID: <338334.patch.8af6020650e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] python312Packages.scipy.passthru.tests: test against numpy_1
+Date: Fri, 30 Aug 2024 06:40:54 +0000
+Message-ID: <338334.patch.361f6f18daf3@nixpkgs.nixlore.dev>
 In-Reply-To: <338334@nixpkgs.nixlore.dev>
 References: <338334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334/commits/8af6020650e3eab1351f702ecf5f51603a98e88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334/commits/361f6f18daf35ef2726a62da3defc51f2ef016d2
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/scipy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36dcac04277e..31492e521eec 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14204,7 +14204,9 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index 6f5a2e8a5d40..73b39cbfcbd7 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -39,6 +39,9 @@
  
-   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
+   # Reverse dependency
+   sage,
++  # Tests (temporary)
++  scipy,
++  numpy_1,
+ }:
  
--  scipy = callPackage ../development/python-modules/scipy { };
-+  scipy = callPackage ../development/python-modules/scipy {
-+    numpy = numpy_2;
-+  };
- 
-   scmrepo = callPackage ../development/python-modules/scmrepo { };
+ let
+@@ -221,6 +224,9 @@ buildPythonPackage {
+       ++ (builtins.attrNames datasetsHashes);
+     tests = {
+       inherit sage;
++      withNumpy_1 = scipy.override {
++        numpy = numpy_1;
++      };
+     };
+   };
  

@@ -1,52 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustscan: 2.2.3 -> 2.3.0
-Date: Fri, 30 Aug 2024 11:06:05 +0000
-Message-ID: <338381.patch.9b9892d72219@nixpkgs.nixlore.dev>
-In-Reply-To: <338381@nixpkgs.nixlore.dev>
-References: <338381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wush: init at 0.1.2
+Date: Fri, 30 Aug 2024 11:07:03 +0000
+Message-ID: <338382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338381/commits/9b9892d7221952eaf4605322f01984d0e9e82981
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338382
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/RustScan/RustScan/releases/tag/2.3.0
----
- pkgs/tools/security/rustscan/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/rustscan/default.nix b/pkgs/tools/security/rustscan/default.nix
-index 588a05ec7eb0..fc3ab5b2e013 100644
---- a/pkgs/tools/security/rustscan/default.nix
-+++ b/pkgs/tools/security/rustscan/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustscan";
--  version = "2.2.3";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "RustScan";
-     repo = "RustScan";
-     rev = "refs/tags/${version}";
--    hash = "sha256-GOoyq2GgVGNUxxy0KQeRvkISb3FJqwWK5XpmoBAw/tk=";
-+    hash = "sha256-6heC/bHo4IqKNvPjch7AiyWTCZDCv4MZHC7DTEX3U5c=";
-   };
- 
--  cargoHash = "sha256-K9NFm++jBsrn7U+rZkTOWhrUuL4CA0NR7SlSyhSIwSc=";
-+  cargoHash = "sha256-Fr+m4BeYvUOoSkewwdUgpmdNchweeLK7v/tKLEzFOBs=";
- 
-   postPatch = ''
-     substituteInPlace src/scripts/mod.rs \
-@@ -39,6 +39,8 @@ rustPlatform.buildRustPackage rec {
-     # These tests require network access
-     "--skip=parse_correct_host_addresses"
-     "--skip=parse_hosts_file_and_incorrect_hosts"
-+    "--skip=resolver_args_google_dns"
-+    "--skip=resolver_default_cloudflare"
-   ];
- 
-   meta = with lib; {
+https://github.com/coder/wush/
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338382
+base-commit: 22fca61a39dd9612494fcb9ee971ba2f73c8a9ec

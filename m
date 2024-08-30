@@ -1,48 +1,93 @@
-From: "cipher-clone" <cipher-clone@users.noreply.github.com>
+From: "cipher-clone" <cipher.clone@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] passhole: init at 1.10.0
-Date: Fri, 30 Aug 2024 10:20:05 +0000
-Message-ID: <338373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] passhole: init at 1.10.0
+Date: Fri, 30 Aug 2024 10:20:06 +0000
+Message-ID: <338373.patch.739b5e739615@nixpkgs.nixlore.dev>
+In-Reply-To: <338373@nixpkgs.nixlore.dev>
+References: <338373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373/commits/739b5e7396157308254f6f7680b755744bd9867e
 X-GitHub-Login: cipher-clone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes https://github.com/NixOS/nixpkgs/issues/337163.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/passhole/package.nix | 68 ++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/pa/passhole/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338373
-base-commit: 583cf8753332cfd8739cb3ce1205b02d7319ce78
+diff --git a/pkgs/by-name/pa/passhole/package.nix b/pkgs/by-name/pa/passhole/package.nix
+new file mode 100644
+index 000000000000..d2a1378afa1a
+--- /dev/null
++++ b/pkgs/by-name/pa/passhole/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  fetchPypi,
++  fetchurl,
++  python3,
++  stdenv,
++}:
++let
++  pname = "passhole";
++  version = "1.10.0";
++
++  pykeepass-cache = python3.pkgs.buildPythonPackage {
++    pname = "pykeepass-cache";
++    version = "2.0.3";
++    src = fetchurl {
++      url = "https://files.pythonhosted.org/packages/48/55/463eb873b9ef80fc8309d1683ab01d1d8fb896b2631550e83e26d7e88dae/pykeepass-cache-2.0.3.tar.gz";
++      hash = "sha256-fzb+qC8dACPr+V31DV50ElHzIePdXMX6TtepTY6fYeg=";
++    };
++
++    dependencies = with python3.pkgs; [
++      pykeepass
++      rpyc
++      python-daemon
++    ];
++  };
++
++  passhole = python3.pkgs.buildPythonPackage rec {
++    inherit pname version;
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "sha256-3pNxhqmkw8tO0wVBuZnua64HJrEpyeNSAKiAMsM4oVY=";
++    };
++
++    dependencies =
++      with python3.pkgs;
++      [
++        pynput
++        pykeepass
++        colorama
++        future
++        pyotp
++        qrcode
++      ]
++      ++ [ pykeepass-cache ];
++
++    doCheck = true;
++    checkPhase = ''
++      ${python3}/bin/python test/tests.py
++    '';
++  };
++in
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = passhole;
++  installPhase = ''
++    mkdir $out
++    cp -rv ${passhole}/bin $out
++  '';
++
++  meta = with lib; {
++    description = "Secure hole for your passwords (KeePass CLI)";
++    homepage = "https://github.com/Evidlo/passhole";
++    license = licenses.gpl3;
++    platforms = platforms.x86_64;
++    maintainers = with maintainers; [ cipher-clone ];
++  };
++}

@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jaxlib-bin: update gpuSrcs keys to 12.4
-Date: Fri, 30 Aug 2024 09:46:33 +0000
-Message-ID: <338199.c2320684513@nixpkgs.nixlore.dev>
-In-Reply-To: <338199@nixpkgs.nixlore.dev>
-References: <338199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove `refs/tags/` from github release `meta.changelog` urls
+Date: Fri, 30 Aug 2024 09:48:19 +0000
+Message-ID: <338301.c2320688769@nixpkgs.nixlore.dev>
+In-Reply-To: <338301@nixpkgs.nixlore.dev>
+References: <338301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338199#issuecomment-2320684513
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338301#issuecomment-2320688769
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd. We still don't know what the missing key was. FWIW we could replace they attrset look-up with a function that returns a `trace` or a `throw` when the key is missing. Wouldn't matter for ofborg as long as all expected branches have the corresponding keys as they should
+Since they are computed values, I wonder if they couldn't be automated away in 90% of the cases. Not a blocker for this PR, but more as a follow-up conversation (see #338366).

@@ -1,15 +1,15 @@
-From: "ClementBaziret" <ClementBaziret@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `teams-for-linux`
-Date: Fri, 30 Aug 2024 15:13:54 +0000
-Message-ID: <338394.c2321573547@nixpkgs.nixlore.dev>
-In-Reply-To: <338394@nixpkgs.nixlore.dev>
-References: <338394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
+Date: Fri, 30 Aug 2024 15:14:45 +0000
+Message-ID: <338317.c2321575979@nixpkgs.nixlore.dev>
+In-Reply-To: <338317@nixpkgs.nixlore.dev>
+References: <338317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338394#issuecomment-2321573547
-X-GitHub-Login: ClementBaziret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#issuecomment-2321575979
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem
+Thanks for the feedback @eclairevoyant.

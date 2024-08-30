@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Fri, 30 Aug 2024 19:33:15 +0000
-Message-ID: <337953.c2322213998@nixpkgs.nixlore.dev>
-In-Reply-To: <337953@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
+Date: Fri, 30 Aug 2024 21:04:16 +0000
+Message-ID: <338010.rc1739411680@nixpkgs.nixlore.dev>
+In-Reply-To: <338010.rc1737706195@nixpkgs.nixlore.dev>
+References: <338010@nixpkgs.nixlore.dev> <338010.rc1737706195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#issuecomment-2322213998
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010#discussion_r1739411680
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're sooooo close to being done. 
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+> @@ -38,30 +53,23 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -
+> -  buildPhase = ''
+> -    runHook preBuild
+> +  ];
+>  
+> -    emacs --batch -L . -f batch-byte-compile cask.el cask-cli.el
+> +  propagatedUserEnvPkgs = [
+> +    coreutils # cask needs readlink
 
-While you're here, please squash your commits (@natsukium will ask you to do the same thing). The standard is one complete commit per update. Run an interactive rebase on your branch and "squash" the commits together. When done, use `git push --force-with-lease` to update. See [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests)
+Ah, now I understood. I thought you suggested to set SRCDIR _outside_ as if it was an env var...

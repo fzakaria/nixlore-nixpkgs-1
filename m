@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.playwrightcapture: 1.25.13 -> 1.25.14
-Date: Fri, 30 Aug 2024 00:24:36 +0000
-Message-ID: <338247.merged.1724977476@nixpkgs.nixlore.dev>
-In-Reply-To: <338247@nixpkgs.nixlore.dev>
-References: <338247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.42.4 -> 0.42.5
+Date: Fri, 30 Aug 2024 00:25:31 +0000
+Message-ID: <338228.r2270678441@nixpkgs.nixlore.dev>
+In-Reply-To: <338228@nixpkgs.nixlore.dev>
+References: <338228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338228#pullrequestreview-2270678441
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2774ee671f36775c25a6b3e7e303be99f2abae8a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

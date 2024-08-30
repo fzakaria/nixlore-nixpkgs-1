@@ -1,53 +1,99 @@
-From: "Jonas-Finkler" <Jonas-Finkler@users.noreply.github.com>
+From: "Jonas" <git@finkler.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Sirius python module
-Date: Fri, 30 Aug 2024 12:28:51 +0000
-Message-ID: <338395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sirius: Add option to build python bindings
+Date: Fri, 30 Aug 2024 12:28:52 +0000
+Message-ID: <338395.patch.5cdc4888b4ea@nixpkgs.nixlore.dev>
+In-Reply-To: <338395@nixpkgs.nixlore.dev>
+References: <338395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338395/commits/5cdc4888b4ea4492313dbf5c750b85d88faa6598
 X-GitHub-Login: Jonas-Finkler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I added a Python package for SIRIUS.
-While testing I noticed that the previous SIRIUS implementation did not actually compile with CUDA support because CMake flags were missing a `SIRIUS_` prefix.
-I also needed to enable CUDA support int umpire to prevent run-time errors.
-
-I confirmed that SIRIUS now runs on CUDA GPUs. Unfortunately, I am at the moment not able to test the ROCM version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/sirius/package.nix | 46 ++++++++++++++++++++----------
+ 1 file changed, 31 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338395
-base-commit: f0823a29b278b058de8d7a51edd02167e6d8b635
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index a962da0c865a..8ba0813e54f1 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -21,6 +21,8 @@
+ , boost
+ , eigen
+ , libvdwxc
++, enablePython ? false
++, pythonPackages ? null
+ , llvmPackages
+ , cudaPackages
+ , rocmPackages
+@@ -35,6 +37,7 @@
+ }:
+ 
+ assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
++assert enablePython -> pythonPackages != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "SIRIUS";
+@@ -81,10 +84,23 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (gpuBackend == "rocm") [
+     rocmPackages.clr
+     rocmPackages.rocblas
+-  ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp
+-  ;
+-
+-  propagatedBuildInputs = [ (lib.getBin mpi) ];
++  ] ++ lib.optionals stdenv.isDarwin [
++    llvmPackages.openmp
++  ] ++ lib.optionals enablePython (with pythonPackages; [
++    python
++    pybind11
++  ]);
++
++  propagatedBuildInputs = [
++    (lib.getBin mpi)
++  ] ++ lib.optionals enablePython (with pythonPackages; [
++    mpi4py
++    voluptuous
++    numpy
++    h5py
++    scipy
++    pyyaml
++  ]);
+ 
+   CXXFLAGS = [
+     # GCC 13: error: 'uintptr_t' in namespace 'std' does not name a type
+@@ -92,20 +108,20 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   cmakeFlags = [
+-    "-DUSE_SCALAPACK=ON"
+-    "-DBUILD_TESTING=ON"
+-    "-DUSE_VDWXC=ON"
+-    "-DCREATE_FORTRAN_BINDINGS=ON"
+-    "-DUSE_OPENMP=ON"
++    "-DSIRIUS_USE_SCALAPACK=ON"
++    "-DSIRIUS_USE_VDWXC=ON"
++    "-DSIRIUS_CREATE_FORTRAN_BINDINGS=ON"
++    "-DSIRIUS_USE_OPENMP=ON"
+     "-DBUILD_TESTING=ON"
+-  ]
+-  ++ lib.optionals (gpuBackend == "cuda") [
+-    "-DUSE_CUDA=ON"
++  ] ++ lib.optionals (gpuBackend == "cuda") [
++    "-DSIRIUS_USE_CUDA=ON"
+     "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}"
+-  ]
+-  ++ lib.optionals (gpuBackend == "rocm") [
+-    "-DUSE_ROCM=ON"
++    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
++  ] ++ lib.optionals (gpuBackend == "rocm") [
++    "-DSIRIUS_USE_ROCM=ON"
+     "-DHIP_ROOT_DIR=${rocmPackages.clr}"
++  ] ++ lib.optionals enablePython [
++    "-DSIRIUS_CREATE_PYTHON_MODULE=ON"
+   ];
+ 
+   doCheck = true;

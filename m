@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.0.1 -> 10.1.0
-Date: Fri, 30 Aug 2024 05:43:18 +0000
-Message-ID: <338259.c2320125242@nixpkgs.nixlore.dev>
-In-Reply-To: <338259@nixpkgs.nixlore.dev>
-References: <338259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udocker: 1.3.16 -> 1.3.17
+Date: Fri, 30 Aug 2024 05:52:35 +0000
+Message-ID: <338206.c2320140456@nixpkgs.nixlore.dev>
+In-Reply-To: <338206@nixpkgs.nixlore.dev>
+References: <338206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338259#issuecomment-2320125242
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338206#issuecomment-2320140456
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Result of `nixpkgs-review pr 338206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- udocker
+- udocker.dist

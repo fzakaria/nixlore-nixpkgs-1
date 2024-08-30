@@ -1,15 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fosskid" <fosskid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.libpysal: 4.12.0 -> 4.12.1
-Date: Fri, 30 Aug 2024 04:58:22 +0000
-Message-ID: <338306.merged.1724993902@nixpkgs.nixlore.dev>
-In-Reply-To: <338306@nixpkgs.nixlore.dev>
-References: <338306@nixpkgs.nixlore.dev>
+Subject: Package request: Nebula Graph Database
+Date: Fri, 30 Aug 2024 05:10:18 +0000
+Message-ID: <338322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338306
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338322
+X-GitHub-Login: fosskid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ae7e3865a7e975139c3e1088c96c983906b2fef.
+**Project description**
+
+Nebula Graph is a distributed graph database.
+
+**Metadata**
+
+* homepage URL: https://www.nebula-graph.io
+* source URL: https://github.com/vesoft-inc/nebula
+* license: [Apache License 2.0](https://github.com/vesoft-inc/nebula/blob/master/LICENSE)
+* platforms: [Linux](https://docs.nebula-graph.io/3.8.0/4.deployment-and-installation/1.resource-preparations/#supported_operating_systems_for_compiling_nebulagraph)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338322

@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
-Date: Fri, 30 Aug 2024 16:54:05 +0000
-Message-ID: <338317.r2273067120@nixpkgs.nixlore.dev>
-In-Reply-To: <338317@nixpkgs.nixlore.dev>
-References: <338317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.17.3 -> 1.17.4
+Date: Fri, 30 Aug 2024 17:07:13 +0000
+Message-ID: <338309.r2273096926@nixpkgs.nixlore.dev>
+In-Reply-To: <338309@nixpkgs.nixlore.dev>
+References: <338309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#pullrequestreview-2273067120
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338309#pullrequestreview-2273096926
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to run correctly, I can approve once the last commit is squashed into the prior
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

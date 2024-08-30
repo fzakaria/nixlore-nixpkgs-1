@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Thu, 29 Aug 2024 17:17:15 +0000
-Message-ID: <325541.rc1736760839@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 10:33:20 +0000
+Message-ID: <325541.rc1738391283@nixpkgs.nixlore.dev>
 In-Reply-To: <325541.rc1735466211@nixpkgs.nixlore.dev>
 References: <325541@nixpkgs.nixlore.dev> <325541.rc1735466211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1736760839
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1738391283
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pname = "pyicumessageformat";
 > +    inherit version;
 
-https://github.com/NixOS/nixpkgs/issues/277994#issuecomment-2318421051
+Makes sense to me, I'll change that.

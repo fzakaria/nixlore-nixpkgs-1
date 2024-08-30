@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-lovelace-modules.ha-floorplan: init at 1.0.44
-Date: Fri, 30 Aug 2024 14:57:46 +0000
-Message-ID: <338244.c2321526318@nixpkgs.nixlore.dev>
-In-Reply-To: <338244@nixpkgs.nixlore.dev>
-References: <338244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.81.9 -> 3.81.10
+Date: Fri, 30 Aug 2024 15:01:02 +0000
+Message-ID: <338419.c2321535509@nixpkgs.nixlore.dev>
+In-Reply-To: <338419@nixpkgs.nixlore.dev>
+References: <338419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338244#issuecomment-2321526318
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338419#issuecomment-2321535509
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need `floorplan-examples.js`?
+Result of `nixpkgs-review pr 338419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trufflehog

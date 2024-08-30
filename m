@@ -1,42 +1,30 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] keeweb: remove dead code
-Date: Fri, 30 Aug 2024 20:42:05 +0000
-Message-ID: <338469.patch.70aea8ceb38e@nixpkgs.nixlore.dev>
-In-Reply-To: <338469@nixpkgs.nixlore.dev>
-References: <338469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bolt-launcher: init at 0.9.0
+Date: Fri, 30 Aug 2024 20:42:39 +0000
+Message-ID: <338470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338469/commits/70aea8ceb38e49f23e633a3c03e10d03093968fa
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338470
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keeweb/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ke/keeweb/package.nix b/pkgs/by-name/ke/keeweb/package.nix
-index d7d0fee52b86..063d59880d61 100644
---- a/pkgs/by-name/ke/keeweb/package.nix
-+++ b/pkgs/by-name/ke/keeweb/package.nix
-@@ -7,11 +7,9 @@
-   dpkg,
-   autoPatchelfHook,
-   wrapGAppsHook3,
--  makeWrapper,
-   alsa-lib,
-   at-spi2-atk,
-   gdk-pixbuf,
--  glibc,
-   nss,
-   udev,
-   gnome-keyring,
-@@ -114,7 +112,6 @@ else
-     nativeBuildInputs = [
-       autoPatchelfHook
-       wrapGAppsHook3
--      makeWrapper
-     ];
- 
-     buildInputs = libraries;
+Trying to implement Bolt, a third-party Runescape launcher. However, I need help on it as I'm missing a few things and I would like to be reviewed. Closes  #296491
+
+## Things done
+Added the package, linked the correct libraries, added cmake files to libcef as well as pre/postInstall hooks. The application builds fine, however I cannot get it to run and I need input on this. When trying to run it, strace gives me:
+```
+openat(AT_FDCWD, "/nix/store/qavag7d0q4bslf85q61ika50h2prvk0y-cef-binary-121.3.13/lib/icudtl.dat", O_RDONLY) = -1 ENOENT (No such file or directory)
+```
+
+I suspect that there might be some path manipulation to do, as it looks for icudtl.dat in the wrong directory, even though it should be correctly installed?
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338470
+base-commit: 2c327da4c5b6161de16ffb2fe9af74a93bb1fbaf

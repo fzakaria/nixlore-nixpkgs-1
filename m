@@ -1,27 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbcsr: fix libxsmm discovery
-Date: Fri, 30 Aug 2024 10:11:49 +0000
-Message-ID: <337940.rc1738366702@nixpkgs.nixlore.dev>
-In-Reply-To: <337940.rc1737156889@nixpkgs.nixlore.dev>
-References: <337940@nixpkgs.nixlore.dev> <337940.rc1737156889@nixpkgs.nixlore.dev>
+Subject: Re: nekoray: sing-box TUN doesn't work
+Date: Fri, 30 Aug 2024 10:12:00 +0000
+Message-ID: <337578.c2320750854@nixpkgs.nixlore.dev>
+In-Reply-To: <337578@nixpkgs.nixlore.dev>
+References: <337578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337940#discussion_r1738366702
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337578#issuecomment-2320750854
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxsmm/default.nix b/pkgs/development/libraries/libxsmm/default.nix
-> @@ -35,10 +35,23 @@ stdenv.mkDerivation rec {
-> [...]
->      mkdir -p $dev/lib/pkgconfig
->      mv $out/lib/*.pc $dev/lib/pkgconfig
->  
-> +    # Set rpath for all binaries and shared libraries explicitly.
-> +    # Otherwise the rpath contains /build/source/lib paths
-> +    for F in $out/bin/* $out/lib/*.so*; do
-> +      patchelf --set-rpath ${rpath} $F
-> +    done
+Sorry I didn't respond earlier, it's just that I don't actually know how to use this program, I'm just the person who managed to package it. So I can't really help you with this, sorry.
 
-Had to adapt a little bit for release 1.17 and not master, but yes, this is much better.
+---
+
+@Aleksanaa I remember you telling me previously that you'd also like to maintain the package. If so, could you add yourself as a maintainer? You probably know how to help with using this package better than me.

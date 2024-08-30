@@ -1,22 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 3620 -> 3645
-Date: Fri, 30 Aug 2024 14:55:07 +0000
-Message-ID: <338406.r2272639375@nixpkgs.nixlore.dev>
-In-Reply-To: <338406@nixpkgs.nixlore.dev>
-References: <338406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] gitlab-timelogs: init at 0.3.0
+Date: Fri, 30 Aug 2024 14:55:12 +0000
+Message-ID: <338418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338406#pullrequestreview-2272639375
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338418
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #337461.
 
-Tabby build failure is tracked here:
-- #334179
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-CC @ghthor. Let me know if you need reviews on that PR.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338418
+base-commit: 9db4f92627fe77165cf6dbb1fbad1c869db93023

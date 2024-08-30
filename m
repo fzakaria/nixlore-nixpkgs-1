@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgis: Do not hardcode test suite path
-Date: Fri, 30 Aug 2024 16:50:32 +0000
-Message-ID: <336889.c2321960314@nixpkgs.nixlore.dev>
-In-Reply-To: <336889@nixpkgs.nixlore.dev>
-References: <336889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.5 -> 0.3.8
+Date: Fri, 30 Aug 2024 16:55:02 +0000
+Message-ID: <336964.c2321970499@nixpkgs.nixlore.dev>
+In-Reply-To: <336964@nixpkgs.nixlore.dev>
+References: <336964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336889#issuecomment-2321960314
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336964#issuecomment-2321970499
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imincik: It seems extremely unlikely that it's related to this patch since the decision for whether or not to fetch/cache a build product has nothing to do with the build steps that the derivation runs (other than the fact that adding/removing steps changes the computed derivation hash)
+Failure seems to be in the check phase due to not having a GPU to load the relevant models. Not sure how this was handled in the past.

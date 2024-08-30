@@ -1,19 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nekoray: sing-box TUN doesn't work
-Date: Fri, 30 Aug 2024 10:12:00 +0000
-Message-ID: <337578.c2320750854@nixpkgs.nixlore.dev>
-In-Reply-To: <337578@nixpkgs.nixlore.dev>
-References: <337578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: fix build
+Date: Fri, 30 Aug 2024 10:29:11 +0000
+Message-ID: <337916.merged.1725013751@nixpkgs.nixlore.dev>
+In-Reply-To: <337916@nixpkgs.nixlore.dev>
+References: <337916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337578#issuecomment-2320750854
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337916
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I didn't respond earlier, it's just that I don't actually know how to use this program, I'm just the person who managed to package it. So I can't really help you with this, sorry.
-
----
-
-@Aleksanaa I remember you telling me previously that you'd also like to maintain the package. If so, could you add yourself as a maintainer? You probably know how to help with using this package better than me.
+Merged into master as db6d31f035a824c938ed302ef9f9ee90183c3ebd.

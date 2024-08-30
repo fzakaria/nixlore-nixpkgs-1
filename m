@@ -1,88 +1,38 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] deepin.dde-api-proxy: init at 1.0.16
-Date: Fri, 30 Aug 2024 13:13:14 +0000
-Message-ID: <338402.patch.76c5a31efefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] deepin.dde-launchpad: 0.7.0 -> 0.8.4
+Date: Fri, 30 Aug 2024 13:13:15 +0000
+Message-ID: <338402.patch.2d0cdadc74ad@nixpkgs.nixlore.dev>
 In-Reply-To: <338402@nixpkgs.nixlore.dev>
 References: <338402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338402/commits/76c5a31efefa16825c26da6811597ba2edb06257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338402/commits/2d0cdadc74ad69ca33d2ddd99a6ee72d2b397bf4
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-api-proxy/default.nix     | 50 +++++++++++++++++++
- pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/desktops/deepin/core/dde-api-proxy/default.nix
+ pkgs/desktops/deepin/core/dde-launchpad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-api-proxy/default.nix b/pkgs/desktops/deepin/core/dde-api-proxy/default.nix
-new file mode 100644
-index 000000000000..a46ead0f6e7c
---- /dev/null
-+++ b/pkgs/desktops/deepin/core/dde-api-proxy/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  libsForQt5,
-+  dtkcore,
-+  coreutils,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "dde-api-proxy";
-+  version = "1.0.16";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxdeepin";
-+    repo = "dde-api-proxy";
-+    rev = version;
-+    hash = "sha256-kWodNftOPLIiQNPHAIC9p3VHFAis8FAI7vLJTqahAtU=";
-+  };
-+
-+  postPatch = ''
-+    for file in $(grep -rl "/usr/bin/false"); do
-+      substituteInPlace $file --replace-fail "/usr/bin/false" "${coreutils}/bin/false"
-+    done
-+    for file in $(grep -rl "/usr/lib/dde-api-proxy"); do
-+      substituteInPlace $file --replace-fail "/usr/lib/dde-api-proxy" "$out/lib/dde-api-proxy"
-+    done
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    dtkcore
-+    libsForQt5.qtbase
-+  ];
-+
-+  meta = {
-+    description = "Proxy service for dde";
-+    homepage = "https://github.com/linuxdeepin/dde-api-proxy";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = lib.teams.deepin.members;
-+  };
-+}
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 4d3ca683845a..d65299696e04 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -62,6 +62,7 @@ let
-       dde-shell = callPackage ./core/dde-shell { };
-       dde-grand-search = callPackage ./core/dde-grand-search { };
-       dde-tray-loader = callPackage ./core/dde-tray-loader { };
-+      dde-api-proxy = callPackage ./core/dde-api-proxy { };
+diff --git a/pkgs/desktops/deepin/core/dde-launchpad/default.nix b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+index d1474b5bea97..44d46a0c9fae 100644
+--- a/pkgs/desktops/deepin/core/dde-launchpad/default.nix
++++ b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+@@ -13,13 +13,13 @@
  
-       #### Dtk Application
-       deepin-album = callPackage ./apps/deepin-album { };
+ stdenv.mkDerivation rec {
+   pname = "dde-launchpad";
+-  version = "0.7.0";
++  version = "0.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-nT89cUx7Bxf+d+fgqvXZ9U0i/qf1oP2alUB90UXpNcM=";
++    hash = "sha256-MPOzKAgwhJa7pMO6EZ6vYyYgZSD/SbU/L0L1dkN9/po=";
+   };
+ 
+   nativeBuildInputs = [

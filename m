@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.8.1 -> 5.9.0
-Date: Fri, 30 Aug 2024 22:20:52 +0000
-Message-ID: <338441.c2322467857@nixpkgs.nixlore.dev>
-In-Reply-To: <338441@nixpkgs.nixlore.dev>
-References: <338441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.19.1 -> 1.19.2
+Date: Fri, 30 Aug 2024 22:21:21 +0000
+Message-ID: <338465.merged.1725056481@nixpkgs.nixlore.dev>
+In-Reply-To: <338465@nixpkgs.nixlore.dev>
+References: <338465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338441#issuecomment-2322467857
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338465
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338441` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
+Merged into master as 4fedd7f928e7747bcd790d235d24f803d5148e07.

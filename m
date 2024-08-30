@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: 0.4.8.17 -> 0.4.8.18
-Date: Fri, 30 Aug 2024 15:51:25 +0000
-Message-ID: <337729.merged.1725033085@nixpkgs.nixlore.dev>
-In-Reply-To: <337729@nixpkgs.nixlore.dev>
-References: <337729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313FreeThreading: fix build
+Date: Fri, 30 Aug 2024 16:07:00 +0000
+Message-ID: <337791.r2272914557@nixpkgs.nixlore.dev>
+In-Reply-To: <337791@nixpkgs.nixlore.dev>
+References: <337791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337729
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337791#pullrequestreview-2272914557
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa14f8c473957dc3aa1991cbc818fba3bcffca12.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

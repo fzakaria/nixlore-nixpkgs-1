@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.484.0 -> 3.3.551.0
-Date: Tue, 27 Aug 2024 20:28:32 +0000
-Message-ID: <323088.c2313452800@nixpkgs.nixlore.dev>
-In-Reply-To: <323088@nixpkgs.nixlore.dev>
-References: <323088@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Fri, 30 Aug 2024 22:12:48 +0000
+Message-ID: <323144.c2322437877@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323088#issuecomment-2313452800
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2322437877
+X-GitHub-Login: stephenstubbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #337790
+Hi, Nix has been so refreshing keeping things consistent between my NixOS desktop and M2 MBP. So  I would be happy to help in anyway I can if people are still needed.

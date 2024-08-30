@@ -1,43 +1,17 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: librewolf: defaults to google search engine
-Date: Fri, 30 Aug 2024 17:30:26 +0000
-Message-ID: <338439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
+Date: Fri, 30 Aug 2024 17:32:33 +0000
+Message-ID: <338317.r2273149673@nixpkgs.nixlore.dev>
+In-Reply-To: <338317@nixpkgs.nixlore.dev>
+References: <338317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#pullrequestreview-2273149673
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Default search engine is Google instead of DuckDuckGo.
+Approved.
 
-### Steps To Reproduce
-1. Delete ~/.librewolf
-2. Start LW browser
-
-### Expected behavior
-Default search should be DDG, and google shouldn't even be available, per https://librewolf.net/docs/faq/#how-do-i-add-a-search-engine
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-@dotlambda @squalus
-
-### Metadata
-
-Tested using 33b95d073c3de8866da1f3e3d0c23c61f4e5205e
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/338439
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

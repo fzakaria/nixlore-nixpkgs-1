@@ -1,17 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove `refs/tags/` from github release `meta.changelog` urls
-Date: Fri, 30 Aug 2024 14:52:33 +0000
-Message-ID: <338301.c2321510903@nixpkgs.nixlore.dev>
-In-Reply-To: <338301@nixpkgs.nixlore.dev>
-References: <338301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Fri, 30 Aug 2024 14:52:52 +0000
+Message-ID: <338264.rc1738849633@nixpkgs.nixlore.dev>
+In-Reply-To: <338264.rc1738473600@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev> <338264.rc1738473600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338301#issuecomment-2321510903
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1738849633
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm. I wonder if we could abstract this with a `tag` argument to `fetchFromGitHub` which understands `refs/tags`. That would eliminate both the `refs/tags` in the `src` and also the `refs/tags` removal in the changelog entries.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_73/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_73/default.nix
+> @@ -0,0 +1,697 @@
+> [...]
+> +  IOKit,
+> +  # Allow to independently override the jdks used to build and run respectively
+> +  buildJdk,
+> +  runJdk,
+> +  # Always assume all markers valid (this is needed because we remove markers; they are non-deterministic).
+> +  # Also, don't clean up environment variables (so that NIX_ environment variables are passed to compilers).
+> +  enableNixHacks ? false,
+> +  version ? "7.3.0",
 
-It would be mutually exclusive with `rev`, since it's another way of specifying it.
+I think you are correct. I will get that started. Hopefully it's nothing more than updating some hashes. Bazel has been known to break compatibility under the hood in a "patch" release, but I think this one should be low risk.

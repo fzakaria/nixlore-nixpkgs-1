@@ -1,61 +1,20 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wush: init at 0.1.2
-Date: Fri, 30 Aug 2024 11:07:04 +0000
-Message-ID: <338382.patch.3643aa216202@nixpkgs.nixlore.dev>
-In-Reply-To: <338382@nixpkgs.nixlore.dev>
-References: <338382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] matomo_5: 5.0.2 -> 5.1.1
+Date: Fri, 30 Aug 2024 11:07:40 +0000
+Message-ID: <338383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338382/commits/3643aa2162025051d8c0ef77d771fe84b3bfee31
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338383
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wu/wush/package.nix | 36 ++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/wu/wush/package.nix
+Bot-based backport to `release-24.05`, triggered by a label in #331030.
 
-diff --git a/pkgs/by-name/wu/wush/package.nix b/pkgs/by-name/wu/wush/package.nix
-new file mode 100644
-index 000000000000..07d9ff880277
---- /dev/null
-+++ b/pkgs/by-name/wu/wush/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+let
-+  version = "0.1.2";
-+in
-+buildGoModule {
-+  pname = "wush";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "coder";
-+    repo = "wush";
-+    rev = "v${version}";
-+    hash = "sha256-r6LKEL9GxyiyQgM4AuLU/FcmYKOCg7EZDmAZQznCx8E=";
-+  };
-+
-+  vendorHash = "sha256-e1XcoiJ55UoSNFUto6QM8HrQkkrBf8sv4L9J+7Lnu2I=";
-+
-+  ldflags = [
-+    "-s -w -X main.version=${version}"
-+  ];
-+
-+  CGO_ENABLED = 0;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/coder/wush";
-+    description = "Transfer files between computers via WireGuard";
-+    changelog = "https://github.com/coder/wush/releases/tag/v${version}";
-+    license = licenses.cc0;
-+    mainProgram = "wush";
-+    maintainers = with maintainers; [ abbe ];
-+  };
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338383
+base-commit: 0fa50d204e29fe2c5660c48f47bf37e6bca5134e

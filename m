@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.15.2+20240823gitc4eea992a -> 1.15.2+20240829gitfedcdbdaf
-Date: Fri, 30 Aug 2024 13:58:24 +0000
-Message-ID: <338368.c2321349591@nixpkgs.nixlore.dev>
-In-Reply-To: <338368@nixpkgs.nixlore.dev>
-References: <338368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] src.meta.changelog
+Date: Fri, 30 Aug 2024 14:00:53 +0000
+Message-ID: <338366.c2321356524@nixpkgs.nixlore.dev>
+In-Reply-To: <338366@nixpkgs.nixlore.dev>
+References: <338366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338368#issuecomment-2321349591
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338366#issuecomment-2321356524
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I like the idea in principle, but I think we still need to track some information in the package definition, because not all projects use GitHub releases (an in‐repo changelog is usually more useful when available, in fact).

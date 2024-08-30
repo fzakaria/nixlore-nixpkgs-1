@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] driversi686Linux.amdvlk: 2024.Q3.1 -> 2024.Q3.2
-Date: Fri, 30 Aug 2024 15:44:00 +0000
-Message-ID: <338410.c2321699351@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 15:44:09 +0000
+Message-ID: <338410.merged.1725032649@nixpkgs.nixlore.dev>
 In-Reply-To: <338410@nixpkgs.nixlore.dev>
 References: <338410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338410#issuecomment-2321699351
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338410
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the same update in #338172.
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0f709ee412fb3ccb3b3036b2d73d57d379eeea5a.

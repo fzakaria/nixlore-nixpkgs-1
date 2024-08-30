@@ -1,36 +1,15 @@
-From: "jrunestone" <jrunestone@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zed Editor package can't use language servers
-Date: Wed, 28 Aug 2024 19:41:15 +0000
-Message-ID: <309662.c2316118392@nixpkgs.nixlore.dev>
-In-Reply-To: <309662@nixpkgs.nixlore.dev>
-References: <309662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: init at 1.5.0
+Date: Fri, 30 Aug 2024 09:05:32 +0000
+Message-ID: <309859.closed.1725008732@nixpkgs.nixlore.dev>
+In-Reply-To: <309859@nixpkgs.nixlore.dev>
+References: <309859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-2316118392
-X-GitHub-Login: jrunestone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309859
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm executing Zed in a FHS environment using:
-> 
-> ```nix
-> {pkgs, ...}: let
->   zed-fhs = pkgs.buildFHSUserEnv {
->     name = "zed";
->     targetPkgs = pkgs:
->       with pkgs; [
->         zed-editor
->       ];
->     runScript = "zed";
->   };
-> in {
->   home.packages = [zed-fhs];
-> };
-> ```
-> 
-> And it works quite well. The only problem is that it does not show up in the desktop entries.
-
-(https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-2155122284)
-
-@Mastermindaxe this works perfectly for me, using that in my nix config and running `zed` as usual.
+Closed without merging.

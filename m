@@ -1,35 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia container toolkit does not work on Docker but works in Podman
-Date: Fri, 30 Aug 2024 07:38:13 +0000
-Message-ID: <337873.c2320357105@nixpkgs.nixlore.dev>
-In-Reply-To: <337873@nixpkgs.nixlore.dev>
-References: <337873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-restart: init at 0.2.0
+Date: Fri, 30 Aug 2024 07:50:49 +0000
+Message-ID: <337887.c2320388315@nixpkgs.nixlore.dev>
+In-Reply-To: <337887@nixpkgs.nixlore.dev>
+References: <337887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337873#issuecomment-2320357105
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337887#issuecomment-2320388315
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+Result of `nixpkgs-review pr 337887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-With `hardware.nvidia-container-toolkit.enable = true;`, the Container Device Interface will be used, so that you can use it both with podman, like you mentioned:
+  1 package built:
 
-```
-$ podman run --rm -it --device=nvidia.com/gpu=all ubuntu:latest nvidia-smi
-```
-
-As well as with Docker:
-
-```
-$ docker run --rm -it --device=nvidia.com/gpu=all ubuntu:latest nvidia-smi
-```
-
-Note: it's `--device` with Docker as well when you use CDI instead of the nvidia runtime wrappers that did use `--gpus`.
-
-Also, please note that you'll need to use Docker 25 at least, that is the version that implements CDI:
-
-```nix
-virtualisation.docker.package = pkgs.docker_25
-```
+- wl-restart

@@ -1,22 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.8.2 -> 2024.8.3
-Date: Fri, 30 Aug 2024 18:11:15 +0000
-Message-ID: <338440.c2322089673@nixpkgs.nixlore.dev>
-In-Reply-To: <338440@nixpkgs.nixlore.dev>
-References: <338440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-go: 6.6.9 -> 6.7.0
+Date: Fri, 30 Aug 2024 18:12:59 +0000
+Message-ID: <338292.c2322091985@nixpkgs.nixlore.dev>
+In-Reply-To: <338292@nixpkgs.nixlore.dev>
+References: <338292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338440#issuecomment-2322089673
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338292#issuecomment-2322091985
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 338292` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
+- ddns-go

@@ -1,109 +1,56 @@
-From: "Matthieu Baechler" <matthieu@baechler-craftsmanship.fr>
+From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] cups-browsed: init at 2.0.1 + CVE-2024-47176 fix
-Date: Fri, 30 Aug 2024 10:20:24 +0000
-Message-ID: <338374.patch.e518994052ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] lprint: init at 1.2.0
+Date: Fri, 30 Aug 2024 10:20:25 +0000
+Message-ID: <338374.patch.ac713542a0c9@nixpkgs.nixlore.dev>
 In-Reply-To: <338374@nixpkgs.nixlore.dev>
 References: <338374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338374/commits/e518994052ab2a2a0e495e7a718061429efbbad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338374/commits/ac713542a0c9d69aa43e3c28f9ef09b361d79432
 X-GitHub-Login: mbaechler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cups-browsed/package.nix | 68 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  4 ++
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/cu/cups-browsed/package.nix
+ pkgs/applications/printing/lprint/default.nix | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/printing/lprint/default.nix
 
-diff --git a/pkgs/by-name/cu/cups-browsed/package.nix b/pkgs/by-name/cu/cups-browsed/package.nix
+diff --git a/pkgs/applications/printing/lprint/default.nix b/pkgs/applications/printing/lprint/default.nix
 new file mode 100644
-index 000000000000..c8f83fe5c3c6
+index 000000000000..a1c018df3a1a
 --- /dev/null
-+++ b/pkgs/by-name/cu/cups-browsed/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/applications/printing/lprint/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  autoreconfHook,
 +  pkg-config,
-+  cups,
-+  libcupsfilters,
-+  libppd,
-+  glib,
-+  libresolv,
-+  withAvahi ? true,
-+  avahi,
-+  withLDAP ? true,
-+  openldap,
++  pappl,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "cups-browsed";
-+  version = "2.0.1-1";
++  pname = "lprint";
++  version = "1.2.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "OpenPrinting";
-+    repo = "cups-browsed";
-+    rev = "1d1072a0de573b7850958df614e9ec5b73ea0e0d";
-+    hash = "sha256-jT8sBKKU/dVAWecDdU5BqdaUZcd0vKvg9gJ9bQ6FBIg=";
++    owner = "michaelrsweet";
++    repo = "lprint";
++    rev = "v${version}";
++    hash = "sha256-KgwjYtHbVnAOxzKOevhcohRcsKFsDdYLqrQ2wCc4AVU=";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs =
-+    [
-+      cups
-+      glib
-+      libppd
-+      libcupsfilters
-+    ]
-+    ++ lib.optionals withAvahi [ avahi ]
-+    ++ lib.optionals withLDAP [ openldap ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libresolv ];
-+
-+  # From weechat:
-+  # Fix '_res_9_init: undefined symbol' error
-+  CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DBIND_8_COMPAT=1 -lresolv";
-+
-+  configureFlags = [
-+    "--with-rcdir=no"
-+    (lib.enableFeature withAvahi "avahi")
-+    (lib.enableFeature withLDAP "ldap")
-+  ];
-+
-+  makeFlags = [
-+    "CUPS_SERVERBIN=${placeholder "out"}/lib/cups"
-+    "CUPS_DATADIR=${placeholder "out"}/share/cups"
-+    "CUPS_SERVERROOT=${placeholder "out"}/etc/cups"
-+  ];
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ pappl ];
 +
 +  meta = with lib; {
-+    description = "Helper daemon to browse the network for remote CUPS queues and IPP network printers";
-+    homepage = "https://github.com/OpenPrinting/cups-browsed";
++    description = "Label Printer Application";
++    homepage = "https://www.msweet.org/lprint";
++    changelog = "https://github.com/michaelrsweet/lprint/releases/tag/v${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ tmarkus ];
 +    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12aace53e661..0a0ca1d35229 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28853,6 +28853,10 @@ with pkgs;
- 
-   cuneiform = callPackage ../tools/graphics/cuneiform { };
- 
-+  cups-browsed = callPackage ../by-name/cu/cups-browsed/package.nix {
-+    inherit (darwin) libresolv;
-+  };
-+
-   curseradio = callPackage ../applications/audio/curseradio { };
- 
-   curtail = callPackage ../applications/graphics/curtail { };

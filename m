@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
-Date: Fri, 30 Aug 2024 16:25:43 +0000
-Message-ID: <333225.rc1739078254@nixpkgs.nixlore.dev>
-In-Reply-To: <333225.patch.8be168eb6bdc@nixpkgs.nixlore.dev>
-References: <333225@nixpkgs.nixlore.dev> <333225.patch.8be168eb6bdc@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 16:46:09 +0000
+Message-ID: <333225.rc1739118319@nixpkgs.nixlore.dev>
+In-Reply-To: <333225.rc1739078254@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev> <333225.rc1739078254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1739078254
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#discussion_r1739118319
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wtforms
 > +  ];
 
-```suggestion
-  ] ++ sentry-sdk.optional-dependencies.flask;
-```
+Mmh I see

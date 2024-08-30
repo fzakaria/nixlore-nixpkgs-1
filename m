@@ -1,15 +1,27 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lsb_release with name corrected
-Date: Fri, 30 Aug 2024 04:19:38 +0000
-Message-ID: <338287.c2319993758@nixpkgs.nixlore.dev>
-In-Reply-To: <338287@nixpkgs.nixlore.dev>
-References: <338287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
+Date: Fri, 30 Aug 2024 04:22:57 +0000
+Message-ID: <338317.rc1737896359@nixpkgs.nixlore.dev>
+In-Reply-To: <338317@nixpkgs.nixlore.dev>
+References: <338317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338287#issuecomment-2319993758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317#discussion_r1737896359
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain what you're trying to do? The package follows our naming conventions.
+> diff --git a/pkgs/tools/misc/overturemaps/default.nix b/pkgs/tools/misc/overturemaps/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "OvertureMaps";
+> +    repo = "overturemaps-py";
+> +    rev = "55a15da30ef8c63f48770a822bbbeab58b124f33";
+> +    sha256 = "sha256-X3LBibmvh4dGrV4AVmiOZI4Vh+9/2WehA2DwNf+semk=";
+> +  };
+
+any reason we don't just fetch from pypi instead? Since there's no tagged releases on GH.

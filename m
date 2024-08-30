@@ -1,99 +1,34 @@
 From: "Jonas" <git@finkler.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sirius: Add option to build python bindings
-Date: Fri, 30 Aug 2024 12:28:52 +0000
-Message-ID: <338395.patch.5cdc4888b4ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.sirius: init at 7.6.0
+Date: Fri, 30 Aug 2024 12:28:53 +0000
+Message-ID: <338395.patch.c2f9a2c471a7@nixpkgs.nixlore.dev>
 In-Reply-To: <338395@nixpkgs.nixlore.dev>
 References: <338395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338395/commits/5cdc4888b4ea4492313dbf5c750b85d88faa6598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338395/commits/c2f9a2c471a7c372597b4e0b93740b56d2f849e3
 X-GitHub-Login: Jonas-Finkler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sirius/package.nix | 46 ++++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
-index a962da0c865a..8ba0813e54f1 100644
---- a/pkgs/by-name/si/sirius/package.nix
-+++ b/pkgs/by-name/si/sirius/package.nix
-@@ -21,6 +21,8 @@
- , boost
- , eigen
- , libvdwxc
-+, enablePython ? false
-+, pythonPackages ? null
- , llvmPackages
- , cudaPackages
- , rocmPackages
-@@ -35,6 +37,7 @@
- }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index adf16544281c..5b289889f965 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14532,6 +14532,11 @@ self: super: with self; {
  
- assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
-+assert enablePython -> pythonPackages != null;
+   sipyco = callPackage ../development/python-modules/sipyco { };
  
- stdenv.mkDerivation rec {
-   pname = "SIRIUS";
-@@ -81,10 +84,23 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals (gpuBackend == "rocm") [
-     rocmPackages.clr
-     rocmPackages.rocblas
--  ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp
--  ;
--
--  propagatedBuildInputs = [ (lib.getBin mpi) ];
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    llvmPackages.openmp
-+  ] ++ lib.optionals enablePython (with pythonPackages; [
-+    python
-+    pybind11
-+  ]);
++  sirius = toPythonModule (pkgs.sirius.override {
++    enablePython = true;
++    pythonPackages = self;
++  });
 +
-+  propagatedBuildInputs = [
-+    (lib.getBin mpi)
-+  ] ++ lib.optionals enablePython (with pythonPackages; [
-+    mpi4py
-+    voluptuous
-+    numpy
-+    h5py
-+    scipy
-+    pyyaml
-+  ]);
+   sismic = callPackage ../development/python-modules/sismic { };
  
-   CXXFLAGS = [
-     # GCC 13: error: 'uintptr_t' in namespace 'std' does not name a type
-@@ -92,20 +108,20 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
--    "-DUSE_SCALAPACK=ON"
--    "-DBUILD_TESTING=ON"
--    "-DUSE_VDWXC=ON"
--    "-DCREATE_FORTRAN_BINDINGS=ON"
--    "-DUSE_OPENMP=ON"
-+    "-DSIRIUS_USE_SCALAPACK=ON"
-+    "-DSIRIUS_USE_VDWXC=ON"
-+    "-DSIRIUS_CREATE_FORTRAN_BINDINGS=ON"
-+    "-DSIRIUS_USE_OPENMP=ON"
-     "-DBUILD_TESTING=ON"
--  ]
--  ++ lib.optionals (gpuBackend == "cuda") [
--    "-DUSE_CUDA=ON"
-+  ] ++ lib.optionals (gpuBackend == "cuda") [
-+    "-DSIRIUS_USE_CUDA=ON"
-     "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}"
--  ]
--  ++ lib.optionals (gpuBackend == "rocm") [
--    "-DUSE_ROCM=ON"
-+    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
-+  ] ++ lib.optionals (gpuBackend == "rocm") [
-+    "-DSIRIUS_USE_ROCM=ON"
-     "-DHIP_ROOT_DIR=${rocmPackages.clr}"
-+  ] ++ lib.optionals enablePython [
-+    "-DSIRIUS_CREATE_PYTHON_MODULE=ON"
-   ];
- 
-   doCheck = true;
+   sisyphus-control = callPackage ../development/python-modules/sisyphus-control { };

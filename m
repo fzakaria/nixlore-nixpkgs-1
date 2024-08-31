@@ -1,49 +1,59 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ups: add system-ups.slice
-Date: Sat, 31 Aug 2024 06:11:14 +0000
-Message-ID: <338556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ups: add system-ups.slice
+Date: Sat, 31 Aug 2024 06:11:15 +0000
+Message-ID: <338556.patch.2ae2834863b5@nixpkgs.nixlore.dev>
+In-Reply-To: <338556@nixpkgs.nixlore.dev>
+References: <338556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338556/commits/2ae2834863b579bdaba1f843a497d91566d30ba7
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Part of #279915
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/ups.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338556
-base-commit: 47375cbe598f702ee6900274647b0f5b9f2ee909
+diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
+index 0d157afd51a0..938f62465a7b 100644
+--- a/nixos/modules/services/monitoring/ups.nix
++++ b/nixos/modules/services/monitoring/ups.nix
+@@ -502,6 +502,11 @@ in
+         else lib.unique (lib.forEach cfg.upsd.listen (listen: listen.port));
+     };
+ 
++    systemd.slices.system-ups = {
++      description = "Network UPS Tools (NUT) Slice";
++      documentation = [ "https://networkupstools.org/" ];
++    };
++
+     systemd.services.upsmon = let
+       secrets = lib.mapAttrsToList (name: monitor: "upsmon_password_${name}") cfg.upsmon.monitor;
+       createUpsmonConf = installSecrets upsmonConf "/run/nut/upsmon.conf" secrets;
+@@ -516,6 +521,7 @@ in
+         ExecStart = "${pkgs.nut}/sbin/upsmon";
+         ExecReload = "${pkgs.nut}/sbin/upsmon -c reload";
+         LoadCredential = lib.mapAttrsToList (name: monitor: "upsmon_password_${name}:${monitor.passwordFile}") cfg.upsmon.monitor;
++        Slice = "system-ups.slice";
+       };
+       environment.NUT_CONFPATH = "/etc/nut";
+       environment.NUT_STATEPATH = "/var/lib/nut";
+@@ -536,6 +542,7 @@ in
+         ExecStart = "${pkgs.nut}/sbin/upsd -u root";
+         ExecReload = "${pkgs.nut}/sbin/upsd -c reload";
+         LoadCredential = lib.mapAttrsToList (name: user: "upsdusers_password_${name}:${user.passwordFile}") cfg.users;
++        Slice = "system-ups.slice";
+       };
+       environment.NUT_CONFPATH = "/etc/nut";
+       environment.NUT_STATEPATH = "/var/lib/nut";
+@@ -554,6 +561,7 @@ in
+         RemainAfterExit = true;
+         # TODO: replace 'root' by another username.
+         ExecStart = "${pkgs.nut}/bin/upsdrvctl -u root start";
++        Slice = "system-ups.slice";
+       };
+       environment.NUT_CONFPATH = "/etc/nut";
+       environment.NUT_STATEPATH = "/var/lib/nut";

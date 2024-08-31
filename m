@@ -1,19 +1,17 @@
-From: "Vcele" <Vcele@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxtx-clipper: init at unstable-2024-02-17
-Date: Fri, 30 Aug 2024 20:35:26 +0000
-Message-ID: <324571.c2322298169@nixpkgs.nixlore.dev>
-In-Reply-To: <324571@nixpkgs.nixlore.dev>
-References: <324571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fcgiwrap: add option migration instruction errors
+Date: Sat, 31 Aug 2024 15:05:22 +0000
+Message-ID: <324923.c2322926299@nixpkgs.nixlore.dev>
+In-Reply-To: <324923@nixpkgs.nixlore.dev>
+References: <324923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324571#issuecomment-2322298169
-X-GitHub-Login: Vcele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324923#issuecomment-2322926299
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Why isn't it possible to use the squash when merge option?
-> 
-> It's not enabled on this repo, and it's really not hard to just interactively rebase.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ok I just was curious. I will squash it once I'm on my PC again.
+https://discourse.nixos.org/t/security-advisory-local-privilege-escalation-in-the-fcgiwrap-nixos-module-also-affecting-the-cgit-smokeping-and-zoneminder-modules/51419/1

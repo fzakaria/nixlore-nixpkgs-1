@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpptrace: init at 0.6.2
-Date: Sun, 25 Aug 2024 20:24:05 +0000
-Message-ID: <316008.r2259367306@nixpkgs.nixlore.dev>
-In-Reply-To: <316008@nixpkgs.nixlore.dev>
-References: <316008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdt: init at 0.8.1
+Date: Sat, 31 Aug 2024 12:28:08 +0000
+Message-ID: <315942.c2322883041@nixpkgs.nixlore.dev>
+In-Reply-To: <315942@nixpkgs.nixlore.dev>
+References: <315942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316008#pullrequestreview-2259367306
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315942#issuecomment-2322883041
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Note: This was merged after https://github.com/NixOS/nixpkgs/pull/318492 got merged, so now there are two `md-tui`s in nixpkgs

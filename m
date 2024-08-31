@@ -1,19 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: add linux plartform, 0.47.10 -> 0.54.3
-Date: Sat, 31 Aug 2024 22:30:37 +0000
-Message-ID: <338533.r2274147607@nixpkgs.nixlore.dev>
-In-Reply-To: <338533@nixpkgs.nixlore.dev>
-References: <338533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeromq: enable curve support
+Date: Sat, 31 Aug 2024 22:31:01 +0000
+Message-ID: <338064.c2323060060@nixpkgs.nixlore.dev>
+In-Reply-To: <338064@nixpkgs.nixlore.dev>
+References: <338064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338533#pullrequestreview-2274147607
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064#issuecomment-2323060060
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-These changes look good, thank you for doing this! My only suggestion is to add a simple sanity check that uses `testers.testVersion` to run `swiftformat --version` and verify that the executable runs as expected.
-
-Reviewed-by: bdesham <bdesham@users.noreply.github.com>
+The combination of this having the tests disabled and no `passthru.tests` makes this hard to review.

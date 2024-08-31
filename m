@@ -1,17 +1,16 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xklb: init at 3.0.024
-Date: Sat, 31 Aug 2024 14:39:36 +0000
-Message-ID: <338506.r2273873979@nixpkgs.nixlore.dev>
-In-Reply-To: <338506@nixpkgs.nixlore.dev>
-References: <338506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdiskinfo: add desktop item
+Date: Sat, 31 Aug 2024 14:53:10 +0000
+Message-ID: <338509.c2322923033@nixpkgs.nixlore.dev>
+In-Reply-To: <338509@nixpkgs.nixlore.dev>
+References: <338509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506#pullrequestreview-2273873979
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338509#issuecomment-2322923033
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TheMaxMur <TheMaxMur@users.noreply.github.com>
+Ah, okay, closing this PR. When I installed QDiskInfo, it didn't install the desktop icon. I'll check again
+Edit: Okay, it does.

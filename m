@@ -1,23 +1,17 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdrtools: fix riscv64-linux build
-Date: Sat, 31 Aug 2024 14:24:58 +0000
-Message-ID: <338586.rc1739728709@nixpkgs.nixlore.dev>
-In-Reply-To: <338586.rc1739720459@nixpkgs.nixlore.dev>
-References: <338586@nixpkgs.nixlore.dev> <338586.rc1739720459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fcitx5: fix evaluation
+Date: Sat, 31 Aug 2024 14:24:59 +0000
+Message-ID: <338621.r2273859304@nixpkgs.nixlore.dev>
+In-Reply-To: <338621@nixpkgs.nixlore.dev>
+References: <338621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338586#discussion_r1739728709
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338621#pullrequestreview-2273859304
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/cdrtools/default.nix b/pkgs/tools/cd-dvd/cdrtools/default.nix
-> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
->      ln -sv i386-darwin-clang64.rul RULES/arm64-darwin-cc.rul
->      ln -sv i386-darwin-clang64.rul RULES/arm64-darwin-clang.rul
->      ln -sv i386-darwin-clang64.rul RULES/arm64-darwin-clang64.rul
-> +  '' + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
-> +    ln -sv i586-linux-cc.rul RULES/riscv64-linux-cc.rul
+Approved.
 
-Yeah, should not be a problem.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

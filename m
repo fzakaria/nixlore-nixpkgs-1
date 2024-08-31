@@ -1,127 +1,41 @@
-From: "antipatico" <antipatico@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] balatro: init at 1.0.1n
-Date: Sat, 31 Aug 2024 12:53:36 +0000
-Message-ID: <338610.patch.24c766e018f1@nixpkgs.nixlore.dev>
-In-Reply-To: <338610@nixpkgs.nixlore.dev>
-References: <338610@nixpkgs.nixlore.dev>
+Subject: Build failure: betterbird
+Date: Sat, 31 Aug 2024 12:54:18 +0000
+Message-ID: <338611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338610/commits/24c766e018f1ae89ff264491b94101caa9bb5450
-X-GitHub-Login: antipatico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338611
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/balatro/globals.patch | 15 +++++
- pkgs/by-name/ba/balatro/package.nix   | 79 +++++++++++++++++++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/ba/balatro/globals.patch
- create mode 100644 pkgs/by-name/ba/balatro/package.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/ba/balatro/globals.patch b/pkgs/by-name/ba/balatro/globals.patch
-new file mode 100644
-index 000000000000..b896a1deb61a
---- /dev/null
-+++ b/pkgs/by-name/ba/balatro/globals.patch
-@@ -0,0 +1,15 @@
-+--- result/share/balatro/globals.lua    1970-01-01 01:00:01.000000000 +0100
-++++ result/share/balatro/globals.lua    1970-01-01 01:00:01.000000000 +0100
-+@@ -56,6 +56,12 @@ function Game:set_globals()
-+         self.F_CRASH_REPORTS = false
-+     end
-+ 
-++    if love.system.getOS() == 'Linux' then
-++        self.F_SAVE_TIMER = 5
-++        self.F_DISCORD = true
-++        self.F_ENGLISH_ONLY = false
-++    end
-++
-+     if love.system.getOS() == 'Nintendo Switch' then
-+         self.F_HIDE_BETA_LANGS = true
-+         self.F_BASIC_CREDITS = true
-diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
-new file mode 100644
-index 000000000000..181cd305411b
---- /dev/null
-+++ b/pkgs/by-name/ba/balatro/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  stdenv,
-+  lib,
-+  love,
-+  lovely-injector,
-+  p7zip,
-+  copyDesktopItems,
-+  makeWrapper,
-+  makeDesktopItem,
-+  requireFile,
-+  withMods ? true,
-+  withLinuxPatch ? true,
-+}:
-+let
-+  version = "1.0.1n";
-+  balatroExe = requireFile {
-+    name = "Balatro-${version}.exe";
-+    url = "https://store.steampowered.com/app/2379780/Balatro/";
-+    # Use `nix hash file --sri --type sha256` to get the correct hash
-+    hash = "sha256-mJ5pL+Qj3+ldOLFcQc64dM0edTeQSePIYpp5EuwxKXo=";
-+  };
-+in
-+stdenv.mkDerivation {
-+  pname = "balatro";
-+  inherit version;
-+  nativeBuildInputs = [
-+    p7zip
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+  buildInputs = [ love ] ++ lib.optional withMods lovely-injector;
-+  dontUnpack = true;
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "balatro";
-+      desktopName = "Balatro";
-+      exec = "balatro";
-+      keywords = [ "Game" ];
-+      categories = [ "Game" ];
-+      icon = "balatro";
-+    })
-+  ];
-+  buildPhase = ''
-+    runHook preBuild
-+    tmpdir=$(mktemp -d)
-+    7z x ${balatroExe} -o$tmpdir -y
-+    ${if withLinuxPatch then "patch $tmpdir/globals.lua -i ${./globals.patch}" else ""}
-+    patchedExe=$(mktemp -u).zip
-+    7z a $patchedExe $tmpdir/*
-+    runHook postBuild
-+  '';
-+
-+  # The `cat` bit is a hack suggested by whitelje (https://github.com/ethangreen-dev/lovely-injector/pull/66#issuecomment-2319615509)
-+  # to make it so that lovely will pick up Balatro as the game name. The `LD_PRELOAD` bit is used to load lovely and it is the
-+  # 'official' way of doing it.
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm444 $tmpdir/resources/textures/2x/balatro.png -t $out/share/icons/
-+
-+    cat ${lib.getExe love} $patchedExe > $out/share/Balatro
-+    chmod +x $out/share/Balatro
-+
-+    makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods "--prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so'"}
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Poker roguelike";
-+    longDescription = ''
-+      Balatro is a hypnotically satisfying deckbuilder where you play illegal poker hands,
-+      discover game-changing jokers, and trigger adrenaline-pumping, outrageous combos.
-+    '';
-+    license = lib.licenses.unfree;
-+    homepage = "https://store.steampowered.com/app/2379780/Balatro/";
-+    maintainers = [ lib.maintainers.antipatico ];
-+    platforms = love.meta.platforms;
-+    mainProgram = "balatro";
-+  };
-+}
+Steps to reproduce the behavior:
+1. build *betterbird*
+
+### Build log
+
+https://gist.github.com/KiaraGrouwstra/5dbf7d82a7fad6401a2d6d49114a1d7c
+
+### Notify maintainers
+
+@SuperSandro2000
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.8-zen1, NixOS, 24.11 (Vicuna), 24.11.20240831.192e740`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0-beta.1-lixpre20240506-b6799ab`
+ - nixpkgs: `/run/current-system/nixpkgs`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338611

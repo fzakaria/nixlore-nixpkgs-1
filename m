@@ -1,31 +1,48 @@
-From: "cheeseecake" <chaneln95@gmail.com>
+From: "siddarthkay" <siddarthkay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] logseq: add maintainer cheesecake
-Date: Sat, 31 Aug 2024 12:13:09 +0000
-Message-ID: <338607.patch.b0381962830e@nixpkgs.nixlore.dev>
-In-Reply-To: <338607@nixpkgs.nixlore.dev>
-References: <338607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[24.05]_backport_gradle:_8.7_=E2=86=92_8.8?=
+Date: Sat, 31 Aug 2024 12:27:11 +0000
+Message-ID: <338608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338607/commits/b0381962830e1cb1dffe12df1966edeedeb1fcc1
-X-GitHub-Login: cheeseecake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338608
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logseq/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
+PR to backport #316849 to 24.05 release
 
-diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
-index 72bedaf64f36..6c0e0dd0d7bc 100644
---- a/pkgs/by-name/lo/logseq/package.nix
-+++ b/pkgs/by-name/lo/logseq/package.nix
-@@ -92,7 +92,7 @@ in {
-     changelog = "https://github.com/logseq/logseq/releases/tag/${version}";
-     license = lib.licenses.agpl3Plus;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ cheeseecake ];
-     platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
-     mainProgram = "logseq";
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338608
+base-commit: 884dd04d6e2482fd551b611c505877da6a880a5e

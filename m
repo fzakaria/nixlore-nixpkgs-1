@@ -1,157 +1,585 @@
-From: "Radik Islamov" <mail@vizqq.cc>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xklb: init at 3.0.024
-Date: Sat, 31 Aug 2024 00:29:06 +0000
-Message-ID: <338506.patch.8f41b85c36d8@nixpkgs.nixlore.dev>
-In-Reply-To: <338506@nixpkgs.nixlore.dev>
-References: <338506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: 1.48.8 -> 1.48.10
+Date: Sat, 31 Aug 2024 00:35:30 +0000
+Message-ID: <338467.c2322634907@nixpkgs.nixlore.dev>
+In-Reply-To: <338467@nixpkgs.nixlore.dev>
+References: <338467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506/commits/8f41b85c36d8a9466ec46736ec8008440c1311a7
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338467#issuecomment-2322634907
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xk/xklb/fix-duplicate.patch |  23 ++++++
- pkgs/by-name/xk/xklb/package.nix         | 101 +++++++++++++++++++++++
- 2 files changed, 124 insertions(+)
- create mode 100644 pkgs/by-name/xk/xklb/fix-duplicate.patch
- create mode 100644 pkgs/by-name/xk/xklb/package.nix
+Result of `nixpkgs-review pr 338467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/xk/xklb/fix-duplicate.patch b/pkgs/by-name/xk/xklb/fix-duplicate.patch
-new file mode 100644
-index 000000000000..0ac89d001490
---- /dev/null
-+++ b/pkgs/by-name/xk/xklb/fix-duplicate.patch
-@@ -0,0 +1,23 @@
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 806e4b4a..a049e9cb 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -58,7 +58,6 @@ homepage = "https://github.com/chapmanjacobd/library#readme"
-+ repository = "https://github.com/chapmanjacobd/library/"
-+ 
-+ [project.scripts]
-+-lb = "xklb.__main__:library"
-+ library = "xklb.__main__:library"
-+ 
-+ [tool.pdm]
-+@@ -77,8 +76,8 @@ exclude = [
-+   "example_dbs/",
-+ ]
-+ 
-+-[tool.hatch.build.force-include]
-+-"xklb/assets/" = "xklb/assets/"
-++[tool.hatch.build.targets.wheel]
-++packages = ["xklb/"]
-+ 
-+ [tool.black]
-+ line-length = 120
-diff --git a/pkgs/by-name/xk/xklb/package.nix b/pkgs/by-name/xk/xklb/package.nix
-new file mode 100644
-index 000000000000..bff0ed97f761
---- /dev/null
-+++ b/pkgs/by-name/xk/xklb/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  gallery-dl,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "xklb";
-+  version = "3.0.024";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "chapmanjacobd";
-+    repo = "library";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MGe5zwQuwWxaPd8KLRndzBlXuq/eZHOgVJfEDRCNkJU=";
-+  };
-+
-+  # project has similar problem
-+  # fix https://github.com/pypa/installer/issues/194
-+  patches = [ ./fix-duplicate.patch ];
-+
-+  prePatch = ''
-+    # doesn't exists in source distribution
-+    sed -i "/^license.=\|^readme.=/d" pyproject.toml
-+  '';
-+
-+  build-system = [ python3Packages.hatchling ];
-+
-+  dependencies = with python3Packages; [
-+    beautifulsoup4
-+    ffmpeg-python
-+    ftfy
-+    gallery-dl
-+    humanize
-+    ipython
-+    lxml
-+    markdown
-+    mutagen
-+    natsort
-+    praw
-+    puremagic
-+    pysubs2
-+    python-dateutil
-+    python-mpv-jsonipc
-+    regex
-+    rich
-+    screeninfo
-+    sqlite-utils
-+    tabulate
-+    tinytag
-+    yt-dlp
-+  ];
-+
-+  optional-dependencies = with python3Packages; {
-+    deluxe = [
-+      aiohttp
-+      annoy
-+      catt
-+      geopandas
-+      pyexiftool
-+      pymcdm
-+      pyvirtualdisplay
-+      scikit-learn
-+      selenium-wire
-+      subliminal
-+      xattr
-+      img2pdf
-+      ocrmypdf
-+      openpyxl
-+      pdf2image
-+      pillow
-+      tqdm
-+      # not exist in nixpkgs
-+      # https://github.com/dleemiller/WordLlama
-+      # wordllama
-+    ];
-+
-+    fat = [
-+      brotab
-+      ghostscript
-+      opencv-python
-+      orjson
-+      pypdf-table-extraction
-+      textract-py3
-+    ];
-+  };
-+
-+  # lot of broken tests, need network, write, etc...
-+  doCheck = false;
-+
-+  meta = {
-+    mainProgram = "library";
-+    description = "80+ CLI tools to build, browse, and blend your media library";
-+    homepage = "https://github.com/chapmanjacobd/library";
-+    changelog = "https://github.com/chapmanjacobd/library/releases/tag/v${version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ vizid ];
-+  };
-+}
+  1 package marked as broken and skipped:
+
+- xmonad_log_applet
+
+  166 packages failed to build:
+
+- adapta-gtk-theme
+- ags
+- ayatana-indicator-session
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-user-indicator-redux
+- cinnamon-common
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- cinnamon-settings-daemon
+- cinnamon-settings-daemon.dev
+- clight
+- collision
+- deltatouch
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- eiciel
+- eiciel.nautilusExtension
+- eolie
+- file-roller
+- gnome-browser-connector
+- gnome-disk-utility
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-power-manager
+- gnome-terminal
+- gnome-tweaks
+- gnome.gnome-applets
+- gnome.gnome-bluetooth
+- gnome.gnome-bluetooth.dev
+- gnome.gnome-bluetooth.devdoc
+- gnome.gnome-bluetooth.man
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-flashback
+- gnome.gnome-panel-with-modules
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-settings-daemon
+- gnome.gnome-settings-daemon43
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.mutter43
+- gnome.mutter43.debug
+- gnome.mutter43.dev
+- gnome.mutter43.devdoc
+- gnome.mutter43.man
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- houdini
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hyprscroller
+- insync-nautilus
+- lomiri.lomiri
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.teleports
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- mate.mate-applets
+- mate.mate-panel-with-applets
+- mate.mate-power-manager
+- mate.mate-tweak
+- mate.mate-tweak.dist
+- matrix-gtk-theme
+- mixxx
+- mojave-gtk-theme
+- monitor
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-any-terminal.dist
+- nautilus-open-in-blackbox
+- nautilus-python
+- nautilus-python.dev
+- nautilus-python.devdoc
+- nautilus-python.doc
+- nautilus.dev
+- nautilus.devdoc
+- nemo-fileroller
+- nemo-with-extensions
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.file-roller-contract
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- papers
+- papers.dev
+- papers.devdoc
+- phoc
+- phosh
+- phosh-mobile-settings
+- power-profiles-daemon
+- power-profiles-daemon.devdoc
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- streamcontroller
+- thermald
+- thermald.devdoc
+- tokyonight-gtk-theme
+- tracker-miners
+- upower
+- upower.dev
+- upower.devdoc
+- upower.installedTests
+- vimix-gtk-themes
+- waybar
+- whitesur-gtk-theme
+- wingpanel-indicator-ayatana
+- xdg-desktop-portal-gtk
+- xfce.xfce4-power-manager
+- xfce.xfce4-power-manager.dev
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xfce.xfce4-weather-plugin
+
+  394 packages built:
+
+- CuboCore.coretoppings
+- airgeddon
+- appgate-sdp
+- autosuspend
+- autosuspend.dist
+- ayatana-indicator-datetime
+- ayatana-indicator-display
+- ayatana-indicator-messages
+- ayatana-indicator-messages.dev
+- ayatana-indicator-messages.devdoc
+- ayatana-indicator-power
+- ayatana-indicator-sound
+- blueman
+- bottles
+- bottles-unwrapped
+- breath-theme
+- cage
+- cagebreak
+- claws-mail
+- claws-mail.dev
+- cobang
+- cobang.dist
+- colloid-kde
+- colloid-kde.sddm
+- cosmic-comp
+- cosmic-comp.debug
+- dbmonster
+- dbus-test-runner
+- deepin.dde-daemon
+- deepin.dde-launchpad
+- deepin.dde-network-core
+- deepin.dde-shell
+- dwl
+- dwl.man
+- eduvpn-client
+- eduvpn-client.dist
+- firewalld-gui
+- fprintd
+- fprintd-tod
+- fprintd-tod.devdoc
+- fprintd.devdoc
+- fractal
+- gamescope
+- gdm
+- gdm.debug
+- gdm.dev
+- gnome-initial-setup
+- gnome-network-displays
+- gnome-remote-desktop
+- gnome.gnome-panel
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- networkmanager-fortisslvpn (gnome.networkmanager-fortisslvpn)
+- networkmanager-iodine (gnome.networkmanager-iodine)
+- networkmanager-l2tp (gnome.networkmanager-l2tp)
+- networkmanager-openconnect (gnome.networkmanager-openconnect)
+- networkmanager-openvpn (gnome.networkmanager-openvpn)
+- networkmanager-vpnc (gnome.networkmanager-vpnc)
+- graphite-kde-theme
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- ifwifi
+- input-leap
+- jami
+- kaffeine
+- kde-rounded-corners
+- kdePackages.karousel
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kongress
+- kdePackages.kongress.debug
+- kdePackages.kongress.dev
+- kdePackages.kongress.devtools
+- kdePackages.kosmindoormap
+- kdePackages.kosmindoormap.debug
+- kdePackages.kosmindoormap.dev
+- kdePackages.kosmindoormap.devtools
+- kdePackages.kpublictransport
+- kdePackages.kpublictransport.debug
+- kdePackages.kpublictransport.dev
+- kdePackages.kpublictransport.devtools
+- kdePackages.ksystemstats
+- kdePackages.ksystemstats.debug
+- kdePackages.ksystemstats.dev
+- kdePackages.ksystemstats.devtools
+- kdePackages.ktrip
+- kdePackages.ktrip.debug
+- kdePackages.ktrip.dev
+- kdePackages.ktrip.devtools
+- kdePackages.kwin
+- kdePackages.kwin.debug
+- kdePackages.kwin.dev
+- kdePackages.kwin.devtools
+- kdePackages.kzones
+- kdePackages.networkmanager-qt
+- kdePackages.networkmanager-qt.debug
+- kdePackages.networkmanager-qt.dev
+- kdePackages.networkmanager-qt.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-nm
+- kdePackages.plasma-nm.debug
+- kdePackages.plasma-nm.dev
+- kdePackages.plasma-nm.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-vault
+- kdePackages.plasma-vault.debug
+- kdePackages.plasma-vault.dev
+- kdePackages.plasma-vault.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.qwlroots
+- kdePackages.sierra-breeze-enhanced
+- kdePackages.waylib
+- kdePackages.waylib.bin
+- kdePackages.waylib.dev
+- kmplayer
+- kmymoney
+- labwc
+- labwc.doc
+- labwc.man
+- latte-dock
+- layan-kde
+- libayatana-common
+- libei
+- libnma
+- libnma-gtk4
+- libnma-gtk4.dev
+- libnma-gtk4.devdoc
+- libnma.dev
+- libnma.devdoc
+- libqtdbusmock
+- libqtdbustest
+- libsForQt5.accounts-qml-module
+- libsForQt5.alkimia
+- libsForQt5.applet-window-appmenu
+- libsForQt5.bismuth
+- libsForQt5.kasts
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdelibs4support
+- libsForQt5.kdelibs4support.dev
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.kget
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.kosmindoormap
+- libsForQt5.kosmindoormap.dev
+- libsForQt5.kpublictransport
+- libsForQt5.krohnkite
+- libsForQt5.krunner-symbols
+- libsForQt5.ksystemstats
+- libsForQt5.ktrip
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwin.dev
+- libsForQt5.kzones
+- libsForQt5.networkmanager-qt
+- libsForQt5.networkmanager-qt.dev
+- libsForQt5.parachute
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-settings
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.powerdevil
+- libsForQt5.qtcurve
+- sierra-breeze-enhanced (libsForQt5.sierra-breeze-enhanced)
+- libsForQt5.soundkonverter
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.umbrello
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-boehs
+- lightly-qt
+- linux-router
+- linux-router-without-wifi
+- linux-wifi-hotspot
+- lomiri.content-hub
+- lomiri.content-hub.dev
+- lomiri.content-hub.examples
+- lomiri.gmenuharness
+- lomiri.history-service
+- lomiri.history-service.dev
+- lomiri.libusermetrics
+- lomiri.libusermetrics.dev
+- lomiri.libusermetrics.doc
+- lomiri.lomiri-action-api
+- lomiri.lomiri-action-api.dev
+- lomiri.lomiri-api
+- lomiri.lomiri-api.dev
+- lomiri.lomiri-api.doc
+- lomiri.lomiri-app-launch
+- lomiri.lomiri-app-launch.dev
+- lomiri.lomiri-app-launch.doc
+- lomiri.lomiri-calculator-app
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-docviewer-app
+- lomiri.lomiri-download-manager
+- lomiri.lomiri-download-manager.dev
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-notifications
+- lomiri.lomiri-polkit-agent
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-thumbnailer
+- lomiri.lomiri-thumbnailer.dev
+- lomiri.lomiri-thumbnailer.doc
+- lomiri.lomiri-ui-extras
+- lomiri.lomiri-ui-toolkit
+- lomiri.lomiri-ui-toolkit.dev
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.morph-browser
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.telephony-service
+- lomiri.u1db-qt
+- lomiri.u1db-qt.dev
+- lomiri.u1db-qt.examples
+- mate.mate-gsettings-overrides
+- mate.mate-wayland-session
+- mir
+- mir.dev
+- mir_2_15
+- mir_2_15.dev
+- miracle-wm
+- miriway
+- muffin
+- muffin.dev
+- muffin.man
+- networkmanager
+- networkmanager-sstp
+- networkmanager.dev
+- networkmanager.devdoc
+- networkmanager.doc
+- networkmanager.man
+- networkmanager_dmenu
+- networkmanager_strongswan
+- networkmanagerapplet
+- networkmanagerapplet.man
+- nm-tray
+- nordic
+- nordic.sddm
+- nwg-panel
+- nwg-panel.dist
+- pantheon.switchboard-plug-network
+- plasma-panel-colorizer
+- plasticity
+- protonvpn-cli
+- protonvpn-cli.dist
+- protonvpn-gui
+- protonvpn-gui.dist
+- protonvpn-gui_legacy
+- protonvpn-gui_legacy.dist
+- python311Packages.proton-vpn-killswitch-network-manager
+- python311Packages.proton-vpn-killswitch-network-manager.dist
+- python311Packages.proton-vpn-network-manager
+- python311Packages.proton-vpn-network-manager-openvpn
+- python311Packages.proton-vpn-network-manager-openvpn.dist
+- python311Packages.proton-vpn-network-manager.dist
+- python311Packages.protonvpn-nm-lib
+- python311Packages.protonvpn-nm-lib.dist
+- python311Packages.python-dbusmock
+- python311Packages.python-dbusmock.dist
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile.dist
+- python312Packages.proton-vpn-killswitch-network-manager
+- python312Packages.proton-vpn-killswitch-network-manager.dist
+- python312Packages.proton-vpn-network-manager
+- python312Packages.proton-vpn-network-manager-openvpn
+- python312Packages.proton-vpn-network-manager-openvpn.dist
+- python312Packages.proton-vpn-network-manager.dist
+- python312Packages.protonvpn-nm-lib
+- python312Packages.protonvpn-nm-lib.dist
+- python312Packages.python-dbusmock
+- python312Packages.python-dbusmock.dist
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.qtile
+- python312Packages.qtile.dist
+- qmenumodel
+- qmenumodel.dev
+- qogir-kde
+- river
+- river.man
+- rivercarro
+- rmenu
+- rofi-vpn
+- scenefx
+- semantik
+- strongswanNM
+- sublime-music
+- sublime-music.dist
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- systemdgenie
+- tinywl
+- utterly-nord-plasma
+- wacomtablet
+- waybox
+- wayfire
+- wayfire-with-plugins
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- weston
+- whitesur-kde
+- wifi-qr
+- wifi-qr.man
+- wio
+- wlprop
+- wlroots_0_17
+- wlroots_0_17.examples
+- wlroots_0_18
+- wlroots_0_18.examples
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-hyprland
+- xdg-desktop-portal-shana
+- xdg-desktop-portal-xapp
+- xdg-desktop-portal.installedTests
+- xwayland
+- xwayland-run
+- xwayland-run.man
+- xwayland-satellite
+- xwaylandvideobridge

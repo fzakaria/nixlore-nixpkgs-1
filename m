@@ -1,17 +1,15 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gate: 0.39.2 -> 0.39.3
-Date: Sat, 31 Aug 2024 14:24:33 +0000
-Message-ID: <335674.r2273858809@nixpkgs.nixlore.dev>
-In-Reply-To: <335674@nixpkgs.nixlore.dev>
-References: <335674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 2
+Date: Sat, 31 Aug 2024 14:31:10 +0000
+Message-ID: <335618.c2322915684@nixpkgs.nixlore.dev>
+In-Reply-To: <335618@nixpkgs.nixlore.dev>
+References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335674#pullrequestreview-2273858809
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618#issuecomment-2322915684
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: XBagon <XBagon@users.noreply.github.com>
+Also `lib.optionalFile` is not a function that exists, how did it get caught up in this treewide? Can you post the script you used?

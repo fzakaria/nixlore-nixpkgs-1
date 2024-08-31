@@ -1,83 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.reflex-chakra: init at 0.5.10
-Date: Sat, 31 Aug 2024 15:42:52 +0000
-Message-ID: <338645.patch.61239130a5d2@nixpkgs.nixlore.dev>
-In-Reply-To: <338645@nixpkgs.nixlore.dev>
-References: <338645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skia: make use of gnFlags
+Date: Sat, 31 Aug 2024 15:46:06 +0000
+Message-ID: <338646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338645/commits/61239130a5d2fad81fe5de8e38bf9c52f31d2033
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338646
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chakra Implementation in Reflex
+## Description of changes
+We have a hook included in gn let's make use of it in skia.
 
-https://github.com/reflex-dev/reflex-chakra
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/reflex-chakra/default.nix  | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/reflex-chakra/default.nix
 
-diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
-new file mode 100644
-index 000000000000..5e0e34f8923c
---- /dev/null
-+++ b/pkgs/development/python-modules/reflex-chakra/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "reflex-chakra";
-+  version = "0.5.10";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "reflex-dev";
-+    repo = "reflex-chakra";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-EEU2BdkAJ3jPGMUCfXprUIGTXRbOK+uFtoWmjrBsclY=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    # Circular dependency
-+    "reflex"
-+  ];
-+
-+  build-system = [ poetry-core ];
-+
-+  # pythonImportsCheck = [ "reflex_chakra" ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Chakra Implementation in Reflex";
-+    homepage = "https://github.com/reflex-dev/reflex-chakra";
-+    changelog = "https://github.com/reflex-dev/reflex-chakra/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1d957734bd69..aaf89ff41886 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13664,6 +13664,8 @@ self: super: with self; {
- 
-   reflex = callPackage ../development/python-modules/reflex { };
- 
-+  reflex-chakra = callPackage ../development/python-modules/reflex-chakra { };
-+
-   reflex-hosting-cli = callPackage ../development/python-modules/reflex-hosting-cli { };
- 
-   reflink = callPackage ../development/python-modules/reflink { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338646
+base-commit: 15ab8bcb74f767e01a8c8cf4611188b4e5b6fa8b

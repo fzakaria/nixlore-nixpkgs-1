@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgl: 0.60.8 -> 0.60.9
-Date: Sat, 31 Aug 2024 05:57:45 +0000
-Message-ID: <336131.merged.1725083865@nixpkgs.nixlore.dev>
-In-Reply-To: <336131@nixpkgs.nixlore.dev>
-References: <336131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.apricot-select: drop nose dependency
+Date: Sat, 31 Aug 2024 07:22:05 +0000
+Message-ID: <336133.c2322810989@nixpkgs.nixlore.dev>
+In-Reply-To: <336133@nixpkgs.nixlore.dev>
+References: <336133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336131
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336133#issuecomment-2322810989
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c2ce879f1774570263b599af99c08f31e11f3c.
+Result of `nixpkgs-review pr 336133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.apricot-select
+- python311Packages.apricot-select.dist
+- python312Packages.apricot-select
+- python312Packages.apricot-select.dist

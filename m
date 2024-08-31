@@ -1,19 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.73.1 -> 1.74
-Date: Sat, 31 Aug 2024 13:56:30 +0000
-Message-ID: <338587.c2322904817@nixpkgs.nixlore.dev>
-In-Reply-To: <338587@nixpkgs.nixlore.dev>
-References: <338587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syshud: 0-unstable-2024-08-24 -> 0-unstable-2024-08-27
+Date: Sat, 31 Aug 2024 13:58:00 +0000
+Message-ID: <338593.r2273846784@nixpkgs.nixlore.dev>
+In-Reply-To: <338593@nixpkgs.nixlore.dev>
+References: <338593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338587#issuecomment-2322904817
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338593#pullrequestreview-2273846784
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- koboldcpp
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

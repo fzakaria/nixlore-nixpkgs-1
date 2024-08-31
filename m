@@ -1,16 +1,15 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mypy: 1.10.1 -> 1.11.2
-Date: Sat, 31 Aug 2024 20:32:23 +0000
-Message-ID: <336875.c2323036631@nixpkgs.nixlore.dev>
-In-Reply-To: <336875@nixpkgs.nixlore.dev>
-References: <336875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apple-cursor: 2.0.0 -> 2.0.1
+Date: Sat, 31 Aug 2024 21:01:32 +0000
+Message-ID: <336881.c2323042141@nixpkgs.nixlore.dev>
+In-Reply-To: <336881@nixpkgs.nixlore.dev>
+References: <336881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336875#issuecomment-2323036631
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336881#issuecomment-2323042141
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Sorry about the extra ping but could you merge this? 
-Thanks!
+My cursor seems quite broken after taking this upgrade, need to look into it more.

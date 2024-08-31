@@ -1,35 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.16.101 -> 1.16.107
-Date: Sat, 31 Aug 2024 10:13:01 +0000
-Message-ID: <338591.patch.322c9f1a9ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <338591@nixpkgs.nixlore.dev>
-References: <338591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] litestream: add CVE-2024-41254 to knownVulnerabilities
+Date: Sat, 31 Aug 2024 10:13:17 +0000
+Message-ID: <338592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338591/commits/322c9f1a9ed25e13a1c7bd8ed614f2626ad8a547
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338592
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #337800.
 
-diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
-index 3b562097eb7f..0351c28fcf65 100644
---- a/pkgs/by-name/re/remnote/package.nix
-+++ b/pkgs/by-name/re/remnote/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "remnote";
--  version = "1.16.101";
-+  version = "1.16.107";
-   src = fetchurl {
-     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
--    hash = "sha256-gK54K48s+5u2uv9ZxR0PVekZHdtgguCb+qHOVb2awAE=";
-+    hash = "sha256-U3m8daxJzM5lp6AAPOgNdaxWaHvhkt7KRCisHQghY9Y=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338592
+base-commit: 7e577df42f53e77e8830c97323555f9806fc1049

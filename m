@@ -1,25 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] weblate: address additional review on package and dependencies
-Date: Sat, 31 Aug 2024 13:52:38 +0000
-Message-ID: <338217.rc1739719539@nixpkgs.nixlore.dev>
-In-Reply-To: <338217.patch.2606ae99a748@nixpkgs.nixlore.dev>
-References: <338217@nixpkgs.nixlore.dev> <338217.patch.2606ae99a748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.svg2tikz: 3.1.0 -> 3.2.0
+Date: Sat, 31 Aug 2024 13:52:58 +0000
+Message-ID: <338543.r2273845950@nixpkgs.nixlore.dev>
+In-Reply-To: <338543@nixpkgs.nixlore.dev>
+References: <338543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338217#discussion_r1739719539
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338543#pullrequestreview-2273845950
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-> @@ -79,7 +79,7 @@ python.pkgs.buildPythonApplication rec {
->    dependencies = with python.pkgs; [
->      aeidon
->      ahocorasick-rs
-> -    borgbackup
-> +    ((toPythonModule borgbackup).override { python3 = python; })
+Approved.
 
-```suggestion
-    (toPythonModule (borgbackup.override { python3 = python; }))
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,51 +1,157 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "Radik Islamov" <mail@vizqq.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xklb: init at 3.0.024
-Date: Sat, 31 Aug 2024 00:29:05 +0000
-Message-ID: <338506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xklb: init at 3.0.024
+Date: Sat, 31 Aug 2024 00:29:06 +0000
+Message-ID: <338506.patch.8f41b85c36d8@nixpkgs.nixlore.dev>
+In-Reply-To: <338506@nixpkgs.nixlore.dev>
+References: <338506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506/commits/8f41b85c36d8a9466ec46736ec8008440c1311a7
 X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-80+ CLI tools to build, browse, and blend your media library: an index for your archive.
-https://github.com/chapmanjacobd/library
-
-https://github.com/NixOS/nixpkgs/issues/331227
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xk/xklb/fix-duplicate.patch |  23 ++++++
+ pkgs/by-name/xk/xklb/package.nix         | 101 +++++++++++++++++++++++
+ 2 files changed, 124 insertions(+)
+ create mode 100644 pkgs/by-name/xk/xklb/fix-duplicate.patch
+ create mode 100644 pkgs/by-name/xk/xklb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338506
-base-commit: f327cded4388bd1117461e65344954c64b709829
+diff --git a/pkgs/by-name/xk/xklb/fix-duplicate.patch b/pkgs/by-name/xk/xklb/fix-duplicate.patch
+new file mode 100644
+index 000000000000..0ac89d001490
+--- /dev/null
++++ b/pkgs/by-name/xk/xklb/fix-duplicate.patch
+@@ -0,0 +1,23 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 806e4b4a..a049e9cb 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -58,7 +58,6 @@ homepage = "https://github.com/chapmanjacobd/library#readme"
++ repository = "https://github.com/chapmanjacobd/library/"
++ 
++ [project.scripts]
++-lb = "xklb.__main__:library"
++ library = "xklb.__main__:library"
++ 
++ [tool.pdm]
++@@ -77,8 +76,8 @@ exclude = [
++   "example_dbs/",
++ ]
++ 
++-[tool.hatch.build.force-include]
++-"xklb/assets/" = "xklb/assets/"
+++[tool.hatch.build.targets.wheel]
+++packages = ["xklb/"]
++ 
++ [tool.black]
++ line-length = 120
+diff --git a/pkgs/by-name/xk/xklb/package.nix b/pkgs/by-name/xk/xklb/package.nix
+new file mode 100644
+index 000000000000..bff0ed97f761
+--- /dev/null
++++ b/pkgs/by-name/xk/xklb/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  gallery-dl,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "xklb";
++  version = "3.0.024";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "chapmanjacobd";
++    repo = "library";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-MGe5zwQuwWxaPd8KLRndzBlXuq/eZHOgVJfEDRCNkJU=";
++  };
++
++  # project has similar problem
++  # fix https://github.com/pypa/installer/issues/194
++  patches = [ ./fix-duplicate.patch ];
++
++  prePatch = ''
++    # doesn't exists in source distribution
++    sed -i "/^license.=\|^readme.=/d" pyproject.toml
++  '';
++
++  build-system = [ python3Packages.hatchling ];
++
++  dependencies = with python3Packages; [
++    beautifulsoup4
++    ffmpeg-python
++    ftfy
++    gallery-dl
++    humanize
++    ipython
++    lxml
++    markdown
++    mutagen
++    natsort
++    praw
++    puremagic
++    pysubs2
++    python-dateutil
++    python-mpv-jsonipc
++    regex
++    rich
++    screeninfo
++    sqlite-utils
++    tabulate
++    tinytag
++    yt-dlp
++  ];
++
++  optional-dependencies = with python3Packages; {
++    deluxe = [
++      aiohttp
++      annoy
++      catt
++      geopandas
++      pyexiftool
++      pymcdm
++      pyvirtualdisplay
++      scikit-learn
++      selenium-wire
++      subliminal
++      xattr
++      img2pdf
++      ocrmypdf
++      openpyxl
++      pdf2image
++      pillow
++      tqdm
++      # not exist in nixpkgs
++      # https://github.com/dleemiller/WordLlama
++      # wordllama
++    ];
++
++    fat = [
++      brotab
++      ghostscript
++      opencv-python
++      orjson
++      pypdf-table-extraction
++      textract-py3
++    ];
++  };
++
++  # lot of broken tests, need network, write, etc...
++  doCheck = false;
++
++  meta = {
++    mainProgram = "library";
++    description = "80+ CLI tools to build, browse, and blend your media library";
++    homepage = "https://github.com/chapmanjacobd/library";
++    changelog = "https://github.com/chapmanjacobd/library/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ vizid ];
++  };
++}

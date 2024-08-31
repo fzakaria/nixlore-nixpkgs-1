@@ -1,109 +1,46 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "Mica" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] art: update dependencies.
-Date: Sat, 31 Aug 2024 23:46:11 +0000
-Message-ID: <338697.patch.4539588dd5b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Update pkgs/by-name/ac/aces-container/package.nix
+Date: Sat, 31 Aug 2024 23:46:12 +0000
+Message-ID: <338697.patch.e66e11ce7d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <338697@nixpkgs.nixlore.dev>
 References: <338697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338697/commits/4539588dd5b28ddcae1f39544b9a000abf475e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338697/commits/e66e11ce7d0b442eff6fe3c0f3878188dfb42496
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Connor Baker <ConnorBaker01@Gmail.com>
 ---
- pkgs/by-name/ar/art/package.nix | 35 +++++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+ pkgs/by-name/ac/aces-container/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
-index 67f9032faebb..f563ef00b67e 100644
---- a/pkgs/by-name/ar/art/package.nix
-+++ b/pkgs/by-name/ar/art/package.nix
-@@ -3,6 +3,15 @@
- , fetchFromBitbucket
- , cmake
- , pkg-config
-+, util-linux
-+, libselinux
-+, libsepol
-+, libthai
-+, libdatrie
-+, lerc
-+, libxkbcommon
-+, libepoxy
-+, libXtst
- , wrapGAppsHook3
- , makeWrapper
- , pixman
-@@ -11,10 +20,11 @@
- , libXau
- , libXdmcp
- , lcms2
-+, libraw
- , libiptcdata
- , fftw
- , expat
--, pcre
-+, pcre2
- , libsigcxx
- , lensfun
- , librsvg
-@@ -22,6 +32,10 @@
- , exiv2
- , exiftool
- , mimalloc
-+, openexr_3
-+, ilmbase
-+, opencolorio
-+, color-transformation-language
+diff --git a/pkgs/by-name/ac/aces-container/package.nix b/pkgs/by-name/ac/aces-container/package.nix
+index 0295d2ceba24..0d55b2e74a30 100644
+--- a/pkgs/by-name/ac/aces-container/package.nix
++++ b/pkgs/by-name/ac/aces-container/package.nix
+@@ -5,14 +5,14 @@
+   cmake,
  }:
  
- stdenv.mkDerivation rec {
-@@ -42,16 +56,26 @@ stdenv.mkDerivation rec {
-   ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "aces-container";
+   version = "1.0.2";
  
-   buildInputs = [
-+    util-linux
-+    libselinux
-+    libsepol
-+    libthai
-+    libdatrie
-+    lerc
-+    libxkbcommon
-+    libepoxy
-+    libXtst
-     pixman
-     libpthreadstubs
-     gtkmm3
-     libXau
-     libXdmcp
-     lcms2
-+    libraw
-     libiptcdata
-     fftw
-     expat
--    pcre
-+    pcre2
-     libsigcxx
-     lensfun
-     librsvg
-@@ -59,11 +83,18 @@ stdenv.mkDerivation rec {
-     exiftool
-     libcanberra-gtk3
-     mimalloc
-+    openexr_3
-+    ilmbase
-+    opencolorio
-+    color-transformation-language
-   ];
+   src = fetchFromGitHub {
+     owner = "ampas";
+     repo = "aces_container";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-luMqXqlJ6UzoawEDmbK38lm3GHosaZm/mFJntBF54Y4=";
+   };
  
-   cmakeFlags = [
-     "-DPROC_TARGET_NUMBER=2"
-     "-DCACHE_NAME_SUFFIX=\"\""
-+    "-DENABLE_OCIO=True"
-+    "-DENABLE_CTL=1"
-+    "-DCTL_INCLUDE_DIR=${color-transformation-language}/include/CTL"
-   ];
- 
-   CMAKE_CXX_FLAGS = toString [
+@@ -28,4 +28,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "aces-container";
+     platforms = lib.platforms.all;
+   };
+-}
++})

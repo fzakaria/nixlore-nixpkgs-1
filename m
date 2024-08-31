@@ -1,29 +1,33 @@
-From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Sat, 31 Aug 2024 09:03:53 +0000
-Message-ID: <337953.rc1739643246@nixpkgs.nixlore.dev>
-In-Reply-To: <337953.rc1734915038@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev> <337953.rc1734915038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
+Date: Sat, 31 Aug 2024 09:11:44 +0000
+Message-ID: <338010.rc1739644218@nixpkgs.nixlore.dev>
+In-Reply-To: <338010@nixpkgs.nixlore.dev>
+References: <338010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1739643246
-X-GitHub-Login: judgeNotFound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010#discussion_r1739644218
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matrixzulipbridge/default.nix b/pkgs/development/python-modules/matrixzulipbridge/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0000-cask-clidir.diff b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0000-cask-clidir.diff
+> @@ -0,0 +1,24 @@
 > [...]
-> +  pname = "MatrixZulipBridge";
-> +  version = "0.4.1";
-> +
-> +  disabled = pythonOlder "3.10";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = lib.fakeSha256;
+> +-			SRCDIR__=$($READLINK -f "$CASK")
+> +-		else
+> +-			SRCDIR__=$(python -c "import os, sys; print(os.path.realpath(sys.argv[1]))" "$CASK")
+> +-		fi
+> +-		SRCDIR_=$(dirname "$SRCDIR__")
+> +-		SRCDIR=$(dirname "$SRCDIR_")
+> +-		"$EMACS" -Q --script "$SRCDIR/cask-cli.el" -- $subcommand "$@"
+> ++		"$EMACS" -Q --script "@CASK_CLIDIR@/cask-cli.el" -- $subcommand "$@"
 
-Thank you :D finally, I got it working!
+Upper case does not work for `substituteAll`.
 
-Just wanted to say thank you, I wouldn't have gotten it to work all by myself :D ❤️
+```suggestion
++		"$EMACS" -Q --script "@cask_clidir@/cask-cli.el" -- $subcommand "$@"
+```
+
+Maybe `lispdir` is a better name.

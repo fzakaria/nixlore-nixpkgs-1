@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioshelly: 11.2.4 -> 11.4.1
-Date: Sat, 31 Aug 2024 11:17:57 +0000
-Message-ID: <338595.r2273828459@nixpkgs.nixlore.dev>
-In-Reply-To: <338595@nixpkgs.nixlore.dev>
-References: <338595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.16.101 -> 1.16.107
+Date: Sat, 31 Aug 2024 11:19:16 +0000
+Message-ID: <338591.c2322866211@nixpkgs.nixlore.dev>
+In-Reply-To: <338591@nixpkgs.nixlore.dev>
+References: <338591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338595#pullrequestreview-2273828459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338591#issuecomment-2322866211
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

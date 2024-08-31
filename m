@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dragmap: init at 1.3.0
-Date: Sat, 31 Aug 2024 20:31:23 +0000
-Message-ID: <309006.rc1739916564@nixpkgs.nixlore.dev>
-In-Reply-To: <309006.rc1590009716@nixpkgs.nixlore.dev>
-References: <309006@nixpkgs.nixlore.dev> <309006.rc1590009716@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2024 20:32:18 +0000
+Message-ID: <309006.c2323036617@nixpkgs.nixlore.dev>
+In-Reply-To: <309006@nixpkgs.nixlore.dev>
+References: <309006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#discussion_r1739916564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#issuecomment-2323036617
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  # https://github.com/Illumina/DRAGMAP/issues/63
-> +  patches = [ ./cstdint.patch ];
-> +
-> +  GTEST_INCLUDEDIR = "${gtest.dev}/include";
-> +  CPPFLAGS = "-I ${boost.dev}/include";
-> +  LDFLAGS = "-L ${boost.out}/lib";
-> +
-> +  installPhase = ''
-
-I got no feedback on this so far.
+Moving this to draft until everything is fixed.

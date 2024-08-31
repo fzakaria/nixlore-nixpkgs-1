@@ -1,92 +1,52 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qt6Packages.drumstick: format with nixfmt
-Date: Sat, 31 Aug 2024 07:02:00 +0000
-Message-ID: <338563.patch.b5d838aff647@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qt6Packages.drumstick: 2.9.0 -> 2.9.1
+Date: Sat, 31 Aug 2024 07:02:01 +0000
+Message-ID: <338563.patch.f8bca49147e4@nixpkgs.nixlore.dev>
 In-Reply-To: <338563@nixpkgs.nixlore.dev>
 References: <338563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338563/commits/b5d838aff647259a8d1a6c1265025b9115409e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338563/commits/f8bca49147e4d8f897097e1af21efd6c3ddb33af
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/drumstick/default.nix           | 49 +++++++++++++++----
- 1 file changed, 40 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/drumstick/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-index 4b797031696a..5f1867cd5a2e 100644
+index 5f1867cd5a2e..3f2b1ba026ab 100644
 --- a/pkgs/development/libraries/drumstick/default.nix
 +++ b/pkgs/development/libraries/drumstick/default.nix
-@@ -1,6 +1,22 @@
--{ lib, stdenv, fetchurl
--, cmake, docbook_xml_dtd_45, docbook_xsl, doxygen, graphviz-nox, pkg-config, qttools, wrapQtAppsHook
--, alsa-lib, fluidsynth, libpulseaudio, qtbase, qtsvg, sonivox, qt5compat ? null
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  cmake,
-+  docbook_xml_dtd_45,
-+  docbook_xsl,
-+  doxygen,
-+  graphviz-nox,
-+  pkg-config,
-+  qttools,
-+  wrapQtAppsHook,
-+  alsa-lib,
-+  fluidsynth,
-+  libpulseaudio,
-+  qtbase,
-+  qtsvg,
-+  sonivox,
-+  qt5compat ? null,
+@@ -15,6 +15,7 @@
+   libpulseaudio,
+   qtbase,
+   qtsvg,
++  qtwayland,
+   sonivox,
+   qt5compat ? null,
  }:
+@@ -24,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "drumstick";
+-  version = "2.9.0";
++  version = "2.9.1";
  
- let
-@@ -15,22 +31,37 @@ stdenv.mkDerivation rec {
-     hash = "sha256-p0N8EeCtVEPCGzPwiRxPdI1XT5XQ5pcKYEDJXbYYTrM=";
+   src = fetchurl {
+     url = "mirror://sourceforge/drumstick/${version}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-p0N8EeCtVEPCGzPwiRxPdI1XT5XQ5pcKYEDJXbYYTrM=";
++    hash = "sha256-U5Cm9pTDxC8NzyQfjaC/eBBDUWELV4jq4ov4QGefM9g=";
    };
  
--  patches = [
--    ./drumstick-plugins.patch
--  ];
-+  patches = [ ./drumstick-plugins.patch ];
- 
-   postPatch = ''
-     substituteInPlace library/rt/backendmanager.cpp --subst-var out
-   '';
- 
--  outputs = [ "out" "dev" "man" ];
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ];
- 
-   nativeBuildInputs = [
--    cmake docbook_xml_dtd_45 docbook_xml_dtd_45 docbook_xsl doxygen graphviz-nox pkg-config qttools wrapQtAppsHook
-+    cmake
-+    docbook_xml_dtd_45
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    doxygen
-+    graphviz-nox
-+    pkg-config
-+    qttools
-+    wrapQtAppsHook
-   ];
- 
-   buildInputs = [
--    alsa-lib fluidsynth libpulseaudio qtbase qtsvg sonivox
-+    alsa-lib
-+    fluidsynth
-+    libpulseaudio
-+    qtbase
-+    qtsvg
-+    sonivox
+   patches = [ ./drumstick-plugins.patch ];
+@@ -61,6 +62,7 @@ stdenv.mkDerivation rec {
+     libpulseaudio
+     qtbase
+     qtsvg
++    qtwayland
+     sonivox
    ] ++ lib.optionals isQt6 [ qt5compat ];
  
-   cmakeFlags = [

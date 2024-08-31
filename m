@@ -1,50 +1,32 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "tu-maurice" <madmaurice@zom.bi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tasks/network-interfaces: Disable network-local-commands service if unnecessary
-Date: Sat, 31 Aug 2024 13:28:10 +0000
-Message-ID: <338622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tasks/network-interfaces: Disable network-local-commands service if unnecessary
+Date: Sat, 31 Aug 2024 13:28:11 +0000
+Message-ID: <338622.patch.a7ef1254e61d@nixpkgs.nixlore.dev>
+In-Reply-To: <338622@nixpkgs.nixlore.dev>
+References: <338622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338622/commits/a7ef1254e61d9cdccc6096778c8fcc640059aabd
 X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-If the localCommands variable is empty this service does nothing, but runs anyway. We can disable it in these cases.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+If the localCommands variable is empty this service does nothing, but
+runs anyway. We can disable it in these cases.
 ---
+ nixos/modules/tasks/network-interfaces.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338622
-base-commit: c030722e35d9bb8d9470b09a4b3df683e7c8c7d3
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 7e3e24c727b2..570ed4cea134 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1446,6 +1446,7 @@ in
+ 
+     systemd.services = {
+       network-local-commands = {
++        enable = (cfg.localCommands != "");
+         description = "Extra networking commands.";
+         before = [ "network.target" ];
+         wantedBy = [ "network.target" ];

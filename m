@@ -1,53 +1,140 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snis: update to the newest commits and add assets
-Date: Sat, 31 Aug 2024 18:43:53 +0000
-Message-ID: <338667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snis: update to the latest commit
+Date: Sat, 31 Aug 2024 18:43:54 +0000
+Message-ID: <338667.patch.7a8b3506edce@nixpkgs.nixlore.dev>
+In-Reply-To: <338667@nixpkgs.nixlore.dev>
+References: <338667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338667/commits/7a8b3506edceed433a1aac74e24fe53772f735df
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`snis` is updated to the latest upstream.
-
-## Things done
-
-Since the code is using weak `crypt` hashing functions I've changed `libxcrypt` to `libxcrypt-legacy`. I've also simplified the build and added the additional assets with solar systems.
-
-CC @alyaeanyx
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snis/package.nix | 91 ++++++++++++++++++--------------
+ 1 file changed, 50 insertions(+), 41 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338667
-base-commit: 3674a8e9f81c595cd33ab8e6e96fb1d737c3f01e
+diff --git a/pkgs/by-name/sn/snis/package.nix b/pkgs/by-name/sn/snis/package.nix
+index 2b1d168467cf..cf81e96dde9e 100644
+--- a/pkgs/by-name/sn/snis/package.nix
++++ b/pkgs/by-name/sn/snis/package.nix
+@@ -1,43 +1,44 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, coreutils
+-, portaudio
+-, libbsd
+-, libpng
+-, libvorbis
+-, SDL2
+-, makeWrapper
+-, lua5_2
+-, glew
+-, openssl
+-, picotts
+-, alsa-utils
+-, espeak-classic
+-, sox
+-, libopus
+-, openscad
+-, libxcrypt
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  coreutils,
++  portaudio,
++  libbsd,
++  libpng,
++  libvorbis,
++  SDL2,
++  makeWrapper,
++  lua5_2,
++  glew,
++  openssl,
++  picotts,
++  alsa-utils,
++  espeak-classic,
++  sox,
++  libopus,
++  openscad,
++  libxcrypt-legacy,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "snis_launcher";
+-  version = "unstable-2021-10-17";
++  version = "unstable-2024-08-02";
+ 
+   src = fetchFromGitHub {
+     owner = "smcameron";
+     repo = "space-nerds-in-space";
+-    rev = "e70d3c63e33c940feb53c8d818ce2d8ea2aadf00";
+-    sha256 = "sha256-HVCb1iFn7GWNpedtFCgLyd0It8s4PEmUwDfb8ap1TDc=";
++    rev = "1dadfca31513561cf95f1229af34341bd1a1bb2a";
++    sha256 = "sha256-Qi4lbq1rsayMdRWMAF44K2DNtlZxNUyjnO6kXCW5QhA=";
+   };
+ 
++  enableParallelBuilding = true;
++
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace "OPUSARCHIVE=libopus.a" "OPUSARCHIVE=" \
+       --replace "-I./opus-1.3.1/include" "-I${libopus.dev}/include/opus"
+-    substituteInPlace snis_launcher \
+-      --replace "PREFIX=." "PREFIX=$out"
+     substituteInPlace snis_text_to_speech.sh \
+       --replace "pico2wave" "${sox}/bin/pico2wave" \
+       --replace "espeak" "${espeak-classic}/bin/espeak" \
+@@ -46,23 +47,31 @@ stdenv.mkDerivation {
+       --replace "/bin/rm" "${coreutils}/bin/rm"
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config openscad makeWrapper ];
+-  buildInputs = [ coreutils portaudio libbsd libpng libvorbis SDL2 lua5_2 glew openssl picotts sox alsa-utils libopus libxcrypt ];
++  nativeBuildInputs = [
++    pkg-config
++    openscad
++    makeWrapper
++  ];
+ 
+-  postBuild = ''
+-    make models -j$NIX_BUILD_CORES
+-  '';
++  buildInputs = [
++    coreutils
++    portaudio
++    libbsd
++    libpng
++    libvorbis
++    SDL2
++    lua5_2
++    glew
++    openssl
++    picotts
++    sox
++    alsa-utils
++    libopus
++    libxcrypt-legacy
++  ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out
+-    cp -R share $out/share
+-    cp -R bin $out/bin
+-    cp snis_launcher $out/bin/
+-    # without this, snis_client crashes on Wayland
+-    wrapProgram $out/bin/snis_client --set SDL_VIDEODRIVER x11
+-    runHook postInstall
+-  '';
++  makeFlags = [ "PREFIX=$(out)" ];
++  buildTargets = [ "models" ];
+ 
+   meta = with lib; {
+     description = "Space Nerds In Space, a multi-player spaceship bridge simulator";

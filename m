@@ -1,57 +1,16 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "b-m-f" <b-m-f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Fri, 30 Aug 2024 18:55:02 +0000
-Message-ID: <322593.r2273303695@nixpkgs.nixlore.dev>
-In-Reply-To: <322593@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qiskit: 1.0.1 -> 1.1.1
+Date: Sat, 31 Aug 2024 07:44:23 +0000
+Message-ID: <322715.c2322817447@nixpkgs.nixlore.dev>
+In-Reply-To: <322715@nixpkgs.nixlore.dev>
+References: <322715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#pullrequestreview-2273303695
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322715#issuecomment-2322817447
+X-GitHub-Login: b-m-f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 322593` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- openstackclient-full
-- openstackclient-full.dist
-- python311Packages.doc8
-- python311Packages.doc8.dist
-- python311Packages.os-client-config
-- python311Packages.os-client-config.dist
-- python311Packages.osprofiler
-- python311Packages.osprofiler.dist
-- python311Packages.python-neutronclient
-- python311Packages.python-neutronclient.dist
-- python311Packages.python-octaviaclient
-- python311Packages.python-octaviaclient.dist
-- python312Packages.doc8
-- python312Packages.doc8.dist
-
----
-
-Result of `nixpkgs-review pr 322593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- openstackclient-full
-- openstackclient-full.dist
-- python311Packages.doc8
-- python311Packages.doc8.dist
-- python311Packages.os-client-config
-- python311Packages.os-client-config.dist
-- python311Packages.osprofiler
-- python311Packages.osprofiler.dist
-- python311Packages.python-neutronclient
-- python311Packages.python-neutronclient.dist
-- python311Packages.python-octaviaclient
-- python311Packages.python-octaviaclient.dist
-- python312Packages.doc8
-- python312Packages.doc8.dist
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+@SimShady seems like the error is on my end, sorry.
+Unfortunately I will not be able to get to fixing this until late October

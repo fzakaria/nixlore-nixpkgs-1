@@ -1,17 +1,17 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 3.3.8 -> 3.3.11
-Date: Fri, 30 Aug 2024 21:56:52 +0000
-Message-ID: <336888.r2273549228@nixpkgs.nixlore.dev>
-In-Reply-To: <336888@nixpkgs.nixlore.dev>
-References: <336888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgis: Do not hardcode test suite path
+Date: Sat, 31 Aug 2024 07:43:20 +0000
+Message-ID: <336889.c2322817241@nixpkgs.nixlore.dev>
+In-Reply-To: <336889@nixpkgs.nixlore.dev>
+References: <336889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336888#pullrequestreview-2273549228
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336889#issuecomment-2322817241
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @imincik: It seems extremely unlikely that it's related to this patch since the decision for whether or not to fetch/cache a build product has nothing to do with the build steps that the derivation runs (other than the fact that adding/removing steps changes the computed derivation hash)
 
-Reviewed-by: toast003 <toast003@users.noreply.github.com>
+Yes, I understand how this works and I couldn't believe it as well but this is what my tests are showing.

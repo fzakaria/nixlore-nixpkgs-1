@@ -1,51 +1,149 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notes: 2.2.1 -> 2.3.0
-Date: Sat, 31 Aug 2024 13:07:51 +0000
-Message-ID: <338613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notes: move to by-name
+Date: Sat, 31 Aug 2024 13:07:52 +0000
+Message-ID: <338613.patch.7bd29c7ddf2b@nixpkgs.nixlore.dev>
+In-Reply-To: <338613@nixpkgs.nixlore.dev>
+References: <338613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338613/commits/7bd29c7ddf2b6a14efe3a1c2432f2d38eb83b29b
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/nuttyartist/notes/releases
-
-https://github.com/nuttyartist/notes/compare/v2.2.1...v2.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/notes/default.nix | 51 ----------------------
+ pkgs/by-name/no/notes/package.nix          | 49 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 --
+ 3 files changed, 49 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/office/notes/default.nix
+ create mode 100644 pkgs/by-name/no/notes/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338613
-base-commit: 9c038d91edcf42ade2e4bc87a054068dbdba4f71
+diff --git a/pkgs/applications/office/notes/default.nix b/pkgs/applications/office/notes/default.nix
+deleted file mode 100644
+index 7f41ca33e3dc..000000000000
+--- a/pkgs/applications/office/notes/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, wrapQtAppsHook
+-, qtbase
+-, qtdeclarative
+-, Cocoa
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "notes";
+-  version = "2.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "nuttyartist";
+-    repo = "notes";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ShChF87ysRoisKshY86kJTa3ZAiQhBOImuL8OsEqgBo=";
+-    fetchSubmodules = true;
+-  };
+-
+-  cmakeFlags = [ "-DUPDATE_CHECKER=OFF" ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    qtdeclarative
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    Cocoa
+-  ];
+-
+-  postInstall = lib.optionalString stdenv.isDarwin ''
+-    mkdir $out/Applications
+-    mv $out/bin/Notes.app $out/Applications
+-  '';
+-
+-  meta = {
+-    description = "Fast and beautiful note-taking app";
+-    mainProgram = "notes";
+-    downloadPage = "https://github.com/nuttyartist/notes";
+-    homepage = "https://www.get-notes.com";
+-    license = lib.licenses.mpl20;
+-    maintainers = with lib.maintainers; [ zendo ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-  };
+-})
+diff --git a/pkgs/by-name/no/notes/package.nix b/pkgs/by-name/no/notes/package.nix
+new file mode 100644
+index 000000000000..54219756c7ef
+--- /dev/null
++++ b/pkgs/by-name/no/notes/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, qt6
++, darwin
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "notes";
++  version = "2.2.1";
++
++  src = fetchFromGitHub {
++    owner = "nuttyartist";
++    repo = "notes";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-ShChF87ysRoisKshY86kJTa3ZAiQhBOImuL8OsEqgBo=";
++    fetchSubmodules = true;
++  };
++
++  cmakeFlags = [ "-DUPDATE_CHECKER=OFF" ];
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtdeclarative
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Cocoa
++  ];
++
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    mkdir $out/Applications
++    mv $out/bin/Notes.app $out/Applications
++  '';
++
++  meta = {
++    description = "Fast and beautiful note-taking app";
++    mainProgram = "notes";
++    downloadPage = "https://github.com/nuttyartist/notes";
++    homepage = "https://www.get-notes.com";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ zendo ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c972e7862a8..521c6dd3c12b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10782,10 +10782,6 @@ with pkgs;
+ 
+   notify-osd = callPackage ../applications/misc/notify-osd { };
+ 
+-  notes = qt6Packages.callPackage ../applications/office/notes {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa;
+-  };
+-
+   notes-up = callPackage ../applications/office/notes-up { };
+ 
+   notify-osd-customizable = callPackage ../applications/misc/notify-osd-customizable { };

@@ -1,18 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logseq: add cheeseecake to maintainers
-Date: Sat, 31 Aug 2024 12:28:18 +0000
-Message-ID: <338607.c2322883079@nixpkgs.nixlore.dev>
-In-Reply-To: <338607@nixpkgs.nixlore.dev>
-References: <338607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[24.05]_backport_gradle:_8.7_=E2=86=92_8.8?=
+Date: Sat, 31 Aug 2024 12:29:07 +0000
+Message-ID: <338608.r2273836472@nixpkgs.nixlore.dev>
+In-Reply-To: <338608@nixpkgs.nixlore.dev>
+References: <338608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338607#issuecomment-2322883079
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338608#pullrequestreview-2273836472
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split this into two commits:
+Approved.
 
-- maintainers: add cheesecake
-- logseq: add maintainer cheesecake
+Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>

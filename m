@@ -1,15 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: stash
-Date: Sat, 31 Aug 2024 14:11:00 +0000
-Message-ID: <338502.c2322908676@nixpkgs.nixlore.dev>
-In-Reply-To: <338502@nixpkgs.nixlore.dev>
-References: <338502@nixpkgs.nixlore.dev>
+Subject: Re: syncthing user service doesn't inherit system options
+Date: Sat, 31 Aug 2024 14:13:18 +0000
+Message-ID: <338480.c2322909281@nixpkgs.nixlore.dev>
+In-Reply-To: <338480@nixpkgs.nixlore.dev>
+References: <338480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338502#issuecomment-2322908676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338480#issuecomment-2322909281
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's encouraged but there seems to already be nsfw stuff in nixpkgs and I've not heard of a policy against it
+What I'm saying is, NixOS modules generally configure `systemd.services.<whatever>` not `systemd.user.services.<whatever>`. If we want to configure _both_, or even allow for configuring both, IMO it should be done the same way for all the modules (that it might apply to) rather than ad-hoc kludge added to individual services.

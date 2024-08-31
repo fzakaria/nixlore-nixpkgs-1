@@ -1,21 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/ceph: bluestore, dmcrypt, and IPv6 test
-Date: Sat, 31 Aug 2024 13:32:51 +0000
-Message-ID: <336580.c2322898620@nixpkgs.nixlore.dev>
-In-Reply-To: <336580@nixpkgs.nixlore.dev>
-References: <336580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flameshot: fix build on Darwin
+Date: Sat, 31 Aug 2024 15:22:19 +0000
+Message-ID: <336647.r2273884940@nixpkgs.nixlore.dev>
+In-Reply-To: <336647@nixpkgs.nixlore.dev>
+References: <336647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336580#issuecomment-2322898620
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336647#pullrequestreview-2273884940
+X-GitHub-Login: UnsolvedCypher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll add you @benaryorg here as well since I'm not using dmcrypt in Ceph myself.
+Approved.
 
-@benaryorg I wanted to add you as maintainer to the test but it didn't work because you don't seem to be in the mainterners list yet:
+Looks good to me, and I can confirm this builds and installs successfully on aarch64-darwin. Thank you for fixing this!
 
-https://github.com/NixOS/nixpkgs/pull/338619
-
-Could you add yourself as maintainer in another PR?
+Reviewed-by: UnsolvedCypher <UnsolvedCypher@users.noreply.github.com>

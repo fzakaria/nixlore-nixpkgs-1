@@ -1,49 +1,73 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Mica Semrick" <mica@silentumbrella.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Color transformation language init
-Date: Sat, 31 Aug 2024 23:46:08 +0000
-Message-ID: <338697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] aces-container: init at 1.0.2
+Date: Sat, 31 Aug 2024 23:46:09 +0000
+Message-ID: <338697.patch.13995fbc6868@nixpkgs.nixlore.dev>
+In-Reply-To: <338697@nixpkgs.nixlore.dev>
+References: <338697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338697/commits/13995fbc6868909bb0fc3a1312b32ba69a7acac7
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add CTL capability to ART. This involved packaging CTL (color-transform-language) and aces-container.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/licenses.nix                           |  5 ++++
+ pkgs/by-name/ac/aces-container/package.nix | 31 ++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ac/aces-container/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338697
-base-commit: cda49c202f1e6f26aab99c08157ba5fa94a603f4
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 333d32deded3..e009b0655a37 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -92,6 +92,11 @@ lib.mapAttrs mkLicense ({
+     free = false;
+   };
+ 
++  ampas = {
++    spdxId = "AMPAS";
++    fullName = "Academy of Motion Picture Arts and Sciences BSD";
++  };
++
+   aom = {
+     fullName = "Alliance for Open Media Patent License 1.0";
+     url = "https://aomedia.org/license/patent-license/";
+diff --git a/pkgs/by-name/ac/aces-container/package.nix b/pkgs/by-name/ac/aces-container/package.nix
+new file mode 100644
+index 000000000000..0295d2ceba24
+--- /dev/null
++++ b/pkgs/by-name/ac/aces-container/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "aces-container";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "ampas";
++    repo = "aces_container";
++    rev = "v${version}";
++    hash = "sha256-luMqXqlJ6UzoawEDmbK38lm3GHosaZm/mFJntBF54Y4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = {
++    description = "Reference Implementation of SMPTE ST2065-4";
++    homepage = "https://github.com/ampas/aces_container";
++    license = lib.licenses.ampas;
++    maintainers = with lib.maintainers; [ paperdigits ];
++    mainProgram = "aces-container";
++    platforms = lib.platforms.all;
++  };
++}

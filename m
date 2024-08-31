@@ -1,19 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-pyright: migrate from nodePackages
-Date: Sat, 31 Aug 2024 06:18:46 +0000
-Message-ID: <327171.r2273764212@nixpkgs.nixlore.dev>
-In-Reply-To: <327171@nixpkgs.nixlore.dev>
-References: <327171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupysql: 0.10.11 -> 0.10.12
+Date: Sat, 31 Aug 2024 12:35:44 +0000
+Message-ID: <327089.c2322884781@nixpkgs.nixlore.dev>
+In-Reply-To: <327089@nixpkgs.nixlore.dev>
+References: <327089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327171#pullrequestreview-2273764212
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327089#issuecomment-2322884781
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bump! Building fine on ofborg:
 
-LGMT, though it would be nice if someone could test this on their coc.nvim installation
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+- python311Packages.jupysql on aarch64-darwin — Success
+- python311Packages.jupysql on aarch64-linux — Success
+- python311Packages.jupysql on x86_64-linux — Success

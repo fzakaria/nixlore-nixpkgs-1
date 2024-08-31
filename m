@@ -1,25 +1,17 @@
-From: "JaKooLit" <JaKooLit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Could not start systemd-vconsole-setup.service during boot
-Date: Fri, 30 Aug 2024 11:54:47 +0000
-Message-ID: <312452.c2320993345@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2024 18:38:41 +0000
+Message-ID: <312452.c2323010615@nixpkgs.nixlore.dev>
 In-Reply-To: <312452@nixpkgs.nixlore.dev>
 References: <312452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312452#issuecomment-2320993345
-X-GitHub-Login: JaKooLit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312452#issuecomment-2323010615
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-boot.kernelParams = [
-        "systemd.mask=systemd-vconsole-setup.service"
-        "systemd.mask=dev-tpmrm0.device"
-       ];      
-       
+Masking the service would prevent it from starting yes, so no error would occur. 
 
-
-Not sure if this is right way... 
-
-but this stopped that annoying 1.5 mins systemd counter adding startup time
- and error vconsole.. is gone
+Though I can confirm that boot time has been reduced significantly by this change. Thanks

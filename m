@@ -1,61 +1,27 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/telegraf: make sure ping executable is available when trying to ping
-Date: Sat, 31 Aug 2024 22:29:10 +0000
-Message-ID: <338690.patch.04e1a86c7878@nixpkgs.nixlore.dev>
-In-Reply-To: <338690@nixpkgs.nixlore.dev>
-References: <338690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llfuse: 1.5.0 -> 1.5.1
+Date: Sat, 31 Aug 2024 22:30:25 +0000
+Message-ID: <338642.rc1739928557@nixpkgs.nixlore.dev>
+In-Reply-To: <338642.patch.db088d92e31f@nixpkgs.nixlore.dev>
+References: <338642@nixpkgs.nixlore.dev> <338642.patch.db088d92e31f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338690/commits/04e1a86c7878ebc7f604c3dcafdd3dc07a15797f
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338642#discussion_r1739928557
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need ping to be in PATH of the service otherwise it can't ping. This commit
-adds it, conditional on one of the inputs being a ping task.
+> diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
+> @@ -15,7 +15,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "llfuse";
+> -  version = "1.5.0";
+> +  version = "1.5.1";
+>  
+>    format = "pyproject";
 
-(cherry picked from commit 934a337a13dd3400acfe778c3de52c75152c0c2b)
----
- nixos/modules/services/monitoring/telegraf.nix | 3 ++-
- nixos/tests/telegraf.nix                       | 7 +++++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/monitoring/telegraf.nix b/nixos/modules/services/monitoring/telegraf.nix
-index 8c51a2838e05..dfff80e1bac2 100644
---- a/nixos/modules/services/monitoring/telegraf.nix
-+++ b/nixos/modules/services/monitoring/telegraf.nix
-@@ -61,7 +61,8 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       wants = [ "network-online.target" ];
-       after = [ "network-online.target" ];
--      path = lib.optional (config.services.telegraf.extraConfig.inputs ? procstat) pkgs.procps;
-+      path = lib.optional (config.services.telegraf.extraConfig.inputs ? procstat) pkgs.procps
-+             ++ lib.optional (config.services.telegraf.extraConfig.inputs ? ping) pkgs.iputils;
-       serviceConfig = {
-         EnvironmentFile = config.services.telegraf.environmentFiles;
-         ExecStartPre = lib.optional (config.services.telegraf.environmentFiles != [])
-diff --git a/nixos/tests/telegraf.nix b/nixos/tests/telegraf.nix
-index c3cdb1645213..2ccad7af3f55 100644
---- a/nixos/tests/telegraf.nix
-+++ b/nixos/tests/telegraf.nix
-@@ -19,6 +19,12 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-         timeout = "5s";
-         data_format = "influx";
-       };
-+      inputs.ping = {
-+        urls = ["127.0.0.1"];
-+        count = 4;
-+        interval = "10s";
-+        timeout = 1.0;
-+      };
-       outputs.file.files = ["/tmp/metrics.out"];
-       outputs.file.data_format = "influx";
-     };
-@@ -29,5 +35,6 @@ import ./make-test-python.nix ({ pkgs, ...} : {
- 
-     machine.wait_for_unit("telegraf.service")
-     machine.wait_until_succeeds("grep -q example /tmp/metrics.out")
-+    machine.wait_until_succeeds("grep -q ping /tmp/metrics.out")
-   '';
- })
+```suggestion
+  pyproject = true;
+```

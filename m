@@ -1,36 +1,26 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbdev: init at 2024-12-13
-Date: Sat, 31 Aug 2024 03:34:07 +0000
-Message-ID: <334750.rc1739594470@nixpkgs.nixlore.dev>
-In-Reply-To: <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
-References: <334750@nixpkgs.nixlore.dev> <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2024 03:34:49 +0000
+Message-ID: <334750.rc1739594530@nixpkgs.nixlore.dev>
+In-Reply-To: <334750@nixpkgs.nixlore.dev>
+References: <334750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750#discussion_r1739594470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750#discussion_r1739594530
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbdev/package.nix b/pkgs/by-name/db/dbdev/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  cargoHash = "sha256-v7QHUCKJjfTiG8ZylBmJ0rWRaeU9imGJBQhcESzZyUM=";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29534,6 +29534,10 @@ with pkgs;
+>  
+>    dayon = callPackage ../applications/networking/remote/dayon { };
+>  
+> +  dbdev = callPackage ../by-name/db/dbdev/package.nix {
+> +    inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
+> +  };
 > +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  # Needed to get openssl-sys to use pkg-config.
-> +  OPENSSL_NO_VENDOR = 1;
-> +
-> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ SystemConfiguration ];
+>    ddgr = callPackage ../applications/misc/ddgr { };
 
-```suggestion
-  buildInputs = [ openssl ]
-    ++ lib.optionals stdenv.isDarwin [
-      darwin.apple_sdk.frameworks.SystemConfiguration
-    ];
-```
-
-You can pass `darwin` as an input and the add `SystemConfiguration` like this. See other packages in `pkgs/by-name`.
-
-(I think `nixfmt` would format it like this)
+By passing `darwin` as an input this is not necessary anymore.

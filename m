@@ -1,37 +1,53 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iso-image: Compress squashfs with zstd 19
-Date: Sat, 31 Aug 2024 18:39:23 +0000
-Message-ID: <338666.patch.d8295132355f@nixpkgs.nixlore.dev>
-In-Reply-To: <338666@nixpkgs.nixlore.dev>
-References: <338666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] snis: update to the newest commits and add assets
+Date: Sat, 31 Aug 2024 18:43:53 +0000
+Message-ID: <338667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338666/commits/d8295132355fc8b19871d56c4859548cf83275df
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338667
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49192ef7a3dd166fc176e8bf7ad74160b09d58b4)
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 06949bda1cb2..e516d8ea6f8b 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -506,12 +506,7 @@ in
-     };
- 
-     isoImage.squashfsCompression = mkOption {
--      default = with pkgs.stdenv.hostPlatform; "xz -Xdict-size 100% "
--                + lib.optionalString isx86 "-Xbcj x86"
--                # Untested but should also reduce size for these platforms
--                + lib.optionalString isAarch "-Xbcj arm"
--                + lib.optionalString (isPower && is32bit && isBigEndian) "-Xbcj powerpc"
--                + lib.optionalString (isSparc) "-Xbcj sparc";
-+      default = "zstd -Xcompression-level 19";
-       type = lib.types.nullOr lib.types.str;
-       description = ''
-         Compression settings to use for the squashfs nix store.
+`snis` is updated to the latest upstream.
+
+## Things done
+
+Since the code is using weak `crypt` hashing functions I've changed `libxcrypt` to `libxcrypt-legacy`. I've also simplified the build and added the additional assets with solar systems.
+
+CC @alyaeanyx
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338667
+base-commit: 3674a8e9f81c595cd33ab8e6e96fb1d737c3f01e

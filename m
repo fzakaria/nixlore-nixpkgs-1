@@ -1,15 +1,17 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_rpi02w: Add dtb for rpi-zero-2-w
-Date: Sat, 31 Aug 2024 15:33:55 +0000
-Message-ID: <338096.c2322935213@nixpkgs.nixlore.dev>
-In-Reply-To: <338096@nixpkgs.nixlore.dev>
-References: <338096@nixpkgs.nixlore.dev>
+Subject: Re: Opening Firefox opens Librewolf (if installed)
+Date: Sat, 31 Aug 2024 15:51:39 +0000
+Message-ID: <338537.c2322941848@nixpkgs.nixlore.dev>
+In-Reply-To: <338537@nixpkgs.nixlore.dev>
+References: <338537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338096#issuecomment-2322935213
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338537#issuecomment-2322941848
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TIL that ofBorg goes off on that. But I'm not sure what I tried that the desired effect. ofBorg remains a mystery to me.
+> How exactly are you launching firefox?
+
+Happens when launching via krunner and just typing Firefox into the terminal. I assume it happens with everything though.

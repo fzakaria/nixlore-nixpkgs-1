@@ -1,16 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-info: fix build
-Date: Sat, 31 Aug 2024 16:08:21 +0000
-Message-ID: <338155.c2322947543@nixpkgs.nixlore.dev>
-In-Reply-To: <338155@nixpkgs.nixlore.dev>
-References: <338155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: avoid qt&kde dev dependencies when build with kdeIntegration
+Date: Sat, 31 Aug 2024 16:12:45 +0000
+Message-ID: <338498.c2322949440@nixpkgs.nixlore.dev>
+In-Reply-To: <338498@nixpkgs.nixlore.dev>
+References: <338498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338155#issuecomment-2322947543
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338498#issuecomment-2322949440
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I found [this discussion](https://users.rust-lang.org/t/override-deny-warnings-from-command-line/108969/3) and according to this it needs to be `RUSTFLAGS="--cap-lints allow"`.
-With this it builds.. I'll push an update in a minute.
+I really don't trust that sed incantation tbh.

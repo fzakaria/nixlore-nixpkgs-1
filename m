@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim-unwrapped deravation problem
-Date: Sat, 31 Aug 2024 12:56:34 +0000
-Message-ID: <338582.c2322889665@nixpkgs.nixlore.dev>
-In-Reply-To: <338582@nixpkgs.nixlore.dev>
-References: <338582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrtools: fix riscv64-linux build
+Date: Sat, 31 Aug 2024 12:56:52 +0000
+Message-ID: <338586.c2322889722@nixpkgs.nixlore.dev>
+In-Reply-To: <338586@nixpkgs.nixlore.dev>
+References: <338586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338582#issuecomment-2322889665
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338586#issuecomment-2322889722
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should already be fixed in https://github.com/NixOS/nixpkgs/pull/334915
+@OfBorg build pkgsCross.riscv64.cdrtools

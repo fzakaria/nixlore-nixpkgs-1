@@ -1,17 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.garmin_connect: init at unstable-2024-08-31
-Date: Sat, 31 Aug 2024 08:37:40 +0000
-Message-ID: <338572.c2322829839@nixpkgs.nixlore.dev>
-In-Reply-To: <338572@nixpkgs.nixlore.dev>
-References: <338572@nixpkgs.nixlore.dev>
+Subject: services.flarum.createDatabaseLocally nukes an existing database
+Date: Sat, 31 Aug 2024 08:57:26 +0000
+Message-ID: <338577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338572#issuecomment-2322829839
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338577
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works as expected, except I had to use `python312Packages` instead of `python3Packages` to import the `propagatedBuildInputs`.
+Due to https://github.com/flarum/framework/issues/4018, ``services.flarum.createDatabaseLocally`` should be set to ``false`` by default and a warning added to the documentation.
 
-@mweinelt what to do about this?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338577

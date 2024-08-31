@@ -1,690 +1,857 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] gnome-session: Move from gnome scope to top-level
-Date: Sat, 31 Aug 2024 09:29:55 +0000
-Message-ID: <338583.patch.67b967a7cc02@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] gnome-control-center: Move from gnome scope to top-level
+Date: Sat, 31 Aug 2024 09:29:56 +0000
+Message-ID: <338583.patch.8416853685c5@nixpkgs.nixlore.dev>
 In-Reply-To: <338583@nixpkgs.nixlore.dev>
 References: <338583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338583/commits/67b967a7cc027ac9cc0cfc46f05fe18245a90839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338583/commits/8416853685c5420630b5c155202a2bcaf81c281b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/xdg/portal.nix           |   2 +-
- .../services/x11/desktop-managers/gnome.nix   |  12 +-
- .../x11/desktop-managers/pantheon.nix         |   2 +-
- .../services/x11/display-managers/gdm.nix     |   4 +-
- .../window-managers/phosh/default.nix         |   5 +-
- pkgs/by-name/gn/gnome-session/ctl.nix         |  43 ++++++
- pkgs/by-name/gn/gnome-session/fix-paths.patch |  35 +++++
- pkgs/by-name/gn/gnome-session/package.nix     | 141 +++++++++++++++++
- .../desktops/gnome/core/gnome-session/ctl.nix |  43 ------
- .../gnome/core/gnome-session/default.nix      | 142 ------------------
- .../gnome/core/gnome-session/fix-paths.patch  |  35 -----
+ .../services/x11/desktop-managers/gnome.nix   |   4 +-
+ .../services/x11/display-managers/gdm.nix     |   2 +-
+ .../window-managers/phosh/default.nix         |   4 +-
+ .../gn/gnome-control-center/package.nix       | 220 +++++++++++++++++
+ .../gn/gnome-control-center/paths.patch       | 143 ++++++++++++
+ .../core/gnome-control-center/default.nix     | 221 ------------------
+ .../core/gnome-control-center/paths.patch     | 143 ------------
  pkgs/desktops/gnome/default.nix               |   3 +-
- pkgs/desktops/pantheon/default.nix            |   4 +-
- pkgs/top-level/all-packages.nix               |   2 +-
- 14 files changed, 235 insertions(+), 238 deletions(-)
- create mode 100644 pkgs/by-name/gn/gnome-session/ctl.nix
- create mode 100644 pkgs/by-name/gn/gnome-session/fix-paths.patch
- create mode 100644 pkgs/by-name/gn/gnome-session/package.nix
- delete mode 100644 pkgs/desktops/gnome/core/gnome-session/ctl.nix
- delete mode 100644 pkgs/desktops/gnome/core/gnome-session/default.nix
- delete mode 100644 pkgs/desktops/gnome/core/gnome-session/fix-paths.patch
+ 8 files changed, 369 insertions(+), 371 deletions(-)
+ create mode 100644 pkgs/by-name/gn/gnome-control-center/package.nix
+ create mode 100644 pkgs/by-name/gn/gnome-control-center/paths.patch
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-control-center/default.nix
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-control-center/paths.patch
 
-diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-index ec4e13169fa3..7e66a32c7db2 100644
---- a/nixos/modules/config/xdg/portal.nix
-+++ b/nixos/modules/config/xdg/portal.nix
-@@ -83,7 +83,7 @@ in
-     configPackages = mkOption {
-       type = types.listOf types.package;
-       default = [ ];
--      example = lib.literalExpression "[ pkgs.gnome.gnome-session ]";
-+      example = lib.literalExpression "[ pkgs.gnome-session ]";
-       description = ''
-         List of packages that provide XDG desktop portal configuration, usually in
-         the form of `share/xdg-desktop-portal/$desktop-portals.conf`.
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index aafd230deb36..8daa67e27eeb 100644
+index 8daa67e27eeb..0371b24a82c2 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -123,7 +123,7 @@ in
-         description = "List of packages for which gsettings are overridden.";
-       };
- 
--      debug = mkEnableOption "gnome-session debug messages";
-+      debug = mkEnableOption "pkgs.gnome-session debug messages";
- 
-       flashback = {
-         enableMetacity = mkEnableOption "the standard GNOME Flashback session with Metacity";
-@@ -196,7 +196,7 @@ in
-       services.gnome.core-shell.enable = true;
-       services.gnome.core-utilities.enable = mkDefault true;
- 
--      services.displayManager.sessionPackages = [ pkgs.gnome.gnome-session.sessions ];
-+      services.displayManager.sessionPackages = [ pkgs.gnome-session.sessions ];
- 
-       environment.extraInit = ''
-         ${lib.concatMapStrings (p: ''
-@@ -249,7 +249,7 @@ in
-       ]
-       # For /share/applications/${wmName}.desktop
-       ++ (map (wm: gnome-flashback.mkWmApplication { inherit (wm) wmName wmLabel wmCommand; }) flashbackWms)
--      # For /share/gnome-session/sessions/gnome-flashback-${wmName}.session
-+      # For /share/pkgs.gnome-session/sessions/gnome-flashback-${wmName}.session
-       ++ (map (wm: gnome-flashback.mkGnomeSession { inherit (wm) wmName wmLabel enableGnomePanel; }) flashbackWms);
-     })
- 
-@@ -287,7 +287,7 @@ in
-           buildPortalsInGnome = false;
-         })
-       ];
--      xdg.portal.configPackages = mkDefault [ pkgs.gnome.gnome-session ];
-+      xdg.portal.configPackages = mkDefault [ pkgs.gnome-session ];
- 
-       networking.networkmanager.enable = mkDefault true;
- 
-@@ -329,8 +329,8 @@ in
-       services.gvfs.enable = true;
-       services.system-config-printer.enable = (lib.mkIf config.services.printing.enable (mkDefault true));
- 
--      systemd.packages = with pkgs.gnome; [
--        gnome-session
-+      systemd.packages = [
-+        pkgs.gnome-session
-         pkgs.gnome-shell
-       ];
- 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index a401af9b7e18..55d5c2cb292d 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -177,7 +177,7 @@ in
-         pkgs.pantheon.mutter
-       ];
-       systemd.packages = with pkgs; [
--        gnome.gnome-session
-+        gnome-session
-         pantheon.gala
-         pantheon.gnome-settings-daemon
-         pantheon.elementary-session-settings
+@@ -371,13 +371,13 @@ in
+           mandatoryPackages = [
+             pkgs.gnome-shell
+           ];
+-          optionalPackages = with pkgs.gnome; [
++          optionalPackages = [
+             pkgs.adwaita-icon-theme
+             nixos-background-info
+             pkgs.gnome-backgrounds
+             pkgs.gnome-bluetooth
+             pkgs.gnome-color-manager
+-            gnome-control-center
++            pkgs.gnome-control-center
+             pkgs.gnome-shell-extensions
+             pkgs.gnome-tour # GNOME Shell detects the .desktop file on first log-in.
+             pkgs.gnome-user-docs
 diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 36567d993752..f1ce5bb3b6bb 100644
+index f1ce5bb3b6bb..c454b110776b 100644
 --- a/nixos/modules/services/x11/display-managers/gdm.nix
 +++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -183,7 +183,7 @@ in
-     # Otherwise GDM will not be able to start correctly and display Wayland sessions
-     systemd.packages = with pkgs.gnome; [
-       gdm
--      gnome-session
-+      pkgs.gnome-session
-       pkgs.gnome-shell
-     ];
-     environment.systemPackages = [ pkgs.adwaita-icon-theme ];
-@@ -236,7 +236,7 @@ in
-       EnvironmentFile = "-/etc/locale.conf";
-     };
- 
--    systemd.services.display-manager.path = [ pkgs.gnome.gnome-session ];
-+    systemd.services.display-manager.path = [ pkgs.gnome-session ];
- 
-     # Allow choosing an user account
-     services.accounts-daemon.enable = true;
+@@ -153,7 +153,7 @@ in
+           XDG_DATA_DIRS = lib.makeSearchPath "share" [
+             gdm # for gnome-login.session
+             config.services.displayManager.sessionData.desktops
+-            pkgs.gnome.gnome-control-center # for accessibility icon
++            pkgs.gnome-control-center # for accessibility icon
+             pkgs.adwaita-icon-theme
+             pkgs.hicolor-icon-theme # empty icon theme as a base
+           ];
 diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-index 28ffcbe2578c..365ef32b89e5 100644
+index 365ef32b89e5..0f0996a0dd5d 100644
 --- a/pkgs/applications/window-managers/phosh/default.nix
 +++ b/pkgs/applications/window-managers/phosh/default.nix
-@@ -20,6 +20,7 @@
- , gnome
+@@ -17,8 +17,8 @@
+ , evince
+ , glib
+ , gtk4
+-, gnome
  , gnome-bluetooth
++, gnome-control-center
  , gnome-desktop
-+, gnome-session
+ , gnome-session
  , gnome-shell
- , gcr
- , pam
-@@ -76,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     polkit
+     gmobile
      gnome-bluetooth
-     gnome.gnome-control-center
+-    gnome.gnome-control-center
++    gnome-control-center
      gnome-desktop
--    gnome.gnome-session
-+    gnome-session
+     gnome-session
      gtk4
-     pam
-     systemd
-@@ -112,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gnome-shell}"
--      --set GNOME_SESSION "${gnome.gnome-session}/bin/gnome-session"
-+      --set GNOME_SESSION "${gnome-session}/bin/gnome-session"
-     )
-   '';
- 
-diff --git a/pkgs/by-name/gn/gnome-session/ctl.nix b/pkgs/by-name/gn/gnome-session/ctl.nix
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
 new file mode 100644
-index 000000000000..fbdad96f9236
+index 000000000000..d5b1dd84c925
 --- /dev/null
-+++ b/pkgs/by-name/gn/gnome-session/ctl.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  glib,
-+  systemd,
-+  wrapGAppsHook3,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-session-ctl";
-+  version = "42.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nix-community";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-XGJVmlxqbJ/1frbzn2TI7BJm449xeLk43xMMqFsLYko=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    systemd
-+  ];
-+
-+  meta = with lib; {
-+    description = "gnome-session-ctl extracted from gnome-session for nixpkgs";
-+    homepage = "https://github.com/nix-community/gnome-session-ctl";
-+    license = licenses.gpl2Plus;
-+    maintainers = teams.gnome.members;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/gn/gnome-session/fix-paths.patch b/pkgs/by-name/gn/gnome-session/fix-paths.patch
-new file mode 100644
-index 000000000000..38805c645b95
---- /dev/null
-+++ b/pkgs/by-name/gn/gnome-session/fix-paths.patch
-@@ -0,0 +1,35 @@
-+diff --git a/gnome-session/gnome-session.in b/gnome-session/gnome-session.in
-+index b4b1f8fa..99d52cba 100755
-+--- a/gnome-session/gnome-session.in
-++++ b/gnome-session/gnome-session.in
-+@@ -4,13 +4,15 @@ if [ "x$XDG_SESSION_TYPE" = "xwayland" ] &&
-+    [ "x$XDG_SESSION_CLASS" != "xgreeter" ] &&
-+    [  -n "$SHELL" ]; then
-+   if [ "$1" != '-l' ]; then
-+-    exec bash -c "exec -l '$SHELL' -c '$0 -l $*'"
-++    # Make sure the shell actually sets up the environment.
-++    unset __NIXOS_SET_ENVIRONMENT_DONE
-++    exec @bash@ -c "exec -l '$SHELL' -c '$0 -l $*'"
-+   else
-+     shift
-+   fi
-+ fi
-+ 
-+-SETTING=$(G_MESSAGES_DEBUG='' gsettings get org.gnome.system.locale region)
-++SETTING=$(G_MESSAGES_DEBUG='' @gsettings@ get org.gnome.system.locale region)
-+ REGION=${SETTING#\'}
-+ REGION=${REGION%\'}
-+ 
-+diff --git a/gnome-session/main.c b/gnome-session/main.c
-+index a460a849..9d07898f 100644
-+--- a/gnome-session/main.c
-++++ b/gnome-session/main.c
-+@@ -215,7 +215,7 @@ require_dbus_session (int      argc,
-+         }
-+         new_argv[i + 2] = NULL;
-+         
-+-        if (!execvp ("dbus-launch", new_argv)) {
-++        if (!execvp ("@dbusLaunch@", new_argv)) {
-+                 g_set_error (error, 
-+                              G_SPAWN_ERROR,
-+                              G_SPAWN_ERROR_FAILED,
-diff --git a/pkgs/by-name/gn/gnome-session/package.nix b/pkgs/by-name/gn/gnome-session/package.nix
-new file mode 100644
-index 000000000000..87bf26868f4c
---- /dev/null
-+++ b/pkgs/by-name/gn/gnome-session/package.nix
-@@ -0,0 +1,141 @@
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -0,0 +1,220 @@
 +{
 +  fetchurl,
 +  lib,
 +  stdenv,
 +  substituteAll,
++  accountsservice,
++  adwaita-icon-theme,
++  colord,
++  colord-gtk4,
++  cups,
++  dbus,
++  docbook-xsl-nons,
++  fontconfig,
++  gdk-pixbuf,
++  gettext,
++  glib,
++  glib-networking,
++  gcr_4,
++  glibc,
++  gnome-bluetooth,
++  gnome-color-manager,
++  gnome-desktop,
++  gnome-online-accounts,
++  gnome-settings-daemon,
++  gnome-tecla,
++  gnome,
++  gsettings-desktop-schemas,
++  gsound,
++  gst_all_1,
++  gtk4,
++  ibus,
++  json-glib,
++  libgtop,
++  libgudev,
++  libadwaita,
++  libkrb5,
++  libjxl,
++  libpulseaudio,
++  libpwquality,
++  librsvg,
++  webp-pixbuf-loader,
++  libsecret,
++  libsoup_3,
++  libwacom,
++  libXi,
++  libxml2,
++  libxslt,
 +  meson,
++  modemmanager,
++  mutter,
++  networkmanager,
++  networkmanagerapplet,
++  libnma-gtk4,
 +  ninja,
 +  pkg-config,
-+  gnome,
-+  adwaita-icon-theme,
-+  glib,
-+  gtk3,
-+  gsettings-desktop-schemas,
-+  gnome-desktop,
-+  gnome-settings-daemon,
-+  gnome-shell,
-+  dbus,
-+  json-glib,
-+  libICE,
-+  xmlto,
-+  docbook_xsl,
-+  docbook_xml_dtd_412,
++  polkit,
 +  python3,
-+  libxslt,
-+  gettext,
-+  makeWrapper,
-+  systemd,
-+  xorg,
++  samba,
++  setxkbmap,
++  shadow,
++  shared-mime-info,
++  sound-theme-freedesktop,
++  tracker,
++  tracker-miners,
++  tzdata,
++  udisks2,
++  upower,
 +  libepoxy,
-+  bash,
-+  gnome-session-ctl,
++  gnome-user-share,
++  gnome-remote-desktop,
++  wrapGAppsHook4,
++  xorgserver,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gnome-session";
-+  # Also bump ./ctl.nix when bumping major version.
-+  version = "46.0";
-+
-+  outputs = [
-+    "out"
-+    "sessions"
-+  ];
++  pname = "gnome-control-center";
++  version = "46.4";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/gnome-session/${lib.versions.major finalAttrs.version}/gnome-session-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-xuFiSvYJC8ThoZH+Imir+nqN4HgxynpX8hfmeb97mlQ=";
++    url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Wb0wWDl3v6KOVCJ+7iEeqG9If81tORXtIfWTJCZxAeA=";
 +  };
 +
 +  patches = [
 +    (substituteAll {
-+      src = ./fix-paths.patch;
-+      gsettings = "${glib.bin}/bin/gsettings";
-+      dbusLaunch = "${dbus.lib}/bin/dbus-launch";
-+      bash = "${bash}/bin/bash";
++      src = ./paths.patch;
++      gcm = gnome-color-manager;
++      inherit glibc tzdata shadow;
++      inherit cups networkmanagerapplet;
 +    })
 +  ];
 +
 +  nativeBuildInputs = [
++    docbook-xsl-nons
++    gettext
++    libxslt
 +    meson
 +    ninja
 +    pkg-config
-+    gettext
-+    makeWrapper
-+    xmlto
-+    libxslt
-+    docbook_xsl
-+    docbook_xml_dtd_412
 +    python3
-+    dbus # for DTD
++    shared-mime-info
++    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    glib
-+    gtk3
-+    libICE
-+    gnome-desktop
-+    json-glib
-+    xorg.xtrans
++    accountsservice
 +    adwaita-icon-theme
++    colord
++    colord-gtk4
++    cups
++    fontconfig
++    gdk-pixbuf
++    glib
++    glib-networking
++    gcr_4
++    gnome-bluetooth
++    gnome-desktop
++    gnome-online-accounts
++    gnome-remote-desktop # optional, sharing panel
 +    gnome-settings-daemon
++    gnome-tecla
++    gnome-user-share # optional, sharing panel
 +    gsettings-desktop-schemas
-+    systemd
++    gsound
++    gtk4
++    ibus
++    json-glib
 +    libepoxy
++    libgtop
++    libgudev
++    libadwaita
++    libkrb5
++    libnma-gtk4
++    libpulseaudio
++    libpwquality
++    librsvg
++    libsecret
++    libsoup_3
++    libwacom
++    libXi
++    libxml2
++    modemmanager
++    mutter # schemas for the keybindings
++    networkmanager
++    polkit
++    samba
++    tracker
++    tracker-miners # for search locations dialog
++    udisks2
++    upower
++    # For animations in Mouse panel.
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
 +  ];
 +
-+  postPatch = ''
-+    chmod +x meson_post_install.py # patchShebangs requires executable file
-+    patchShebangs meson_post_install.py
++  nativeCheckInputs = [
++    dbus
++    python3.pkgs.pygobject3 # for test-networkmanager-service.py
++    python3.pkgs.python-dbusmock
++    setxkbmap
++    xorgserver # for Xvfb
++  ];
 +
-+    # Use our provided `gnome-session-ctl`
-+    original="@libexecdir@/gnome-session-ctl"
-+    replacement="${gnome-session-ctl}/libexec/gnome-session-ctl"
++  doCheck = true;
 +
-+    find data/ -type f -name "*.service.in" -exec sed -i \
-+      -e s,$original,$replacement,g \
-+      {} +
++  preConfigure = ''
++    # For ITS rules
++    addToSearchPath "XDG_DATA_DIRS" "${polkit.out}/share"
 +  '';
 +
-+  # We move the GNOME sessions to another output since gnome-session is a dependency of
-+  # GDM itself. If we do not hide them, it will show broken GNOME sessions when GDM is
-+  # enabled without proper GNOME installation.
++  preCheck = ''
++    # Basically same as https://github.com/NixOS/nixpkgs/pull/141299
++    export ADW_DISABLE_PORTAL=1
++    export XDG_DATA_DIRS=${glib.getSchemaDataDirPath gsettings-desktop-schemas}
++  '';
++
 +  postInstall = ''
-+    mkdir $sessions
-+    moveToOutput share/wayland-sessions "$sessions"
-+    moveToOutput share/xsessions "$sessions"
-+
-+    # Our provided one is being used
-+    rm -rf $out/libexec/gnome-session-ctl
++    # Pull in WebP and JXL support for gnome-backgrounds.
++    # In postInstall to run before gappsWrapperArgsHook.
++    export GDK_PIXBUF_MODULE_FILE="${
++      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++        extraLoaders = [
++          libjxl
++          librsvg
++          webp-pixbuf-loader
++        ];
++      }
++    }"
 +  '';
 +
-+  # `bin/gnome-session` will reset the environment when run in wayland, we
-+  # therefor wrap `libexec/gnome-session-binary` instead which is the actual
-+  # binary needing wrapping
 +  preFixup = ''
-+    wrapProgram "$out/libexec/gnome-session-binary" \
-+      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-+      --suffix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
-+      --suffix XDG_DATA_DIRS : "${gnome-shell}/share" \
-+      --suffix XDG_CONFIG_DIRS : "${gnome-settings-daemon}/etc/xdg"
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "${sound-theme-freedesktop}/share"
++      # Thumbnailers (for setting user profile pictures)
++      --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
++      --prefix XDG_DATA_DIRS : "${librsvg}/share"
++      # WM keyboard shortcuts
++      --prefix XDG_DATA_DIRS : "${mutter}/share"
++    )
++    for i in $out/share/applications/*; do
++      substituteInPlace $i --replace "Exec=gnome-control-center" "Exec=$out/bin/gnome-control-center"
++    done
 +  '';
 +
 +  separateDebugInfo = true;
 +
 +  passthru = {
 +    updateScript = gnome.updateScript {
-+      packageName = "gnome-session";
++      packageName = "gnome-control-center";
 +    };
-+    providedSessions = [
-+      "gnome"
-+      "gnome-xorg"
-+    ];
 +  };
 +
 +  meta = with lib; {
-+    description = "GNOME session manager";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-session";
++    description = "Utilities to configure the GNOME desktop";
++    mainProgram = "gnome-control-center";
 +    license = licenses.gpl2Plus;
 +    maintainers = teams.gnome.members;
 +    platforms = platforms.linux;
 +  };
 +})
-diff --git a/pkgs/desktops/gnome/core/gnome-session/ctl.nix b/pkgs/desktops/gnome/core/gnome-session/ctl.nix
+diff --git a/pkgs/by-name/gn/gnome-control-center/paths.patch b/pkgs/by-name/gn/gnome-control-center/paths.patch
+new file mode 100644
+index 000000000000..41dd5979aa4b
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-control-center/paths.patch
+@@ -0,0 +1,143 @@
++diff --git a/panels/color/cc-color-panel.c b/panels/color/cc-color-panel.c
++index f6c84e3d2..cd897f8f5 100644
++--- a/panels/color/cc-color-panel.c
+++++ b/panels/color/cc-color-panel.c
++@@ -614,7 +614,7 @@ gcm_prefs_calibrate_cb (CcColorPanel *self)
++ 
++   /* run with modal set */
++   argv = g_ptr_array_new_with_free_func (g_free);
++-  g_ptr_array_add (argv, g_strdup ("gcm-calibrate"));
+++  g_ptr_array_add (argv, g_build_filename ("@gcm@", "bin", "gcm-calibrate", NULL));
++   g_ptr_array_add (argv, g_strdup ("--device"));
++   g_ptr_array_add (argv, g_strdup (cd_device_get_id (self->current_device)));
++   g_ptr_array_add (argv, g_strdup ("--parent-window"));
++@@ -989,7 +989,7 @@ gcm_prefs_profile_view (CcColorPanel *self, CdProfile *profile)
++ 
++   /* open up gcm-viewer as a info pane */
++   argv = g_ptr_array_new_with_free_func (g_free);
++-  g_ptr_array_add (argv, g_strdup ("gcm-viewer"));
+++  g_ptr_array_add (argv, g_build_filename ("@gcm@", "bin", "gcm-viewer", NULL));
++   g_ptr_array_add (argv, g_strdup ("--profile"));
++   g_ptr_array_add (argv, g_strdup (cd_profile_get_id (profile)));
++   g_ptr_array_add (argv, g_strdup ("--parent-window"));
++@@ -1221,15 +1221,12 @@ gcm_prefs_device_clicked (CcColorPanel *self, CdDevice *device)
++ static void
++ gcm_prefs_profile_clicked (CcColorPanel *self, CdProfile *profile, CdDevice *device)
++ {
++-  g_autofree gchar *s = NULL;
++-
++   /* get profile */
++   g_debug ("selected profile = %s",
++      cd_profile_get_filename (profile));
++ 
++   /* allow getting profile info */
++-  if (cd_profile_get_filename (profile) != NULL &&
++-      (s = g_find_program_in_path ("gcm-viewer")) != NULL)
+++  if (cd_profile_get_filename (profile) != NULL)
++     gtk_widget_set_sensitive (self->toolbutton_profile_view, TRUE);
++   else
++     gtk_widget_set_sensitive (self->toolbutton_profile_view, FALSE);
++diff --git a/panels/system/datetime/tz.h b/panels/system/datetime/tz.h
++index feef16580..4b88ef7b1 100644
++--- a/panels/system/datetime/tz.h
+++++ b/panels/system/datetime/tz.h
++@@ -27,11 +27,7 @@
++ 
++ G_BEGIN_DECLS
++ 
++-#ifndef __sun
++-#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
++-#else
++-#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
++-#endif
+++#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
++ 
++ typedef struct _TzDB TzDB;
++ typedef struct _TzLocation TzLocation;
++diff --git a/panels/network/connection-editor/net-connection-editor.c b/panels/network/connection-editor/net-connection-editor.c
++index ec5a905a5..689fdbebe 100644
++--- a/panels/network/connection-editor/net-connection-editor.c
+++++ b/panels/network/connection-editor/net-connection-editor.c
++@@ -377,7 +377,7 @@ net_connection_editor_do_fallback (NetConnectionEditor *self, const gchar *type)
++         GPid child_pid;
++ 
++         builder = g_strv_builder_new ();
++-        g_strv_builder_add (builder, "nm-connection-editor");
+++        g_strv_builder_add (builder, "@networkmanagerapplet@/bin/nm-connection-editor");
++ 
++         if (self->is_new_connection) {
++                 g_autofree gchar *type_str = NULL;
++diff --git a/panels/network/net-device-mobile.c b/panels/network/net-device-mobile.c
++index 166670224..36f720d36 100644
++--- a/panels/network/net-device-mobile.c
+++++ b/panels/network/net-device-mobile.c
++@@ -521,7 +521,7 @@ options_button_clicked_cb (NetDeviceMobile *self)
++ 
++         connection = net_device_get_find_connection (self->client, self->device);
++         uuid = nm_connection_get_uuid (connection);
++-        cmdline = g_strdup_printf ("nm-connection-editor --edit %s", uuid);
+++        cmdline = g_strdup_printf ("@networkmanagerapplet@/bin/nm-connection-editor --edit %s", uuid);
++         g_debug ("Launching '%s'\n", cmdline);
++         if (!g_spawn_command_line_async (cmdline, &error))
++                 g_warning ("Failed to launch nm-connection-editor: %s", error->message);
++@@ -810,7 +810,7 @@ net_device_mobile_init (NetDeviceMobile *self)
++ 
++         self->cancellable = g_cancellable_new ();
++ 
++-        path = g_find_program_in_path ("nm-connection-editor");
+++        path = g_find_program_in_path ("@networkmanagerapplet@/bin/nm-connection-editor");
++         gtk_widget_set_visible (GTK_WIDGET (self->options_button), path != NULL);
++ }
++ 
++diff --git a/panels/printers/pp-host.c b/panels/printers/pp-host.c
++index a31a606e3..ed5133d29 100644
++--- a/panels/printers/pp-host.c
+++++ b/panels/printers/pp-host.c
++@@ -256,7 +256,7 @@ _pp_host_get_snmp_devices_thread (GTask        *task,
++   devices = g_ptr_array_new_with_free_func (g_object_unref);
++ 
++   argv = g_new0 (gchar *, 3);
++-  argv[0] = g_strdup ("/usr/lib/cups/backend/snmp");
+++  argv[0] = g_strdup ("@cups@/lib/cups/backend/snmp");
++   argv[1] = g_strdup (priv->hostname);
++ 
++   /* Use SNMP to get printer's informations */
++diff --git a/panels/system/users/run-passwd.c b/panels/system/users/run-passwd.c
++index edbc99830..1e1d90141 100644
++--- a/panels/system/users/run-passwd.c
+++++ b/panels/system/users/run-passwd.c
++@@ -152,7 +152,7 @@ spawn_passwd (PasswdHandler *passwd_handler, GError **error)
++         gchar  **envp;
++         gint    my_stdin, my_stdout;
++ 
++-        argv[0] = "/usr/bin/passwd";    /* Is it safe to rely on a hard-coded path? */
+++        argv[0] = "/run/wrappers/bin/passwd";    /* Is it safe to rely on a hard-coded path? */
++         argv[1] = NULL;
++ 
++         envp = g_get_environ ();
++diff --git a/panels/system/users/user-utils.c b/panels/system/users/user-utils.c
++index 5b7bc1f02..13ffe6ca8 100644
++--- a/panels/system/users/user-utils.c
+++++ b/panels/system/users/user-utils.c
++@@ -215,7 +215,7 @@ is_valid_username_async (const gchar *username,
++          * future, so it would be nice to have some official way for this
++          * instead of relying on the current "--login" implementation.
++          */
++-        argv[0] = "/usr/sbin/usermod";
+++        argv[0] = "@shadow@/bin/usermod";
++         argv[1] = "--login";
++         argv[2] = data->username;
++         argv[3] = "--";
++diff --git a/tests/datetime/test-endianess.c b/tests/datetime/test-endianess.c
++index 9cb92007a..84d2f0fa3 100644
++--- a/tests/datetime/test-endianess.c
+++++ b/tests/datetime/test-endianess.c
++@@ -26,7 +26,7 @@ test_endianess (void)
++ 	g_autoptr(GDir) dir = NULL;
++ 	const char *name;
++ 
++-	dir = g_dir_open ("/usr/share/i18n/locales/", 0, NULL);
+++	dir = g_dir_open ("@glibc@/share/i18n/locales/", 0, NULL);
++ 	if (dir == NULL) {
++ 		/* Try with /usr/share/locale/
++ 		 * https://bugzilla.gnome.org/show_bug.cgi?id=646780 */
+diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
 deleted file mode 100644
-index fbdad96f9236..000000000000
---- a/pkgs/desktops/gnome/core/gnome-session/ctl.nix
+index 47ce218c6dd7..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  meson,
--  ninja,
--  pkg-config,
--  glib,
--  systemd,
--  wrapGAppsHook3,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "gnome-session-ctl";
--  version = "42.0";
--
--  src = fetchFromGitHub {
--    owner = "nix-community";
--    repo = pname;
--    rev = version;
--    hash = "sha256-XGJVmlxqbJ/1frbzn2TI7BJm449xeLk43xMMqFsLYko=";
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    wrapGAppsHook3
--  ];
--
--  buildInputs = [
--    glib
--    systemd
--  ];
--
--  meta = with lib; {
--    description = "gnome-session-ctl extracted from gnome-session for nixpkgs";
--    homepage = "https://github.com/nix-community/gnome-session-ctl";
--    license = licenses.gpl2Plus;
--    maintainers = teams.gnome.members;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/desktops/gnome/core/gnome-session/default.nix b/pkgs/desktops/gnome/core/gnome-session/default.nix
-deleted file mode 100644
-index 841458f94037..000000000000
---- a/pkgs/desktops/gnome/core/gnome-session/default.nix
-+++ /dev/null
-@@ -1,142 +0,0 @@
+@@ -1,221 +0,0 @@
 -{
 -  fetchurl,
 -  lib,
 -  stdenv,
 -  substituteAll,
+-  accountsservice,
+-  adwaita-icon-theme,
+-  colord,
+-  colord-gtk4,
+-  cups,
+-  dbus,
+-  docbook-xsl-nons,
+-  fontconfig,
+-  gdk-pixbuf,
+-  gettext,
+-  glib,
+-  glib-networking,
+-  gcr_4,
+-  glibc,
+-  gnome-bluetooth,
+-  gnome-color-manager,
+-  gnome-desktop,
+-  gnome-online-accounts,
+-  gnome-settings-daemon,
+-  gnome-tecla,
+-  gnome,
+-  gsettings-desktop-schemas,
+-  gsound,
+-  gst_all_1,
+-  gtk4,
+-  ibus,
+-  json-glib,
+-  libgtop,
+-  libgudev,
+-  libadwaita,
+-  libkrb5,
+-  libjxl,
+-  libpulseaudio,
+-  libpwquality,
+-  librsvg,
+-  webp-pixbuf-loader,
+-  libsecret,
+-  libsoup_3,
+-  libwacom,
+-  libXi,
+-  libxml2,
+-  libxslt,
 -  meson,
+-  modemmanager,
+-  mutter,
+-  networkmanager,
+-  networkmanagerapplet,
+-  libnma-gtk4,
 -  ninja,
 -  pkg-config,
--  gnome,
--  adwaita-icon-theme,
--  glib,
--  gtk3,
--  gsettings-desktop-schemas,
--  gnome-desktop,
--  gnome-settings-daemon,
--  gnome-shell,
--  dbus,
--  json-glib,
--  libICE,
--  xmlto,
--  docbook_xsl,
--  docbook_xml_dtd_412,
+-  polkit,
 -  python3,
--  libxslt,
--  gettext,
--  makeWrapper,
--  systemd,
--  xorg,
+-  samba,
+-  setxkbmap,
+-  shadow,
+-  shared-mime-info,
+-  sound-theme-freedesktop,
+-  tracker,
+-  tracker-miners,
+-  tzdata,
+-  udisks2,
+-  upower,
 -  libepoxy,
--  bash,
--  gnome-session-ctl,
+-  gnome-user-share,
+-  gnome-remote-desktop,
+-  wrapGAppsHook4,
+-  xorgserver,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "gnome-session";
--  # Also bump ./ctl.nix when bumping major version.
--  version = "46.0";
--
--  outputs = [
--    "out"
--    "sessions"
--  ];
+-  pname = "gnome-control-center";
+-  version = "46.4";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/gnome-session/${lib.versions.major finalAttrs.version}/gnome-session-${finalAttrs.version}.tar.xz";
--    hash = "sha256-xuFiSvYJC8ThoZH+Imir+nqN4HgxynpX8hfmeb97mlQ=";
+-    url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Wb0wWDl3v6KOVCJ+7iEeqG9If81tORXtIfWTJCZxAeA=";
 -  };
 -
 -  patches = [
 -    (substituteAll {
--      src = ./fix-paths.patch;
--      gsettings = "${glib.bin}/bin/gsettings";
--      dbusLaunch = "${dbus.lib}/bin/dbus-launch";
--      bash = "${bash}/bin/bash";
+-      src = ./paths.patch;
+-      gcm = gnome-color-manager;
+-      inherit glibc tzdata shadow;
+-      inherit cups networkmanagerapplet;
 -    })
 -  ];
 -
 -  nativeBuildInputs = [
+-    docbook-xsl-nons
+-    gettext
+-    libxslt
 -    meson
 -    ninja
 -    pkg-config
--    gettext
--    makeWrapper
--    xmlto
--    libxslt
--    docbook_xsl
--    docbook_xml_dtd_412
 -    python3
--    dbus # for DTD
+-    shared-mime-info
+-    wrapGAppsHook4
 -  ];
 -
 -  buildInputs = [
--    glib
--    gtk3
--    libICE
--    gnome-desktop
--    json-glib
--    xorg.xtrans
+-    accountsservice
 -    adwaita-icon-theme
+-    colord
+-    colord-gtk4
+-    cups
+-    fontconfig
+-    gdk-pixbuf
+-    glib
+-    glib-networking
+-    gcr_4
+-    gnome-bluetooth
+-    gnome-desktop
+-    gnome-online-accounts
+-    gnome-remote-desktop # optional, sharing panel
 -    gnome-settings-daemon
+-    gnome-tecla
+-    gnome-user-share # optional, sharing panel
 -    gsettings-desktop-schemas
--    systemd
+-    gsound
+-    gtk4
+-    ibus
+-    json-glib
 -    libepoxy
+-    libgtop
+-    libgudev
+-    libadwaita
+-    libkrb5
+-    libnma-gtk4
+-    libpulseaudio
+-    libpwquality
+-    librsvg
+-    libsecret
+-    libsoup_3
+-    libwacom
+-    libXi
+-    libxml2
+-    modemmanager
+-    mutter # schemas for the keybindings
+-    networkmanager
+-    polkit
+-    samba
+-    tracker
+-    tracker-miners # for search locations dialog
+-    udisks2
+-    upower
+-    # For animations in Mouse panel.
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
 -  ];
 -
--  postPatch = ''
--    chmod +x meson_post_install.py # patchShebangs requires executable file
--    patchShebangs meson_post_install.py
+-  nativeCheckInputs = [
+-    dbus
+-    python3.pkgs.pygobject3 # for test-networkmanager-service.py
+-    python3.pkgs.python-dbusmock
+-    setxkbmap
+-    xorgserver # for Xvfb
+-  ];
 -
--    # Use our provided `gnome-session-ctl`
--    original="@libexecdir@/gnome-session-ctl"
--    replacement="${gnome-session-ctl}/libexec/gnome-session-ctl"
+-  doCheck = true;
 -
--    find data/ -type f -name "*.service.in" -exec sed -i \
--      -e s,$original,$replacement,g \
--      {} +
+-  preConfigure = ''
+-    # For ITS rules
+-    addToSearchPath "XDG_DATA_DIRS" "${polkit.out}/share"
 -  '';
 -
--  # We move the GNOME sessions to another output since gnome-session is a dependency of
--  # GDM itself. If we do not hide them, it will show broken GNOME sessions when GDM is
--  # enabled without proper GNOME installation.
+-  preCheck = ''
+-    # Basically same as https://github.com/NixOS/nixpkgs/pull/141299
+-    export ADW_DISABLE_PORTAL=1
+-    export XDG_DATA_DIRS=${glib.getSchemaDataDirPath gsettings-desktop-schemas}
+-  '';
+-
 -  postInstall = ''
--    mkdir $sessions
--    moveToOutput share/wayland-sessions "$sessions"
--    moveToOutput share/xsessions "$sessions"
--
--    # Our provided one is being used
--    rm -rf $out/libexec/gnome-session-ctl
+-    # Pull in WebP and JXL support for gnome-backgrounds.
+-    # In postInstall to run before gappsWrapperArgsHook.
+-    export GDK_PIXBUF_MODULE_FILE="${
+-      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+-        extraLoaders = [
+-          libjxl
+-          librsvg
+-          webp-pixbuf-loader
+-        ];
+-      }
+-    }"
 -  '';
 -
--  # `bin/gnome-session` will reset the environment when run in wayland, we
--  # therefor wrap `libexec/gnome-session-binary` instead which is the actual
--  # binary needing wrapping
 -  preFixup = ''
--    wrapProgram "$out/libexec/gnome-session-binary" \
--      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
--      --suffix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
--      --suffix XDG_DATA_DIRS : "${gnome-shell}/share" \
--      --suffix XDG_CONFIG_DIRS : "${gnome-settings-daemon}/etc/xdg"
+-    gappsWrapperArgs+=(
+-      --prefix XDG_DATA_DIRS : "${sound-theme-freedesktop}/share"
+-      # Thumbnailers (for setting user profile pictures)
+-      --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
+-      --prefix XDG_DATA_DIRS : "${librsvg}/share"
+-      # WM keyboard shortcuts
+-      --prefix XDG_DATA_DIRS : "${mutter}/share"
+-    )
+-    for i in $out/share/applications/*; do
+-      substituteInPlace $i --replace "Exec=gnome-control-center" "Exec=$out/bin/gnome-control-center"
+-    done
 -  '';
 -
 -  separateDebugInfo = true;
 -
 -  passthru = {
 -    updateScript = gnome.updateScript {
--      packageName = "gnome-session";
--      attrPath = "gnome.gnome-session";
+-      packageName = "gnome-control-center";
+-      attrPath = "gnome.gnome-control-center";
 -    };
--    providedSessions = [
--      "gnome"
--      "gnome-xorg"
--    ];
 -  };
 -
 -  meta = with lib; {
--    description = "GNOME session manager";
--    homepage = "https://gitlab.gnome.org/GNOME/gnome-session";
+-    description = "Utilities to configure the GNOME desktop";
+-    mainProgram = "gnome-control-center";
 -    license = licenses.gpl2Plus;
 -    maintainers = teams.gnome.members;
 -    platforms = platforms.linux;
 -  };
 -})
-diff --git a/pkgs/desktops/gnome/core/gnome-session/fix-paths.patch b/pkgs/desktops/gnome/core/gnome-session/fix-paths.patch
+diff --git a/pkgs/desktops/gnome/core/gnome-control-center/paths.patch b/pkgs/desktops/gnome/core/gnome-control-center/paths.patch
 deleted file mode 100644
-index 38805c645b95..000000000000
---- a/pkgs/desktops/gnome/core/gnome-session/fix-paths.patch
+index 41dd5979aa4b..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-control-center/paths.patch
 +++ /dev/null
-@@ -1,35 +0,0 @@
--diff --git a/gnome-session/gnome-session.in b/gnome-session/gnome-session.in
--index b4b1f8fa..99d52cba 100755
----- a/gnome-session/gnome-session.in
--+++ b/gnome-session/gnome-session.in
--@@ -4,13 +4,15 @@ if [ "x$XDG_SESSION_TYPE" = "xwayland" ] &&
--    [ "x$XDG_SESSION_CLASS" != "xgreeter" ] &&
--    [  -n "$SHELL" ]; then
--   if [ "$1" != '-l' ]; then
---    exec bash -c "exec -l '$SHELL' -c '$0 -l $*'"
--+    # Make sure the shell actually sets up the environment.
--+    unset __NIXOS_SET_ENVIRONMENT_DONE
--+    exec @bash@ -c "exec -l '$SHELL' -c '$0 -l $*'"
+@@ -1,143 +0,0 @@
+-diff --git a/panels/color/cc-color-panel.c b/panels/color/cc-color-panel.c
+-index f6c84e3d2..cd897f8f5 100644
+---- a/panels/color/cc-color-panel.c
+-+++ b/panels/color/cc-color-panel.c
+-@@ -614,7 +614,7 @@ gcm_prefs_calibrate_cb (CcColorPanel *self)
+- 
+-   /* run with modal set */
+-   argv = g_ptr_array_new_with_free_func (g_free);
+--  g_ptr_array_add (argv, g_strdup ("gcm-calibrate"));
+-+  g_ptr_array_add (argv, g_build_filename ("@gcm@", "bin", "gcm-calibrate", NULL));
+-   g_ptr_array_add (argv, g_strdup ("--device"));
+-   g_ptr_array_add (argv, g_strdup (cd_device_get_id (self->current_device)));
+-   g_ptr_array_add (argv, g_strdup ("--parent-window"));
+-@@ -989,7 +989,7 @@ gcm_prefs_profile_view (CcColorPanel *self, CdProfile *profile)
+- 
+-   /* open up gcm-viewer as a info pane */
+-   argv = g_ptr_array_new_with_free_func (g_free);
+--  g_ptr_array_add (argv, g_strdup ("gcm-viewer"));
+-+  g_ptr_array_add (argv, g_build_filename ("@gcm@", "bin", "gcm-viewer", NULL));
+-   g_ptr_array_add (argv, g_strdup ("--profile"));
+-   g_ptr_array_add (argv, g_strdup (cd_profile_get_id (profile)));
+-   g_ptr_array_add (argv, g_strdup ("--parent-window"));
+-@@ -1221,15 +1221,12 @@ gcm_prefs_device_clicked (CcColorPanel *self, CdDevice *device)
+- static void
+- gcm_prefs_profile_clicked (CcColorPanel *self, CdProfile *profile, CdDevice *device)
+- {
+--  g_autofree gchar *s = NULL;
+--
+-   /* get profile */
+-   g_debug ("selected profile = %s",
+-      cd_profile_get_filename (profile));
+- 
+-   /* allow getting profile info */
+--  if (cd_profile_get_filename (profile) != NULL &&
+--      (s = g_find_program_in_path ("gcm-viewer")) != NULL)
+-+  if (cd_profile_get_filename (profile) != NULL)
+-     gtk_widget_set_sensitive (self->toolbutton_profile_view, TRUE);
 -   else
--     shift
--   fi
-- fi
+-     gtk_widget_set_sensitive (self->toolbutton_profile_view, FALSE);
+-diff --git a/panels/system/datetime/tz.h b/panels/system/datetime/tz.h
+-index feef16580..4b88ef7b1 100644
+---- a/panels/system/datetime/tz.h
+-+++ b/panels/system/datetime/tz.h
+-@@ -27,11 +27,7 @@
 - 
---SETTING=$(G_MESSAGES_DEBUG='' gsettings get org.gnome.system.locale region)
--+SETTING=$(G_MESSAGES_DEBUG='' @gsettings@ get org.gnome.system.locale region)
-- REGION=${SETTING#\'}
-- REGION=${REGION%\'}
+- G_BEGIN_DECLS
 - 
--diff --git a/gnome-session/main.c b/gnome-session/main.c
--index a460a849..9d07898f 100644
----- a/gnome-session/main.c
--+++ b/gnome-session/main.c
--@@ -215,7 +215,7 @@ require_dbus_session (int      argc,
--         }
--         new_argv[i + 2] = NULL;
--         
---        if (!execvp ("dbus-launch", new_argv)) {
--+        if (!execvp ("@dbusLaunch@", new_argv)) {
--                 g_set_error (error, 
--                              G_SPAWN_ERROR,
--                              G_SPAWN_ERROR_FAILED,
+--#ifndef __sun
+--#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
+--#else
+--#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
+--#endif
+-+#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
+- 
+- typedef struct _TzDB TzDB;
+- typedef struct _TzLocation TzLocation;
+-diff --git a/panels/network/connection-editor/net-connection-editor.c b/panels/network/connection-editor/net-connection-editor.c
+-index ec5a905a5..689fdbebe 100644
+---- a/panels/network/connection-editor/net-connection-editor.c
+-+++ b/panels/network/connection-editor/net-connection-editor.c
+-@@ -377,7 +377,7 @@ net_connection_editor_do_fallback (NetConnectionEditor *self, const gchar *type)
+-         GPid child_pid;
+- 
+-         builder = g_strv_builder_new ();
+--        g_strv_builder_add (builder, "nm-connection-editor");
+-+        g_strv_builder_add (builder, "@networkmanagerapplet@/bin/nm-connection-editor");
+- 
+-         if (self->is_new_connection) {
+-                 g_autofree gchar *type_str = NULL;
+-diff --git a/panels/network/net-device-mobile.c b/panels/network/net-device-mobile.c
+-index 166670224..36f720d36 100644
+---- a/panels/network/net-device-mobile.c
+-+++ b/panels/network/net-device-mobile.c
+-@@ -521,7 +521,7 @@ options_button_clicked_cb (NetDeviceMobile *self)
+- 
+-         connection = net_device_get_find_connection (self->client, self->device);
+-         uuid = nm_connection_get_uuid (connection);
+--        cmdline = g_strdup_printf ("nm-connection-editor --edit %s", uuid);
+-+        cmdline = g_strdup_printf ("@networkmanagerapplet@/bin/nm-connection-editor --edit %s", uuid);
+-         g_debug ("Launching '%s'\n", cmdline);
+-         if (!g_spawn_command_line_async (cmdline, &error))
+-                 g_warning ("Failed to launch nm-connection-editor: %s", error->message);
+-@@ -810,7 +810,7 @@ net_device_mobile_init (NetDeviceMobile *self)
+- 
+-         self->cancellable = g_cancellable_new ();
+- 
+--        path = g_find_program_in_path ("nm-connection-editor");
+-+        path = g_find_program_in_path ("@networkmanagerapplet@/bin/nm-connection-editor");
+-         gtk_widget_set_visible (GTK_WIDGET (self->options_button), path != NULL);
+- }
+- 
+-diff --git a/panels/printers/pp-host.c b/panels/printers/pp-host.c
+-index a31a606e3..ed5133d29 100644
+---- a/panels/printers/pp-host.c
+-+++ b/panels/printers/pp-host.c
+-@@ -256,7 +256,7 @@ _pp_host_get_snmp_devices_thread (GTask        *task,
+-   devices = g_ptr_array_new_with_free_func (g_object_unref);
+- 
+-   argv = g_new0 (gchar *, 3);
+--  argv[0] = g_strdup ("/usr/lib/cups/backend/snmp");
+-+  argv[0] = g_strdup ("@cups@/lib/cups/backend/snmp");
+-   argv[1] = g_strdup (priv->hostname);
+- 
+-   /* Use SNMP to get printer's informations */
+-diff --git a/panels/system/users/run-passwd.c b/panels/system/users/run-passwd.c
+-index edbc99830..1e1d90141 100644
+---- a/panels/system/users/run-passwd.c
+-+++ b/panels/system/users/run-passwd.c
+-@@ -152,7 +152,7 @@ spawn_passwd (PasswdHandler *passwd_handler, GError **error)
+-         gchar  **envp;
+-         gint    my_stdin, my_stdout;
+- 
+--        argv[0] = "/usr/bin/passwd";    /* Is it safe to rely on a hard-coded path? */
+-+        argv[0] = "/run/wrappers/bin/passwd";    /* Is it safe to rely on a hard-coded path? */
+-         argv[1] = NULL;
+- 
+-         envp = g_get_environ ();
+-diff --git a/panels/system/users/user-utils.c b/panels/system/users/user-utils.c
+-index 5b7bc1f02..13ffe6ca8 100644
+---- a/panels/system/users/user-utils.c
+-+++ b/panels/system/users/user-utils.c
+-@@ -215,7 +215,7 @@ is_valid_username_async (const gchar *username,
+-          * future, so it would be nice to have some official way for this
+-          * instead of relying on the current "--login" implementation.
+-          */
+--        argv[0] = "/usr/sbin/usermod";
+-+        argv[0] = "@shadow@/bin/usermod";
+-         argv[1] = "--login";
+-         argv[2] = data->username;
+-         argv[3] = "--";
+-diff --git a/tests/datetime/test-endianess.c b/tests/datetime/test-endianess.c
+-index 9cb92007a..84d2f0fa3 100644
+---- a/tests/datetime/test-endianess.c
+-+++ b/tests/datetime/test-endianess.c
+-@@ -26,7 +26,7 @@ test_endianess (void)
+- 	g_autoptr(GDir) dir = NULL;
+- 	const char *name;
+- 
+--	dir = g_dir_open ("/usr/share/i18n/locales/", 0, NULL);
+-+	dir = g_dir_open ("@glibc@/share/i18n/locales/", 0, NULL);
+- 	if (dir == NULL) {
+- 		/* Try with /usr/share/locale/
+- 		 * https://bugzilla.gnome.org/show_bug.cgi?id=646780 */
 diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 29e94b1ce79d..206190913e25 100644
+index 206190913e25..10f48ccc606d 100644
 --- a/pkgs/desktops/gnome/default.nix
 +++ b/pkgs/desktops/gnome/default.nix
-@@ -19,8 +19,6 @@ in
+@@ -17,8 +17,6 @@ in
  
-   gnome-control-center = callPackage ./core/gnome-control-center { };
+ #### Core (http://ftp.acc.umu.se/pub/GNOME/core/)
  
--  gnome-session = callPackage ./core/gnome-session { };
+-  gnome-control-center = callPackage ./core/gnome-control-center { };
 -
    gvfs = pkgs.gvfs.override { gnomeSupport = true; };
  
    networkmanager-openvpn = pkgs.networkmanager-openvpn.override {
-@@ -121,6 +119,7 @@ in
-   gnome-remote-desktop = lib.warn "The ‘gnome.gnome-remote-desktop’ was moved to top-level. Please use ‘pkgs.gnome-remote-desktop’ directly." pkgs.gnome-remote-desktop; # Added on 2024-08-11.
-   gnome-robots = lib.warn "The ‘gnome.gnome-robots’ was moved to top-level. Please use ‘pkgs.gnome-robots’ directly." pkgs.gnome-robots; # Added on 2024-08-11.
-   gnome-screenshot = lib.warn "The ‘gnome.gnome-screenshot’ was moved to top-level. Please use ‘pkgs.gnome-screenshot’ directly." pkgs.gnome-screenshot; # Added on 2024-06-22.
-+  gnome-session = lib.warn "The ‘gnome.gnome-session’ was moved to top-level. Please use ‘pkgs.gnome-session’ directly." pkgs.gnome-session; # Added on 2024-08-28.
-   gnome-session-ctl = lib.warn "The ‘gnome.gnome-session-ctl’ was moved to top-level. Please use ‘pkgs.gnome-session-ctl’ directly." pkgs.gnome-session-ctl; # Added on 2024-08-28.
-   gnome-settings-daemon = lib.warn "The ‘gnome.gnome-settings-daemon’ was moved to top-level. Please use ‘pkgs.gnome-settings-daemon’ directly." pkgs.gnome-settings-daemon; # Added on 2024-08-28.
-   gnome-settings-daemon43 = lib.warn "The ‘gnome.gnome-settings-daemon43’ was moved to top-level. Please use ‘pkgs.gnome-settings-daemon43’ directly." pkgs.gnome-settings-daemon43; # Added on 2024-08-28.
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index ae524b4b4888..cde3255eb46f 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -95,9 +95,7 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   elementary-print-shim = callPackage ./desktop/elementary-print-shim { };
- 
--  elementary-session-settings = callPackage ./desktop/elementary-session-settings {
--    inherit (gnome) gnome-session;
--  };
-+  elementary-session-settings = callPackage ./desktop/elementary-session-settings { };
- 
-   elementary-shortcut-overlay = callPackage ./desktop/elementary-shortcut-overlay { };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b1cb4d755f0b..fc1f218d244b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36509,7 +36509,7 @@ with pkgs;
- 
-   gnome-browser-connector = callPackage ../desktops/gnome/extensions/gnome-browser-connector { };
- 
--  gnome-session-ctl = callPackage ../desktops/gnome/core/gnome-session/ctl.nix { };
-+  gnome-session-ctl = callPackage ../by-name/gn/gnome-session/ctl.nix { };
- 
-   # Using 43 to match Mutter used in Pantheon
-   gnome-settings-daemon43 = callPackage ../by-name/gn/gnome-settings-daemon/43 { };
+@@ -100,6 +98,7 @@ in
+   gnome-calculator = lib.warn "The ‘gnome.gnome-calculator’ was moved to top-level. Please use ‘pkgs.gnome-calculator’ directly." pkgs.gnome-calculator; # Added on 2024-06-22.
+   gnome-calendar = lib.warn "The ‘gnome.gnome-calendar’ was moved to top-level. Please use ‘pkgs.gnome-calendar’ directly." pkgs.gnome-calendar; # Added on 2024-06-22.
+   gnome-contacts = lib.warn "The ‘gnome.gnome-contacts’ was moved to top-level. Please use ‘pkgs.gnome-contacts’ directly." pkgs.gnome-contacts; # Added on 2024-08-11.
++  gnome-control-center = lib.warn "The ‘gnome.gnome-control-center’ was moved to top-level. Please use ‘pkgs.gnome-control-center’ directly." pkgs.gnome-control-center; # Added on 2024-08-28.
+   gnome-dictionary = lib.warn "The ‘gnome.gnome-dictionary’ was moved to top-level. Please use ‘pkgs.gnome-dictionary’ directly." pkgs.gnome-dictionary; # Added on 2024-06-22.
+   gnome-disk-utility = lib.warn "The ‘gnome.gnome-disk-utility’ was moved to top-level. Please use ‘pkgs.gnome-disk-utility’ directly." pkgs.gnome-disk-utility; # Added on 2024-06-22.
+   gnome-font-viewer = lib.warn "The ‘gnome.gnome-font-viewer’ was moved to top-level. Please use ‘pkgs.gnome-font-viewer’ directly." pkgs.gnome-font-viewer; # Added on 2024-06-22.

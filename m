@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 5.1.0 -> 5.1.1
-Date: Sat, 31 Aug 2024 02:20:39 +0000
-Message-ID: <338527.patch.824ec3ce3645@nixpkgs.nixlore.dev>
-In-Reply-To: <338527@nixpkgs.nixlore.dev>
-References: <338527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.32-16857-1c16ada67 -> 0.0.32-16875-3b36df48e
+Date: Sat, 31 Aug 2024 02:40:40 +0000
+Message-ID: <338148.r2273727763@nixpkgs.nixlore.dev>
+In-Reply-To: <338148@nixpkgs.nixlore.dev>
+References: <338148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338527/commits/824ec3ce3645a39e788ddde13a7e28390a1d35f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338148#pullrequestreview-2273727763
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index da7617fc8a6d..9fa453cacdbf 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "mob";
--  version = "5.1.0";
-+  version = "5.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "remotemobprogramming";
-     repo = "mob";
-     rev = "v${version}";
--    hash = "sha256-C8EWiInjDxo82Y8QH1d95C8CU/qEKQmPDxp3VKL8TRQ=";
-+    hash = "sha256-+v48znHCfu2qBFB0JhYT1vnce0wSHMULTlwaLv0237Q=";
-   };
- 
-   vendorHash = null;
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

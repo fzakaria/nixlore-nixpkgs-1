@@ -1,88 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.reflex: 0.5.9 -> 0.5.10
-Date: Sat, 31 Aug 2024 15:42:51 +0000
-Message-ID: <338645.patch.d2349864548c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.reflex-chakra: init at 0.5.10
+Date: Sat, 31 Aug 2024 15:42:52 +0000
+Message-ID: <338645.patch.61239130a5d2@nixpkgs.nixlore.dev>
 In-Reply-To: <338645@nixpkgs.nixlore.dev>
 References: <338645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338645/commits/d2349864548cdae4c660f3412691fddd02fbd9f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338645/commits/61239130a5d2fad81fe5de8e38bf9c52f31d2033
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/reflex-dev/reflex/compare/refs/tags/v0.5.9...v0.5.10
+Chakra Implementation in Reflex
 
-Changelog: https://github.com/reflex-dev/reflex/releases/tag/refs/tags/v0.5.10
+https://github.com/reflex-dev/reflex-chakra
 ---
- .../python-modules/reflex/default.nix         | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ .../python-modules/reflex-chakra/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reflex-chakra/default.nix
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 75b5198e0663..4477af34fad9 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -27,7 +27,9 @@
-   python-engineio,
-   python-multipart,
-   python-socketio,
+diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
+new file mode 100644
+index 000000000000..5e0e34f8923c
+--- /dev/null
++++ b/pkgs/development/python-modules/reflex-chakra/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
 +  pythonOlder,
-   redis,
-+  reflex-chakra,
-   reflex-hosting-cli,
-   rich,
-   sqlmodel,
-@@ -44,17 +46,23 @@
- 
- buildPythonPackage rec {
-   pname = "reflex";
--  version = "0.5.9";
++}:
++
++buildPythonPackage rec {
++  pname = "reflex-chakra";
 +  version = "0.5.10";
-   pyproject = true;
- 
++  pyproject = true;
++
 +  disabled = pythonOlder "3.8";
 +
-   src = fetchFromGitHub {
-     owner = "reflex-dev";
-     repo = "reflex";
--    rev = "v${version}";
--    hash = "sha256-QeEggHPilCLjUQ76AYDkqdf1iWLwCyAYTnf17RdhDq0=";
++  src = fetchFromGitHub {
++    owner = "reflex-dev";
++    repo = "reflex-chakra";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-8nwVB5FthDbhQRO663vRTqT8KPtStbdSgEoZ75EnhmE=";
-   };
- 
--  pythonRelaxDeps = [ "fastapi" ];
-+  pythonRelaxDeps = [
-+    "fastapi"
-+    "gunicorn"
++    hash = "sha256-EEU2BdkAJ3jPGMUCfXprUIGTXRbOK+uFtoWmjrBsclY=";
++  };
++
++  pythonRemoveDeps = [
++    # Circular dependency
++    "reflex"
 +  ];
 +
-   pythonRemoveDeps = [
-     "setuptools"
-     "build"
-@@ -80,6 +88,7 @@ buildPythonPackage rec {
-     python-multipart
-     python-socketio
-     redis
-+    reflex-chakra
-     reflex-hosting-cli
-     rich
-     sqlmodel
-@@ -106,7 +115,7 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # touches network
-+    # Tests touche network
-     "test_find_and_check_urls"
-     "test_event_actions"
-     "test_upload_file"
-@@ -118,6 +127,7 @@ buildPythonPackage rec {
-     "test_preprocess" # KeyError: 'reflex___state____state'
-     "test_send" # AssertionError: Expected 'post' to have been called once. Called 0 times.
-   ];
++  build-system = [ poetry-core ];
 +
-   disabledTestPaths = [
-     "benchmarks/"
-     "integration/"
++  # pythonImportsCheck = [ "reflex_chakra" ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Chakra Implementation in Reflex";
++    homepage = "https://github.com/reflex-dev/reflex-chakra";
++    changelog = "https://github.com/reflex-dev/reflex-chakra/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1d957734bd69..aaf89ff41886 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13664,6 +13664,8 @@ self: super: with self; {
+ 
+   reflex = callPackage ../development/python-modules/reflex { };
+ 
++  reflex-chakra = callPackage ../development/python-modules/reflex-chakra { };
++
+   reflex-hosting-cli = callPackage ../development/python-modules/reflex-hosting-cli { };
+ 
+   reflink = callPackage ../development/python-modules/reflink { };

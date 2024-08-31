@@ -1,127 +1,20 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenn-cli: init at 0.1.155
-Date: Sat, 31 Aug 2024 09:03:10 +0000
-Message-ID: <338580.patch.2f1397679a0b@nixpkgs.nixlore.dev>
-In-Reply-To: <338580@nixpkgs.nixlore.dev>
-References: <338580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python313: 3.13.0b3 -> 3.13.0b4
+Date: Sat, 31 Aug 2024 09:08:10 +0000
+Message-ID: <338581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338580/commits/2f1397679a0b476f0cc0a491c994101c808f41fd
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zenn-cli/package.nix | 102 +++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/ze/zenn-cli/package.nix
+Bot-based backport to `release-24.05`, triggered by a label in #328201.
 
-diff --git a/pkgs/by-name/ze/zenn-cli/package.nix b/pkgs/by-name/ze/zenn-cli/package.nix
-new file mode 100644
-index 000000000000..4c8d205b4393
---- /dev/null
-+++ b/pkgs/by-name/ze/zenn-cli/package.nix
-@@ -0,0 +1,102 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  nodejs,
-+  pnpm_9,
-+  testers,
-+}:
-+let
-+  go-turbo-version = "1.7.4";
-+  go-turbo-srcs = {
-+    x86_64-linux = fetchurl {
-+      url = "https://registry.npmjs.org/turbo-linux-64/-/turbo-linux-64-${go-turbo-version}.tgz";
-+      hash = "sha256-bwi+jthoDe+SEvCPPNNNv9AR8n5IA1fc4I8cnfC095Y=";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://registry.npmjs.org/turbo-linux-arm64/-/turbo-linux-arm64-${go-turbo-version}.tgz";
-+      hash = "sha256-j3mUd3x16tYR3QQweIB07IbCKYuKPeEkKkUHhrpHzyc=";
-+    };
-+  };
-+  go-turbo = stdenv.mkDerivation {
-+    pname = "go-turbo";
-+    version = go-turbo-version;
-+    src = go-turbo-srcs.${stdenv.hostPlatform.system};
-+    nativeBuildInputs = [ autoPatchelfHook ];
-+    dontBuild = true;
-+    installPhase = ''
-+      install -Dm755 bin/go-turbo -t $out/bin
-+    '';
-+  };
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zenn-cli";
-+  version = "0.1.155";
-+
-+  src = fetchFromGitHub {
-+    owner = "zenn-dev";
-+    repo = "zenn-editor";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-3SM57DRCz8VuizyUrW6sI9FuBq4NrjoCqriEYUQg27M=";
-+    # turborepo requires .git directory
-+    leaveDotGit = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm_9.configHook
-+    makeWrapper
-+  ];
-+
-+  pnpmDeps = pnpm_9.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-FfqBe1WQc6ditizjxYLmjb8mvCjQJMpvyUDdaW29sXY=";
-+  };
-+
-+  preBuild =
-+    ''
-+      echo VITE_EMBED_SERVER_ORIGIN="https://embed.zenn.studio" > packages/zenn-cli/.env
-+    ''
-+    # replace go-turbo since the existing one can't be executed
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      cp ${go-turbo}/bin/go-turbo node_modules/.pnpm/turbo-linux-*/node_modules/turbo-linux*/bin/go-turbo
-+    '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm build --no-daemon
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,lib/node_modules/zenn-cli}
-+    cp -r packages/zenn-cli/{dist,LICENSE,package.json,README.md} $out/lib/node_modules/zenn-cli
-+
-+    makeWrapper "${lib.getExe nodejs}" "$out/bin/zenn" \
-+      --add-flags "$out/lib/node_modules/zenn-cli/dist/server/zenn.js"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
-+  };
-+
-+  meta = {
-+    description = "Preview Zenn content locally";
-+    homepage = "https://github.com/zenn-dev/zenn-editor";
-+    changelog = "https://github.com/zenn-dev/zenn-editor/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ natsukium ];
-+    mainProgram = "zenn";
-+    platforms = nodejs.meta.platforms;
-+  };
-+})
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338581
+base-commit: be55bcada114b8e0385544b15cc4bc2148046aee

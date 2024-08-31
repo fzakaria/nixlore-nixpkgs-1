@@ -1,18 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.protobuf5: 5.27.2 -> 5.28.0
-Date: Sat, 31 Aug 2024 10:11:08 +0000
-Message-ID: <338157.c2322851171@nixpkgs.nixlore.dev>
-In-Reply-To: <338157@nixpkgs.nixlore.dev>
-References: <338157@nixpkgs.nixlore.dev>
+Subject: Re: syncthing user service doesn't inherit system options
+Date: Sat, 31 Aug 2024 10:11:23 +0000
+Message-ID: <338480.c2322851244@nixpkgs.nixlore.dev>
+In-Reply-To: <338480@nixpkgs.nixlore.dev>
+References: <338480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338157#issuecomment-2322851171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338480#issuecomment-2322851244
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, this is not strictly needed now, but I would prefer to hard-code the sync whether than to rely on a comment.
-Though, I can also add a comment to warn about updating the hash of the python derivation.
+In short, you can't: the NixOS module only configures the system-wide service; the user service unit is provided by the upstream project and installed as-is. The latter is meant to be configured imperatively.
 
-I don't because at some point it will be forgotten to update and we won't notice it because of FODs. Also the releases don't necessarily need to be in sync. So this will just cause trouble in the end.
+If you want you can run the system-wide service under your user and still configure declaratively from NixOS. home-manager has a syncthing module if you want to configure both independently.

@@ -1,63 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] home-assistant-custom-lovelace-modules.timer-bar-card: init at 1.30.2
-Date: Sat, 31 Aug 2024 09:34:47 +0000
-Message-ID: <338584.patch.1daa6e4e0571@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fixup! home-assistant-custom-lovelace-modules.timer-bar-card: init at 1.30.2
+Date: Sat, 31 Aug 2024 09:34:48 +0000
+Message-ID: <338584.patch.4b7c686c433c@nixpkgs.nixlore.dev>
 In-Reply-To: <338584@nixpkgs.nixlore.dev>
 References: <338584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338584/commits/1daa6e4e05718bb30cc92ab31837c7111c958200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338584/commits/4b7c686c433c6080d89920fbbfb5565078c72dfc
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../timer-bar-card/default.nix                | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/timer-bar-card/default.nix
+ .../custom-lovelace-modules/timer-bar-card/default.nix      | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/timer-bar-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/timer-bar-card/default.nix
-new file mode 100644
-index 000000000000..f7ff7eb69425
---- /dev/null
+index f7ff7eb69425..1d9da150e37d 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/timer-bar-card/default.nix
 +++ b/pkgs/servers/home-assistant/custom-lovelace-modules/timer-bar-card/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+}:
+@@ -11,10 +11,12 @@ buildNpmPackage rec {
+     owner = "rianadon";
+     repo = "timer-bar-card";
+     rev = "v${version}";
+-    hash = "sha256-o1OIbA1tRlnbWJ/p/wAUpeDnz/Wzu+GmUammJ6VFxHc=";
++    hash = "sha256-iPfLZ87+vTwP5MAbielbP+1IayN9L0N26yLmggtKeVM=";
+   };
+ 
+-  npmDepsHash = "sha256-x1HbOt9HW+zJAhHEDy2V5eYyLv4e3OrUbnzqeJasSng=";
++  npmDepsHash = "sha256-nFLWixY6gt6qNarg8u9lpXb6IBN9RJPbGFeOAL5q1Yk=";
 +
-+buildNpmPackage rec {
-+  pname = "timer-bar-card";
-+  version = "1.30.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "rianadon";
-+    repo = "timer-bar-card";
-+    rev = "v${version}";
-+    hash = "sha256-o1OIbA1tRlnbWJ/p/wAUpeDnz/Wzu+GmUammJ6VFxHc=";
-+  };
-+
-+  npmDepsHash = "sha256-x1HbOt9HW+zJAhHEDy2V5eYyLv4e3OrUbnzqeJasSng=";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp dist/timer-bar-card.js $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.entrypoint = "timer-bar-card.js";
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/rianadon/timer-bar-card";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ matthiasbeyer ];
-+    platforms = platforms.all;
-+  };
-+}
++  makeCacheWritable = true;
+ 
+   installPhase = ''
+     runHook preInstall

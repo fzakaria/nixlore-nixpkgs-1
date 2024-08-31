@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] bilibili: refactor
-Date: Sat, 31 Aug 2024 14:20:47 +0000
-Message-ID: <332733.rc1739726731@nixpkgs.nixlore.dev>
-In-Reply-To: <332733.patch.c671a808fedf@nixpkgs.nixlore.dev>
-References: <332733@nixpkgs.nixlore.dev> <332733.patch.c671a808fedf@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2024 14:24:59 +0000
+Message-ID: <332733.rc1739728725@nixpkgs.nixlore.dev>
+In-Reply-To: <332733.rc1739726731@nixpkgs.nixlore.dev>
+References: <332733@nixpkgs.nixlore.dev> <332733.rc1739726731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#discussion_r1739726731
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#discussion_r1739728725
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src =
 > +    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-Run nixfmt.
+That's what nixfmt do. We pass the nixfmt-check.

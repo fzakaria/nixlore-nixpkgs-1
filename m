@@ -1,19 +1,19 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xklb: init at 3.0.024
-Date: Sat, 31 Aug 2024 15:05:30 +0000
-Message-ID: <338506.r2273881999@nixpkgs.nixlore.dev>
-In-Reply-To: <338506@nixpkgs.nixlore.dev>
-References: <338506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-info: fix build
+Date: Sat, 31 Aug 2024 15:19:16 +0000
+Message-ID: <338155.c2322929855@nixpkgs.nixlore.dev>
+In-Reply-To: <338155@nixpkgs.nixlore.dev>
+References: <338155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506#pullrequestreview-2273881999
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338155#issuecomment-2322929855
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The RUSTFLAGS version didn't work?
 
-lgtm
+Either this or I am to stupid to set it in the right place... 😇
 
-Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>
+Edit: I gave it another shot and put the `RUSTFLAGS` and `env.RUSTFLAGS` exactly in the same place where I had the `postPatch`, but in both cases it fails and I cant find the `RUSTFLAGS` in `nix log <the failed drv>`

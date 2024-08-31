@@ -1,125 +1,128 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.django-tenants: move out of authentik
-Date: Sat, 31 Aug 2024 13:53:03 +0000
-Message-ID: <338629.patch.43f2c1089355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.django-cte: move out of authentik
+Date: Sat, 31 Aug 2024 13:53:04 +0000
+Message-ID: <338629.patch.0792a8433348@nixpkgs.nixlore.dev>
 In-Reply-To: <338629@nixpkgs.nixlore.dev>
 References: <338629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338629/commits/43f2c10893557733ebcc83dc4f070495541c4775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338629/commits/0792a8433348cdec10a5d30c075a07ee3b01089c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/authentik/package.nix         | 29 +++++---------
- .../python-modules/django-tenants/default.nix | 38 +++++++++++++++++++
+ pkgs/by-name/au/authentik/package.nix         | 13 ----
+ .../python-modules/django-cte/default.nix     | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 49 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-tenants/default.nix
+ 3 files changed, 66 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-cte/default.nix
 
 diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 2059f4a414d2..47cf9d09be49 100644
+index 47cf9d09be49..8f0f4d50aa4e 100644
 --- a/pkgs/by-name/au/authentik/package.nix
 +++ b/pkgs/by-name/au/authentik/package.nix
-@@ -110,25 +110,6 @@ let
+@@ -110,19 +110,6 @@ let
    python = python312.override {
      self = python;
      packageOverrides = final: prev: {
--      django-tenants = prev.buildPythonPackage rec {
--        pname = "django-tenants";
--        version = "unstable-2024-01-11";
+-      django-cte = prev.buildPythonPackage rec {
+-        pname = "django-cte";
+-        version = "1.3.3";
 -        src = fetchFromGitHub {
--          owner = "rissson";
+-          owner = "dimagi";
 -          repo = pname;
--          rev = "a7f37c53f62f355a00142473ff1e3451bb794eca";
--          hash = "sha256-YBT0kcCfETXZe0j7/f1YipNIuRrcppRVh1ecFS3cvNo=";
+-          rev = "v${version}";
+-          hash = "sha256-OCENg94xHBeeE4A2838Cu3q2am2im2X4SkFSjc6DuhE=";
 -        };
--        format = "setuptools";
 -        doCheck = false; # Tests require postgres
--
--        propagatedBuildInputs = with final; [
--          django
--          psycopg
--          gunicorn
--        ];
+-        format = "setuptools";
 -      };
 -
-       django-cte = prev.buildPythonPackage rec {
-         pname = "django-cte";
-         version = "1.3.3";
-@@ -178,7 +159,15 @@ let
-         ];
-         pyproject = true;
-       };
--
-+      django-tenants = prev.django-tenants.overrideAttrs {
-+        version = "3.6.1-unstable-2024-01-11";
-+        src = fetchFromGitHub {
-+          owner = "rissson";
-+          repo = "django-tenants";
-+          rev = "a7f37c53f62f355a00142473ff1e3451bb794eca";
-+          hash = "sha256-YBT0kcCfETXZe0j7/f1YipNIuRrcppRVh1ecFS3cvNo=";
-+        };
-+      };
-       # Use 3.14.0 until https://github.com/encode/django-rest-framework/issues/9358 is fixed.
-       # Otherwise applying blueprints/default/default-brand.yaml fails with:
-       #   authentik.flows.models.RelatedObjectDoesNotExist: FlowStageBinding has no target.
-diff --git a/pkgs/development/python-modules/django-tenants/default.nix b/pkgs/development/python-modules/django-tenants/default.nix
+       django-pgactivity = prev.buildPythonPackage rec {
+         pname = "django-pgactivity";
+         version = "1.4.1";
+diff --git a/pkgs/development/python-modules/django-cte/default.nix b/pkgs/development/python-modules/django-cte/default.nix
 new file mode 100644
-index 000000000000..f759a1458205
+index 000000000000..1ccf00d9aaea
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-tenants/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/django-cte/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pytestCheckHook,
++  unittestCheckHook,
 +  setuptools,
 +  django,
-+  psycopg,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-tenants";
-+  version = "3.7.0";
++  pname = "django-cte";
++  version = "1.3.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "django-tenants";
-+    repo = "django-tenants";
++    owner = "dimagi";
++    repo = "django-cte";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-QdEONKVFW/DWBjXWRTG+ahvirw9BP8M6PztUMZGZ33Q=";
++    hash = "sha256-OCENg94xHBeeE4A2838Cu3q2am2im2X4SkFSjc6DuhE=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    django
-+    psycopg
++  dependencies = [ django ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # Require Database connection
++    "test_cte_queryset"
++    "test_experimental_left_outer_join"
++    "test_explain"
++    "test_left_outer_join_on_empty_result_set_cte"
++    "test_named_ctes"
++    "test_named_simple_ctes"
++    "test_non_cte_subquery"
++    "test_outerref_in_cte_query"
++    "test_simple_cte_query"
++    "test_update_cte_query"
++    "test_update_with_subquery"
++    "test_heterogeneous_filter_in_cte"
++    "test_raw_cte_sql"
++    "test_alias_as_subquery"
++    "test_alias_change_in_annotation"
++    "test_attname_should_not_mask_col_name"
++    "test_pickle_recursive_cte_queryset"
++    "test_recursive_cte_query"
++    "test_recursive_cte_reference_in_condition"
++    "test_union_with_first"
++    "test_union_with_select_related_and_first"
++    "test_union_with_select_related_and_order"
 +  ];
 +
-+  pythonImportsCheck = [ "django_tenants" ];
++  pythonImportsCheck = [ "django_cte" ];
 +
 +  meta = {
-+    description = "Django tenants using PostgreSQL Schemas";
-+    homepage = "https://github.com/django-tenants/django-tenants";
-+    changelog = "https://github.com/django-tenants/django-tenants/releases/tag/v${version}";
-+    license = lib.licenses.mit;
++    description = "Common Table Expressions (CTE) for Django";
++    homepage = "https://github.com/dimagi/django-cte";
++    changelog = "https://github.com/dimagi/django-cte/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4332f6d5adcc..a9c6f5f24ccb 100644
+index a9c6f5f24ccb..034a7c8d9f13 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3503,6 +3503,8 @@ self: super: with self; {
+@@ -3315,6 +3315,8 @@ self: super: with self; {
  
-   django-tastypie = callPackage ../development/python-modules/django-tastypie { };
+   django-csp = callPackage ../development/python-modules/django-csp { };
  
-+  django-tenants = callPackage ../development/python-modules/django-tenants { };
++  django-cte = callPackage ../development/python-modules/django-cte { };
 +
-   django-timezone-field = callPackage ../development/python-modules/django-timezone-field { };
+   django-currentuser = callPackage ../development/python-modules/django-currentuser { };
  
-   django-treebeard = callPackage ../development/python-modules/django-treebeard { };
+   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };

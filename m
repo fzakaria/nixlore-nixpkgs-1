@@ -1,36 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313: 3.13.0b3 -> 3.13.0b4
-Date: Sat, 31 Aug 2024 09:08:11 +0000
-Message-ID: <338581.patch.8c5720cf6127@nixpkgs.nixlore.dev>
-In-Reply-To: <338581@nixpkgs.nixlore.dev>
-References: <338581@nixpkgs.nixlore.dev>
+Subject: Neovim-unwrapped deravation problem
+Date: Sat, 31 Aug 2024 09:12:38 +0000
+Message-ID: <338582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338581/commits/8c5720cf6127c283993b5ad944b540499656e95c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338582
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-beta-4
-(cherry picked from commit d63b3b2fafa0597ad1c840409bbd84a053936bc0)
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index f31df964319c..986ab0406cd5 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -93,9 +93,9 @@ in {
-       major = "3";
-       minor = "13";
-       patch = "0";
--      suffix = "b3";
-+      suffix = "b4";
-     };
--    hash = "sha256-O+CUrQixHcKgZUY1JCOceNyfKzQrAdzU4eYG27xceKU=";
-+    hash = "sha256-sqpVfDyHUjOr2vGxJChOXVD2uyONYqi1XxLcks6hlT8=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+https://github.com/nix-community/nix4nvchad/pull/10
+
+The nix-eval warning.
+
+warning: In a derivation named 'neovim-unwrapped-0.10.1', 'structuredAttrs' disables the effect of the derivation attribute 'disallowedRequisites'; use 'outputChecks.<output>.disallowedRequisites' instead
+
+warning: In a derivation named 'neovim-unwrapped-0.10.1', 'structuredAttrs' disables the effect of the derivation attribute 'disallowedRequisites'; use 'outputChecks.<output>.disallowedRequisites' instead
+
+### Expected behavior
+
+https://buildbot.thalheim.io/#/builders/827/builds/19
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@manveru @rvolosatovs
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338582

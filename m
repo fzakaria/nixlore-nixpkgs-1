@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.howdoi: remove broken mark on darwin and remove one bad test case
-Date: Sat, 31 Aug 2024 14:57:17 +0000
-Message-ID: <335138.r2273881064@nixpkgs.nixlore.dev>
-In-Reply-To: <335138@nixpkgs.nixlore.dev>
-References: <335138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencl-clhpp: 2.0.15 -> 2024.05.08
+Date: Sat, 31 Aug 2024 19:02:49 +0000
+Message-ID: <335392.merged.1725130969@nixpkgs.nixlore.dev>
+In-Reply-To: <335392@nixpkgs.nixlore.dev>
+References: <335392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335138#pullrequestreview-2273881064
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335392
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Might be worth adding a comment to notify that the patch should be removed on next release.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Merged into master as 65816cd390c049adf6c13a17b7e426b3c1ca15bb.

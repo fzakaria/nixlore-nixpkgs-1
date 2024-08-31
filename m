@@ -1,50 +1,127 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zenn-cli: init at 0.1.155
-Date: Sat, 31 Aug 2024 09:03:09 +0000
-Message-ID: <338580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zenn-cli: init at 0.1.155
+Date: Sat, 31 Aug 2024 09:03:10 +0000
+Message-ID: <338580.patch.2f1397679a0b@nixpkgs.nixlore.dev>
+In-Reply-To: <338580@nixpkgs.nixlore.dev>
+References: <338580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338580/commits/2f1397679a0b476f0cc0a491c994101c808f41fd
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Preview Zenn content locally
-https://github.com/zenn-dev/zenn-editor
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zenn-cli/package.nix | 102 +++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zenn-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338580
-base-commit: a14686675746fb67f8735620cd31ca85100bc831
+diff --git a/pkgs/by-name/ze/zenn-cli/package.nix b/pkgs/by-name/ze/zenn-cli/package.nix
+new file mode 100644
+index 000000000000..4c8d205b4393
+--- /dev/null
++++ b/pkgs/by-name/ze/zenn-cli/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  autoPatchelfHook,
++  makeWrapper,
++  nodejs,
++  pnpm_9,
++  testers,
++}:
++let
++  go-turbo-version = "1.7.4";
++  go-turbo-srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://registry.npmjs.org/turbo-linux-64/-/turbo-linux-64-${go-turbo-version}.tgz";
++      hash = "sha256-bwi+jthoDe+SEvCPPNNNv9AR8n5IA1fc4I8cnfC095Y=";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://registry.npmjs.org/turbo-linux-arm64/-/turbo-linux-arm64-${go-turbo-version}.tgz";
++      hash = "sha256-j3mUd3x16tYR3QQweIB07IbCKYuKPeEkKkUHhrpHzyc=";
++    };
++  };
++  go-turbo = stdenv.mkDerivation {
++    pname = "go-turbo";
++    version = go-turbo-version;
++    src = go-turbo-srcs.${stdenv.hostPlatform.system};
++    nativeBuildInputs = [ autoPatchelfHook ];
++    dontBuild = true;
++    installPhase = ''
++      install -Dm755 bin/go-turbo -t $out/bin
++    '';
++  };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zenn-cli";
++  version = "0.1.155";
++
++  src = fetchFromGitHub {
++    owner = "zenn-dev";
++    repo = "zenn-editor";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-3SM57DRCz8VuizyUrW6sI9FuBq4NrjoCqriEYUQg27M=";
++    # turborepo requires .git directory
++    leaveDotGit = true;
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm_9.configHook
++    makeWrapper
++  ];
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-FfqBe1WQc6ditizjxYLmjb8mvCjQJMpvyUDdaW29sXY=";
++  };
++
++  preBuild =
++    ''
++      echo VITE_EMBED_SERVER_ORIGIN="https://embed.zenn.studio" > packages/zenn-cli/.env
++    ''
++    # replace go-turbo since the existing one can't be executed
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      cp ${go-turbo}/bin/go-turbo node_modules/.pnpm/turbo-linux-*/node_modules/turbo-linux*/bin/go-turbo
++    '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm build --no-daemon
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib/node_modules/zenn-cli}
++    cp -r packages/zenn-cli/{dist,LICENSE,package.json,README.md} $out/lib/node_modules/zenn-cli
++
++    makeWrapper "${lib.getExe nodejs}" "$out/bin/zenn" \
++      --add-flags "$out/lib/node_modules/zenn-cli/dist/server/zenn.js"
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++  };
++
++  meta = {
++    description = "Preview Zenn content locally";
++    homepage = "https://github.com/zenn-dev/zenn-editor";
++    changelog = "https://github.com/zenn-dev/zenn-editor/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ natsukium ];
++    mainProgram = "zenn";
++    platforms = nodejs.meta.platforms;
++  };
++})

@@ -1,15 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy2Packages.python-socketio-v4: fix the eval
-Date: Sat, 31 Aug 2024 10:26:19 +0000
-Message-ID: <338597.c2322854383@nixpkgs.nixlore.dev>
-In-Reply-To: <338597@nixpkgs.nixlore.dev>
-References: <338597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrtools: fix riscv64-linux build
+Date: Sat, 31 Aug 2024 10:32:21 +0000
+Message-ID: <338586.rc1739654513@nixpkgs.nixlore.dev>
+In-Reply-To: <338586.patch.2e41a59bbb4f@nixpkgs.nixlore.dev>
+References: <338586@nixpkgs.nixlore.dev> <338586.patch.2e41a59bbb4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338597#issuecomment-2322854383
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338586#discussion_r1739654513
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that https://github.com/NixOS/nixpkgs/pull/338596 is a pre-requisite fix.
+> diff --git a/pkgs/tools/cd-dvd/cdrtools/default.nix b/pkgs/tools/cd-dvd/cdrtools/default.nix
+> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+>      ln -sv i386-darwin-clang64.rul RULES/arm64-darwin-cc.rul
+>      ln -sv i386-darwin-clang64.rul RULES/arm64-darwin-clang.rul
+>      ln -sv i386-darwin-clang64.rul RULES/arm64-darwin-clang64.rul
+> +  '' + lib.optionalString (stdenv.hostPlatform.isRiscV64) ''
+
+```suggestion
+  '' + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
+```

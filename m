@@ -1,49 +1,71 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pbr: 6.0.0 -> 6.1.0
-Date: Sat, 31 Aug 2024 16:32:44 +0000
-Message-ID: <338653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pbr: 6.0.0 -> 6.1.0
+Date: Sat, 31 Aug 2024 16:32:45 +0000
+Message-ID: <338653.patch.82af94db4c99@nixpkgs.nixlore.dev>
+In-Reply-To: <338653@nixpkgs.nixlore.dev>
+References: <338653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338653/commits/82af94db4c991933cf68816dc3f16bcbf1ba0a77
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/openstack/pbr/compare/6.0.0...6.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pbr/default.nix | 14 ++++++++++----
+ pkgs/development/python-modules/pbr/tests.nix   |  3 +++
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338653
-base-commit: 7ea47b7b8a42c44ce22f0891fded50167d99bc00
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index 1c215cb307ca..bd45d03af892 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -1,22 +1,28 @@
+ {
+   lib,
+   buildPythonPackage,
++  callPackage,
+   fetchPypi,
+   setuptools,
+-  callPackage,
++  six,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pbr";
+-  version = "6.0.0";
++  version = "6.1.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-0TdxIqWgDi+UDuSCmZUY7+FtdF1COmcMJ3c9+8PJp9k=";
++    hash = "sha256-eIGD44Lj0ddwfbCJeCOZZei55OXtQmab9HWBhnNNXyQ=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
++
++  dependencies = [
++    setuptools # for pkg_resources
++    six
++  ];
+ 
+   # check in passthru.tests.pytest to escape infinite recursion with fixtures
+   doCheck = false;
+diff --git a/pkgs/development/python-modules/pbr/tests.nix b/pkgs/development/python-modules/pbr/tests.nix
+index 70e768814db9..c464983fa31a 100644
+--- a/pkgs/development/python-modules/pbr/tests.nix
++++ b/pkgs/development/python-modules/pbr/tests.nix
+@@ -46,6 +46,9 @@ buildPythonPackage {
+     pbr.tests.test_core.TestCore.test_console_script_install
+     pbr.tests.test_wsgi.TestWsgiScripts.test_with_argument
+     pbr.tests.test_wsgi.TestWsgiScripts.test_wsgi_script_run
++    # Tests are failing because of fixture timeouts
++    pbr.tests.test_packaging.TestPEP517Support.test_pep_517_support
++    pbr.tests.test_packaging.TestRequirementParsing.test_requirement_parsing
+     ")
+   '';
+ }

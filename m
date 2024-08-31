@@ -1,33 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceph.tests: Fix maintainer eval
-Date: Sat, 31 Aug 2024 13:21:31 +0000
-Message-ID: <338619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph.tests: Fix maintainer eval
+Date: Sat, 31 Aug 2024 13:21:32 +0000
+Message-ID: <338619.patch.def05db01841@nixpkgs.nixlore.dev>
+In-Reply-To: <338619@nixpkgs.nixlore.dev>
+References: <338619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338619/commits/def05db01841134388a38fe55d9f1951e9bbff0e
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In https://github.com/NixOS/nixpkgs/pull/335684#issuecomment-2322864461 I added @benaryorg as maintainer (thanks for the contributed VM test!) without being in the maintainer list (I didn't notice that).
-
-Removing until added to fix the eval.
-
-## Things done
-
-- [x] Eval-only change
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/ceph-single-node-bluestore-dmcrypt.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338619
-base-commit: 7ce5b89195c97b69e1cced9b2a1f1f5cd3115b9b
+diff --git a/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix b/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix
+index 89976b65a774..3c6f0e59fe41 100644
+--- a/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix
++++ b/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix
+@@ -17,7 +17,7 @@ import ./make-test-python.nix (
+   {
+     name = "basic-single-node-ceph-cluster-bluestore-dmcrypt";
+     meta = with pkgs.lib.maintainers; {
+-      maintainers = [ benaryorg nh2 ];
++      maintainers = [ nh2 ];
+     };
+ 
+     nodes = {

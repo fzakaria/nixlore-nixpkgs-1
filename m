@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 2
-Date: Sat, 31 Aug 2024 13:23:26 +0000
-Message-ID: <335618.c2322896336@nixpkgs.nixlore.dev>
-In-Reply-To: <335618@nixpkgs.nixlore.dev>
-References: <335618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/56] haskellPackages: update stackage and hackage
+Date: Sat, 31 Aug 2024 13:35:45 +0000
+Message-ID: <335932.c2322899399@nixpkgs.nixlore.dev>
+In-Reply-To: <335932@nixpkgs.nixlore.dev>
+References: <335932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618#issuecomment-2322896336
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335932#issuecomment-2322899399
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the evaluation of fcitx5: https://github.com/NixOS/nixpkgs/pull/338621
+`hydra-report.hs` requires `NIX_PATH=nixpkgs=.` at the moment due to #338097 until the channel has advanced.

@@ -1,27 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura: 0.5.6 -> 0.5.8, all plugins updated
-Date: Sat, 31 Aug 2024 01:01:24 +0000
-Message-ID: <337383.rc1739561913@nixpkgs.nixlore.dev>
-In-Reply-To: <337383.rc1738475213@nixpkgs.nixlore.dev>
-References: <337383@nixpkgs.nixlore.dev> <337383.rc1738475213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update yeswiki package, add maintainers and metas
+Date: Sat, 31 Aug 2024 01:38:22 +0000
+Message-ID: <337419.r2273711327@nixpkgs.nixlore.dev>
+In-Reply-To: <337419@nixpkgs.nixlore.dev>
+References: <337419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337383#discussion_r1739561913
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337419#pullrequestreview-2273711327
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zathura/cb/default.nix b/pkgs/applications/misc/zathura/cb/default.nix
-> @@ -9,22 +9,26 @@
-> [...]
->  
->    nativeBuildInputs = [
->      meson
->      ninja
->      pkg-config
->      gettext
-> +    desktop-file-utils
-> +    appstream-glib
+Approved.
 
-It's only used by a test, but required by Meson at build time.
+Looks very good, thanks!
+
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>

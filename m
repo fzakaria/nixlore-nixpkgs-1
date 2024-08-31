@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
-Date: Thu, 29 Aug 2024 21:46:23 +0000
-Message-ID: <321121.c2319084903@nixpkgs.nixlore.dev>
-In-Reply-To: <321121@nixpkgs.nixlore.dev>
-References: <321121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.16.3 -> 1.17.2
+Date: Sat, 31 Aug 2024 01:31:31 +0000
+Message-ID: <321391.c2322668042@nixpkgs.nixlore.dev>
+In-Reply-To: <321391@nixpkgs.nixlore.dev>
+References: <321391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2319084903
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321391#issuecomment-2322668042
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be a good option. The maintainer is looking for beta testers in order to gauge the potential load on a server, and plan hardware upgrades accordingly. https://codeberg.org/beacondb/beacondb/issues/5
+Hi guys, what is the process we go through to get this merged, am I able to contribute my assistance to the Nix community?

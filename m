@@ -1,17 +1,23 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.5.29 -> 2.6.0
-Date: Sat, 31 Aug 2024 02:54:10 +0000
-Message-ID: <338503.r2273729206@nixpkgs.nixlore.dev>
-In-Reply-To: <338503@nixpkgs.nixlore.dev>
-References: <338503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt: 1.40 -> 1.41
+Date: Sat, 31 Aug 2024 02:55:19 +0000
+Message-ID: <338525.r2273729319@nixpkgs.nixlore.dev>
+In-Reply-To: <338525@nixpkgs.nixlore.dev>
+References: <338525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338503#pullrequestreview-2273729206
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338525#pullrequestreview-2273729319
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+Result of `nixpkgs-review pr 338525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- picocrypt
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

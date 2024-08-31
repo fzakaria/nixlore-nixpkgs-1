@@ -1,15 +1,16 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencl-clhpp: 2.0.15 -> 2024.05.08
-Date: Sat, 31 Aug 2024 04:58:19 +0000
-Message-ID: <335392.c2322772639@nixpkgs.nixlore.dev>
-In-Reply-To: <335392@nixpkgs.nixlore.dev>
-References: <335392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
+Date: Sat, 31 Aug 2024 06:44:56 +0000
+Message-ID: <335112.c2322799791@nixpkgs.nixlore.dev>
+In-Reply-To: <335112@nixpkgs.nixlore.dev>
+References: <335112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335392#issuecomment-2322772639
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2322799791
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be ok to merge, right? LGTM, but I was waiting for another opinion.
+Proposed thea addition of `passthru` as:
+- https://github.com/NixOS/nixpkgs/pull/338559

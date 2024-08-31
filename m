@@ -1,27 +1,19 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wush: init at 0.1.2
-Date: Sat, 31 Aug 2024 14:57:41 +0000
-Message-ID: <338382.rc1739743230@nixpkgs.nixlore.dev>
-In-Reply-To: <338382.patch.3643aa216202@nixpkgs.nixlore.dev>
-References: <338382@nixpkgs.nixlore.dev> <338382.patch.3643aa216202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xklb: init at 3.0.024
+Date: Sat, 31 Aug 2024 15:05:30 +0000
+Message-ID: <338506.r2273881999@nixpkgs.nixlore.dev>
+In-Reply-To: <338506@nixpkgs.nixlore.dev>
+References: <338506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338382#discussion_r1739743230
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506#pullrequestreview-2273881999
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wu/wush/package.nix b/pkgs/by-name/wu/wush/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/coder/wush";
-> +    description = "CLI P2P file transfer tool over wireguard";
-> +    changelog = "https://github.com/coder/wush/releases/tag/v${version}";
-> +    license = licenses.cc0;
-> +    mainProgram = "wush";
-> +    maintainers = with maintainers; [ abbe ];
+Approved.
 
-Who abbe is? And why are you setting this person as single maintainer?
+lgtm
+
+Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>

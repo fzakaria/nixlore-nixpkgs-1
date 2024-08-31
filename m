@@ -1,43 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.cirq-core: 1.4.0 -> 1.4.1
-Date: Sat, 31 Aug 2024 07:43:09 +0000
-Message-ID: <338568.patch.1bc7736ae732@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.duet: 0.2.7 -> 0.2.9
+Date: Sat, 31 Aug 2024 07:43:10 +0000
+Message-ID: <338568.patch.894bd64a4d03@nixpkgs.nixlore.dev>
 In-Reply-To: <338568@nixpkgs.nixlore.dev>
 References: <338568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338568/commits/1bc7736ae73275d9be5afa70b51ccc0be5320589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338568/commits/894bd64a4d03cd907eb8cfd1d1352d54a48fdfb7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/quantumlib/cirq/compare/refs/tags/v1.4.0...v1.4.1
-
-Changelog: https://github.com/quantumlib/Cirq/releases/tag/v1.4.1
+Diff: https://github.com/google/duet/compare/refs/tags/v0.2.7...v0.2.9
 ---
- pkgs/development/python-modules/cirq-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/duet/default.nix            | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index e12dc6f3255e..c436c208c255 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/duet/default.nix b/pkgs/development/python-modules/duet/default.nix
+index de9685345ba1..2f9720bc0de1 100644
+--- a/pkgs/development/python-modules/duet/default.nix
++++ b/pkgs/development/python-modules/duet/default.nix
+@@ -3,25 +3,33 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
++  pythonOlder,
++  setuptools,
+   typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "1.4.0";
-+  version = "1.4.1";
-   format = "setuptools";
+   pname = "duet";
+-  version = "0.2.7";
+-  format = "setuptools";
++  version = "0.2.9";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
  
-   disabled = pythonOlder "3.9";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "quantumlib";
-     repo = "cirq";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KHwVq0qVtc8E9i2lugILYNwk9awq952w0x4DM+HG7Pg=";
-+    hash = "sha256-1GcRDVgYF+1igZQFlQbiWZmU1WNIJh4CcOftQe6OP6I=";
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "duet";
+-    rev = "v${version}";
+-    hash = "sha256-9CTAupAxZI1twoLpgr7VfECw70QunE6pk+SskiT3JDw=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-P7JxUigD7ZyhtocV+YuAVxuUYVa4F7PpXuA1CCmcMvg=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+-  propagatedBuildInputs = [ typing-extensions ];
++  build-system = [ setuptools ];
++
++  dependencies = [ typing-extensions ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  pythonImportsCheck = [ "duet" ];
++
+   meta = with lib; {
+     description = "Simple future-based async library for python";
+     homepage = "https://github.com/google/duet";

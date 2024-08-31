@@ -1,27 +1,15 @@
-From: "KristianAN" <KristianAN@users.noreply.github.com>
+From: "okvik" <okvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bleep: init at 0.0.7
-Date: Thu, 29 Aug 2024 19:09:05 +0000
-Message-ID: <321599.rc1736959286@nixpkgs.nixlore.dev>
-In-Reply-To: <321599.rc1735500705@nixpkgs.nixlore.dev>
-References: <321599@nixpkgs.nixlore.dev> <321599.rc1735500705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cyclonedds-python: init at 0.10.5
+Date: Sat, 31 Aug 2024 21:37:27 +0000
+Message-ID: <322015.c2323049128@nixpkgs.nixlore.dev>
+In-Reply-To: <322015@nixpkgs.nixlore.dev>
+References: <322015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321599#discussion_r1736959286
-X-GitHub-Login: KristianAN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322015#issuecomment-2323049128
+X-GitHub-Login: okvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bleep/package.nix b/pkgs/by-name/bl/bleep/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "bleep";
-> +  version = "0.0.7";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/oyvindberg/bleep/releases/download/v${version}/bleep-${platform}.tar.gz";
-> +    sha256 = hash;
-> +  };
-
-It is what it is. Pretty common stuff in JVM-land.
+@mweinelt Hey, could you give this another look? Thanks.

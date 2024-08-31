@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: set foundMakefile in buildPhase of elisp builders
-Date: Sat, 31 Aug 2024 11:33:50 +0000
-Message-ID: <338604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: set foundMakefile in buildPhase of elisp builders
+Date: Sat, 31 Aug 2024 11:33:51 +0000
+Message-ID: <338604.patch.ad0aa8e34d25@nixpkgs.nixlore.dev>
+In-Reply-To: <338604@nixpkgs.nixlore.dev>
+References: <338604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338604/commits/ad0aa8e34d25f8f9263527a76ae26f3c28b00881
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,40 @@ Content-Transfer-Encoding: 8bit
 foundMakefile is used[1] in stdenv checkPhase.
 
 [1]: https://github.com/NixOS/nixpkgs/blob/12228ff1752d7b7624a54e9c1af4b222b3c1073b/pkgs/stdenv/generic/setup.sh#L1471-L1475
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/build-support/melpa.nix   | 5 +++++
+ pkgs/applications/editors/emacs/build-support/trivial.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338604
-base-commit: 314c106a97ea30d259439b0374a1cb147e9cccd4
+diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+index bda412a0957f..e129e3ebdeb0 100644
+--- a/pkgs/applications/editors/emacs/build-support/melpa.nix
++++ b/pkgs/applications/editors/emacs/build-support/melpa.nix
+@@ -126,6 +126,11 @@ EOF
+   buildPhase = args.buildPhase or ''
+     runHook preBuild
+ 
++    # This is modified from stdenv buildPhase. foundMakefile is used in stdenv checkPhase.
++    if [[ ! ( -z "''${makeFlags-}" && -z "''${makefile:-}" && ! ( -e Makefile || -e makefile || -e GNUmakefile ) ) ]]; then
++      foundMakefile=1
++    fi
++
+     pushd "$NIX_BUILD_TOP"
+ 
+     emacs --batch -Q \
+diff --git a/pkgs/applications/editors/emacs/build-support/trivial.nix b/pkgs/applications/editors/emacs/build-support/trivial.nix
+index 2c20b0567c68..8c515363f427 100644
+--- a/pkgs/applications/editors/emacs/build-support/trivial.nix
++++ b/pkgs/applications/editors/emacs/build-support/trivial.nix
+@@ -14,6 +14,11 @@ args:
+   buildPhase = args.buildPhase or ''
+     runHook preBuild
+ 
++    # This is modified from stdenv buildPhase. foundMakefile is used in stdenv checkPhase.
++    if [[ ! ( -z "''${makeFlags-}" && -z "''${makefile:-}" && ! ( -e Makefile || -e makefile || -e GNUmakefile ) ) ]]; then
++      foundMakefile=1
++    fi
++
+     emacs -L . --batch -f batch-byte-compile *.el
+ 
+     runHook postBuild

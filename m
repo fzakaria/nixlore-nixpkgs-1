@@ -1,107 +1,49 @@
-From: "Nekanu" <Nekanu@users.noreply.github.com>
+From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: tuxedo-keyboard-6.10.6-3.2.14
-Date: Sat, 31 Aug 2024 08:17:32 +0000
-Message-ID: <338574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dms: init at 1.6.0
+Date: Sat, 31 Aug 2024 08:26:51 +0000
+Message-ID: <338575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338574
-X-GitHub-Login: Nekanu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338575
+X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `tuxedo-keyboard`
+dms is a UPnP DLNA Digital Media Server, written in Go.
 
-### Build log
-```
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/0s2c0i5y3czvl62xs6ziqyj91gwl3zj4-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-build flags: SHELL=/nix/store/4bj2kxdm1462fzcc2i2s4dn33g2angcc-bash-5.2p32/bin/bash KDIR=/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/build
-make -C /nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/build M=/build/source modules
-make[1]: Entering directory '/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/build'
-  CC [M]  /build/source/./src/tuxedo_keyboard.o
-In file included from /build/source/./src/tuxedo_keyboard.c:21:
-/build/source/./src/tuxedo_keyboard_common.h:64:6: warning: no previous prototype for 'sparse_keymap_report_known_event' [-Wmissing-prototypes]
-   64 | bool sparse_keymap_report_known_event(struct input_dev *dev, unsigned int code,
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  CC [M]  /build/source/./src/clevo_wmi.o
-/build/source/./src/clevo_wmi.c:58:5: warning: no previous prototype for 'clevo_wmi_interface_method_call' [-Wmissing-prototypes]
-   58 | int clevo_wmi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  CC [M]  /build/source/./src/clevo_acpi.o
-/build/source/./src/clevo_acpi.c:82:5: warning: no previous prototype for 'clevo_acpi_interface_method_call' [-Wmissing-prototypes]
-   82 | int clevo_acpi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/build/source/./src/clevo_acpi.c:140:6: warning: no previous prototype for 'clevo_acpi_notify' [-Wmissing-prototypes]
-  140 | void clevo_acpi_notify(struct acpi_device *device, u32 event)
-      |      ^~~~~~~~~~~~~~~~~
-/build/source/./src/clevo_acpi.c:189:10: error: 'struct acpi_driver' has no member named 'owner'
-  189 |         .owner = THIS_MODULE,
-      |          ^~~~~
-In file included from /nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/include/linux/printk.h:6,
-                 from /nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/include/linux/kernel.h:31,
-                 from /build/source/./src/clevo_acpi.c:20:
-/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/include/linux/init.h:180:21: error: initialization of 'const struct acpi_device_id *' from incompatible pointer type 'stru>
-  180 | #define THIS_MODULE (&__this_module)
-      |                     ^
-/build/source/./src/clevo_acpi.c:189:18: note: in expansion of macro 'THIS_MODULE'
-  189 |         .owner = THIS_MODULE,
-      |                  ^~~~~~~~~~~
-/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/include/linux/init.h:180:21: note: (near initialization for 'clevo_acpi_driver.ids')
-  180 | #define THIS_MODULE (&__this_module)
-      |                     ^
-/build/source/./src/clevo_acpi.c:189:18: note: in expansion of macro 'THIS_MODULE'
-  189 |         .owner = THIS_MODULE,
-      |                  ^~~~~~~~~~~
-cc1: some warnings being treated as errors
-make[3]: *** [/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/scripts/Makefile.build:244: /build/source/./src/clevo_acpi.o] Error 1
-make[2]: *** [/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/Makefile:1934: /build/source] Error 2
-make[1]: *** [/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/source/Makefile:240: __sub-make] Error 2
-make[1]: Leaving directory '/nix/store/fl1f0n8k4wa11wq636ms6gb7jf8cymd5-linux-6.10.6-dev/lib/modules/6.10.6/build'
-make: *** [Makefile:29: all] Error 2
-```
-### Additional context
+## Things done
 
-I am using flakes and nixos-unstable.
-Options declared here -> [nixos/devices/opportunity/hardware.nix](https://gitlab.com/Nekanu/nixos-config/-/blob/a8452c8248e77a0ad2fee3b387bce54686233447/nixos/devices/opportunity/hardware.nix)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@blanky0230
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-nekanu@opportunity ····················································································  ⏱ 4s 
-~ ❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.9, NixOS, 24.11 (Vicuna), 24.11.20240714.693bc46`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/iqxdbcjlg9wx8gdc8bdhy9nsd5imcbjp-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338574
+GitHub: https://github.com/NixOS/nixpkgs/pull/338575
+base-commit: 257b16bb0429b5b7df10bbc15348f66ddc5671b5

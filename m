@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing user service doesn't inherit system options
-Date: Sat, 31 Aug 2024 10:11:23 +0000
-Message-ID: <338480.c2322851244@nixpkgs.nixlore.dev>
-In-Reply-To: <338480@nixpkgs.nixlore.dev>
-References: <338480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.3.1 -> 0.4.2
+Date: Sat, 31 Aug 2024 10:13:51 +0000
+Message-ID: <338462.r2273801364@nixpkgs.nixlore.dev>
+In-Reply-To: <338462@nixpkgs.nixlore.dev>
+References: <338462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338480#issuecomment-2322851244
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338462#pullrequestreview-2273801364
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In short, you can't: the NixOS module only configures the system-wide service; the user service unit is provided by the upstream project and installed as-is. The latter is meant to be configured imperatively.
+Approved.
 
-If you want you can run the system-wide service under your user and still configure declaratively from NixOS. home-manager has a syncthing module if you want to configure both independently.
+Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>

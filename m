@@ -1,17 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
-Date: Sat, 31 Aug 2024 21:17:26 +0000
-Message-ID: <338334.c2323045290@nixpkgs.nixlore.dev>
-In-Reply-To: <338334@nixpkgs.nixlore.dev>
-References: <338334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.8.1 -> 5.9.0
+Date: Sat, 31 Aug 2024 21:18:12 +0000
+Message-ID: <338441.c2323045438@nixpkgs.nixlore.dev>
+In-Reply-To: <338441@nixpkgs.nixlore.dev>
+References: <338441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2323045290
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338441#issuecomment-2323045438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the issue with using `packageOverrides` if you want to use `numpy_2`? That way all Python packages use `numpy_2`.
+Result of `nixpkgs-review pr 338441` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Even in the context of private nix shells, I don't want to rebuild Scipy and/or Matplotlib, and a few other slightly heavy to build packages just because I want to use them with Numpy 2. Also, I want to contribute a package to Nixpkgs that requires both `scipy` along with `numpy_2`, and not `numpy_1` - for that package it wouldn't be suitable to use `packageOverrides` - as that will still cause collisions.
+  8 packages built:
+
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist

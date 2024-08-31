@@ -1,51 +1,63 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: add extraConfig to kubelet config
-Date: Sat, 31 Aug 2024 02:15:39 +0000
-Message-ID: <338526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: add extraConfig to kubelet config
+Date: Sat, 31 Aug 2024 02:15:40 +0000
+Message-ID: <338526.patch.5a03aa5a453e@nixpkgs.nixlore.dev>
+In-Reply-To: <338526@nixpkgs.nixlore.dev>
+References: <338526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338526/commits/5a03aa5a453e737b2dbc098781040e30d30c23f3
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Every now and then, kubernetes adds new configuration parameters to the kubelet configuration. Since this is defined using a nix attrset which is then converted to json/yaml, it would be nice to have an escape hatch similar to the extraOpts one that exists for additional CLI arguments. The typical use case would be to configure new settings before they are officially supported in the nixos module.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @NixOS/kubernetes
-
+Every now and then, kubernetes adds new configuration parameters to the
+kubelet configuration. Since this is defined using a nix attrset which
+is then converted to json/yaml, it would be nice to have an escape hatch
+similar to the extraOpts one that exists for additional CLI arguments.
+The typical use case would be to configure new settings before they are
+officially supported in the nixos module.
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md     | 2 ++
+ nixos/modules/services/cluster/kubernetes/kubelet.nix | 7 +++++++
+ 2 files changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338526
-base-commit: 192e7407cc66e2eccc3a6c5ad3834dd62fae3800
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 02b34eed060c..18608379e122 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -397,6 +397,8 @@
+ 
+ - Kanidm previously had an incorrect systemd service type, causing dependent units with an `after` and `requires` directive to start before `kanidm*` finished startup. The module has now been updated in line with upstream recommendations.
+ 
++- The kubelet configuration file can now be amended with arbitrary additional content using the `services.kubernetes.kubelet.extraConfig` option.
++
+ - To facilitate dependency injection, the `imgui` package now builds a static archive using vcpkg' CMake rules.
+   The derivation now installs "impl" headers selectively instead of by a wildcard.
+   Use `imgui.src` if you just want to access the unpacked sources.
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index fd9df556e7ec..a8b1e0d0d46a 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -66,6 +66,7 @@ let
+     // lib.optionalAttrs (cfg.clusterDomain != "")  { clusterDomain = cfg.clusterDomain; }
+     // lib.optionalAttrs (cfg.clusterDns != "")     { clusterDNS = [ cfg.clusterDns ] ; }
+     // lib.optionalAttrs (cfg.featureGates != {})   { featureGates = cfg.featureGates; }
++    // lib.optionalAttrs (cfg.extraConfig != {})    cfg.extraConfig
+   ));
+ 
+   manifestPath = "kubernetes/manifests";
+@@ -184,6 +185,12 @@ in
+       type = separatedString " ";
+     };
+ 
++    extraConfig = mkOption {
++      description = "Kubernetes kubelet extra configuration file entries.";
++      default = {};
++      type = attrsOf attrs;
++    };
++
+     featureGates = mkOption {
+       description = "Attribute set of feature gate";
+       default = top.featureGates;

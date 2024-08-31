@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Sat, 31 Aug 2024 09:50:09 +0000
-Message-ID: <337253.c2322846177@nixpkgs.nixlore.dev>
-In-Reply-To: <337253@nixpkgs.nixlore.dev>
-References: <337253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtz: 0.5.3 -> 0.7.0
+Date: Sat, 31 Aug 2024 10:09:34 +0000
+Message-ID: <337471.c2322850758@nixpkgs.nixlore.dev>
+In-Reply-To: <337471@nixpkgs.nixlore.dev>
+References: <337471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253#issuecomment-2322846177
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337471#issuecomment-2322850758
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue with just adding the maintainers is that the package still appears maintained if Xen is unmaintained.
+> Seems like it should be marked broken on x86_64-darwin — would you mind opening a followup PR for that? I'm not going to hold this one back for that, so that we can unbreak it for Linux users.
 
-IMO this is fine?  This is how every package in Nixpkgs works — it might be maintained, but it's likely to have a dependency that isn't.
+Sure, I've opened #338589 to try and fix it.

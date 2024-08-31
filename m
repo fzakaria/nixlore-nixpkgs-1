@@ -1,26 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] authentik: move inlined python modules to the standard python modules
-Date: Sat, 31 Aug 2024 18:16:14 +0000
-Message-ID: <338629.rc1739894359@nixpkgs.nixlore.dev>
-In-Reply-To: <338629.rc1739742363@nixpkgs.nixlore.dev>
-References: <338629@nixpkgs.nixlore.dev> <338629.rc1739742363@nixpkgs.nixlore.dev>
+Subject: Package request: maputnik
+Date: Sat, 31 Aug 2024 18:20:18 +0000
+Message-ID: <338663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338629#discussion_r1739894359
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338663
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -110,75 +110,6 @@ let
->    python = python312.override {
->      self = python;
->      packageOverrides = final: prev: {
-> -      django-tenants = prev.buildPythonPackage rec {
-> -        pname = "django-tenants";
-> -        version = "unstable-2024-01-11";
-> -        src = fetchFromGitHub {
-> -          owner = "rissson";
+**Project description**
 
-Updated to make use of the fork
+An open source visual editor for the 'MapLibre Style Specification' 
+
+**Metadata**
+
+* homepage URL: https://github.com/maplibre/maputnik/wiki
+* source URL: https://github.com/maplibre/maputnik
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338663

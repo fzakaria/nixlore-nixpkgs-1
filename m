@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syshud: 0-unstable-2024-08-24 -> 0-unstable-2024-08-27
-Date: Sat, 31 Aug 2024 13:58:00 +0000
-Message-ID: <338593.r2273846784@nixpkgs.nixlore.dev>
-In-Reply-To: <338593@nixpkgs.nixlore.dev>
-References: <338593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy2Packages.python-engineio-v3: fix the eval
+Date: Sat, 31 Aug 2024 13:58:16 +0000
+Message-ID: <338596.c2322905279@nixpkgs.nixlore.dev>
+In-Reply-To: <338596@nixpkgs.nixlore.dev>
+References: <338596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338593#pullrequestreview-2273846784
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338596#issuecomment-2322905279
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+We don't make Python 2-specific changes inside `pkgs/development/python-modules`.

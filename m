@@ -1,47 +1,45 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Ali Caglayan" <alizter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq-lsp: 0.1.9 -> 0.2.0
-Date: Sat, 31 Aug 2024 22:54:38 +0000
-Message-ID: <338692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq-lsp: 0.1.9 -> 0.2.0
+Date: Sat, 31 Aug 2024 22:54:39 +0000
+Message-ID: <338692.patch.1f28777ea5b7@nixpkgs.nixlore.dev>
+In-Reply-To: <338692@nixpkgs.nixlore.dev>
+References: <338692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338692/commits/1f28777ea5b706088efdc5b5b8bb0e2da4df3d12
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Signed-off-by: Ali Caglayan <alizter@gmail.com>
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+<!-- ps-id: 63570aa2-90ab-47b4-8d64-c735422c6d36 -->
 ---
+ pkgs/development/coq-modules/coq-lsp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338692
-base-commit: 999b0e7a38606abd48d461c8225509740b886011
+diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
+index 3224e1c337aa..2a6141c6c864 100644
+--- a/pkgs/development/coq-modules/coq-lsp/default.nix
++++ b/pkgs/development/coq-modules/coq-lsp/default.nix
+@@ -9,15 +9,15 @@
+ 
+   release."0.1.8+8.16".sha256 = "sha256-dEEAK5IXGjHB8D/fYJRQG/oCotoXJuWLxXB0GQlY2eo=";
+   release."0.1.9+8.17".sha256 = "sha256-BCsVRKSE9txeKgDfTsu7hQ6MebC+dX2AAqDF9iL7bYE=";
+-  release."0.1.9+8.18".sha256 = "sha256-elAXvkyqw/R/EziGn+QdPn42t5rqTVVW08BXGP3HimY=";
+-  release."0.1.9+8.19".sha256 = "sha256-0bk0o25aYkrRf5zaWZnNJqqoBZ6u8nSV9QDIWCeFEco=";
++  release."0.2.0+8.18".sha256 = "sha256-OByBB1CLmj2N0AEieBXLVvP6OLGqi0HXra2jE9k3hXU=";
++  release."0.2.0+8.19".sha256 = "sha256-G/UurWHxR2VzjClZCDHYcz7wAQAaYZt+DsADSXMybdk=";
+ 
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+     { case = isEq "8.16"; out = "0.1.8+8.16"; }
+     { case = isEq "8.17"; out = "0.1.9+8.17"; }
+-    { case = isEq "8.18"; out = "0.1.9+8.18"; }
+-    { case = isEq "8.19"; out = "0.1.9+8.19"; }
++    { case = isEq "8.18"; out = "0.2.0+8.18"; }
++    { case = isEq "8.19"; out = "0.2.0+8.19"; }
+   ] null;
+ 
+   nativeBuildInputs = [ makeWrapper ];

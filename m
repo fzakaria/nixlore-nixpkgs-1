@@ -1,47 +1,98 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.libcst: move tests to passthru.tests
-Date: Sat, 31 Aug 2024 00:37:46 +0000
-Message-ID: <338508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.libcst: move tests to passthru.tests
+Date: Sat, 31 Aug 2024 00:37:47 +0000
+Message-ID: <338508.patch.b04f95991652@nixpkgs.nixlore.dev>
+In-Reply-To: <338508@nixpkgs.nixlore.dev>
+References: <338508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338508/commits/b04f959916523361e56b51b645fcedcdcbc11207
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+That resolves their circular dependency on hypothesmith and ufmt.
 ---
+ .../python-modules/libcst/default.nix         | 37 ++++++++++---------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338508
-base-commit: 91aa9595c40d6fb8320ce49472ae7c4f1eeaef09
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index ab176fd8252f..447848d8afab 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -3,8 +3,10 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  callPackage,
+   cargo,
+-  hypothesis,
++  hypothesmith,
++  libcst,
+   libiconv,
+   pytestCheckHook,
+   python,
+@@ -16,6 +18,7 @@
+   setuptools-scm,
+   typing-extensions,
+   typing-inspect,
++  ufmt,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -41,12 +44,6 @@ buildPythonPackage rec {
+ 
+   cargoRoot = "native";
+ 
+-  postPatch = ''
+-    # avoid infinite recursion by not formatting the release files
+-    substituteInPlace libcst/codegen/generate.py \
+-      --replace '"ufmt"' '"true"'
+-  '';
+-
+   nativeBuildInputs = [
+     setuptools-rust
+     setuptools-scm
+@@ -64,26 +61,30 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    hypothesis
++    hypothesmith
+     pytestCheckHook
++    ufmt
+   ];
+ 
+   preCheck = ''
+-    # otherwise import libcst.native fails
+-    cp build/lib.*/libcst/native.* libcst/
+-
+-    ${python.interpreter} -m libcst.codegen.generate visitors
+-    ${python.interpreter} -m libcst.codegen.generate return_types
+-
+-    # Can't run all tests due to circular dependency on hypothesmith -> libcst
+-    rm -r {libcst/tests,libcst/codegen/tests,libcst/m*/tests}
++    # import from $out instead
++    rm libcst/__init__.py
+   '';
+ 
+   disabledTests = [
+-    # No files are generated
+-    "test_codemod_formatter_error_input"
++    # FIXME package pyre-test
++    "TypeInferenceProviderTest"
++    # we'd need to run `python -m libcst.codegen.generate all` but shouldn't modify $out
++    "test_codegen_clean_visitor_functions"
+   ];
+ 
++  # circular dependency on hypothesmith and ufmt
++  doCheck = false;
++
++  passthru.tests = {
++    pytest = libcst.overridePythonAttrs { doCheck = true; };
++  };
++
+   pythonImportsCheck = [ "libcst" ];
+ 
+   meta = with lib; {

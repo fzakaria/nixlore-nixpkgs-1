@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.12.1 -> 2.12.2
-Date: Sat, 31 Aug 2024 20:49:36 +0000
-Message-ID: <338343.merged.1725137376@nixpkgs.nixlore.dev>
-In-Reply-To: <338343@nixpkgs.nixlore.dev>
-References: <338343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyee: 11.1.0 -> 12.0.0
+Date: Sat, 31 Aug 2024 20:51:32 +0000
+Message-ID: <338539.r2274138217@nixpkgs.nixlore.dev>
+In-Reply-To: <338539@nixpkgs.nixlore.dev>
+References: <338539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338343
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338539#pullrequestreview-2274138217
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c77d4acd43c65ebab5b85990c85cc26706a69ad4.
+Approved.
+
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

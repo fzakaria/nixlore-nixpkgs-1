@@ -1,15 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 9.7.0 -> 9.9.1
-Date: Sat, 31 Aug 2024 08:47:06 +0000
-Message-ID: <337888.merged.1725094026@nixpkgs.nixlore.dev>
-In-Reply-To: <337888@nixpkgs.nixlore.dev>
-References: <337888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
+Date: Sat, 31 Aug 2024 09:03:53 +0000
+Message-ID: <337953.rc1739643246@nixpkgs.nixlore.dev>
+In-Reply-To: <337953.rc1734915038@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev> <337953.rc1734915038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337888
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1739643246
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f59e9eab5bea1fa5b0b5783eeef9ad57b45c1ea.
+> diff --git a/pkgs/development/python-modules/matrixzulipbridge/default.nix b/pkgs/development/python-modules/matrixzulipbridge/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pname = "MatrixZulipBridge";
+> +  version = "0.4.1";
+> +
+> +  disabled = pythonOlder "3.10";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = lib.fakeSha256;
+
+Thank you :D finally, I got it working!
+
+Just wanted to say thank you, I wouldn't have gotten it to work all by myself :D ❤️

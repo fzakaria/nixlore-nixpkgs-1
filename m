@@ -1,8 +1,8 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rust 1.80.0 breaks some packages
-Date: Sat, 31 Aug 2024 09:42:10 +0000
-Message-ID: <332957.closed.1725097330@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2024 09:43:26 +0000
+Message-ID: <332957.reopened.1725097406@nixpkgs.nixlore.dev>
 In-Reply-To: <332957@nixpkgs.nixlore.dev>
 References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

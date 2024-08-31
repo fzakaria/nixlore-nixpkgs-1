@@ -1,59 +1,47 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/telegraf: make sure ping executable is available when trying to ping
-Date: Sat, 31 Aug 2024 19:36:35 +0000
-Message-ID: <338673.patch.934a337a13dd@nixpkgs.nixlore.dev>
-In-Reply-To: <338673@nixpkgs.nixlore.dev>
-References: <338673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iotools: Move package definition into by-name directory
+Date: Sat, 31 Aug 2024 19:41:33 +0000
+Message-ID: <338674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338673/commits/934a337a13dd3400acfe778c3de52c75152c0c2b
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338674
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need ping to be in PATH of the service otherwise it can't ping. This commit
-adds it, conditional on one of the inputs being a ping task.
----
- nixos/modules/services/monitoring/telegraf.nix | 3 ++-
- nixos/tests/telegraf.nix                       | 7 +++++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/monitoring/telegraf.nix b/nixos/modules/services/monitoring/telegraf.nix
-index 8c51a2838e05..dfff80e1bac2 100644
---- a/nixos/modules/services/monitoring/telegraf.nix
-+++ b/nixos/modules/services/monitoring/telegraf.nix
-@@ -61,7 +61,8 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       wants = [ "network-online.target" ];
-       after = [ "network-online.target" ];
--      path = lib.optional (config.services.telegraf.extraConfig.inputs ? procstat) pkgs.procps;
-+      path = lib.optional (config.services.telegraf.extraConfig.inputs ? procstat) pkgs.procps
-+             ++ lib.optional (config.services.telegraf.extraConfig.inputs ? ping) pkgs.iputils;
-       serviceConfig = {
-         EnvironmentFile = config.services.telegraf.environmentFiles;
-         ExecStartPre = lib.optional (config.services.telegraf.environmentFiles != [])
-diff --git a/nixos/tests/telegraf.nix b/nixos/tests/telegraf.nix
-index c3cdb1645213..2ccad7af3f55 100644
---- a/nixos/tests/telegraf.nix
-+++ b/nixos/tests/telegraf.nix
-@@ -19,6 +19,12 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-         timeout = "5s";
-         data_format = "influx";
-       };
-+      inputs.ping = {
-+        urls = ["127.0.0.1"];
-+        count = 4;
-+        interval = "10s";
-+        timeout = 1.0;
-+      };
-       outputs.file.files = ["/tmp/metrics.out"];
-       outputs.file.data_format = "influx";
-     };
-@@ -29,5 +35,6 @@ import ./make-test-python.nix ({ pkgs, ...} : {
- 
-     machine.wait_for_unit("telegraf.service")
-     machine.wait_until_succeeds("grep -q example /tmp/metrics.out")
-+    machine.wait_until_succeeds("grep -q ping /tmp/metrics.out")
-   '';
- })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338674
+base-commit: 6447c006050d082028a5ba8efe0e31ee52f76d88

@@ -1,96 +1,96 @@
-From: "lpchaim" <lpchaim@users.noreply.github.com>
+From: "Lucas Chaim" <lpchaim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tailscale: add authKeyParameters
-Date: Sat, 31 Aug 2024 00:25:02 +0000
-Message-ID: <338505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: add authKeyParameters
+Date: Sat, 31 Aug 2024 00:25:03 +0000
+Message-ID: <338505.patch.9e6338ffaf4c@nixpkgs.nixlore.dev>
+In-Reply-To: <338505@nixpkgs.nixlore.dev>
+References: <338505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338505/commits/9e6338ffaf4cf47781ff5bd2d6a78905092d4fab
 X-GitHub-Login: lpchaim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adds `config.services.tailscale.authKeyParameters`
-
-## Description of changes
-
-nixos/tailscale: add authKeyParameters setting
-
-While working on setting up unattended tailscale deployment, I stumbled upon `config.services.tailscale.authKeyFile`. It
-seemed to fit the bill perfectly at first, allowing me to use my personal OAuth secret to provision any new node as desired.
-While that mechanism did work great, I quickly found myself wishing I could set the corresponding parameters as seen [here](https://tailscale.com/kb/1215/oauth-clients#registering-new-nodes-using-oauth-credentials).
-When using OAuth keys, they are required  for deploying non-ephemeral/preauthorized nodes, or to specify a custom base
-API URL.
-
-Basically, I needed to set the corresponding command line argument to something like
-```sh
---auth-key my-oauth-secret?ephemeral=false&preauthorized=true
-```
-while the tailscale module currently  only supports setting it to
-```sh
---auth-key file:${cfg.authKeyFile}
-```
-Furthermore, it doesn't seem to be possible to point to a file with the `file:` prefix and simultaneosuly specify parameters, so I
-opted to set it up as shown below, where params is built from typed options and in this example would evaluate to
-`?ephemeral=false&preauthorized=true`:
-```sh
---auth-key "$(cat ${cfg.authKeyFile})${params}"
-
-```
-Below is a working snippet from my NixOS configuration as an example
-```nix
-config.services.tailscale = {
-  enable = true;
-  authKeyFile = config.sops.secrets."tailscale/oauth/secret".path;
-  authKeyParameters = {
-    ephemeral = false;
-    preauthorized = true;
-  };
-  extraUpFlags = [
-    "--accept-dns"
-    "--accept-routes"
-    "--advertise-exit-node"
-    "--advertise-tags=tag:nixos"
-    "--reset" # Forces unspecified arguments to default values
-    "--ssh"
-  ];
-  openFirewall = true;
-  useRoutingFeatures = "both";
-};  
-```
-That makes it so my nodes are up and running with no further interaction required, and keeps full backwards compatibility with
-the original behavior if the new, optional parameters are omitted.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  3 ++
+ .../modules/services/networking/tailscale.nix | 38 ++++++++++++++++++-
+ 2 files changed, 40 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338505
-base-commit: dec1098ad00f65a42e06eb2affdb0ee265e88cd5
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 48dc9b31b685..377512493937 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -516,6 +516,9 @@
+ 
+ - `lib.misc.mapAttrsFlatten` is now formally deprecated and will be removed in future releases; use the identical [`lib.attrsets.mapAttrsToList`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.attrsets.mapAttrsToList) instead.
+ 
++- Tailscale's `authKeyFile` can now have its corresponding parameters set through `config.services.tailscale.authKeyParameters`, allowing for non-ephemeral unsupervised deployment and more.
++  See [Registering new nodes using OAuth credentials](https://tailscale.com/kb/1215/oauth-clients#registering-new-nodes-using-oauth-credentials) for the supported options.
++
+ - `nixosTests` now provide a working IPv6 setup for VLAN 1 by default.
+ 
+ - Kanidm can now be provisioned using the new [`services.kanidm.provision`] option, but requires using a patched version available via `pkgs.kanidm.withSecretProvisioning`.
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 2acae677390c..6804165cd8c2 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -60,6 +60,33 @@ in {
+       '';
+     };
+ 
++    authKeyParameters = mkOption {
++      type = types.submodule {
++        options = {
++          ephemeral = mkOption {
++            type = types.nullOr types.bool;
++            default = null;
++            description = "Whether to register as an ephemeral node.";
++          };
++          preauthorized = mkOption {
++            type = types.nullOr types.bool;
++            default = null;
++            description = "Whether to skip manual device approval.";
++          };
++          baseURL = mkOption {
++            type = types.nullOr types.str;
++            default = null;
++            description = "Base URL for the Tailscale API.";
++          };
++        };
++      };
++      default = { };
++      description = ''
++        Extra parameters to pass after the auth key.
++        See https://tailscale.com/kb/1215/oauth-clients#registering-new-nodes-using-oauth-credentials
++      '';
++    };
++
+     extraUpFlags = mkOption {
+       description = ''
+         Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
+@@ -124,13 +151,22 @@ in {
+       # https://github.com/tailscale/tailscale/blob/v1.72.1/ipn/backend.go#L24-L32
+       script = let
+         statusCommand = "${lib.getExe cfg.package} status --json --peers=false | ${lib.getExe pkgs.jq} -r '.BackendState'";
++        paramToString = v:
++          if (builtins.isBool v) then (lib.boolToString v)
++          else (toString v);
++        params = lib.pipe cfg.authKeyParameters [
++          (lib.filterAttrs (_: v: v != null))
++          (lib.mapAttrsToList (k: v: "${k}=${paramToString v}"))
++          (builtins.concatStringsSep "&")
++          (params: if params != "" then "?${params}" else "")
++        ];
+       in ''
+         while [[ "$(${statusCommand})" == "NoState" ]]; do
+           sleep 0.5
+         done
+         status=$(${statusCommand})
+         if [[ "$status" == "NeedsLogin" || "$status" == "NeedsMachineAuth" ]]; then
+-          ${lib.getExe cfg.package} up --auth-key 'file:${cfg.authKeyFile}' ${escapeShellArgs cfg.extraUpFlags}
++          ${lib.getExe cfg.package} up --auth-key "$(cat ${cfg.authKeyFile})${params}" ${escapeShellArgs cfg.extraUpFlags}
+         fi
+       '';
+     };

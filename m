@@ -1,15 +1,15 @@
-From: "head-gardener" <head-gardener@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmenu: add conf option
-Date: Fri, 09 Aug 2024 18:10:39 +0000
-Message-ID: <287317.closed.1723227039@nixpkgs.nixlore.dev>
-In-Reply-To: <287317@nixpkgs.nixlore.dev>
-References: <287317@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linux-tkg
+Date: Sat, 31 Aug 2024 07:36:35 +0000
+Message-ID: <287189.c2322815475@nixpkgs.nixlore.dev>
+In-Reply-To: <287189@nixpkgs.nixlore.dev>
+References: <287189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287317
-X-GitHub-Login: head-gardener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189#issuecomment-2322815475
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
++1

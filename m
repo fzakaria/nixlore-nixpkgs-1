@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rustdesk: add headless mode support
-Date: Sat, 31 Aug 2024 13:23:36 +0000
-Message-ID: <328862.closed.1725110616@nixpkgs.nixlore.dev>
-In-Reply-To: <328862@nixpkgs.nixlore.dev>
-References: <328862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbt: 1.8.2 -> 1.8.6
+Date: Sat, 31 Aug 2024 16:22:59 +0000
+Message-ID: <328694.c2322953362@nixpkgs.nixlore.dev>
+In-Reply-To: <328694@nixpkgs.nixlore.dev>
+References: <328694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328862
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328694#issuecomment-2322953362
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Built and ran `dbt --help` on aarch64-darwin.

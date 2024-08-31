@@ -1,50 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.sisyphus-control: 3.1.3 -> 3.1.4
-Date: Sat, 31 Aug 2024 05:37:24 +0000
-Message-ID: <338551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.sisyphus-control: 3.1.3 -> 3.1.4
+Date: Sat, 31 Aug 2024 05:37:25 +0000
+Message-ID: <338551.patch.b273dc0b7434@nixpkgs.nixlore.dev>
+In-Reply-To: <338551@nixpkgs.nixlore.dev>
+References: <338551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338551/commits/b273dc0b743444444bcef20fbc4221c021945096
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/jkeljo/sisyphus-control/compare/refs/tags/v3.1.3...v3.1.4
 
 Changelog: https://github.com/jkeljo/sisyphus-control/blob/v3.1.4/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sisyphus-control/default.nix              | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338551
-base-commit: e6c09b2d57259503b883a99d91984101be524366
+diff --git a/pkgs/development/python-modules/sisyphus-control/default.nix b/pkgs/development/python-modules/sisyphus-control/default.nix
+index eeaaea1cb01e..617c22257811 100644
+--- a/pkgs/development/python-modules/sisyphus-control/default.nix
++++ b/pkgs/development/python-modules/sisyphus-control/default.nix
+@@ -3,16 +3,18 @@
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   netifaces,
+-  python-engineio,
+-  python-socketio,
++  poetry-core,
++  python-engineio-v3,
++  python-socketio-v4,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sisyphus-control";
+-  version = "3.1.3";
+-  format = "setuptools";
++  version = "3.1.4";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -20,20 +22,25 @@ buildPythonPackage rec {
+     owner = "jkeljo";
+     repo = "sisyphus-control";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FbZWvsm2NT9a7TgHKWh/LHPsse6NBLK2grlOtHDbV2Y=";
++    hash = "sha256-1/trJ/mfiXljNt7ZIBwQ45mIBbqg68e29lvVsPDPzoU=";
+   };
+ 
+-  pythonRelaxDeps = [
+-    "python-engineio"
+-    "python-socketio"
++  patches = [
++    # https://github.com/jkeljo/sisyphus-control/pull/9
++    (fetchpatch2 {
++      name = "specify-build-system.patch";
++      url = "https://github.com/jkeljo/sisyphus-control/commit/dd48079e03a53cdb3af721de0d307209286c38f0.patch";
++      hash = "sha256-573YLPrNbbMXSrZ3gK8cmHmuk2+UeggcKL/+eo4pgrs=";
++    })
+   ];
+ 
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     netifaces
+-    python-engineio
+-    python-socketio
++    python-engineio-v3
++    python-socketio-v4
+   ];
+ 
+   # Module has no tests
+@@ -44,7 +51,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Control your Sisyphus Kinetic Art Table";
+     homepage = "https://github.com/jkeljo/sisyphus-control";
+-    changelog = "https://github.com/jkeljo/sisyphus-control/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/jkeljo/sisyphus-control/blob/${src.rev}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

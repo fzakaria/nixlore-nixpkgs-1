@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cal-Nine" <Cal-Nine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 2.5.29 -> 2.6.0
-Date: Sat, 31 Aug 2024 00:16:48 +0000
-Message-ID: <338503.patch.3a2831a95713@nixpkgs.nixlore.dev>
-In-Reply-To: <338503@nixpkgs.nixlore.dev>
-References: <338503@nixpkgs.nixlore.dev>
+Subject: Krita GUI too small and glitchy
+Date: Sat, 31 Aug 2024 00:23:05 +0000
+Message-ID: <338504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338503/commits/3a2831a957133cb4217f5cb563f54da9ef3807c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338504
+X-GitHub-Login: Cal-Nine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/clickhouse-backup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Krita GUI interface too small in KDE Plasma and has glitches where elements are cropped.
 
-diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-index bcf12d4a258a..3cb6ae00288f 100644
---- a/pkgs/development/tools/database/clickhouse-backup/default.nix
-+++ b/pkgs/development/tools/database/clickhouse-backup/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "2.5.29";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "Altinity";
-     repo = "clickhouse-backup";
-     rev = "v${version}";
--    hash = "sha256-Ouep7jd3t+5cryINIYV9KvY2j1caW3TxvPitThRU3kE=";
-+    hash = "sha256-FlF/XOZS3oaxW+LkWv8K47PVWR1vffkp9YnEH+eKFyA=";
-   };
- 
-   vendorHash = "sha256-IEqxC4EzkEZnZru6U9O7U9kf375YKqBeyeJPqzaWbuM=";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open Krita while using KDE Plasma
+2. Observe interface size – too small, with glitches
+3. Open Krita using `env QT_AUTO_SCREEN_SCALE_FACTOR=1 krita` or alter the exec line in the .desktop to `Exec=env QT_AUTO_SCREEN_SCALE_FACTOR=1 krita %F`
+4. Observe interface size
+
+### Expected behavior
+Krita interface appears normal without needing to adjust auto scale factor.
+
+### Screenshots
+All screenshots use a 4K monitor with 120% global scaling in KDE Plasma.
+Default Install: (note cut off text in splash screen)
+![Default Install 2](https://github.com/user-attachments/assets/7bd7b357-7b03-421b-a47d-d34678bf8f45)
+![Default Install](https://github.com/user-attachments/assets/3db1bcaf-ed7b-42d5-9b1b-79d0879da53b)
+With Fix:
+![With Fix](https://github.com/user-attachments/assets/ed919576-85c8-40fc-b4b4-a050649c7d73)
+![With Fix 2](https://github.com/user-attachments/assets/13b619ab-110e-4609-a5d5-6d42fe64cfdc)
+
+### Additional context
+I haven't tested Krita on any other distributions so I'm not sure if this is an issue unique to NixOS (or KDE Plasma) but it is also a problem for a Flatpak so it seems like a broader issue. But I don't know what the policy is on making these kinds of fixes with NixOS, so I thought I'd post here as well as open a bug report with KDE [here](https://bugs.kde.org/show_bug.cgi?id=492430).
+
+### Notify maintainers
+@abbradar @sifmelcara @nek0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338504

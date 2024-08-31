@@ -1,17 +1,32 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.16 -> 1.17 update default
-Date: Sat, 31 Aug 2024 10:02:05 +0000
-Message-ID: <338569.c2322848696@nixpkgs.nixlore.dev>
-In-Reply-To: <338569@nixpkgs.nixlore.dev>
-References: <338569@nixpkgs.nixlore.dev>
+Subject: Package request: jest
+Date: Sat, 31 Aug 2024 10:07:11 +0000
+Message-ID: <338588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338569#issuecomment-2322848696
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338588
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada I successfully built on macOS as per the comment above.
+**Project description**
 
-Let me know any further steps I need to take to complete this pull request.
+A test runner for the JS ecosystem.
+
+**Metadata**
+
+* homepage URL: https://jestjs.io/
+* source URL: https://github.com/jestjs/jest
+* license: mit
+* platforms: all most likely
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338588

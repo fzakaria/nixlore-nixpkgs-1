@@ -1,17 +1,27 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavebox: 10.127.10-2 -> 10.128.5-2
-Date: Sat, 31 Aug 2024 12:53:19 +0000
-Message-ID: <328084.r2273839023@nixpkgs.nixlore.dev>
-In-Reply-To: <328084@nixpkgs.nixlore.dev>
-References: <328084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yarnInstallHook: init
+Date: Sat, 31 Aug 2024 21:12:20 +0000
+Message-ID: <328544.rc1739920720@nixpkgs.nixlore.dev>
+In-Reply-To: <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
+References: <328544@nixpkgs.nixlore.dev> <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328084#pullrequestreview-2273839023
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#discussion_r1739920720
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-install-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-install-hook.sh
+> @@ -0,0 +1,68 @@
+> [...]
+> +        --non-interactive \
+> +        --offline
+> +
+> +    mkdir -p "$packageOut"
+> +    tar -xzf "$TMPDIR/$packageName.dist.tgz" \
+> +        -C "$packageOut" \
+> +        --strip-components 1 \
+> +        package/
 
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+Yea indeed this is a bit weird.. Isn't that doing what `cp -r node_modules` does below?

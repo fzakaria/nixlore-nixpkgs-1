@@ -1,193 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.hypothesmith: modernize
-Date: Sat, 31 Aug 2024 00:37:50 +0000
-Message-ID: <338508.patch.0e0552e789bd@nixpkgs.nixlore.dev>
-In-Reply-To: <338508@nixpkgs.nixlore.dev>
-References: <338508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qdiskinfo: add desktop item
+Date: Sat, 31 Aug 2024 00:40:15 +0000
+Message-ID: <338509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338508/commits/0e0552e789bd6f8da243096cb12bb60fe2ad9f37
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338509
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hypothesmith/default.nix   | 33 +++----
- .../hypothesmith/remove-black.patch           | 87 -------------------
- 2 files changed, 10 insertions(+), 110 deletions(-)
- delete mode 100644 pkgs/development/python-modules/hypothesmith/remove-black.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/hypothesmith/default.nix b/pkgs/development/python-modules/hypothesmith/default.nix
-index a69c0c08214e..c53c3c2e3670 100644
---- a/pkgs/development/python-modules/hypothesmith/default.nix
-+++ b/pkgs/development/python-modules/hypothesmith/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  black,
-   buildPythonPackage,
-   fetchPypi,
-   hypothesis,
-@@ -7,59 +8,45 @@
-   libcst,
-   parso,
-   pytestCheckHook,
-+  pytest-cov-stub,
-   pytest-xdist,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "hypothesmith";
-   version = "0.3.3";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-lsFIAtbI6F2JdSZBdoeNtUso0u2SH9v+3C5rjOPIFxY=";
-   };
- 
--  patches = [ ./remove-black.patch ];
-+  build-system = [ setuptools ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "lark-parser" "lark"
--
--    substituteInPlace tox.ini \
--      --replace "--cov=hypothesmith" "" \
--      --replace "--cov-branch" "" \
--      --replace "--cov-report=term-missing:skip-covered" "" \
--      --replace "--cov-fail-under=100" ""
--  '';
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     hypothesis
-     lark
-     libcst
-   ];
- 
-   nativeCheckInputs = [
-+    black
-     parso
-     pytestCheckHook
-+    pytest-cov-stub
-     pytest-xdist
-   ];
- 
--  pytestFlagsArray = [ "-v" ];
--
-   disabledTests = [
--    # https://github.com/Zac-HD/hypothesmith/issues/21
-+    # super slow
-     "test_source_code_from_libcst_node_type"
-   ];
- 
--  disabledTestPaths = [
--    # missing blib2to3
--    "tests/test_syntactic.py"
--  ];
--
-   pythonImportsCheck = [ "hypothesmith" ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/hypothesmith/remove-black.patch b/pkgs/development/python-modules/hypothesmith/remove-black.patch
-deleted file mode 100644
-index d37222ef4b2c..000000000000
---- a/pkgs/development/python-modules/hypothesmith/remove-black.patch
-+++ /dev/null
-@@ -1,87 +0,0 @@
--diff --git a/tests/test_cst.py b/tests/test_cst.py
--index 8532240..bdba2d7 100644
----- a/tests/test_cst.py
--+++ b/tests/test_cst.py
--@@ -3,7 +3,6 @@ import ast
-- from inspect import isabstract
-- from operator import attrgetter
-- 
---import black
-- import libcst
-- import parso
-- import pytest
--@@ -51,27 +50,6 @@ def test_ast_unparse_from_nodes(source_code):
--     assert ast.dump(first) == ast.dump(second)
-- 
-- 
---@pytest.mark.xfail
---@example("A\u2592", black.Mode())
---@given(
---    source_code=hypothesmith.from_node(),
---    mode=st.builds(
---        black.Mode,
---        line_length=st.just(88) | st.integers(0, 200),
---        string_normalization=st.booleans(),
---        is_pyi=st.booleans(),
---    ),
---)
---def test_black_autoformatter_from_nodes(source_code, mode):
---    try:
---        result = black.format_file_contents(source_code, fast=False, mode=mode)
---    except black.NothingChanged:
---        pass
---    else:
---        with pytest.raises(black.NothingChanged):
---            black.format_file_contents(result, fast=False, mode=mode)
---
---
-- @given(source_code=hypothesmith.from_node())
-- def test_from_node_always_compilable(source_code):
--     compile(source_code, "<string>", "exec")
--diff --git a/tests/test_syntactic.py b/tests/test_syntactic.py
--index 7fe9835..17c4f7c 100644
----- a/tests/test_syntactic.py
--+++ b/tests/test_syntactic.py
--@@ -3,7 +3,6 @@ import ast
-- import io
-- import tokenize
-- 
---import black
-- import blib2to3
-- import parso
-- import pytest
--@@ -58,34 +57,6 @@ def test_ast_unparse_from_grammar(source_code):
--     assert ast.dump(first) == ast.dump(second)
-- 
-- 
---@example("\\", black.Mode())
---@example("A#\r#", black.Mode())
---@given(
---    source_code=hypothesmith.from_grammar(),
---    mode=st.builds(
---        black.Mode,
---        line_length=st.just(88) | st.integers(0, 200),
---        string_normalization=st.booleans(),
---        is_pyi=st.booleans(),
---    ),
---)
---def test_black_autoformatter_from_grammar(source_code, mode):
---    try:
---        result = black.format_file_contents(source_code, fast=False, mode=mode)
---    except black.NothingChanged:
---        pass
---    except blib2to3.pgen2.tokenize.TokenError:
---        # Fails to tokenise e.g. "\\", though compile("\\", "<string>", "exec") works.
---        # See https://github.com/psf/black/issues/1012
---        reject()
---    except black.InvalidInput:
---        # e.g. "A#\r#", see https://github.com/psf/black/issues/970
---        reject()
---    else:
---        with pytest.raises(black.NothingChanged):
---            black.format_file_contents(result, fast=False, mode=mode)
---
---
-- @given(source_code=hypothesmith.from_grammar("eval_input"))
-- def test_eval_input_generation(source_code):
--     compile(source_code, filename="<string>", mode="eval")
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338509
+base-commit: 4dd3c85ad5396dfb436715cbb5719b617d294aa1

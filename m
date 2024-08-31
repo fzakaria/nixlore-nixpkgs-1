@@ -1,17 +1,20 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.4.7 -> 2.4.8
-Date: Sat, 31 Aug 2024 12:58:51 +0000
-Message-ID: <338557.c2322890135@nixpkgs.nixlore.dev>
-In-Reply-To: <338557@nixpkgs.nixlore.dev>
-References: <338557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] stats: 2.11.4 -> 2.11.7
+Date: Sat, 31 Aug 2024 12:59:00 +0000
+Message-ID: <338612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338557#issuecomment-2322890135
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338612
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we optimistically switch the default version as the new one is added, though.
+Bot-based backport to `release-24.05`, triggered by a label in #337932.
 
-Okay, I don't understand then why are we keeping 2.4.7, if we are switching default to 2.4.8 ? As for 2.4.6, nyxt depends on it.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338612
+base-commit: 884dd04d6e2482fd551b611c505877da6a880a5e

@@ -1,51 +1,35 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "Marcelo Zabani" <mzabani@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codd: init at 0.1.6
-Date: Sat, 31 Aug 2024 17:24:09 +0000
-Message-ID: <338660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mzabani
+Date: Sat, 31 Aug 2024 17:24:10 +0000
+Message-ID: <338660.patch.ad2f67bad6ab@nixpkgs.nixlore.dev>
+In-Reply-To: <338660@nixpkgs.nixlore.dev>
+References: <338660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660/commits/ad2f67bad6ab59e4646d2e8757e81efb396a6f6a
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Codd is developed by me and is essentially a tool that applies postgresql SQL migrations. Its homepage is https://github.com/mzabani/codd
-
-Feel free to be direct and point out **anything** wrong here. I never had contributions merged into nixpkgs before.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338660
-base-commit: f7a8f92076fec22b9a4aa19ed48418355e0e459f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b504c989f4df..d0a37ee4942c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15761,6 +15761,12 @@
+     githubId = 110892040;
+     name = "Mykyta Polchanov";
+   };
++  mzabani = {
++    email = "mzabani@gmail.com";
++    github = "mzabani";
++    githubId = 4662691;
++    name = "Marcelo Zabani";
++  };
+   mzacho = {
+     email = "nixpkgs@martinzacho.net";
+     github = "mzacho";

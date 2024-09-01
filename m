@@ -1,8 +1,8 @@
 From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] groovy: add completion,desktop support
-Date: Sun, 01 Sep 2024 01:25:45 +0000
-Message-ID: <321462.closed.1725153945@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 01:37:14 +0000
+Message-ID: <321462.reopened.1725154634@nixpkgs.nixlore.dev>
 In-Reply-To: <321462@nixpkgs.nixlore.dev>
 References: <321462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

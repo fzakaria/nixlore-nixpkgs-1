@@ -1,32 +1,43 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] postgresql: refactor to simplify condition
-Date: Sun, 01 Sep 2024 16:03:59 +0000
-Message-ID: <338840.patch.73cb40366df1@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] maturin: 1.7.0 -> 1.7.1
+Date: Sun, 01 Sep 2024 16:04:00 +0000
+Message-ID: <338840.patch.19770f0097f4@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/73cb40366df17b3224970ae80e64527687bd5023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/19770f0097f4436c2b3147ad0f489ce08e84463a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glibc is not available on darwin anyway and isGnu is just shorter.
+Changes: https://github.com/PyO3/maturin/releases/tag/v1.7.1
 ---
- pkgs/servers/sql/postgresql/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ma/maturin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 4d9b1ac95ee1..bd9199c93026 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -224,7 +224,7 @@ let
-         remove-references-to -t ${llvmPackages.llvm.dev} "$out/lib/llvmjit${dlSuffix}"
-       '';
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index d075c1882bb9..91ed83ea9715 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -13,16 +13,16 @@
  
--    postFixup = lib.optionalString (!stdenv'.isDarwin && stdenv'.hostPlatform.libc == "glibc")
-+    postFixup = lib.optionalString stdenv'.hostPlatform.isGnu
-       ''
-         # initdb needs access to "locale" command from glibc.
-         wrapProgram $out/bin/initdb --prefix PATH ":" ${glibc.bin}/bin
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-SjINeNtCbyMp3U+Op7ey+8lV7FYxLVpmO5g1a01ouBs=";
++    hash = "sha256-kFhY2ixZZrSA/YxLCQDLPjLqNWQI3zl5V1MLTPqQH60=";
+   };
+ 
+-  cargoHash = "sha256-xJafCgpCeihyORj3gIVUus74vu9h3N1xuyKvkxSqYK4=";
++  cargoHash = "sha256-ik6kFS66umiHf0M1fE+6++zpZF4gJrN9LQ2l+vi9SSY=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security

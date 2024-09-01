@@ -1,43 +1,51 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.boto3: 1.34.131 -> 1.35.10
-Date: Sun, 01 Sep 2024 15:19:16 +0000
-Message-ID: <338831.patch.4d5a6572f0e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.botocore: 1.34.131 -> 1.35.10
+Date: Sun, 01 Sep 2024 15:19:17 +0000
+Message-ID: <338831.patch.ef7047dd5370@nixpkgs.nixlore.dev>
 In-Reply-To: <338831@nixpkgs.nixlore.dev>
 References: <338831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338831/commits/4d5a6572f0e6ebcd652881fedc14cf3b537a6d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338831/commits/ef7047dd537070c0d62173c6bfb7173bf00f0561
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/boto/boto3/compare/1.34.131...1.35.10
+https://github.com/boto/botocore/compare/1.34.131...1.35.10
 ---
- pkgs/development/python-modules/boto3/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/botocore/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index f6998d6400a2..4e72ca57f1a5 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -25,13 +25,16 @@ buildPythonPackage rec {
-     hash = "sha256-fiUguOzNF9T3CcGD1mYl2b5QFbvBG8wNOd3Or2NR66E=";
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 68a1ae7c68dc..dc2b0fc8c29d 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -14,23 +14,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.34.131"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.35.10"; # N.B: if you change this, change boto3 and awscli to a matching version
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UC3a/h1if88eTAB8hkVOXdAR26fFi9jopTaKefPjh9w=";
++    hash = "sha256-bIoTd7Zjag2AIYEV4c1BvM66Ci8FC3nCBvTPjQAsVNc=";
    };
+ 
+   pythonRelaxDeps = [ "urllib3" ];
  
 -  nativeBuildInputs = [
 +  build-system = [
      setuptools
    ];
  
--  pythonRelaxDeps = [ "s3transfer" ];
-+  pythonRelaxDeps = [
-+    "botocore"
-+    "s3transfer"
-+  ];
- 
 -  propagatedBuildInputs = [
 +  dependencies = [
-     botocore
      jmespath
-     s3transfer
+     python-dateutil
+     urllib3

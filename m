@@ -1,35 +1,46 @@
 From: "Tristan F." <LeoDog896@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add LeoDog896
-Date: Sun, 01 Sep 2024 03:58:02 +0000
-Message-ID: <338736.patch.e5581659c902@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-extensions.gracefulpotato.gruvbox-ish: init at 0.5.18
+Date: Sun, 01 Sep 2024 03:58:03 +0000
+Message-ID: <338736.patch.a22f3090b2c1@nixpkgs.nixlore.dev>
 In-Reply-To: <338736@nixpkgs.nixlore.dev>
 References: <338736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338736/commits/e5581659c9029f6f2d9bcb633d30702f969c99b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338736/commits/a22f3090b2c1f45615aeb77adc88c7aa3ff314f0
 X-GitHub-Login: tristan-f-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 493e2848ddf0..708bf1b2bd2a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11608,6 +11608,12 @@
-     name = "leo60228";
-     keys = [ { fingerprint = "5BE4 98D5 1C24 2CCD C21A  4604 AC6F 4BA0 78E6 7833"; } ];
-   };
-+  leodog896 = {
-+    email = "leodog896@gmail.com";
-+    github = "LeoDog896";
-+    githubId = 26509014;
-+    name = "Tristan F.";
-+  };
-   leona = {
-     email = "nix@leona.is";
-     github = "leona-ya";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 0b1dd812c29a..c3a49d2ac6ae 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2163,6 +2163,23 @@ let
+         };
+       };
+ 
++      gracefulpotato.gruvbox-ish = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "gruvbox-ish";
++          publisher = "GracefulPotato";
++          version = "0.5.18";
++          hash = "sha256-cV8Waun91SF5hdCIA+CSDkkaqBuT7qyEdvtA6GGdkrk=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/GracefulPotato.gruvbox-ish/changelog";
++          description = "Gruvbox-like theme";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=GracefulPotato.gruvbox-ish";
++          homepage = "https://github.com/graceful-potato/gruvbox-ish";
++          license = lib.licenses.unfree;
++          maintainers = [ lib.maintainers.leodog896 ];
++        };
++      };
++
+       grapecity.gc-excelviewer = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "gc-excelviewer";

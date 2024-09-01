@@ -1,25 +1,21 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: vimPlugins.nvim-treesitter.tests.check-queries
-Date: Sun, 01 Sep 2024 13:34:13 +0000
-Message-ID: <333372.c2323342991@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 13:47:26 +0000
+Message-ID: <333372.c2323347682@nixpkgs.nixlore.dev>
 In-Reply-To: <333372@nixpkgs.nixlore.dev>
 References: <333372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333372#issuecomment-2323342991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333372#issuecomment-2323347682
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now its bundling ALL the grammars into a single vimplugin-treesitter-grammars DRV, and another one of my plugins is somehow adding in duplicates causing a collision and I cannot figure out why, or what changed....
+Also, judging by the issues threads about grammars,
 
-If I build a neovim with JUST nvim-treesitter.withAllGrammars it builds, and groups them all into a vimplugin-treesitter-grammars drv which it did not before, it used to just put them all in the packpath as their own plugin.
+Does anyone ACTUALLY know how the queries were being included before being copied as described in [this issue?](https://github.com/NixOS/nixpkgs/issues/332580)
 
-If I try to build my config, something is adding more stuff in there to it and its conflicting, all I get is a single line saying it cant use ln because the parser exists already... doing a trace shows several duplicates. And none of the duplicates are from the builtin ones....
+If not we NEED to figure that out before continuing fixing them
 
-its not the norg overlay I tried disabling that...
-
-Pretty confused rn
-
-Any chance this is a related issue or should I be opening a new one?
+If anyone does, PLEASE let me know. Ive tried but I dont have the pre existing knowledge about grammars to figure it out yet I think

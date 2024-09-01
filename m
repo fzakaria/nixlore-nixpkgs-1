@@ -1,12 +1,12 @@
 From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wg-netns: init at 2.3.4
-Date: Sun, 01 Sep 2024 15:16:34 +0000
-Message-ID: <338770.rc1740141962@nixpkgs.nixlore.dev>
-In-Reply-To: <338770.rc1740100276@nixpkgs.nixlore.dev>
-References: <338770@nixpkgs.nixlore.dev> <338770.rc1740100276@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 15:16:43 +0000
+Message-ID: <338770.rc1740142062@nixpkgs.nixlore.dev>
+In-Reply-To: <338770.rc1740100508@nixpkgs.nixlore.dev>
+References: <338770@nixpkgs.nixlore.dev> <338770.rc1740100508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338770#discussion_r1740141962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338770#discussion_r1740142062
 X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/wg/wg-netns/package.nix b/pkgs/by-name/wg/wg-netns/package.nix
 > @@ -0,0 +1,58 @@
 > [...]
-> +  wireguard-tools,
-> +  socat,
-> +  getent,
-> +}:
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "wg-netns";
-> +  version = "2.3.4";
-> +  format = "pyproject";
+> +  postInstall = ''
+> +    install -m 600 -D extras/wg-netns@.service $out/lib/systemd/system/wg-netns@.service
+> +    substituteInPlace $out/lib/systemd/system/wg-netns@.service \
+> +      --replace "ExecStart=wg-netns" "ExecStart=$out/bin/wg-netns"
+> +    substituteInPlace $out/lib/systemd/system/wg-netns@.service \
+> +      --replace "ExecStop=wg-netns" "ExecStop=$out/bin/wg-netns"
+> +
+> +    install -m 755 -D extras/netns-publish.sh $out/bin/netns-publish.sh
 
 Updated

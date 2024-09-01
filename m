@@ -1,211 +1,229 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] coreboot-toolchain: format nix files
-Date: Sun, 01 Sep 2024 14:25:37 +0000
-Message-ID: <338819.patch.dfd6da9083c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] coreboot-utils: format nix files
+Date: Sun, 01 Sep 2024 14:25:38 +0000
+Message-ID: <338819.patch.381643e81789@nixpkgs.nixlore.dev>
 In-Reply-To: <338819@nixpkgs.nixlore.dev>
 References: <338819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338819/commits/dfd6da9083c87123287d3a0b60cd7287ceeb0479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338819/commits/381643e81789111660f6877148cee6f2f5b23ee2
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/coreboot-toolchain/default.nix | 163 ++++++++++--------
- .../tools/misc/coreboot-toolchain/stable.nix  |   3 +-
- 2 files changed, 97 insertions(+), 69 deletions(-)
+ pkgs/tools/misc/coreboot-utils/default.nix | 150 +++++++++++++++------
+ 1 file changed, 109 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index d1860dbc6bb5..29e90c031cb7 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -1,81 +1,108 @@
--{ stdenv, lib, callPackage }:
+diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
+index f9e9b3607873..82c0acd63f12 100644
+--- a/pkgs/tools/misc/coreboot-utils/default.nix
++++ b/pkgs/tools/misc/coreboot-utils/default.nix
+@@ -1,4 +1,19 @@
+-{ lib, stdenv, fetchgit, pkg-config, zlib, pciutils, openssl, coreutils, acpica-tools, makeWrapper, gnugrep, gnused, file, buildEnv }:
 +{
-+  stdenv,
 +  lib,
-+  callPackage,
++  stdenv,
++  fetchgit,
++  pkg-config,
++  zlib,
++  pciutils,
++  openssl,
++  coreutils,
++  acpica-tools,
++  makeWrapper,
++  gnugrep,
++  gnused,
++  file,
++  buildEnv,
 +}:
+ 
  let
--  common = arch: callPackage (
--    { bison
--    , callPackage
--    , curl
--    , fetchgit
--    , flex
--    , getopt
--    , git
--    , gnat
--    , gcc
--    , lib
--    , perl
--    , stdenvNoCC
--    , zlib
--    , withAda ? true
--    }:
-+  common =
-+    arch:
-+    callPackage (
+   version = "24.08";
+@@ -6,42 +21,63 @@ let
+   commonMeta = {
+     description = "Various coreboot-related tools";
+     homepage = "https://www.coreboot.org";
+-    license = with lib.licenses; [ gpl2Only gpl2Plus ];
+-    maintainers = with lib.maintainers; [ felixsinger jmbaur ];
++    license = with lib.licenses; [
++      gpl2Only
++      gpl2Plus
++    ];
++    maintainers = with lib.maintainers; [
++      felixsinger
++      jmbaur
++    ];
+     platforms = lib.platforms.linux;
+   };
+ 
+-  generic = { pname, path ? "util/${pname}", ... }@args: stdenv.mkDerivation ({
+-    inherit pname version;
++  generic =
++    {
++      pname,
++      path ? "util/${pname}",
++      ...
++    }@args:
++    stdenv.mkDerivation (
 +      {
-+        bison,
-+        callPackage,
-+        curl,
-+        fetchgit,
-+        flex,
-+        getopt,
-+        git,
-+        gnat,
-+        gcc,
-+        lib,
-+        perl,
-+        stdenvNoCC,
-+        zlib,
-+        withAda ? true,
-+      }:
++        inherit pname version;
  
--    stdenvNoCC.mkDerivation (finalAttrs: {
--      pname = "coreboot-toolchain-${arch}";
--      version = "24.08";
-+      stdenvNoCC.mkDerivation (finalAttrs: {
-+        pname = "coreboot-toolchain-${arch}";
-+        version = "24.08";
- 
--      src = fetchgit {
--        url = "https://review.coreboot.org/coreboot";
--        rev = finalAttrs.version;
--        hash = "sha256-G/O8wN7moawiG4nAWsYSfiU3gpYxMvPtyvkgkrTL62E=";
--        fetchSubmodules = false;
--        leaveDotGit = true;
--        postFetch = ''
--          PATH=${lib.makeBinPath [ getopt ]}:$PATH ${stdenv.shell} $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
--          rm -rf $out/.git
--        '';
--        allowedRequisites = [ ];
--      };
+-    src = fetchgit {
+-      url = "https://review.coreboot.org/coreboot";
+-      rev = version;
+-      hash = "sha256-BwuoBuWKHTnSwV8ubm5NqcddgxP5OMXuTl3zmwwKEsg=";
+-    };
 +        src = fetchgit {
 +          url = "https://review.coreboot.org/coreboot";
-+          rev = finalAttrs.version;
-+          hash = "sha256-G/O8wN7moawiG4nAWsYSfiU3gpYxMvPtyvkgkrTL62E=";
-+          fetchSubmodules = false;
-+          leaveDotGit = true;
-+          postFetch = ''
-+            PATH=${lib.makeBinPath [ getopt ]}:$PATH ${stdenv.shell} $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
-+            rm -rf $out/.git
-+          '';
-+          allowedRequisites = [ ];
++          rev = version;
++          hash = "sha256-BwuoBuWKHTnSwV8ubm5NqcddgxP5OMXuTl3zmwwKEsg=";
 +        };
  
--      nativeBuildInputs = [ bison curl git perl ];
--      buildInputs = [ flex zlib (if withAda then gnat else gcc) ];
-+        nativeBuildInputs = [
-+          bison
-+          curl
-+          git
-+          perl
-+        ];
-+        buildInputs = [
-+          flex
-+          zlib
-+          (if withAda then gnat else gcc)
-+        ];
- 
--      enableParallelBuilding = true;
--      dontConfigure = true;
--      dontInstall = true;
+-    enableParallelBuilding = true;
 +        enableParallelBuilding = true;
-+        dontConfigure = true;
-+        dontInstall = true;
  
--      postPatch = ''
--        patchShebangs util/crossgcc/buildgcc
+-    postPatch = ''
+-      substituteInPlace 3rdparty/vboot/Makefile --replace 'ar qc ' '$$AR qc '
+-      cd ${path}
+-      patchShebangs .
+-    '';
 +        postPatch = ''
-+          patchShebangs util/crossgcc/buildgcc
- 
--        mkdir -p util/crossgcc/tarballs
-+          mkdir -p util/crossgcc/tarballs
- 
--        ${lib.concatMapStringsSep "\n" (
--          file: "ln -s ${file.archive} util/crossgcc/tarballs/${file.name}"
--          ) (callPackage ./stable.nix { })
--        }
-+          ${lib.concatMapStringsSep "\n" (file: "ln -s ${file.archive} util/crossgcc/tarballs/${file.name}") (
-+            callPackage ./stable.nix { }
-+          )}
- 
--        patchShebangs util/genbuild_h/genbuild_h.sh
--      '';
-+          patchShebangs util/genbuild_h/genbuild_h.sh
++          substituteInPlace 3rdparty/vboot/Makefile --replace 'ar qc ' '$$AR qc '
++          cd ${path}
++          patchShebangs .
 +        '';
  
--      buildPhase = ''
--        export CROSSGCC_VERSION=$(cat .crossgcc_version)
--        make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
--      '';
-+        buildPhase = ''
-+          export CROSSGCC_VERSION=$(cat .crossgcc_version)
-+          make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
-+        '';
+-    makeFlags = [
+-      "INSTALL=install"
+-      "PREFIX=${placeholder "out"}"
+-    ];
++        makeFlags = [
++          "INSTALL=install"
++          "PREFIX=${placeholder "out"}"
++        ];
  
--      meta = with lib; {
--        homepage = "https://www.coreboot.org";
--        description = "coreboot toolchain for ${arch} targets";
--        license = with licenses; [ bsd2 bsd3 gpl2 lgpl2Plus gpl3Plus ];
--        maintainers = with maintainers; [ felixsinger jmbaur ];
--        platforms = platforms.linux;
--      };
--    })
--  );
-+        meta = with lib; {
-+          homepage = "https://www.coreboot.org";
-+          description = "coreboot toolchain for ${arch} targets";
-+          license = with licenses; [
-+            bsd2
-+            bsd3
-+            gpl2
-+            lgpl2Plus
-+            gpl3Plus
-+          ];
-+          maintainers = with maintainers; [
-+            felixsinger
-+            jmbaur
-+          ];
-+          platforms = platforms.linux;
-+        };
-+      })
+-    meta = commonMeta // args.meta;
+-  } // (removeAttrs args [ "meta" ]));
++        meta = commonMeta // args.meta;
++      }
++      // (removeAttrs args [ "meta" ])
 +    );
- in
  
--lib.listToAttrs (map (arch: lib.nameValuePair arch (common arch { })) [
--  "i386"
--  "x64"
--  "arm"
--  "aarch64"
--  "riscv"
--  "ppc64"
--  "nds32le"
--])
-+lib.listToAttrs (
-+  map (arch: lib.nameValuePair arch (common arch { })) [
-+    "i386"
-+    "x64"
-+    "arm"
-+    "aarch64"
-+    "riscv"
-+    "ppc64"
-+    "nds32le"
-+  ]
-+)
-+
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-index 12759b03d9a2..fc20a1a3e7f8 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-@@ -1,4 +1,5 @@
--{ fetchurl }: [
-+{ fetchurl }:
-+[
-   {
-     name = "gmp-6.3.0.tar.xz";
-     archive = fetchurl {
+   utils = {
+     msrtool = generic {
+       pname = "msrtool";
+       meta.description = "Dump chipset-specific MSR registers";
+-      meta.platforms = [ "x86_64-linux" "i686-linux" ];
+-      buildInputs = [ pciutils zlib ];
++      meta.platforms = [
++        "x86_64-linux"
++        "i686-linux"
++      ];
++      buildInputs = [
++        pciutils
++        zlib
++      ];
+       preConfigure = "export INSTALL=install";
+     };
+     cbmem = generic {
+@@ -55,8 +91,14 @@ let
+     intelmetool = generic {
+       pname = "intelmetool";
+       meta.description = "Dump interesting things about Management Engine";
+-      meta.platforms = [ "x86_64-linux" "i686-linux" ];
+-      buildInputs = [ pciutils zlib ];
++      meta.platforms = [
++        "x86_64-linux"
++        "i686-linux"
++      ];
++      buildInputs = [
++        pciutils
++        zlib
++      ];
+     };
+     cbfstool = generic {
+       pname = "cbfstool";
+@@ -70,20 +112,35 @@ let
+     superiotool = generic {
+       pname = "superiotool";
+       meta.description = "User-space utility to detect Super I/O of a mainboard and provide detailed information about the register contents of the Super I/O";
+-      meta.platforms = [ "x86_64-linux" "i686-linux" ];
+-      buildInputs = [ pciutils zlib ];
++      meta.platforms = [
++        "x86_64-linux"
++        "i686-linux"
++      ];
++      buildInputs = [
++        pciutils
++        zlib
++      ];
+     };
+     ectool = generic {
+       pname = "ectool";
+       meta.description = "Dump the RAM of a laptop's Embedded/Environmental Controller (EC)";
+-      meta.platforms = [ "x86_64-linux" "i686-linux" ];
++      meta.platforms = [
++        "x86_64-linux"
++        "i686-linux"
++      ];
+       preInstall = "mkdir -p $out/sbin";
+     };
+     inteltool = generic {
+       pname = "inteltool";
+       meta.description = "Provides information about Intel CPU/chipset hardware configuration (register contents, MSRs, etc)";
+-      meta.platforms = [ "x86_64-linux" "i686-linux" ];
+-      buildInputs = [ pciutils zlib ];
++      meta.platforms = [
++        "x86_64-linux"
++        "i686-linux"
++      ];
++      buildInputs = [
++        pciutils
++        zlib
++      ];
+     };
+     amdfwtool = generic {
+       pname = "amdfwtool";
+@@ -113,19 +170,30 @@ let
+       '';
+       postFixup = ''
+         wrapProgram $out/bin/acpidump-all \
+-          --set PATH ${lib.makeBinPath [ coreutils acpica-tools gnugrep gnused file ]}
++          --set PATH ${
++            lib.makeBinPath [
++              coreutils
++              acpica-tools
++              gnugrep
++              gnused
++              file
++            ]
++          }
+       '';
+     };
+   };
+ 
+ in
+-utils // {
+-  coreboot-utils = (buildEnv {
+-    name = "coreboot-utils-${version}";
+-    paths = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (lib.attrValues utils);
+-    postBuild = "rm -rf $out/sbin";
+-  }) // {
+-    inherit version;
+-    meta = commonMeta;
+-  };
++utils
++// {
++  coreboot-utils =
++    (buildEnv {
++      name = "coreboot-utils-${version}";
++      paths = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (lib.attrValues utils);
++      postBuild = "rm -rf $out/sbin";
++    })
++    // {
++      inherit version;
++      meta = commonMeta;
++    };
+ }

@@ -1,54 +1,140 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers: add writeNim and writeNimBin
-Date: Sun, 01 Sep 2024 17:12:40 +0000
-Message-ID: <338857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers: add writeNim and writeNimBin
+Date: Sun, 01 Sep 2024 17:12:41 +0000
+Message-ID: <338857.patch.ca23669cf857@nixpkgs.nixlore.dev>
+In-Reply-To: <338857@nixpkgs.nixlore.dev>
+References: <338857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338857/commits/ca23669cf857ea1914bbdd411f87ee88999d4479
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This adds convenience writers for self-contained Nim programs.
 Those are compiled into very small binaries.
 
-Test with:
-    nix build .#pkgs.tests.writers.{bin,simple,wrapping}.nim
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Test with: `nix build .#pkgs.tests.writers.{bin,simple,wrapping}.nim`
 ---
+ pkgs/build-support/writers/scripts.nix | 47 ++++++++++++++++++++++++++
+ pkgs/build-support/writers/test.nix    | 27 +++++++++++++++
+ 2 files changed, 74 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338857
-base-commit: 9b798cf15d4d1fd8d27c5da9338cd2157356e5f5
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index f0b9d34aa950..cd9fcf4918eb 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -651,6 +651,53 @@ rec {
+   */
+   writeHaskellBin = name: writeHaskell "/bin/${name}";
+ 
++  /**
++    writeNim takes a name, an attrset with an optional Nim compiler, and some
++    Nim source code, returning an executable.
++
++    # Examples
++    :::{.example}
++    ## `pkgs.writers.writeNim` usage example
++
++    ```nix
++      writeNim "hello-nim" { nim = pkgs.nim2; } ''
++        echo "hello nim"
++      '';
++    ```
++    :::
++  */
++  writeNim =
++    name:
++    {
++      makeWrapperArgs ? [ ],
++      nim ? pkgs.nim2,
++      nimCompileOptions ? { },
++      strip ? true,
++    }:
++    let
++      nimCompileCmdArgs = lib.cli.toGNUCommandLineShell { optionValueSeparator = ":"; } (
++        {
++          d = "release";
++          nimcache = ".";
++        }
++        // nimCompileOptions
++      );
++    in
++    makeBinWriter {
++      compileScript = ''
++        cp $contentPath tmp.nim
++        ${lib.getExe nim} compile ${nimCompileCmdArgs} tmp.nim
++        mv tmp $out
++      '';
++      inherit makeWrapperArgs strip;
++    } name;
++
++  /**
++    writeNimBin takes the same arguments as writeNim but outputs a directory
++    (like writeScriptBin)
++  */
++  writeNimBin = name: writeNim "/bin/${name}";
++
+   /**
+     Like writeScript but the first line is a shebang to nu
+ 
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+index b7e8452947f0..c363d00605fd 100644
+--- a/pkgs/build-support/writers/test.nix
++++ b/pkgs/build-support/writers/test.nix
+@@ -31,6 +31,8 @@ let
+     writeJSBin
+     writeJSON
+     writeLua
++    writeNim
++    writeNimBin
+     writeNu
+     writePerl
+     writePerlBin
+@@ -109,6 +111,10 @@ recurseIntoAttrs {
+         _ -> print "fail"
+     '');
+ 
++    nim = expectSuccessBin (writeNimBin "test-writers-nim-bin" { } ''
++      echo "success"
++    '');
++
+     js = expectSuccessBin (writeJSBin "test-writers-js-bin" { libraries = [ nodePackages.semver ]; } ''
+       var semver = require('semver');
+ 
+@@ -191,6 +197,10 @@ recurseIntoAttrs {
+       end
+     '');
+ 
++    nim = expectSuccess (writeNim "test-writers-nim" { } ''
++      echo "success"
++    '');
++
+     nu = expectSuccess (writeNu "test-writers-nushell" ''
+       echo "success"
+     '');
+@@ -411,6 +421,23 @@ recurseIntoAttrs {
+         ''
+     );
+ 
++    nim = expectSuccess (
++      writeNim "test-writers-wrapping-nim"
++        {
++          makeWrapperArgs = [
++            "--set"
++            "ThaigerSprint"
++            "Thailand"
++          ];
++        }
++        ''
++          import os
++
++          if getEnv("ThaigerSprint") == "Thailand":
++            echo "success"
++        ''
++    );
++
+     python = expectSuccess (
+       writePython3 "test-writers-wrapping-python"
+         {

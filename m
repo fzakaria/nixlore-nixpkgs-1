@@ -1,39 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] publicsuffix-list: 0-unstable-2024-06-19 -> 0-unstable-2024-08-21
-Date: Sun, 01 Sep 2024 16:03:37 +0000
-Message-ID: <338840.patch.6c166ced4217@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python312Packages.aiohttp: 3.10.3 -> 3.10.5
+Date: Sun, 01 Sep 2024 16:03:38 +0000
+Message-ID: <338840.patch.6b2530d2416b@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/6c166ced421740ee6c108d546e350aa8899a623a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/6b2530d2416b7611a0200bc61ff7b499eb8369b9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/aio-libs/aiohttp/blob/v3.10.5/CHANGES.rst
 ---
- pkgs/data/misc/publicsuffix-list/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/aiohttp/default.nix        | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/data/misc/publicsuffix-list/default.nix b/pkgs/data/misc/publicsuffix-list/default.nix
-index 95cab65aa61b..3a46cc980bc3 100644
---- a/pkgs/data/misc/publicsuffix-list/default.nix
-+++ b/pkgs/data/misc/publicsuffix-list/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index c96f0b1384e7..75db6b645291 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -5,12 +5,16 @@
+   pythonOlder,
+   fetchFromGitHub,
+   substituteAll,
+-  llhttp,
+   python,
+-  # build_requires
++
++  # build-system
+   cython,
+   setuptools,
+-  # install_requires
++
++  # native dependencies
++  llhttp,
++
++  # dependencies
+   aiohappyeyeballs,
+   attrs,
+   multidict,
+@@ -20,12 +24,14 @@
+   aiosignal,
+   aiodns,
+   brotli,
+-  # tests_require
++
++  # tests
+   freezegun,
+   gunicorn,
+   proxy-py,
++  pytest-cov-stub,
+   pytest-mock,
+-  pytest7CheckHook,
++  pytestCheckHook,
+   python-on-whales,
+   re-assert,
+   trustme,
+@@ -33,7 +39,7 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "publicsuffix-list";
--  version = "0-unstable-2024-06-19";
-+  version = "0-unstable-2024-08-21";
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.10.3";
++  version = "3.10.5";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "publicsuffix";
-     repo = "list";
--    rev = "92c74a6cde6092a5e80531c0662e1055abeb975e";
--    hash = "sha256-fkfjR2A2nf3/F16Pn0hCwXtAd26TbUVA5gIv+J4DOjc=";
-+    rev = "30c3fc2db5ec0ecbc2efbb798b12459e9a22fffd";
-+    hash = "sha256-RmSlBl6lHFFvEEG2rsnwMpF9X8tv0VhPwhnke4UxUmA=";
+   disabled = pythonOlder "3.8";
+@@ -42,7 +48,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3dWd/IcCiPI3Ral6ULEUzOEOLkcdWVreDn7EI6eEy2k=";
++    hash = "sha256-HN2TJ8hVbClakV3ldTOn3wbrhCuf2Qn9EjWCSlSyJpw=";
    };
  
-   dontBuild = true;
+   patches = [
+@@ -54,8 +60,6 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
+-    sed -i '/--cov/d' setup.cfg
+-
+     rm -r vendor
+     patchShebangs tools
+     touch .git  # tools/gen.py uses .git to find the project root
+@@ -92,8 +96,9 @@ buildPythonPackage rec {
+     freezegun
+     gunicorn
+     proxy-py
++    pytest-cov-stub
+     pytest-mock
+-    pytest7CheckHook
++    pytestCheckHook
+     python-on-whales
+     re-assert
+     trustme

@@ -1,28 +1,19 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] davinci-resolve: Added the option to load OpenFX plugins
-Date: Sun, 01 Sep 2024 03:49:31 +0000
-Message-ID: <338464.rc1739968151@nixpkgs.nixlore.dev>
-In-Reply-To: <338464.patch.1ce99b5a7ba1@nixpkgs.nixlore.dev>
-References: <338464@nixpkgs.nixlore.dev> <338464.patch.1ce99b5a7ba1@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 03:57:11 +0000
+Message-ID: <338464.r2274199989@nixpkgs.nixlore.dev>
+In-Reply-To: <338464@nixpkgs.nixlore.dev>
+References: <338464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338464#discussion_r1739968151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338464#pullrequestreview-2274199989
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-> @@ -250,6 +251,7 @@ buildFHSEnv {
->      export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
->      export QT_PLUGIN_PATH="${davinci}/libs/plugins:$QT_PLUGIN_PATH"
->      export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${davinci}/libs
-> +    export OFX_PLUGIN_PATH=${lib.concatStringsSep ":" ofxPlugins}
+Changes requested.
 
-This overrides rather than extends, instead should probably be e.g.
+Commit message and PR title need to follow [conventions from contributing docs](https://github.com/NixOS/nixpkgs/blob/4a9443e2a4e06cbaff89056b5cdf6777c1fe5755/CONTRIBUTING.md#commit-conventions), as referenced in the PR template.
 
-```suggestion
-    export OFX_PLUGIN_PATH="$OFX_PLUGIN_PATH:${lib.concatStringsSep ":" ofxPlugins}"
-```
-
-I have not tested whether it handles leading or trailing `:`.
+Additionally, I’m curious why one wouldn’t instead set this in their user environment. Particularly as the env var is “standard” and transcends just Davinci Resolve.

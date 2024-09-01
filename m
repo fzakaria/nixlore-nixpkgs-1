@@ -1,72 +1,40 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] grpc: 1.62.1 -> 1.66.1
-Date: Sun, 01 Sep 2024 19:13:34 +0000
-Message-ID: <338875.patch.7f39165cca05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.grpcio-status: 1.64.1 -> 1.66.1
+Date: Sun, 01 Sep 2024 19:13:35 +0000
+Message-ID: <338875.patch.c3a791bf5ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <338875@nixpkgs.nixlore.dev>
 References: <338875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875/commits/7f39165cca05d34ac547b179a58f311d4f46440c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875/commits/c3a791bf5ea492b83b4b0ba0e89ea1166f2f78f8
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/grpc/grpc/compare/v1.62.1...v1.66.1
-
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.66.1
 ---
- pkgs/development/libraries/grpc/default.nix           |  7 ++++---
- .../libraries/grpc/dynamic-lookup-darwin.patch        | 11 +++++++++++
- 2 files changed, 15 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+ pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 2110755a1719..831fbe6884ad 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
+index 2486ba8aa7cd..e72822cbd68d 100644
+--- a/pkgs/development/python-modules/grpcio-status/default.nix
++++ b/pkgs/development/python-modules/grpcio-status/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.62.1"; # N.B: if you change this, please update:
-+  version = "1.66.1"; # N.B: if you change this, please update:
-     # pythonPackages.grpcio-tools
-     # pythonPackages.grpcio-status
+ buildPythonPackage rec {
+   pname = "grpcio-status";
+-  version = "1.64.1";
++  version = "1.66.1";
+   format = "setuptools";
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-L0bn6Bg36UKIRxznH9o4T7WXUqMwFjr8ybeQfbUi8xM=";
-+    hash = "sha256-CmQUUbIYPWRS7q7OX+TmkTvoqtJAUEwhL/lev8JdB8U=";
-     fetchSubmodules = true;
+   disabled = pythonOlder "3.6";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "grpcio_status";
+     inherit version;
+-    hash = "sha256-xQvRTrZQbYWApsVTvqRj18CEmbLA6T9tGGTF6Oq7EGY=";
++    hash = "sha256-s/fTTMxG2D/qUmHuo3hhdEWfdjwx9uNPHSTrptUV0CQ=";
    };
  
-@@ -40,7 +40,8 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/lopsided98/grpc/commit/a9b917666234f5665c347123d699055d8c2537b2.patch";
-       hash = "sha256-Lm0GQsz/UjBbXXEE14lT0dcRzVmCKycrlrdBJj+KLu8=";
-     })
--  ];
-+    # fix build of 1.63.0 and newer on darwin: https://github.com/grpc/grpc/issues/36654
-+  ] ++ (lib.optional stdenv.hostPlatform.isDarwin ./dynamic-lookup-darwin.patch);
- 
-   nativeBuildInputs = [ cmake pkg-config ]
-     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) grpc;
-diff --git a/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
-new file mode 100644
-index 000000000000..d72ffcc72190
---- /dev/null
-+++ b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
-@@ -0,0 +1,11 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 053b9e3784..0979b504da 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -38083,3 +38083,6 @@ generate_pkgconfig(
-+   "-lgrpcpp_otel_plugin"
-+   "-laddress_sorting -lupb_textformat_lib -lupb_json_lib -lupb_wire_lib -lupb_message_lib -lutf8_range_lib -lupb_mini_descriptor_lib -lupb_mem_lib -lupb_base_lib"
-+   "grpcpp_otel_plugin.pc")
-++
-++target_link_options(upb_textformat_lib PRIVATE -Wl,-undefined,dynamic_lookup)
-++target_link_options(upb_json_lib PRIVATE -Wl,-undefined,dynamic_lookup)
+   postPatch = ''

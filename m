@@ -1,17 +1,15 @@
-From: "noahgitsham" <noahgitsham@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fragment-mono: init at 1.21
-Date: Sun, 01 Sep 2024 17:41:10 +0000
-Message-ID: <337557.c2323437879@nixpkgs.nixlore.dev>
-In-Reply-To: <337557@nixpkgs.nixlore.dev>
-References: <337557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update grpc
+Date: Sun, 01 Sep 2024 18:12:05 +0000
+Message-ID: <337898.c2323447301@nixpkgs.nixlore.dev>
+In-Reply-To: <337898@nixpkgs.nixlore.dev>
+References: <337898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337557#issuecomment-2323437879
-X-GitHub-Login: noahgitsham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337898#issuecomment-2323447301
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Squash the commits according to contributing guidelines.
-
-What's wrong with the commits? Are the last two not covered by the `etc` in `(pkg-name): (from -> to | init at version | refactor | etc)`
+https://github.com/grpc/grpc/issues/36654

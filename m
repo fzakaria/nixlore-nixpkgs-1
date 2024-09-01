@@ -1,127 +1,49 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "0x3fiona" <0x3fiona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zenmonitor: source 404s
-Date: Sun, 01 Sep 2024 16:58:07 +0000
-Message-ID: <338641.c2323424980@nixpkgs.nixlore.dev>
-In-Reply-To: <338641@nixpkgs.nixlore.dev>
-References: <338641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] magicard-cups-driver: init at 1.4.0
+Date: Sun, 01 Sep 2024 16:59:25 +0000
+Message-ID: <338852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338641#issuecomment-2323424980
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338852
+X-GitHub-Login: 0x3fiona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aur package https://aur.archlinux.org/packages/zenmonitor3-git
-Uses https://git.exozy.me/a/zenmonitor3 which was last commited to 2023
+## Description of changes
 
-This is the cached zenmonitor3 source `/nix/store/hmlcbv9pj6n9ghgy6xgsnhjwah9jdsz7-source`
+This commit adds a cups driver for card printers from Magicard and rebrands.
 
-`diffoscope --exclude-directory-metadata=yes zenmonitor3-old-src zenmonitor3`
-```
---- zenmonitor3-old-src
-+++ zenmonitor3
-├── file list
-│ @@ -1,6 +1,7 @@
-│ +.git
-│  LICENSE
-│  README.md
-│  data
-│  makefile
-│  screenshot.png
-│  src
-│   --- zenmonitor3-old-src/README.md
-├── +++ zenmonitor3/README.md
-│ @@ -62,7 +62,10 @@
-│  make
-│  sudo make install
-│  sudo make install-polkit
-│  ```
-│
-│  ## Setup on Arch
-│  You may use the AUR package [zenmonitor3-git](https://aur.archlinux.org/packages/zenmonitor3-git/) to install via [traditional method](https://wiki.archlinux.org/index.php/Arch_User_Repository) or using an AUR helper.
-│ +
-│ +## Installation for Fedora 35+
-│ +You can install it from the [copr package repo](https://copr.fedorainfracloud.org/coprs/birkch/zenpower3/)
-│   --- zenmonitor3-old-src/data
-├── +++ zenmonitor3/data
-│ │   --- zenmonitor3-old-src/data/zenmonitor-root.desktop.in
-│ ├── +++ zenmonitor3/data/zenmonitor-root.desktop.in
-│ │ @@ -1,8 +1,9 @@
-│ │  [Desktop Entry]
-│ │  Name=Zenmonitor (root)
-│ │  Comment=Monitoring software for AMD Zen-based CPUs
-│ │  Exec=pkexec @APP_EXEC@
-│ │ +Icon=utilities-system-monitor
-│ │  Type=Application
-│ │  Categories=GTK;System;
-│ │  Terminal=false
-│ │  Keywords=CPU;AMD;zen;system;core;speed;clock;temperature;voltage;
-│ │   --- zenmonitor3-old-src/data/zenmonitor.desktop.in
-│ ├── +++ zenmonitor3/data/zenmonitor.desktop.in
-│ │ @@ -1,8 +1,9 @@
-│ │  [Desktop Entry]
-│ │  Name=Zenmonitor
-│ │  Comment=Monitoring software for AMD Zen-based CPUs
-│ │  Exec=@APP_EXEC@
-│ │ +Icon=utilities-system-monitor
-│ │  Type=Application
-│ │  Categories=GTK;System;
-│ │  Terminal=false
-│ │  Keywords=CPU;AMD;zen;system;core;speed;clock;temperature;voltage;
-│   --- zenmonitor3-old-src/makefile
-├── +++ zenmonitor3/makefile
-│ @@ -25,28 +25,28 @@
-│  	$(CC) -Isrc/include `pkg-config --cflags glib-2.0` $(BUILD_FILES_CLI) -o zenmonitor-cli `pkg-config --libs glib-2.0` -lm -lncurses -no-pie -Wall $(CFLAGS)
-│
-│  install:
-│  	mkdir -p $(DESTDIR)$(PREFIX)/bin
-│  	install -m 755 zenmonitor $(DESTDIR)$(PREFIX)/bin
-│
-│  	mkdir -p $(DESTDIR)$(PREFIX)/share/applications
-│ -	sed -e "s|@APP_EXEC@|${DESTDIR}${PREFIX}/bin/zenmonitor|" \
-│ +	sed -e "s|@APP_EXEC@|${PREFIX}/bin/zenmonitor|" \
-│  			data/zenmonitor.desktop.in > \
-│  			$(DESTDIR)$(PREFIX)/share/applications/zenmonitor.desktop
-│
-│  install-cli:
-│  	mkdir -p $(DESTDIR)$(PREFIX)/bin
-│  	install -m 755 zenmonitor-cli $(DESTDIR)$(PREFIX)/bin
-│
-│  install-polkit:
-│ -	sed -e "s|@APP_EXEC@|${DESTDIR}${PREFIX}/bin/zenmonitor|" \
-│ +	sed -e "s|@APP_EXEC@|${PREFIX}/bin/zenmonitor|" \
-│  			data/zenmonitor-root.desktop.in > \
-│  			$(DESTDIR)$(PREFIX)/share/applications/zenmonitor-root.desktop
-│
-│ -	sed -e "s|@APP_EXEC@|${DESTDIR}${PREFIX}/bin/zenmonitor|" \
-│ +	sed -e "s|@APP_EXEC@|${PREFIX}/bin/zenmonitor|" \
-│  			data/org.pkexec.zenmonitor.policy.in > \
-│  			$(DESTDIR)/usr/share/polkit-1/actions/org.pkexec.zenmonitor.policy
-│
-│  uninstall:
-│  	rm -f $(DESTDIR)$(PREFIX)/bin/zenmonitor
-│  	rm -f $(DESTDIR)$(PREFIX)/share/applications/zenmonitor.desktop
-│  	rm -f $(DESTDIR)$(PREFIX)/share/applications/zenmonitor-root.desktop
-│   --- zenmonitor3-old-src/src
-├── +++ zenmonitor3/src
-│ │   --- zenmonitor3-old-src/src/gui.c
-│ ├── +++ zenmonitor3/src/gui.c
-│ │ @@ -140,15 +140,15 @@
-│ │                                                       NULL);
-│ │      g_object_set(renderer, "family", "monotype", NULL);
-│ │      gtk_tree_view_append_column (treeview, column);
-│ │  }
-│ │
-│ │  static void about_btn_clicked(GtkButton *button, gpointer user_data) {
-│ │      GtkWidget *dialog;
-│ │ +    const gchar *website = "https://git.exozy.me/a/zenmonitor3";
-│ │ -    const gchar *website = "https://github.com/Ta180m/zenmonitor3";
-│ │      const gchar *msg = "**Zenmonitor3** %s\n"
-│ │                         "Zenmonitor3 is monitoring software for AMD Zen-based CPUs, now with Zen 3 support!\n"
-│ │                         "<a href=\"%s\">%s</a>\n\n"
-│ │                         "Created by: Ondrej Čerman\n"
-│ │                         "Fork by: Anthony Wang";
-│ │
-│ │      dialog = gtk_message_dialog_new_with_markup(GTK_WINDOW (window),
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338852
+base-commit: 9acaafc8eb8cae33d43b98197b1cbfd167228d54

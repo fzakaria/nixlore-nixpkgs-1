@@ -1,17 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uhdm, surelog 1.83 -> 1.84
-Date: Sat, 31 Aug 2024 16:54:45 +0000
-Message-ID: <332963.c2322966053@nixpkgs.nixlore.dev>
-In-Reply-To: <332963@nixpkgs.nixlore.dev>
-References: <332963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rustPlatform.fetchCargoTarball: support pname+version
+Date: Sun, 01 Sep 2024 00:42:15 +0000
+Message-ID: <332975.c2323091731@nixpkgs.nixlore.dev>
+In-Reply-To: <332975@nixpkgs.nixlore.dev>
+References: <332975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332963#issuecomment-2322966053
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975#issuecomment-2323091731
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Let's see if it was a flake (the boost error makes me think this was maybe on a runner with an older version of Nix, since that's a bug that's since been fixed AFAIK.)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4496

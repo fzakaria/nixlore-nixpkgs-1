@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] python311Packages.llama-index-readers-llama-parse: 0.1.6 -> 0.2.0
-Date: Sun, 01 Sep 2024 07:20:52 +0000
-Message-ID: <338756.patch.c2f09735d958@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] python311Packages.llama-index-readers-json: 0.1.5 -> 0.2.0
+Date: Sun, 01 Sep 2024 07:20:53 +0000
+Message-ID: <338756.patch.67d44516f3d5@nixpkgs.nixlore.dev>
 In-Reply-To: <338756@nixpkgs.nixlore.dev>
 References: <338756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338756/commits/c2f09735d958a97c1f43aa7f792ade595c10f31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338756/commits/67d44516f3d53147ee1377f94ed163ba51ae5463
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-readers-llama-parse/default.nix               | 4 ++--
+ .../python-modules/llama-index-readers-json/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-llama-parse/default.nix b/pkgs/development/python-modules/llama-index-readers-llama-parse/default.nix
-index 877acc82c84d..ca574a141412 100644
---- a/pkgs/development/python-modules/llama-index-readers-llama-parse/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-llama-parse/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-readers-json/default.nix b/pkgs/development/python-modules/llama-index-readers-json/default.nix
+index 6ec922a3a262..0fcc1da35ef2 100644
+--- a/pkgs/development/python-modules/llama-index-readers-json/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-json/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-readers-llama-parse";
--  version = "0.1.6";
+   pname = "llama-index-readers-json";
+-  version = "0.1.5";
 +  version = "0.2.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_readers_llama_parse";
+     pname = "llama_index_readers_json";
      inherit version;
--    hash = "sha256-BPLc+7D7h85wiQ9aL0+JlB15vmqBi0NzjwU1YOS0Uc8=";
-+    hash = "sha256-xU6KIH1z77nwEWNqMKTBB2tD13o00lY9N03GfAzd/IM=";
+-    hash = "sha256-H+CG+2FtoOF/DUG6EuAWzY2xe1upLX0pakVutJTZFE0=";
++    hash = "sha256-Sxya3Iw75sl6mGmKvRMe9Y8bIWh4cfXQPYbCyAvhnvU=";
    };
  
-   pythonRelaxDeps = [ "llama-parse" ];
+   build-system = [ poetry-core ];

@@ -1,36 +1,53 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_zbar_0.23.92_=E2=86=92_0.23.93?=
-Date: Sun, 01 Sep 2024 17:54:47 +0000
-Message-ID: <338863@nixpkgs.nixlore.dev>
+Subject: Build failure: OVMF for riscv64
+Date: Sun, 01 Sep 2024 17:57:15 +0000
+Message-ID: <338864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338863
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338864
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: zbar
-- Latest released version: 0.23.93
+### Steps To Reproduce
 
-- Current version on the unstable channel: 0.23.92
-- Current version on the stable/release channel: 0.23.92
+Steps to reproduce the behavior:
+1. build `pkgsCross.riscv64.OVMF`
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+### Build log
 
-This would be nice, because there are apparently no breaking changes and the Vulnerability Patches for https://github.com/advisories/GHSA-mhp6-jvpx-2p4m & https://github.com/advisories/GHSA-p3ww-vpp7-fpm5 are no longer needed, see https://github.com/NixOS/nixpkgs/commit/73f7d4133993c53c199136571bb5b23f6d90b441 .
-https://github.com/risicle
+```
+error: assertion '((platformSpecific) ? "${cpuName}")' failed
+       at /nix/store/ia1zpg1s63v6b3vin3n7bxxjgcs51s2r-source/pkgs/applications/virtualization/OVMF/default.nix:78:1:
+           77|
+           78| assert platformSpecific ? ${cpuName};
+             | ^
+           79| assert msVarsTemplate -> fdSize4MB;
+```
 
-0.23.93 Release Notes:
-https://github.com/mchehab/zbar/releases/tag/0.23.93
+### Additional context
 
-**Notify maintainers**
+Seems to be a regression introduced in #297475.
 
-https://github.com/7c6f434c
------
+### Notify maintainers
 
-Note for maintainers: Please tag this issue in your PR.
+@adamcstephens @RaitoBezarius @mjoerg 
 
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240824.d0e1602`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.3`
+ - nixpkgs: `/nix/store/ia1zpg1s63v6b3vin3n7bxxjgcs51s2r-source
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -39,4 +56,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338863
+GitHub: https://github.com/NixOS/nixpkgs/issues/338864

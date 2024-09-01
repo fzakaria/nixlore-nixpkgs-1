@@ -1,55 +1,70 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] just: shellcheck setup hook
-Date: Sun, 01 Sep 2024 16:04:11 +0000
-Message-ID: <338840.patch.8affc6a06fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] waf: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:12 +0000
+Message-ID: <338840.patch.add9bca495a7@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/8affc6a06fc1a21c8dd6007b24e35a1cdff23e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/add9bca495a7f0679156e8b8869f96b433778a28
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested samba4 with and without __structuredAttrs.
 ---
- pkgs/by-name/ju/just/setup-hook.sh | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/wa/waf/setup-hook.sh | 26 ++++++--------------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/ju/just/setup-hook.sh b/pkgs/by-name/ju/just/setup-hook.sh
-index 4f260714483f..d171ac7610bb 100644
---- a/pkgs/by-name/ju/just/setup-hook.sh
-+++ b/pkgs/by-name/ju/just/setup-hook.sh
-@@ -1,3 +1,5 @@
-+# shellcheck shell=bash
-+
- justBuildPhase() {
-     runHook preBuild
- 
-@@ -15,7 +17,7 @@ justCheckPhase() {
- 
-     if [ -z "${checkTarget:-}" ]; then
-         if just -n test >/dev/null 2>&1; then
--            checkTarget=test
-+            checkTarget="test"
-         fi
+diff --git a/pkgs/by-name/wa/waf/setup-hook.sh b/pkgs/by-name/wa/waf/setup-hook.sh
+index a154ae378a07..692341fb5a04 100644
+--- a/pkgs/by-name/wa/waf/setup-hook.sh
++++ b/pkgs/by-name/wa/waf/setup-hook.sh
+@@ -16,11 +16,8 @@ wafConfigurePhase() {
+       export PKGCONFIG="${PKG_CONFIG}"
      fi
  
-@@ -44,14 +46,14 @@ justInstallPhase() {
-     runHook postInstall
- }
+-    local flagsArray=(
+-        $prefixFlag
+-        $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
+-        ${wafConfigureTargets:-configure}
+-    )
++    local flagsArray=( $prefixFlag )
++    concatTo flagsArray wafConfigureFlags wafConfigureFlagsArray wafConfigureTargets=configure
  
--if [ -z "${dontUseJustBuild-}" -a -z "${buildPhase-}" ]; then
-+if [ -z "${dontUseJustBuild-}" ] && [ -z "${buildPhase-}" ]; then
-     buildPhase=justBuildPhase
- fi
+     echoCmd 'waf configure flags' "${flagsArray[@]}"
+     python "$wafPath" "${flagsArray[@]}"
+@@ -41,15 +38,8 @@ wafConfigurePhase() {
+ wafBuildPhase () {
+     runHook preBuild
  
--if [ -z "${dontUseJustCheck-}" -a -z "${checkPhase-}" ]; then
-+if [ -z "${dontUseJustCheck-}" ] && [ -z "${checkPhase-}" ]; then
-     checkPhase=justCheckPhase
- fi
+-    # set to empty if unset
+-    : "${wafFlags=}"
+-
+-    local flagsArray=(
+-      ${enableParallelBuilding:+-j ${NIX_BUILD_CORES}}
+-      $wafFlags ${wafFlagsArray[@]}
+-      $wafBuildFlags ${wafBuildFlagsArray[@]}
+-      ${wafBuildTargets:-build}
+-    )
++    local flagsArray=( ${enableParallelBuilding:+-j ${NIX_BUILD_CORES}} )
++    concatTo flagsArray wafFlags wafFlagsArray wafBuildFlags wafBuildFlagsArray wafBuildTargets=build
  
--if [ -z "${dontUseJustInstall-}" -a -z "${installPhase-}" ]; then
-+if [ -z "${dontUseJustInstall-}" ] && [ -z "${installPhase-}" ]; then
-     installPhase=justInstallPhase
- fi
+     echoCmd 'waf build flags' "${flagsArray[@]}"
+     python "$wafPath" "${flagsArray[@]}"
+@@ -64,12 +54,8 @@ wafInstallPhase() {
+         mkdir -p "$prefix"
+     fi
+ 
+-    local flagsArray=(
+-        ${enableParallelInstalling:+-j ${NIX_BUILD_CORES}}
+-        $wafFlags ${wafFlagsArray[@]}
+-        $wafInstallFlags ${wafInstallFlagsArray[@]}
+-        ${wafInstallTargets:-install}
+-    )
++    local flagsArray=( ${enableParallelInstalling:+-j ${NIX_BUILD_CORES}} )
++    concatTo flagsArray wafFlags wafFlagsArray wafInstallFlags wafInstallFlagsArray wafInstallTargets=install
+ 
+     echoCmd 'waf install flags' "${flagsArray[@]}"
+     python "$wafPath" "${flagsArray[@]}"

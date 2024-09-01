@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crossplane-cli: 1.16.0 -> 1.16.1
-Date: Sun, 01 Sep 2024 19:39:31 +0000
-Message-ID: <338882.patch.ce1d083cc91a@nixpkgs.nixlore.dev>
-In-Reply-To: <338882@nixpkgs.nixlore.dev>
-References: <338882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: fix build
+Date: Sun, 01 Sep 2024 19:39:38 +0000
+Message-ID: <338836.rc1740183166@nixpkgs.nixlore.dev>
+In-Reply-To: <338836.rc1740171345@nixpkgs.nixlore.dev>
+References: <338836@nixpkgs.nixlore.dev> <338836.rc1740171345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338882/commits/ce1d083cc91a4e411b4f8b9aa6b72bc5d2a98e61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338836#discussion_r1740183166
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crossplane-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
+> @@ -36,6 +36,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  patches = [
+> +    # removes wayland-scanner from deps, as it includes a pkg-config that
+> +    # defines that it has a non-existent include directory which trips up CMake
+> +    (fetchpatch {
+> +      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/0dd9af698b9386bcf25d3ea9f5017eca721831c1.patch";
+> +      hash = "sha256-Y6eWASHoMXVN2rYJ1rs0jy2qP81/qbHsZU+6b7XNBBg=";
+> +    })
 
-diff --git a/pkgs/by-name/cr/crossplane-cli/package.nix b/pkgs/by-name/cr/crossplane-cli/package.nix
-index 9fc066de866c..204d89407d6b 100644
---- a/pkgs/by-name/cr/crossplane-cli/package.nix
-+++ b/pkgs/by-name/cr/crossplane-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "crossplane-cli";
--  version = "1.16.0";
-+  version = "1.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "crossplane";
-     repo = "crossplane";
-     rev = "v${version}";
--    hash = "sha256-1067l3DM6/kW6d35+9nfMdFtu8jIzw/QJaHFKzOTbSc=";
-+    hash = "sha256-wRbQKpWEzos5fzzf1tUF2xQAlk8KIrhXJ/QZ9JKCa2M=";
-   };
- 
--  vendorHash = "sha256-Ccc7hEsHkHw2P5cgMB06VVlHur5DCPclaEMoFCwoSrA=";
-+  vendorHash = "sha256-XzIDLtEP4wrz23Cewz1QFuS62F/XQr7JNoaPAQfanEs=";
- 
-   ldflags = [
-     "-s"
+Thanks, added!

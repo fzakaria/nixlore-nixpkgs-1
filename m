@@ -1,17 +1,29 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Zen Browser
-Date: Sun, 01 Sep 2024 00:42:50 +0000
-Message-ID: <327982.c2323091875@nixpkgs.nixlore.dev>
-In-Reply-To: <327982@nixpkgs.nixlore.dev>
-References: <327982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pysmi: 0.3.4 -> 1.4.4; python312Packages.pysnmp: 4.4.2 -> 6.2.2
+Date: Sun, 01 Sep 2024 05:41:35 +0000
+Message-ID: <328047.rc1739978827@nixpkgs.nixlore.dev>
+In-Reply-To: <328047.patch.e00cd219645e@nixpkgs.nixlore.dev>
+References: <328047@nixpkgs.nixlore.dev> <328047.patch.e00cd219645e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2323091875
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328047#discussion_r1739978827
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MaxistheSpy I have a working MacOS implementation here to tide you over if desired: https://github.com/heywoodlh/flakes/tree/main/zen-browser
+> diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
+> @@ -1,40 +1,74 @@
+> [...]
+> +  pytest-asyncio,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pysnmp";
+> -  version = "4.4.12";
+> -  format = "setuptools";
+> +  version = "6.2.2";
 
-I plan on contributing MacOS support to the very nice Zen-Browser flake mentioned earlier in this thread but haven't added it yet.
+```suggestion
+  version = "6.2.5";
+```

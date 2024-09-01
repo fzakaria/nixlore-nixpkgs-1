@@ -1,40 +1,68 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nixos/tests/lvm2/vdo: only build latest kernel
-Date: Sun, 01 Sep 2024 16:03:48 +0000
-Message-ID: <338840.patch.f5fa4e0cc890@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] vdo: 8.2.2.2 -> 8.3.0.71
+Date: Sun, 01 Sep 2024 16:03:49 +0000
+Message-ID: <338840.patch.9366ef0fbd3e@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/f5fa4e0cc890b1a6ccf8cce32944a7e7a49cae85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/9366ef0fbd3e5ddb495b2c38ab861d66f569fdd7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/lvm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/tasks/lvm.nix            | 4 ++--
+ pkgs/os-specific/linux/vdo/default.nix | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/lvm2/default.nix b/nixos/tests/lvm2/default.nix
-index ba1bdb5de545..346ec6739501 100644
---- a/nixos/tests/lvm2/default.nix
-+++ b/nixos/tests/lvm2/default.nix
-@@ -10,7 +10,7 @@ let
-   tests = let callTest = p: lib.flip (import p) { inherit system pkgs; }; in {
-     thinpool = { test = callTest ./thinpool.nix; kernelFilter = lib.id; };
-     # we would like to test all versions, but the kernel module currently does not compile against the other versions
--    vdo = { test = callTest ./vdo.nix; kernelFilter = lib.filter (v: v == "6.1"); };
-+    vdo = { test = callTest ./vdo.nix; kernelFilter = lib.filter (v: v == "latest"); };
+diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+index 438b46f8f9b0..6748f023ec4c 100644
+--- a/nixos/modules/tasks/lvm.nix
++++ b/nixos/modules/tasks/lvm.nix
+@@ -98,11 +98,11 @@ in {
+               copy_bin_and_libs ${pkgs.vdo}/bin/$BIN
+             done
+             substituteInPlace $out/bin/vdorecover --replace "${pkgs.bash}/bin/bash" "/bin/sh"
+-            substituteInPlace $out/bin/adaptLVMVDO.sh --replace "${pkgs.bash}/bin/bash" "/bin/sh"
++            substituteInPlace $out/bin/adaptlvm --replace "${pkgs.bash}/bin/bash" "/bin/sh"
+           '';
  
+           extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable)''
+-            ls ${pkgs.vdo}/bin/ | grep -vE '(adaptLVMVDO|vdorecover)' | while read BIN; do
++            ls ${pkgs.vdo}/bin/ | grep -vE '(adaptlvm|vdorecover)' | while read BIN; do
+               $out/bin/$(basename $BIN) --help > /dev/null
+             done
+           '';
+diff --git a/pkgs/os-specific/linux/vdo/default.nix b/pkgs/os-specific/linux/vdo/default.nix
+index 548caf7a5b6e..dc0a30732ed0 100644
+--- a/pkgs/os-specific/linux/vdo/default.nix
++++ b/pkgs/os-specific/linux/vdo/default.nix
+@@ -9,13 +9,13 @@
  
-     # systemd in stage 1
-@@ -26,7 +26,7 @@ let
-     };
-     vdo-sd-stage-1 = {
-       test = callTest ./systemd-stage-1.nix;
--      kernelFilter = lib.filter (v: v == "6.1");
-+      kernelFilter = lib.filter (v: v == "latest");
-       flavour = "vdo";
-     };
+ stdenv.mkDerivation rec {
+   pname = "vdo";
+-  version = "8.2.2.2";
++  version = "8.3.0.71";
+ 
+   src = fetchFromGitHub {
+     owner = "dm-vdo";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-+2w9jzJemI2xr+i/Jd5TIBZ/o8Zv+Ett0fbJbkOD7KI=";
++    hash = "sha256-FZerMUzth43p5jvKQalyYcW+mrl6SLjS8GrivY2qWkI=";
    };
+ 
+   nativeBuildInputs = [
+@@ -48,8 +48,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   postInstall = ''
+-    installShellCompletion --bash $out/bash_completion.d/*
+-    rm -r $out/bash_completion.d
++    installShellCompletion --bash $out/usr/share/bash-completion/completions/*
++    rm -rv $out/usr
+ 
+     wrapPythonPrograms
+   '';

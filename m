@@ -1,48 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/49] python312Packages.lmcloud: run tests
-Date: Sun, 01 Sep 2024 02:37:19 +0000
-Message-ID: <338722.patch.73ff4c5afc20@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/49] python312Packages.uiprotect: 6.0.1 -> 6.0.2
+Date: Sun, 01 Sep 2024 02:37:20 +0000
+Message-ID: <338722.patch.6225ca270cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/73ff4c5afc201f15d4fb5ba2dae9bd0bc84ab33c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/6225ca270cc968964d16a665dfdf1ea91fe47fb2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lmcloud/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Diff: https://github.com/uilibs/uiprotect/compare/refs/tags/v6.0.1...v6.0.2
 
-diff --git a/pkgs/development/python-modules/lmcloud/default.nix b/pkgs/development/python-modules/lmcloud/default.nix
-index fdf84c20bab3..8dbd37248bcd 100644
---- a/pkgs/development/python-modules/lmcloud/default.nix
-+++ b/pkgs/development/python-modules/lmcloud/default.nix
-@@ -5,8 +5,11 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   httpx,
-+  pytest-asyncio,
-+  pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  syrupy,
-   websockets,
- }:
+Changelog: https://github.com/uilibs/uiprotect/blob/refs/tags/v6.0.2/CHANGELOG.md
+---
+ .../python-modules/uiprotect/default.nix        | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 6580e40e92e3..bee77028970e 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -30,6 +30,7 @@
+   ffmpeg,
+   pytest-asyncio,
+   pytest-benchmark,
++  pytest-cov-stub,
+   pytest-timeout,
+   pytest-xdist,
+   pytestCheckHook,
+@@ -37,7 +38,7 @@
  
-@@ -33,8 +36,11 @@ buildPythonPackage rec {
-     websockets
-   ];
+ buildPythonPackage rec {
+   pname = "uiprotect";
+-  version = "6.0.1";
++  version = "6.0.2";
+   pyproject = true;
  
--  # Module has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+    syrupy
+   disabled = pythonOlder "3.10";
+@@ -46,16 +47,15 @@ buildPythonPackage rec {
+     owner = "uilibs";
+     repo = "uiprotect";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2rkXaFzdIOCGF60k7TpqAqTSxFFhmqhY8yKm7cEvgkE=";
++    hash = "sha256-3Dmim+wSAhco3KvtbAT/f/feNriaI22m0ml4L9SJFPs=";
+   };
+ 
+-  postPatch = ''
+-    sed -i "/addopts =/d" pyproject.toml
+-  '';
+-
+   build-system = [ poetry-core ];
+ 
+-  pythonRelaxDeps = [ "pydantic" ];
++  pythonRelaxDeps = [
++    "aiofiles"
++    "pydantic"
 +  ];
  
-   pythonImportsCheck = [ "lmcloud" ];
+   dependencies = [
+     aiofiles
+@@ -81,6 +81,7 @@ buildPythonPackage rec {
+     ffmpeg # Required for command ffprobe
+     pytest-asyncio
+     pytest-benchmark
++    pytest-cov-stub
+     pytest-timeout
+     pytest-xdist
+     pytestCheckHook
+@@ -91,7 +92,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "uiprotect" ];
  
+   meta = with lib; {
+-    description = "Python API for UniFi Protect (Unofficial";
++    description = "Python API for UniFi Protect (Unofficial)";
+     homepage = "https://github.com/uilibs/uiprotect";
+     changelog = "https://github.com/uilibs/uiprotect/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;

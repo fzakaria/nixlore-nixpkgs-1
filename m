@@ -1,40 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python312Packages.nbdev: 2.3.27 -> 2.3.28
-Date: Sun, 01 Sep 2024 03:03:01 +0000
-Message-ID: <338730.patch.f66332b008b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python312Packages.nbsphinx: 0.9.4 -> 0.9.5
+Date: Sun, 01 Sep 2024 03:03:02 +0000
+Message-ID: <338730.patch.50f1bb8008e3@nixpkgs.nixlore.dev>
 In-Reply-To: <338730@nixpkgs.nixlore.dev>
 References: <338730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338730/commits/f66332b008b76b21246d29df5550cc5f0d040133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338730/commits/50f1bb8008e325ddf35f5d47d988a6ef7ec43110
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fastai/nbdev/blob/2.3.28/CHANGELOG.md
+Changelog: https://github.com/spatialaudio/nbsphinx/blob/0.9.5/NEWS.rst
 ---
- pkgs/development/python-modules/nbdev/default.nix | 4 ++--
+ pkgs/development/python-modules/nbsphinx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
-index 130ab24cbb8d..023cf92090bc 100644
---- a/pkgs/development/python-modules/nbdev/default.nix
-+++ b/pkgs/development/python-modules/nbdev/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/nbsphinx/default.nix b/pkgs/development/python-modules/nbsphinx/default.nix
+index aac9c4e6ef25..c819eee79ab6 100644
+--- a/pkgs/development/python-modules/nbsphinx/default.nix
++++ b/pkgs/development/python-modules/nbsphinx/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "nbdev";
--  version = "2.3.27";
-+  version = "2.3.28";
+   pname = "nbsphinx";
+-  version = "0.9.4";
++  version = "0.9.5";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-vF79mY5dy00xfaGR8L9HPpdxOiEpiJ1AQt42hO9DIMs=";
-+    hash = "sha256-BTZFcX7/mPDgahK9K2WiVQUWK5lFhtH4f4IilgIIwgw=";
+-    hash = "sha256-BCpggG/CPVGbxb71nZVXBxORP+RC/adZ1T46r2IQR5Q=";
++    hash = "sha256-c2kW57Daso/JBPSprjtTqaUMKfzMYynAUvzHSFq88rc=";
    };
  
- 
+   build-system = [ setuptools ];

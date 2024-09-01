@@ -1,79 +1,47 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services.bees: fix eval
-Date: Sun, 01 Sep 2024 20:41:37 +0000
-Message-ID: <338888.patch.795f1020ea93@nixpkgs.nixlore.dev>
-In-Reply-To: <338888@nixpkgs.nixlore.dev>
-References: <338888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm: add loongarch64 to supported architectures
+Date: Sun, 01 Sep 2024 20:44:28 +0000
+Message-ID: <338889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338888/commits/795f1020ea9399e70698d4033bffbb220b638c41
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338889
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/bees.nix | 29 +++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
-index 170f92253c63..b16552a8eecd 100644
---- a/nixos/modules/services/misc/bees.nix
-+++ b/nixos/modules/services/misc/bees.nix
-@@ -1,9 +1,23 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- let
- 
-   cfg = config.services.beesd;
- 
--  logLevels = { emerg = 0; alert = 1; crit = 2; err = 3; warning = 4; notice = 5; info = 6; debug = 7; };
-+  logLevels = {
-+    emerg = 0;
-+    alert = 1;
-+    crit = 2;
-+    err = 3;
-+    warning = 4;
-+    notice = 5;
-+    info = 6;
-+    debug = 7;
-+  };
- 
-   fsOptions = with lib.types; {
-     options.spec = lib.mkOption {
-@@ -23,7 +37,7 @@ let
-       example = "LABEL=MyBulkDataDrive";
-     };
-     options.hashTableSizeMB = lib.mkOption {
--      type = lib.types.addCheck lib.types.int (n: mod n 16 == 0);
-+      type = lib.types.addCheck lib.types.int (n: lib.mod n 16 == 0);
-       default = 1024; # 1GB; default from upstream beesd script
-       description = ''
-         Hash table size in MB; must be a multiple of 16.
-@@ -84,8 +98,9 @@ in
-     };
-   };
-   config = {
--    systemd.services = lib.mapAttrs'
--      (name: fs: lib.nameValuePair "beesd@${name}" {
-+    systemd.services = lib.mapAttrs' (
-+      name: fs:
-+      lib.nameValuePair "beesd@${name}" {
-         description = "Block-level BTRFS deduplication for %i";
-         after = [ "sysinit.target" ];
- 
-@@ -120,7 +135,7 @@ in
-           };
-         unitConfig.RequiresMountsFor = lib.mkIf (lib.hasPrefix "/" fs.spec) fs.spec;
-         wantedBy = [ "multi-user.target" ];
--      })
--      cfg.filesystems;
-+      }
-+    ) cfg.filesystems;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338889
+base-commit: c1e0777a2263c776a212c86d984eb0b2b2486a2a

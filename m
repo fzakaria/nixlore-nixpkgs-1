@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-folder-size-exporter: init at 0.5.1
-Date: Wed, 28 Aug 2024 09:44:16 +0000
-Message-ID: <318540.c2314842720@nixpkgs.nixlore.dev>
-In-Reply-To: <318540@nixpkgs.nixlore.dev>
-References: <318540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-config: init at 0.33.1
+Date: Sun, 01 Sep 2024 16:02:15 +0000
+Message-ID: <318459.merged.1725206535@nixpkgs.nixlore.dev>
+In-Reply-To: <318459@nixpkgs.nixlore.dev>
+References: <318459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318540#issuecomment-2314842720
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318459
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4481
+Merged into master as 30463d4e480b210f154bfa4ad162d997c450d071.

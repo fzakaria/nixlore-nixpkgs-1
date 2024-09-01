@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tomlplusplus: improve derivation
-Date: Sun, 01 Sep 2024 20:04:44 +0000
-Message-ID: <338825.rc1740186420@nixpkgs.nixlore.dev>
-In-Reply-To: <338825.patch.6e6fc8e967a8@nixpkgs.nixlore.dev>
-References: <338825@nixpkgs.nixlore.dev> <338825.patch.6e6fc8e967a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] (deprecated) stardrop: init at 1.2.1
+Date: Sun, 01 Sep 2024 20:08:04 +0000
+Message-ID: <338661.c2323481355@nixpkgs.nixlore.dev>
+In-Reply-To: <338661@nixpkgs.nixlore.dev>
+References: <338661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338825#discussion_r1740186420
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338661#issuecomment-2323481355
+X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests.pkg-config = testers.hasPkgConfigModules {
-> +      package = finalAttrs.finalPackage;
-> +    };
-> +  };
-> +
-> +  meta = with lib; {
+Without FHS, the application works, you can't run the game though. I suspect this is because the game is linked against FHS paths. 
 
-no `meta.mainProgram` ?
+```
+❯ readelf -a Stardew\ Valley | grep "/" 
+
+  OS/ABI:                            UNIX - GNU
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  Tag        Type                         Name/Value
+ 0x000000000000000f (RPATH)              Library rpath: [$ORIGIN/netcoredeps]
+ ```
+
+You can really patch the game, without the updates braking and stuff like that. Because of this, it cannot run in an non FHS environment without patching the game, which is not even in the slightest sense practical.

@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/34] python311Packages.llama-index-agent-openai: 0.2.9 -> 0.3.0
-Date: Sun, 01 Sep 2024 07:21:11 +0000
-Message-ID: <338756.patch.a71254fe616c@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/34] python311Packages.llama-index-readers-s3: 0.1.9 -> 0.2.0
+Date: Sun, 01 Sep 2024 07:21:12 +0000
+Message-ID: <338756.patch.b6f2a6c7dc8a@nixpkgs.nixlore.dev>
 In-Reply-To: <338756@nixpkgs.nixlore.dev>
 References: <338756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338756/commits/a71254fe616cdbf67c889de6ddf421f46c8ace77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338756/commits/b6f2a6c7dc8a564c3204d8802fc0f81a8ac97702
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-agent-openai/default.nix       | 4 ++--
+ .../python-modules/llama-index-readers-s3/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-agent-openai/default.nix b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-index c7a1d2e46676..41fe1b667abf 100644
---- a/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-readers-s3/default.nix b/pkgs/development/python-modules/llama-index-readers-s3/default.nix
+index 8beec615d8be..3b0f5cb2c0ce 100644
+--- a/pkgs/development/python-modules/llama-index-readers-s3/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-s3/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-agent-openai";
--  version = "0.2.9";
-+  version = "0.3.0";
+   pname = "llama-index-readers-s3";
+-  version = "0.1.9";
++  version = "0.2.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_agent_openai";
+     pname = "llama_index_readers_s3";
      inherit version;
--    hash = "sha256-3r6G2m2dmD2zK0Rd3KfHmKwUD+WVc7r97XNZWzmV89U=";
-+    hash = "sha256-2t5w6LmHGU16+2kl9yMGDp9JU+sTRADaL81M7t8sPf8=";
+-    hash = "sha256-ramC3INitu++AHKCWov78ad66/XnZG+Z4bZJHBdN5Uk=";
++    hash = "sha256-BXld0+j4UpwUFtkjkmfn3CwxMQoCZFj84D4R3Rr2jso=";
    };
  
-   pythonRelaxDeps = [ "llama-index-llms-openai" ];
+   build-system = [ poetry-core ];

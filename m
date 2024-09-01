@@ -1,16 +1,23 @@
-From: "b-m-f" <b-m-f@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qiskit: 1.0.1 -> 1.1.1
-Date: Sat, 31 Aug 2024 07:44:23 +0000
-Message-ID: <322715.c2322817447@nixpkgs.nixlore.dev>
-In-Reply-To: <322715@nixpkgs.nixlore.dev>
-References: <322715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
+Date: Sun, 01 Sep 2024 13:36:40 +0000
+Message-ID: <322593.rc1740106991@nixpkgs.nixlore.dev>
+In-Reply-To: <322593.patch.21d76a4ff3b0@nixpkgs.nixlore.dev>
+References: <322593@nixpkgs.nixlore.dev> <322593.patch.21d76a4ff3b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322715#issuecomment-2322817447
-X-GitHub-Login: b-m-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1740106991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SimShady seems like the error is on my end, sorry.
-Unfortunately I will not be able to get to fixing this until late October
+> diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+> @@ -13,6 +13,8 @@
+>    python-ironicclient,
+>    python-keystoneclient,
+>    python-manilaclient,
+> +  python-neutronclient,
+> +  python-novaclient,
+
+novaclient is not used

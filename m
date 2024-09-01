@@ -1,15 +1,28 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Color transformation language init
-Date: Sun, 01 Sep 2024 22:18:13 +0000
-Message-ID: <338697.c2323516737@nixpkgs.nixlore.dev>
-In-Reply-To: <338697@nixpkgs.nixlore.dev>
-References: <338697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] balatro: init at 1.0.1n, lovely-injector: init at 0.6.0
+Date: Sun, 01 Sep 2024 22:32:28 +0000
+Message-ID: <338610.rc1740205335@nixpkgs.nixlore.dev>
+In-Reply-To: <338610.patch.24c766e018f1@nixpkgs.nixlore.dev>
+References: <338610@nixpkgs.nixlore.dev> <338610.patch.24c766e018f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338697#issuecomment-2323516737
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338610#discussion_r1740205335
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build art
+> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+> @@ -0,0 +1,79 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  pkgs,
+
+```suggestion
+  love,
+  lovely-injector,
+  p7zip,
+  copyDesktopItems,
+  makeWrapper
+```

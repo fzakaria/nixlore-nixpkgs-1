@@ -1,48 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] graphene: tighten withDocumentation default
-Date: Sun, 01 Sep 2024 16:03:30 +0000
-Message-ID: <338840.patch.117e468da464@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] gnutls: enable ktls support
+Date: Sun, 01 Sep 2024 16:03:31 +0000
+Message-ID: <338840.patch.4249fa33f622@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/117e468da4642bf43cffe0336bb9f8a22921645b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/4249fa33f622eaf9ffebc3d7a01cb74d6bbf6704
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The underlying reason documentation can't be built for pkgsStatic is
-that gobject-introspection is unavailable, so branching based on that
-fixes the same problem for all situations where that's true, not just
-pkgsStatic.
 ---
- pkgs/development/libraries/graphene/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gnutls/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
-index 7b64aa2bc586..11b0f43fec24 100644
---- a/pkgs/development/libraries/graphene/default.nix
-+++ b/pkgs/development/libraries/graphene/default.nix
-@@ -11,7 +11,7 @@
- , mutest
- , nixosTests
- , glib
--, withDocumentation ? !stdenv.hostPlatform.isStatic
-+, withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform || stdenv.hostPlatform.emulatorAvailable buildPackages
- , gtk-doc
- , docbook_xsl
- , docbook_xml_dtd_43
-@@ -65,10 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
-     docbook_xml_dtd_43
-     docbook_xsl
-     gtk-doc
-+  ] ++ lib.optionals (withDocumentation && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-   ] ++ lib.optionals withIntrospection [
-     gobject-introspection
--  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--    mesonEmulatorHook
-   ];
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index 33b35446d725..f1ecc1e9939f 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -92,6 +92,7 @@ stdenv.mkDerivation rec {
+   #  - fastopen: no idea; it broke between 3.6.2 and 3.6.3 (3437fdde6 in particular)
+   #  - trust-store: default trust store path (/etc/ssl/...) is missing in sandbox (3.5.11)
+   #  - psk-file: no idea; it broke between 3.6.3 and 3.6.4
++  #  - ktls: requires tls module loaded into kernel
+   # Change p11-kit test to use pkg-config to find p11-kit
+   postPatch = ''
+     sed '2iexit 77' -i tests/{pkgconfig,fastopen}.sh
+@@ -99,6 +100,8 @@ stdenv.mkDerivation rec {
+     sed 's:/usr/lib64/pkcs11/ /usr/lib/pkcs11/ /usr/lib/x86_64-linux-gnu/pkcs11/:`pkg-config --variable=p11_module_path p11-kit-1`:' -i tests/p11-kit-trust.sh
+   '' + lib.optionalString stdenv.hostPlatform.isMusl '' # See https://gitlab.com/gnutls/gnutls/-/issues/945
+     sed '2iecho "certtool tests skipped in musl build"\nexit 0' -i tests/cert-tests/certtool.sh
++  '' + lib.optionalString stdenv.isLinux ''
++    sed '2iexit 77' -i tests/{ktls,ktls_keyupdate}.sh
+   '';
  
-   buildInputs = [
+   preConfigure = "patchShebangs .";
+@@ -112,6 +115,8 @@ stdenv.mkDerivation rec {
+       "--with-unbound-root-key-file=${dns-root-data}/root.key"
+       (lib.withFeature withP11-kit "p11-kit")
+       (lib.enableFeature cxxBindings "cxx")
++    ] ++ lib.optionals stdenv.isLinux [
++      "--enable-ktls"
+     ] ++ lib.optionals (stdenv.hostPlatform.isMinGW) [
+       "--disable-doc"
+     ];

@@ -1,27 +1,15 @@
-From: "Faustrox" <Faustrox@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: fix build
-Date: Sun, 01 Sep 2024 18:36:58 +0000
-Message-ID: <338836.rc1740175093@nixpkgs.nixlore.dev>
-In-Reply-To: <338836.rc1740171345@nixpkgs.nixlore.dev>
-References: <338836@nixpkgs.nixlore.dev> <338836.rc1740171345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] roundcube: 1.6.8 -> 1.6.9
+Date: Sun, 01 Sep 2024 18:39:22 +0000
+Message-ID: <338827.merged.1725215962@nixpkgs.nixlore.dev>
+In-Reply-To: <338827@nixpkgs.nixlore.dev>
+References: <338827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338836#discussion_r1740175093
-X-GitHub-Login: Faustrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338827
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-> @@ -36,6 +36,24 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  patches = [
-> +    # removes wayland-scanner from deps, as it includes a pkg-config that
-> +    # defines that it has a non-existent include directory which trips up CMake
-> +    (fetchpatch {
-> +      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/0dd9af698b9386bcf25d3ea9f5017eca721831c1.patch";
-> +      hash = "sha256-Y6eWASHoMXVN2rYJ1rs0jy2qP81/qbHsZU+6b7XNBBg=";
-> +    })
-
-With this changes build is working as it should
+Merged into release-24.05 as d36ad2e7cf322a6f2bdbf2962b89a8a178021ba0.

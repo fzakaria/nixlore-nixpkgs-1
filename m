@@ -1,41 +1,39 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] grpc: 1.62.1 -> 1.62.3
-Date: Sun, 01 Sep 2024 21:50:42 +0000
-Message-ID: <338895.patch.9654c12c66d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.grpcio-status: 1.62.2 -> 1.62.3
+Date: Sun, 01 Sep 2024 21:50:43 +0000
+Message-ID: <338895.patch.2403d2b662a2@nixpkgs.nixlore.dev>
 In-Reply-To: <338895@nixpkgs.nixlore.dev>
 References: <338895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338895/commits/9654c12c66d9a0c07278d713f7793fb8b2e4814d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338895/commits/2403d2b662a2ee531ac7d5a5df4766a999d2b360
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2024-7246
 ---
- pkgs/development/libraries/grpc/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index bf9b58ec4a09..b8428cde6ad0 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
+index c587948f185f..de9631d6876f 100644
+--- a/pkgs/development/python-modules/grpcio-status/default.nix
++++ b/pkgs/development/python-modules/grpcio-status/default.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.62.1"; # N.B: if you change this, please update:
-+  version = "1.62.3"; # N.B: if you change this, please update:
-     # pythonPackages.grpcio-tools
-     # pythonPackages.grpcio-status
+ buildPythonPackage rec {
+   pname = "grpcio-status";
+-  version = "1.62.2";
++  version = "1.62.3";
+   format = "setuptools";
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-L0bn6Bg36UKIRxznH9o4T7WXUqMwFjr8ybeQfbUi8xM=";
-+    hash = "sha256-ShcC90WSMFVjpuM1up+0JShqK3RGW2edxlp9wMt6dPg=";
-     fetchSubmodules = true;
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-YuG/ywICWhzXNzKi0zZy0+nQ300hwSxR4LvK8JurdCo=";
++    hash = "sha256-KJvdeyRZeUoSz5XcDLcnvUoXQsN72CP3YCNsk35TpIU=";
    };
  
+   postPatch = ''

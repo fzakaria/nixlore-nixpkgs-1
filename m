@@ -1,59 +1,20 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bacula: add system-bacula.slice
-Date: Sun, 01 Sep 2024 04:25:09 +0000
-Message-ID: <338739.patch.50afd1e1d3a0@nixpkgs.nixlore.dev>
-In-Reply-To: <338739@nixpkgs.nixlore.dev>
-References: <338739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/telegraf: make sure ping executable is available when trying to ping
+Date: Sun, 01 Sep 2024 04:25:33 +0000
+Message-ID: <338740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338739/commits/50afd1e1d3a057a1a4bd91afefeed8a5d14ffc13
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #279915
----
- nixos/modules/services/backup/bacula.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #338673.
 
-diff --git a/nixos/modules/services/backup/bacula.nix b/nixos/modules/services/backup/bacula.nix
-index 94f6e6ba4fd5..f7a86915d5bc 100644
---- a/nixos/modules/services/backup/bacula.nix
-+++ b/nixos/modules/services/backup/bacula.nix
-@@ -656,6 +656,11 @@ in {
-   };
- 
-   config = mkIf (fd_cfg.enable || sd_cfg.enable || dir_cfg.enable) {
-+    systemd.slices.system-bacula = {
-+      description = "Bacula Slice";
-+      documentation = [ "man:bacula(8)" "https://www.bacula.org/" ];
-+    };
-+
-     systemd.services.bacula-fd = mkIf fd_cfg.enable {
-       after = [ "network.target" ];
-       description = "Bacula File Daemon";
-@@ -666,6 +671,7 @@ in {
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         LogsDirectory = "bacula";
-         StateDirectory = "bacula";
-+        Slice = "system-bacula.slice";
-       };
-     };
- 
-@@ -679,6 +685,7 @@ in {
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         LogsDirectory = "bacula";
-         StateDirectory = "bacula";
-+        Slice = "system-bacula.slice";
-       };
-     };
- 
-@@ -694,6 +701,7 @@ in {
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         LogsDirectory = "bacula";
-         StateDirectory = "bacula";
-+        Slice = "system-bacula.slice";
-       };
-       preStart = ''
-         if ! test -e "${libDir}/db-created"; then
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338740
+base-commit: 8997b174ff19f16b726b375e85144aeb83fa2978

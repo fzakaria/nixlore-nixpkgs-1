@@ -1,15 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] keeweb: move to by-name, fix crash, and other cleanup
-Date: Sun, 01 Sep 2024 08:31:43 +0000
-Message-ID: <338469.merged.1725179503@nixpkgs.nixlore.dev>
-In-Reply-To: <338469@nixpkgs.nixlore.dev>
-References: <338469@nixpkgs.nixlore.dev>
+Subject: Re: Keeweb crashing due to missing libGL
+Date: Sun, 01 Sep 2024 08:31:45 +0000
+Message-ID: <338459.closed.1725179505@nixpkgs.nixlore.dev>
+In-Reply-To: <338459@nixpkgs.nixlore.dev>
+References: <338459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338459
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0955a073344d414b4f2f7164cbdc86ec220dfd1d.
+Closed.

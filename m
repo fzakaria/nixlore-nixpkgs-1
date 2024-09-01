@@ -1,19 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxc: breaking changes between version 5.21.0 and 6.0.1
-Date: Sun, 01 Sep 2024 21:56:34 +0000
-Message-ID: <338793.c2323510770@nixpkgs.nixlore.dev>
-In-Reply-To: <338793@nixpkgs.nixlore.dev>
-References: <338793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: disable update notification
+Date: Sun, 01 Sep 2024 22:05:57 +0000
+Message-ID: <338703.rc1740201855@nixpkgs.nixlore.dev>
+In-Reply-To: <338703.rc1739944080@nixpkgs.nixlore.dev>
+References: <338703@nixpkgs.nixlore.dev> <338703.rc1739944080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338793#issuecomment-2323510770
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#discussion_r1740201855
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's the important config, thanks. So you're using `lxd`, which confusingly uses the `lxc` command as a client. You appear to be running the `lxc` command from the `lxc` package, and *not* the one from the `lxd` package which you probably want.
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -50,7 +50,7 @@
+>    coreutils,
+>  
+>    # command line arguments which are always set e.g "--disable-gpu"
+> -  commandLineArgs ? "",
+> +  commandLineArgs ? "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'",
 
-Do you include `lxc` in your `environment.systemPackages` somewhere else, or perhaps mistakenly enable `virtualisation.lxc` (not needed for lxd) ? [That's not done](https://github.com/NixOS/nixpkgs/blob/fd9bfea989098bb9f05670e189f452e17f254007/nixos/modules/virtualisation/lxd.nix#L146) by `virtualisation.lxd` so it's ending up in your path somehow.
-
-You can probably work around it for now by running lxd's `lxc` client directly from the store, but obviously you'd want to fix the path.
+I'm on NixOS 24.05 but I keep google-chrome-stable at the release version.
+You probably don't see if it you have it on unstable I'd imagine?

@@ -1,181 +1,154 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] postgresql: move dynamic modules to default output
-Date: Sun, 01 Sep 2024 16:03:54 +0000
-Message-ID: <338840.patch.5547322a0c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] postgresql: move libecpq to lib output
+Date: Sun, 01 Sep 2024 16:03:55 +0000
+Message-ID: <338840.patch.77977286d80c@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/5547322a0c01dd30a7e0111adc1f02bafbbd6ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/77977286d80c9bfb77cbf80989d41c59d66dccf8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dynamic modules are technically libraries, but are not used by other packages.
-Instead they are loaded by PostgreSQL itself, e.g. as extensions. Those just
-increased the size of the lib output without benefit.
+This library is used by other packages, so should be in the lib output.
 
-This removes the NIX_PGLIBDIR hack introduced in #17838 and instead makes sure
-that pg_config always returns the correct PGLIBDIR. The test for postgis
-introduced in the same PR is still passing with the change.
+By removing unused sections, libecpg will not contain any references to other
+outputs and thus does not increase the closure for the lib output anymore.
+This will also help massively when splitting a dev output later.
+
+As a side-effect, this also unbreaks pkgsMusl.postgresql_12_jit and
+pkgsMusl.postgresql_13_jit. For, at least to me, unknown reasons, those build
+fine now.
 ---
- .../rust/cargo-pgrx/buildPgrxExtension.nix    |  1 -
- pkgs/servers/sql/postgresql/generic.nix       | 37 +++----------------
- .../patches/paths-for-split-outputs.patch     | 11 ++++++
- .../specify_pkglibdir_at_runtime.patch        | 28 --------------
- 4 files changed, 16 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/servers/sql/postgresql/patches/specify_pkglibdir_at_runtime.patch
+ pkgs/servers/sql/postgresql/generic.nix       | 42 ++++++++++++++-----
+ .../patches/export-dynamic-darwin-15-.patch   | 13 ++++++
+ 2 files changed, 45 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/servers/sql/postgresql/patches/export-dynamic-darwin-15-.patch
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-index 7138ae8ecfef..ab4343462f26 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-@@ -117,7 +117,6 @@ let
-       ${preBuildAndTest}
-       ${maybeEnterBuildAndTestSubdir}
- 
--      NIX_PGLIBDIR="${postgresql}/lib" \
-       PGRX_BUILD_FLAGS="--frozen -j $NIX_BUILD_CORES ${builtins.concatStringsSep " " cargoBuildFlags}" \
-       ${lib.optionalString stdenv.isDarwin ''RUSTFLAGS="''${RUSTFLAGS:+''${RUSTFLAGS} }-Clink-args=-Wl,-undefined,dynamic_lookup"''} \
-       cargo pgrx package \
 diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 08b32befb672..a8610c8e487b 100644
+index a8610c8e487b..fc6087cde870 100644
 --- a/pkgs/servers/sql/postgresql/generic.nix
 +++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -112,7 +112,6 @@ let
+@@ -23,7 +23,7 @@ let
+ 
+       # JIT
+       , jitSupport
+-      , nukeReferences, patchelf, llvmPackages
++      , nukeReferences, patchelf, llvmPackages, overrideCC
+ 
+       # PL/Python
+       , pythonSupport ? false
+@@ -43,7 +43,14 @@ let
+ 
+     pname = "postgresql";
+ 
+-    stdenv' = if jitSupport then llvmPackages.stdenv else stdenv;
++    stdenv' =
++      if jitSupport then
++        overrideCC llvmPackages.stdenv (llvmPackages.stdenv.cc.override {
++          # LLVM bintools are not used by default, but are needed to make -flto work below.
++          bintools = llvmPackages.bintools;
++        })
++      else
++        stdenv;
+   in stdenv'.mkDerivation (finalAttrs: {
+     inherit version;
+     pname = pname + lib.optionalString jitSupport "-jit";
+@@ -53,10 +60,15 @@ let
+       inherit hash;
+     };
+ 
++    __structuredAttrs = true;
++
+     hardeningEnable = lib.optionals (!stdenv'.cc.isClang) [ "pie" ];
+ 
+     outputs = [ "out" "lib" "doc" "man" ];
+     setOutputFlags = false; # $out retains configureFlags :-/
++    outputChecks.lib = {
++      disallowedReferences = [ "out" "doc" "man" ];
++    };
+ 
+     buildInputs = [
+       zlib
+@@ -87,9 +99,17 @@ let
+ 
+     buildFlags = [ "world" ];
+ 
+-    # Makes cross-compiling work when xml2-config can't be executed on the host.
+-    # Fixed upstream in https://github.com/postgres/postgres/commit/0bc8cebdb889368abdf224aeac8bc197fe4c9ae6
+-    env.NIX_CFLAGS_COMPILE = lib.optionalString (olderThan "13") "-I${libxml2.dev}/include/libxml2";
++    # libpgcommon.a and libpgport.a contain all paths returned by pg_config and are linked
++    # into all binaries. However, almost no binaries actually use those paths. The following
++    # flags will remove unused sections from all shared libraries and binaries - including
++    # those paths. This avoids a lot of circular dependency problems with different outputs,
++    # and allows splitting them cleanly.
++    env.CFLAGS = "-fdata-sections -ffunction-sections"
++      + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections")
++      + lib.optionalString (stdenv'.isDarwin && jitSupport) " -fuse-ld=lld"
++      # Makes cross-compiling work when xml2-config can't be executed on the host.
++      # Fixed upstream in https://github.com/postgres/postgres/commit/0bc8cebdb889368abdf224aeac8bc197fe4c9ae6
++      + lib.optionalString (olderThan "13") " -I${libxml2.dev}/include/libxml2";
+ 
+     configureFlags = [
+       "--with-openssl"
+@@ -106,7 +126,10 @@ let
+       ++ lib.optionals gssSupport [ "--with-gssapi" ]
+       ++ lib.optionals pythonSupport [ "--with-python" ]
+       ++ lib.optionals jitSupport [ "--with-llvm" ]
+-      ++ lib.optionals stdenv'.isLinux [ "--with-pam" ];
++      ++ lib.optionals stdenv'.isLinux [ "--with-pam" ]
++      # This could be removed once the upstream issue is resolved:
++      # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
++      ++ lib.optionals (stdenv'.isDarwin && atLeast "16") [ "LDFLAGS_EX_BE=-Wl,-export_dynamic" ];
+ 
+     patches = [
        (if atLeast "16" then ./patches/relative-to-symlinks-16+.patch else ./patches/relative-to-symlinks.patch)
-       ./patches/less-is-more.patch
-       ./patches/paths-for-split-outputs.patch
--      ./patches/specify_pkglibdir_at_runtime.patch
-       ./patches/paths-with-postgresql-suffix.patch
+@@ -123,6 +146,8 @@ let
+       map fetchurl (lib.attrValues muslPatches)
+     ) ++ lib.optionals stdenv'.isLinux  [
+       (if atLeast "13" then ./patches/socketdir-in-run-13+.patch else ./patches/socketdir-in-run.patch)
++    ] ++ lib.optionals (stdenv'.isDarwin && olderThan "16") [
++      ./patches/export-dynamic-darwin-15-.patch
+     ];
  
-       (substituteAll {
-@@ -129,18 +128,13 @@ let
      installTargets = [ "install-world" ];
- 
-     postPatch = ''
-+      substituteInPlace "src/Makefile.global.in" --subst-var out
-       # Hardcode the path to pgxs so pg_config returns the path in $out
-       substituteInPlace "src/common/config_info.c" --subst-var out
--    '' + lib.optionalString jitSupport ''
--        # Force lookup of jit stuff in $out instead of $lib
--        substituteInPlace src/backend/jit/jit.c --replace pkglib_path \"$out/lib\"
--        substituteInPlace src/backend/jit/llvm/llvmjit.c --replace pkglib_path \"$out/lib\"
--        substituteInPlace src/backend/jit/llvm/llvmjit_inline.cpp --replace pkglib_path \"$out/lib\"
-     '';
- 
-     postInstall =
+@@ -137,7 +162,6 @@ let
        ''
--        moveToOutput "lib/pgxs" "$out" # looks strange, but not deleting it
          moveToOutput "lib/libpgcommon*.a" "$out"
          moveToOutput "lib/libpgport*.a" "$out"
-         moveToOutput "lib/libecpg*" "$out"
-@@ -159,11 +153,6 @@ let
-           done
-         fi
-       '' + lib.optionalString jitSupport ''
--        # Move the bitcode and libllvmjit.so library out of $lib; otherwise, every client that
--        # depends on libpq.so will also have libLLVM.so in its closure too, bloating it
--        moveToOutput "lib/bitcode" "$out"
--        moveToOutput "lib/llvmjit*" "$out"
--
-         # In the case of JIT support, prevent a retained dependency on clang-wrapper
-         substituteInPlace "$out/lib/pgxs/src/Makefile.global" --replace ${stdenv'.cc}/bin/clang clang
-         nuke-refs $out/lib/llvmjit_types.bc $(find $out/lib/bitcode -type f)
-@@ -225,7 +214,7 @@ let
-       in import ./ext newSelf newSuper;
+-        moveToOutput "lib/libecpg*" "$out"
  
-       withPackages = postgresqlWithPackages {
--                       inherit makeWrapper buildEnv;
-+                       inherit buildEnv;
-                        postgresql = this;
-                      }
-                      this.pkgs;
-@@ -271,30 +260,14 @@ let
+         # Prevent a retained dependency on gcc-wrapper.
+         substituteInPlace "$out/lib/pgxs/src/Makefile.global" --replace ${stdenv'.cc}/bin/ld ld
+@@ -254,9 +278,7 @@ let
+       # resulting LLVM IR isn't platform-independent this doesn't give you much.
+       # In fact, I tried to test the result in a VM-test, but as soon as JIT was used to optimize
+       # a query, postgres would coredump with `Illegal instruction`.
+-      broken = (jitSupport && stdenv.hostPlatform != stdenv.buildPlatform)
+-        # Allmost all tests fail FATAL errors for v12 and v13
+-        || (jitSupport && stdenv.hostPlatform.isMusl && olderThan "14");
++      broken = jitSupport && !stdenv.hostPlatform.canExecute stdenv.buildPlatform;
      };
    });
  
--  postgresqlWithPackages = { postgresql, makeWrapper, buildEnv }: pkgs: f: buildEnv {
-+  postgresqlWithPackages = { postgresql, buildEnv }: pkgs: f: buildEnv {
-     name = "postgresql-and-plugins-${postgresql.version}";
-     paths = f pkgs ++ [
-         postgresql
--        postgresql.lib
-         postgresql.man   # in case user installs this into environment
-     ];
--    nativeBuildInputs = [ makeWrapper ];
--
--
--    # We include /bin to ensure the $out/bin directory is created, which is
--    # needed because we'll be removing the files from that directory in postBuild
--    # below. See #22653
--    pathsToLink = ["/" "/bin"];
--
--    # Note: the duplication of executables is about 4MB size.
--    # So a nicer solution was patching postgresql to allow setting the
--    # libdir explicitly.
--    postBuild = ''
--      mkdir -p $out/bin
--      rm $out/bin/{pg_config,postgres,pg_ctl}
--      cp --target-directory=$out/bin ${postgresql}/bin/{postgres,pg_config,pg_ctl}
--      wrapProgram $out/bin/postgres --set NIX_PGLIBDIR $out/lib
--    '';
-+
-+    pathsToLink = ["/"];
- 
-     passthru.version = postgresql.version;
-     passthru.psqlSchema = postgresql.psqlSchema;
-diff --git a/pkgs/servers/sql/postgresql/patches/paths-for-split-outputs.patch b/pkgs/servers/sql/postgresql/patches/paths-for-split-outputs.patch
-index 2134f7e81a87..fca7aa10fc83 100644
---- a/pkgs/servers/sql/postgresql/patches/paths-for-split-outputs.patch
-+++ b/pkgs/servers/sql/postgresql/patches/paths-for-split-outputs.patch
-@@ -9,3 +9,14 @@
-  	strlcat(path, "/pgxs/src/makefiles/pgxs.mk", sizeof(path));
-  	cleanup_path(path);
-  	configdata[i].setting = pstrdup(path);
-+--- a/src/Makefile.global.in
-++++ b/src/Makefile.global.in
-+@@ -116,7 +116,7 @@ endif
+diff --git a/pkgs/servers/sql/postgresql/patches/export-dynamic-darwin-15-.patch b/pkgs/servers/sql/postgresql/patches/export-dynamic-darwin-15-.patch
+new file mode 100644
+index 000000000000..fa0f4be4de7f
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/patches/export-dynamic-darwin-15-.patch
+@@ -0,0 +1,13 @@
++See https://postgr.es/m/eb249761-56e2-4e42-a2c5-b9ae18c1ca1f%40technowledgy.de
++---
++--- a/src/makefiles/Makefile.darwin
+++++ b/src/makefiles/Makefile.darwin
++@@ -5,6 +5,8 @@ DLSUFFIX = .so
++ # env var name to use in place of LD_LIBRARY_PATH
++ ld_library_path_var = DYLD_LIBRARY_PATH
 + 
-+ libdir := @libdir@
-+ 
-+-pkglibdir = $(libdir)
-++pkglibdir = @out@/lib
-+ ifeq "$(findstring pgsql, $(pkglibdir))" ""
-+ ifeq "$(findstring postgres, $(pkglibdir))" ""
-+ override pkglibdir := $(pkglibdir)/postgresql
-diff --git a/pkgs/servers/sql/postgresql/patches/specify_pkglibdir_at_runtime.patch b/pkgs/servers/sql/postgresql/patches/specify_pkglibdir_at_runtime.patch
-deleted file mode 100644
-index b94fc9efcbff..000000000000
---- a/pkgs/servers/sql/postgresql/patches/specify_pkglibdir_at_runtime.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
----- a/src/port/path.c
--+++ b/src/port/path.c
--@@ -714,7 +714,11 @@
-- void
-- get_lib_path(const char *my_exec_path, char *ret_path)
-- {
---	make_relative_path(ret_path, LIBDIR, PGBINDIR, my_exec_path);
--+	char const * const nix_pglibdir = getenv("NIX_PGLIBDIR");
--+	if(nix_pglibdir == NULL)
--+		make_relative_path(ret_path, LIBDIR, PGBINDIR, my_exec_path);
--+	else
--+		make_relative_path(ret_path, nix_pglibdir, PGBINDIR, my_exec_path);
-- }
-- 
-- /*
--@@ -723,7 +727,11 @@
-- void
-- get_pkglib_path(const char *my_exec_path, char *ret_path)
-- {
---	make_relative_path(ret_path, PKGLIBDIR, PGBINDIR, my_exec_path);
--+	char const * const nix_pglibdir = getenv("NIX_PGLIBDIR");
--+	if(nix_pglibdir == NULL)
--+		make_relative_path(ret_path, PKGLIBDIR, PGBINDIR, my_exec_path);
--+	else
--+		make_relative_path(ret_path, nix_pglibdir, PGBINDIR, my_exec_path);
-- }
-- 
-- /*
+++export_dynamic = -Wl,-export_dynamic
+++
++ ifdef PGXS
++   BE_DLLLIBS = -bundle_loader $(bindir)/postgres
++ else

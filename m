@@ -1,50 +1,138 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitify: init at 5.16.1
-Date: Sun, 01 Sep 2024 04:59:51 +0000
-Message-ID: <338744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitify: init at 5.16.1
+Date: Sun, 01 Sep 2024 04:59:52 +0000
+Message-ID: <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
+In-Reply-To: <338744@nixpkgs.nixlore.dev>
+References: <338744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744/commits/1e44a426213f8b986493af7a002de9036c991353
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds gitify package
-
-closes #250470
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitify/package.nix | 113 +++++++++++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
+ create mode 100644 pkgs/by-name/gi/gitify/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338744
-base-commit: 5261c3cda1fdd62312c0b9febd1181faa672e1c2
+diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
+new file mode 100644
+index 000000000000..ae2d4cfdb7cc
+--- /dev/null
++++ b/pkgs/by-name/gi/gitify/package.nix
+@@ -0,0 +1,113 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pnpm,
++  nodejs,
++  electron,
++  makeDesktopItem,
++  copyDesktopItems,
++  imagemagick,
++  makeWrapper,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gitify";
++  version = "5.16.1";
++
++  src = fetchFromGitHub {
++    owner = "gitify-app";
++    repo = "gitify";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-mTe3Nl0ZxUfzS06oETOh/gdcjVWeXSoyXmvKKHJ2rVw=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm.configHook
++    copyDesktopItems
++    imagemagick
++    makeWrapper
++  ];
++
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-xgS7MaiILErKHCSI/f2lQif8Hf3RPQEC/DGGGmOBRzk=";
++  };
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++
++  postPatch = ''
++    substituteInPlace package.json \
++      --replace-fail '"Emmanouil Konstantinidis (3YP8SXP3BF)"' null \
++      --replace-fail '"scripts/notarize.js"' null
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # electronDist needs to be modifiable on Darwin
++    cp -r ${electron.dist} electron-dist
++    chmod -R u+w electron-dist
++
++    pnpm build
++    pnpm exec electron-builder \
++        --dir \
++        -c.electronDist=electron-dist \
++        -c.electronVersion="${electron.version}" \
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    ${
++      if stdenv.hostPlatform.isDarwin then
++        ''
++          mkdir -p $out/Applications
++          cp -r dist/mac*/Gitify.app $out/Applications
++          makeWrapper $out/Applications/Gitify.app/Contents/MacOS/gitify $out/bin/gitify
++        ''
++      else
++        ''
++          mkdir -p $out/share/gitify
++          cp -r dist/*-unpacked/{locales,resources{,.pak}} $out/share/gitify
++
++          mkdir -p $out/share/icons/hicolor/256x256/apps
++          magick assets/images/app-icon.ico $out/share/icons/hicolor/256x256/apps/gitify.png
++
++          makeWrapper ${lib.getExe electron} $out/bin/gitify \
++              --add-flags $out/share/gitify/resources/app.asar \
++              --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++              --inherit-argv0
++        ''
++    }
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "gitify";
++      desktopName = "Gitify";
++      exec = "gitify %U";
++      icon = "gitify";
++      comment = "GitHub Notifications on your menu bar.";
++      categories = [ "Development" ];
++      startupWMClass = "Gitify";
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://www.gitify.io/";
++    changelog = "https://github.com/gitify-app/gitify/releases/tag/v${finalAttrs.version}";
++    description = "GitHub Notifications on your menu bar";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pineapplehunter ];
++    platforms = lib.platforms.all;
++  };
++})

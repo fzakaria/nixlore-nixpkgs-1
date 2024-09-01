@@ -1,103 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/49] python312Packages.pyvicare: drop
-Date: Sun, 01 Sep 2024 02:37:01 +0000
-Message-ID: <338722.patch.6d51ba74705d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/49] python312Packages.lcn-frontend: init at 0.1.6
+Date: Sun, 01 Sep 2024 02:37:02 +0000
+Message-ID: <338722.patch.28ef7195fbac@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/6d51ba74705d9a834fbc43e01480a1e28baf9039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/28ef7195fbaca6b3c96e0e9ef8fbb334c9c44cbf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home Assistant switched to PyViCare-neo.
 ---
- .../python-modules/pyvicare/default.nix       | 50 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyvicare/default.nix
+ .../python-modules/lcn-frontend/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lcn-frontend/default.nix
 
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-deleted file mode 100644
-index 69edcefbb4a0..000000000000
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{
--  lib,
--  authlib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pkce,
--  pytestCheckHook,
--  pythonOlder,
--  simplejson,
--}:
--
--buildPythonPackage rec {
--  pname = "pyvicare";
--  version = "2.32.0";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
--
--  src = fetchFromGitHub {
--    owner = "somm15";
--    repo = "PyViCare";
--    rev = "refs/tags/${version}";
--    hash = "sha256-qK5JCaCL+gbgNcBo5IjhlRrXD1IhA1B56hmcjvPie6Y=";
--  };
--
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "version_config=True," 'version="${version}",' \
--      --replace "'setuptools-git-versioning<1.8.0'" ""
--  '';
--
--  propagatedBuildInputs = [
--    authlib
--    pkce
--  ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    simplejson
--  ];
--
--  pythonImportsCheck = [ "PyViCare" ];
--
--  meta = with lib; {
--    description = "Python Library to access Viessmann ViCare API";
--    homepage = "https://github.com/somm15/PyViCare";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index a4f5293fd659..7e2d1da92316 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -508,6 +508,7 @@ mapAliases ({
-   pyuavcan = throw "pyuavcan has been renamed to pycyphal and the old package deprecated, use pycyphal instead"; # added 2024-02-09
-   pyutilib = throw "pyutilib has been removed, since it is no longer maintained"; # added 2024-07-28
-   pyvcf = throw "pyvcf has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2023-05-19
-+  pyvicare = pyvicare-neo; # added 2024-08-31
-   PyVirtualDisplay = pyvirtualdisplay; # added 2023-02-19
-   pywick = throw "pywick has been removed, since it is no longer maintained"; # added 2023-07-01
-   pyxb = throw "pyxb has been removed, its last release was in 2017 and it has finally been archived in April 2023."; # added 2024-01-05
+diff --git a/pkgs/development/python-modules/lcn-frontend/default.nix b/pkgs/development/python-modules/lcn-frontend/default.nix
+new file mode 100644
+index 000000000000..2ddb12711b41
+--- /dev/null
++++ b/pkgs/development/python-modules/lcn-frontend/default.nix
+@@ -0,0 +1,39 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "lcn-frontend";
++  version = "0.1.6";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "lcn_frontend";
++    inherit version;
++    hash = "sha256-bOR2BFYHZjRVhlH72ljqp4WKtWdqBkzZNyrmtuIzmIM=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools~=68.0" setuptools \
++      --replace-fail "wheel~=0.40.0" wheel
++  '';
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "lcn_frontend" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/alengwenus/lcn-frontend/releases/tag/${version}";
++    description = "LCN panel for Home Assistant";
++    homepage = "https://github.com/alengwenus/lcn-frontend";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7cedba6de5d6..b24c47a3fc91 100644
+index b24c47a3fc91..9129ef1b2a05 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12940,8 +12940,6 @@ self: super: with self; {
+@@ -6875,6 +6875,8 @@ self: super: with self; {
  
-   pyvex = callPackage ../development/python-modules/pyvex { };
+   lcgit = callPackage ../development/python-modules/lcgit { };
  
--  pyvicare = callPackage ../development/python-modules/pyvicare { };
--
-   pyvicare-neo = callPackage ../development/python-modules/pyvicare-neo { };
++  lcn-frontend = callPackage ../development/python-modules/lcn-frontend { };
++
+   lcov-cobertura = callPackage ../development/python-modules/lcov-cobertura { };
  
-   pyvirtualdisplay = callPackage ../development/python-modules/pyvirtualdisplay { };
+   ld2410-ble = callPackage ../development/python-modules/ld2410-ble { };

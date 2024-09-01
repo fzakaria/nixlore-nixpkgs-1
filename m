@@ -1,53 +1,77 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] protobuf: protobuf_25 -> protobuf_28
-Date: Sun, 01 Sep 2024 20:08:25 +0000
-Message-ID: <338885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] protobuf: protobuf_25 -> protobuf_28
+Date: Sun, 01 Sep 2024 20:08:26 +0000
+Message-ID: <338885.patch.7cdaa0b80c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <338885@nixpkgs.nixlore.dev>
+References: <338885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338885/commits/7cdaa0b80c9da64b2acb6cc8e8f73d2f4489aaeb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Bump default protobuf from 25.4 to 28.0, as well as the corresponding
+python package.
 
-Bump default protobuf from 25.4 to 28.0, as well as the corresponding python package.
-
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v28.0
+Changelog:
+https://github.com/protocolbuffers/protobuf/releases/tag/v28.0
 
 Diff: https://github.com/protocolbuffers/protobuf/compare/v25.4...v28.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/protobuf/generic.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ pkgs/top-level/python-packages.nix              | 2 +-
+ 3 files changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338885
-base-commit: 4b7982e09d823dc50edd2981e6b73b4d0b2c7cdc
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index 71f8e90b774a..7fcabb9f1836 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "protocolbuffers";
+     repo = "protobuf";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     inherit hash;
+   };
+ 
+@@ -89,9 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     tests = {
+-      pythonProtobuf = python3.pkgs.protobuf.override (_: {
+-        protobuf = finalAttrs.finalPackage;
+-      });
++      pythonProtobuf = python3.pkgs.protobuf;
+       inherit grpc;
+     };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce1cdfdeff14..9f43ea8d398c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23147,7 +23147,7 @@ with pkgs;
+ 
+   prospector = callPackage ../development/tools/prospector { };
+ 
+-  protobuf = protobuf_25;
++  protobuf = protobuf_28;
+ 
+   inherit
+     ({
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 079d58d61c12..b5e3f377a07b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10894,7 +10894,7 @@ self: super: with self; {
+   protobuf5 = callPackage ../development/python-modules/protobuf/default.nix { };
+ 
+   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
+-  protobuf = protobuf4;
++  protobuf = protobuf5;
+ 
+   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+ 

@@ -1,55 +1,25 @@
-From: "Farid Zakaria" <farid.m.zakaria@gmail.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: disable update notification
-Date: Sun, 01 Sep 2024 01:06:52 +0000
-Message-ID: <338703.patch.19bd18f23554@nixpkgs.nixlore.dev>
-In-Reply-To: <338703@nixpkgs.nixlore.dev>
-References: <338703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: disable update notification
+Date: Sun, 01 Sep 2024 01:07:48 +0000
+Message-ID: <338703.rc1739944080@nixpkgs.nixlore.dev>
+In-Reply-To: <338703.patch.19bd18f23554@nixpkgs.nixlore.dev>
+References: <338703@nixpkgs.nixlore.dev> <338703.patch.19bd18f23554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703/commits/19bd18f2355421d688899633b2cd628fa3766f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#discussion_r1739944080
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add default commandLineArgs that disable update notification.
-We can't update through the update mechanism so just disable by default
-the notification.
----
- pkgs/by-name/go/google-chrome/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -50,7 +50,7 @@
+>    coreutils,
+>  
+>    # command line arguments which are always set e.g "--disable-gpu"
+> -  commandLineArgs ? "",
+> +  commandLineArgs ? "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'",
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 7947d4c606f3..98692e0868d3 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -243,7 +243,13 @@ let
-         --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addDriverRunpath.driverLink}/share" \
-         --set CHROME_WRAPPER  "google-chrome-$dist" \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
--        --add-flags ${lib.escapeShellArg commandLineArgs}
-+        --add-flags ${
-+          lib.concatStringsSep " " [
-+            (lib.escapeShellArg commandLineArgs)
-+            # Disables auto updates and browser outdated popup
-+            "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'"
-+          ]
-+        }
- 
-       for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
-         patchelf --set-rpath $rpath $elf
-@@ -283,7 +289,13 @@ let
- 
-       mkdir -p $out/bin
-       makeWrapper $out/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome $out/bin/google-chrome-stable \
--        --add-flags ${lib.escapeShellArg commandLineArgs}
-+        --add-flags ${
-+          lib.concatStringsSep " " [
-+            (lib.escapeShellArg commandLineArgs)
-+            # Disables auto updates and browser outdated popup
-+            "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'"
-+          ]
-+        }
- 
-       runHook postInstall
-     '';
+I'm open to this being non-configurable and moving to the derivation as well.
+This will remove the following:
+![image](https://github.com/user-attachments/assets/810def1c-1ba0-43d4-8e13-76b3304be301)

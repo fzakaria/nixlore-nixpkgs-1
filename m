@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord: various updates
-Date: Sun, 01 Sep 2024 12:45:59 +0000
-Message-ID: <338785.c2323325530@nixpkgs.nixlore.dev>
-In-Reply-To: <338785@nixpkgs.nixlore.dev>
-References: <338785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-edit: init at 0-unstable-2024-09-01
+Date: Sun, 01 Sep 2024 12:46:58 +0000
+Message-ID: <338767.c2323325928@nixpkgs.nixlore.dev>
+In-Reply-To: <338767@nixpkgs.nixlore.dev>
+References: <338767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338785#issuecomment-2323325530
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338767#issuecomment-2323325928
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Result of `nixpkgs-review pr 338767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- c-edit

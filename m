@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: improve error message when option is being accessed that isn't defined
-Date: Sun, 01 Sep 2024 13:58:34 +0000
-Message-ID: <338362.r2274388041@nixpkgs.nixlore.dev>
-In-Reply-To: <338362@nixpkgs.nixlore.dev>
-References: <338362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
+Date: Sun, 01 Sep 2024 14:06:28 +0000
+Message-ID: <338334.c2323354696@nixpkgs.nixlore.dev>
+In-Reply-To: <338334@nixpkgs.nixlore.dev>
+References: <338334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338362#pullrequestreview-2274388041
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2323354696
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Fixed the nixfmt issue in the last push.

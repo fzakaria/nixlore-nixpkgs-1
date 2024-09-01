@@ -1,56 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] python3Packages.{mautrix,matrix-nio}: add `withOlm` flags
-Date: Sun, 01 Sep 2024 17:02:00 +0000
-Message-ID: <338843.c2323426174@nixpkgs.nixlore.dev>
-In-Reply-To: <338843@nixpkgs.nixlore.dev>
-References: <338843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: disable update notification
+Date: Sun, 01 Sep 2024 17:05:06 +0000
+Message-ID: <338703.rc1740162922@nixpkgs.nixlore.dev>
+In-Reply-To: <338703.rc1739944080@nixpkgs.nixlore.dev>
+References: <338703@nixpkgs.nixlore.dev> <338703.rc1739944080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338843#issuecomment-2323426174
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#discussion_r1740162922
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, I just messed up the backport :)
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -50,7 +50,7 @@
+>    coreutils,
+>  
+>    # command line arguments which are always set e.g "--disable-gpu"
+> -  commandLineArgs ? "",
+> +  commandLineArgs ? "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'",
 
-Result of `nixpkgs-review pr 338843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  36 packages built:
-
-- heisenbridge
-- heisenbridge.dist
-- home-assistant-component-tests.matrix
-- matrix-commander
-- matrix-commander.dist
-- maubot (python311Packages.maubot)
-- maubot.dist (python311Packages.maubot.dist)
-- mautrix-facebook
-- mautrix-facebook.dist
-- mautrix-googlechat
-- mautrix-googlechat.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- opsdroid
-- opsdroid.dist
-- pantalaimon
-- pantalaimon-headless
-- pantalaimon-headless.dist
-- pantalaimon.dist
-- python311Packages.matrix-nio
-- python311Packages.matrix-nio.dist
-- python311Packages.mautrix (python311Packages.mautrix-appservice)
-- python311Packages.mautrix.dist (python311Packages.mautrix-appservice.dist)
-- python311Packages.zulip
-- python311Packages.zulip.dist
-- python312Packages.matrix-nio
-- python312Packages.matrix-nio.dist
-- python312Packages.mautrix (python312Packages.mautrix-appservice)
-- python312Packages.mautrix.dist (python312Packages.mautrix-appservice.dist)
-- python312Packages.zulip
-- python312Packages.zulip.dist
-- visidata
-- visidata.dist
-- weechatScripts.weechat-matrix
-- zulip-term
-- zulip-term.dist
+Yeh I think maybe better to move into the derivation to avoid unexpected changes if people override the commandLineArga in the future :)

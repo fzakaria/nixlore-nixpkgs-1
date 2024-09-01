@@ -1,17 +1,15 @@
-From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.dbus: init at 0.10.0
-Date: Sun, 01 Sep 2024 17:09:05 +0000
-Message-ID: <333053.c2323428521@nixpkgs.nixlore.dev>
-In-Reply-To: <333053@nixpkgs.nixlore.dev>
-References: <333053@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Sun, 01 Sep 2024 17:35:50 +0000
+Message-ID: <332957.c2323436379@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333053#issuecomment-2323428521
-X-GitHub-Login: DarkKronicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2323436379
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and updated to use the newer nushell version. ~~Added IOKit for Darwin because it failed to build, not sure if it needs CoreFoundation or Foundation.~~
-
-EDIT: looks like it all builds now
+@alyssais `termusic` fix is merged with #334860 as well as `cargo-info` in #338155.

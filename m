@@ -1,24 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pysmi: 0.3.4 -> 1.4.4; python312Packages.pysnmp: 4.4.2 -> 6.2.5
-Date: Sun, 01 Sep 2024 14:44:46 +0000
-Message-ID: <338806.rc1740127419@nixpkgs.nixlore.dev>
-In-Reply-To: <338806@nixpkgs.nixlore.dev>
-References: <338806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codd: init at 0.1.6
+Date: Sun, 01 Sep 2024 14:45:16 +0000
+Message-ID: <338660.rc1740127789@nixpkgs.nixlore.dev>
+In-Reply-To: <338660.rc1739942372@nixpkgs.nixlore.dev>
+References: <338660@nixpkgs.nixlore.dev> <338660.rc1739942372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338806#discussion_r1740127419
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660#discussion_r1740127789
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/atenpdu/default.nix b/pkgs/development/python-modules/atenpdu/default.nix
-> @@ -20,11 +20,16 @@ buildPythonPackage rec {
->      hash = "sha256-KzRoE4tE/tQkKYroq5PbWKREmEl8AwbIOg3IHRZZtsQ=";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14299,6 +14299,12 @@
+> [...]
+>      name = "Myrl Hex";
 >    };
->  
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail pysnmp-lextudio pysnmp
+> +  mzabani = {
+> +    email = "mzabani@gmail.com";
+> +    github = "mzabani";
+> +    githubId = 4662691;
+> +    name = "Marcelo Zabani";
+> +  };
 
-The alternative would be `mkPythonMetaPackage` but maybe this is temporary?
+Yes, rebasing is the normal flow used in nixpkgs PRs.

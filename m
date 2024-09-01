@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] yarnInstallHook: init
-Date: Sun, 01 Sep 2024 07:25:27 +0000
-Message-ID: <328544.rc1739993868@nixpkgs.nixlore.dev>
-In-Reply-To: <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
-References: <328544@nixpkgs.nixlore.dev> <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 15:59:54 +0000
+Message-ID: <328544.rc1740153672@nixpkgs.nixlore.dev>
+In-Reply-To: <328544.rc1739993868@nixpkgs.nixlore.dev>
+References: <328544@nixpkgs.nixlore.dev> <328544.rc1739993868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#discussion_r1739993868
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#discussion_r1740153672
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        --strip-components 1 \
 > +        package/
 
-Here's an idea: Use stdout as the `--filename` (somehow), and pipe that directly to `tar -xzf`..
+`--filename` does not accept the common `-`, but passing `/dev/stdout` does work.
+
+This ends up creating a corrupted file because yarn still prints other logs to stdout, so I needed to add the `--silent` flag.

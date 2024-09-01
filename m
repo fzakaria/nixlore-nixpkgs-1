@@ -1,56 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jaxtyping: 0.2.33 -> 0.2.34
-Date: Sun, 01 Sep 2024 16:59:30 +0000
-Message-ID: <338833.c2323425400@nixpkgs.nixlore.dev>
-In-Reply-To: <338833@nixpkgs.nixlore.dev>
-References: <338833@nixpkgs.nixlore.dev>
+Subject: Maintainer sorting is onerous
+Date: Sun, 01 Sep 2024 17:01:29 +0000
+Message-ID: <338853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338833#issuecomment-2323425400
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338853
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338833` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  38 packages built:
+CI error when maintainer list is mis-sorted is quite convoluted and doesn't help resolve the issue:
+https://github.com/NixOS/nixpkgs/actions/runs/10655483567/job/29533050926?pr=338842
+```
+maintainer ivarmedi (line 9072) should be listed after ivan-tkatchev, not after iv-nn (line 9017)
+```
+That example makes it look like `ivarmedi` is the issue when it is apparently not.
 
-- python311Packages.ax-platform
-- python311Packages.ax-platform.dist
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.gpytorch
-- python311Packages.gpytorch.dist
-- python311Packages.jaxtyping
-- python311Packages.jaxtyping.dist
-- python311Packages.linear-operator
-- python311Packages.linear-operator.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.botorch
-- python312Packages.botorch.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.gpytorch
-- python312Packages.gpytorch.dist
-- python312Packages.jaxtyping
-- python312Packages.jaxtyping.dist
-- python312Packages.linear-operator
-- python312Packages.linear-operator.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+But more importantly we need a script to just sort the list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338853

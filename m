@@ -1,70 +1,354 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] waf: support structuredAttrs in setup hook
-Date: Sun, 01 Sep 2024 16:04:12 +0000
-Message-ID: <338840.patch.add9bca495a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] zig: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:13 +0000
+Message-ID: <338840.patch.55640420313c@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/add9bca495a7f0679156e8b8869f96b433778a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/55640420313c92c988c543ae3022009f9bfb20d7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested samba4 with and without __structuredAttrs.
+Tested waylock with and without __structuredAttrs.
 ---
- pkgs/by-name/wa/waf/setup-hook.sh | 26 ++++++--------------------
- 1 file changed, 6 insertions(+), 20 deletions(-)
+ .../compilers/zig/0.10/setup-hook.sh          | 24 +++++++++----------
+ .../compilers/zig/0.11/setup-hook.sh          | 24 +++++++++----------
+ .../compilers/zig/0.12/setup-hook.sh          | 24 +++++++++----------
+ .../compilers/zig/0.13/setup-hook.sh          | 24 +++++++++----------
+ .../compilers/zig/0.9/setup-hook.sh           | 24 +++++++++----------
+ pkgs/development/compilers/zig/setup-hook.sh  | 24 +++++++++----------
+ 6 files changed, 66 insertions(+), 78 deletions(-)
 
-diff --git a/pkgs/by-name/wa/waf/setup-hook.sh b/pkgs/by-name/wa/waf/setup-hook.sh
-index a154ae378a07..692341fb5a04 100644
---- a/pkgs/by-name/wa/waf/setup-hook.sh
-+++ b/pkgs/by-name/wa/waf/setup-hook.sh
-@@ -16,11 +16,8 @@ wafConfigurePhase() {
-       export PKGCONFIG="${PKG_CONFIG}"
-     fi
+diff --git a/pkgs/development/compilers/zig/0.10/setup-hook.sh b/pkgs/development/compilers/zig/0.10/setup-hook.sh
+index 689ebec8a307..f9df7e6b558a 100644
+--- a/pkgs/development/compilers/zig/0.10/setup-hook.sh
++++ b/pkgs/development/compilers/zig/0.10/setup-hook.sh
+@@ -1,5 +1,6 @@
+ # shellcheck shell=bash disable=SC2154,SC2086
  
--    local flagsArray=(
--        $prefixFlag
--        $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
--        ${wafConfigureTargets:-configure}
--    )
-+    local flagsArray=( $prefixFlag )
-+    concatTo flagsArray wafConfigureFlags wafConfigureFlagsArray wafConfigureTargets=configure
++# shellcheck disable=SC2034
+ readonly zigDefaultFlagsArray=(@zig_default_flags@)
  
-     echoCmd 'waf configure flags' "${flagsArray[@]}"
-     python "$wafPath" "${flagsArray[@]}"
-@@ -41,15 +38,8 @@ wafConfigurePhase() {
- wafBuildPhase () {
+ function zigSetGlobalCacheDir {
+@@ -10,10 +11,9 @@ function zigSetGlobalCacheDir {
+ function zigBuildPhase {
      runHook preBuild
  
--    # set to empty if unset
--    : "${wafFlags=}"
--
 -    local flagsArray=(
--      ${enableParallelBuilding:+-j ${NIX_BUILD_CORES}}
--      $wafFlags ${wafFlagsArray[@]}
--      $wafBuildFlags ${wafBuildFlagsArray[@]}
--      ${wafBuildTargets:-build}
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
 -    )
-+    local flagsArray=( ${enableParallelBuilding:+-j ${NIX_BUILD_CORES}} )
-+    concatTo flagsArray wafFlags wafFlagsArray wafBuildFlags wafBuildFlagsArray wafBuildTargets=build
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray
  
-     echoCmd 'waf build flags' "${flagsArray[@]}"
-     python "$wafPath" "${flagsArray[@]}"
-@@ -64,12 +54,8 @@ wafInstallPhase() {
-         mkdir -p "$prefix"
-     fi
+     echoCmd 'zig build flags' "${flagsArray[@]}"
+     zig build "${flagsArray[@]}"
+@@ -24,10 +24,9 @@ function zigBuildPhase {
+ function zigCheckPhase {
+     runHook preCheck
  
 -    local flagsArray=(
--        ${enableParallelInstalling:+-j ${NIX_BUILD_CORES}}
--        $wafFlags ${wafFlagsArray[@]}
--        $wafInstallFlags ${wafInstallFlagsArray[@]}
--        ${wafInstallTargets:-install}
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigCheckFlags "${zigCheckFlagsArray[@]}"
 -    )
-+    local flagsArray=( ${enableParallelInstalling:+-j ${NIX_BUILD_CORES}} )
-+    concatTo flagsArray wafFlags wafFlagsArray wafInstallFlags wafInstallFlagsArray wafInstallTargets=install
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigCheckFlags zigCheckFlagsArray
  
-     echoCmd 'waf install flags' "${flagsArray[@]}"
-     python "$wafPath" "${flagsArray[@]}"
+     echoCmd 'zig check flags' "${flagsArray[@]}"
+     zig build test "${flagsArray[@]}"
+@@ -38,11 +37,10 @@ function zigCheckPhase {
+ function zigInstallPhase {
+     runHook preInstall
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-        $zigInstallFlags "${zigInstallFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray \
++        zigInstallFlags zigInstallFlagsArray
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+         # Zig does not recognize `--prefix=/dir/`, only `--prefix /dir/`
+diff --git a/pkgs/development/compilers/zig/0.11/setup-hook.sh b/pkgs/development/compilers/zig/0.11/setup-hook.sh
+index 689ebec8a307..f9df7e6b558a 100644
+--- a/pkgs/development/compilers/zig/0.11/setup-hook.sh
++++ b/pkgs/development/compilers/zig/0.11/setup-hook.sh
+@@ -1,5 +1,6 @@
+ # shellcheck shell=bash disable=SC2154,SC2086
+ 
++# shellcheck disable=SC2034
+ readonly zigDefaultFlagsArray=(@zig_default_flags@)
+ 
+ function zigSetGlobalCacheDir {
+@@ -10,10 +11,9 @@ function zigSetGlobalCacheDir {
+ function zigBuildPhase {
+     runHook preBuild
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray
+ 
+     echoCmd 'zig build flags' "${flagsArray[@]}"
+     zig build "${flagsArray[@]}"
+@@ -24,10 +24,9 @@ function zigBuildPhase {
+ function zigCheckPhase {
+     runHook preCheck
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigCheckFlags "${zigCheckFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigCheckFlags zigCheckFlagsArray
+ 
+     echoCmd 'zig check flags' "${flagsArray[@]}"
+     zig build test "${flagsArray[@]}"
+@@ -38,11 +37,10 @@ function zigCheckPhase {
+ function zigInstallPhase {
+     runHook preInstall
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-        $zigInstallFlags "${zigInstallFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray \
++        zigInstallFlags zigInstallFlagsArray
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+         # Zig does not recognize `--prefix=/dir/`, only `--prefix /dir/`
+diff --git a/pkgs/development/compilers/zig/0.12/setup-hook.sh b/pkgs/development/compilers/zig/0.12/setup-hook.sh
+index 689ebec8a307..f9df7e6b558a 100644
+--- a/pkgs/development/compilers/zig/0.12/setup-hook.sh
++++ b/pkgs/development/compilers/zig/0.12/setup-hook.sh
+@@ -1,5 +1,6 @@
+ # shellcheck shell=bash disable=SC2154,SC2086
+ 
++# shellcheck disable=SC2034
+ readonly zigDefaultFlagsArray=(@zig_default_flags@)
+ 
+ function zigSetGlobalCacheDir {
+@@ -10,10 +11,9 @@ function zigSetGlobalCacheDir {
+ function zigBuildPhase {
+     runHook preBuild
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray
+ 
+     echoCmd 'zig build flags' "${flagsArray[@]}"
+     zig build "${flagsArray[@]}"
+@@ -24,10 +24,9 @@ function zigBuildPhase {
+ function zigCheckPhase {
+     runHook preCheck
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigCheckFlags "${zigCheckFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigCheckFlags zigCheckFlagsArray
+ 
+     echoCmd 'zig check flags' "${flagsArray[@]}"
+     zig build test "${flagsArray[@]}"
+@@ -38,11 +37,10 @@ function zigCheckPhase {
+ function zigInstallPhase {
+     runHook preInstall
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-        $zigInstallFlags "${zigInstallFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray \
++        zigInstallFlags zigInstallFlagsArray
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+         # Zig does not recognize `--prefix=/dir/`, only `--prefix /dir/`
+diff --git a/pkgs/development/compilers/zig/0.13/setup-hook.sh b/pkgs/development/compilers/zig/0.13/setup-hook.sh
+index 689ebec8a307..f9df7e6b558a 100644
+--- a/pkgs/development/compilers/zig/0.13/setup-hook.sh
++++ b/pkgs/development/compilers/zig/0.13/setup-hook.sh
+@@ -1,5 +1,6 @@
+ # shellcheck shell=bash disable=SC2154,SC2086
+ 
++# shellcheck disable=SC2034
+ readonly zigDefaultFlagsArray=(@zig_default_flags@)
+ 
+ function zigSetGlobalCacheDir {
+@@ -10,10 +11,9 @@ function zigSetGlobalCacheDir {
+ function zigBuildPhase {
+     runHook preBuild
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray
+ 
+     echoCmd 'zig build flags' "${flagsArray[@]}"
+     zig build "${flagsArray[@]}"
+@@ -24,10 +24,9 @@ function zigBuildPhase {
+ function zigCheckPhase {
+     runHook preCheck
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigCheckFlags "${zigCheckFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigCheckFlags zigCheckFlagsArray
+ 
+     echoCmd 'zig check flags' "${flagsArray[@]}"
+     zig build test "${flagsArray[@]}"
+@@ -38,11 +37,10 @@ function zigCheckPhase {
+ function zigInstallPhase {
+     runHook preInstall
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-        $zigInstallFlags "${zigInstallFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray \
++        zigInstallFlags zigInstallFlagsArray
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+         # Zig does not recognize `--prefix=/dir/`, only `--prefix /dir/`
+diff --git a/pkgs/development/compilers/zig/0.9/setup-hook.sh b/pkgs/development/compilers/zig/0.9/setup-hook.sh
+index 689ebec8a307..f9df7e6b558a 100644
+--- a/pkgs/development/compilers/zig/0.9/setup-hook.sh
++++ b/pkgs/development/compilers/zig/0.9/setup-hook.sh
+@@ -1,5 +1,6 @@
+ # shellcheck shell=bash disable=SC2154,SC2086
+ 
++# shellcheck disable=SC2034
+ readonly zigDefaultFlagsArray=(@zig_default_flags@)
+ 
+ function zigSetGlobalCacheDir {
+@@ -10,10 +11,9 @@ function zigSetGlobalCacheDir {
+ function zigBuildPhase {
+     runHook preBuild
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray
+ 
+     echoCmd 'zig build flags' "${flagsArray[@]}"
+     zig build "${flagsArray[@]}"
+@@ -24,10 +24,9 @@ function zigBuildPhase {
+ function zigCheckPhase {
+     runHook preCheck
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigCheckFlags "${zigCheckFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigCheckFlags zigCheckFlagsArray
+ 
+     echoCmd 'zig check flags' "${flagsArray[@]}"
+     zig build test "${flagsArray[@]}"
+@@ -38,11 +37,10 @@ function zigCheckPhase {
+ function zigInstallPhase {
+     runHook preInstall
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-        $zigInstallFlags "${zigInstallFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray \
++        zigInstallFlags zigInstallFlagsArray
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+         # Zig does not recognize `--prefix=/dir/`, only `--prefix /dir/`
+diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
+index 689ebec8a307..f9df7e6b558a 100644
+--- a/pkgs/development/compilers/zig/setup-hook.sh
++++ b/pkgs/development/compilers/zig/setup-hook.sh
+@@ -1,5 +1,6 @@
+ # shellcheck shell=bash disable=SC2154,SC2086
+ 
++# shellcheck disable=SC2034
+ readonly zigDefaultFlagsArray=(@zig_default_flags@)
+ 
+ function zigSetGlobalCacheDir {
+@@ -10,10 +11,9 @@ function zigSetGlobalCacheDir {
+ function zigBuildPhase {
+     runHook preBuild
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray
+ 
+     echoCmd 'zig build flags' "${flagsArray[@]}"
+     zig build "${flagsArray[@]}"
+@@ -24,10 +24,9 @@ function zigBuildPhase {
+ function zigCheckPhase {
+     runHook preCheck
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigCheckFlags "${zigCheckFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigCheckFlags zigCheckFlagsArray
+ 
+     echoCmd 'zig check flags' "${flagsArray[@]}"
+     zig build test "${flagsArray[@]}"
+@@ -38,11 +37,10 @@ function zigCheckPhase {
+ function zigInstallPhase {
+     runHook preInstall
+ 
+-    local flagsArray=(
+-        "${zigDefaultFlagsArray[@]}"
+-        $zigBuildFlags "${zigBuildFlagsArray[@]}"
+-        $zigInstallFlags "${zigInstallFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray zigDefaultFlagsArray \
++        zigBuildFlags zigBuildFlagsArray \
++        zigInstallFlags zigInstallFlagsArray
+ 
+     if [ -z "${dontAddPrefix-}" ]; then
+         # Zig does not recognize `--prefix=/dir/`, only `--prefix /dir/`

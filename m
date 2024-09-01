@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netfetch: init at 5.2.10
-Date: Sun, 01 Sep 2024 00:36:08 +0000
-Message-ID: <338698.rc1739940061@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 00:36:30 +0000
+Message-ID: <338698.rc1739940079@nixpkgs.nixlore.dev>
 In-Reply-To: <338698.patch.c3b6ef74172e@nixpkgs.nixlore.dev>
 References: <338698@nixpkgs.nixlore.dev> <338698.patch.c3b6ef74172e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338698#discussion_r1739940061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338698#discussion_r1739940079
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ne/netfetch/package.nix b/pkgs/by-name/ne/netfetch/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +  '';
+> +    owner = "deggja";
+> +    repo = "netfetch";
+> +    rev = "${version}";
+> +    hash = "sha256-N3wKpWdG92cXH0TwAkcsld9TRrfPRkbw0uZY/X4d+xk=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/deggja/netfetch";
-> +    description = "Kubernetes tool for scanning clusters for network policies and identifying unprotected workloads.";
-> +    license = licenses.mit;
-> +    mainProgram = "netfetch";
-> +    maintainers = with maintainers; [ banh-canh ];
+> +  vendorHash = "sha256-/Em3hx5tiQjThLBPJDHGsqxUV3eXeymJ5pY9c601OW0=";
+> +  proxyVendor = true;
 
-```suggestion
-    license = lib.licenses.mit;
-    mainProgram = "netfetch";
-    maintainers = with lib.maintainers; [ banh-canh ];
-```
+why was this needed here?

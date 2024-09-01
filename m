@@ -1,37 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpdump: 4.99.4 -> 4.99.5
-Date: Sun, 01 Sep 2024 06:17:07 +0000
-Message-ID: <338750.patch.9987b44d937d@nixpkgs.nixlore.dev>
-In-Reply-To: <338750@nixpkgs.nixlore.dev>
-References: <338750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.18.0 -> 11.19.1
+Date: Sun, 01 Sep 2024 06:28:38 +0000
+Message-ID: <338716.r2274218696@nixpkgs.nixlore.dev>
+In-Reply-To: <338716@nixpkgs.nixlore.dev>
+References: <338716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338750/commits/9987b44d937d4169a3e4c0180912e7e99556f48b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338716#pullrequestreview-2274218696
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.tcpdump.org/index.html#latest-releases
----
- pkgs/tools/networking/tcpdump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
-index 996466901201..b61f42eae308 100644
---- a/pkgs/tools/networking/tcpdump/default.nix
-+++ b/pkgs/tools/networking/tcpdump/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tcpdump";
--  version = "4.99.4";
-+  version = "4.99.5";
- 
-   src = fetchurl {
-     url = "https://www.tcpdump.org/release/tcpdump-${version}.tar.gz";
--    hash = "sha256-AjIjG7LynWvyQm5woIp+DGOg1ZqbRIY7f14jV6bkn+o=";
-+    hash = "sha256-jHWFbgCt3urfcNrWfJ/z3TaFNrK4Vjq/aFTXx2TNOts=";
-   };
- 
-   postPatch = ''
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

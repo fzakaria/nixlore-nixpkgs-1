@@ -1,36 +1,32 @@
 From: "uima" <43342441+uimataso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Apply suggestions from code review that use `patchShebangs` instead of `sed`
-Date: Sun, 01 Sep 2024 11:57:56 +0000
-Message-ID: <338786.patch.484832887ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fix: fix the updated version from 2024-08-25 to 2024-08-26
+Date: Sun, 01 Sep 2024 11:57:57 +0000
+Message-ID: <338786.patch.921e8400dc7d@nixpkgs.nixlore.dev>
 In-Reply-To: <338786@nixpkgs.nixlore.dev>
 References: <338786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338786/commits/484832887ec1a9e00ddad20c863360c83a39b082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338786/commits/921e8400dc7dcc3b716e32bdd9ddcba1dede0e55
 X-GitHub-Login: uimataso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Franz Pletz <fpletz@fnordicwalking.de>
+Due to the timezone, I misread the upstream commit as 2024-08-26, but it actually is 2024-08-25
 ---
- pkgs/misc/tmux-plugins/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/misc/tmux-plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 2cb977572db7..059e3762bbbe 100644
+index 059e3762bbbe..ea08f49dd4e4 100644
 --- a/pkgs/misc/tmux-plugins/default.nix
 +++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -224,10 +224,9 @@ in rec {
-       sha256 = "sha256-kIhJKgo1BDTeFyAPa//f/TrhPfV9Rfk9y4qMhIpCydk=";
-     };
-     nativeBuildInputs = [ pkgs.makeWrapper ];
-+    buildInputs = [ pkgs.python3 ];
-     postInstall = ''
--      for f in extrakto.py extrakto_plugin.py; do
--        sed -i -e 's|#!/usr/bin/env python3|#!${pkgs.python3}/bin/python3|g' $target/$f
--      done
-+     patchShebangs extrakto.py extrakto_plugin.py
+@@ -216,7 +216,7 @@ in rec {
  
-       wrapProgram $target/scripts/open.sh \
-         --prefix PATH : ${ with pkgs; lib.makeBinPath
+   extrakto = mkTmuxPlugin {
+     pluginName = "extrakto";
+-    version = "0-unstable-2024-08-26";
++    version = "0-unstable-2024-08-25";
+     src = fetchFromGitHub {
+       owner = "laktak";
+       repo = "extrakto";

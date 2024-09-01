@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: fix build
-Date: Sun, 01 Sep 2024 19:12:24 +0000
-Message-ID: <338836.rc1740179819@nixpkgs.nixlore.dev>
-In-Reply-To: <338836.rc1740171345@nixpkgs.nixlore.dev>
-References: <338836@nixpkgs.nixlore.dev> <338836.rc1740171345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayidle: Pre-emptively fix finding `wayland-scanner`
+Date: Sun, 01 Sep 2024 19:12:47 +0000
+Message-ID: <338845.merged.1725217967@nixpkgs.nixlore.dev>
+In-Reply-To: <338845@nixpkgs.nixlore.dev>
+References: <338845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338836#discussion_r1740179819
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338845
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-> @@ -36,6 +36,24 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  patches = [
-> +    # removes wayland-scanner from deps, as it includes a pkg-config that
-> +    # defines that it has a non-existent include directory which trips up CMake
-> +    (fetchpatch {
-> +      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/0dd9af698b9386bcf25d3ea9f5017eca721831c1.patch";
-> +      hash = "sha256-Y6eWASHoMXVN2rYJ1rs0jy2qP81/qbHsZU+6b7XNBBg=";
-> +    })
-
-Yes @fufexan at this moment the build fails as the patch couldn't be applied properly.
+Merged into master as dcff13cabbad16d6ca87646caa14be00efd012b7.

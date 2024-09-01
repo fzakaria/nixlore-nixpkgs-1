@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: compsize
-Date: Fri, 30 Aug 2024 08:18:28 +0000
-Message-ID: <336006.closed.1725005908@nixpkgs.nixlore.dev>
-In-Reply-To: <336006@nixpkgs.nixlore.dev>
-References: <336006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 1.7.5 -> 1.7.7; clash-verge-rev: build from source; clash-verge-rev: add bot-wxt1221 as maintainers;
+Date: Sun, 01 Sep 2024 03:02:21 +0000
+Message-ID: <335998.c2323139922@nixpkgs.nixlore.dev>
+In-Reply-To: <335998@nixpkgs.nixlore.dev>
+References: <335998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336006
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335998#issuecomment-2323139922
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Aleksanaa Ready for review again.

@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
-Date: Sun, 01 Sep 2024 17:40:16 +0000
-Message-ID: <337331.c2323437651@nixpkgs.nixlore.dev>
-In-Reply-To: <337331@nixpkgs.nixlore.dev>
-References: <337331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwt1-shell-color-scripts: fix path for shell completions
+Date: Sun, 01 Sep 2024 17:55:46 +0000
+Message-ID: <337397.merged.1725213346@nixpkgs.nixlore.dev>
+In-Reply-To: <337397@nixpkgs.nixlore.dev>
+References: <337397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#issuecomment-2323437651
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337397
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- code-cursor
+Merged into master as 6e5af4a4483bd9e71a19a7a59e06fdad54c01401.

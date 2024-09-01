@@ -1,21 +1,28 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vimPlugins.nvim-treesitter.tests.check-queries
-Date: Sun, 01 Sep 2024 13:47:26 +0000
-Message-ID: <333372.c2323347682@nixpkgs.nixlore.dev>
-In-Reply-To: <333372@nixpkgs.nixlore.dev>
-References: <333372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.blis: 0.7.11 -> 1.0.0
+Date: Sun, 01 Sep 2024 13:53:39 +0000
+Message-ID: <333221.rc1740110156@nixpkgs.nixlore.dev>
+In-Reply-To: <333221.rc1737995289@nixpkgs.nixlore.dev>
+References: <333221@nixpkgs.nixlore.dev> <333221.rc1737995289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333372#issuecomment-2323347682
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333221#discussion_r1740110156
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, judging by the issues threads about grammars,
+> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
+> @@ -3,46 +3,54 @@
+> [...]
+>      setuptools
+> -    cython_0
+> +    cython
+> +    numpy
+>    ];
+> 
+> -  propagatedBuildInputs = [ numpy ];
+> +  dependencies = [ numpy ];
 
-Does anyone ACTUALLY know how the queries were being included before being copied as described in [this issue?](https://github.com/NixOS/nixpkgs/issues/332580)
-
-If not we NEED to figure that out before continuing fixing them
-
-If anyone does, PLEASE let me know. Ive tried but I dont have the pre existing knowledge about grammars to figure it out yet I think
+We plan to separate build dependencies and runtime dependencies in the future. https://github.com/NixOS/nixpkgs/issues/272178
+So, we need to add numpy to both build-system and dependencies.

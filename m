@@ -1,21 +1,21 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Sun, 01 Sep 2024 14:31:12 +0000
-Message-ID: <337253.c2323366757@nixpkgs.nixlore.dev>
-In-Reply-To: <337253@nixpkgs.nixlore.dev>
-References: <337253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix libv8 object files list
+Date: Sun, 01 Sep 2024 15:00:15 +0000
+Message-ID: <337360.r2274421259@nixpkgs.nixlore.dev>
+In-Reply-To: <337360@nixpkgs.nixlore.dev>
+References: <337360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253#issuecomment-2323366757
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337360#pullrequestreview-2274421259
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If there are bugs with QEMU Xen, upstream is QEMU, not the Xen project, right?
+Approved.
 
-Many years ago, upstream QEMU didn't have a feature flag for Xen, and you could only get `qemu_xen` by compiling it alongside Xen. Eventually, Xen's modified fork of QEMU was upstreamed and could be enabled with the feature flag we have today. This `qemu_xen` is a part of a normally-functioning Xen, and is therefore maintained by the upstream Xen developers, not the QEMU developers. If there's a `qemu_xen` specific bug, the vendor that fixes it is usually Xen, not QEMU. This PR simply reflects this upstream situation.
+LGTM.
 
-> But Xen is just a feature of QEMU, unless I'm misunderstanding.
+But I'm not a nodejs maintainer, so I'll refrain from merging until a nodejs maintainer has taken a look at this.
 
-In this situation, it may be accurate to say the opposite is true.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

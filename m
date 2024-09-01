@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tio: 3.6 -> 3.7
-Date: Sun, 01 Sep 2024 10:52:54 +0000
-Message-ID: <338654.merged.1725187974@nixpkgs.nixlore.dev>
-In-Reply-To: <338654@nixpkgs.nixlore.dev>
-References: <338654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.urwidgets: 0.2.0 -> 0.2.1
+Date: Sun, 01 Sep 2024 10:53:36 +0000
+Message-ID: <338644.r2274314902@nixpkgs.nixlore.dev>
+In-Reply-To: <338644@nixpkgs.nixlore.dev>
+References: <338644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338644#pullrequestreview-2274314902
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ee98b212cef9f8402c80e2529e7342b098f328c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,24 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: set foundMakefile in buildPhase of elisp builders
-Date: Sun, 01 Sep 2024 12:43:59 +0000
-Message-ID: <338604.rc1740097801@nixpkgs.nixlore.dev>
-In-Reply-To: <338604.rc1740090411@nixpkgs.nixlore.dev>
-References: <338604@nixpkgs.nixlore.dev> <338604.rc1740090411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] discord: various updates
+Date: Sun, 01 Sep 2024 12:44:49 +0000
+Message-ID: <338785.c2323325005@nixpkgs.nixlore.dev>
+In-Reply-To: <338785@nixpkgs.nixlore.dev>
+References: <338785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338604#discussion_r1740097801
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338785#issuecomment-2323325005
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
-> @@ -126,6 +126,13 @@ EOF
->    buildPhase = args.buildPhase or ''
->      runHook preBuild
->  
-> +    # This is copied from stdenv buildPhase. foundMakefile is used in stdenv checkPhase.
-> +    if [[ -z "''${makeFlags-}" && -z "''${makefile:-}" && ! ( -e Makefile || -e makefile || -e GNUmakefile ) ]]; then
-> +      echo "no Makefile"
-
-Yes, I would prefer to remove it.
+Successfully created backport PR for `release-24.05`:
+- #338797

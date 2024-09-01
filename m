@@ -1,36 +1,37 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] scons: add missing checkTarget in setup hook
-Date: Sun, 01 Sep 2024 16:04:18 +0000
-Message-ID: <338840.patch.5c740315edac@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] premake: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:19 +0000
+Message-ID: <338840.patch.bc0468d6edfc@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/5c740315edaca42781cb0cf5a3b924d7cb61e965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/bc0468d6edfc769aefca04f0dd0ec953619ae2d9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The checkTarget variable is explicitly tested before, but not passed to
-scons.
+Tested gmad with and without __structuredAttrs.
 
-This was apparently missed in the initial commit for that setupHook in
-#50293.
+Building it succeeded on master with structuredAttrs, but the log output
+showed that the configure flags were not passed correctly previously.
 ---
- pkgs/by-name/sc/scons/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/misc/premake/setup-hook.sh | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scons/setup-hook.sh b/pkgs/by-name/sc/scons/setup-hook.sh
-index ea9b919fce21..3cdb7da42453 100644
---- a/pkgs/by-name/sc/scons/setup-hook.sh
-+++ b/pkgs/by-name/sc/scons/setup-hook.sh
-@@ -61,7 +61,7 @@ sconsCheckPhase() {
-         local flagsArray=(
-             ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
-         )
--        concatTo flagsArray sconsFlags sconsFlagsArray checkFlagsArray
-+        concatTo flagsArray sconsFlags sconsFlagsArray checkFlagsArray checkTarget
+diff --git a/pkgs/development/tools/misc/premake/setup-hook.sh b/pkgs/development/tools/misc/premake/setup-hook.sh
+index 6e65e9e8c73f..d89229f8a786 100644
+--- a/pkgs/development/tools/misc/premake/setup-hook.sh
++++ b/pkgs/development/tools/misc/premake/setup-hook.sh
+@@ -3,9 +3,8 @@ premakeConfigurePhase() {
  
-         echoCmd 'scons check flags' "${flagsArray[@]}"
-         scons "${flagsArray[@]}"
+     local flagsArray=(
+         ${premakefile:+--file=$premakefile}
+-        $premakeFlags ${premakeFlagsArray[@]}
+-        ${premakeBackend:-gmake}
+     )
++    concatTo flagsArray premakeFlags premakeFlagsArray premakeBackend=gmake
+ 
+     echoCmd 'configure flags' "${flagsArray[@]}"
+ 

@@ -1,26 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix systemd when systemd-boot is disabled
-Date: Sun, 01 Sep 2024 16:47:04 +0000
-Message-ID: <330296.rc1740160517@nixpkgs.nixlore.dev>
-In-Reply-To: <330296.patch.ed16d1a78fb8@nixpkgs.nixlore.dev>
-References: <330296@nixpkgs.nixlore.dev> <330296.patch.ed16d1a78fb8@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: `allowUnreproducibleOptimizations` nixpkgs config option
+Date: Sun, 01 Sep 2024 20:59:09 +0000
+Message-ID: <330124.c2323494874@nixpkgs.nixlore.dev>
+In-Reply-To: <330124@nixpkgs.nixlore.dev>
+References: <330124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330296#discussion_r1740160517
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330124#issuecomment-2323494874
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -113,7 +113,11 @@ let
->        "sleep.target"
->        "hybrid-sleep.target"
->        "systemd-hibernate.service"
-> +      ] ++ optionals cfg.package.withBootloader [
->        "systemd-hibernate-clear.service"
-> +      "systemd-bootctl@.service"
-> +      "systemd-bootctl.socket"
-> +      ] ++ [
-
-I don't think `systemd-hibernate-clear.service` is dependent on `withBootloader`.
+I'm pretty sure `impureUseNativeOptimizations` enables PGO.

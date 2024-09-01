@@ -1,58 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python312Packages.flake8: 7.1.0 -> 7.1.1
-Date: Sun, 01 Sep 2024 16:03:28 +0000
-Message-ID: <338840.patch.93ff87e4ffa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python312Packages.pyyaml: 6.0.1 -> 6.0.2
+Date: Sun, 01 Sep 2024 16:03:29 +0000
+Message-ID: <338840.patch.388bcf6e3e56@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/93ff87e4ffa2178066dc11699b5d9f450ea0ec9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/388bcf6e3e56c4a376dfeecdec482fae2809930e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/flake8/compare/7.1.0...7.1.1
+Diff: https://github.com/yaml/pyyaml/compare/6.0.1...6.0.2
 
-Changelog: https://github.com/PyCQA/flake8/blob/7.1.1/docs/source/release-notes/7.1.1.rst
+Changelog: https://github.com/yaml/pyyaml/blob/6.0.2/CHANGES
 ---
- pkgs/development/python-modules/flake8/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/pyyaml/default.nix         | 28 ++++++++-----------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-index 8fa7a8fa99a9..624f36a7447a 100644
---- a/pkgs/development/python-modules/flake8/default.nix
-+++ b/pkgs/development/python-modules/flake8/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index 7e81354ceae0..f9aafffd0905 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -3,43 +3,39 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
+-  cython_0,
++  cython,
+   setuptools,
+   libyaml,
+-  python,
++  pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "flake8";
--  version = "7.1.0";
-+  version = "7.1.1";
+   pname = "pyyaml";
+-  version = "6.0.1";
++  version = "6.0.2";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.6";
+-
+-  format = "pyproject";
++  disabled = pythonOlder "3.8";
  
-@@ -22,12 +22,12 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = "flake8";
-     rev = version;
--    hash = "sha256-jkRr/k/XjiKOkcd4jlOQTnnFun7/hMHdVUWBlS1QZ1E=";
-+    hash = "sha256-6iCZEapftHqd9okJS1wMzIjjmWahrmmZtXd7SUMVcmE=";
+   src = fetchFromGitHub {
+     owner = "yaml";
+     repo = "pyyaml";
+-    rev = version;
+-    hash = "sha256-YjWMyMVDByLsN5vEecaYjHpR1sbBey1L/khn4oH9SPA=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-IQoZd9Lp0ZHLAQN3PFwMsZVTsIVJyIaT9D6fpkzA8IA=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  nativeBuildInputs = [
+-    cython_0
++  build-system = [
++    cython
+     setuptools
+   ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     mccabe
-     pycodestyle
-     pyflakes
-@@ -36,6 +36,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ pytestCheckHook ];
+   buildInputs = [ libyaml ];
  
+-  checkPhase = ''
+-    runHook preCheck
+-    PYTHONPATH="tests/lib:$PYTHONPATH" ${python.interpreter} -m test_all
+-    runHook postCheck
+-  '';
+-
+   pythonImportsCheck = [ "yaml" ];
+ 
++  nativeCheckInputs = [ pytestCheckHook ];
++
    meta = with lib; {
-+    changelog = "https://github.com/PyCQA/flake8/blob/${src.rev}/docs/source/release-notes/${version}.rst";
-     description = "Modular source code checker: pep8, pyflakes and co";
-     homepage = "https://github.com/PyCQA/flake8";
++    changelog = "https://github.com/yaml/pyyaml/blob/${src.rev}/CHANGES";
+     description = "Next generation YAML parser and emitter for Python";
+     homepage = "https://github.com/yaml/pyyaml";
      license = licenses.mit;

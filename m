@@ -1,49 +1,102 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maubot: 0.4.2 -> 0.5.0
-Date: Sun, 01 Sep 2024 19:39:17 +0000
-Message-ID: <338881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maubot: 0.4.2 -> 0.5.0
+Date: Sun, 01 Sep 2024 19:39:18 +0000
+Message-ID: <338881.patch.d68b3e05c277@nixpkgs.nixlore.dev>
+In-Reply-To: <338881@nixpkgs.nixlore.dev>
+References: <338881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338881/commits/d68b3e05c277ad874a6fd74df4113791ff54291d
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supercedes #326349
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/maubot/default.nix | 31 ++++++++++++------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338881
-base-commit: e3959f7b026ec89eca295db38b92746966668c10
+diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
+index dd932804fd1a..f2cdf39b5e57 100644
+--- a/pkgs/tools/networking/maubot/default.nix
++++ b/pkgs/tools/networking/maubot/default.nix
+@@ -5,20 +5,13 @@
+ , runCommand
+ , python3
+ , encryptionSupport ? true
++, sqliteSupport ? true
+ }:
+ 
+ let
+   python = python3.override {
+     self = python;
+     packageOverrides = final: prev: {
+-      # aiosqlite>=0.16,<0.19
+-      aiosqlite = prev.aiosqlite.overridePythonAttrs (old: rec {
+-        version = "0.18.0";
+-        src = old.src.override {
+-          rev = "refs/tags/v${version}";
+-          hash = "sha256-yPGSKqjOz1EY5/V0oKz2EiZ90q2O4TINoXdxHuB7Gqk=";
+-        };
+-      });
+       # SQLAlchemy>=1,<1.4
+       # SQLAlchemy 2.0's derivation is very different, so don't override, just write it from scratch
+       # (see https://github.com/NixOS/nixpkgs/blob/65dbed73949e4c0207e75dcc7271b29f9e457670/pkgs/development/python-modules/sqlalchemy/default.nix)
+@@ -43,29 +36,27 @@ let
+ 
+   maubot = python.pkgs.buildPythonPackage rec {
+     pname = "maubot";
+-    version = "0.4.2";
+-    disabled = python.pythonOlder "3.9";
++    version = "0.5.0";
++    disabled = python.pythonOlder "3.10";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      hash = "sha256-svdg7KpCy/+T9Hu+FbsgLNU8nVuIn0flPg7qyn7I+30=";
++      hash = "sha256-PkeZ7C4Srs2I10g7X1XD/HclumUwWTYj2F3J2CxN4Hs=";
+     };
+ 
+     patches = [
+       # add entry point - https://github.com/maubot/maubot/pull/146
+       (fetchpatch {
+-        url = "https://github.com/maubot/maubot/commit/283f0a3ed5dfae13062b6f0fd153fbdc477f4381.patch";
+-        sha256 = "0yn5357z346qzy5v5g124mgiah1xsi9yyfq42zg028c8paiw8s8x";
++        url = "https://github.com/maubot/maubot/commit/ef6e23eccb530187dd3447b6aac2047d4a32fb83.patch";
++        hash = "sha256-d5fu47F93aXZmk6MiSsxTE8pHjMKNL0FUdU+ynUqY2o=";
+       })
+     ];
+ 
+     propagatedBuildInputs = with python.pkgs; [
+-      setuptools
+       # requirements.txt
+       (mautrix.override { withOlm = encryptionSupport; })
+       aiohttp
+       yarl
+-      sqlalchemy
+       asyncpg
+       aiosqlite
+       commonmark
+@@ -77,12 +68,22 @@ let
+       colorama
+       questionary
+       jinja2
++      setuptools
+     ]
+     # optional-requirements.txt
+     ++ lib.optionals encryptionSupport [
+       python-olm
+       pycryptodome
+       unpaddedbase64
++    ]
++    ++ lib.optionals sqliteSupport [
++      sqlalchemy
++    ];
++
++    # used for plugin tests
++    propagatedNativeBuildInputs = with python.pkgs; [
++      pytest
++      pytest-asyncio
+     ];
+ 
+     postInstall = ''

@@ -1,39 +1,31 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] protobuf: add testVersion check
-Date: Sun, 01 Sep 2024 20:08:28 +0000
-Message-ID: <338885.patch.b26982f96ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python311Packages.tensorflow: pin protobuf python to python311Packages.protobuf4
+Date: Sun, 01 Sep 2024 20:08:29 +0000
+Message-ID: <338885.patch.391c332090fd@nixpkgs.nixlore.dev>
 In-Reply-To: <338885@nixpkgs.nixlore.dev>
 References: <338885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338885/commits/b26982f96ab46d8c9111dfa92f93868b3ae9ff20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338885/commits/391c332090fd49bee0d702c5ba3b25615b96d27a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/protobuf/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index 075f0ac68173..75137ea59947 100644
---- a/pkgs/development/libraries/protobuf/generic.nix
-+++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -18,6 +18,8 @@
- , grpc
- , enableShared ? !stdenv.hostPlatform.isStatic
- 
-+, testers
-+, protobuf
- , ...
- }:
- 
-@@ -91,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
-       pythonProtobuf = python3.pkgs.protobuf;
-       inherit grpc;
-+      version = testers.testVersion { package = protobuf; };
-     };
- 
-     inherit abseil-cpp;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b5e3f377a07b..508faf10c908 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15540,7 +15540,7 @@ self: super: with self; {
+       ).override {
+         protobuf = protobufTF;
+       };
+-      protobuf-pythonTF = self.protobuf.override {
++      protobuf-pythonTF = self.protobuf4.override {
+         protobuf = protobufTF;
+       };
+       grpcioTF = self.grpcio.override {

@@ -1,81 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python312Packages.jupyter: 1.0.0 -> 1.1.1
-Date: Sun, 01 Sep 2024 03:02:57 +0000
-Message-ID: <338730.patch.601e1bf83e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python312Packages.jupyterlab: 4.2.4 -> 4.2.5
+Date: Sun, 01 Sep 2024 03:02:58 +0000
+Message-ID: <338730.patch.371ecc2e5f65@nixpkgs.nixlore.dev>
 In-Reply-To: <338730@nixpkgs.nixlore.dev>
 References: <338730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338730/commits/601e1bf83e25b69c25e52e5e9140c7c7ab51c5c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338730/commits/371ecc2e5f657965902a571774064b286e88dc0a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.2.5/CHANGELOG.md
 ---
- .../python-modules/jupyter/default.nix        | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter/default.nix b/pkgs/development/python-modules/jupyter/default.nix
-index 72f9238edb8b..a3c9be651059 100644
---- a/pkgs/development/python-modules/jupyter/default.nix
-+++ b/pkgs/development/python-modules/jupyter/default.nix
-@@ -2,41 +2,45 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  notebook,
--  qtconsole,
--  jupyter-console,
--  nbconvert,
-+  setuptools,
-   ipykernel,
-   ipywidgets,
-+  jupyter-console,
-+  jupyterlab,
-+  nbconvert,
-+  notebook,
- }:
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index ab4c0c705323..8105bf1ebc6f 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
--  version = "1.0.0";
--  format = "setuptools";
-   pname = "jupyter";
-+  version = "1.1.1";
-+  pyproject = true;
+   pname = "jupyterlab";
+-  version = "4.2.4";
++  version = "4.2.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
-+    hash = "sha256-1VRnvOq96knX42JK9+M9WcN//1PtOjUOGslXvtcx3no=";
+-    hash = "sha256-NDqXn7lYL9CMhRGCPjIHAygc0HKgBJvNr9x6/tp/JTc=";
++    hash = "sha256-rn86G4y4i09VAJznn6fAb5nXDNY2Ae5KqRgV0FT0b3U=";
    };
  
--  propagatedBuildInputs = [
--    notebook
--    qtconsole
--    jupyter-console
--    nbconvert
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     ipykernel
-     ipywidgets
-+    jupyter-console
-+    jupyterlab
-+    nbconvert
-+    notebook
-   ];
- 
-   # Meta-package, no tests
-   doCheck = false;
- 
-+  dontUsePythonImportsCheck = true;
-+
-   meta = with lib; {
-     description = "Installs all the Jupyter components in one go";
-     homepage = "https://jupyter.org/";
-     license = licenses.bsd3;
--    platforms = platforms.all;
-     priority = 100; # This is a metapackage which is unimportant
-   };
- }
+   build-system = [

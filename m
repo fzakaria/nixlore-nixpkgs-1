@@ -1,32 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdmapsharing: fix cross compilation
-Date: Sun, 01 Sep 2024 13:56:20 +0000
-Message-ID: <337308.rc1740110715@nixpkgs.nixlore.dev>
-In-Reply-To: <337308.patch.a9eed7fb4990@nixpkgs.nixlore.dev>
-References: <337308@nixpkgs.nixlore.dev> <337308.patch.a9eed7fb4990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plugwise: 1.1.0 -> 1.2.0
+Date: Sun, 01 Sep 2024 14:19:12 +0000
+Message-ID: <337363.r2274395043@nixpkgs.nixlore.dev>
+In-Reply-To: <337363@nixpkgs.nixlore.dev>
+References: <337363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337308#discussion_r1740110715
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337363#pullrequestreview-2274395043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdmapsharing/default.nix b/pkgs/development/libraries/libdmapsharing/default.nix
-> @@ -1,69 +1,93 @@
-> [...]
-> +  configureFlags =
-> +    [
-> +      # Tests require mDNS server.
-> +      "--disable-tests"
-> +    ]
-> +    ++ lib.optionals withGtkDoc [
-> +      "--enable-gtk-doc"
-> +    ];
+Approved.
 
-```suggestion
-  configureFlags = [
-    (lib.enableFeature false "tests") # Tests require mDNS server
-    (lib.enableFeature withGtkDoc "gtk-doc")
-  ];
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

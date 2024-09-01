@@ -1,50 +1,51 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.dask: 2024.8.1 -> 2024.9.0
-Date: Sun, 01 Sep 2024 07:56:24 +0000
-Message-ID: <338759.patch.7505172d1b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.dask-expr: 1.1.11 -> 1.1.14
+Date: Sun, 01 Sep 2024 07:56:25 +0000
+Message-ID: <338759.patch.a53eba9e3976@nixpkgs.nixlore.dev>
 In-Reply-To: <338759@nixpkgs.nixlore.dev>
 References: <338759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338759/commits/7505172d1b6f441d485478331e94d6d954d0f6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338759/commits/a53eba9e39766f8deeb4885a3d8d5018e73b81ab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/dask/compare/refs/tags/2024.8.1...2024.9.0
-
-Changelog: https://docs.dask.org/en/latest/changelog.html
+Diff:
+https://github.com/dask/dask-expr/compare/refs/tags/v1.1.11...1.1.14
 ---
- pkgs/development/python-modules/dask/default.nix | 7 ++-----
+ pkgs/development/python-modules/dask-expr/default.nix | 7 ++-----
  1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 0aa358b334af..7ea1779fd21e 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -34,22 +34,19 @@
-   pytest-rerunfailures,
-   pytest-xdist,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
+index 750ef7613197..b7130a40ceb9 100644
+--- a/pkgs/development/python-modules/dask-expr/default.nix
++++ b/pkgs/development/python-modules/dask-expr/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
 -  pythonOlder,
- }:
+   fetchFromGitHub,
  
- let
-   self = buildPythonPackage rec {
-     pname = "dask";
--    version = "2024.8.1";
-+    version = "2024.9.0";
-     pyproject = true;
+   # build-system
+@@ -21,16 +20,14 @@
  
--    disabled = pythonOlder "3.10";
+ buildPythonPackage rec {
+   pname = "dask-expr";
+-  version = "1.1.11";
++  version = "1.1.14";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
 -
-     src = fetchFromGitHub {
-       owner = "dask";
-       repo = "dask";
-       rev = "refs/tags/${version}";
--      hash = "sha256-ztB5T8VFc1WoQB7lWQlonAyq7duqft9OE5FYvmjZd48=";
-+      hash = "sha256-CaTxhYT2diFOBylLH36iIR1ooWzi2e/RNOnvc11DtDY=";
-     };
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "dask-expr";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-D26b8HkcRqsMuzSTZdmDmS59dlAbj4F93kfY27UAhKw=";
++    hash = "sha256-yDNkIATN6AuGzcxTwAQyaQaDQ48v45hTC2fUqEThl/g=";
+   };
  
-     build-system = [ setuptools ];
+   postPatch = ''

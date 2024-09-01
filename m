@@ -1,27 +1,17 @@
-From: "hansfbaier" <hansfbaier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ngscopeclient (scopehal-apps) oscilloscope software and FFTS fast fourier transform library as a package
-Date: Fri, 23 Aug 2024 03:56:31 +0000
-Message-ID: <296816.rc1728219129@nixpkgs.nixlore.dev>
-In-Reply-To: <296816.rc1728025584@nixpkgs.nixlore.dev>
-References: <296816@nixpkgs.nixlore.dev> <296816.rc1728025584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tproxy: init at 0.8.1
+Date: Sun, 01 Sep 2024 13:05:26 +0000
+Message-ID: <297045.c2323332821@nixpkgs.nixlore.dev>
+In-Reply-To: <297045@nixpkgs.nixlore.dev>
+References: <297045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296816#discussion_r1728219129
-X-GitHub-Login: hansfbaier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297045#issuecomment-2323332821
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/scopehal-apps/default.nix b/pkgs/applications/science/electronics/scopehal-apps/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    "-DCURRENT_GIT_VERSION=${lib.substring 0 7 src.rev}"
-> +    "-Wno-deprecated"
-> +  ];
-> +
-> +  postInstall = ''
-> +    ln -s $out/share $out/bin/
-> +    mv -v $out/bin/ngscopeclient $out/bin/ngscopeclient-unwrapped
-> +    makeWrapper $out/bin/ngscopeclient-unwrapped $out/bin/ngscopeclient --set LD_LIBRARY_PATH="${libraryPaths}"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If it isn't there ngscopeclient does not start up. Running nix on Arch that is. Will test again on my laptop.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1935

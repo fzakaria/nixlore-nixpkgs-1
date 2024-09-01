@@ -1,35 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/49] python312Packages.aioruckus: 0.40 -> 0.41
-Date: Sun, 01 Sep 2024 02:37:17 +0000
-Message-ID: <338722.patch.0e97b96cfad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/49] python312Packages.lmcloud: fix repo and version
+Date: Sun, 01 Sep 2024 02:37:18 +0000
+Message-ID: <338722.patch.cbe5bb299ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/0e97b96cfad740b17863609eed61743cc1a8c741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/cbe5bb299ba2bfd7388df1304fa0d4a211e58eb5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ms264556/aioruckus/compare/refs/tags/v0.40...0.41
 ---
- pkgs/development/python-modules/aioruckus/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/python-modules/lmcloud/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioruckus/default.nix b/pkgs/development/python-modules/aioruckus/default.nix
-index 95dbb3188d45..e38c13e78269 100644
---- a/pkgs/development/python-modules/aioruckus/default.nix
-+++ b/pkgs/development/python-modules/aioruckus/default.nix
-@@ -26,11 +26,6 @@ buildPythonPackage rec {
-     hash = "sha256-acu0EWP/k0qyylPtM8IBxhJhhQhXpbG2NheYpD8RTG8=";
+diff --git a/pkgs/development/python-modules/lmcloud/default.nix b/pkgs/development/python-modules/lmcloud/default.nix
+index ab53d7055377..fdf84c20bab3 100644
+--- a/pkgs/development/python-modules/lmcloud/default.nix
++++ b/pkgs/development/python-modules/lmcloud/default.nix
+@@ -12,15 +12,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "lmcloud";
+-  version = ".1.2.2";
++  version = "1.2.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "zweckj";
+-    repo = "lmcloud";
+-    rev = "refs/tags/v${version}";
++    repo = "pylamarzocco";
++    rev = "refs/tags/v.${version}";
+     hash = "sha256-uYd52T9dAvFP6in1fHiCXFVUdbRXDE7crjfelbasW4Q=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools>=68.1" "setuptools"
--  '';
--
-   build-system = [ setuptools ];
+@@ -40,8 +40,8 @@ buildPythonPackage rec {
  
-   dependencies = [
+   meta = with lib; {
+     description = "Library to interface with La Marzocco's cloud";
+-    homepage = "https://github.com/zweckj/lmcloud";
+-    changelog = "https://github.com/zweckj/lmcloud/releases/tag/v${version}";
++    homepage = "https://github.com/zweckj/pylamarzocco";
++    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/v.${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

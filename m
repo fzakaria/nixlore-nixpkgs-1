@@ -1,98 +1,65 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/49] python312Packages.nice-go: init at 0.3.8
-Date: Sun, 01 Sep 2024 02:36:55 +0000
-Message-ID: <338722.patch.2f172d36569c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/49] python312Packages.async-interrupt: 1.1.2 -> 1.2.0
+Date: Sun, 01 Sep 2024 02:36:56 +0000
+Message-ID: <338722.patch.9fa208ea9e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/2f172d36569c5e9bec2e5fd89c30941b63b4494f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/9fa208ea9e5b0ef706f211e6d4303bc2fa4134e5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nice-go/default.nix        | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/nice-go/default.nix
+Diff: https://github.com/bdraco/async_interrupt/compare/refs/tags/v1.1.2...v1.2.0
 
-diff --git a/pkgs/development/python-modules/nice-go/default.nix b/pkgs/development/python-modules/nice-go/default.nix
-new file mode 100644
-index 000000000000..9319ba10cda5
---- /dev/null
-+++ b/pkgs/development/python-modules/nice-go/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  aiobotocore,
-+  aiohttp,
-+  lib,
-+  poetry-core,
-+  pycognito,
-+  pytest-aiohttp,
-+  pytest-asyncio,
+Changelog: https://github.com/bdraco/async_interrupt/blob/1.2.0/CHANGELOG.md
+---
+ .../python-modules/async-interrupt/default.nix    | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/async-interrupt/default.nix b/pkgs/development/python-modules/async-interrupt/default.nix
+index f166eff8db1a..1d96a8cbd61f 100644
+--- a/pkgs/development/python-modules/async-interrupt/default.nix
++++ b/pkgs/development/python-modules/async-interrupt/default.nix
+@@ -4,33 +4,30 @@
+   fetchFromGitHub,
+   poetry-core,
+   pytest-asyncio,
 +  pytest-cov-stub,
-+  pytestCheckHook,
-+  syrupy,
-+  tenacity,
-+  yarl,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nice-go";
-+  version = "0.3.8";
+   pytestCheckHook,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "async-interrupt";
+-  version = "1.1.2";
+-  format = "pyproject";
++  version = "1.2.0";
 +  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "IceBotYT";
-+    repo = "nice-go";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-d035AA8N2yjkUJh2TBqkp2RLvH89cJXC4mFrny1sJ6k=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  pythonRelaxDeps = [ "tenacity" ];
-+
-+  dependencies = [
-+    aiobotocore
-+    aiohttp
-+    pycognito
-+    tenacity
-+    yarl
-+  ];
-+
-+  pythonImportsCheck = [ "nice_go" ];
-+
-+  nativeCheckInputs = [
-+    pytest-aiohttp
-+    pytest-asyncio
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "async_interrupt";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-CFCWlIx4iAG6gW2ORRYfZpFWRvjukqdcR2yg6NjVqps=";
++    hash = "sha256-opV5h3aLDDpjlRZRZ9OnrPjUOf/i7g+B9T6msk8wtgI=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --cov=async_interrupt --cov-report=term-missing:skip-covered" ""
+-  '';
+-
+   nativeBuildInputs = [ poetry-core ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
 +    pytest-cov-stub
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/IceBotYT/nice-go/blob/${src.rev}/CHANGELOG.md";
-+    description = "Control various Nice access control products";
-+    homepage = "https://github.com/IceBotYT/nice-go";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a00c04f3afa4..e6acee719f11 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8822,6 +8822,8 @@ self: super: with self; {
+     pytestCheckHook
+   ];
  
-   nibe = callPackage ../development/python-modules/nibe { };
- 
-+  nice-go = callPackage ../development/python-modules/nice-go { };
-+
-   nidaqmx = callPackage ../development/python-modules/nidaqmx { };
- 
-   nikola = callPackage ../development/python-modules/nikola { };

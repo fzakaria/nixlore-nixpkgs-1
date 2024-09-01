@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 1.7.0 -> 1.7.1
-Date: Sun, 01 Sep 2024 12:09:46 +0000
-Message-ID: <336862.merged.1725192586@nixpkgs.nixlore.dev>
-In-Reply-To: <336862@nixpkgs.nixlore.dev>
-References: <336862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{mautrix,matrix-nio}: add `withOlm` flags
+Date: Sun, 01 Sep 2024 13:20:35 +0000
+Message-ID: <336901.rc1740103906@nixpkgs.nixlore.dev>
+In-Reply-To: <336901.patch.90b75a1f3937@nixpkgs.nixlore.dev>
+References: <336901@nixpkgs.nixlore.dev> <336901.patch.90b75a1f3937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336862
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336901#discussion_r1740103906
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 314c106a97ea30d259439b0374a1cb147e9cccd4.
+> diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+> @@ -34,13 +37,15 @@ buildPythonPackage rec {
+> [...]
+>      aiohttp
+>      attrs
+>      yarl
+> -  ];
+> +  ] ++ lib.optionals withOlm optional-dependencies.encryption;
+>  
+> -  passthru.optional-dependencies = {
+> +  optional-dependencies = {
+
+Isn't this supposed to be under `passthru`?

@@ -1,15 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Merge pull request #330709 from trofi/meson-update
-Date: Sun, 01 Sep 2024 16:04:44 +0000
-Message-ID: <338840.patch.b47c2dff1553@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] postgresql: use systemdLibs
+Date: Sun, 01 Sep 2024 16:04:45 +0000
+Message-ID: <338840.patch.2f9c580c6f48@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/b47c2dff15532bb6bb762581be3a4547bc423677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/2f9c580c6f48b8bdea941188b85389601c1ad867
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b47c2dff15532bb6bb762581be3a4547bc423677 is a merge and has no patch of its own.]
+Reduces the set of dependencies required to build PostgreSQL.
+---
+ pkgs/servers/sql/postgresql/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index 08b32befb672..ad2bd184a4e2 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -3,12 +3,12 @@ let
+   generic =
+       # dependencies
+       { stdenv, lib, fetchurl, fetchpatch, makeWrapper
+-      , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
++      , glibc, zlib, readline, openssl, icu, lz4, zstd, systemdLibs, libossp_uuid
+       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
+       , linux-pam
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+-      , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd && !stdenv.hostPlatform.isStatic
++      , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs && !stdenv.hostPlatform.isStatic
+       , enableSystemd ? null
+       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
+ 
+@@ -69,7 +69,7 @@ let
+       ++ lib.optionals jitSupport [ llvmPackages.llvm ]
+       ++ lib.optionals lz4Enabled [ lz4 ]
+       ++ lib.optionals zstdEnabled [ zstd ]
+-      ++ lib.optionals systemdSupport' [ systemd ]
++      ++ lib.optionals systemdSupport' [ systemdLibs ]
+       ++ lib.optionals pythonSupport [ python3 ]
+       ++ lib.optionals gssSupport [ libkrb5 ]
+       ++ lib.optionals stdenv'.isLinux [ linux-pam ]

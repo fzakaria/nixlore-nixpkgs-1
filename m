@@ -1,28 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.45.5 -> 1.46.2
-Date: Sun, 01 Sep 2024 18:44:54 +0000
-Message-ID: <337541.c2323456432@nixpkgs.nixlore.dev>
-In-Reply-To: <337541@nixpkgs.nixlore.dev>
-References: <337541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc-toolkit: fix build on darwin
+Date: Sun, 01 Sep 2024 18:54:25 +0000
+Message-ID: <337522.rc1740177443@nixpkgs.nixlore.dev>
+In-Reply-To: <337522.patch.6dd315e82b36@nixpkgs.nixlore.dev>
+References: <337522@nixpkgs.nixlore.dev> <337522.patch.6dd315e82b36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337541#issuecomment-2323456432
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337522#discussion_r1740177443
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337541` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/audio/roc-toolkit/default.nix b/pkgs/development/libraries/audio/roc-toolkit/default.nix
+> @@ -51,10 +51,10 @@ stdenv.mkDerivation rec {
+>      ++ lib.optional soxSupport sox
+>      ++ lib.optional libsndfileSupport libsndfile;
+>  
+> -  sconsFlags =
+> +  sconsFlags = lib.optionals (!stdenv.isDarwin)
 
-  1 package marked as broken and skipped:
+```suggestion
+  sconsFlags = lib.optionals (!stdenv.hostPlatform.isDarwin)
+```
 
-- windmill
-
-  6 packages built:
-
-- deno
-- quarto
-- quartoMinimal
-- silverbullet
-- vimPlugins.denops-vim
-- vimPlugins.vim-pluto
+In case darwin -> linux cross works someday

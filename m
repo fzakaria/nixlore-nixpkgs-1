@@ -1,43 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] maturin: 1.7.0 -> 1.7.1
-Date: Sun, 01 Sep 2024 16:04:00 +0000
-Message-ID: <338840.patch.19770f0097f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python312Packages.pybind11: 2.13.1 -> 2.13.5
+Date: Sun, 01 Sep 2024 16:04:01 +0000
+Message-ID: <338840.patch.ee075da75169@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/19770f0097f4436c2b3147ad0f489ce08e84463a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/ee075da75169ba8067d161dd31e180060fa82cb8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/PyO3/maturin/releases/tag/v1.7.1
----
- pkgs/by-name/ma/maturin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/pybind/pybind11/compare/v2.13.1...v2.13.5
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index d075c1882bb9..91ed83ea9715 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.7.0";
-+  version = "1.7.1";
+Changelog: https://github.com/pybind/pybind11/blob/v2.13.5/docs/changelog.rst
+---
+ pkgs/development/python-modules/pybind11/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+index 9ca1e3769566..6dab8d700d1e 100644
+--- a/pkgs/development/python-modules/pybind11/default.nix
++++ b/pkgs/development/python-modules/pybind11/default.nix
+@@ -50,14 +50,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pybind11";
+-  version = "2.13.1";
++  version = "2.13.5";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
+     owner = "pybind";
+     repo = "pybind11";
      rev = "v${version}";
--    hash = "sha256-SjINeNtCbyMp3U+Op7ey+8lV7FYxLVpmO5g1a01ouBs=";
-+    hash = "sha256-kFhY2ixZZrSA/YxLCQDLPjLqNWQI3zl5V1MLTPqQH60=";
+-    hash = "sha256-sQUq39CmgsDEMfluKMrrnC5fio//pgExcyqJAE00UjU=";
++    hash = "sha256-cpxhrTFihA+gWmX62a+EQF3lccUyvu+d1MU2IC/CN6Q=";
    };
  
--  cargoHash = "sha256-xJafCgpCeihyORj3gIVUus74vu9h3N1xuyKvkxSqYK4=";
-+  cargoHash = "sha256-ik6kFS66umiHf0M1fE+6++zpZF4gJrN9LQ2l+vi9SSY=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+   build-system = [

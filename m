@@ -1,138 +1,46 @@
-From: "Shogo Takata" <peshogo@gmail.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitify: init at 5.16.1
-Date: Sun, 01 Sep 2024 04:59:52 +0000
-Message-ID: <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
-In-Reply-To: <338744@nixpkgs.nixlore.dev>
-References: <338744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway-wallet: 5.17.10 -> 5.19.4
+Date: Sun, 01 Sep 2024 05:02:25 +0000
+Message-ID: <338729.c2323169094@nixpkgs.nixlore.dev>
+In-Reply-To: <338729@nixpkgs.nixlore.dev>
+References: <338729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744/commits/1e44a426213f8b986493af7a002de9036c991353
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338729#issuecomment-2323169094
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitify/package.nix | 113 +++++++++++++++++++++++++++++
- 1 file changed, 113 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitify/package.nix
+Just tried running with:
 
-diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
-new file mode 100644
-index 000000000000..ae2d4cfdb7cc
---- /dev/null
-+++ b/pkgs/by-name/gi/gitify/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pnpm,
-+  nodejs,
-+  electron,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  imagemagick,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gitify";
-+  version = "5.16.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "gitify-app";
-+    repo = "gitify";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-mTe3Nl0ZxUfzS06oETOh/gdcjVWeXSoyXmvKKHJ2rVw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm.configHook
-+    copyDesktopItems
-+    imagemagick
-+    makeWrapper
-+  ];
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-xgS7MaiILErKHCSI/f2lQif8Hf3RPQEC/DGGGmOBRzk=";
-+  };
-+
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-+
-+  postPatch = ''
-+    substituteInPlace package.json \
-+      --replace-fail '"Emmanouil Konstantinidis (3YP8SXP3BF)"' null \
-+      --replace-fail '"scripts/notarize.js"' null
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # electronDist needs to be modifiable on Darwin
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+
-+    pnpm build
-+    pnpm exec electron-builder \
-+        --dir \
-+        -c.electronDist=electron-dist \
-+        -c.electronVersion="${electron.version}" \
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ${
-+      if stdenv.hostPlatform.isDarwin then
-+        ''
-+          mkdir -p $out/Applications
-+          cp -r dist/mac*/Gitify.app $out/Applications
-+          makeWrapper $out/Applications/Gitify.app/Contents/MacOS/gitify $out/bin/gitify
-+        ''
-+      else
-+        ''
-+          mkdir -p $out/share/gitify
-+          cp -r dist/*-unpacked/{locales,resources{,.pak}} $out/share/gitify
-+
-+          mkdir -p $out/share/icons/hicolor/256x256/apps
-+          magick assets/images/app-icon.ico $out/share/icons/hicolor/256x256/apps/gitify.png
-+
-+          makeWrapper ${lib.getExe electron} $out/bin/gitify \
-+              --add-flags $out/share/gitify/resources/app.asar \
-+              --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+              --inherit-argv0
-+        ''
-+    }
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "gitify";
-+      desktopName = "Gitify";
-+      exec = "gitify %U";
-+      icon = "gitify";
-+      comment = "GitHub Notifications on your menu bar.";
-+      categories = [ "Development" ];
-+      startupWMClass = "Gitify";
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://www.gitify.io/";
-+    changelog = "https://github.com/gitify-app/gitify/releases/tag/v${finalAttrs.version}";
-+    description = "GitHub Notifications on your menu bar";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pineapplehunter ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+```console
+nix run github:r-ryantm/nixpkgs/auto-update/railway-wallet
+```
+
+And it crashed my GPU with:
+
+```
+ERROR:context_group.cc(330) ContextResult::kFatalFailure: maximum cube texture size is too small (-2147483648, should be 256).
+ERROR:command_buffer_proxy_impl.cc(128) Context Result::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+```
+
+I then tried v5.17.10 from master and noticed that it also crashes my GPU with the same errors when running it. I totally missed this when merging #337481 thinking it was a trivial patch update :sweat: 
+
+@wanderer any chance you're seeing these same bugs? Or maybe @railway-wallet has any similar reports?
+
+My system output:
+
+```
+$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.20240809.5e0ca22`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.1`
+ - nixpkgs: `/nix/store/0jr2kk95c34c0b6yxi75q4fqgb43kqkm-source`
+ ```
+
+with GNOME + Wayland + AMD Radeon™ RX 6900 XT.
+
+Edit: Specifically, seems like some graphics-related updated between 5.17.0 and 5.17.10 causing my issue.

@@ -1,181 +1,132 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] lvm2: 2.03.23 -> 2.03.24
-Date: Sun, 01 Sep 2024 16:03:46 +0000
-Message-ID: <338840.patch.0a4fb986558d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] kvdo: drop
+Date: Sun, 01 Sep 2024 16:03:47 +0000
+Message-ID: <338840.patch.ee6a0e376d4e@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/0a4fb986558dd24ffa46088bbb991dc8c3198f49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/ee6a0e376d4e6cb4d8c980eedff78cceeef18a1e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/lvmteam/lvm2/-/blob/v2_03_24/WHATS_NEW
 ---
- pkgs/os-specific/linux/lvm2/2_03.nix          |  4 +-
- pkgs/os-specific/linux/lvm2/common.nix        |  3 -
- pkgs/os-specific/linux/lvm2/fix-static.patch  | 28 ---------
- .../linux/lvm2/fix-stdio-usage.patch          | 58 ++++++++++---------
- 4 files changed, 32 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/lvm2/fix-static.patch
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ nixos/modules/tasks/lvm.nix                   |  3 +-
+ pkgs/os-specific/linux/kvdo/default.nix       | 35 -------------------
+ pkgs/os-specific/linux/vdo/default.nix        |  2 +-
+ pkgs/top-level/linux-kernels.nix              |  3 +-
+ 5 files changed, 5 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kvdo/default.nix
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index fa0a2cc8a600..c4f27ef96ae8 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.23";
--  hash = "sha256-dOeUqene4bz4ogZfZbkZbET98yHiLWO5jtfejJqhel0=";
-+  version = "2.03.24";
-+  hash = "sha256-WTxVA7oA+qscbgtKWXuWBex7WIGEXAS/QS6/nRu/oTw=";
- }
-diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-index 9cba67ee2b39..6f7c3cb77f23 100644
---- a/pkgs/os-specific/linux/lvm2/common.nix
-+++ b/pkgs/os-specific/linux/lvm2/common.nix
-@@ -101,10 +101,7 @@ stdenv.mkDerivation rec {
-       multipath_tools = optionalTool enableMultipath multipath-tools;
-       vdo = optionalTool enableVDO vdo;
-     }))
--    # Musl fix from Alpine
-     ./fix-stdio-usage.patch
--    # https://gitlab.com/lvmteam/lvm2/-/merge_requests/8
--    ./fix-static.patch
-   ];
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 6b380c5023d4..bff4f1eac74f 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -262,6 +262,8 @@
  
-   doCheck = false; # requires root
-diff --git a/pkgs/os-specific/linux/lvm2/fix-static.patch b/pkgs/os-specific/linux/lvm2/fix-static.patch
+ - PPD files for Utax printers got renamed (spaces replaced by underscores) in newest `foomatic-db` package; users of Utax printers might need to adapt their `hardware.printers.ensurePrinters.*.model` value.
+ 
++- The `kvdo` kernel module package was removed, because it was upstreamed in kernel version 6.9, where it is called `dm-vdo`.
++
+ - `libe57format` has been updated to `>= 3.0.0`, which contains some backward-incompatible API changes. See the [release note](https://github.com/asmaloney/libE57Format/releases/tag/v3.0.0) for more details.
+ 
+ - `gitlab` deprecated support for *runner registration tokens* in GitLab 16.0, disabled their support in GitLab 17.0 and will
+diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+index 9607218ec069..438b46f8f9b0 100644
+--- a/nixos/modules/tasks/lvm.nix
++++ b/nixos/modules/tasks/lvm.nix
+@@ -89,7 +89,7 @@ in {
+     (mkIf cfg.boot.vdo.enable {
+       boot = {
+         initrd = {
+-          kernelModules = [ "kvdo" ];
++          kernelModules = [ "dm-vdo" ];
+ 
+           systemd.initrdBin = lib.mkIf config.boot.initrd.services.lvm.enable [ pkgs.vdo ];
+ 
+@@ -107,7 +107,6 @@ in {
+             done
+           '';
+         };
+-        extraModulePackages = [ config.boot.kernelPackages.kvdo ];
+       };
+ 
+       services.lvm.package = mkOverride 999 pkgs.lvm2_vdo;  # this overrides mkDefault
+diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
 deleted file mode 100644
-index 89192744adec..000000000000
---- a/pkgs/os-specific/linux/lvm2/fix-static.patch
+index cc5ace339b42..000000000000
+--- a/pkgs/os-specific/linux/kvdo/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--From 0cbe7f0adc86c92c61156c417b27b063f156b31b Mon Sep 17 00:00:00 2001
--From: Alyssa Ross <hi@alyssa.is>
--Date: Tue, 2 Jan 2024 18:15:20 +0100
--Subject: [PATCH] makefiles: fix disabling shared link
+@@ -1,35 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, vdo, kernel }:
 -
--LIB_SHARED still gets set when shared linking has been disabled, so
--the previous version of this check still attempted to build the
--shared library.
-----
-- libdm/make.tmpl.in | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
+-stdenv.mkDerivation rec {
+-  inherit (vdo);
+-  pname = "kvdo";
+-  version = "8.2.3.3"; # bump this version with vdo
 -
--diff --git a/libdm/make.tmpl.in b/libdm/make.tmpl.in
--index 2dd9625d4d..69ba2c35ab 100644
----- a/libdm/make.tmpl.in
--+++ b/libdm/make.tmpl.in
--@@ -436,7 +436,7 @@ DEFS+=-D_FILE_OFFSET_BITS=64
-- 	@echo "    [CC] $(<F)"
-- 	$(Q) $(CC) -c $(CFLAGS) $(CLDFLAGS) $< $(LIBS) -o $@
-- 
---ifneq (,$(LIB_SHARED))
--+ifeq ("@SHARED_LINK@", "yes")
-- 
-- TARGETS += $(LIB_SHARED).$(LIB_VERSION)
-- $(LIB_SHARED).$(LIB_VERSION): $(OBJECTS) $(LDDEPS)
---- 
--GitLab
+-  src = fetchFromGitHub {
+-    owner = "dm-vdo";
+-    repo = "kvdo";
+-    rev = version;
+-    hash = "sha256-y7uVgWFV6uWRoRqfiu0arG9731mgWijXjcp9KSaZ5X0=";
+-  };
 -
-diff --git a/pkgs/os-specific/linux/lvm2/fix-stdio-usage.patch b/pkgs/os-specific/linux/lvm2/fix-stdio-usage.patch
-index 98cdc6eb3ec9..7b9989bc2590 100644
---- a/pkgs/os-specific/linux/lvm2/fix-stdio-usage.patch
-+++ b/pkgs/os-specific/linux/lvm2/fix-stdio-usage.patch
-@@ -1,40 +1,45 @@
--From 63b1c7332bee6080bffecf9ce9d75ff15d799166 Mon Sep 17 00:00:00 2001
--From: Natanael Copa <ncopa@alpinelinux.org>
--Date: Wed, 16 Nov 2022 10:42:39 +0100
--Subject: [PATCH] fix stdio usage
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
 -
-----
-- lib/commands/toolcontext.c | 4 ++--
-- tools/lvmcmdline.c         | 6 +++---
-- 2 files changed, 5 insertions(+), 5 deletions(-)
+-  dontConfigure = true;
+-  enableParallelBuilding = true;
 -
- diff --git a/lib/commands/toolcontext.c b/lib/commands/toolcontext.c
--index b630554a9..f20080d18 100644
-+index 56dc1f856..011ec2700 100644
- --- a/lib/commands/toolcontext.c
- +++ b/lib/commands/toolcontext.c
--@@ -1667,7 +1667,7 @@ struct cmd_context *create_toolcontext(unsigned is_clvmd,
-+@@ -1660,6 +1660,7 @@ struct cmd_context *create_toolcontext(unsigned is_clvmd,
-  	/* FIXME Make this configurable? */
-  	reset_lvm_errno(1);
-  
---#ifndef VALGRIND_POOL
--+#if !defined(VALGRIND_POOL) && defined(__GLIBC__)
-++#ifdef __GLIBC__
-  	/* Set in/out stream buffering before glibc */
-  	if (set_buffering
-- #ifdef SYS_gettid
--@@ -2045,7 +2045,7 @@ void destroy_toolcontext(struct cmd_context *cmd)
-+ 	    && !cmd->running_on_valgrind /* Skipping within valgrind execution. */
-+@@ -1704,7 +1705,7 @@ struct cmd_context *create_toolcontext(unsigned is_clvmd,
-+ 	} else if (!set_buffering)
-+ 		/* Without buffering, must not use stdin/stdout */
-+ 		init_silent(1);
-+-
-++#endif
-+ 	/*
-+ 	 * Environment variable LVM_SYSTEM_DIR overrides this below.
-+ 	 */
-+@@ -2038,6 +2039,7 @@ void destroy_toolcontext(struct cmd_context *cmd)
-+ 	if (cmd->cft_def_hash)
-  		dm_hash_destroy(cmd->cft_def_hash);
-  
-- 	dm_device_list_destroy(&cmd->cache_dm_devs);
---#ifndef VALGRIND_POOL
--+#if !defined(VALGRIND_POOL) && defined(__GLIBC__)
-- 	if (cmd->linebuffer) {
-++#ifdef __GLIBC__
-+ 	if (!cmd->running_on_valgrind && cmd->linebuffer) {
-+ 		int flags;
-  		/* Reset stream buffering to defaults */
-- 		if (is_valid_fd(STDIN_FILENO) &&
-+@@ -2061,6 +2063,7 @@ void destroy_toolcontext(struct cmd_context *cmd)
-+ 
-+ 		free(cmd->linebuffer);
-+ 	}
-++#endif
-+ 
-+ 	destroy_config_context(cmd);
-+ 
- diff --git a/tools/lvmcmdline.c b/tools/lvmcmdline.c
--index a5bb6a5c5..0ebfa375c 100644
-+index 1b2f7f47c..e0674d42d 100644
- --- a/tools/lvmcmdline.c
- +++ b/tools/lvmcmdline.c
--@@ -3422,7 +3422,7 @@ static int _check_standard_fds(void)
-+@@ -3378,7 +3378,7 @@ static int _check_standard_fds(void)
-  	int err = is_valid_fd(STDERR_FILENO);
-  
-  	if (!is_valid_fd(STDIN_FILENO) &&
-@@ -43,7 +48,7 @@ index a5bb6a5c5..0ebfa375c 100644
-  		if (err)
-  			perror("stdin stream open");
-  		else
--@@ -3432,7 +3432,7 @@ static int _check_standard_fds(void)
-+@@ -3388,7 +3388,7 @@ static int _check_standard_fds(void)
-  	}
-  
-  	if (!is_valid_fd(STDOUT_FILENO) &&
-@@ -52,7 +57,7 @@ index a5bb6a5c5..0ebfa375c 100644
-  		if (err)
-  			perror("stdout stream open");
-  		/* else no stdout */
--@@ -3440,7 +3440,7 @@ static int _check_standard_fds(void)
-+@@ -3396,7 +3396,7 @@ static int _check_standard_fds(void)
-  	}
-  
-  	if (!is_valid_fd(STDERR_FILENO) &&
-@@ -61,6 +66,3 @@ index a5bb6a5c5..0ebfa375c 100644
-  		printf("stderr stream open: %s\n",
-  		       strerror(errno));
-  		return 0;
---- 
--2.38.1
+-  KSRC = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+-  INSTALL_MOD_PATH = placeholder "out";
 -
+-  preBuild = ''
+-    makeFlags="$makeFlags -C ${KSRC} M=$(pwd)"
+-  '';
+-  installTargets = [ "modules_install" ];
+-
+-  meta = with lib; {
+-    inherit (vdo.meta) license maintainers;
+-    homepage = "https://github.com/dm-vdo/kvdo";
+-    description = "Pair of kernel modules which provide pools of deduplicated and/or compressed block storage";
+-    platforms = platforms.linux;
+-    broken = kernel.kernelOlder "5.17";
+-  };
+-}
+diff --git a/pkgs/os-specific/linux/vdo/default.nix b/pkgs/os-specific/linux/vdo/default.nix
+index e709b26ad93d..548caf7a5b6e 100644
+--- a/pkgs/os-specific/linux/vdo/default.nix
++++ b/pkgs/os-specific/linux/vdo/default.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vdo";
+-  version = "8.2.2.2";  # bump this version with kvdo
++  version = "8.2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dm-vdo";
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index d5bd0f19bac2..027374fd490e 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -389,8 +389,6 @@ in {
+ 
+     ena = callPackage ../os-specific/linux/ena {};
+ 
+-    kvdo = callPackage ../os-specific/linux/kvdo {};
+-
+     lenovo-legion-module = callPackage ../os-specific/linux/lenovo-legion { };
+ 
+     linux-gpib = callPackage ../applications/science/electronics/linux-gpib/kernel.nix { };
+@@ -613,6 +611,7 @@ in {
+     vm-tools = self.mm-tools;
+     xmm7360-pci = throw "Support for the XMM7360 WWAN card was added to the iosm kmod in mainline kernel version 5.18";
+     amdgpu-pro = throw "amdgpu-pro was removed due to lack of maintenance"; # Added 2024-06-16
++    kvdo = throw "kvdo was removed, because it was added to mainline in kernel version 6.9"; # Added 2024-07-08
+   });
+ 
+   hardenedPackagesFor = kernel: overrides: packagesFor (hardenedKernelFor kernel overrides);

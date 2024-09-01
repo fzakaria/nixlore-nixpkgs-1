@@ -1,44 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] libpsl: don't make first output conditional if build statically
-Date: Sun, 01 Sep 2024 16:04:02 +0000
-Message-ID: <338840.patch.6e725d468c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] Merge staging-next into staging
+Date: Sun, 01 Sep 2024 16:04:03 +0000
+Message-ID: <338840.patch.7149422ea319@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/6e725d468c2bf2efcd732e2c1880bc32c4c3ee8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/7149422ea319ece9aacf4dcaaf79de0c16b441f2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can cause surprises if no output is chosen.
----
- pkgs/development/libraries/libpsl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
-index f1b2fbbab4fb..1659a55cb4ef 100644
---- a/pkgs/development/libraries/libpsl/default.nix
-+++ b/pkgs/development/libraries/libpsl/default.nix
-@@ -23,8 +23,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-mp9qjG7bplDPnqVUdc0XLdKEhzFoBOnHMgLZdXLNOi0=";
-   };
- 
--  # bin/psl-make-dafsa brings a large runtime closure through python3
--  outputs = lib.optional (!stdenv.hostPlatform.isStatic) "bin" ++ [ "out" "dev" ];
-+  outputs = [ "out" "dev" ]
-+    # bin/psl-make-dafsa brings a large runtime closure through python3
-+    ++ lib.optional (!stdenv.hostPlatform.isStatic) "bin";
- 
-   nativeBuildInputs = [
-     autoreconfHook
-@@ -77,7 +78,7 @@ stdenv.mkDerivation rec {
-       the domain in a user interface or sorting domain lists by site.
-     '';
-     homepage = "https://rockdaboot.github.io/libpsl/";
--    changelog = "https://raw.githubusercontent.com/rockdaboot/${pname}/${pname}-${version}/NEWS";
-+    changelog = "https://raw.githubusercontent.com/rockdaboot/libpsl/libpsl-${version}/NEWS";
-     license = licenses.mit;
-     maintainers = [ maintainers.c0bw3b ];
-     mainProgram = "psl";
+[nixlore: commit 7149422ea319ece9aacf4dcaaf79de0c16b441f2 is a merge and has no patch of its own.]

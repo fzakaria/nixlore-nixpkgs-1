@@ -1,57 +1,106 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/49] python312Packages.brother: 4.2.0 -> 4.3.0
-Date: Sun, 01 Sep 2024 02:37:23 +0000
-Message-ID: <338722.patch.1f3bde659a2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/49] python312Packages.ring-doorbell: 0.8.12 -> 0.9.3
+Date: Sun, 01 Sep 2024 02:37:24 +0000
+Message-ID: <338722.patch.ee083fdaf0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/1f3bde659a2b08e1b2ba7a85d4f4846e983d8652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/ee083fdaf0d06c1d5be6c4587b999d0f7eb73335
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/brother/compare/refs/tags/4.2.0...4.3.0
-
-Changelog: https://github.com/bieniu/brother/releases/tag/4.3.0
+Changelog: https://github.com/tchellomello/python-ring-doorbell/blob/0.9.3/CHANGELOG.md
 ---
- .../python-modules/brother/default.nix            | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ .../python-modules/ring-doorbell/default.nix  | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
-index 49a12f7c3a0c..e6b79fb3bcdd 100644
---- a/pkgs/development/python-modules/brother/default.nix
-+++ b/pkgs/development/python-modules/brother/default.nix
-@@ -15,26 +15,21 @@
+diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
+index 7491f3fa5e51..209ca7090cc7 100644
+--- a/pkgs/development/python-modules/ring-doorbell/default.nix
++++ b/pkgs/development/python-modules/ring-doorbell/default.nix
+@@ -1,33 +1,36 @@
+ {
+   lib,
++  aiofiles,
++  aiohttp,
++  aioresponses,
+   asyncclick,
+   buildPythonPackage,
+   fetchPypi,
+   firebase-messaging,
++  freezegun,
+   oauthlib,
+   poetry-core,
+   pytest-asyncio,
++  pytest-freezer,
+   pytest-mock,
+   pytest-socket,
+   pytestCheckHook,
+   pythonOlder,
+   pytz,
+-  requests,
+-  requests-mock,
+-  requests-oauthlib,
++  typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "brother";
--  version = "4.2.0";
-+  version = "4.3.0";
+   pname = "ring-doorbell";
+-  version = "0.8.12";
++  version = "0.9.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   src = fetchFromGitHub {
-     owner = "bieniu";
--    repo = pname;
-+    repo = "brother";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5fd+UznnOFnqYL8CPX90Y2z6q35oUH638mz4l+Ux6oE=";
-+    hash = "sha256-JnIJgR8OiN6y6ib0Y+FXa98Q/4dtvJ8q2r6tgQSRvN4=";
+   src = fetchPypi {
+     pname = "ring_doorbell";
+     inherit version;
+-    hash = "sha256-CcnGfiJuv3hzez/G/Nu4OyruPL+bbSAtMAfGruqyPUU=";
++    hash = "sha256-jzhboyDq3PXkwKKrAehX1F1UEUo9qofb+Z4/W5vwjiU=";
    };
  
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace-fail pysnmp-lextudio pysnmp
--  '';
-+  build-system = [ setuptools ];
+   pythonRelaxDeps = [ "requests-oauthlib" ];
+@@ -35,23 +38,26 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
  
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     dacite
-     pysnmp
+   dependencies = [
++    aiofiles
++    aiohttp
+     asyncclick
+     oauthlib
+     pytz
+-    requests
+-    requests-oauthlib
++    typing-extensions
    ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     listen = [ firebase-messaging ];
+   };
+ 
+   nativeCheckInputs = [
++    aioresponses
++    freezegun
+     pytest-asyncio
++    pytest-freezer
+     pytest-mock
+     pytest-socket
+     pytestCheckHook
+-    requests-mock
+   ];
+ 
+   pythonImportsCheck = [ "ring_doorbell" ];
+@@ -59,7 +65,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library to communicate with Ring Door Bell";
+     homepage = "https://github.com/tchellomello/python-ring-doorbell";
+-    changelog = "https://github.com/tchellomello/python-ring-doorbell/releases/tag/${version}";
++    changelog = "https://github.com/tchellomello/python-ring-doorbell/blob/${version}/CHANGELOG.md";
+     license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ graham33 ];
+     mainProgram = "ring-doorbell";

@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.protobuf5: 5.27.2 -> 5.28.0
-Date: Sun, 01 Sep 2024 13:35:44 +0000
-Message-ID: <338157.r2274383474@nixpkgs.nixlore.dev>
-In-Reply-To: <338157@nixpkgs.nixlore.dev>
-References: <338157@nixpkgs.nixlore.dev>
+Subject: Re: Allow specific versions of playwright browsers
+Date: Sun, 01 Sep 2024 13:55:54 +0000
+Message-ID: <338255.c2323350754@nixpkgs.nixlore.dev>
+In-Reply-To: <338255@nixpkgs.nixlore.dev>
+References: <338255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338157#pullrequestreview-2274383474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338255#issuecomment-2323350754
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thank you for spelling it out for me, that makes a lot of sense.

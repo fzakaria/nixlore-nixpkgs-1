@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BrainWart" <BrainWart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.2.120 -> 0.2.124
-Date: Sun, 01 Sep 2024 04:19:38 +0000
-Message-ID: <338737.patch.0b4c2377a763@nixpkgs.nixlore.dev>
-In-Reply-To: <338737@nixpkgs.nixlore.dev>
-References: <338737@nixpkgs.nixlore.dev>
+Subject: Add support for custom menus in `iso-image.nix`
+Date: Sun, 01 Sep 2024 04:21:10 +0000
+Message-ID: <338738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338737/commits/0b4c2377a76382c4fbfc5d14e525256e1defc426
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338738
+X-GitHub-Login: BrainWart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I would like to see the ability to add custom menu entries in the installer.
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 03485e92ea95..41f5d6a53f43 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.120";
-+  version = "0.2.124";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-n+EWwjz4+zmwqDGzBRi2rtnxe+mxd906JcqtrbGiz4w=";
-+    hash = "sha256-l+rq3L4JQcc8mXbBukAOTtoX0Z7fudYxAIPnPFvupjQ=";
-   };
- 
--  vendorHash = "sha256-RtHTAigoPlmop9XURD1nw1nCkGJCdYwFUnp5AWp3x3M=";
-+  vendorHash = "sha256-rFFaRtEXc+rCCxUckrnFq79zIXg2XETa+hPZo1usBrc=";
- 
-   subPackages = [ "." ];
- 
+Suggestion:
+```nix
+isoImage.grubMenu = [
+  { title = "My Custom Menu Item";
+    type = "menuentry";
+    config = pkgs.writeText "custom-grub-menu" ''
+      linux ...
+      initrd ...
+      devicetree ...
+    '';
+  }
+  { title = "My Custom Submenu";
+    type = "submenu";
+    config = pkgs.writeText "custom-grub-submenu" ''
+      menuentry 'custom item 1' {
+        ...
+      }
+      ...
+    '';
+  }
+];
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338738

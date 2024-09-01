@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.1.4 -> 4.1.5
-Date: Sun, 01 Sep 2024 11:45:18 +0000
-Message-ID: <334789.merged.1725191118@nixpkgs.nixlore.dev>
-In-Reply-To: <334789@nixpkgs.nixlore.dev>
-References: <334789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termusic: 0.9.0 -> 0.9.1, fix build
+Date: Sun, 01 Sep 2024 13:11:26 +0000
+Message-ID: <334860.c2323335200@nixpkgs.nixlore.dev>
+In-Reply-To: <334860@nixpkgs.nixlore.dev>
+References: <334860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334789
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334860#issuecomment-2323335200
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd6bb62c2db5cc9b39ce8ba2ca137558fa81551.
+Thanks for the merge ☺️

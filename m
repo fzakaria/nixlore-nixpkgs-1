@@ -1,35 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] perl: support structuredAttrs in generic builder
-Date: Sun, 01 Sep 2024 16:04:24 +0000
-Message-ID: <338840.patch.581aebcdad09@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #336564 from hexacera/svt-av1-pgo
+Date: Sun, 01 Sep 2024 16:04:25 +0000
+Message-ID: <338840.patch.379cbc4a58b3@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/581aebcdad092b228b02ac068bb28d6b2a22b909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/379cbc4a58b3427a4ee89b981531272914c35aa6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested perlPackages.GSSAPI with and without __structuredAttrs.
----
- pkgs/development/perl-modules/generic/builder.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
-index 4da9f7a98212..f87bb2b9e177 100644
---- a/pkgs/development/perl-modules/generic/builder.sh
-+++ b/pkgs/development/perl-modules/generic/builder.sh
-@@ -23,7 +23,10 @@ preConfigure() {
-         fi
-     done
- 
--    perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
-+    local flagsArray=()
-+    concatTo flagsArray makeMakerFlags
-+
-+    perl Makefile.PL PREFIX=$out INSTALLDIRS=site "${flagsArray[@]}" PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
- }
- 
- if test -n "$perlPreHook"; then
+[nixlore: commit 379cbc4a58b3427a4ee89b981531272914c35aa6 is a merge and has no patch of its own.]

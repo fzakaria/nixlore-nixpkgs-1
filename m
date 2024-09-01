@@ -1,16 +1,17 @@
-From: "rathmerdominik" <rathmerdominik@users.noreply.github.com>
+From: "siddarthkay" <siddarthkay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Fri, 30 Aug 2024 11:33:03 +0000
-Message-ID: <324127.c2320932450@nixpkgs.nixlore.dev>
-In-Reply-To: <324127@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
+Date: Sun, 01 Sep 2024 08:30:23 +0000
+Message-ID: <324248.c2323231643@nixpkgs.nixlore.dev>
+In-Reply-To: <324248@nixpkgs.nixlore.dev>
+References: <324248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2320932450
-X-GitHub-Login: rathmerdominik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#issuecomment-2323231643
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this!
-Looking forward for the merge
+> issue with the `xcodebuild` symlink,
+
+update: this issue is fixed, Thanks @jakubgs

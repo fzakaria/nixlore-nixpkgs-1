@@ -1,48 +1,96 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/49] home-assistant: 2024.8.3 -> 2024.9.0
-Date: Sun, 01 Sep 2024 02:36:51 +0000
-Message-ID: <338722@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/49] python312Packages.aiohttp-sse-client2: init at 0.3.0
+Date: Sun, 01 Sep 2024 02:36:52 +0000
+Message-ID: <338722.patch.50c9581c8bd7@nixpkgs.nixlore.dev>
+In-Reply-To: <338722@nixpkgs.nixlore.dev>
+References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/50c9581c8bd7bf73359ed382ddf10f1bd5339ab9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://home-assistant.io/blog/2024/09/04/release-20249/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../aiohttp-sse-client2/default.nix           | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiohttp-sse-client2/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338722
-base-commit: e9f994aaff25e101d165245dcda1965d7871ff73
+diff --git a/pkgs/development/python-modules/aiohttp-sse-client2/default.nix b/pkgs/development/python-modules/aiohttp-sse-client2/default.nix
+new file mode 100644
+index 000000000000..f4d3709a3d91
+--- /dev/null
++++ b/pkgs/development/python-modules/aiohttp-sse-client2/default.nix
+@@ -0,0 +1,57 @@
++{
++  aiohttp,
++  attrs,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  multidict,
++  pytest-aiohttp,
++  pytestCheckHook,
++  setuptools,
++  yarl,
++}:
++
++buildPythonPackage rec {
++  pname = "aiohttp-sse-client2";
++  version = "0.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "compat-fork";
++    repo = "aiohttp-sse-client";
++    rev = "refs/tags/${version}";
++    hash = "sha256-uF39gpOYzNotVVYQShUoiuvYAhSRex2T1NfuhgwSCR4=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "pytest-runner" ""
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiohttp
++    attrs
++    multidict
++    yarl
++  ];
++
++  pythonImportsCheck = [ "aiohttp_sse_client2" ];
++
++  nativeCheckInputs = [
++    pytest-aiohttp
++    pytestCheckHook
++  ];
++
++  # tests access the internet
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/compat-fork/aiohttp-sse-client/blob/${src.rev}/README.rst#fork-changelog";
++    description = "Server-Sent Event python client library based on aiohttp";
++    homepage = "https://github.com/compat-fork/aiohttp-sse-client";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2dad059a3965..644eb1b55ae6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -269,6 +269,8 @@ self: super: with self; {
+ 
+   aiohttp-socks = callPackage ../development/python-modules/aiohttp-socks { };
+ 
++  aiohttp-sse-client2 = callPackage ../development/python-modules/aiohttp-sse-client2 { };
++
+   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
+ 
+   aiohttp-wsgi = callPackage ../development/python-modules/aiohttp-wsgi { };

@@ -1,17 +1,15 @@
-From: "abl" <abl@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] otel-desktop-viewer: fix build on darwin
-Date: Sun, 01 Sep 2024 05:14:18 +0000
-Message-ID: <336636.c2323171696@nixpkgs.nixlore.dev>
-In-Reply-To: <336636@nixpkgs.nixlore.dev>
-References: <336636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.8.3.8933 -> 5.9.1.9070
+Date: Sun, 01 Sep 2024 13:29:30 +0000
+Message-ID: <336695.merged.1725197370@nixpkgs.nixlore.dev>
+In-Reply-To: <336695@nixpkgs.nixlore.dev>
+References: <336695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336636#issuecomment-2323171696
-X-GitHub-Login: abl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336695
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelreyrol thanks! I’ve been out of town but will scope the effects down when I return.
-
-Agreed on upstreaming the fix - I just had this ready and approvals to make patches here, whereas I’ll have to get a review before I can open a PR on otel-desktop-viewer itself.
+Merged into master as 520106601405c67446782c05a8917db30a6a7b8f.

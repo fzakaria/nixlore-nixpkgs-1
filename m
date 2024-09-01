@@ -1,22 +1,23 @@
 From: "bendi-github" <bendi-github@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] davinci-resolve: Added the option to load OpenFX plugins
-Date: Sun, 01 Sep 2024 14:51:52 +0000
-Message-ID: <338464.rc1740131634@nixpkgs.nixlore.dev>
-In-Reply-To: <338464.rc1739968151@nixpkgs.nixlore.dev>
-References: <338464@nixpkgs.nixlore.dev> <338464.rc1739968151@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 15:08:19 +0000
+Message-ID: <338464.c2323385459@nixpkgs.nixlore.dev>
+In-Reply-To: <338464@nixpkgs.nixlore.dev>
+References: <338464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338464#discussion_r1740131634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338464#issuecomment-2323385459
 X-GitHub-Login: bendi-github
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-> @@ -250,6 +251,7 @@ buildFHSEnv {
->      export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
->      export QT_PLUGIN_PATH="${davinci}/libs/plugins:$QT_PLUGIN_PATH"
->      export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${davinci}/libs
-> +    export OFX_PLUGIN_PATH=${lib.concatStringsSep ":" ofxPlugins}
+> Additionally, I’m curious why one wouldn’t instead set this in their user environment. Particularly as the env var is “standard” and transcends just Davinci Resolve.
 
-Fair suggestion, although I do not know where which trailing/leading `:` you are afraid of, as `concatStringsSep` should only put them in as a separator and store paths do not contain `:`.
+When I initially set out to add this feature, I was not aware of the env var.
+
+Not including the env var in the wrapper would mean that the store paths would have to be appended to the environment variable in the global context. I think this could be done via NixOS module? With audio plugins for example, there is no such module, necessitating the addition of a big block of code to the NixOS config [1]. 
+
+Another option would be having to include the plugin via e.g. nix shell, but I think this workflow is more suited to software development. Having all plugins available all the time while editing surely is preferable to needing a shell.nix for every project you work on?
+
+[1] https://wiki.nixos.org/wiki/Audio_production

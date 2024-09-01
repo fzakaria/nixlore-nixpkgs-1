@@ -1,88 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/49] python312Packages.pysmlight: init at 0.0.13
-Date: Sun, 01 Sep 2024 02:36:53 +0000
-Message-ID: <338722.patch.950404a7e685@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/49] python312Packages.ayla-iot-unofficial: init at 1.3.1
+Date: Sun, 01 Sep 2024 02:36:54 +0000
+Message-ID: <338722.patch.a75ce75e11d3@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/950404a7e6851b739d52662eefa1e7727482fbce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/a75ce75e11d3cb23993b4f0f45061526a93d6581
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmlight/default.nix      | 49 +++++++++++++++++++
+ .../ayla-iot-unofficial/default.nix           | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmlight/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ayla-iot-unofficial/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmlight/default.nix b/pkgs/development/python-modules/pysmlight/default.nix
+diff --git a/pkgs/development/python-modules/ayla-iot-unofficial/default.nix b/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
 new file mode 100644
-index 000000000000..70905f16e636
+index 000000000000..de43b8c642ac
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysmlight/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  aiohttp,
-+  aiohttp-sse-client2,
-+  aresponses,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
-+  mashumaro,
-+  poetry-core,
 +  pytest-asyncio,
 +  pytestCheckHook,
++  requests,
++  setuptools,
++  ujson,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysmlight";
-+  version = "0.0.13";
++  pname = "ayla-iot-unofficial";
++  version = "1.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "smlight-tech";
-+    repo = "pysmlight";
++    owner = "rewardone";
++    repo = "ayla-iot-unofficial";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-yNTNcJGcTA7EN1JfbDaySCSfBx99vRKLQWqMG4OkC5k=";
++    hash = "sha256-WfaDTKht+WEnozVFWGYwNvrC8Rr/IePxjNp5O7jz/9A=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    aiohttp
-+    aiohttp-sse-client2
-+    mashumaro
++    requests
++    ujson
 +  ];
 +
-+  pythonImportsCheck = [ "pysmlight" ];
++  pythonImportsCheck = [ "ayla_iot_unofficial" ];
 +
 +  nativeCheckInputs = [
-+    aresponses
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
++  pytestFlagsArray = [ "tests/ayla_iot_unofficial.py" ];
++
++  # tests interact with the actual API
++  doCheck = false;
++
 +  meta = {
-+    changelog = "https://github.com/smlight-tech/pysmlight/releases/tag/v${version}";
-+    description = "Library implementing API control of the SMLIGHT SLZB-06 LAN Coordinators";
-+    homepage = "https://github.com/smlight-tech/pysmlight";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/rewardone/ayla-iot-unofficial/releases/tag/v${version}";
++    description = "Unofficial python library for interacting with the Ayla IoT API";
++    homepage = "https://github.com/rewardone/ayla-iot-unofficial";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 644eb1b55ae6..f182ff803017 100644
+index f182ff803017..a00c04f3afa4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12085,6 +12085,8 @@ self: super: with self; {
+@@ -1110,6 +1110,8 @@ self: super: with self; {
  
-   pysml = callPackage ../development/python-modules/pysml { };
+   axisregistry = callPackage ../development/python-modules/axisregistry { };
  
-+  pysmlight = callPackage ../development/python-modules/pysmlight { };
++  ayla-iot-unofficial = callPackage ../development/python-modules/ayla-iot-unofficial { };
 +
-   pysmt = callPackage ../development/python-modules/pysmt { };
+   azure-appconfiguration = callPackage ../development/python-modules/azure-appconfiguration { };
  
-   pysnmp = callPackage ../development/python-modules/pysnmp { };
+   azure-applicationinsights = callPackage ../development/python-modules/azure-applicationinsights { };

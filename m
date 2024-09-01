@@ -1,26 +1,17 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] (deprecated) stardrop: init at 1.2.1
-Date: Sun, 01 Sep 2024 14:59:32 +0000
-Message-ID: <338661.rc1740135318@nixpkgs.nixlore.dev>
-In-Reply-To: <338661.rc1739951442@nixpkgs.nixlore.dev>
-References: <338661@nixpkgs.nixlore.dev> <338661.rc1739951442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2411: warn about upcoming macOS version requirement
+Date: Sun, 01 Sep 2024 15:00:43 +0000
+Message-ID: <338695.c2323380918@nixpkgs.nixlore.dev>
+In-Reply-To: <338695@nixpkgs.nixlore.dev>
+References: <338695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338661#discussion_r1740135318
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338695#issuecomment-2323380918
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12743,6 +12743,8 @@ with pkgs;
->  
->    sqls = callPackage ../applications/misc/sqls { };
->  
-> +  stardrop = callPackage ../by-name/st/stardrop/package.nix { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> @jh-devv Please don't mark feedback as resolved if they're unresolved.
-
-Oh, sorry, GitHub web had some issues and I couldn't commit the changes. I had to make it an "new commit"
-
--- Fixed with [b301e6b](https://github.com/NixOS/nixpkgs/pull/338661/commits/b301e6bbdbfdbcd59b3293120586fb035ce5ba19)
+https://discourse.nixos.org/t/on-the-future-of-darwin-sdks-or-how-you-can-stop-worrying-and-put-the-sdk-in-build-inputs/50574/6

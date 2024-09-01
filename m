@@ -1,17 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] license-generator: move to by-name
-Date: Sun, 01 Sep 2024 11:15:00 +0000
-Message-ID: <338777.r2274336414@nixpkgs.nixlore.dev>
-In-Reply-To: <338777@nixpkgs.nixlore.dev>
-References: <338777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] discord: 0.0.65 -> 0.0.66
+Date: Sun, 01 Sep 2024 11:16:56 +0000
+Message-ID: <338778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338777#pullrequestreview-2274336414
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338778
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #338269.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338778
+base-commit: fbbd9323de977111da69ab055d7fdb374e952aec

@@ -1,8 +1,8 @@
 From: "jervw" <jervw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: xdg-desktop-portal-hyprland
-Date: Sun, 01 Sep 2024 13:46:30 +0000
-Message-ID: <338810.closed.1725198390@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2024 13:47:01 +0000
+Message-ID: <338810.closed.1725198421@nixpkgs.nixlore.dev>
 In-Reply-To: <338810@nixpkgs.nixlore.dev>
 References: <338810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

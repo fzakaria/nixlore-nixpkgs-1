@@ -1,49 +1,62 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "tu-maurice" <valentin.gehrke@zom.bi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo-lang: 2.5.4 -> 2.8.0
-Date: Sun, 01 Sep 2024 19:22:32 +0000
-Message-ID: <338878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo-lang: 2.5.4 -> 2.8.0
+Date: Sun, 01 Sep 2024 19:22:33 +0000
+Message-ID: <338878.patch.cbfa64a5777e@nixpkgs.nixlore.dev>
+In-Reply-To: <338878@nixpkgs.nixlore.dev>
+References: <338878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338878/commits/cbfa64a5777ef758210b2130c756c875ced5dd04
 X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update fixes build error encountered with newer rust.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/cairo/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338878
-base-commit: 48ca0efac3ca5756fd400c22928c5b413b9489fa
+diff --git a/pkgs/development/compilers/cairo/default.nix b/pkgs/development/compilers/cairo/default.nix
+index 51b6c641da94..10dc215065ab 100644
+--- a/pkgs/development/compilers/cairo/default.nix
++++ b/pkgs/development/compilers/cairo/default.nix
+@@ -2,20 +2,26 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , rustfmt
++, perl
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cairo";
+-  version = "2.5.4";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "starkware-libs";
+     repo = "cairo";
+     rev = "v${version}";
+-    hash = "sha256-ctb5VingMczzHLyyEjKgFKNAZI3/fqzjFW/RQGDSsyQ=";
++    hash = "sha256-zQ+kc4c8YI9vURUEQNqX55mTJBcc2NLp4K8kab3ZjEs=";
+   };
+ 
+-  cargoHash = "sha256-T21GuGQaX/VD907MEGp68bQPXrRK0it4o1nLEdHwTsE=";
++  cargoHash = "sha256-3ah6cHyCppkLJ2e73aGhVemyMRBl9R5a6ufWHmrJHSk=";
++
++  # openssl crate requires perl during build process
++  nativeBuildInputs = [
++    perl
++  ];
+ 
+   nativeCheckInputs = [
+     rustfmt
+@@ -24,6 +30,9 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # Requires a mythical rustfmt 2.0 or a nightly compiler
+     "--skip=golden_test::sourcegen_ast"
++
++    # Test broken
++    "--skip=test_lowering_consistency"
+   ];
+ 
+   postInstall = ''

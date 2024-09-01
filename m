@@ -1,73 +1,57 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] bmake: support structuredAttrs in setup hook
-Date: Sun, 01 Sep 2024 16:04:09 +0000
-Message-ID: <338840.patch.f96e20895fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] just: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:10 +0000
+Message-ID: <338840.patch.c3900d12c980@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/f96e20895fbbde870aec134d04352b55f6344865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/c3900d12c9805df2ad26b24c0475de4f951f25d2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested libfsm with and without __structuredAttrs.
+Tested cosmic-applibrary with and without __structuredAttrs.
 ---
- pkgs/by-name/bm/bmake/setup-hook.sh | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ pkgs/by-name/ju/just/setup-hook.sh | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/bm/bmake/setup-hook.sh b/pkgs/by-name/bm/bmake/setup-hook.sh
-index a36d024b111e..d6a7c4aafa0f 100644
---- a/pkgs/by-name/bm/bmake/setup-hook.sh
-+++ b/pkgs/by-name/bm/bmake/setup-hook.sh
-@@ -14,9 +14,8 @@ bmakeBuildPhase() {
-     local flagsArray=(
-         ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}
-         SHELL="$SHELL"
--        $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--        $buildFlags ${buildFlagsArray+"${buildFlagsArray[@]}"}
-     )
-+    concatTo flagsArray makeFlags makeFlagsArray buildFlags buildFlagsArray
+diff --git a/pkgs/by-name/ju/just/setup-hook.sh b/pkgs/by-name/ju/just/setup-hook.sh
+index 0ffcfc187ebf..4f260714483f 100644
+--- a/pkgs/by-name/ju/just/setup-hook.sh
++++ b/pkgs/by-name/ju/just/setup-hook.sh
+@@ -1,7 +1,8 @@
+ justBuildPhase() {
+     runHook preBuild
+ 
+-    local flagsArray=($justFlags "${justFlagsArray[@]}")
++    local flagsArray=()
++    concatTo flagsArray justFlags justFlagsArray
  
      echoCmd 'build flags' "${flagsArray[@]}"
-     bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
-@@ -42,11 +41,8 @@ bmakeCheckPhase() {
-         local flagsArray=(
-             ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
-             SHELL="$SHELL"
--            # Old bash empty array hack
--            $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--            ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
--            ${checkTarget}
-         )
-+        concatTo flagsArray makeFlags makeFlagsArray checkFlags=VERBOSE=y checkFlagsArray checkTarget
+     just "${flagsArray[@]}"
+@@ -21,10 +22,8 @@ justCheckPhase() {
+     if [ -z "${checkTarget:-}" ]; then
+         echo "no test target found in just, doing nothing"
+     else
+-        local flagsArray=(
+-            $justFlags "${justFlagsArray[@]}"
+-            $checkTarget
+-        )
++        local flagsArray=()
++        concatTo flagsArray justFlags justFlagsArray checkTarget
  
          echoCmd 'check flags' "${flagsArray[@]}"
-         bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
-@@ -65,11 +61,8 @@ bmakeInstallPhase() {
-     local flagsArray=(
-         ${enableParallelInstalling:+-j${NIX_BUILD_CORES}}
-         SHELL="$SHELL"
--        # Old bash empty array hack
--        $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
--        $installFlags ${installFlagsArray+"${installFlagsArray[@]}"}
--        ${installTargets:-install}
-     )
-+    concatTo flagsArray makeFlags makeFlagsArray installFlags installFlagsArray installTargets=install
+         just "${flagsArray[@]}"
+@@ -36,8 +35,8 @@ justCheckPhase() {
+ justInstallPhase() {
+     runHook preInstall
+ 
+-    # shellcheck disable=SC2086
+-    local flagsArray=($justFlags "${justFlagsArray[@]}" ${installTargets:-install})
++    local flagsArray=()
++    concatTo flagsArray justFlags justFlagsArray installTargets=install
  
      echoCmd 'install flags' "${flagsArray[@]}"
-     bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
-@@ -84,10 +77,8 @@ bmakeDistPhase() {
-         mkdir -p "$prefix"
-     fi
- 
--    # Old bash empty array hack
--    local flagsArray=(
--        $distFlags ${distFlagsArray+"${distFlagsArray[@]}"} ${distTarget:-dist}
--    )
-+    local flagsArray=()
-+    concatTo flagsArray distFlags distFlagsArray distTarget=dist
- 
-     echo 'dist flags: %q' "${flagsArray[@]}"
-     bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
+     just "${flagsArray[@]}"

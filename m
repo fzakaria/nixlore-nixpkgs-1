@@ -1,40 +1,85 @@
-From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.k5test: fix krb5-config paths
-Date: Sun, 01 Sep 2024 16:03:33 +0000
-Message-ID: <338840.patch.023967169b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python312Packages.pyjwt: 2.8.0 -> 2.9.0
+Date: Sun, 01 Sep 2024 16:03:34 +0000
+Message-ID: <338840.patch.cf2eaa548152@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/023967169b3524a16a9e967b9dbe7880bd335570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/cf2eaa548152f7d5a0fffdc2aecec821c67a4a0b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/k5test/fix-paths.patch | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jpadilla/pyjwt/compare/refs/tags/2.8.0...2.9.0
 
-diff --git a/pkgs/development/python-modules/k5test/fix-paths.patch b/pkgs/development/python-modules/k5test/fix-paths.patch
-index 04103df36d53..feb24226dc2f 100644
---- a/pkgs/development/python-modules/k5test/fix-paths.patch
-+++ b/pkgs/development/python-modules/k5test/fix-paths.patch
-@@ -49,7 +49,7 @@
-  
-          if provider_cls == K5Realm:
- -            krb5_config = _discover_path("krb5-config", "/usr/bin/krb5-config", kwargs)
--+            krb5_config = _discover_path("krb5-config", "@krb5@/bin/krb5-config", kwargs)
-++            krb5_config = _discover_path("krb5-config", "@krb5Dev@/bin/krb5-config", kwargs)
-  
-              try:
-                  krb5_version = subprocess.check_output(
-@@ -58,7 +58,7 @@
-                  # macOS output doesn't contain Heimdal
-                  if "heimdal" in krb5_version.lower() or (
- -                    sys.platform == "darwin" and krb5_config == "/usr/bin/krb5-config"
--+                    sys.platform == "darwin" and krb5_config == "@krb5@/bin/krb5-config"
-++                    sys.platform == "darwin" and krb5_config == "@krb5Dev@/bin/krb5-config"
-                  ):
-                      provider_cls = HeimdalRealm
-                  else:
+Changelog: https://github.com/jpadilla/pyjwt/blob/2.9.0/CHANGELOG.rst
+---
+ .../python-modules/pyjwt/default.nix          | 30 ++++++++-----------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index 62c9c8c859db..2dee3c550a12 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   cryptography,
+   pytestCheckHook,
+@@ -13,38 +13,34 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyjwt";
+-  version = "2.8.0";
+-  format = "pyproject";
++  version = "2.9.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    pname = "PyJWT";
+-    inherit version;
+-    hash = "sha256-V+KNFW49XBAIjgxoq7kL+sPfgrQKcb0NqiDGXM1cI94=";
++  src = fetchFromGitHub {
++    owner = "jpadilla";
++    repo = "pyjwt";
++    rev = "refs/tags/${version}";
++    hash = "sha256-z1sqaSeign0ZDFcg94cli0fIVBxcK14VUlgP+mSaxRA=";
+   };
+ 
+-  postPatch = ''
+-    sed -i '/types-cryptography/d' setup.cfg
+-  '';
+-
+   outputs = [
+     "out"
+     "doc"
+   ];
+ 
++  build-system = [ setuptools ];
++
+   nativeBuildInputs = [
+-    setuptools
+     sphinxHook
+     sphinx-rtd-theme
+     zope-interface
+   ];
+ 
+-  passthru.optional-dependencies.crypto = [ cryptography ];
++  optional-dependencies.crypto = [ cryptography ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ] ++ (lib.flatten (lib.attrValues passthru.optional-dependencies));
++  nativeCheckInputs = [ pytestCheckHook ] ++ (lib.flatten (lib.attrValues optional-dependencies));
+ 
+   disabledTests = [
+     # requires internet connection

@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nfs-ganesha: 5.9 -> 6.0
-Date: Sun, 01 Sep 2024 15:24:55 +0000
-Message-ID: <338272.merged.1725204295@nixpkgs.nixlore.dev>
-In-Reply-To: <338272@nixpkgs.nixlore.dev>
-References: <338272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liburcu: 0.14.0 -> 0.14.1
+Date: Sun, 01 Sep 2024 16:06:32 +0000
+Message-ID: <338254.c2323409267@nixpkgs.nixlore.dev>
+In-Reply-To: <338254@nixpkgs.nixlore.dev>
+References: <338254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338272
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338254#issuecomment-2323409267
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18051a0d7ab27caddda401992428181e1b04b49a.
+@ofborg eval

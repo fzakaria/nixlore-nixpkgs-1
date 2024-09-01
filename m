@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord: various updates
-Date: Sun, 01 Sep 2024 12:42:53 +0000
-Message-ID: <338785.merged.1725194573@nixpkgs.nixlore.dev>
-In-Reply-To: <338785@nixpkgs.nixlore.dev>
-References: <338785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: set foundMakefile in buildPhase of elisp builders
+Date: Sun, 01 Sep 2024 12:43:59 +0000
+Message-ID: <338604.rc1740097801@nixpkgs.nixlore.dev>
+In-Reply-To: <338604.rc1740090411@nixpkgs.nixlore.dev>
+References: <338604@nixpkgs.nixlore.dev> <338604.rc1740090411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338785
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338604#discussion_r1740097801
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6efa6d64ea9d344dbaff4eb8fa225292af2f50b.
+> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+> @@ -126,6 +126,13 @@ EOF
+>    buildPhase = args.buildPhase or ''
+>      runHook preBuild
+>  
+> +    # This is copied from stdenv buildPhase. foundMakefile is used in stdenv checkPhase.
+> +    if [[ -z "''${makeFlags-}" && -z "''${makefile:-}" && ! ( -e Makefile || -e makefile || -e GNUmakefile ) ]]; then
+> +      echo "no Makefile"
+
+Yes, I would prefer to remove it.

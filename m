@@ -1,46 +1,49 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "mogeko" <mogeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway-wallet: 5.17.10 -> 5.19.4
-Date: Sun, 01 Sep 2024 05:02:25 +0000
-Message-ID: <338729.c2323169094@nixpkgs.nixlore.dev>
-In-Reply-To: <338729@nixpkgs.nixlore.dev>
-References: <338729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rke2_stable: 1.28.11+rke2r1 -> 1.30.4+rke2r1
+Date: Sun, 01 Sep 2024 05:24:12 +0000
+Message-ID: <338745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338729#issuecomment-2323169094
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338745
+X-GitHub-Login: mogeko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried running with:
+## Description of changes
 
-```console
-nix run github:r-ryantm/nixpkgs/auto-update/railway-wallet
-```
+Update `rke2_stable` from `1.28.11+rke2r1` to `1.30.4+rke2r1`.
 
-And it crashed my GPU with:
+## Things done
 
-```
-ERROR:context_group.cc(330) ContextResult::kFatalFailure: maximum cube texture size is too small (-2147483648, should be 256).
-ERROR:command_buffer_proxy_impl.cc(128) Context Result::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I then tried v5.17.10 from master and noticed that it also crashes my GPU with the same errors when running it. I totally missed this when merging #337481 thinking it was a trivial patch update :sweat: 
+---
 
-@wanderer any chance you're seeing these same bugs? Or maybe @railway-wallet has any similar reports?
+Add a :+1: [reaction] to [pull requests you find important].
 
-My system output:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
-$ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.20240809.5e0ca22`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.1`
- - nixpkgs: `/nix/store/0jr2kk95c34c0b6yxi75q4fqgb43kqkm-source`
- ```
-
-with GNOME + Wayland + AMD Radeon™ RX 6900 XT.
-
-Edit: Specifically, seems like some graphics-related updated between 5.17.0 and 5.17.10 causing my issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338745
+base-commit: 7b3fc641708616ca86e6c8262d16df0b0ea5bec1

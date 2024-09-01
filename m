@@ -1,81 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/49] python312Packages.fyta-cli: 0.6.2 -> 0.6.6
-Date: Sun, 01 Sep 2024 02:37:37 +0000
-Message-ID: <338722.patch.bd94fdaa0c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/49] home-assistant.intents: 2024.8.7 -> 2024.9.4
+Date: Sun, 01 Sep 2024 02:37:38 +0000
+Message-ID: <338722.patch.6a50b2a9181d@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/bd94fdaa0c924c7ae5951fa19221a3af06043888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/6a50b2a9181dcba38734de730ef932bfe98869c0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dontinelli/fyta_cli/compare/refs/tags/v0.6.2...v0.6.6
+Diff: https://github.com/home-assistant/intents-package/compare/refs/tags/2024.8.7...2024.9.4
 
-Changelog: https://github.com/dontinelli/fyta_cli/releases/tag/v0.6.6
+Changelog: https://github.com/home-assistant/intents/releases/tag/2024.8.29
+           https://github.com/home-assistant/intents/releases/tag/2024.9.4
 ---
- .../python-modules/fyta-cli/default.nix       | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fyta-cli/default.nix b/pkgs/development/python-modules/fyta-cli/default.nix
-index 359cf04b5a01..e3cf900417ac 100644
---- a/pkgs/development/python-modules/fyta-cli/default.nix
-+++ b/pkgs/development/python-modules/fyta-cli/default.nix
-@@ -1,35 +1,49 @@
- {
-   lib,
-   aiohttp,
-+  aioresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-+  mashumaro,
-+  pytest-asyncio,
-+  pytestCheckHook,
-   pythonOlder,
-+  syrupy,
- }:
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index 87cc658d2a47..9442d1fbde28 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "fyta-cli";
--  version = "0.5.1";
-+  version = "0.6.6";
+   pname = "home-assistant-intents";
+-  version = "2024.8.7";
++  version = "2024.9.4";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "dontinelli";
-     repo = "fyta_cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-V6yf5XFPPePQkRKyH6pyVFDsviYjnIs9g+PavCTDiZo=";
-+    hash = "sha256-yuTfrWiGxoiEmQ1zaYM2ZrlrssZ+hCupPxar9SUP4uU=";
+   disabled = pythonOlder "3.9";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     repo = "intents-package";
+     rev = "refs/tags/${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-s6cw9Ni4NFNNLu7s8YaHk6MeKlss60GgxdwcUVA1djo=";
++    hash = "sha256-8wsszLbrOLvJJoXFHx40zJJbXKT6yNRS5Kgam9P8yGQ=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [
+@@ -62,6 +62,7 @@ buildPythonPackage rec {
+   ];
  
--  dependencies = [ aiohttp ];
-+  dependencies = [
-+    aiohttp
-+    mashumaro
-+  ];
- 
--  # Module has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+    syrupy
-+  ];
- 
-   pythonImportsCheck = [ "fyta_cli" ];
- 
-+  pytestFlagsArray = [ "--snapshot-update" ];
-+
    meta = with lib; {
-     description = "Module to access the FYTA API";
-     homepage = "https://github.com/dontinelli/fyta_cli";
++    changelog = "https://github.com/home-assistant/intents/releases/tag/${version}";
+     description = "Intents to be used with Home Assistant";
+     homepage = "https://github.com/home-assistant/intents";
+     license = licenses.cc-by-40;

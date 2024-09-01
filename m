@@ -1,17 +1,17 @@
-From: "antipatico" <antipatico@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] balatro: init at 1.0.1n, lovely-injector: init at 0.6.0
-Date: Sun, 01 Sep 2024 08:31:15 +0000
-Message-ID: <338610.rc1740005392@nixpkgs.nixlore.dev>
-In-Reply-To: <338610.rc1739952716@nixpkgs.nixlore.dev>
-References: <338610@nixpkgs.nixlore.dev> <338610.rc1739952716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.11.2 -> 1.12.0
+Date: Sun, 01 Sep 2024 08:32:51 +0000
+Message-ID: <338727.r2274241476@nixpkgs.nixlore.dev>
+In-Reply-To: <338727@nixpkgs.nixlore.dev>
+References: <338727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338610#discussion_r1740005392
-X-GitHub-Login: antipatico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338727#pullrequestreview-2274241476
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+Approved.
 
-wdym?
+Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>

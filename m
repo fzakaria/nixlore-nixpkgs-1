@@ -1,34 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gjs.tests.installedTests: Fix
-Date: Sun, 01 Sep 2024 20:56:36 +0000
-Message-ID: <338891.patch.a93d6723672c@nixpkgs.nixlore.dev>
-In-Reply-To: <338891@nixpkgs.nixlore.dev>
-References: <338891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.62.1 -> 1.66.1
+Date: Sun, 01 Sep 2024 20:57:59 +0000
+Message-ID: <338875.c2323494617@nixpkgs.nixlore.dev>
+In-Reply-To: <338875@nixpkgs.nixlore.dev>
+References: <338875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338891/commits/a93d6723672cd2ea229778ff5361fd656f6f9f57
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875#issuecomment-2323494617
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glib`'s typelib was split from `gobject-introspection`.
+I can confirm the two lines mentioned in https://github.com/grpc/grpc/issues/36654#issuecomment-2228569158 added to the toplevel `CMakeLists.txt` fix build on macos 12 x86_64.
 
-`ImportError: Typelib file for namespace 'GObject', version '2.0' not found`
----
- pkgs/development/libraries/gjs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index 604435cee510..bf1e854e811c 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -28,7 +28,7 @@
- 
- let
-   testDeps = [
--    gtk3 atk pango.out gdk-pixbuf harfbuzz
-+    gtk3 atk pango.out gdk-pixbuf harfbuzz glib.out
-   ];
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "gjs";
+Whether it's preferred to use a patch to add them, append them using `cat` or whatever is up you and/or the maintainers.

@@ -1,98 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python312Packages.aiohttp: 3.10.3 -> 3.10.5
-Date: Sun, 01 Sep 2024 16:03:38 +0000
-Message-ID: <338840.patch.6b2530d2416b@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] curl: enable configure flag `--enable-versioned-symbols`
+Date: Sun, 01 Sep 2024 16:03:39 +0000
+Message-ID: <338840.patch.caef6dd355ad@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/6b2530d2416b7611a0200bc61ff7b499eb8369b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/caef6dd355ad6cc584a5e316c545808e7636b185
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/aiohttp/blob/v3.10.5/CHANGES.rst
+This flag enable versioned symbols in CURL shared library.
 ---
- .../python-modules/aiohttp/default.nix        | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index c96f0b1384e7..75db6b645291 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -5,12 +5,16 @@
-   pythonOlder,
-   fetchFromGitHub,
-   substituteAll,
--  llhttp,
-   python,
--  # build_requires
-+
-+  # build-system
-   cython,
-   setuptools,
--  # install_requires
-+
-+  # native dependencies
-+  llhttp,
-+
-+  # dependencies
-   aiohappyeyeballs,
-   attrs,
-   multidict,
-@@ -20,12 +24,14 @@
-   aiosignal,
-   aiodns,
-   brotli,
--  # tests_require
-+
-+  # tests
-   freezegun,
-   gunicorn,
-   proxy-py,
-+  pytest-cov-stub,
-   pytest-mock,
--  pytest7CheckHook,
-+  pytestCheckHook,
-   python-on-whales,
-   re-assert,
-   trustme,
-@@ -33,7 +39,7 @@
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 1ac724a08bc3..cc850b0d7b0c 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -120,6 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.10.3";
-+  version = "3.10.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -42,7 +48,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3dWd/IcCiPI3Ral6ULEUzOEOLkcdWVreDn7EI6eEy2k=";
-+    hash = "sha256-HN2TJ8hVbClakV3ldTOn3wbrhCuf2Qn9EjWCSlSyJpw=";
-   };
- 
-   patches = [
-@@ -54,8 +60,6 @@ buildPythonPackage rec {
-   ];
- 
-   postPatch = ''
--    sed -i '/--cov/d' setup.cfg
--
-     rm -r vendor
-     patchShebangs tools
-     touch .git  # tools/gen.py uses .git to find the project root
-@@ -92,8 +96,9 @@ buildPythonPackage rec {
-     freezegun
-     gunicorn
-     proxy-py
-+    pytest-cov-stub
-     pytest-mock
--    pytest7CheckHook
-+    pytestCheckHook
-     python-on-whales
-     re-assert
-     trustme
+   configureFlags = [
++      "--enable-versioned-symbols"
+       # Build without manual
+       "--disable-manual"
+       (lib.enableFeature c-aresSupport "ares")

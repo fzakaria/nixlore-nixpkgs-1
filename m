@@ -1,30 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] lvm2: 2.03.24 -> 2.03.25
-Date: Sun, 01 Sep 2024 16:03:50 +0000
-Message-ID: <338840.patch.31f61f5254bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] nixos/tasks/lvm: assert kernel version for vdo
+Date: Sun, 01 Sep 2024 16:03:51 +0000
+Message-ID: <338840.patch.bd0539cb2086@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/31f61f5254bf27f5e2a73dc058757c40ecf8aeed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/bd0539cb2086b948cb57cb2e9876efff3e47bfb8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/lvmteam/lvm2/-/blob/v2_03_25/WHATS_NEW
 ---
- pkgs/os-specific/linux/lvm2/2_03.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/tasks/lvm.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index c4f27ef96ae8..fcd141e3e5fa 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.24";
--  hash = "sha256-WTxVA7oA+qscbgtKWXuWBex7WIGEXAS/QS6/nRu/oTw=";
-+  version = "2.03.25";
-+  hash = "sha256-S+pv0uWvnNs+J7SLTvqNiSENm/oT35AOCS5ARyClmx0=";
- }
+diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+index 6748f023ec4c..0b628725969a 100644
+--- a/nixos/modules/tasks/lvm.nix
++++ b/nixos/modules/tasks/lvm.nix
+@@ -87,6 +87,11 @@ in {
+       environment.systemPackages = [ pkgs.thin-provisioning-tools ];
+     })
+     (mkIf cfg.boot.vdo.enable {
++      assertions = [{
++        assertion = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.9";
++        message = "boot.vdo.enable requires at least kernel version 6.9";
++      }];
++
+       boot = {
+         initrd = {
+           kernelModules = [ "dm-vdo" ];

@@ -1,15 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuir: use the maintained fork and update 1.29.0 -> 1.31.0
-Date: Sun, 01 Sep 2024 06:14:40 +0000
-Message-ID: <338353.c2323186923@nixpkgs.nixlore.dev>
-In-Reply-To: <338353@nixpkgs.nixlore.dev>
-References: <338353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
+Date: Sun, 01 Sep 2024 06:19:09 +0000
+Message-ID: <338334.c2323188150@nixpkgs.nixlore.dev>
+In-Reply-To: <338334@nixpkgs.nixlore.dev>
+References: <338334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338353#issuecomment-2323186923
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2323188150
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry. The commit message on the maintainer commit should be `tuir: Add brokenpip3 as maintainer`
+> OK I understand you now, but the package I was talking about is a Python package I want to add to `python-packages.nix` - that's why I said it wouldn't be suitable to use `packageOverrides`.
+
+You can still add it but set something like `meta.broken = lib.versionOlder numpy.version "2"`.
+It would still be very useful to have a top-level package that makes Hydra build an overridden Python package set with NumPy 2.

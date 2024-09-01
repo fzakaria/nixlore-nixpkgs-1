@@ -1,96 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/49] python312Packages.aiohttp-sse-client2: init at 0.3.0
-Date: Sun, 01 Sep 2024 02:36:52 +0000
-Message-ID: <338722.patch.50c9581c8bd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/49] python312Packages.pysmlight: init at 0.0.13
+Date: Sun, 01 Sep 2024 02:36:53 +0000
+Message-ID: <338722.patch.950404a7e685@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/50c9581c8bd7bf73359ed382ddf10f1bd5339ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/950404a7e6851b739d52662eefa1e7727482fbce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aiohttp-sse-client2/default.nix           | 57 +++++++++++++++++++
+ .../python-modules/pysmlight/default.nix      | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-sse-client2/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysmlight/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-sse-client2/default.nix b/pkgs/development/python-modules/aiohttp-sse-client2/default.nix
+diff --git a/pkgs/development/python-modules/pysmlight/default.nix b/pkgs/development/python-modules/pysmlight/default.nix
 new file mode 100644
-index 000000000000..f4d3709a3d91
+index 000000000000..70905f16e636
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-sse-client2/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/pysmlight/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  aiohttp,
-+  attrs,
++  aiohttp-sse-client2,
++  aresponses,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
-+  multidict,
-+  pytest-aiohttp,
++  mashumaro,
++  poetry-core,
++  pytest-asyncio,
 +  pytestCheckHook,
-+  setuptools,
-+  yarl,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiohttp-sse-client2";
-+  version = "0.3.0";
++  pname = "pysmlight";
++  version = "0.0.13";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "compat-fork";
-+    repo = "aiohttp-sse-client";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-uF39gpOYzNotVVYQShUoiuvYAhSRex2T1NfuhgwSCR4=";
++    owner = "smlight-tech";
++    repo = "pysmlight";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-yNTNcJGcTA7EN1JfbDaySCSfBx99vRKLQWqMG4OkC5k=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "pytest-runner" ""
-+  '';
-+
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
 +    aiohttp
-+    attrs
-+    multidict
-+    yarl
++    aiohttp-sse-client2
++    mashumaro
 +  ];
 +
-+  pythonImportsCheck = [ "aiohttp_sse_client2" ];
++  pythonImportsCheck = [ "pysmlight" ];
 +
 +  nativeCheckInputs = [
-+    pytest-aiohttp
++    aresponses
++    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  # tests access the internet
-+  doCheck = false;
-+
 +  meta = {
-+    changelog = "https://github.com/compat-fork/aiohttp-sse-client/blob/${src.rev}/README.rst#fork-changelog";
-+    description = "Server-Sent Event python client library based on aiohttp";
-+    homepage = "https://github.com/compat-fork/aiohttp-sse-client";
++    changelog = "https://github.com/smlight-tech/pysmlight/releases/tag/v${version}";
++    description = "Library implementing API control of the SMLIGHT SLZB-06 LAN Coordinators";
++    homepage = "https://github.com/smlight-tech/pysmlight";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2dad059a3965..644eb1b55ae6 100644
+index 644eb1b55ae6..f182ff803017 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -269,6 +269,8 @@ self: super: with self; {
+@@ -12085,6 +12085,8 @@ self: super: with self; {
  
-   aiohttp-socks = callPackage ../development/python-modules/aiohttp-socks { };
+   pysml = callPackage ../development/python-modules/pysml { };
  
-+  aiohttp-sse-client2 = callPackage ../development/python-modules/aiohttp-sse-client2 { };
++  pysmlight = callPackage ../development/python-modules/pysmlight { };
 +
-   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
+   pysmt = callPackage ../development/python-modules/pysmt { };
  
-   aiohttp-wsgi = callPackage ../development/python-modules/aiohttp-wsgi { };
+   pysnmp = callPackage ../development/python-modules/pysnmp { };

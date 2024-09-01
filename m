@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: fix darwin builds
-Date: Sun, 01 Sep 2024 13:54:50 +0000
-Message-ID: <337681.merged.1725198890@nixpkgs.nixlore.dev>
-In-Reply-To: <337681@nixpkgs.nixlore.dev>
-References: <337681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-studio: init at 0.1.27
+Date: Sun, 01 Sep 2024 15:05:58 +0000
+Message-ID: <338029.c2323384077@nixpkgs.nixlore.dev>
+In-Reply-To: <338029@nixpkgs.nixlore.dev>
+References: <338029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337681
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338029#issuecomment-2323384077
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c5be14611871546e7652e9447753ea382a56cc.
+Please squash everything into the first init commit, otherwise the packaging itself looks good (without testing yet)

@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.platforms.aarch: init
-Date: Sat, 31 Aug 2024 12:41:25 +0000
-Message-ID: <327353.merged.1725108085@nixpkgs.nixlore.dev>
-In-Reply-To: <327353@nixpkgs.nixlore.dev>
-References: <327353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pythonqwt: init at 0.12.7
+Date: Sun, 01 Sep 2024 07:23:58 +0000
+Message-ID: <327446.rc1739993481@nixpkgs.nixlore.dev>
+In-Reply-To: <327446.r2274227695@nixpkgs.nixlore.dev>
+References: <327446@nixpkgs.nixlore.dev> <327446.r2274227695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327353
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327446#discussion_r1739993481
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccf84022b61ffcbbd34232104b70563b194ff058.
+> diff --git a/pkgs/development/python-modules/qwt/default.nix b/pkgs/development/python-modules/qwt/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    export QT_PLUGIN_PATH="${lib.getBin qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
+> +    export QT_QPA_PLATFORM=offscreen
+> +  '';
+> +
+> +  pythonImportsCheck = [ "qwt" ];
+> +
+> +  meta = {
+> +    description = "Qt plotting widgets for Python (pure Python reimplementation of Qwt C++ library";
+
+Typo

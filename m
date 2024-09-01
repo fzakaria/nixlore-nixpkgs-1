@@ -1,131 +1,70 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] zig: improve shellcheck disable comments
-Date: Sun, 01 Sep 2024 16:04:14 +0000
-Message-ID: <338840.patch.e3191276d9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] build2: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:15 +0000
+Message-ID: <338840.patch.5d3e7203cea8@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/e3191276d9e36fbffafa2c969b36c1569245510c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/5d3e7203cea89b8db01dc18e7b2447cc6c1f4c92
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested build2 itself with and without __structuredAttrs.
 ---
- pkgs/development/compilers/zig/0.10/setup-hook.sh | 3 ++-
- pkgs/development/compilers/zig/0.11/setup-hook.sh | 3 ++-
- pkgs/development/compilers/zig/0.12/setup-hook.sh | 3 ++-
- pkgs/development/compilers/zig/0.13/setup-hook.sh | 3 ++-
- pkgs/development/compilers/zig/0.9/setup-hook.sh  | 3 ++-
- pkgs/development/compilers/zig/setup-hook.sh      | 3 ++-
- 6 files changed, 12 insertions(+), 6 deletions(-)
+ .../tools/build-managers/build2/setup-hook.sh  | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/compilers/zig/0.10/setup-hook.sh b/pkgs/development/compilers/zig/0.10/setup-hook.sh
-index f9df7e6b558a..0053c5997da6 100644
---- a/pkgs/development/compilers/zig/0.10/setup-hook.sh
-+++ b/pkgs/development/compilers/zig/0.10/setup-hook.sh
-@@ -1,4 +1,4 @@
--# shellcheck shell=bash disable=SC2154,SC2086
-+# shellcheck shell=bash
+diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
+index 1259fabc0548..d5dadfe73253 100644
+--- a/pkgs/development/tools/build-managers/build2/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/build2/setup-hook.sh
+@@ -16,8 +16,8 @@ build2ConfigurePhase() {
+         "config.install.man=${!outputDoc}/share/man"
+         "config.install.sbin=${!outputBin}/sbin"
+         "config.install.bin.mode=755"
+-        $build2ConfigureFlags "${build2ConfigureFlagsArray[@]}"
+     )
++    concatTo flagsArray build2ConfigureFlags build2ConfigureFlagsArray
  
- # shellcheck disable=SC2034
- readonly zigDefaultFlagsArray=(@zig_default_flags@)
-@@ -53,6 +53,7 @@ function zigInstallPhase {
-     runHook postInstall
- }
+     if [ -n "@isTargetDarwin@" ]; then
+         flagsArray+=("config.bin.ld=ld64-lld")
+@@ -35,9 +35,8 @@ build2ConfigurePhase() {
+ build2BuildPhase() {
+     runHook preBuild
  
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" zigSetGlobalCacheDir
+-    local flagsArray=(
+-        $build2BuildFlags "${build2BuildFlagsArray[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray build2BuildFlags build2BuildFlagsArray
  
- if [ -z "${dontUseZigBuild-}" ] && [ -z "${buildPhase-}" ]; then
-diff --git a/pkgs/development/compilers/zig/0.11/setup-hook.sh b/pkgs/development/compilers/zig/0.11/setup-hook.sh
-index f9df7e6b558a..0053c5997da6 100644
---- a/pkgs/development/compilers/zig/0.11/setup-hook.sh
-+++ b/pkgs/development/compilers/zig/0.11/setup-hook.sh
-@@ -1,4 +1,4 @@
--# shellcheck shell=bash disable=SC2154,SC2086
-+# shellcheck shell=bash
+     echo 'build flags' "${flagsArray[@]}"
+     b "${flagsArray[@]}"
+@@ -48,9 +47,8 @@ build2BuildPhase() {
+ build2CheckPhase() {
+     runHook preCheck
  
- # shellcheck disable=SC2034
- readonly zigDefaultFlagsArray=(@zig_default_flags@)
-@@ -53,6 +53,7 @@ function zigInstallPhase {
-     runHook postInstall
- }
+-    local flagsArray=(
+-        $build2CheckFlags "${build2CheckFlags[@]}"
+-    )
++    local flagsArray=()
++    concatTo flagsArray build2CheckFlags build2CheckFlags
  
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" zigSetGlobalCacheDir
+     echo 'check flags' "${flagsArray[@]}"
  
- if [ -z "${dontUseZigBuild-}" ] && [ -z "${buildPhase-}" ]; then
-diff --git a/pkgs/development/compilers/zig/0.12/setup-hook.sh b/pkgs/development/compilers/zig/0.12/setup-hook.sh
-index f9df7e6b558a..0053c5997da6 100644
---- a/pkgs/development/compilers/zig/0.12/setup-hook.sh
-+++ b/pkgs/development/compilers/zig/0.12/setup-hook.sh
-@@ -1,4 +1,4 @@
--# shellcheck shell=bash disable=SC2154,SC2086
-+# shellcheck shell=bash
+@@ -62,10 +60,8 @@ build2CheckPhase() {
+ build2InstallPhase() {
+     runHook preInstall
  
- # shellcheck disable=SC2034
- readonly zigDefaultFlagsArray=(@zig_default_flags@)
-@@ -53,6 +53,7 @@ function zigInstallPhase {
-     runHook postInstall
- }
+-    local flagsArray=(
+-        $build2InstallFlags "${build2InstallFlagsArray[@]}"
+-        ${installTargets:-}
+-    )
++    local flagsArray=()
++    concatTo flagsArray build2InstallFlags build2InstallFlagsArray installTargets
  
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" zigSetGlobalCacheDir
- 
- if [ -z "${dontUseZigBuild-}" ] && [ -z "${buildPhase-}" ]; then
-diff --git a/pkgs/development/compilers/zig/0.13/setup-hook.sh b/pkgs/development/compilers/zig/0.13/setup-hook.sh
-index f9df7e6b558a..0053c5997da6 100644
---- a/pkgs/development/compilers/zig/0.13/setup-hook.sh
-+++ b/pkgs/development/compilers/zig/0.13/setup-hook.sh
-@@ -1,4 +1,4 @@
--# shellcheck shell=bash disable=SC2154,SC2086
-+# shellcheck shell=bash
- 
- # shellcheck disable=SC2034
- readonly zigDefaultFlagsArray=(@zig_default_flags@)
-@@ -53,6 +53,7 @@ function zigInstallPhase {
-     runHook postInstall
- }
- 
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" zigSetGlobalCacheDir
- 
- if [ -z "${dontUseZigBuild-}" ] && [ -z "${buildPhase-}" ]; then
-diff --git a/pkgs/development/compilers/zig/0.9/setup-hook.sh b/pkgs/development/compilers/zig/0.9/setup-hook.sh
-index f9df7e6b558a..0053c5997da6 100644
---- a/pkgs/development/compilers/zig/0.9/setup-hook.sh
-+++ b/pkgs/development/compilers/zig/0.9/setup-hook.sh
-@@ -1,4 +1,4 @@
--# shellcheck shell=bash disable=SC2154,SC2086
-+# shellcheck shell=bash
- 
- # shellcheck disable=SC2034
- readonly zigDefaultFlagsArray=(@zig_default_flags@)
-@@ -53,6 +53,7 @@ function zigInstallPhase {
-     runHook postInstall
- }
- 
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" zigSetGlobalCacheDir
- 
- if [ -z "${dontUseZigBuild-}" ] && [ -z "${buildPhase-}" ]; then
-diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
-index f9df7e6b558a..0053c5997da6 100644
---- a/pkgs/development/compilers/zig/setup-hook.sh
-+++ b/pkgs/development/compilers/zig/setup-hook.sh
-@@ -1,4 +1,4 @@
--# shellcheck shell=bash disable=SC2154,SC2086
-+# shellcheck shell=bash
- 
- # shellcheck disable=SC2034
- readonly zigDefaultFlagsArray=(@zig_default_flags@)
-@@ -53,6 +53,7 @@ function zigInstallPhase {
-     runHook postInstall
- }
- 
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" zigSetGlobalCacheDir
- 
- if [ -z "${dontUseZigBuild-}" ] && [ -z "${buildPhase-}" ]; then
+     echo 'install flags' "${flagsArray[@]}"
+     b install "${flagsArray[@]}"

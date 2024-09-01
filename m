@@ -1,58 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libkeyfinder: 2.2.6 -> 2.2.8
-Date: Sun, 01 Sep 2024 01:53:49 +0000
-Message-ID: <338715.patch.8be51a78a90d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] keyfinder-cli: 1.1.1 -> 1.1.2
+Date: Sun, 01 Sep 2024 01:53:50 +0000
+Message-ID: <338715.patch.fa2686d93924@nixpkgs.nixlore.dev>
 In-Reply-To: <338715@nixpkgs.nixlore.dev>
 References: <338715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338715/commits/8be51a78a90d3625cf8ad520af867d25acfd6269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338715/commits/fa2686d939241cdfe8dbcd493c91eb34c7c5cf36
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Includes fixes for FFmpeg 7.
 ---
- .../libraries/audio/libkeyfinder/default.nix  | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ pkgs/applications/audio/keyfinder-cli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/libkeyfinder/default.nix b/pkgs/development/libraries/audio/libkeyfinder/default.nix
-index 0742297cb69f..d6f16f65df5d 100644
---- a/pkgs/development/libraries/audio/libkeyfinder/default.nix
-+++ b/pkgs/development/libraries/audio/libkeyfinder/default.nix
-@@ -1,30 +1,21 @@
--{ lib, stdenv, fetchpatch, fetchFromGitHub, cmake, fftw, catch2 }:
-+{ lib, stdenv, fetchpatch, fetchFromGitHub, cmake, fftw, catch2_3 }:
+diff --git a/pkgs/applications/audio/keyfinder-cli/default.nix b/pkgs/applications/audio/keyfinder-cli/default.nix
+index 9fe910d85769..1a4ac86cc213 100644
+--- a/pkgs/applications/audio/keyfinder-cli/default.nix
++++ b/pkgs/applications/audio/keyfinder-cli/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, ffmpeg, libkeyfinder }:
++{ lib, stdenv, fetchFromGitHub, ffmpeg_7, libkeyfinder, fftw }:
  
  stdenv.mkDerivation rec {
-   pname = "libkeyfinder";
--  version = "2.2.6";
-+  version = "2.2.8";
+   pname = "keyfinder-cli";
+-  version = "1.1.1";
++  version = "1.1.2";
  
    src = fetchFromGitHub {
-     owner = "mixxxdj";
-     repo = "libkeyfinder";
--    rev = "v${version}";
--    sha256 = "sha256-7w/Wc9ncLinbnM2q3yv5DBtFoJFAM2e9xAUTsqvE9mg=";
-+    rev = version;
-+    hash = "sha256-Et8u5j/ke9u2bwHFriPCCBiXkPel37gwx+kwuViAr4o=";
+     repo = "keyfinder-cli";
+     owner = "EvanPurkhiser";
+     rev = "v${version}";
+-    sha256 = "1mlcygbj3gqii3cz8jd6ks1lz612i4jp0343qjg293xm39fg47ns";
++    hash = "sha256-9/+wzPTaQ5PfPiqTZ5EuHdswXJgfgnvAul/FeeDbbJA=";
    };
  
--  # in main post 2.2.6, see https://github.com/mixxxdj/libkeyfinder/issues/21
--  patches = [
--    (fetchpatch {
--      name = "fix-pkg-config";
--      url = "https://github.com/mixxxdj/libkeyfinder/commit/4e1a5022d4c91e3ecfe9be5c3ac7cc488093bd2e.patch";
--      sha256 = "08llmgp6r11bq5s820j3fs9bgriaibkhq8r3v2av064w66mwp48x";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ ffmpeg libkeyfinder ];
++  buildInputs = [ ffmpeg_7 libkeyfinder fftw ];
  
-   buildInputs = [ fftw ];
- 
--  nativeCheckInputs = [ catch2 ];
-+  nativeCheckInputs = [ catch2_3 ];
- 
-   doCheck = true;
+   makeFlags = [ "PREFIX=$(out)" ];
  

@@ -1,63 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/49] python312Packages.pyatmo: 8.0.3 -> 8.1.0
-Date: Sun, 01 Sep 2024 02:37:30 +0000
-Message-ID: <338722.patch.e7950393af47@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/49] python312Packages.aioswitcher: 3.4.3 -> 4.0.3
+Date: Sun, 01 Sep 2024 02:37:31 +0000
+Message-ID: <338722.patch.2e5066e8709c@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/e7950393af47e97f2d3c1e4e935a3410c0bc3c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/2e5066e8709cd0ae08559a09238cd500b9ea9973
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: jabesq-org/pyatmo@refs/tags/v8.0.3...v8.1.0
+Diff: https://github.com/TomerFi/aioswitcher/compare/refs/tags/3.4.3...4.0.3
 
-Changelog: https://github.com/jabesq/pyatmo/blob/v8.1.0/CHANGELOG.md
+Changelog: https://github.com/TomerFi/aioswitcher/releases/tag/4.0.0
+           https://github.com/TomerFi/aioswitcher/releases/tag/4.0.1
+           https://github.com/TomerFi/aioswitcher/releases/tag/4.0.2
+           https://github.com/TomerFi/aioswitcher/releases/tag/4.0.3
 ---
- .../python-modules/pyatmo/default.nix         | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ .../python-modules/aioswitcher/default.nix    | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index 9d76a23bc780..56deb7369327 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
+index cfdde67b22dd..e8a5c4e3ba29 100644
+--- a/pkgs/development/python-modules/aioswitcher/default.nix
++++ b/pkgs/development/python-modules/aioswitcher/default.nix
+@@ -1,13 +1,15 @@
+ {
+   lib,
++  aiohttp,
+   assertpy,
+   buildPythonPackage,
+   fetchFromGitHub,
++  freezegun,
+   poetry-core,
++  pycryptodome,
+   pytest-asyncio,
+   pytest-mockservers,
+   pytest-resource-path,
+-  pytest-sugar,
+   pytestCheckHook,
+   pythonAtLeast,
+   pythonOlder,
+@@ -16,21 +18,28 @@
  
  buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "8.0.3";
-+  version = "8.1.0";
+   pname = "aioswitcher";
+-  version = "3.4.3";
++  version = "4.0.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -26,20 +26,18 @@ buildPythonPackage rec {
-     owner = "jabesq";
-     repo = "pyatmo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FnDXj+bY/TMdengnxgludXUTiZw9wpeFiNbWTIxrlzw=";
-+    hash = "sha256-SRuBV7XWt4Myks7kbUzGAscggspUbRoLOvYNiorF8To=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "TomerFi";
+-    repo = pname;
++    repo = "aioswitcher";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-yKHSExtnO9m8Tc3BmCqV8tJs59ynKOqUmekaOatGRTc=";
++    hash = "sha256-QSnroxVHlfZd6QDaqUTMyoctiEsxWmGmFxzql1YIAD0=";
    };
  
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "oauthlib~=3.1" "oauthlib" \
--      --replace "requests~=2.24" "requests"
--  '';
--
--  pythonRelaxDeps = [ "requests-oauthlib" ];
-+  pythonRelaxDeps = [
-+    "oauthlib"
-+    "requests-oauthlib"
-+    "requests"
+   __darwinAllowLocalNetworking = true;
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [ "aiohttp" ];
++
++  dependencies = [
++    aiohttp
++    pycryptodome
 +  ];
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
+   preCheck = ''
+     export TZ=Asia/Jerusalem
+@@ -38,10 +47,10 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     oauthlib
-     requests
+   nativeCheckInputs = [
+     assertpy
++    freezegun
+     pytest-asyncio
+     pytest-mockservers
+     pytest-resource-path
+-    pytest-sugar
+     pytestCheckHook
+     time-machine
+   ];

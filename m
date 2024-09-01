@@ -1,69 +1,36 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] scons: support structuredAttrs in setup hook
-Date: Sun, 01 Sep 2024 16:04:17 +0000
-Message-ID: <338840.patch.4a48b9242cbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] scons: add missing checkTarget in setup hook
+Date: Sun, 01 Sep 2024 16:04:18 +0000
+Message-ID: <338840.patch.5c740315edac@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/4a48b9242cbe9bd8aaf3d630d78784c62ec461ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/5c740315edaca42781cb0cf5a3b924d7cb61e965
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested swiften with and without __structuredAttrs.
+The checkTarget variable is explicitly tested before, but not passed to
+scons.
+
+This was apparently missed in the initial commit for that setupHook in
+#50293.
 ---
- pkgs/by-name/sc/scons/setup-hook.sh | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/by-name/sc/scons/setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sc/scons/setup-hook.sh b/pkgs/by-name/sc/scons/setup-hook.sh
-index bfd8f3cc07b9..ea9b919fce21 100644
+index ea9b919fce21..3cdb7da42453 100644
 --- a/pkgs/by-name/sc/scons/setup-hook.sh
 +++ b/pkgs/by-name/sc/scons/setup-hook.sh
-@@ -8,14 +8,13 @@ sconsBuildPhase() {
-     fi
- 
-     if [ -z "${dontAddPrefix:-}" ] && [ -n "$prefix" ]; then
--        buildFlags="${prefixKey:-prefix=}$prefix $buildFlags"
-+        prependToVar buildFlags "${prefixKey:-prefix=}$prefix"
-     fi
- 
-     local flagsArray=(
-       ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}
--      $sconsFlags ${sconsFlagsArray[@]}
--      $buildFlags ${buildFlagsArray[@]}
-     )
-+    concatTo flagsArray sconsFlags sconsFlagsArray buildFlags buildFlagsArray
- 
-     echoCmd 'scons build flags' "${flagsArray[@]}"
-     scons "${flagsArray[@]}"
-@@ -31,15 +30,13 @@ sconsInstallPhase() {
-     fi
- 
-     if [ -z "${dontAddPrefix:-}" ] && [ -n "$prefix" ]; then
--        installFlags="${prefixKey:-prefix=}$prefix $installFlags"
-+        prependToVar installFlags "${prefixKey:-prefix=}$prefix"
-     fi
- 
-     local flagsArray=(
-         ${enableParallelInstalling:+-j${NIX_BUILD_CORES}}
--        $sconsFlags ${sconsFlagsArray[@]}
--        $installFlags ${installFlagsArray[@]}
--        ${installTargets:-install}
-     )
-+    concatTo flagsArray sconsFlags sconsFlagsArray installFlags installFlagsArray installTargets=install
- 
-     echoCmd 'scons install flags' "${flagsArray[@]}"
-     scons "${flagsArray[@]}"
-@@ -63,9 +60,8 @@ sconsCheckPhase() {
-     else
+@@ -61,7 +61,7 @@ sconsCheckPhase() {
          local flagsArray=(
              ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
--            $sconsFlags ${sconsFlagsArray[@]}
--            ${checkFlagsArray[@]}
          )
-+        concatTo flagsArray sconsFlags sconsFlagsArray checkFlagsArray
+-        concatTo flagsArray sconsFlags sconsFlagsArray checkFlagsArray
++        concatTo flagsArray sconsFlags sconsFlagsArray checkFlagsArray checkTarget
  
          echoCmd 'scons check flags' "${flagsArray[@]}"
          scons "${flagsArray[@]}"

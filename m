@@ -1,27 +1,44 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olm: mark as vulnerable
-Date: Sun, 01 Sep 2024 11:14:03 +0000
-Message-ID: <334638.rc1740075334@nixpkgs.nixlore.dev>
-In-Reply-To: <334638.rc1719140829@nixpkgs.nixlore.dev>
-References: <334638@nixpkgs.nixlore.dev> <334638.rc1719140829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.1.4 -> 4.1.5
+Date: Sun, 01 Sep 2024 11:20:56 +0000
+Message-ID: <334789.r2274341555@nixpkgs.nixlore.dev>
+In-Reply-To: <334789@nixpkgs.nixlore.dev>
+References: <334789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638#discussion_r1740075334
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334789#pullrequestreview-2274341555
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
-> @@ -27,5 +27,43 @@ stdenv.mkDerivation rec {
-> [...]
-> +      * The libolm deprecation notice:
-> +        <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/README.md#important-libolm-is-now-deprecated>
-> +
-> +      * The warning from the cryptography code used by libolm:
-> +        <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/lib/crypto-algorithms/README.md>
-> +
-> +      * The blog post disclosing the details of the known vulnerabilities:
-> +        <https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/>
+Approved.
 
-The message was adjusted in https://github.com/NixOS/nixpkgs/pull/338006
+Not sure what the warning is about
+```
+singularity-image-hello-cowsay.sif> WARNING: Unable to get key server client configuration: error making request to server: Get "https://cloud.sylabs.io/assets/config/config.prod.json": dial tcp: lookup cloud.sylabs.io on [::1]:53: read udp [::1]:57137->[::1]:53: read: connection refused
+```
+but both image building and running works on NixOS (x86_64-linux)
+```
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+INFO:    Mounting image with FUSE.
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+ _______________
+< Hello, world! >
+ ---------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+```
+LGTM!
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

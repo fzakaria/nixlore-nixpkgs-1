@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rospo: init at 0.12.1
-Date: Sun, 01 Sep 2024 16:23:53 +0000
-Message-ID: <332753.merged.1725207833@nixpkgs.nixlore.dev>
-In-Reply-To: <332753@nixpkgs.nixlore.dev>
-References: <332753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.dbus: init at 0.10.0
+Date: Sun, 01 Sep 2024 17:09:05 +0000
+Message-ID: <333053.c2323428521@nixpkgs.nixlore.dev>
+In-Reply-To: <333053@nixpkgs.nixlore.dev>
+References: <333053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333053#issuecomment-2323428521
+X-GitHub-Login: DarkKronicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bff70a9a0a62ea4b28ca4550e963607cb3076e91.
+Rebased and updated to use the newer nushell version. ~~Added IOKit for Darwin because it failed to build, not sure if it needs CoreFoundation or Foundation.~~
+
+EDIT: looks like it all builds now

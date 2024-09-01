@@ -1,22 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.8.2 -> 2024.8.3
-Date: Sun, 01 Sep 2024 05:22:27 +0000
-Message-ID: <338440.c2323173656@nixpkgs.nixlore.dev>
-In-Reply-To: <338440@nixpkgs.nixlore.dev>
-References: <338440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
+Date: Sun, 01 Sep 2024 05:25:58 +0000
+Message-ID: <338334.c2323174370@nixpkgs.nixlore.dev>
+In-Reply-To: <338334@nixpkgs.nixlore.dev>
+References: <338334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338440#issuecomment-2323173656
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2323174370
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338440` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > Also, I want to contribute a package to Nixpkgs that requires both `scipy` along with `numpy_2`, and not `numpy_1` - for that package it wouldn't be suitable to use `packageOverrides` - as that will still cause collisions.
+> 
+> Is that because SciPy doesn't yet support NumPy 2?
 
-  4 packages built:
+Scipy does support Numpy 2:
 
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
+https://github.com/scipy/scipy/blob/v1.14.1/pyproject.toml#L32-L39
+
+> You wouldn't have to once there is a top-level package in Nixpkgs using the same overrides so Hydra builds them.
+
+If I understand you correctly, then you are supporting the idea of https://github.com/NixOS/nixpkgs/pull/327437 , which I got convinced is not that good.

@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.apsystems-ez1: 1.3.3 -> 2.3.0
-Date: Sun, 01 Sep 2024 04:30:26 +0000
-Message-ID: <332762.merged.1725165026@nixpkgs.nixlore.dev>
-In-Reply-To: <332762@nixpkgs.nixlore.dev>
-References: <332762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rospo: init at 0.12.1
+Date: Sun, 01 Sep 2024 10:43:46 +0000
+Message-ID: <332753.c2323281004@nixpkgs.nixlore.dev>
+In-Reply-To: <332753@nixpkgs.nixlore.dev>
+References: <332753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332762
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332753#issuecomment-2323281004
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1934

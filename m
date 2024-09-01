@@ -1,15 +1,29 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-icon-theme: 2024-02-28 -> 2024-08-31
-Date: Sun, 01 Sep 2024 02:01:09 +0000
-Message-ID: <338677.merged.1725156069@nixpkgs.nixlore.dev>
-In-Reply-To: <338677@nixpkgs.nixlore.dev>
-References: <338677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] (deprecated) stardrop: init at 1.2.1
+Date: Sun, 01 Sep 2024 02:02:03 +0000
+Message-ID: <338661.rc1739951288@nixpkgs.nixlore.dev>
+In-Reply-To: <338661.patch.d449a5a46bc5@nixpkgs.nixlore.dev>
+References: <338661@nixpkgs.nixlore.dev> <338661.patch.d449a5a46bc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338677
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338661#discussion_r1739951288
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ea3418b171ba790b70dbc7695183eb3cf882afd.
+> diff --git a/pkgs/by-name/st/stardrop/package.nix b/pkgs/by-name/st/stardrop/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +buildDotnetModule rec {
+> +  pname = "stardrop";
+> +  version = "1.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Floogen";
+> +    repo = "${pname}";
+
+```suggestion
+    repo = "stardrop";
+```

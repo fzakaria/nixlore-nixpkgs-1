@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.kanata: fix utils
-Date: Sun, 01 Sep 2024 20:14:02 +0000
-Message-ID: <338859.c2323483332@nixpkgs.nixlore.dev>
-In-Reply-To: <338859@nixpkgs.nixlore.dev>
-References: <338859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: fix build
+Date: Sun, 01 Sep 2024 20:14:28 +0000
+Message-ID: <338836.r2274480828@nixpkgs.nixlore.dev>
+In-Reply-To: <338836@nixpkgs.nixlore.dev>
+References: <338836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338859#issuecomment-2323483332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338836#pullrequestreview-2274480828
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 338836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/services-kanata-attribute-lib-missing/51476/2
+  1 package built:
+
+- xdg-desktop-portal-hyprland

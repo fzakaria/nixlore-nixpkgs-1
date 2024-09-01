@@ -1,35 +1,25 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: disable flaky tests
-Date: Sun, 01 Sep 2024 14:16:01 +0000
-Message-ID: <327323.c2323359249@nixpkgs.nixlore.dev>
-In-Reply-To: <327323@nixpkgs.nixlore.dev>
-References: <327323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pythonqwt: init at 0.12.7
+Date: Sun, 01 Sep 2024 16:15:12 +0000
+Message-ID: <327446.rc1740156091@nixpkgs.nixlore.dev>
+In-Reply-To: <327446.patch.97fb6ff0a657@nixpkgs.nixlore.dev>
+References: <327446@nixpkgs.nixlore.dev> <327446.patch.97fb6ff0a657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327323#issuecomment-2323359249
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327446#discussion_r1740156091
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra [build](https://hydra.nixos.org/build/268354064/nixlog/1) :
-> 
-> ```
-> =========================== short test summary info ============================
-> FAILED gcore/vsiaz.py::test_vsiaz_fake_write - TypeError: Failed expected string as 'msg' parameter, got 'int' instead.
-> Perhaps you meant to use a mark?
-> FAILED gcore/vsioss.py::test_vsioss_6 - AssertionError: /vsioss/oss_fake_bucket4/large_file_completemultipart_403_error.bin
-> assert 0 == 1048577
-> = 2 failed, 11209 passed, 2684 skipped, 11 deselected, 6 xfailed, 8 warnings in 543.32s (0:09:03) =
-> 100 - done.
-> ```
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13513,6 +13517,8 @@ self: super: with self; {
+>  
+>    qmk-dotty-dict = callPackage ../development/python-modules/qmk-dotty-dict { };
+>  
+> +  qwt = callPackage ../development/python-modules/qwt { };
 
-Same here: https://hydra.nixos.org/build/270279945/nixlog/1/tail
-
+```suggestion
+  pythonqwt = callPackage ../development/python-modules/pythonqwt { };
 ```
-=========================== short test summary info ============================
-FAILED gcore/vsiaz.py::test_vsiaz_fake_write - TypeError: Failed expected string as 'msg' parameter, got 'int' instead.
-Perhaps you meant to use a mark?
-= 1 failed, 12783 passed, 1425 skipped, 6 deselected, 6 xfailed, 8 warnings in 869.79s (0:14:29) =
-100 - done.
-```
+https://pypi.org/project/PythonQwt/ exists but https://pypi.org/project/qwt/ doesn't

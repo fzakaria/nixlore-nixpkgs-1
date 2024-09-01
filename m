@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.75 -> 1.11.76
-Date: Sun, 01 Sep 2024 09:00:10 +0000
-Message-ID: <337906.r2274249014@nixpkgs.nixlore.dev>
-In-Reply-To: <337906@nixpkgs.nixlore.dev>
-References: <337906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats.libraries.bats-detik: 1.3.0 -> 1.3.2
+Date: Sun, 01 Sep 2024 10:15:05 +0000
+Message-ID: <338040.c2323270626@nixpkgs.nixlore.dev>
+In-Reply-To: <338040@nixpkgs.nixlore.dev>
+References: <338040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337906#pullrequestreview-2274249014
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338040#issuecomment-2323270626
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4498

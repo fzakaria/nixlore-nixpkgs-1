@@ -1,85 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python312Packages.pyjwt: 2.8.0 -> 2.9.0
-Date: Sun, 01 Sep 2024 16:03:34 +0000
-Message-ID: <338840.patch.cf2eaa548152@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] libinput: 1.26.1 -> 1.26.2
+Date: Sun, 01 Sep 2024 16:03:35 +0000
+Message-ID: <338840.patch.84762ac4d0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/cf2eaa548152f7d5a0fffdc2aecec821c67a4a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/84762ac4d0bd7a0da97aa8945020c39268d6155c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpadilla/pyjwt/compare/refs/tags/2.8.0...2.9.0
-
-Changelog: https://github.com/jpadilla/pyjwt/blob/2.9.0/CHANGELOG.rst
+Changes: https://lists.freedesktop.org/archives/wayland-devel/2024-August/043706.html
 ---
- .../python-modules/pyjwt/default.nix          | 30 ++++++++-----------
- 1 file changed, 13 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index 62c9c8c859db..2dee3c550a12 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
-   cryptography,
-   pytestCheckHook,
-@@ -13,38 +13,34 @@
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 1628cb679d22..0021f08aa5e2 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -45,7 +45,7 @@ in
  
- buildPythonPackage rec {
-   pname = "pyjwt";
--  version = "2.8.0";
--  format = "pyproject";
-+  version = "2.9.0";
-+  pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "libinput";
+-  version = "1.26.1";
++  version = "1.26.2";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+   outputs = [ "bin" "out" "dev" ];
  
--  src = fetchPypi {
--    pname = "PyJWT";
--    inherit version;
--    hash = "sha256-V+KNFW49XBAIjgxoq7kL+sPfgrQKcb0NqiDGXM1cI94=";
-+  src = fetchFromGitHub {
-+    owner = "jpadilla";
-+    repo = "pyjwt";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-z1sqaSeign0ZDFcg94cli0fIVBxcK14VUlgP+mSaxRA=";
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     owner = "libinput";
+     repo = "libinput";
+     rev = version;
+-    hash = "sha256-3iWKqg9HSicocDAyp1Lk87nBbj+Slg1/e1VKEOIQkyQ=";
++    hash = "sha256-Ly832W2U38JuXiqvt6e7u3APynrmwi4Ns98bBdTBnP8=";
    };
  
--  postPatch = ''
--    sed -i '/types-cryptography/d' setup.cfg
--  '';
--
-   outputs = [
-     "out"
-     "doc"
-   ];
- 
-+  build-system = [ setuptools ];
-+
-   nativeBuildInputs = [
--    setuptools
-     sphinxHook
-     sphinx-rtd-theme
-     zope-interface
-   ];
- 
--  passthru.optional-dependencies.crypto = [ cryptography ];
-+  optional-dependencies.crypto = [ cryptography ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ] ++ (lib.flatten (lib.attrValues passthru.optional-dependencies));
-+  nativeCheckInputs = [ pytestCheckHook ] ++ (lib.flatten (lib.attrValues optional-dependencies));
- 
-   disabledTests = [
-     # requires internet connection
+   patches = [

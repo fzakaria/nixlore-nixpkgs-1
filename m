@@ -1,39 +1,37 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.grpcio-status: 1.62.2 -> 1.62.3
-Date: Sun, 01 Sep 2024 21:50:43 +0000
-Message-ID: <338895.patch.2403d2b662a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.grpcio-tools: 1.62.2 -> 1.62.3
+Date: Sun, 01 Sep 2024 21:50:44 +0000
+Message-ID: <338895.patch.87689c772893@nixpkgs.nixlore.dev>
 In-Reply-To: <338895@nixpkgs.nixlore.dev>
 References: <338895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338895/commits/2403d2b662a2ee531ac7d5a5df4766a999d2b360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338895/commits/87689c772893b4d00f8fcfa91e1f9620cb20be61
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
-index c587948f185f..de9631d6876f 100644
---- a/pkgs/development/python-modules/grpcio-status/default.nix
-+++ b/pkgs/development/python-modules/grpcio-status/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index d98f1bee9ee2..396f3cdef481 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "grpcio-status";
+   pname = "grpcio-tools";
 -  version = "1.62.2";
 +  version = "1.62.3";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-YuG/ywICWhzXNzKi0zZy0+nQ300hwSxR4LvK8JurdCo=";
-+    hash = "sha256-KJvdeyRZeUoSz5XcDLcnvUoXQsN72CP3YCNsk35TpIU=";
+-    hash = "sha256-X9XhWCtnjmuUHuX1gJNAvl4HJGkd9SmaroImZA+U4Y8=";
++    hash = "sha256-fHE2AVw9YsPu9JPvq6+eM4Dj5m0k7o6UwBy3E3f1eDM=";
    };
  
    postPatch = ''

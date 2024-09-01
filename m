@@ -1,49 +1,74 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: use nix*Log functions
-Date: Sun, 01 Sep 2024 12:11:57 +0000
-Message-ID: <338789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: use nix*Log functions
+Date: Sun, 01 Sep 2024 12:11:58 +0000
+Message-ID: <338789.patch.d8464754cdc7@nixpkgs.nixlore.dev>
+In-Reply-To: <338789@nixpkgs.nixlore.dev>
+References: <338789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338789/commits/d8464754cdc7f9bc868180329dcb27f258e58b4e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 They are cleaner than echoCmd.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/meson/setup-hook.sh | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338789
-base-commit: 314c106a97ea30d259439b0374a1cb147e9cccd4
+diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
+index 55ea8b5c1d97..db5349580ffa 100644
+--- a/pkgs/by-name/me/meson/setup-hook.sh
++++ b/pkgs/by-name/me/meson/setup-hook.sh
+@@ -26,21 +26,23 @@ mesonConfigurePhase() {
+ 
+     concatTo flagsArray mesonFlags mesonFlagsArray
+ 
+-    echoCmd 'mesonConfigurePhase flags' "${flagsArray[@]}"
++    nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+ 
+     meson setup build "${flagsArray[@]}"
+-    cd build || { echoCmd 'mesonConfigurePhase' "could not cd to build"; exit 1; }
++    cd build || { nixErrorLog "${FUNCNAME[0]}: could not cd to build"; exit 1; }
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
+         enableParallelBuilding=1
+-        echoCmd 'mesonConfigurePhase' "enabled parallel building"
++        nixInfoLog "${FUNCNAME[0]}: enabled parallel building"
+     fi
+ 
+     if [[ ${checkPhase-ninjaCheckPhase} = ninjaCheckPhase && -z $dontUseMesonCheck ]]; then
+         checkPhase=mesonCheckPhase
++        nixInfoLog "${FUNCNAME[0]}: set checkPhase to mesonCheckPhase"
+     fi
+     if [[ ${installPhase-ninjaInstallPhase} = ninjaInstallPhase && -z $dontUseMesonInstall ]]; then
+         installPhase=mesonInstallPhase
++        nixInfoLog "${FUNCNAME[0]}: set installPhase to mesonInstallPhase"
+     fi
+ 
+     runHook postConfigure
+@@ -52,7 +54,7 @@ mesonCheckPhase() {
+     local flagsArray=()
+     concatTo flagsArray mesonCheckFlags mesonCheckFlagsArray
+ 
+-    echoCmd 'mesonCheckPhase flags' "${flagsArray[@]}"
++    nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+     meson test --no-rebuild --print-errorlogs "${flagsArray[@]}"
+ 
+     runHook postCheck
+@@ -68,7 +70,7 @@ mesonInstallPhase() {
+     fi
+     concatTo flagsArray mesonInstallFlags mesonInstallFlagsArray
+ 
+-    echoCmd 'mesonInstallPhase flags' "${flagsArray[@]}"
++    nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+     meson install --no-rebuild "${flagsArray[@]}"
+ 
+     runHook postInstall
+@@ -78,4 +80,5 @@ if [ -z "${dontUseMesonConfigure-}" ] && [ -z "${configurePhase-}" ]; then
+     # shellcheck disable=SC2034
+     setOutputFlags=
+     configurePhase=mesonConfigurePhase
++    nixInfoLog "${FUNCNAME[0]}: set configurePhase to mesonConfigurePhase"
+ fi

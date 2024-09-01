@@ -1,61 +1,86 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] liberasurecode: add passthru.tests.pkg-config, meta.pkgConfigModules
-Date: Sun, 01 Sep 2024 19:45:47 +0000
-Message-ID: <338883.patch.f510a49e54ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.pyeclib: unstable-2022-03-11 -> 1.6.1
+Date: Sun, 01 Sep 2024 19:45:48 +0000
+Message-ID: <338883.patch.9d60285f7970@nixpkgs.nixlore.dev>
 In-Reply-To: <338883@nixpkgs.nixlore.dev>
 References: <338883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338883/commits/f510a49e54ed793cbe7a258e19b7ae5595c326b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338883/commits/9d60285f79704e3aaa1565ef2202fee001926673
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/openstack/pyeclib/compare/b50040969a03f7566ffcb468336e875d21486113...1.6.1
 ---
- pkgs/by-name/li/liberasurecode/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/pyeclib/default.nix        | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/li/liberasurecode/package.nix b/pkgs/by-name/li/liberasurecode/package.nix
-index e2ae9d380f83..1f4cb055cc99 100644
---- a/pkgs/by-name/li/liberasurecode/package.nix
-+++ b/pkgs/by-name/li/liberasurecode/package.nix
-@@ -5,10 +5,11 @@
-   doxygen,
+diff --git a/pkgs/development/python-modules/pyeclib/default.nix b/pkgs/development/python-modules/pyeclib/default.nix
+index 70fb7aeb5975..0ada1b1306bd 100644
+--- a/pkgs/development/python-modules/pyeclib/default.nix
++++ b/pkgs/development/python-modules/pyeclib/default.nix
+@@ -2,32 +2,41 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
++  distutils,
    fetchFromGitHub,
-   installShellFiles,
-+  testers,
-   zlib,
+   liberasurecode,
++  pytestCheckHook,
++  setuptools,
+   six,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "liberasurecode";
-   version = "1.6.4";
+ buildPythonPackage rec {
+   pname = "pyeclib";
+-  version = "unstable-2022-03-11";
+-  format = "setuptools";
++  version = "1.6.1";
++  pyproject = true;
  
-@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "openstack";
-     repo = "liberasurecode";
--    rev = "refs/tags/${version}";
-+    rev = "refs/tags/${finalAttrs.version}";
-     hash = "sha256-KYXlRjUudWhFbhyv9V1fmqwBw3/vTBfusxafaNG+Q40=";
+     repo = "pyeclib";
+-    rev = "b50040969a03f7566ffcb468336e875d21486113";
+-    hash = "sha256-nYYjocStC0q/MC6pum3J4hlXiu/R5xODwIE97Ho3iEY=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-pa3majZ68+DQGtgGCpZVRshof+w9jvpxreo4dkckLXk=";
    };
  
-@@ -56,10 +57,15 @@ stdenv.mkDerivation rec {
- 
-   checkTarget = "test";
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
+   postPatch = ''
+     # patch dlopen call
+     substituteInPlace src/c/pyeclib_c/pyeclib_c.c \
+-      --replace "liberasurecode.so" "${liberasurecode}/lib/liberasurecode.so"
++      --replace-fail "liberasurecode.so" "${liberasurecode}/lib/liberasurecode.so"
 +
-   meta = with lib; {
-     description = "Erasure Code API library written in C with pluggable Erasure Code backends";
-     homepage = "https://github.com/openstack/liberasurecode";
-     license = licenses.bsd2;
-     maintainers = teams.openstack.members;
-+    pkgConfigModules = [ "erasurecode-1" ];
-   };
--}
-+})
+     # python's platform.platform() doesn't return "Darwin" (anymore?)
+     substituteInPlace setup.py \
+-      --replace '"Darwin"' '"macOS"'
++      --replace-fail '"Darwin"' '"macOS"'
+   '';
+ 
++  build-system = [
++    distutils
++    setuptools
++  ];
++
+   preBuild =
+     let
+       ldLibraryPathEnvName = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+@@ -37,9 +46,12 @@ buildPythonPackage rec {
+       export ${ldLibraryPathEnvName}="${lib.makeLibraryPath [ liberasurecode ]}"
+     '';
+ 
+-  buildInputs = [ liberasurecode ];
++  dependencies = [ liberasurecode ];
+ 
+-  nativeCheckInputs = [ six ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    six
++  ];
+ 
+   pythonImportsCheck = [ "pyeclib" ];
+ 

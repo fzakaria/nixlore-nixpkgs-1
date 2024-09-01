@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 276 -> 277
-Date: Sun, 01 Sep 2024 19:18:19 +0000
-Message-ID: <338573.merged.1725218299@nixpkgs.nixlore.dev>
-In-Reply-To: <338573@nixpkgs.nixlore.dev>
-References: <338573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: disable update notification
+Date: Sun, 01 Sep 2024 19:20:28 +0000
+Message-ID: <338703.r2274473845@nixpkgs.nixlore.dev>
+In-Reply-To: <338703@nixpkgs.nixlore.dev>
+References: <338703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338573
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#pullrequestreview-2274473845
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c902a9e88cce62e0bbe0ef9069596a8a210c011.
+Changes requested.
+
+I am not sure if I have even seen the update available notification on Linux? Are you seeing this on Darwin? 
+
+Regardless I think there is a policy that we could turn on to disable auto updates via `programs.chromium`.
+
+https://chromeenterprise.google/policies/#DeviceAutoUpdateDisabled

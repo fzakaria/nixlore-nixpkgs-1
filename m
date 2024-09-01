@@ -1,23 +1,56 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
-Date: Sun, 01 Sep 2024 14:51:45 +0000
-Message-ID: <338768.c2323376459@nixpkgs.nixlore.dev>
-In-Reply-To: <338768@nixpkgs.nixlore.dev>
-References: <338768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] tomlplusplus: improve derivation
+Date: Sun, 01 Sep 2024 14:52:07 +0000
+Message-ID: <338825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2323376459
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338825
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy I reached out on Matrix afterwards, it is not a communication error. They fully understand that I'm using the latest release, but they don't want to make a new release with the fixes, and maybe, maybe not, 0.3.2 does not contain the fixes (even though as you state, the issue was closed before a release was made). I've added a screenshot with the very short "correspondence" :)
+## Description of changes
 
-![image](https://github.com/user-attachments/assets/7d1703e2-af0f-4cb6-8bac-d8c2b7102c38)
+General improvements to the tomlplusplus package.
 
-Yeah, that statement is also what worries me quite a lot. This might just be an edge case, that's _very_annoying (see screenshot in my linked issue in the first comment), and maybe it's not a problem in the future.
+Highlights:
+- Add `meta.pkgConfigModules`
+- Add `passthru.tests.pkg-config`
+- Add `passthru.updateScript`
+- Add tests
+- Add example programs
 
-Whatever way we end up going, having the `updateScript` would be nice for the future anyways (we can just change it to track releases, depending on what we figure out here).
+## Things done
 
-I originally opened this PR as a way of getting feedback. Should have been an issue instead maybe, but I've changed the status to reflect it's WIP :)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338825
+base-commit: d6f0877911fb00156de233bba894768b0b1bdfcd

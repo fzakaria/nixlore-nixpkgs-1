@@ -1,49 +1,70 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postprocessd: init at 0.3.0
-Date: Sun, 01 Sep 2024 12:36:16 +0000
-Message-ID: <338795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] megapixels: search for postprocessing programs in NixOS specific global location
+Date: Sun, 01 Sep 2024 12:36:17 +0000
+Message-ID: <338795.patch.5d9936f63772@nixpkgs.nixlore.dev>
+In-Reply-To: <338795@nixpkgs.nixlore.dev>
+References: <338795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795/commits/5d9936f637728569c6752319d57a268442737fc6
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add postprocessd, a queueing Megapixels post-processor.
-Also patch Megapixels to be able to use the new postprocessor if it is installed globally. See the long comment in the code for a more detailed description and a discussion of tradeoffs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/megapixels/package.nix        |  6 +++++
+ ...rs-in-NixOS-specific-global-location.patch | 27 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338795
-base-commit: d25ccf9c58373fd303083218b146d75d063569fa
+diff --git a/pkgs/by-name/me/megapixels/package.nix b/pkgs/by-name/me/megapixels/package.nix
+index 91bd2b302b94..34eefdcbf139 100644
+--- a/pkgs/by-name/me/megapixels/package.nix
++++ b/pkgs/by-name/me/megapixels/package.nix
+@@ -54,6 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
+     zbar
+   ];
+ 
++  patches = [
++    # In the settings menu of Megapixels the user can select a different postprocessing script. The path to the script is then stored in a dconf setting. If the path changes, for example because it is in the Nix store and a dependency of the postprocessor changes, Megapixels will try to use this now non-existing old path. This will cause Megapixels to not save any images that were taken until the user opens the settings again and selects a postprocessor again. Using a global path allows the setting to keep working.
++    # Note that this patch only fixes the issue for external postprocessors like postprocessd but the postprocessor script that comes with Megapixels is still refered to by the Nix store path.
++    ./search-for-postprocessors-in-NixOS-specific-global-location.patch
++  ];
++
+   postInstall = ''
+     glib-compile-schemas $out/share/glib-2.0/schemas
+   '';
+diff --git a/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
+new file mode 100644
+index 000000000000..85320316de02
+--- /dev/null
++++ b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
+@@ -0,0 +1,27 @@
++--- a/src/process_pipeline.c
+++++ b/src/process_pipeline.c
++@@ -179,10 +179,10 @@ mp_process_find_all_processors(GtkListStore *store)
++                         store, &iter, 0, buffer, 1, "(built-in) postprocess.sh", -1);
++         }
++ 
++-        // Find extra packaged postprocessor scripts
++-        // These should be packaged in
++-        // /usr/share/megapixels/postprocessor.d/executable
++-        sprintf(buffer, "%s/megapixels/postprocessor.d", DATADIR);
+++        // Find extra system postprocessor scripts
+++        // These should be accessible in
+++        // /run/current-system/sw/share/megapixels/postprocessor.d/executable
+++        sprintf(buffer, "/run/current-system/sw/share/megapixels/postprocessor.d");
++         DIR *d;
++         struct dirent *dir;
++         d = opendir(buffer);
++@@ -192,8 +192,7 @@ mp_process_find_all_processors(GtkListStore *store)
++                                 continue;
++                         }
++                         sprintf(buffer,
++-                                "%s/megapixels/postprocessor.d/%s",
++-                                DATADIR,
+++                                "/run/current-system/sw/share/megapixels/postprocessor.d/%s",
++                                 dir->d_name);
++                         gtk_list_store_insert(store, &iter, -1);
++                         gtk_list_store_set(

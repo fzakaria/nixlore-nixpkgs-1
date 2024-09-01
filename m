@@ -1,70 +1,70 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] build2: support structuredAttrs in setup hook
-Date: Sun, 01 Sep 2024 16:04:15 +0000
-Message-ID: <338840.patch.5d3e7203cea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] build2: shellcheck setup hook
+Date: Sun, 01 Sep 2024 16:04:16 +0000
+Message-ID: <338840.patch.b42b649581b9@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/5d3e7203cea89b8db01dc18e7b2447cc6c1f4c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/b42b649581b9f845173bc7c6727aa2536c30f350
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested build2 itself with and without __structuredAttrs.
 ---
- .../tools/build-managers/build2/setup-hook.sh  | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../tools/build-managers/build2/setup-hook.sh      | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-index 1259fabc0548..d5dadfe73253 100644
+index d5dadfe73253..ba6b616cf417 100644
 --- a/pkgs/development/tools/build-managers/build2/setup-hook.sh
 +++ b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-@@ -16,8 +16,8 @@ build2ConfigurePhase() {
-         "config.install.man=${!outputDoc}/share/man"
-         "config.install.sbin=${!outputBin}/sbin"
-         "config.install.bin.mode=755"
--        $build2ConfigureFlags "${build2ConfigureFlagsArray[@]}"
-     )
-+    concatTo flagsArray build2ConfigureFlags build2ConfigureFlagsArray
+@@ -1,3 +1,5 @@
++# shellcheck shell=bash
++
+ build2ConfigurePhase() {
+     runHook preConfigure
  
+@@ -19,6 +21,7 @@ build2ConfigurePhase() {
+     )
+     concatTo flagsArray build2ConfigureFlags build2ConfigureFlagsArray
+ 
++    # shellcheck disable=SC2157
      if [ -n "@isTargetDarwin@" ]; then
          flagsArray+=("config.bin.ld=ld64-lld")
-@@ -35,9 +35,8 @@ build2ConfigurePhase() {
- build2BuildPhase() {
-     runHook preBuild
- 
--    local flagsArray=(
--        $build2BuildFlags "${build2BuildFlagsArray[@]}"
--    )
-+    local flagsArray=()
-+    concatTo flagsArray build2BuildFlags build2BuildFlagsArray
- 
-     echo 'build flags' "${flagsArray[@]}"
-     b "${flagsArray[@]}"
-@@ -48,9 +47,8 @@ build2BuildPhase() {
- build2CheckPhase() {
-     runHook preCheck
- 
--    local flagsArray=(
--        $build2CheckFlags "${build2CheckFlags[@]}"
--    )
-+    local flagsArray=()
-+    concatTo flagsArray build2CheckFlags build2CheckFlags
+         flagsArray+=("config.cc.loptions+=-fuse-ld=lld")
+@@ -52,7 +55,7 @@ build2CheckPhase() {
  
      echo 'check flags' "${flagsArray[@]}"
  
-@@ -62,10 +60,8 @@ build2CheckPhase() {
- build2InstallPhase() {
-     runHook preInstall
+-    b test ${build2Dir:-.} "${flagsArray[@]}"
++    b test "${build2Dir:-.}" "${flagsArray[@]}"
  
--    local flagsArray=(
--        $build2InstallFlags "${build2InstallFlagsArray[@]}"
--        ${installTargets:-}
--    )
-+    local flagsArray=()
-+    concatTo flagsArray build2InstallFlags build2InstallFlagsArray installTargets
+     runHook postCheck
+ }
+@@ -69,19 +72,20 @@ build2InstallPhase() {
+     runHook postInstall
+ }
  
-     echo 'install flags' "${flagsArray[@]}"
-     b install "${flagsArray[@]}"
+-if [ -z "${dontUseBuild2Configure-}" -a -z "${configurePhase-}" ]; then
++if [ -z "${dontUseBuild2Configure-}" ] && [ -z "${configurePhase-}" ]; then
++    # shellcheck disable=SC2034
+     setOutputFlags=
+     configurePhase=build2ConfigurePhase
+ fi
+ 
+-if [ -z "${dontUseBuild2Build-}" -a -z "${buildPhase-}" ]; then
++if [ -z "${dontUseBuild2Build-}" ] && [ -z "${buildPhase-}" ]; then
+     buildPhase=build2BuildPhase
+ fi
+ 
+-if [ -z "${dontUseBuild2Check-}" -a -z "${checkPhase-}" ]; then
++if [ -z "${dontUseBuild2Check-}" ] && [ -z "${checkPhase-}" ]; then
+     checkPhase=build2CheckPhase
+ fi
+ 
+-if [ -z "${dontUseBuild2Install-}" -a -z "${installPhase-}" ]; then
++if [ -z "${dontUseBuild2Install-}" ] && [ -z "${installPhase-}" ]; then
+     installPhase=build2InstallPhase
+ fi

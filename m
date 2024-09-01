@@ -1,31 +1,53 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] curl: enable configure flag `--enable-versioned-symbols`
-Date: Sun, 01 Sep 2024 16:03:39 +0000
-Message-ID: <338840.patch.caef6dd355ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nodejs_20: 20.16.0 -> 20.17.0 (#336388)
+Date: Sun, 01 Sep 2024 16:03:40 +0000
+Message-ID: <338840.patch.45db1ff7c1aa@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/caef6dd355ad6cc584a5e316c545808e7636b185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/45db1ff7c1aa8219a83e3fd48034fdf58706fd00
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This flag enable versioned symbols in CURL shared library.
 ---
- pkgs/tools/networking/curl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/web/nodejs/v20.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 1ac724a08bc3..cc850b0d7b0c 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -120,6 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 1aa0fbf72e8d..bb2a446d6eef 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, fetchpatch2, openssl, python3, enableNpm ? true }:
++{ callPackage, openssl, python3, enableNpm ? true }:
  
-   configureFlags = [
-+      "--enable-versioned-symbols"
-       # Build without manual
-       "--disable-manual"
-       (lib.enableFeature c-aresSupport "ares")
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -12,8 +12,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "20.16.0";
+-  sha256 = "cd6c8fc3ff2606aadbc7155db6f7e77247d2d0065ac18e2f7f049095584b8b46";
++  version = "20.17.0";
++  sha256 = "9abf03ac23362c60387ebb633a516303637145cb3c177be3348b16880fd8b28c";
+   patches = [
+     ./configure-emulator.patch
+     ./configure-armv6-vfpv2.patch
+@@ -21,13 +21,5 @@ buildNodejs {
+     ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch
+     ./use-correct-env-in-tests.patch
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
+-      hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";
+-    })
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
+-      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+-    })
+   ] ++ gypPatches;
+ }

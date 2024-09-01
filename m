@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] handbrake: 1.8.1 -> 1.8.2, migrate to pkgs/by-name, add mainProgram, format with nixfmt-rfc-style
-Date: Sun, 01 Sep 2024 06:23:57 +0000
-Message-ID: <335279.merged.1725171837@nixpkgs.nixlore.dev>
-In-Reply-To: <335279@nixpkgs.nixlore.dev>
-References: <335279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/generic-extlinux-compatible: add mirroredBoots option
+Date: Sun, 01 Sep 2024 08:05:13 +0000
+Message-ID: <335131.r2274236047@nixpkgs.nixlore.dev>
+In-Reply-To: <335131@nixpkgs.nixlore.dev>
+References: <335131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335279
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335131#pullrequestreview-2274236047
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d5f98578bedcf9b35839708af2ab35ecc61a75d.
+Approved.
+
+lgtm, although I have no prior experience with mirroredBoots.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

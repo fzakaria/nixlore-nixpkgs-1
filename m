@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.xmlschema: update disabledTests, fix build
-Date: Sun, 01 Sep 2024 10:37:39 +0000
-Message-ID: <338637.merged.1725187059@nixpkgs.nixlore.dev>
-In-Reply-To: <338637@nixpkgs.nixlore.dev>
-References: <338637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] qq: enable wayland-ime
+Date: Sun, 01 Sep 2024 10:38:55 +0000
+Message-ID: <338760.c2323279234@nixpkgs.nixlore.dev>
+In-Reply-To: <338760@nixpkgs.nixlore.dev>
+References: <338760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338637
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338760#issuecomment-2323279234
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b256782a7871542374e6956a5fa95fed58e7b4.
+this requires text-input-v1, while gnome doesn't support. We could enable now but change to text-input-v3 when support for that lands in electron per https://github.com/electron/electron/issues/33662

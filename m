@@ -1,58 +1,47 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] invidious: 2.20240427 -> 2.20240825.2
-Date: Sun, 01 Sep 2024 13:46:03 +0000
-Message-ID: <338811.patch.283bcc08b6b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/invidious: remove machine.config in test
+Date: Sun, 01 Sep 2024 13:46:04 +0000
+Message-ID: <338811.patch.580de4d19537@nixpkgs.nixlore.dev>
 In-Reply-To: <338811@nixpkgs.nixlore.dev>
 References: <338811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338811/commits/283bcc08b6b6e49f5848291c37545ad1915dd750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338811/commits/580de4d195375b4ba0a1fdb16e03ea26a1a5bfa4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/iv-org/invidious/compare/v2.20240427...v2.20240825.2
-
-Changelog:
-https://github.com/iv-org/invidious/releases/tag/v2.20240825.2
-(cherry picked from commit 4d3a22cf1c3b158ee1ea32bad686a63a26ca8ea2)
+(cherry picked from commit a1f7e3d10e8c3ce6b983a677516e2c62ddef33ba)
 ---
- pkgs/servers/invidious/shards.nix    | 4 ++--
- pkgs/servers/invidious/versions.json | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ nixos/tests/invidious.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/invidious/shards.nix b/pkgs/servers/invidious/shards.nix
-index 8e38d563be20..97979576efa6 100644
---- a/pkgs/servers/invidious/shards.nix
-+++ b/pkgs/servers/invidious/shards.nix
-@@ -1,8 +1,8 @@
- {
-   ameba = {
-     url = "https://github.com/crystal-ameba/ameba.git";
--    rev = "v1.5.0";
--    sha256 = "1idivsbpmi40aqvs82fsv37nrgikirprxrj3ls9chsb876fq9p2d";
-+    rev = "v1.6.1";
-+    sha256 = "1qlgqpgycfxvvrfzih7b9ayb6fvkffz5aw0msbj70z2q7wvsq29p";
-   };
-   athena-negotiation = {
-     url = "https://github.com/athena-framework/negotiation.git";
-diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
-index 35a6f77b84b6..4a4776b17649 100644
---- a/pkgs/servers/invidious/versions.json
-+++ b/pkgs/servers/invidious/versions.json
-@@ -1,9 +1,9 @@
- {
-   "invidious": {
--    "hash": "sha256-YZ+uhn1ESuRTZxAMoxKCpxEaUfeCUqOrSr3LkdbrTkU=",
--    "version": "2.20240427",
--    "date": "2024.04.27",
--    "commit": "eda7444c"
-+    "hash": "sha256-oNkEFATRVgPC8Bhp0v04an3LvqgsSEjLZdeblb7n8TI=",
-+    "version": "2.20240825.2",
-+    "date": "2024.08.26",
-+    "commit": "4782a670"
-   },
-   "videojs": {
-     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
+diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
+index 372b47b56c34..c042b1065c26 100644
+--- a/nixos/tests/invidious.nix
++++ b/nixos/tests/invidious.nix
+@@ -20,7 +20,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+       };
+       networking.firewall.allowedTCPPorts = [ config.services.postgresql.settings.port ];
+     };
+-    machine = { config, lib, pkgs, ... }: {
++    machine = { lib, pkgs, ... }: {
+       services.invidious = {
+         enable = true;
+       };
+@@ -81,11 +81,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+ 
+     def activate_specialisation(name: str):
+-        machine.succeed(f"${nodes.machine.config.system.build.toplevel}/specialisation/{name}/bin/switch-to-configuration test >&2")
++        machine.succeed(f"${nodes.machine.system.build.toplevel}/specialisation/{name}/bin/switch-to-configuration test >&2")
+ 
+ 
+-    url = "http://localhost:${toString nodes.machine.config.services.invidious.port}"
+-    port = ${toString nodes.machine.config.services.invidious.port}
++    url = "http://localhost:${toString nodes.machine.services.invidious.port}"
++    port = ${toString nodes.machine.services.invidious.port}
+ 
+     # start postgres vm now
+     postgres_tcp.start()

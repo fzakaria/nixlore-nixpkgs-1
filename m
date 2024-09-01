@@ -1,17 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grpc: 1.62.1 -> 1.66.1
-Date: Sun, 01 Sep 2024 20:57:59 +0000
-Message-ID: <338875.c2323494617@nixpkgs.nixlore.dev>
-In-Reply-To: <338875@nixpkgs.nixlore.dev>
-References: <338875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] watchyourlan: init at 2.0.4
+Date: Sun, 01 Sep 2024 20:58:01 +0000
+Message-ID: <338842.rc1740193184@nixpkgs.nixlore.dev>
+In-Reply-To: <338842.patch.4cf5ec3046b4@nixpkgs.nixlore.dev>
+References: <338842@nixpkgs.nixlore.dev> <338842.patch.4cf5ec3046b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875#issuecomment-2323494617
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338842#discussion_r1740193184
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the two lines mentioned in https://github.com/grpc/grpc/issues/36654#issuecomment-2228569158 added to the toplevel `CMakeLists.txt` fix build on macos 12 x86_64.
+> diff --git a/pkgs/by-name/wa/watchyourlan/package.nix b/pkgs/by-name/wa/watchyourlan/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  vendorHash = "sha256-+7CMubbCrl+DsGmN9/2jCQ6zLDKvjJ6PdJx8iI1vKOQ=";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "aceberg";
+> +    repo = "WatchYourLAN";
+> +    rev = version;
+> +    hash = "sha256-Z4UitJKWZXGypNJ737DQNGuyDXIbyT7a1wOSc6N2s1k=";
+> +
 
-Whether it's preferred to use a patch to add them, append them using `cat` or whatever is up you and/or the maintainers.
+```suggestion
+
+   ldflags = [ "-s" "-w" ];
+
+```
+
+suggesting this to remove debugging info which shrinks the binary - but it's not officially mentioned anywhere in nixkpgs so consider this non-blocking

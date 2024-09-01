@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 5.15.0 -> 5.16.0
-Date: Sun, 01 Sep 2024 16:10:46 +0000
-Message-ID: <333713.merged.1725207046@nixpkgs.nixlore.dev>
-In-Reply-To: <333713@nixpkgs.nixlore.dev>
-References: <333713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ziafont: 0.8 -> 0.9, python3Packages.ziamath: 0.10 -> 0.11
+Date: Sun, 01 Sep 2024 18:02:55 +0000
+Message-ID: <333889.c2323444271@nixpkgs.nixlore.dev>
+In-Reply-To: <333889@nixpkgs.nixlore.dev>
+References: <333889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333889#issuecomment-2323444271
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e022141f4b2ad06753148d82876ec2b11677cb1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4501

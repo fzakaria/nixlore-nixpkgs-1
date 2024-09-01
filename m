@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayprompt: init at 0.1.2
-Date: Sun, 01 Sep 2024 16:32:13 +0000
-Message-ID: <337376.c2323417461@nixpkgs.nixlore.dev>
-In-Reply-To: <337376@nixpkgs.nixlore.dev>
-References: <337376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdmapsharing: fix cross compilation
+Date: Sun, 01 Sep 2024 16:32:58 +0000
+Message-ID: <337308.rc1740158642@nixpkgs.nixlore.dev>
+In-Reply-To: <337308.rc1740110715@nixpkgs.nixlore.dev>
+References: <337308@nixpkgs.nixlore.dev> <337308.rc1740110715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337376#issuecomment-2323417461
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337308#discussion_r1740158642
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash mismatch, remember to check CI
+> diff --git a/pkgs/development/libraries/libdmapsharing/default.nix b/pkgs/development/libraries/libdmapsharing/default.nix
+> @@ -1,69 +1,93 @@
+> [...]
+> +  configureFlags =
+> +    [
+> +      # Tests require mDNS server.
+> +      "--disable-tests"
+> +    ]
+> +    ++ lib.optionals withGtkDoc [
+> +      "--enable-gtk-doc"
+> +    ];
+
+This looks way nicer!

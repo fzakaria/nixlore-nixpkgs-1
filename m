@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.garmin_connect: init at unstable-2024-08-31
-Date: Sun, 01 Sep 2024 13:59:59 +0000
-Message-ID: <338572.rc1740111375@nixpkgs.nixlore.dev>
-In-Reply-To: <338572.patch.c2408d4c8276@nixpkgs.nixlore.dev>
-References: <338572@nixpkgs.nixlore.dev> <338572.patch.c2408d4c8276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc*: use matching CLANG & CC on Darwin with LLVM
+Date: Sun, 01 Sep 2024 14:07:03 +0000
+Message-ID: <338782.c2323354924@nixpkgs.nixlore.dev>
+In-Reply-To: <338782@nixpkgs.nixlore.dev>
+References: <338782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338572#discussion_r1740111375
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338782#issuecomment-2323354924
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/garmin_connect/default.nix b/pkgs/servers/home-assistant/custom-components/garmin_connect/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    garminconnect
-> +    tzlocal
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "The Garmin Connect integration allows you to expose data from Garmin Connect to Home Assistant";
-> +    homepage = "https://github.com/cyberjunky/home-asstsant-garmin_connect";
-
-broken url
+Verified compilation of crypton with GHC 9.0.2 and 8.10.7. Note that the tests with 9.0.2 still fail due to https://github.com/kazu-yamamoto/crypton/issues/35.

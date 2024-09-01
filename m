@@ -1,28 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.pysmi: 0.3.4 -> 1.4.4; python312Packages.pysnmp: 4.4.2 -> 6.2.5
-Date: Sun, 01 Sep 2024 13:33:57 +0000
-Message-ID: <338806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wike: fix cross compilation
+Date: Sun, 01 Sep 2024 13:35:35 +0000
+Message-ID: <338807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338807
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lextudio/pysmi/blob/v1.4.4/CHANGES.rst
-
-Absorbs pysmi-lextudio, since the author of pysmi has passed away and
-the lextudio fork has now become pysmi.
-
-#328047 cont.
-
 ## Description of changes
 
+- `nix-build -A pkgsCross.aarch64-multiplatform.wike`
+- before, this would fail because the wike "search provider" retained a reference to the wrong python (the build-time python instead of the host python)
+```
+error: output '/nix/store/x5mljx8zrn88inqqwmiq3mck38qdikrw-wike-3.0.0-aarch64-unknown-linux-gnu' is not allowed to refer to the following paths:
+         /nix/store/04gg5w1s662l329a8kh9xcwyp0k64v5a-python3-3.12.4
+```
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -35,7 +34,7 @@ the lextudio fork has now become pysmi.
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
@@ -50,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/338806
-base-commit: 355c99353fa79d58eea9287c0e86718c7c5e243d
+GitHub: https://github.com/NixOS/nixpkgs/pull/338807
+base-commit: 6c0fdcf8c437e719369342e47642ca94bbabe45f

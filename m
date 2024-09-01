@@ -1,47 +1,88 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] bmake: 20240722 -> 20240808; bozohttpd: refactor
-Date: Sun, 01 Sep 2024 15:28:21 +0000
-Message-ID: <338834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] bmake: use nix*Log in setup hook
+Date: Sun, 01 Sep 2024 15:28:22 +0000
+Message-ID: <338834.patch.7a9f947b2988@nixpkgs.nixlore.dev>
+In-Reply-To: <338834@nixpkgs.nixlore.dev>
+References: <338834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338834/commits/7a9f947b29884bf170df48b236a24403b54e8b00
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bm/bmake/setup-hook.sh | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338834
-base-commit: c3dabc54aaee299aa23483c293950eeae55bbf03
+diff --git a/pkgs/by-name/bm/bmake/setup-hook.sh b/pkgs/by-name/bm/bmake/setup-hook.sh
+index d6a7c4aafa0f..acca59004730 100644
+--- a/pkgs/by-name/bm/bmake/setup-hook.sh
++++ b/pkgs/by-name/bm/bmake/setup-hook.sh
+@@ -17,7 +17,7 @@ bmakeBuildPhase() {
+     )
+     concatTo flagsArray makeFlags makeFlagsArray buildFlags buildFlagsArray
+ 
+-    echoCmd 'build flags' "${flagsArray[@]}"
++    nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+     bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
+ 
+     runHook postBuild
+@@ -36,7 +36,7 @@ bmakeCheckPhase() {
+     fi
+ 
+     if [ -z "${checkTarget:-}" ]; then
+-        echo "no test target found in bmake, doing nothing"
++        nixInfoLog "${FUNCNAME[0]}: no test target found in bmake, doing nothing"
+     else
+         local flagsArray=(
+             ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
+@@ -44,7 +44,7 @@ bmakeCheckPhase() {
+         )
+         concatTo flagsArray makeFlags makeFlagsArray checkFlags=VERBOSE=y checkFlagsArray checkTarget
+ 
+-        echoCmd 'check flags' "${flagsArray[@]}"
++        nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+         bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
+     fi
+ 
+@@ -64,7 +64,7 @@ bmakeInstallPhase() {
+     )
+     concatTo flagsArray makeFlags makeFlagsArray installFlags installFlagsArray installTargets=install
+ 
+-    echoCmd 'install flags' "${flagsArray[@]}"
++    nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+     bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
+ 
+     runHook postInstall
+@@ -80,7 +80,7 @@ bmakeDistPhase() {
+     local flagsArray=()
+     concatTo flagsArray distFlags distFlagsArray distTarget=dist
+ 
+-    echo 'dist flags: %q' "${flagsArray[@]}"
++    nixInfoLog "${FUNCNAME[0]}: flagsArray: ${flagsArray[@]}"
+     bmake ${makefile:+-f $makefile} "${flagsArray[@]}"
+ 
+     if [ "${dontCopyDist:-0}" != 1 ]; then
+@@ -98,16 +98,20 @@ preConfigureHooks+=(addMakeFlags)
+ 
+ if [ -z "${dontUseBmakeBuild-}" ] && [ -z "${buildPhase-}" ]; then
+     buildPhase=bmakeBuildPhase
++    nixInfoLog "${FUNCNAME[0]}: set buildPhase to bmakeBuildPhase"
+ fi
+ 
+ if [ -z "${dontUseBmakeCheck-}" ] && [ -z "${checkPhase-}" ]; then
+     checkPhase=bmakeCheckPhase
++    nixInfoLog "${FUNCNAME[0]}: set checkPhase to bmakeCheckPhase"
+ fi
+ 
+ if [ -z "${dontUseBmakeInstall-}" ] && [ -z "${installPhase-}" ]; then
+     installPhase=bmakeInstallPhase
++    nixInfoLog "${FUNCNAME[0]}: set installPhase to bmakeInstallPhase"
+ fi
+ 
+ if [ -z "${dontUseBmakeDist-}" ] && [ -z "${distPhase-}" ]; then
+     distPhase=bmakeDistPhase
++    nixInfoLog "${FUNCNAME[0]}: set distPhase to bmakeDistPhase"
+ fi

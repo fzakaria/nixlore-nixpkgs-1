@@ -1,28 +1,38 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] premake: shellcheck setup hook
-Date: Sun, 01 Sep 2024 16:04:20 +0000
-Message-ID: <338840.patch.b072c1f72374@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] gn: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:21 +0000
+Message-ID: <338840.patch.544b981c3eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/b072c1f723747ab7d98f344430e293cd17872449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/544b981c3eb5f65ed8d56e98ee7d526a1322c4ae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested v8 with and without __structuredAttrs.
 ---
- pkgs/development/tools/misc/premake/setup-hook.sh | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/build-managers/gn/setup-hook.sh | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/premake/setup-hook.sh b/pkgs/development/tools/misc/premake/setup-hook.sh
-index d89229f8a786..c99fae4d14f8 100644
---- a/pkgs/development/tools/misc/premake/setup-hook.sh
-+++ b/pkgs/development/tools/misc/premake/setup-hook.sh
-@@ -1,3 +1,5 @@
-+# shellcheck shell=bash
-+
- premakeConfigurePhase() {
+diff --git a/pkgs/development/tools/build-managers/gn/setup-hook.sh b/pkgs/development/tools/build-managers/gn/setup-hook.sh
+index 850f18948cad..9f52f7778b9b 100644
+--- a/pkgs/development/tools/build-managers/gn/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/gn/setup-hook.sh
+@@ -1,9 +1,12 @@
+ gnConfigurePhase() {
      runHook preConfigure
  
+-    echo "gn flags: $gnFlags ${gnFlagsArray[@]}"
++    local flagsArray=()
++    concatTo flagsArray gnFlags gnFlagsArray
+ 
+-    gn gen out/Release --args="$gnFlags ${gnFlagsArray[@]}"
++    echoCmd 'gn flags' "${flagsArray[@]}"
++
++    gn gen out/Release --args="${flagsArray[*]}"
+     cd out/Release/
+ 
+     runHook postConfigure

@@ -1,90 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siddarthkay" <siddarthkay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.langchain-core: 0.2.33 -> 0.2.37; refactor update script
-Date: Sun, 01 Sep 2024 09:39:36 +0000
-Message-ID: <338742.c2323257760@nixpkgs.nixlore.dev>
-In-Reply-To: <338742@nixpkgs.nixlore.dev>
-References: <338742@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[24.05]_backport_gradle:_8.7_=E2=86=92_8.8?=
+Date: Sun, 01 Sep 2024 09:39:42 +0000
+Message-ID: <338608.c2323257803@nixpkgs.nixlore.dev>
+In-Reply-To: <338608@nixpkgs.nixlore.dev>
+References: <338608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338742#issuecomment-2323257760
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338608#issuecomment-2323257803
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@Atemu : My motivations behind this backport is upgrading `react-native` to version `0.75` and `react-native` requires `gradle 8.8` 
+ref -> https://github.com/facebook/react-native/blob/a276df4d2a2c7c658bdf892d121b44886ba22202/packages/helloworld/android/gradle/wrapper/gradle-wrapper.properties#L3
 
-  2 packages marked as broken and skipped:
+We use `nixpkgs` release `23-11` and are currently planning to upgrade to `nixpkgs` release `23-04` release.
+Hence the backprort PR.
+ref -> https://github.com/status-im/status-mobile/blob/97d4edcf30a1b34f48a6bfae80488cf496638bea/nix/pkgs.nix#L9-L14
 
-- khoj
-- khoj.dist
-
-  4 packages failed to build:
-
-- python311Packages.langgraph
-- python311Packages.langgraph.dist
-- python312Packages.langgraph
-- python312Packages.langgraph.dist
-
-  60 packages built:
-
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.langchain
-- python311Packages.langchain-aws
-- python311Packages.langchain-aws.dist
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-standard-tests
-- python311Packages.langchain-standard-tests.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-standard-tests
-- python312Packages.langchain-standard-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
+What are your reasons for blocking this version bump?

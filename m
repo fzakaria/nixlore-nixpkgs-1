@@ -1,50 +1,66 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] liberasurecode: 1.6.3 -> 1.6.4
-Date: Sun, 01 Sep 2024 19:45:43 +0000
-Message-ID: <338883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] liberasurecode: format with nixfmt-rfc-style
+Date: Sun, 01 Sep 2024 19:45:44 +0000
+Message-ID: <338883.patch.7fc4e0e7c6ba@nixpkgs.nixlore.dev>
+In-Reply-To: <338883@nixpkgs.nixlore.dev>
+References: <338883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338883/commits/7fc4e0e7c6ba59580b413492374e7525fd7e3073
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* https://github.com/openstack/liberasurecode/compare/1.6.3...1.6.4
-* https://github.com/openstack/pyeclib/compare/b50040969a03f7566ffcb468336e875d21486113...1.6.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/liberasurecode/default.nix           | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338883
-base-commit: 301e27353b4141ad4160e818968be8a478c5be15
+diff --git a/pkgs/applications/misc/liberasurecode/default.nix b/pkgs/applications/misc/liberasurecode/default.nix
+index f94496d0b125..e501324ecee5 100644
+--- a/pkgs/applications/misc/liberasurecode/default.nix
++++ b/pkgs/applications/misc/liberasurecode/default.nix
+@@ -1,17 +1,22 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoreconfHook
+-, doxygen
+-, installShellFiles
+-, zlib
++{
++  lib,
++  stdenv,
++  autoreconfHook,
++  doxygen,
++  fetchFromGitHub,
++  installShellFiles,
++  zlib,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liberasurecode";
+   version = "1.6.3";
+ 
+-  outputs = [ "out" "dev" "doc" ];
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "openstack";
+@@ -28,7 +33,11 @@ stdenv.mkDerivation rec {
+       --replace "-Werror" ""
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook doxygen installShellFiles ];
++  nativeBuildInputs = [
++    autoreconfHook
++    doxygen
++    installShellFiles
++  ];
+ 
+   buildInputs = [ zlib ];
+ 

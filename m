@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "florensie" <florensie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyatmo: 8.0.3 -> 8.1.0
-Date: Sun, 01 Sep 2024 05:46:04 +0000
-Message-ID: <336231.closed.1725169564@nixpkgs.nixlore.dev>
-In-Reply-To: <336231@nixpkgs.nixlore.dev>
-References: <336231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] multiviewer-for-f1: add update script
+Date: Sun, 01 Sep 2024 12:22:06 +0000
+Message-ID: <336246.r2274368257@nixpkgs.nixlore.dev>
+In-Reply-To: <336246@nixpkgs.nixlore.dev>
+References: <336246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336231
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336246#pullrequestreview-2274368257
+X-GitHub-Login: florensie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: florensie <florensie@users.noreply.github.com>

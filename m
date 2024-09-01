@@ -1,70 +1,69 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] build2: shellcheck setup hook
-Date: Sun, 01 Sep 2024 16:04:16 +0000
-Message-ID: <338840.patch.b42b649581b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] scons: support structuredAttrs in setup hook
+Date: Sun, 01 Sep 2024 16:04:17 +0000
+Message-ID: <338840.patch.4a48b9242cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/b42b649581b9f845173bc7c6727aa2536c30f350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/4a48b9242cbe9bd8aaf3d630d78784c62ec461ce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested swiften with and without __structuredAttrs.
 ---
- .../tools/build-managers/build2/setup-hook.sh      | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/sc/scons/setup-hook.sh | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-index d5dadfe73253..ba6b616cf417 100644
---- a/pkgs/development/tools/build-managers/build2/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-@@ -1,3 +1,5 @@
-+# shellcheck shell=bash
-+
- build2ConfigurePhase() {
-     runHook preConfigure
+diff --git a/pkgs/by-name/sc/scons/setup-hook.sh b/pkgs/by-name/sc/scons/setup-hook.sh
+index bfd8f3cc07b9..ea9b919fce21 100644
+--- a/pkgs/by-name/sc/scons/setup-hook.sh
++++ b/pkgs/by-name/sc/scons/setup-hook.sh
+@@ -8,14 +8,13 @@ sconsBuildPhase() {
+     fi
  
-@@ -19,6 +21,7 @@ build2ConfigurePhase() {
+     if [ -z "${dontAddPrefix:-}" ] && [ -n "$prefix" ]; then
+-        buildFlags="${prefixKey:-prefix=}$prefix $buildFlags"
++        prependToVar buildFlags "${prefixKey:-prefix=}$prefix"
+     fi
+ 
+     local flagsArray=(
+       ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}
+-      $sconsFlags ${sconsFlagsArray[@]}
+-      $buildFlags ${buildFlagsArray[@]}
      )
-     concatTo flagsArray build2ConfigureFlags build2ConfigureFlagsArray
++    concatTo flagsArray sconsFlags sconsFlagsArray buildFlags buildFlagsArray
  
-+    # shellcheck disable=SC2157
-     if [ -n "@isTargetDarwin@" ]; then
-         flagsArray+=("config.bin.ld=ld64-lld")
-         flagsArray+=("config.cc.loptions+=-fuse-ld=lld")
-@@ -52,7 +55,7 @@ build2CheckPhase() {
+     echoCmd 'scons build flags' "${flagsArray[@]}"
+     scons "${flagsArray[@]}"
+@@ -31,15 +30,13 @@ sconsInstallPhase() {
+     fi
  
-     echo 'check flags' "${flagsArray[@]}"
+     if [ -z "${dontAddPrefix:-}" ] && [ -n "$prefix" ]; then
+-        installFlags="${prefixKey:-prefix=}$prefix $installFlags"
++        prependToVar installFlags "${prefixKey:-prefix=}$prefix"
+     fi
  
--    b test ${build2Dir:-.} "${flagsArray[@]}"
-+    b test "${build2Dir:-.}" "${flagsArray[@]}"
+     local flagsArray=(
+         ${enableParallelInstalling:+-j${NIX_BUILD_CORES}}
+-        $sconsFlags ${sconsFlagsArray[@]}
+-        $installFlags ${installFlagsArray[@]}
+-        ${installTargets:-install}
+     )
++    concatTo flagsArray sconsFlags sconsFlagsArray installFlags installFlagsArray installTargets=install
  
-     runHook postCheck
- }
-@@ -69,19 +72,20 @@ build2InstallPhase() {
-     runHook postInstall
- }
+     echoCmd 'scons install flags' "${flagsArray[@]}"
+     scons "${flagsArray[@]}"
+@@ -63,9 +60,8 @@ sconsCheckPhase() {
+     else
+         local flagsArray=(
+             ${enableParallelChecking:+-j${NIX_BUILD_CORES}}
+-            $sconsFlags ${sconsFlagsArray[@]}
+-            ${checkFlagsArray[@]}
+         )
++        concatTo flagsArray sconsFlags sconsFlagsArray checkFlagsArray
  
--if [ -z "${dontUseBuild2Configure-}" -a -z "${configurePhase-}" ]; then
-+if [ -z "${dontUseBuild2Configure-}" ] && [ -z "${configurePhase-}" ]; then
-+    # shellcheck disable=SC2034
-     setOutputFlags=
-     configurePhase=build2ConfigurePhase
- fi
- 
--if [ -z "${dontUseBuild2Build-}" -a -z "${buildPhase-}" ]; then
-+if [ -z "${dontUseBuild2Build-}" ] && [ -z "${buildPhase-}" ]; then
-     buildPhase=build2BuildPhase
- fi
- 
--if [ -z "${dontUseBuild2Check-}" -a -z "${checkPhase-}" ]; then
-+if [ -z "${dontUseBuild2Check-}" ] && [ -z "${checkPhase-}" ]; then
-     checkPhase=build2CheckPhase
- fi
- 
--if [ -z "${dontUseBuild2Install-}" -a -z "${installPhase-}" ]; then
-+if [ -z "${dontUseBuild2Install-}" ] && [ -z "${installPhase-}" ]; then
-     installPhase=build2InstallPhase
- fi
+         echoCmd 'scons check flags' "${flagsArray[@]}"
+         scons "${flagsArray[@]}"

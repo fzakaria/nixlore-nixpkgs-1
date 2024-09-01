@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycrdt-websocket: 0.14.1 -> 0.14.2
-Date: Sun, 01 Sep 2024 03:39:50 +0000
-Message-ID: <338225.merged.1725161990@nixpkgs.nixlore.dev>
-In-Reply-To: <338225@nixpkgs.nixlore.dev>
-References: <338225@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hardware.nvidia
+Date: Sun, 01 Sep 2024 03:45:34 +0000
+Message-ID: <338196.c2323150418@nixpkgs.nixlore.dev>
+In-Reply-To: <338196@nixpkgs.nixlore.dev>
+References: <338196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338225
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338196#issuecomment-2323150418
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a9443e2a4e06cbaff89056b5cdf6777c1fe5755.
+To sum up, `hardware.nvidia.open` is non-optional and must be set now:
+
+- When `true`, use open source NVIDIA kernel module, this is now recommended by NVIDIA, but it doesn't work with older drivers.
+- When `false`, use proprietary kernel module. This is needed for people with older NVIDIA cards.
+
+More information: https://developer.nvidia.com/blog/nvidia-transitions-fully-towards-open-source-gpu-kernel-modules/

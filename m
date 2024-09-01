@@ -1,96 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/49] python312Packages.yalexs: 8.4.1 -> 8.6.3
-Date: Sun, 01 Sep 2024 02:37:33 +0000
-Message-ID: <338722.patch.5d1a5af57a65@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/49] python312Packages.knx-frontend: 2024.8.9.225351 -> 2024.9.4.64538
+Date: Sun, 01 Sep 2024 02:37:34 +0000
+Message-ID: <338722.patch.82a4355b0a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/5d1a5af57a652faa3e0594d840fbfe5e27d65680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/82a4355b0a4ba4e162adc0ae16376ccc6fbc18e0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/yalexs/compare/refs/tags/v8.4.1...v8.6.3
-
-Changelog: https://github.com/bdraco/yalexs/blob/v8.6.3/CHANGELOG.md
+Changelog: https://github.com/XKNX/knx-frontend/releases/tag/2024.9.4.64538
 ---
- .../python-modules/yalexs/default.nix         | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/knx-frontend/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
-index e785273c0b2b..b29576d5f691 100644
---- a/pkgs/development/python-modules/yalexs/default.nix
-+++ b/pkgs/development/python-modules/yalexs/default.nix
-@@ -12,7 +12,10 @@
-   pyjwt,
-   pytestCheckHook,
-   python-dateutil,
-+  python-socketio,
-   pythonOlder,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-   requests-mock,
-   requests,
-   typing-extensions,
-@@ -20,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
+index 2224a7c59a06..6842681dbf9b 100644
+--- a/pkgs/development/python-modules/knx-frontend/default.nix
++++ b/pkgs/development/python-modules/knx-frontend/default.nix
+@@ -7,17 +7,17 @@
  
  buildPythonPackage rec {
-   pname = "yalexs";
--  version = "8.4.1";
-+  version = "8.6.3";
-   pyproject = true;
+   pname = "knx-frontend";
+-  version = "2024.8.9.225351";
+-  format = "pyproject";
++  version = "2024.9.4.64538";
++  pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -29,16 +32,13 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "yalexs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2n/+3VkKtwNlDgxoraIrx/ZUZ9TydybWIkLDTdbMd1w=";
-+    hash = "sha256-z01q+sUuj9BvcN56+c3vti8xUnWhYGuV/BTXhvcTl30=";
+   # TODO: source build, uses yarn.lock
+   src = fetchPypi {
+     pname = "knx_frontend";
+     inherit version;
+-    hash = "sha256-ZxEcGXSsdBZQAcwsXI7K/bmxw8+DFQc+aBbgaIfTQgU=";
++    hash = "sha256-xOBo6y2yT5MNIzyJ8SVVndHrM+Ol/GZXLC/nAwqXY2M=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "-v -Wdefault --cov=yalexs --cov-report=term-missing:skip-covered" ""
--  '';
--
-   build-system = [ poetry-core ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-+  pythonRelaxDeps = [ "aiohttp" ];
-+
-   dependencies = [
-     aiofiles
-     aiohttp
-@@ -46,17 +46,17 @@ buildPythonPackage rec {
-     freenub
-     pyjwt
-     python-dateutil
-+    python-socketio
-     requests
-     typing-extensions
--  ];
--
--  # aiounittest is not supported on 3.12
--  doCheck = pythonOlder "3.12";
-+  ] ++ python-socketio.optional-dependencies.asyncio_client;
+   pythonImportsCheck = [ "knx_frontend" ];
  
-   nativeCheckInputs = [
-     aioresponses
-     aiounittest
-     pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov-stub
-     requests-mock
-   ];
- 
-@@ -65,7 +65,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API for Yale Access (formerly August) Smart Lock and Doorbell";
-     homepage = "https://github.com/bdraco/yalexs";
--    changelog = "https://github.com/bdraco/yalexs/releases/tag/v${version}";
-+    changelog = "https://github.com/bdraco/yalexs/blob/${src.rev}/CHANGELOG.md";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };

@@ -1,19 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-openldap-exporter: 2.2.2 -> 2.3.2
-Date: Sun, 01 Sep 2024 13:09:33 +0000
-Message-ID: <338712.r2274378193@nixpkgs.nixlore.dev>
-In-Reply-To: <338712@nixpkgs.nixlore.dev>
-References: <338712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: init at 0-unstable-2024-10-11
+Date: Sun, 01 Sep 2024 13:09:49 +0000
+Message-ID: <338769.rc1740101988@nixpkgs.nixlore.dev>
+In-Reply-To: <338769.patch.f286fa79470c@nixpkgs.nixlore.dev>
+References: <338769@nixpkgs.nixlore.dev> <338769.patch.f286fa79470c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338712#pullrequestreview-2274378193
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338769#discussion_r1740101988
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ie/ieda/package.nix b/pkgs/by-name/ie/ieda/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    # Tests rely on hardcoded path, so they should not be included
+> +    rm $out/bin/*test $out/bin/*Test $out/bin/test_*
+> +  '';
+> +
+> +  enableParallelBuild = true;
+> +
+> +  meta = {
+> +    description = "An open-source EDA infracstructure and tools from Netlist to GDS for ASIC design.";
 
-Final release, repo is archived now and I'm not using it anymore.
-
-So perhaps we should just drop the repo?
+```suggestion
+    description = "An open-source EDA infracstructure and tools from Netlist to GDS for ASIC design";
+```

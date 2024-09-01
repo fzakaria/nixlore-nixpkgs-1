@@ -1,54 +1,56 @@
-From: "uimataso" <uimataso@users.noreply.github.com>
+From: "uima" <uimataso@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tmuxPlugins.extrakto: unstable-2021-04-04 -> 0-unstable-2024-08-25
-Date: Sun, 01 Sep 2024 11:57:54 +0000
-Message-ID: <338786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tmuxPlugins.extrakto: unstable-2021-04-04 -> 0-unstable-2024-08-26
+Date: Sun, 01 Sep 2024 11:57:55 +0000
+Message-ID: <338786.patch.daafc70f7111@nixpkgs.nixlore.dev>
+In-Reply-To: <338786@nixpkgs.nixlore.dev>
+References: <338786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338786/commits/daafc70f711124dcd71add0d5bdfefba15e079ed
 X-GitHub-Login: uimataso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-- Add dependency `wl-clipboard` since extrakto added support for Wayland via `wl-copy`
-- Injected Python3 executable to Python scripts shebang, since the way extrakto called Python scripts has changed
-
-This is my first pr, tho I have read the contributing guide, but I am still not too comfortable doing this :/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-* this takes forever for my wifi to run :(
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Tmux plugin extrakto has added clipboard support for Wayland via `wl-copy`, so I added the `wl-clipboard` package as a dependency. The way extrakto executes Python scripts has also changed, so I directly changed the shebang of the Python script to the Python3 path to make sure the Python path is correctly set.
 ---
+ pkgs/misc/tmux-plugins/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338786
-base-commit: 5cbbd23d5de47e31a8db5351c89afb7e5197819c
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 6343c5b1b9dd..2cb977572db7 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -216,22 +216,23 @@ in rec {
+ 
+   extrakto = mkTmuxPlugin {
+     pluginName = "extrakto";
+-    version = "unstable-2021-04-04";
++    version = "0-unstable-2024-08-26";
+     src = fetchFromGitHub {
+       owner = "laktak";
+       repo = "extrakto";
+-      rev = "de8ac3e8a9fa887382649784ed8cae81f5757f77";
+-      sha256 = "0mkp9r6mipdm7408w7ls1vfn6i3hj19nmir2bvfcp12b69zlzc47";
++      rev = "bf9e666f2a6a8172ebe99fff61b574ba740cffc2";
++      sha256 = "sha256-kIhJKgo1BDTeFyAPa//f/TrhPfV9Rfk9y4qMhIpCydk=";
+     };
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+     postInstall = ''
+-    for f in extrakto.sh open.sh tmux-extrakto.sh; do
+-      wrapProgram $target/scripts/$f \
+-        --prefix PATH : ${with pkgs; lib.makeBinPath (
+-        [ pkgs.fzf pkgs.python3 pkgs.xclip ]
+-        )}
+-    done
++      for f in extrakto.py extrakto_plugin.py; do
++        sed -i -e 's|#!/usr/bin/env python3|#!${pkgs.python3}/bin/python3|g' $target/$f
++      done
+ 
++      wrapProgram $target/scripts/open.sh \
++        --prefix PATH : ${ with pkgs; lib.makeBinPath
++          [ fzf xclip wl-clipboard ]
++        }
+     '';
+     meta = {
+       homepage = "https://github.com/laktak/extrakto";

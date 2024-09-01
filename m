@@ -1,16 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: use nix*Log functions
-Date: Sun, 01 Sep 2024 12:45:47 +0000
-Message-ID: <338789.c2323325446@nixpkgs.nixlore.dev>
-In-Reply-To: <338789@nixpkgs.nixlore.dev>
-References: <338789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] discord: various updates
+Date: Sun, 01 Sep 2024 12:45:59 +0000
+Message-ID: <338785.c2323325530@nixpkgs.nixlore.dev>
+In-Reply-To: <338785@nixpkgs.nixlore.dev>
+References: <338785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338789#issuecomment-2323325446
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338785#issuecomment-2323325530
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer to do this bottom-up, since changing stdenv is arguably more sensitive.
-Further, many changes are happening in them, as part of "getting structuredAttrs to work".
+Git push to origin failed for release-24.05 with exitcode 1

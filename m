@@ -1,91 +1,98 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/49] python312Packages.ayla-iot-unofficial: init at 1.3.1
-Date: Sun, 01 Sep 2024 02:36:54 +0000
-Message-ID: <338722.patch.a75ce75e11d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/49] python312Packages.nice-go: init at 0.3.8
+Date: Sun, 01 Sep 2024 02:36:55 +0000
+Message-ID: <338722.patch.2f172d36569c@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/a75ce75e11d3cb23993b4f0f45061526a93d6581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/2f172d36569c5e9bec2e5fd89c30941b63b4494f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ayla-iot-unofficial/default.nix           | 52 +++++++++++++++++++
+ .../python-modules/nice-go/default.nix        | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/ayla-iot-unofficial/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nice-go/default.nix
 
-diff --git a/pkgs/development/python-modules/ayla-iot-unofficial/default.nix b/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
+diff --git a/pkgs/development/python-modules/nice-go/default.nix b/pkgs/development/python-modules/nice-go/default.nix
 new file mode 100644
-index 000000000000..de43b8c642ac
+index 000000000000..9319ba10cda5
 --- /dev/null
-+++ b/pkgs/development/python-modules/ayla-iot-unofficial/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/nice-go/default.nix
+@@ -0,0 +1,59 @@
 +{
-+  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  aiobotocore,
++  aiohttp,
 +  lib,
++  poetry-core,
++  pycognito,
++  pytest-aiohttp,
 +  pytest-asyncio,
++  pytest-cov-stub,
 +  pytestCheckHook,
-+  requests,
-+  setuptools,
-+  ujson,
++  syrupy,
++  tenacity,
++  yarl,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ayla-iot-unofficial";
-+  version = "1.3.1";
++  pname = "nice-go";
++  version = "0.3.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "rewardone";
-+    repo = "ayla-iot-unofficial";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WfaDTKht+WEnozVFWGYwNvrC8Rr/IePxjNp5O7jz/9A=";
++    owner = "IceBotYT";
++    repo = "nice-go";
++    rev = "refs/tags/${version}";
++    hash = "sha256-d035AA8N2yjkUJh2TBqkp2RLvH89cJXC4mFrny1sJ6k=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [ "tenacity" ];
 +
 +  dependencies = [
++    aiobotocore
 +    aiohttp
-+    requests
-+    ujson
++    pycognito
++    tenacity
++    yarl
 +  ];
 +
-+  pythonImportsCheck = [ "ayla_iot_unofficial" ];
++  pythonImportsCheck = [ "nice_go" ];
 +
 +  nativeCheckInputs = [
++    pytest-aiohttp
 +    pytest-asyncio
++    pytest-cov-stub
 +    pytestCheckHook
++    syrupy
 +  ];
 +
-+  pytestFlagsArray = [ "tests/ayla_iot_unofficial.py" ];
-+
-+  # tests interact with the actual API
-+  doCheck = false;
-+
 +  meta = {
-+    changelog = "https://github.com/rewardone/ayla-iot-unofficial/releases/tag/v${version}";
-+    description = "Unofficial python library for interacting with the Ayla IoT API";
-+    homepage = "https://github.com/rewardone/ayla-iot-unofficial";
++    changelog = "https://github.com/IceBotYT/nice-go/blob/${src.rev}/CHANGELOG.md";
++    description = "Control various Nice access control products";
++    homepage = "https://github.com/IceBotYT/nice-go";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f182ff803017..a00c04f3afa4 100644
+index a00c04f3afa4..e6acee719f11 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1110,6 +1110,8 @@ self: super: with self; {
+@@ -8822,6 +8822,8 @@ self: super: with self; {
  
-   axisregistry = callPackage ../development/python-modules/axisregistry { };
+   nibe = callPackage ../development/python-modules/nibe { };
  
-+  ayla-iot-unofficial = callPackage ../development/python-modules/ayla-iot-unofficial { };
++  nice-go = callPackage ../development/python-modules/nice-go { };
 +
-   azure-appconfiguration = callPackage ../development/python-modules/azure-appconfiguration { };
+   nidaqmx = callPackage ../development/python-modules/nidaqmx { };
  
-   azure-applicationinsights = callPackage ../development/python-modules/azure-applicationinsights { };
+   nikola = callPackage ../development/python-modules/nikola { };

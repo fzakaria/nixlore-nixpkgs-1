@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codd: init at 0.1.6
-Date: Sun, 01 Sep 2024 14:45:16 +0000
-Message-ID: <338660.rc1740127789@nixpkgs.nixlore.dev>
-In-Reply-To: <338660.rc1739942372@nixpkgs.nixlore.dev>
-References: <338660@nixpkgs.nixlore.dev> <338660.rc1739942372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: init at 0-unstable-2024-10-11
+Date: Sun, 01 Sep 2024 14:48:15 +0000
+Message-ID: <338769.c2323374798@nixpkgs.nixlore.dev>
+In-Reply-To: <338769@nixpkgs.nixlore.dev>
+References: <338769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660#discussion_r1740127789
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338769#issuecomment-2323374798
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14299,6 +14299,12 @@
-> [...]
->      name = "Myrl Hex";
->    };
-> +  mzabani = {
-> +    email = "mzabani@gmail.com";
-> +    github = "mzabani";
-> +    githubId = 4662691;
-> +    name = "Marcelo Zabani";
-> +  };
-
-Yes, rebasing is the normal flow used in nixpkgs PRs.
+@sikmir Thanks! Also updated version field of rust packages to match the version number in Cargo.toml.

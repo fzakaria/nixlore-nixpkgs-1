@@ -1,43 +1,68 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/49] python312Packages.bimmer-connected: 0.16.1 -> 0.16.3
-Date: Sun, 01 Sep 2024 02:37:26 +0000
-Message-ID: <338722.patch.08616991789f@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/49] python312Packages.aiomealie: 0.8.1 -> 0.9.2
+Date: Sun, 01 Sep 2024 02:37:27 +0000
+Message-ID: <338722.patch.22a0432604f5@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/08616991789fc32ef7a1c2bae776085b726b7037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/22a0432604f5a87f2fbc5a0c902aa0dee25a8a80
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bimmerconnected/bimmer_connected/compare/refs/tags/0.16.1...0.16.3
+Diff: https://github.com/joostlek/python-mealie/compare/refs/tags/v0.8.1...v0.9.2
 
-Changelog: https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.16.3
+Changelog: https://github.com/joostlek/python-mealie/releases/tag/v0.9.0
+           https://github.com/joostlek/python-mealie/releases/tag/v0.9.1
+           https://github.com/joostlek/python-mealie/releases/tag/v0.9.2
 ---
- pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiomealie/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 86573d8c19f4..ef3ecbd638d4 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+index 1c73118ffc5d..e6ea538d2453 100644
+--- a/pkgs/development/python-modules/aiomealie/default.nix
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -8,6 +8,7 @@
+   orjson,
+   poetry-core,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   syrupy,
+@@ -16,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.16.1";
-+  version = "0.16.3";
+   pname = "aiomealie";
+-  version = "0.8.1";
++  version = "0.9.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rklWek0XDedJXxVlRLLVMOkU0wMOlv8+Uzn8aVAmc2k=";
-+    hash = "sha256-IrGOhUnWTtCI5juFFuNdWSWxeFr7s8bRNT8sUludGo0=";
+   disabled = pythonOlder "3.11";
+@@ -25,14 +26,9 @@ buildPythonPackage rec {
+     owner = "joostlek";
+     repo = "python-mealie";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1n/AMXEoJJ/jftYzYHvo+jTSasNEqnFVAYqlipHFmGc=";
++    hash = "sha256-rvizMeV1+tsBQiZl2Am4SjLrFkyhR/SvvLFwOTVP6wI=";
    };
  
-   build-system = [
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "--cov" ""
+-  '';
+-
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+@@ -45,6 +41,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aioresponses
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+     syrupy
+   ];

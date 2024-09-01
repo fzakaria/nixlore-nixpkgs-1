@@ -1,51 +1,88 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] meson: 1.5.0 -> 1.5.1
-Date: Sun, 01 Sep 2024 16:03:25 +0000
-Message-ID: <338840.patch.0af83e770a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] patch-shebangs: don't patch shebangs with bash builtins
+Date: Sun, 01 Sep 2024 16:03:26 +0000
+Message-ID: <338840.patch.24655f78040b@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/0af83e770a3985067f105dc1294443e08fe0be53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/24655f78040b420c6af6103c714f2c052a533592
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meson/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+'command -v builtin' returns 'builtin', which doesn't suit us since
+we're looking for program in the given PATH. This could give us shebangs
+like this:
 
-diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-index 79ffae36a98f..5e7f9368d66b 100644
---- a/pkgs/by-name/me/meson/package.nix
-+++ b/pkgs/by-name/me/meson/package.nix
-@@ -21,13 +21,13 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "1.5.0";
-+  version = "1.5.1";
+    #!builtin
+
+which is surprising.
+
+Switch to 'type -P command' which always returns a path, even if command
+is both a builtin and an executable (for example 'test'), or fail is
+'command' is just a builtin.
+---
+ pkgs/build-support/setup-hooks/patch-shebangs.sh |  8 ++++----
+ pkgs/test/stdenv/patch-shebangs.nix              | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 80a29d727c85..0553eb04b111 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -90,8 +90,8 @@ patchShebangs() {
+             if [[ $arg0 == "-S" ]]; then
+                 arg0=${args%% *}
+                 args=${args#* }
+-                newPath="$(PATH="${!pathName}" command -v "env" || true)"
+-                args="-S $(PATH="${!pathName}" command -v "$arg0" || true) $args"
++                newPath="$(PATH="${!pathName}" type -P "env" || true)"
++                args="-S $(PATH="${!pathName}" type -P "$arg0" || true) $args"
  
-   src = fetchFromGitHub {
-     owner = "mesonbuild";
-     repo = "meson";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Y//8fXBNdx+ikpvg+S5Bk2rN3UVS5qo2bnbTSVBb8b8=";
-+    hash = "sha256-BqsEO1a93a8d7/UH232buSPBt+WSNJbw1DGYA2nm9rs=";
+             # Check for unsupported 'env' functionality:
+             # - options: something starting with a '-' besides '-S'
+@@ -100,7 +100,7 @@ patchShebangs() {
+                 echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)" >&2
+                 exit 1
+             else
+-                newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
++                newPath="$(PATH="${!pathName}" type -P "$arg0" || true)"
+             fi
+         else
+             if [[ -z $oldPath ]]; then
+@@ -109,7 +109,7 @@ patchShebangs() {
+                 oldPath="/bin/sh"
+             fi
+ 
+-            newPath="$(PATH="${!pathName}" command -v "$(basename "$oldPath")" || true)"
++            newPath="$(PATH="${!pathName}" type -P "$(basename "$oldPath")" || true)"
+ 
+             args="$arg0 $args"
+         fi
+diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
+index db9ca2fcaafe..51edf128f7d5 100644
+--- a/pkgs/test/stdenv/patch-shebangs.nix
++++ b/pkgs/test/stdenv/patch-shebangs.nix
+@@ -87,6 +87,20 @@ let
+       };
+     };
+ 
++    dont-patch-builtins = stdenv.mkDerivation {
++      name = "dont-patch-builtins";
++      strictDeps = false;
++      dontUnpack = true;
++      installPhase = ''
++        mkdir -p $out/bin
++        echo "#!/usr/bin/builtin" > $out/bin/test
++        chmod +x $out/bin/test
++        dontPatchShebangs=
++      '';
++      passthru = {
++        assertion = "grep '^#!/usr/bin/builtin' $out/bin/test > /dev/null";
++      };
++    };
    };
- 
-   patches = [
-@@ -81,12 +81,6 @@ python3.pkgs.buildPythonApplication rec {
-       hash = "sha256-XkwNQ5eg/fVekhsFg/V2/S2LbIVGz3H0wsSFlUT3ZZE=";
-     })
- 
--    (fetchpatch {
--      name = "cross.patch";
--      url = "https://github.com/mesonbuild/meson/pull/13411.patch";
--      hash = "sha256-IHSV0Dfse0lzDtxh/+APc/dzGr/BUbR/WIOqDsm7/8Y=";
--    })
--
-     # Fix extraframework lookup on case-sensitive APFS.
-     # https://github.com/mesonbuild/meson/pull/13038
-     ./007-case-sensitive-fs.patch
+ in
+ stdenv.mkDerivation {

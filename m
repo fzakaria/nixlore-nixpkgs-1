@@ -1,17 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesonlsp: 4.3.3 -> 4.3.4
-Date: Sun, 01 Sep 2024 08:02:49 +0000
-Message-ID: <338758.r2274235370@nixpkgs.nixlore.dev>
-In-Reply-To: <338758@nixpkgs.nixlore.dev>
-References: <338758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: enable wayland-ime
+Date: Sun, 01 Sep 2024 08:03:35 +0000
+Message-ID: <338658.merged.1725177815@nixpkgs.nixlore.dev>
+In-Reply-To: <338658@nixpkgs.nixlore.dev>
+References: <338658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338758#pullrequestreview-2274235370
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338658
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: paveloom <paveloom@users.noreply.github.com>
+Merged into master as 136b8b0cbc3abae3f167ec1e9afc436148542dbb.

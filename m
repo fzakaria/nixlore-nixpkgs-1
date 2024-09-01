@@ -1,81 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python312Packages.pyyaml: 6.0.1 -> 6.0.2
-Date: Sun, 01 Sep 2024 16:03:29 +0000
-Message-ID: <338840.patch.388bcf6e3e56@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] graphene: tighten withDocumentation default
+Date: Sun, 01 Sep 2024 16:03:30 +0000
+Message-ID: <338840.patch.117e468da464@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/388bcf6e3e56c4a376dfeecdec482fae2809930e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/117e468da4642bf43cffe0336bb9f8a22921645b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yaml/pyyaml/compare/6.0.1...6.0.2
-
-Changelog: https://github.com/yaml/pyyaml/blob/6.0.2/CHANGES
+The underlying reason documentation can't be built for pkgsStatic is
+that gobject-introspection is unavailable, so branching based on that
+fixes the same problem for all situations where that's true, not just
+pkgsStatic.
 ---
- .../python-modules/pyyaml/default.nix         | 28 ++++++++-----------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ pkgs/development/libraries/graphene/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index 7e81354ceae0..f9aafffd0905 100644
---- a/pkgs/development/python-modules/pyyaml/default.nix
-+++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -3,43 +3,39 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
--  cython_0,
-+  cython,
-   setuptools,
-   libyaml,
--  python,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyyaml";
--  version = "6.0.1";
-+  version = "6.0.2";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
--
--  format = "pyproject";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "yaml";
-     repo = "pyyaml";
--    rev = version;
--    hash = "sha256-YjWMyMVDByLsN5vEecaYjHpR1sbBey1L/khn4oH9SPA=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-IQoZd9Lp0ZHLAQN3PFwMsZVTsIVJyIaT9D6fpkzA8IA=";
-   };
- 
--  nativeBuildInputs = [
--    cython_0
-+  build-system = [
-+    cython
-     setuptools
+diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
+index 7b64aa2bc586..11b0f43fec24 100644
+--- a/pkgs/development/libraries/graphene/default.nix
++++ b/pkgs/development/libraries/graphene/default.nix
+@@ -11,7 +11,7 @@
+ , mutest
+ , nixosTests
+ , glib
+-, withDocumentation ? !stdenv.hostPlatform.isStatic
++, withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform || stdenv.hostPlatform.emulatorAvailable buildPackages
+ , gtk-doc
+ , docbook_xsl
+ , docbook_xml_dtd_43
+@@ -65,10 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+     docbook_xml_dtd_43
+     docbook_xsl
+     gtk-doc
++  ] ++ lib.optionals (withDocumentation && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
+   ] ++ lib.optionals withIntrospection [
+     gobject-introspection
+-  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    mesonEmulatorHook
    ];
  
-   buildInputs = [ libyaml ];
- 
--  checkPhase = ''
--    runHook preCheck
--    PYTHONPATH="tests/lib:$PYTHONPATH" ${python.interpreter} -m test_all
--    runHook postCheck
--  '';
--
-   pythonImportsCheck = [ "yaml" ];
- 
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   meta = with lib; {
-+    changelog = "https://github.com/yaml/pyyaml/blob/${src.rev}/CHANGES";
-     description = "Next generation YAML parser and emitter for Python";
-     homepage = "https://github.com/yaml/pyyaml";
-     license = licenses.mit;
+   buildInputs = [

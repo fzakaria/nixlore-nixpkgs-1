@@ -1,88 +1,35 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] patch-shebangs: don't patch shebangs with bash builtins
-Date: Sun, 01 Sep 2024 16:03:26 +0000
-Message-ID: <338840.patch.24655f78040b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_006/100]_lib/systems:_use_execline=E2=80=99s_exec_instea?= =?utf-8?q?d_of_runtimeShell?=
+Date: Sun, 01 Sep 2024 16:03:27 +0000
+Message-ID: <338840.patch.4c6e132c7ed1@nixpkgs.nixlore.dev>
 In-Reply-To: <338840@nixpkgs.nixlore.dev>
 References: <338840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/24655f78040b420c6af6103c714f2c052a533592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840/commits/4c6e132c7ed1928d347e48dc1f2ea6013f48cd6d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'command -v builtin' returns 'builtin', which doesn't suit us since
-we're looking for program in the given PATH. This could give us shebangs
-like this:
-
-    #!builtin
-
-which is surprising.
-
-Switch to 'type -P command' which always returns a path, even if command
-is both a builtin and an executable (for example 'test'), or fail is
-'command' is just a builtin.
 ---
- pkgs/build-support/setup-hooks/patch-shebangs.sh |  8 ++++----
- pkgs/test/stdenv/patch-shebangs.nix              | 14 ++++++++++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
+ lib/systems/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 80a29d727c85..0553eb04b111 100644
---- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -90,8 +90,8 @@ patchShebangs() {
-             if [[ $arg0 == "-S" ]]; then
-                 arg0=${args%% *}
-                 args=${args#* }
--                newPath="$(PATH="${!pathName}" command -v "env" || true)"
--                args="-S $(PATH="${!pathName}" command -v "$arg0" || true) $args"
-+                newPath="$(PATH="${!pathName}" type -P "env" || true)"
-+                args="-S $(PATH="${!pathName}" type -P "$arg0" || true) $args"
- 
-             # Check for unsupported 'env' functionality:
-             # - options: something starting with a '-' besides '-S'
-@@ -100,7 +100,7 @@ patchShebangs() {
-                 echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)" >&2
-                 exit 1
-             else
--                newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
-+                newPath="$(PATH="${!pathName}" type -P "$arg0" || true)"
-             fi
-         else
-             if [[ -z $oldPath ]]; then
-@@ -109,7 +109,7 @@ patchShebangs() {
-                 oldPath="/bin/sh"
-             fi
- 
--            newPath="$(PATH="${!pathName}" command -v "$(basename "$oldPath")" || true)"
-+            newPath="$(PATH="${!pathName}" type -P "$(basename "$oldPath")" || true)"
- 
-             args="$arg0 $args"
-         fi
-diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
-index db9ca2fcaafe..51edf128f7d5 100644
---- a/pkgs/test/stdenv/patch-shebangs.nix
-+++ b/pkgs/test/stdenv/patch-shebangs.nix
-@@ -87,6 +87,20 @@ let
-       };
-     };
- 
-+    dont-patch-builtins = stdenv.mkDerivation {
-+      name = "dont-patch-builtins";
-+      strictDeps = false;
-+      dontUnpack = true;
-+      installPhase = ''
-+        mkdir -p $out/bin
-+        echo "#!/usr/bin/builtin" > $out/bin/test
-+        chmod +x $out/bin/test
-+        dontPatchShebangs=
-+      '';
-+      passthru = {
-+        assertion = "grep '^#!/usr/bin/builtin' $out/bin/test > /dev/null";
-+      };
-+    };
-   };
- in
- stdenv.mkDerivation {
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 0b8aeda208e3..6c5cdb853348 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -282,8 +282,11 @@ let
+             };
+             wine = (pkgs.winePackagesFor "wine${toString final.parsed.cpu.bits}").minimal;
+           in
++          # Note: we guarantee that the return value is either `null` or a path
++          # to an emulator program. That is, if an emulator requires additional
++          # arguments, a wrapper should be used.
+           if pkgs.stdenv.hostPlatform.canExecute final
+-          then "${pkgs.runtimeShell} -c '\"$@\"' --"
++          then "${pkgs.execline}/bin/exec"
+           else if final.isWindows
+           then "${wine}/bin/wine${optionalString (final.parsed.cpu.bits == 64) "64"}"
+           else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux && final.qemuArch != null

@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ThePuzzlemaker" <ThePuzzlemaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ffmpeg: ffmpeg_6 -> ffmpeg_7
-Date: Sun, 01 Sep 2024 02:42:44 +0000
-Message-ID: <337855.c2323135338@nixpkgs.nixlore.dev>
-In-Reply-To: <337855@nixpkgs.nixlore.dev>
-References: <337855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 4.3.2 -> 4.4.0
+Date: Sun, 01 Sep 2024 03:16:30 +0000
+Message-ID: <337764.c2323143452@nixpkgs.nixlore.dev>
+In-Reply-To: <337764@nixpkgs.nixlore.dev>
+References: <337764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337855#issuecomment-2323135338
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337764#issuecomment-2323143452
+X-GitHub-Login: ThePuzzlemaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s paying dividends! Tracked down a `gst-libav` bump that I’ll push to this PR when the final PyAV release is out, and opened https://github.com/NixOS/nixpkgs/pull/338702 and https://github.com/NixOS/nixpkgs/pull/338715. ~~Unfortunately the next `staging` cycle is also the Python 3.13 one, so there’s a lot of other random breakage that isn’t directly because of FFmpeg :)~~ (not true, I was just building Python 3.13 packages!)
+A few other things are broken in my testing:
+- Upstream bug perhaps worth putting a patch for: Menu bar is broken on Qt 6.5+ (see https://github.com/musescore/MuseScore/issues/24097, fix with https://github.com/musescore/MuseScore/pull/24326; applying this patch worked for me) -- update: looks like a lot of docks are broken too
+- Trying to open a file dialog leads to a GLib error about schemas: `(mscore:1480661): GLib-GIO-ERROR **: 21:53:17.128: No GSettings schemas are installed on the system`. This may be an issue with weirdly grafting this back onto release-24.05 though so keep that in mind
+
+Thanks for your work, the rest looks good!

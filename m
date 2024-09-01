@@ -1,61 +1,72 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grpc: 1.62.1 -> 1.66.1
-Date: Sun, 01 Sep 2024 19:13:33 +0000
-Message-ID: <338875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grpc: 1.62.1 -> 1.66.1
+Date: Sun, 01 Sep 2024 19:13:34 +0000
+Message-ID: <338875.patch.7f39165cca05@nixpkgs.nixlore.dev>
+In-Reply-To: <338875@nixpkgs.nixlore.dev>
+References: <338875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875/commits/7f39165cca05d34ac547b179a58f311d4f46440c
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I messed up in the initial [PR](https://github.com/NixOS/nixpkgs/pull/337898) and caused a mass ping. This is a new try.
-
-This updates grpc and related python packages.
-
-grpc: 1.62.1 -> 1.66.1
-
 Diff: https://github.com/grpc/grpc/compare/v1.62.1...v1.66.1
 
 Changelog: https://github.com/grpc/grpc/releases/tag/v1.66.1
-
-python3Packages.grpcio-status: 1.64.1 -> 1.66.1
-
-python3Packages.grpcio-tools: 1.64.1 -> 1.66.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/grpc/default.nix           |  7 ++++---
+ .../libraries/grpc/dynamic-lookup-darwin.patch        | 11 +++++++++++
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338875
-base-commit: e37d7da93517db777fece59a543c6196a9403433
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 2110755a1719..831fbe6884ad 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grpc";
+-  version = "1.62.1"; # N.B: if you change this, please update:
++  version = "1.66.1"; # N.B: if you change this, please update:
+     # pythonPackages.grpcio-tools
+     # pythonPackages.grpcio-status
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    hash = "sha256-L0bn6Bg36UKIRxznH9o4T7WXUqMwFjr8ybeQfbUi8xM=";
++    hash = "sha256-CmQUUbIYPWRS7q7OX+TmkTvoqtJAUEwhL/lev8JdB8U=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -40,7 +40,8 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/lopsided98/grpc/commit/a9b917666234f5665c347123d699055d8c2537b2.patch";
+       hash = "sha256-Lm0GQsz/UjBbXXEE14lT0dcRzVmCKycrlrdBJj+KLu8=";
+     })
+-  ];
++    # fix build of 1.63.0 and newer on darwin: https://github.com/grpc/grpc/issues/36654
++  ] ++ (lib.optional stdenv.hostPlatform.isDarwin ./dynamic-lookup-darwin.patch);
+ 
+   nativeBuildInputs = [ cmake pkg-config ]
+     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) grpc;
+diff --git a/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+new file mode 100644
+index 000000000000..d72ffcc72190
+--- /dev/null
++++ b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+@@ -0,0 +1,11 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 053b9e3784..0979b504da 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -38083,3 +38083,6 @@ generate_pkgconfig(
++   "-lgrpcpp_otel_plugin"
++   "-laddress_sorting -lupb_textformat_lib -lupb_json_lib -lupb_wire_lib -lupb_message_lib -lutf8_range_lib -lupb_mini_descriptor_lib -lupb_mem_lib -lupb_base_lib"
++   "grpcpp_otel_plugin.pc")
+++
+++target_link_options(upb_textformat_lib PRIVATE -Wl,-undefined,dynamic_lookup)
+++target_link_options(upb_json_lib PRIVATE -Wl,-undefined,dynamic_lookup)

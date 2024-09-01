@@ -1,72 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/49] python312Packages.habluetooth: 3.1.3 -> 3.4.0
-Date: Sun, 01 Sep 2024 02:37:25 +0000
-Message-ID: <338722.patch.8af500e14d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/49] python312Packages.bimmer-connected: 0.16.1 -> 0.16.3
+Date: Sun, 01 Sep 2024 02:37:26 +0000
+Message-ID: <338722.patch.08616991789f@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/8af500e14d0cafa664f8394deb0cc3419660872d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/08616991789fc32ef7a1c2bae776085b726b7037
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.1.3...v3.4.0
+Diff: https://github.com/bimmerconnected/bimmer_connected/compare/refs/tags/0.16.1...0.16.3
 
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.4.0/CHANGELOG.md
+Changelog: https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.16.3
 ---
- .../python-modules/habluetooth/default.nix          | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 170a29ef8cf9..a23e54ff53fd 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -11,15 +11,15 @@
-   fetchFromGitHub,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
--  wheel,
- }:
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+index 86573d8c19f4..ef3ecbd638d4 100644
+--- a/pkgs/development/python-modules/bimmer-connected/default.nix
++++ b/pkgs/development/python-modules/bimmer-connected/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "3.1.3";
-+  version = "3.4.0";
+   pname = "bimmer-connected";
+-  version = "0.16.1";
++  version = "0.16.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -28,19 +28,13 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HG2G/ymSw6e03KJOB/F5ja2Cv5nD+nPgOjMHPCYNSH8=";
-+    hash = "sha256-qmb7hfrcKWSs1dkyozuTPsVbI0cjVAJ9Em0JIIKsyck=";
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "bimmerconnected";
+     repo = "bimmer_connected";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-rklWek0XDedJXxVlRLLVMOkU0wMOlv8+Uzn8aVAmc2k=";
++    hash = "sha256-IrGOhUnWTtCI5juFFuNdWSWxeFr7s8bRNT8sUludGo0=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail " --cov=habluetooth --cov-report=term-missing:skip-covered" ""
--  '';
--
    build-system = [
-     cython
-     poetry-core
-     setuptools
--    wheel
-   ];
- 
-   dependencies = [
-@@ -54,6 +48,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-   ];
- 

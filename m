@@ -1,65 +1,77 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/49] python312Packages.async-interrupt: 1.1.2 -> 1.2.0
-Date: Sun, 01 Sep 2024 02:36:56 +0000
-Message-ID: <338722.patch.9fa208ea9e5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/49] python312Packages.fnv-hash-fast: 0.5.0 -> 1.0.2
+Date: Sun, 01 Sep 2024 02:36:57 +0000
+Message-ID: <338722.patch.58d2544e35d6@nixpkgs.nixlore.dev>
 In-Reply-To: <338722@nixpkgs.nixlore.dev>
 References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/9fa208ea9e5b0ef706f211e6d4303bc2fa4134e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722/commits/58d2544e35d6c5f1d5cca2d8344ae7ebb2cc18b7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/async_interrupt/compare/refs/tags/v1.1.2...v1.2.0
+Diff: https://github.com/bdraco/fnv-hash-fast/compare/v0.5.0...v1.0.2
 
-Changelog: https://github.com/bdraco/async_interrupt/blob/1.2.0/CHANGELOG.md
+Changelog: https://github.com/bdraco/fnv-hash-fast/blob/v1.0.2/CHANGELOG.md
 ---
- .../python-modules/async-interrupt/default.nix    | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../python-modules/fnv-hash-fast/default.nix  | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-interrupt/default.nix b/pkgs/development/python-modules/async-interrupt/default.nix
-index f166eff8db1a..1d96a8cbd61f 100644
---- a/pkgs/development/python-modules/async-interrupt/default.nix
-+++ b/pkgs/development/python-modules/async-interrupt/default.nix
-@@ -4,33 +4,30 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/fnv-hash-fast/default.nix b/pkgs/development/python-modules/fnv-hash-fast/default.nix
+index 0f25cc83eac2..26730aa7f434 100644
+--- a/pkgs/development/python-modules/fnv-hash-fast/default.nix
++++ b/pkgs/development/python-modules/fnv-hash-fast/default.nix
+@@ -5,40 +5,37 @@
+   cython,
    poetry-core,
-   pytest-asyncio,
+   setuptools,
+-  wheel,
+   fnvhash,
 +  pytest-cov-stub,
    pytestCheckHook,
-   pythonOlder,
  }:
  
  buildPythonPackage rec {
-   pname = "async-interrupt";
--  version = "1.1.2";
+   pname = "fnv-hash-fast";
+-  version = "0.5.0";
 -  format = "pyproject";
-+  version = "1.2.0";
++  version = "1.0.2";
 +  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
      owner = "bdraco";
-     repo = "async_interrupt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CFCWlIx4iAG6gW2ORRYfZpFWRvjukqdcR2yg6NjVqps=";
-+    hash = "sha256-opV5h3aLDDpjlRZRZ9OnrPjUOf/i7g+B9T6msk8wtgI=";
+     repo = "fnv-hash-fast";
+-    rev = "v${version}";
+-    hash = "sha256-gAHCssJC6sTR6ftkQHrtF/5Nf9dXE4ykRhVusb0Gu3I=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-kJQZnj1ja7cVZSDOuUI3rkNIvyH508wFKAvJ5XfwCNU=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace " --cov=async_interrupt --cov-report=term-missing:skip-covered" ""
+-      --replace "--cov=fnv_hash_fast --cov-report=term-missing:skip-covered" ""
 -  '';
 -
-   nativeBuildInputs = [ poetry-core ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+     poetry-core
+     setuptools
+-    wheel
    ];
  
+-  propagatedBuildInputs = [ fnvhash ];
++  dependencies = [ fnvhash ];
+ 
+   pythonImportsCheck = [ "fnv_hash_fast" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     description = "Fast version of fnv1a";

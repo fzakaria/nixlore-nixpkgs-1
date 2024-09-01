@@ -1,17 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
-Date: Sun, 01 Sep 2024 14:57:14 +0000
-Message-ID: <338768.c2323379170@nixpkgs.nixlore.dev>
-In-Reply-To: <338768@nixpkgs.nixlore.dev>
-References: <338768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] (deprecated) stardrop: init at 1.2.1
+Date: Sun, 01 Sep 2024 14:59:32 +0000
+Message-ID: <338661.rc1740135318@nixpkgs.nixlore.dev>
+In-Reply-To: <338661.rc1739951442@nixpkgs.nixlore.dev>
+References: <338661@nixpkgs.nixlore.dev> <338661.rc1739951442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2323379170
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338661#discussion_r1740135318
+X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, if upstream effectively won’t support their stable releases and they have known bugs then we should package unstable. If it breaks because of updates… well… we’re working within the constraints of the authors of the software. If you think this is ready we can merge it. I think we should probably backport to 24.05 too given the evident support policy, though I’m not totally confident.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12743,6 +12743,8 @@ with pkgs;
+>  
+>    sqls = callPackage ../applications/misc/sqls { };
+>  
+> +  stardrop = callPackage ../by-name/st/stardrop/package.nix { };
 
-cc @sumnerevans in case there is anything more to add on the upstream end
+> @jh-devv Please don't mark feedback as resolved if they're unresolved.
+
+Oh, sorry, GitHub web had some issues and I couldn't commit the changes. I had to make it an "new commit"
+
+-- Fixed with [b301e6b](https://github.com/NixOS/nixpkgs/pull/338661/commits/b301e6bbdbfdbcd59b3293120586fb035ce5ba19)

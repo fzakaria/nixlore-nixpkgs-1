@@ -1,15 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pystac-client: init at 0.8.3
-Date: Sun, 01 Sep 2024 17:11:18 +0000
-Message-ID: <337434.merged.1725210678@nixpkgs.nixlore.dev>
-In-Reply-To: <337434@nixpkgs.nixlore.dev>
-References: <337434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
+Date: Sun, 01 Sep 2024 17:29:48 +0000
+Message-ID: <337331.rc1740166211@nixpkgs.nixlore.dev>
+In-Reply-To: <337331.rc1740155624@nixpkgs.nixlore.dev>
+References: <337331@nixpkgs.nixlore.dev> <337331.rc1740155624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337434
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#discussion_r1740166211
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef7da07646ccdb527e19a0559abec5317feb5d72.
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  writeShellApplication,
+> +  curl,
+> +  yq,
+> +  common-updater-scripts,
+> +}:
+> +let
+> +  pname = "cursor";
+> +  version = "0.40.1";
+
+Ugh. ${BADWORD}
+
+Fixed

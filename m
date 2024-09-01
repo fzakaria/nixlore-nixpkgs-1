@@ -1,39 +1,37 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb: Get python from buildPackages for cross compilation
-Date: Sun, 01 Sep 2024 18:04:35 +0000
-Message-ID: <338865.patch.54d1fbf974dd@nixpkgs.nixlore.dev>
-In-Reply-To: <338865@nixpkgs.nixlore.dev>
-References: <338865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: fix build
+Date: Sun, 01 Sep 2024 18:08:17 +0000
+Message-ID: <338836.rc1740171345@nixpkgs.nixlore.dev>
+In-Reply-To: <338836.patch.1284004bf6c6@nixpkgs.nixlore.dev>
+References: <338836@nixpkgs.nixlore.dev> <338836.patch.1284004bf6c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338865/commits/54d1fbf974dded3a6a086ef7b3fc35d03e22e47a
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338836#discussion_r1740171345
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/mongodb/mongodb.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
+> @@ -36,6 +36,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  patches = [
+> +    # removes wayland-scanner from deps, as it includes a pkg-config that
+> +    # defines that it has a non-existent include directory which trips up CMake
+> +    (fetchpatch {
+> +      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/0dd9af698b9386bcf25d3ea9f5017eca721831c1.patch";
+> +      hash = "sha256-Y6eWASHoMXVN2rYJ1rs0jy2qP81/qbHsZU+6b7XNBBg=";
+> +    })
 
-diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index 47d788b753e3..f8edbaf69044 100644
---- a/pkgs/servers/nosql/mongodb/mongodb.nix
-+++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -13,7 +13,6 @@
- , openldap
- , openssl
- , libpcap
--, python311Packages
- , curl
- , Security
- , CoreFoundation
-@@ -32,7 +31,7 @@
- }:
- 
- let
--  scons = buildPackages.scons.override{ python3Packages = python311Packages; };
-+  scons = buildPackages.scons.override { python3Packages = buildPackages.python311Packages; };
-   python = scons.python.withPackages (ps: with ps; [
-     pyyaml
-     cheetah3
+An additional patch is required for the next one to apply cleanly.
+```suggestion
+    (fetchpatch {
+      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/5555f467f68ce7cdf1060991c24263073b95e9da.patch";
+      hash = "sha256-yNkg7GCXDPJdsE7M6J98YylnRxQWpcM5N3olix7Oc1A=";
+    })
+    (fetchpatch {
+      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/0dd9af698b9386bcf25d3ea9f5017eca721831c1.patch";
+      hash = "sha256-Y6eWASHoMXVN2rYJ1rs0jy2qP81/qbHsZU+6b7XNBBg=";
+    })
+```

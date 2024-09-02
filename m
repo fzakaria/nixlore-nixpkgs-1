@@ -1,15 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] relibc: remove
-Date: Mon, 02 Sep 2024 17:19:46 +0000
-Message-ID: <339043.c2325124275@nixpkgs.nixlore.dev>
-In-Reply-To: <339043@nixpkgs.nixlore.dev>
-References: <339043@nixpkgs.nixlore.dev>
+Subject: Re: Package request: micro-headless (or similar)
+Date: Mon, 02 Sep 2024 17:24:54 +0000
+Message-ID: <338934.c2325128391@nixpkgs.nixlore.dev>
+In-Reply-To: <338934@nixpkgs.nixlore.dev>
+References: <338934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339043#issuecomment-2325124275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338934#issuecomment-2325128391
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need for a throw in aliases.nix?
+We have no explicit policy prohibiting green aliases. I will create something about this.
+
+On the other hand I do not see why creating a dedicated NixOS module for it - at least not now. You can merely throw it at environment.systemPackages and the effect will be the same.

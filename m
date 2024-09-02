@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmw: custom build of OpenSceneGraph is missing `osgdb_dae.so`
-Date: Sun, 01 Sep 2024 21:02:40 +0000
-Message-ID: <326874.c2323495990@nixpkgs.nixlore.dev>
-In-Reply-To: <326874@nixpkgs.nixlore.dev>
-References: <326874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser: 2.23.0 -> 2.31.0
+Date: Mon, 02 Sep 2024 08:43:54 +0000
+Message-ID: <326932.c2324164774@nixpkgs.nixlore.dev>
+In-Reply-To: <326932@nixpkgs.nixlore.dev>
+References: <326932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326874#issuecomment-2323495990
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326932#issuecomment-2324164774
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve not finished that today (need to make tes3mp keep working), but I also needed to update OSG. I’ll do a PR once that’s tested.
+updated to v2.31.0 by using `buildGo123Module` instead of `buildGoModule` as this version requires go 1.23.

@@ -1,50 +1,37 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "German Lashevich" <german.lashevich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-task: fail on unsuccessful substitution instead of warn
-Date: Mon, 02 Sep 2024 13:40:38 +0000
-Message-ID: <339010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-task: fail on unsuccessful substitution instead of warn
+Date: Mon, 02 Sep 2024 13:40:39 +0000
+Message-ID: <339010.patch.26ba28ed1d71@nixpkgs.nixlore.dev>
+In-Reply-To: <339010@nixpkgs.nixlore.dev>
+References: <339010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339010/commits/26ba28ed1d7126641c6e953bd9516fef0207bb10
 X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR is a follow-up on #332696, where invocations of `substituteInPlace` were introduced to patch completion files.
-This PR changes `--replace-warn` flag of the function to `--replace-fail`, according to the code review suggestion: https://github.com/NixOS/nixpkgs/pull/332696#discussion_r1740154424
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/go-task/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339010
-base-commit: 8727fbdbd898848522387f6aab4eadce6ee0fe7f
+diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
+index 3bbb466eaae4..8c456874899b 100644
+--- a/pkgs/development/tools/go-task/default.nix
++++ b/pkgs/development/tools/go-task/default.nix
+@@ -48,11 +48,11 @@ buildGoModule rec {
+     installShellCompletion completion/{bash,fish,zsh}/*
+ 
+     substituteInPlace $out/share/bash-completion/completions/task.bash \
+-      --replace-warn 'complete -F _task task' 'complete -F _task task go-task'
++      --replace-fail 'complete -F _task task' 'complete -F _task task go-task'
+     substituteInPlace $out/share/fish/vendor_completions.d/task.fish \
+-      --replace-warn 'complete -c $GO_TASK_PROGNAME' 'complete -c $GO_TASK_PROGNAME -c go-task'
++      --replace-fail 'complete -c $GO_TASK_PROGNAME' 'complete -c $GO_TASK_PROGNAME -c go-task'
+     substituteInPlace $out/share/zsh/site-functions/_task \
+-      --replace-warn '#compdef task' '#compdef task go-task'
++      --replace-fail '#compdef task' '#compdef task go-task'
+   '';
+ 
+   passthru.tests = {

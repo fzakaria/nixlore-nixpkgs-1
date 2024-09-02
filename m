@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bilibili: refactor
-Date: Mon, 02 Sep 2024 13:11:16 +0000
-Message-ID: <332733.c2324729896@nixpkgs.nixlore.dev>
-In-Reply-To: <332733@nixpkgs.nixlore.dev>
-References: <332733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: fix shell completion
+Date: Mon, 02 Sep 2024 13:41:10 +0000
+Message-ID: <332696.rc1740944979@nixpkgs.nixlore.dev>
+In-Reply-To: <332696.rc1740154424@nixpkgs.nixlore.dev>
+References: <332696@nixpkgs.nixlore.dev> <332696.rc1740154424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#issuecomment-2324729896
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332696#discussion_r1740944979
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
+> @@ -46,6 +46,13 @@ buildGoModule rec {
+> [...]
+>      installShellCompletion completion/{bash,fish,zsh}/*
+> +
+> +    substituteInPlace $out/share/bash-completion/completions/task.bash \
+> +      --replace-warn 'complete -F _task task' 'complete -F _task task go-task'
+> +    substituteInPlace $out/share/fish/vendor_completions.d/task.fish \
+> +      --replace-warn 'complete -c $GO_TASK_PROGNAME' 'complete -c $GO_TASK_PROGNAME -c go-task'
+> +    substituteInPlace $out/share/zsh/site-functions/_task \
+> +      --replace-warn '#compdef task' '#compdef task go-task'
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4504
+Fine for me. Here you go: #339010

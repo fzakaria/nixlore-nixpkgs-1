@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grpc: 1.62.1 -> 1.66.1
-Date: Mon, 02 Sep 2024 18:01:10 +0000
-Message-ID: <338875.c2325159205@nixpkgs.nixlore.dev>
-In-Reply-To: <338875@nixpkgs.nixlore.dev>
-References: <338875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiolifx-themes: 0.5.2 -> 0.5.3
+Date: Mon, 02 Sep 2024 18:03:08 +0000
+Message-ID: <339022.r2276034032@nixpkgs.nixlore.dev>
+In-Reply-To: <339022@nixpkgs.nixlore.dev>
+References: <339022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875#issuecomment-2325159205
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339022#pullrequestreview-2276034032
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not because of `grpc` though, because some change to llvm. I generally don't expect ofborg builds to be successful on the staging branch.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

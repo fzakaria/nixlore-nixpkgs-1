@@ -1,17 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: disable update notification
-Date: Mon, 02 Sep 2024 18:32:36 +0000
-Message-ID: <338703.c2325187838@nixpkgs.nixlore.dev>
-In-Reply-To: <338703@nixpkgs.nixlore.dev>
-References: <338703@nixpkgs.nixlore.dev>
+Subject: Re: fonts broken for some applications
+Date: Mon, 02 Sep 2024 18:34:10 +0000
+Message-ID: <338933.c2325189243@nixpkgs.nixlore.dev>
+In-Reply-To: <338933@nixpkgs.nixlore.dev>
+References: <338933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#issuecomment-2325187838
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338933#issuecomment-2325189243
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > I am happy to accept a bool flag as an override, `disableAutoUpdate` which will default to `false`. Turning it on would apply this. Current PR changes just forces the flag to user.
+Google-chrome and chromium browsers also show a warning on startup.
 
-We disable the updates and notifications in firefox (and all other nagging programs) too, we should do the same in chrome by default (I don't think a option is necessary). https://github.com/NixOS/nixpkgs/blob/d60e6bf881502664ea203aed2057d46c2d012755/pkgs/applications/networking/browsers/firefox/common.nix#L399
+```
+❯  google-chrome-stable         
+Fontconfig error: "/etc/fonts/fonts.conf", line 5: Specification mandates value for attribute yes
+
+Fontconfig error: Cannot load config file from /etc/fonts/fonts.conf
+
+Fontconfig error: "/etc/fonts/fonts.conf", line 5: not well-formed (invalid token)
+Fontconfig error: Cannot load config file from /etc/fonts/fonts.conf
+```

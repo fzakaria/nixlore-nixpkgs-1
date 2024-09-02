@@ -1,27 +1,49 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
-Date: Mon, 02 Sep 2024 15:15:30 +0000
-Message-ID: <338962.rc1741056598@nixpkgs.nixlore.dev>
-In-Reply-To: <338962.rc1741050621@nixpkgs.nixlore.dev>
-References: <338962@nixpkgs.nixlore.dev> <338962.rc1741050621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ani-skip: init at 1.0.1
+Date: Mon, 02 Sep 2024 15:15:48 +0000
+Message-ID: <339027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962#discussion_r1741056598
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339027
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-> @@ -38,35 +39,52 @@ let
-> [...]
-> +
-> +      # Rather than calling mkosi from mkosi with sys.executable, which doesn't use the Python wrappers for PATH
-> +      # and PYTHONPATH, we call the wrapped binary as an entrypoint.
-> +      substituteInPlace mkosi/run.py \
-> +        --replace-fail 'sys.executable, "-SI", mkosi.sandbox.__file__' "\"$out/bin/mkosi-sandbox\"" \
-> +        --replace-fail '"python3" if tools or not exe.is_relative_to("/usr") else exe, "-SI", "/sandbox.py"' "\"$out/bin/mkosi-sandbox\""
-> +      substituteInPlace mkosi/__init__.py \
-> +        --replace-fail '"python3" if (tools and config.tools_tree) or not exe.is_relative_to("/usr") else exe' "\"${python3pefile}/bin/python3.12\""
+## Description of changes
 
-Yeah, I'll refactor it to use that tomorrow. Probably still more expressive than what we currently have.
+Add https://github.com/synacktraa/ani-skip.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339027
+base-commit: d52e3211304fe654f251864d6dd2cabbef321568

@@ -1,15 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gstreamer: disable Rust if unavailable
-Date: Mon, 02 Sep 2024 13:53:00 +0000
-Message-ID: <338999.c2324813424@nixpkgs.nixlore.dev>
-In-Reply-To: <338999@nixpkgs.nixlore.dev>
-References: <338999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netfetch: init at 5.2.10
+Date: Mon, 02 Sep 2024 13:55:18 +0000
+Message-ID: <338698.rc1740961755@nixpkgs.nixlore.dev>
+In-Reply-To: <338698.patch.c3b6ef74172e@nixpkgs.nixlore.dev>
+References: <338698@nixpkgs.nixlore.dev> <338698.patch.c3b6ef74172e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338999#issuecomment-2324813424
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338698#discussion_r1740961755
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is, uh, failing because relibc downloads its own custom Rust toolchain from dropbox…
+> diff --git a/pkgs/by-name/ne/netfetch/package.nix b/pkgs/by-name/ne/netfetch/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +buildGoModule {
+> +  pname = "netfetch";
+> +  version = "5.2.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "deggja";
+> +    repo = "netfetch";
+> +    rev = "${version}";
+
+```suggestion
+    rev = "refs/tags/${version}";
+```
+LGTM except this.

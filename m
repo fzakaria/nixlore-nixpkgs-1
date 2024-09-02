@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gamin, fileschanged: remove
-Date: Mon, 02 Sep 2024 05:22:53 +0000
-Message-ID: <305197.merged.1725254573@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 10:35:45 +0000
+Message-ID: <305197.c2324398894@nixpkgs.nixlore.dev>
 In-Reply-To: <305197@nixpkgs.nixlore.dev>
 References: <305197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305197
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305197#issuecomment-2324398894
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abd37c51b2299cf20aba33d1d81d51c78c9a08f6.
+This broke release-checks: https://hydra.nixos.org/build/271443649

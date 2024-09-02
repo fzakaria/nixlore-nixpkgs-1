@@ -1,173 +1,22 @@
-From: "kpy3" <kpy3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: xdg-desktop-portal-hyprland
-Date: Mon, 02 Sep 2024 11:06:40 +0000
-Message-ID: <338985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix building for riscv32-linux
+Date: Mon, 02 Sep 2024 11:11:41 +0000
+Message-ID: <338977.rc1740737244@nixpkgs.nixlore.dev>
+In-Reply-To: <338977.patch.b714424d9214@nixpkgs.nixlore.dev>
+References: <338977@nixpkgs.nixlore.dev> <338977.patch.b714424d9214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338985
-X-GitHub-Login: kpy3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338977#discussion_r1740737244
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -87,6 +87,7 @@ let
+>          x86_64-linux = "./Configure linux-x86_64";
+>          x86_64-solaris = "./Configure solaris64-x86_64-gcc";
+>          powerpc64-linux = "./Configure linux-ppc64";
+> +        riscv32-linux = "./Configure linux-latomic";
 
-Reproduced in master and nixpkgs-unstable branches.
-
-Steps to reproduce the behavior:
-1. Add following to configuration.nix:
-``` 
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-```
-2. `nix-collect-garbage`
-3. Ensure no `wayland-scanner` dir exist in nix store
-4. Run `sudo nixos-rebuild test` to get error
-
-### Build log
-```
-$ nix log /nix/store/79j2d16flwr56pkfrw8x2907j3q2pld1-xdg-desktop-portal-hyprland-1.3.3.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/79j2d16flwr56pkfrw8x2907j3q2pld1-xdg-desktop-portal-hyprland-1.3.3.drv^*'
-Running phase: qtPreHook
-@nix { "action": "setPhase", "phase": "qtPreHook" }
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/79n1c2k1n6cs6wzc1yw9j968z5f8k6ps-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-fixing cmake files...
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGIS>
--- The C compiler identification is GNU 13.3.0
--- The CXX compiler identification is GNU 13.3.0
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /nix/store/gxpdysvlj9l6bfin03k6yq0s922pk7pg-gcc-wrapper-13.3.0/bin/gcc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /nix/store/gxpdysvlj9l6bfin03k6yq0s922pk7pg-gcc-wrapper-13.3.0/bin/g++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- Configuring XDPH in Release with CMake
--- Checking deps...
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
--- Found Threads: TRUE
--- Performing Test HAVE_STDATOMIC
--- Performing Test HAVE_STDATOMIC - Success
--- Found WrapAtomic: TRUE
--- Found OpenGL: /nix/store/jz5imlpjk5a01224mimn6bsp9v0wrlgb-libglvnd-1.7.0/lib/libOpenGL.so
--- Found WrapOpenGL: TRUE
--- Found XKB: /nix/store/rnlflxkgglrdiii7wl7k99893zr4iamc-libxkbcommon-1.7.0/lib/libxkbcommon.so (found suitable version "1.7.0>
--- Found WrapVulkanHeaders: /nix/store/v0qw5vwbbhz0s32g8prvgpd8zy26vziz-vulkan-headers-1.3.283.0/include
--- Found PkgConfig: /nix/store/fcmc82gp5qc0s8qvcw4c0w46c67zd295-pkg-config-wrapper-0.29.2/bin/pkg-config (found version "0.29.2>
--- Checking for modules 'wayland-client;wayland-protocols;wayland-scanner;libpipewire-0.3;libspa-0.2;libdrm;gbm;hyprlang>=0.2.0'
---   Found wayland-client, version 1.23.0
---   Found wayland-protocols, version 1.36
---   Found wayland-scanner, version 1.23.0
---   Found libpipewire-0.3, version 1.2.3
---   Found libspa-0.2, version 0.2
---   Found libdrm, version 2.4.122
---   Found gbm, version 24.2.1
---   Found hyprlang, version 0.5.2
--- Checking for module 'sdbus-c++'
---   Found sdbus-c++, version 1.5.0
--- Checking for module 'hyprland-protocols'
---   Found hyprland-protocols, version 0.3.0
--- Found WaylandScanner at /nix/store/mq0445zflcxkh6r38afzczlpw8bax9kv-wayland-scanner-1.23.0-bin/bin/wayland-scanner
--- Found wayland-protocols at //nix/store/sm9mxbw5lanjmabjgd53yps0b9j3lrc9-wayland-protocols-1.36/share/wayland-protocols
--- Configuring done (3.1s)
-CMake Error in CMakeLists.txt:
-  Imported target "PkgConfig::deps" includes non-existent path
-
-    "/nix/store/0ikl83z4h69imxkwsly3hcm424f7wi7j-wayland-scanner-1.23.0-dev/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-
-
-
-CMake Error in CMakeLists.txt:
-  Imported target "PkgConfig::deps" includes non-existent path
-
-    "/nix/store/0ikl83z4h69imxkwsly3hcm424f7wi7j-wayland-scanner-1.23.0-dev/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-
-
-
--- Generating done (0.0s)
-CMake Warning:
-  Manually-specified variables were not used by the project:
-
-    BUILD_TESTING
-    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-    CMAKE_POLICY_DEFAULT_CMP0025
-
-
-CMake Generate step failed.  Build files cannot be regenerated correctly.
-
-```
-### Additional context
-
-Hyprland builds successfully when `xwayland` support is disabled. Derivation `wayland-scanner` contains
-```
-$ tree /nix/store/0ikl83z4h69imxkwsly3hcm424f7wi7j-wayland-scanner-1.23.0-dev
-/nix/store/0ikl83z4h69imxkwsly3hcm424f7wi7j-wayland-scanner-1.23.0-dev
-├── lib
-│   └── pkgconfig
-│       └── wayland-scanner.pc
-├── nix-support
-│   └── propagated-build-inputs
-└── share
-    └── aclocal
-        └── wayland-scanner.m4
-
-6 directories, 3 files
-
-```
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-install: cannot remove '/tmp/env-vars': Operation not permitted
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.7, NixOS, 24.11 (Vicuna), 24.11.20240901.b833ff0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/9qq0zf30wi74pz66rr05zmxq0nv17q1p-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/338985
+Do you have a source for linux-latomic by chance? 😅

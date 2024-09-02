@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
-Date: Mon, 02 Sep 2024 18:36:50 +0000
-Message-ID: <339076.rc1741192759@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 18:41:12 +0000
+Message-ID: <339076.rc1741196748@nixpkgs.nixlore.dev>
 In-Reply-To: <339076.rc1741176576@nixpkgs.nixlore.dev>
 References: <339076@nixpkgs.nixlore.dev> <339076.rc1741176576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741192759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741196748
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +              if lib.lists.any (old-el:
 > +                # `meta.name` contains something like `c-grammar-0.0.0+rev=be23d2c`
 
-will test some more in a sec
+wait, actually, removing the norg overlay does solve the building with this change in place. It did not before.

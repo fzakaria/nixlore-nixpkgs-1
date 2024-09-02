@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: StayFree
-Date: Mon, 02 Sep 2024 17:55:08 +0000
-Message-ID: <338978.c2325154321@nixpkgs.nixlore.dev>
-In-Reply-To: <338978@nixpkgs.nixlore.dev>
-References: <338978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix building for riscv32-linux
+Date: Mon, 02 Sep 2024 17:57:34 +0000
+Message-ID: <338977.merged.1725299854@nixpkgs.nixlore.dev>
+In-Reply-To: <338977@nixpkgs.nixlore.dev>
+References: <338977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338978#issuecomment-2325154321
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338977
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which is permitted but discouraged if we can have a source build - unless there's some substantial reason to have the binary-based build.
-
-If we started doing source builds for proprietary projects, we'd really need to implement `lib.licenses.illegal`.
+Merged into master as 858c3f608101f27246f061d0f0e60917b07b1d3b.

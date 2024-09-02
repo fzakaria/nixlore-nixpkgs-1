@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Mon, 02 Sep 2024 21:20:23 +0000
-Message-ID: <337253.closed.1725312023@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 21:20:25 +0000
+Message-ID: <337253.reopened.1725312025@nixpkgs.nixlore.dev>
 In-Reply-To: <337253@nixpkgs.nixlore.dev>
 References: <337253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

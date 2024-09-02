@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seventeenlands: init at 0.1.42
-Date: Mon, 26 Aug 2024 03:46:47 +0000
-Message-ID: <320700.merged.1724644007@nixpkgs.nixlore.dev>
-In-Reply-To: <320700@nixpkgs.nixlore.dev>
-References: <320700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
+Date: Mon, 02 Sep 2024 18:17:02 +0000
+Message-ID: <321026.c2325174107@nixpkgs.nixlore.dev>
+In-Reply-To: <321026@nixpkgs.nixlore.dev>
+References: <321026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320700
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#issuecomment-2325174107
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b133c2d2b5009a29fba39ebad27080335f7972d.
+Anything I should do to push this forward?

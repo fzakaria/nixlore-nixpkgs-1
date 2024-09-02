@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: disable update notification
-Date: Mon, 02 Sep 2024 13:23:01 +0000
-Message-ID: <338703.c2324753701@nixpkgs.nixlore.dev>
-In-Reply-To: <338703@nixpkgs.nixlore.dev>
-References: <338703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langfuse: 2.44.1 -> 2.45.1
+Date: Mon, 02 Sep 2024 13:24:33 +0000
+Message-ID: <338873.r2275661419@nixpkgs.nixlore.dev>
+In-Reply-To: <338873@nixpkgs.nixlore.dev>
+References: <338873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#issuecomment-2324753701
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338873#pullrequestreview-2275661419
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just reiterating that you definitely shouldn’t be using a frozen tag rather than an active release channel (maybe the result of writing `github:NixOS/nixpkgs/24.05` rather than `github:NixOS/nixpkgs/nixos-24.05` in a flake? Kind of a footgun…).
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

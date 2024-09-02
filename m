@@ -1,17 +1,27 @@
-From: "noahgitsham" <noahgitsham@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fragment-mono: init at 1.21
-Date: Mon, 02 Sep 2024 01:58:57 +0000
-Message-ID: <337557.c2323631005@nixpkgs.nixlore.dev>
-In-Reply-To: <337557@nixpkgs.nixlore.dev>
-References: <337557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
+Date: Mon, 02 Sep 2024 02:57:06 +0000
+Message-ID: <338010.rc1740275589@nixpkgs.nixlore.dev>
+In-Reply-To: <338010.rc1739644903@nixpkgs.nixlore.dev>
+References: <338010@nixpkgs.nixlore.dev> <338010.rc1739644903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337557#issuecomment-2323631005
-X-GitHub-Login: noahgitsham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010#discussion_r1740275589
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A newly-added package does not need a commit for each fixup:
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+> @@ -1,30 +1,48 @@
+> [...]
+>    };
+>  
+> -  doCheck = true;
+> +  patches = [
+> +    substituteAll {
+> +      source = ./0000-cask-clidir.diff;
+> +      CASK_CLIDIR = "$out/share/emacs/site-lisp/elpa/cask-${version}";
+> +    }
 
-I see, could be clearer to write that explicitly in CONTRIBUTING.md, as I assumed `oh, forgot to insert whitespace` only meant formatting changes.
+I think `substituteAllInPlace` is more akin to what I want to do here.

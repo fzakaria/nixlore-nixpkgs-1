@@ -1,70 +1,24 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radio-cli: init at 2.3.1
-Date: Mon, 02 Sep 2024 23:46:57 +0000
-Message-ID: <339124.patch.d2df32c02fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <339124@nixpkgs.nixlore.dev>
-References: <339124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/nixpkgs-vet: 0.1.2 -> 0.1.4
+Date: Mon, 02 Sep 2024 23:47:16 +0000
+Message-ID: <339119.r2276207952@nixpkgs.nixlore.dev>
+In-Reply-To: <339119@nixpkgs.nixlore.dev>
+References: <339119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339124/commits/d2df32c02fa7b3cc433690064e9eb5969356c1b7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339119#pullrequestreview-2276207952
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46cfae29076f988bcb2cb277e450f920e54bc531)
----
- pkgs/by-name/ra/radio-cli/package.nix | 44 +++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ra/radio-cli/package.nix
+As discussed in PMs, probably best not to add `pkgs.nixpkgs-vet`:
+- It would be confusing because it's not the actual version of the tool that should be used to check CI. Instead `./maintainers/scripts/nixpkgs-vet.sh` should be used, which fetches the correct version (though it also needs to build it)
+- CI won't be able to use the version from Nixpkgs, nor reuse its Hydra build results
+- We'd be duplicating the Nix expression here, they could easily drift apart (and indeed did already here!)
+- Nixpkgs-vet should be considered downstream from Nixpkgs. With the automated weekly update action we have in the Nixpkgs-vet repo, we'll be notified if any dependency breaks the build. I don't think there's a need for package maintainers to try to prevent build failures in Nixpkgs already.
+- It's also just less confusing, less recursive references :)
 
-diff --git a/pkgs/by-name/ra/radio-cli/package.nix b/pkgs/by-name/ra/radio-cli/package.nix
-new file mode 100644
-index 000000000000..655e416b554a
---- /dev/null
-+++ b/pkgs/by-name/ra/radio-cli/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  pkg-config,
-+  openssl,
-+  mpv,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "radio-cli";
-+  version = "2.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "margual56";
-+    repo = "radio-cli";
-+    rev = "v${version}";
-+    hash = "sha256-XN0IzU7+V0zUUXfOygWrZXQX09IEpVo2Rhwfv+Lny/E=";
-+  };
-+
-+  cargoHash = "sha256-XCzDNUZpyfu4gJr1lUx1/VbLkEv3OnJvYku0eEJbK5s=";
-+
-+  buildInputs = [ openssl ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/radio-cli" \
-+      --suffix PATH : ${lib.makeBinPath [ mpv ]}
-+  '';
-+
-+  meta = {
-+    description = "Simple radio CLI written in rust";
-+    homepage = "https://github.com/margual56/radio-cli";
-+    changelog = "https://github.com/margual56/radio-cli/releases/tag/v${version}";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
-+    mainProgram = "radio-cli";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Adding `libSrc` for the other purposes sounds fine though
+
+Other than that and the couple comments, I think this looks good!

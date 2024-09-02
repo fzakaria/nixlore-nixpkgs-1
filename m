@@ -1,15 +1,24 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: 0.9.0 -> 0.9.1
-Date: Sun, 01 Sep 2024 20:10:05 +0000
-Message-ID: <333507.c2323482144@nixpkgs.nixlore.dev>
-In-Reply-To: <333507@nixpkgs.nixlore.dev>
-References: <333507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.blis: 0.7.11 -> 1.0.0
+Date: Mon, 02 Sep 2024 00:00:34 +0000
+Message-ID: <333221.rc1740219533@nixpkgs.nixlore.dev>
+In-Reply-To: <333221.rc1735438851@nixpkgs.nixlore.dev>
+References: <333221@nixpkgs.nixlore.dev> <333221.rc1735438851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333507#issuecomment-2323482144
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333221#discussion_r1740219533
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just upgraded my build server and successfully built it, but it still took a WHILE. Internet upload upgrade is pending until next week but if you want to pull it because you're getting build failures for it you can get it from ``https://cache.fogbox.uk`` and the signing key is ``cache.fogbox.uk:lwlsX4TZdJXQzfqTWRMf/I8xTlR/i+B5RTkD2BQhzdA=``. [build log](https://hercules-ci.com/accounts/github/philipwilk/derivations/%2Fnix%2Fstore%2F03520czpvfmamkpcr26j5wbjpnjmbpyq-stalwart-mail-0.9.1.drv?via-job=bbac7266-f5f4-46f7-9dd4-91db6b32f69c)
+> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
+> @@ -51,17 +59,14 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "blis" ];
+>  
+> -  passthru = {
+> -    # Do not update to BLIS 0.9.x until the following issue is resolved:
+> -    # https://github.com/explosion/thinc/issues/771#issuecomment-1255825935
+
+Actually upstream removed it in https://github.com/explosion/thinc/commit/efda3b4e8f4bf7d8518d562feeb3321ae4920309 so this should be fine.

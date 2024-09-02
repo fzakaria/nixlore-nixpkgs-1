@@ -1,42 +1,41 @@
 From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kubectl-gadget: 0.31.0 -> 0.32.0
-Date: Mon, 02 Sep 2024 17:27:31 +0000
-Message-ID: <339064.patch.a4ffcf5664f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kubectl-gadget: add version test
+Date: Mon, 02 Sep 2024 17:27:32 +0000
+Message-ID: <339064.patch.7a41a8c71d46@nixpkgs.nixlore.dev>
 In-Reply-To: <339064@nixpkgs.nixlore.dev>
 References: <339064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339064/commits/a4ffcf5664f1a90922f3572f60c2cc2457370446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339064/commits/7a41a8c71d466c3b1091da22aa6fb383194f24e3
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubectl-gadget/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ku/kubectl-gadget/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ku/kubectl-gadget/package.nix b/pkgs/by-name/ku/kubectl-gadget/package.nix
-index 30e835ba2c0b..a72836b29dfe 100644
+index a72836b29dfe..5126591d7960 100644
 --- a/pkgs/by-name/ku/kubectl-gadget/package.nix
 +++ b/pkgs/by-name/ku/kubectl-gadget/package.nix
-@@ -2,16 +2,16 @@
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, kubectl-gadget, testers }:
  
  buildGoModule rec {
    pname = "kubectl-gadget";
--  version = "0.31.0";
-+  version = "0.32.0";
+@@ -28,6 +28,12 @@ buildGoModule rec {
  
-   src = fetchFromGitHub {
-     owner = "inspektor-gadget";
-     repo = "inspektor-gadget";
-     rev = "v${version}";
--    hash = "sha256-f93PdSA3OGiUUXSQn0aUP3o5xfvjiq/3L3Bz9k4OigI=";
-+    hash = "sha256-c6hy7B8zaU/LnTMAohc9KPzu1ocOVFJ9wL4GOIwxqkw=";
-   };
+   subPackages = [ "cmd/kubectl-gadget" ];
  
--  vendorHash = "sha256-lBfz0tzCWKEAAmpvjB2kUJ3aLjlzAjniIu/1aNE80Xg=";
-+  vendorHash = "sha256-7HfYCHxQUapDo33IAzxCp2iaL4G7oOqK0KyjqbmbR/w=";
- 
-   CGO_ENABLED = 0;
- 
++  passthru.tests.version = testers.testVersion {
++    package = kubectl-gadget;
++    command = "kubectl-gadget version || true"; # mask non-zero return code if no kubeconfig present
++    version = "v${version}";
++  };
++
+   meta = with lib; {
+     description = "Collection of gadgets for troubleshooting Kubernetes applications using eBPF";
+     mainProgram = "kubectl-gadget";

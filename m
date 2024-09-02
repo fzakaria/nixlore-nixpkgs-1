@@ -1,26 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plymouth stopped showing presumable after the systemd 256 update
-Date: Sun, 01 Sep 2024 20:07:38 +0000
-Message-ID: <332812.c2323481205@nixpkgs.nixlore.dev>
-In-Reply-To: <332812@nixpkgs.nixlore.dev>
-References: <332812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndio: 1.9.0 -> 1.10.0
+Date: Mon, 02 Sep 2024 02:19:53 +0000
+Message-ID: <332825.c2323648789@nixpkgs.nixlore.dev>
+In-Reply-To: <332825@nixpkgs.nixlore.dev>
+References: <332825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332812#issuecomment-2323481205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332825#issuecomment-2323648789
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to an unreleased version fixed my issue:
+Result of `nixpkgs-review pr 332825` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-plymouth = prev.plymouth.overrideAttrs ({ src, ... }: {
-  version = "24.004.60-unstable-2024-08-28";
+  5 packages built:
 
-  src = src.override {
-    rev = "ea83580a6d66afd2b37877fc75248834fe530d99";
-    hash = "sha256-GQzf756Y26aCXPyZL9r+UW7uo+wu8IXNgMeJkgFGWnA=";
-  };
-});
-```
+- aucatctl
+- aucatctl.man
+- musikcube
+- musikcube.dev
+- sndio

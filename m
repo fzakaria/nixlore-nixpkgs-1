@@ -1,110 +1,62 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] treewide: handle preConfigurePhases __structuredAttrs-agnostically
-Date: Mon, 02 Sep 2024 22:03:14 +0000
-Message-ID: <339117.patch.5d42a8b38c1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] treewide: handle preInstallPhases __structuredAttrs-agnostically
+Date: Mon, 02 Sep 2024 22:03:15 +0000
+Message-ID: <339117.patch.385d523a8e57@nixpkgs.nixlore.dev>
 In-Reply-To: <339117@nixpkgs.nixlore.dev>
 References: <339117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117/commits/5d42a8b38c1ae022307a9eed02d655720bca7481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117/commits/385d523a8e578dbd046b2345c8b034ddc164e12d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Always specify the preConfigurePhases attribute as a list instead of a
+Always specify the preInstallPhases attribute as a list instead of a
 string.
 
-Append elements to the preConfigurePhases Bash variable using
-appendToVar instead of string or Bash array concatenation.
+Append elements to the preInstallPhases Bash variable using appendToVar
+instead of string or Bash array concatenation.
 ---
- pkgs/build-support/coq/default.nix                              | 2 +-
- pkgs/build-support/release/source-tarball.nix                   | 2 +-
- pkgs/build-support/setup-hooks/autoreconf.sh                    | 2 +-
- .../setup-hooks/update-autotools-gnu-config-scripts.sh          | 2 +-
- pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh           | 2 +-
- pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh      | 2 +-
- pkgs/development/libraries/liquidfun/default.nix                | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/desktops/gnustep/make/setup-hook.sh                        | 2 +-
+ .../interpreters/python/hooks/python-runtime-deps-check-hook.sh | 2 +-
+ pkgs/development/libraries/glib/setup-hook.sh                   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-index e55e22215daa..cafd2421f21d 100644
---- a/pkgs/build-support/coq/default.nix
-+++ b/pkgs/build-support/coq/default.nix
-@@ -146,7 +146,7 @@ stdenv.mkDerivation (removeAttrs ({
- })
- // (optionalAttrs (args?useMelquiondRemake) rec {
-   COQUSERCONTRIB = "$out/lib/coq/${coq.coq-version}/user-contrib";
--  preConfigurePhases = "autoconf";
-+  preConfigurePhases = [ "autoconf" ];
-   configureFlags = [ "--libdir=${COQUSERCONTRIB}/${useMelquiondRemake.logpath or ""}" ];
-   buildPhase = "./remake -j$NIX_BUILD_CORES";
-   installPhase = "./remake install";
-diff --git a/pkgs/build-support/release/source-tarball.nix b/pkgs/build-support/release/source-tarball.nix
-index fbc8bc6b258b..3c88ca980ba0 100644
---- a/pkgs/build-support/release/source-tarball.nix
-+++ b/pkgs/build-support/release/source-tarball.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (
- 
-     showBuildStats = true;
- 
--    preConfigurePhases = "autoconfPhase";
-+    preConfigurePhases = [ "autoconfPhase" ];
-     postPhases = "finalPhase";
- 
-     # Autoconfiscate the sources.
-diff --git a/pkgs/build-support/setup-hooks/autoreconf.sh b/pkgs/build-support/setup-hooks/autoreconf.sh
-index bb168aad4c51..3d12a17b78c1 100644
---- a/pkgs/build-support/setup-hooks/autoreconf.sh
-+++ b/pkgs/build-support/setup-hooks/autoreconf.sh
-@@ -1,4 +1,4 @@
--preConfigurePhases="${preConfigurePhases:-} autoreconfPhase"
-+appendToVar preConfigurePhases autoreconfPhase
- 
- autoreconfPhase() {
-     runHook preAutoreconf
-diff --git a/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh b/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
-index ebd3afa05d94..0c5e1a81c7af 100644
---- a/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
-+++ b/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh
-@@ -1,4 +1,4 @@
--preConfigurePhases+=" updateAutotoolsGnuConfigScriptsPhase"
-+appendToVar preConfigurePhases updateAutotoolsGnuConfigScriptsPhase
- 
- updateAutotoolsGnuConfigScriptsPhase() {
-     if [ -n "${dontUpdateAutotoolsGnuConfigScripts-}" ]; then return; fi
-diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-index 05ddc6a172ff..57a7a6c8995a 100644
---- a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-+++ b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-@@ -10,5 +10,5 @@ xdtAutogenPhase() {
+diff --git a/pkgs/desktops/gnustep/make/setup-hook.sh b/pkgs/desktops/gnustep/make/setup-hook.sh
+index 0bfbd35f45f5..202084cc671d 100644
+--- a/pkgs/desktops/gnustep/make/setup-hook.sh
++++ b/pkgs/desktops/gnustep/make/setup-hook.sh
+@@ -18,7 +18,7 @@ addGnustepInstallFlags() {
+     )
  }
  
- if [ -z "${dontUseXdtAutogenPhase-}" ]; then
--    preConfigurePhases+=(xdtAutogenPhase)
-+    appendToVar preConfigurePhases xdtAutogenPhase
+-preInstallPhases+=" addGnustepInstallFlags"
++appendToVar preInstallPhases addGnustepInstallFlags
+ 
+ addGNUstepEnvVars() {
+     local filename
+diff --git a/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.sh
+index 43a2f9b88745..dc888262ea0d 100644
+--- a/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.sh
+@@ -16,5 +16,5 @@ pythonRuntimeDepsCheckHook() {
+ 
+ if [ -z "${dontCheckRuntimeDeps-}" ]; then
+     echo "Using pythonRuntimeDepsCheckHook"
+-    preInstallPhases+=" pythonRuntimeDepsCheckHook"
++    appendToVar preInstallPhases pythonRuntimeDepsCheckHook
  fi
-diff --git a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-index 512070df83fa..d635d1670336 100644
---- a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-+++ b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-@@ -74,5 +74,5 @@ configureNuget() {
+diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+index 8ead5510ec4f..9eabf8a679a9 100644
+--- a/pkgs/development/libraries/glib/setup-hook.sh
++++ b/pkgs/development/libraries/glib/setup-hook.sh
+@@ -12,7 +12,7 @@ addEnvHooks "$targetOffset" make_glib_find_gsettings_schemas
+ glibPreInstallPhase() {
+   makeFlagsArray+=("gsettingsschemadir=${!outputLib}/share/gsettings-schemas/$name/glib-2.0/schemas/")
+ }
+-preInstallPhases+=" glibPreInstallPhase"
++appendToVar preInstallPhases glibPreInstallPhase
  
- if [[ -z ${dontConfigureNuget-} ]]; then
-     appendToVar prePhases createNugetDirs
--    preConfigurePhases+=(configureNuget)
-+    appendToVar preConfigurePhases configureNuget
- fi
-diff --git a/pkgs/development/libraries/liquidfun/default.nix b/pkgs/development/libraries/liquidfun/default.nix
-index 6ab138016d19..2e12f5903444 100644
---- a/pkgs/development/libraries/liquidfun/default.nix
-+++ b/pkgs/development/libraries/liquidfun/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "liquidfun/Box2D";
- 
--  preConfigurePhases = "preConfigure";
-+  preConfigurePhases = [ "preConfigure" ];
- 
-   preConfigure = ''
-     sed -i Box2D/Common/b2Settings.h -e 's@b2_maxPolygonVertices .*@b2_maxPolygonVertices 15@'
+ glibPreFixupPhase() {
+     # Move gschemas in case the install flag didn't help

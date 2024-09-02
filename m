@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] knot-dns: 3.3.9 -> 3.4.0
-Date: Mon, 02 Sep 2024 12:58:49 +0000
-Message-ID: <338995.c2324703921@nixpkgs.nixlore.dev>
-In-Reply-To: <338995@nixpkgs.nixlore.dev>
-References: <338995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-workstation: don't break patches
+Date: Mon, 02 Sep 2024 13:00:06 +0000
+Message-ID: <338791.r2275607529@nixpkgs.nixlore.dev>
+In-Reply-To: <338791@nixpkgs.nixlore.dev>
+References: <338791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338995#issuecomment-2324703921
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338791#pullrequestreview-2275607529
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-vm-test-run-prometheus-knot-exporter> knot # [   11.815793] knotd[832]: error: config, file '/nix/store/w9q98saqnyh2kgr4602vzmkvn0lz4nlp-knot.conf', line 9, item 'journal-db', value '/var/lib/knot/journal' (invalid item)
-vm-test-run-prometheus-knot-exporter> knot # [   11.821736] knotd[832]: critical: failed to load configuration file '/nix/store/w9q98saqnyh2kgr4602vzmkvn0lz4nlp-knot.conf' (invalid item)
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

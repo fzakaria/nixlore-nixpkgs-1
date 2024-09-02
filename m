@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyradio: 0.9.3.9 -> 0.9.3.11
-Date: Mon, 02 Sep 2024 19:44:43 +0000
-Message-ID: <338991.merged.1725306283@nixpkgs.nixlore.dev>
-In-Reply-To: <338991@nixpkgs.nixlore.dev>
-References: <338991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2024.8.13 -> 2024.8.15
+Date: Mon, 02 Sep 2024 19:53:24 +0000
+Message-ID: <338897.r2276118055@nixpkgs.nixlore.dev>
+In-Reply-To: <338897@nixpkgs.nixlore.dev>
+References: <338897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338991
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338897#pullrequestreview-2276118055
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99d58d3d2bda4524e62bdf13f5971fd848a17157.
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

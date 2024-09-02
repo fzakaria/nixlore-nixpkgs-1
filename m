@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Assistant" <Assistant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-monitor-config: fix cross compilation, set strictDeps
-Date: Mon, 02 Sep 2024 22:57:16 +0000
-Message-ID: <338668.merged.1725317836@nixpkgs.nixlore.dev>
-In-Reply-To: <338668@nixpkgs.nixlore.dev>
-References: <338668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncplay: add missing options
+Date: Mon, 02 Sep 2024 23:16:37 +0000
+Message-ID: <338579.c2325372737@nixpkgs.nixlore.dev>
+In-Reply-To: <338579@nixpkgs.nixlore.dev>
+References: <338579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338668
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338579#issuecomment-2325372737
+X-GitHub-Login: Assistant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b29aa54cb35f05cedf7eaaab561246c37d592969.
+@emilazy I've fixed the issues except the ones I didn't quite understand, could you please elaborate on those?

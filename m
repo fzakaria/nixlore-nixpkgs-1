@@ -1,49 +1,201 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "hand7s" <117505144+s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayfx.nix: module init
-Date: Mon, 02 Sep 2024 15:46:06 +0000
-Message-ID: <339038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayfx.nix: module init
+Date: Mon, 02 Sep 2024 15:46:07 +0000
+Message-ID: <339038.patch.2af37fff472d@nixpkgs.nixlore.dev>
+In-Reply-To: <339038@nixpkgs.nixlore.dev>
+References: <339038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339038/commits/2af37fff472d1b6f4c4ce1b15bac1d24a877ffa6
 X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-basically it is `sway` module but slightly changed.
-works same as `programs.sway = {};`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/wayland/swayfx.nix | 176 ++++++++++++++++++++++
+ 1 file changed, 176 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/swayfx.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339038
-base-commit: 1f34eeb6720f5d8cf6b661ce44703a3aa08a973b
+diff --git a/nixos/modules/programs/wayland/swayfx.nix b/nixos/modules/programs/wayland/swayfx.nix
+new file mode 100644
+index 000000000000..103a9642f2c9
+--- /dev/null
++++ b/nixos/modules/programs/wayland/swayfx.nix
+@@ -0,0 +1,176 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.swayfx;
++
++  wayland-lib = import ./lib.nix { inherit lib; };
++in
++{
++  options.programs.swayfx = {
++    enable = lib.mkEnableOption ''
++      SwayFX, Sway-compatible wayland compositori,
++      aimed to provide more visual effects to Sway, 
++      such as: window blur, window shadow, window dim.
++      As SwayFX is just a fork, it's shares binary name with Sway itself.
++    '';
++
++    package =
++      lib.mkPackageOption pkgs "swayfx" {
++        nullable = true;
++        extraDescription = ''
++          If the package is not overridable with `extraSessionCommands`, `extraOptions`,
++          `withBaseWrapper`, `withGtkWrapper`, `enableXWayland` and `isNixOS`,
++          then the module options {option}`wrapperFeatures`, {option}`extraSessionCommands`,
++          {option}`extraOptions` and {option}`xwayland` will have no effect.
++
++          Set to `null` to not add any SwayFX package to your path.
++          This should be done if you want to use the Home Manager SwayFX module to install SwayFX.
++        '';
++      }
++      // {
++        apply =
++          p:
++          if p == null then
++            null
++          else
++            wayland-lib.genFinalPackage p {
++              extraSessionCommands = cfg.extraSessionCommands;
++              extraOptions = cfg.extraOptions;
++              withBaseWrapper = cfg.wrapperFeatures.base;
++              withGtkWrapper = cfg.wrapperFeatures.gtk;
++              enableXWayland = cfg.xwayland.enable;
++              isNixOS = true;
++            };
++      };
++
++    wrapperFeatures = {
++      base =
++        lib.mkEnableOption ''
++          the base wrapper to execute extra session commands and prepend a
++          dbus-run-session to the swayfx command''
++        // {
++          default = true;
++        };
++      gtk = lib.mkEnableOption ''
++        the wrapGAppsHook wrapper to execute sway with required environment
++        variables for GTK applications'';
++    };
++
++    extraSessionCommands = lib.mkOption {
++      type = lib.types.lines;
++      default = "";
++      example = ''
++        # SDL:
++        export SDL_VIDEODRIVER=wayland
++        # QT (needs qt5.qtwayland in systemPackages):
++        export QT_QPA_PLATFORM=wayland-egl
++        export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
++        # Fix for some Java AWT applications (e.g. Android Studio),
++        # use this if they aren't displayed properly:
++        export _JAVA_AWT_WM_NONREPARENTING=1
++      '';
++      description = ''
++        Shell commands executed just before SwayFX is started. See
++        <https://github.com/swaywm/sway/wiki/Running-programs-natively-under-wayland>
++        and <https://github.com/swaywm/wlroots/blob/master/docs/env_vars.md>
++        for some useful environment variables.
++      '';
++    };
++
++    extraOptions = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      example = [
++        "--verbose"
++        "--debug"
++        "--unsupported-gpu"
++      ];
++      description = ''
++        Command line arguments passed to launch SwayFX. Please DO NOT report
++        issues if you use an unsupported GPU (proprietary drivers).
++      '';
++    };
++
++    xwayland.enable = lib.mkEnableOption "XWayland" // {
++      default = true;
++    };
++
++    extraPackages = lib.mkOption {
++      type = with lib.types; listOf package;
++      default = with pkgs; [
++        swaylock
++        swayidle
++        foot
++        dmenu
++        wmenu
++      ];
++      defaultText = lib.literalExpression ''
++        with pkgs; [ swaylock swayidle foot dmenu wmenu ];
++      '';
++      example = lib.literalExpression ''
++        with pkgs; [ i3status i3status-rust termite rofi light ]
++      '';
++      description = ''
++        Extra packages to be installed system wide. See
++        <https://github.com/swaywm/sway/wiki/Useful-add-ons-for-sway> and
++        <https://github.com/swaywm/sway/wiki/i3-Migration-Guide#common-x11-apps-used-on-i3-with-wayland-alternatives>
++        for a list of useful software.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        assertions = [
++          {
++            assertion = cfg.extraSessionCommands != "" -> cfg.wrapperFeatures.base;
++            message = ''
++              The extraSessionCommands for SwayFX will not be run if wrapperFeatures.base is disabled.
++            '';
++          }
++        ];
++
++        environment = {
++          systemPackages = lib.optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
++
++          # Needed for the default wallpaper:
++          pathsToLink = lib.optional (cfg.package != null) "/share/backgrounds/sway";
++
++          etc =
++            {
++              "sway/config.d/nixos.conf".source = pkgs.writeText "nixos.conf" ''
++                # Import the most important environment variables into the D-Bus and systemd
++                # user environments (e.g. required for screen sharing and Pinentry prompts):
++                exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
++              '';
++            }
++            // lib.optionalAttrs (cfg.package != null) {
++              "sway/config".source = lib.mkOptionDefault "${cfg.package}/etc/sway/config";
++            };
++        };
++
++        # DM is optional, but needed to start SwayFX with system, not manually:
++        services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
++
++        # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1050913
++        xdg.portal.config.sway.default = lib.mkDefault [
++          "wlr"
++          "gtk"
++        ];
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib;
++        enableXWayland = cfg.xwayland.enable;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [ s0me1newithhand7s ];
++}

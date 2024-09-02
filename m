@@ -1,15 +1,31 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "MattedPlace" <MattedPlace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netfetch: init at 5.2.10
-Date: Mon, 02 Sep 2024 13:57:06 +0000
-Message-ID: <338698.r2275725240@nixpkgs.nixlore.dev>
-In-Reply-To: <338698@nixpkgs.nixlore.dev>
-References: <338698@nixpkgs.nixlore.dev>
+Subject: Build failure: kanata
+Date: Mon, 02 Sep 2024 13:58:12 +0000
+Message-ID: <339015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338698#pullrequestreview-2275725240
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339015
+X-GitHub-Login: MattedPlace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build kanata
+
+### Build log
+
+```
+My latest update broke kanata. It claims lib is missing.
+error: attribute 'lib' missing
+
+       at /nix/store/bd4fmzws6n5542khxbifbkr6nrygi232-source/nixos/modules/services/hardware/kanata.nix:118:13:
+
+          117|           ${lib.optionalString (keyboard.port != null) "--port ${toString keyboard.port}"} \
+          118|           ${utils.lib.escapeSystemdExecArgs keyboard.extraArgs}
+             |             ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339015

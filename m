@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] python3Packages.{mautrix,matrix-nio}: add `withOlm` flags
-Date: Mon, 02 Sep 2024 02:41:25 +0000
-Message-ID: <338843.merged.1725244885@nixpkgs.nixlore.dev>
-In-Reply-To: <338843@nixpkgs.nixlore.dev>
-References: <338843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: add loongarch64 to supported architectures
+Date: Mon, 02 Sep 2024 02:44:47 +0000
+Message-ID: <338889.r2274593155@nixpkgs.nixlore.dev>
+In-Reply-To: <338889@nixpkgs.nixlore.dev>
+References: <338889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338843
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338889#pullrequestreview-2274593155
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f778afc484ca1767c45e185f4c5d7de162c661d3.
+Approved.
+
+Idk if this will even build on loongarch64 but LGTM.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

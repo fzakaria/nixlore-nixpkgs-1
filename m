@@ -1,44 +1,45 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.lightning-utilities: 0.11.6 -> 0.11.7
-Date: Mon, 02 Sep 2024 21:11:33 +0000
-Message-ID: <339111.patch.4c6728806365@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.finetuning-scheduler: skip failing tests
+Date: Mon, 02 Sep 2024 21:11:34 +0000
+Message-ID: <339111.patch.8774cf06ab8e@nixpkgs.nixlore.dev>
 In-Reply-To: <339111@nixpkgs.nixlore.dev>
 References: <339111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339111/commits/4c672880636506ea1b9eaf2fd56e7bf3bd71faaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339111/commits/8774cf06ab8ee257cb892b49f923d261b61399da
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.11.6...v0.11.7
-
-Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.11.7
 ---
- .../python-modules/lightning-utilities/default.nix          | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../finetuning-scheduler/default.nix             | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
-index 393a965535e7..4d437ac67c54 100644
---- a/pkgs/development/python-modules/lightning-utilities/default.nix
-+++ b/pkgs/development/python-modules/lightning-utilities/default.nix
-@@ -19,16 +19,14 @@
+diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+index 0ff7318f0bb3..7d9cf816c7ba 100644
+--- a/pkgs/development/python-modules/finetuning-scheduler/default.nix
++++ b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+@@ -36,10 +36,18 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "lightning-utilities";
--  version = "0.11.6";
-+  version = "0.11.7";
-   pyproject = true;
+   nativeCheckInputs = [ pytestCheckHook ];
+   pytestFlagsArray = [ "tests" ];
+-  disabledTests = lib.optionals (stdenv.isAarch64 && stdenv.isLinux) [
+-    # slightly exceeds numerical tolerance on aarch64-linux:
+-    "test_fts_frozen_bn_track_running_stats"
+-  ];
++  disabledTests =
++    # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
++    # LoweringException: ImportError: cannot import name 'triton_key' from 'triton.compiler.compiler'
++    lib.optionals (pythonOlder "3.12") [
++      "test_fts_dynamo_enforce_p0"
++      "test_fts_dynamo_resume"
++      "test_fts_dynamo_intrafit"
++    ]
++    ++ lib.optionals (stdenv.isAarch64 && stdenv.isLinux) [
++      # slightly exceeds numerical tolerance on aarch64-linux:
++      "test_fts_frozen_bn_track_running_stats"
++    ];
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "Lightning-AI";
-     repo = "utilities";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Bw28mLz9GaMucqP+EqR1F3OKLxDJiIVacrCBIV35G/I=";
-+    hash = "sha256-0XxBDe9OGQLfl4viuUm5Hx8WvZhSj+J0FoDqD/JOiZM=";
-   };
+   pythonImportsCheck = [ "finetuning_scheduler" ];
  
-   postPatch = ''

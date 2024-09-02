@@ -1,15 +1,19 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-skip: init at 1.0.1
-Date: Mon, 02 Sep 2024 15:16:39 +0000
-Message-ID: <339027.c2324969380@nixpkgs.nixlore.dev>
-In-Reply-To: <339027@nixpkgs.nixlore.dev>
-References: <339027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwacom,libwacom-surface: 2.12.2 -> 2.13.0
+Date: Mon, 02 Sep 2024 15:17:06 +0000
+Message-ID: <338965.r2275880768@nixpkgs.nixlore.dev>
+In-Reply-To: <338965@nixpkgs.nixlore.dev>
+References: <338965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339027#issuecomment-2324969380
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338965#pullrequestreview-2275880768
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggestions instead of the sed line are especially welcome, I find it ugly (it's for adding to a specific part of the script, hence the backreference referencing the entire lhs).
+Approved.
+
+LGTM; it [looks like](https://github.com/linuxwacom/libwacom/compare/libwacom-2.12.2...libwacom-2.13.0) it's a quiet release.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

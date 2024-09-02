@@ -1,52 +1,65 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst_all_1.gstreamer: use a better libunwind check
-Date: Mon, 02 Sep 2024 13:37:18 +0000
-Message-ID: <339006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libunwind.meta.pkgConfigModules: init
+Date: Mon, 02 Sep 2024 13:37:19 +0000
+Message-ID: <339006.patch.f0a86e6d1198@nixpkgs.nixlore.dev>
+In-Reply-To: <339006@nixpkgs.nixlore.dev>
+References: <339006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339006/commits/f0a86e6d119877f47452a790157def800aef5a61
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Checking for Darwin didn't take into account that we also use a
-libunwind implementation without pkg-config on riscv32-linux.  Fix by
-checking for the presence of the pkg-config file required directly,
-rather than by using platform as a proxy.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will allow packages like gstreamer that need to find libunwind
+via pkg-config to check whether the libunwind they've been given has
+the modules they expect.
 ---
+ .../development/libraries/libunwind/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339006
-base-commit: f87b978abed6a81c3c003174aed1b8f093190a8c
+diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+index 1f7074866d58..6f491a5c527f 100644
+--- a/pkgs/development/libraries/libunwind/default.nix
++++ b/pkgs/development/libraries/libunwind/default.nix
+@@ -1,13 +1,16 @@
+-{ stdenv, lib, fetchpatch, fetchFromGitHub, autoreconfHook, xz, buildPackages }:
++{ stdenv, lib, fetchpatch, fetchFromGitHub, autoreconfHook, buildPackages
++, xz
++, testers
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libunwind";
+   version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "libunwind";
+     repo = "libunwind";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-rCFBHs6rCSnp5FEwbUR5veNNTqSQpFblAv8ebSPX0qE=";
+   };
+ 
+@@ -50,12 +53,18 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # fails
+ 
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++    versionCheck = true;
++  };
++
+   meta = with lib; {
+     homepage = "https://www.nongnu.org/libunwind";
+     description = "Portable and efficient API to determine the call-chain of a program";
+     maintainers = with maintainers; [ orivej ];
++    pkgConfigModules = [ "libunwind" "libunwind-coredump" "libunwind-generic" "libunwind-ptrace" "libunwind-setjmp" ];
+     # https://github.com/libunwind/libunwind#libunwind
+     platforms = [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-freebsd" "i686-linux" "loongarch64-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv64-linux" "s390x-linux" "x86_64-freebsd" "x86_64-linux" "x86_64-solaris" ];
+     license = licenses.mit;
+   };
+-}
++})

@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "purrpurrn" <purrpurrn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cpplint: bump to latest head (2.0-unreleased)
-Date: Mon, 02 Sep 2024 12:46:23 +0000
-Message-ID: <331088.c2324679131@nixpkgs.nixlore.dev>
-In-Reply-To: <331088@nixpkgs.nixlore.dev>
-References: <331088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playit-agent: init at 0.15.13
+Date: Mon, 02 Sep 2024 15:42:02 +0000
+Message-ID: <331298.c2325008038@nixpkgs.nixlore.dev>
+In-Reply-To: <331298@nixpkgs.nixlore.dev>
+References: <331298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331088#issuecomment-2324679131
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331298#issuecomment-2325008038
+X-GitHub-Login: purrpurrn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331088` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Iogamaster already has packaged playit, but is stuck in PR hell like you :(
 
-  2 packages built:
-
-- cpplint
-- cpplint.dist
+https://github.com/NixOS/nixpkgs/pull/294103

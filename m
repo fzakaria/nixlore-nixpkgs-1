@@ -1,25 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] micro-minimal: "init"
-Date: Mon, 02 Sep 2024 17:21:55 +0000
-Message-ID: <339060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.1-37 -> 7.1.1-38
+Date: Mon, 02 Sep 2024 17:24:13 +0000
+Message-ID: <339061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339060
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339061
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is just a micro without X11 or Wayland support.
-
-Closes https://github.com/NixOS/nixpkgs/issues/338934
-
 ## Description of changes
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-37...7.1.1-38
+
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -37,7 +36,7 @@ Closes https://github.com/NixOS/nixpkgs/issues/338934
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -47,5 +46,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/339060
-base-commit: 459e9586617c9b3be13a0ecf986a2d806a102f70
+GitHub: https://github.com/NixOS/nixpkgs/pull/339061
+base-commit: b1e24e94a8972036eddd5dee8e5b0f156fecbd54

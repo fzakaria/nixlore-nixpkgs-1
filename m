@@ -1,19 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: add loongarch64 to supported architectures
-Date: Mon, 02 Sep 2024 02:44:47 +0000
-Message-ID: <338889.r2274593155@nixpkgs.nixlore.dev>
-In-Reply-To: <338889@nixpkgs.nixlore.dev>
-References: <338889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: use meta.badPlatforms instead of assert
+Date: Mon, 02 Sep 2024 02:45:36 +0000
+Message-ID: <338858.rc1740271070@nixpkgs.nixlore.dev>
+In-Reply-To: <338858.patch.ad464a4f531c@nixpkgs.nixlore.dev>
+References: <338858@nixpkgs.nixlore.dev> <338858.patch.ad464a4f531c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338889#pullrequestreview-2274593155
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338858#discussion_r1740271070
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -156,6 +155,9 @@ stdenv.mkDerivation rec {
+>      license = lib.licenses.gpl3Plus;
+>  
+>      platforms = with lib.platforms; linux ++ cygwin ++ freebsd ++ darwin;
+> +    # upstream does not support targeting aarch64-darwin;
+> +    # see https://inbox.sourceware.org/gdb/3185c3b8-8a91-4beb-a5d5-9db6afb93713@Spark/
+> +    badPlatforms = lib.optionals (stdenv.targetPlatform.system == "aarch64-darwin") meta.platforms;
 
-Idk if this will even build on loongarch64 but LGTM.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Maybe `[ stdenv.hostPlatform.system ]` would make more sense than `meta.platforms` here? Not sure, it’s kind of a weird construction…

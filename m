@@ -1,49 +1,106 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/logrotate: harden systemd unit
-Date: Mon, 02 Sep 2024 16:35:34 +0000
-Message-ID: <339050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/logrotate: harden systemd unit
+Date: Mon, 02 Sep 2024 16:35:35 +0000
+Message-ID: <339050.patch.01d0b0b68340@nixpkgs.nixlore.dev>
+In-Reply-To: <339050@nixpkgs.nixlore.dev>
+References: <339050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339050/commits/01d0b0b6834022a5d61a09c0013715c7aeb6be9f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logrotate is a service that runs as root and moves logfiles around while keeping ownership of these files intact. This means we can and should severely limit the scope of what can be done during its runtime.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Logrotate is a service that runs as root and moves logfiles around while
+keeping ownership of these files intact. This means we can and should
+severely limit the scope of what can be done during its runtime.
 ---
+ nixos/modules/services/logging/logrotate.nix | 51 ++++++++++++++++++--
+ nixos/tests/logrotate.nix                    |  2 +
+ 2 files changed, 50 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339050
-base-commit: 4774510ea748bd53396e51e057bc8bce9d1a6b40
+diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+index 6db1b108cc6c..6fb5f0588d97 100644
+--- a/nixos/modules/services/logging/logrotate.nix
++++ b/nixos/modules/services/logging/logrotate.nix
+@@ -97,6 +97,8 @@ in
+         defaultText = lib.literalExpression "cfg.settings != {}";
+       };
+ 
++      allowNetworking = lib.mkEnableOption "network access for logrotate";
++
+       settings = lib.mkOption {
+         default = { };
+         description = ''
+@@ -240,12 +242,55 @@ in
+   config = lib.mkIf cfg.enable {
+     systemd.services.logrotate = {
+       description = "Logrotate Service";
++      documentation = [
++        "man:logrotate(8)"
++        "man:logrotate(5)"
++      ];
+       startAt = "hourly";
+ 
+       serviceConfig = {
+-        Restart = "no";
+-        User = "root";
+-        ExecStart = "${pkgs.logrotate}/sbin/logrotate ${utils.escapeSystemdExecArgs cfg.extraArgs} ${mailOption} ${cfg.configFile}";
++        Type = "oneshot";
++        ExecStart = "${lib.getExe pkgs.logrotate} ${utils.escapeSystemdExecArgs cfg.extraArgs} ${mailOption} ${cfg.configFile}";
++
++        # performance
++        Nice = 19;
++        IOSchedulingClass = "best-effort";
++        IOSchedulingPriority = 7;
++
++        # hardening
++        CapabilityBoundingSet = [
++          "CAP_CHOWN"
++          "CAP_SETGID"
++        ];
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateTmp = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "full";
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged @resources"
++          "@chown"
++        ];
++        UMask = "0027";
++      } // lib.optionalAttrs (!cfg.allowNetworking) {
++        PrivateNetwork = true;
++        RestrictAddressFamilies = "none";
+       };
+     };
+     systemd.services.logrotate-checkconf = {
+diff --git a/nixos/tests/logrotate.nix b/nixos/tests/logrotate.nix
+index f9c5e9060970..8d5887abec94 100644
+--- a/nixos/tests/logrotate.nix
++++ b/nixos/tests/logrotate.nix
+@@ -127,5 +127,7 @@ import ./make-test-python.nix ({ pkgs, ... }: rec {
+           if info["ActiveState"] != "failed":
+               raise Exception('logrotate-checkconf.service was not failed')
+ 
++      machine.log(machine.execute("systemd-analyze security logrotate.service | grep -v ✓")[1])
++
+     '';
+ })

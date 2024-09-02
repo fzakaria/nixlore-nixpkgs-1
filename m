@@ -1,25 +1,17 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
-Date: Mon, 02 Sep 2024 18:41:12 +0000
-Message-ID: <339076.rc1741196748@nixpkgs.nixlore.dev>
-In-Reply-To: <339076.rc1741176576@nixpkgs.nixlore.dev>
-References: <339076@nixpkgs.nixlore.dev> <339076.rc1741176576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: add throw alias
+Date: Mon, 02 Sep 2024 18:41:24 +0000
+Message-ID: <339066.r2276079504@nixpkgs.nixlore.dev>
+In-Reply-To: <339066@nixpkgs.nixlore.dev>
+References: <339066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741196748
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339066#pullrequestreview-2276079504
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -40,6 +40,15 @@ let
->          let
->            grammars = map grammarToPlugin
->              (f (tree-sitter.builtGrammars // builtGrammars));
-> +          filterDuplicateGrammars = lib.lists.foldl' (
-> +            res: new-el:
-> +              if lib.lists.any (old-el:
-> +                # `meta.name` contains something like `c-grammar-0.0.0+rev=be23d2c`
+Approved.
 
-wait, actually, removing the norg overlay does solve the building with this change in place. It did not before.
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

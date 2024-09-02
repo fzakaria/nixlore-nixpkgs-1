@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal-hifi: 5.15.0 -> 5.16.0, closes #333713
-Date: Sun, 01 Sep 2024 16:10:41 +0000
-Message-ID: <336516.merged.1725207041@nixpkgs.nixlore.dev>
-In-Reply-To: <336516@nixpkgs.nixlore.dev>
-References: <336516@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_rancher:_2.7.7_=E2=86=92_2.9.0?=
+Date: Mon, 02 Sep 2024 02:27:34 +0000
+Message-ID: <336309.r2274582958@nixpkgs.nixlore.dev>
+In-Reply-To: <336309@nixpkgs.nixlore.dev>
+References: <336309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336309#pullrequestreview-2274582958
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d900b7bee2d0b6565d1d1c862b79699cd3cd3d.
+Approved.
+
+LGTM.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: disable update notification
-Date: Mon, 02 Sep 2024 18:28:03 +0000
-Message-ID: <338703.c2325183731@nixpkgs.nixlore.dev>
-In-Reply-To: <338703@nixpkgs.nixlore.dev>
-References: <338703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: throw when using mold for targeting darwin
+Date: Mon, 02 Sep 2024 18:29:41 +0000
+Message-ID: <338984.rc1741187029@nixpkgs.nixlore.dev>
+In-Reply-To: <338984.rc1741154198@nixpkgs.nixlore.dev>
+References: <338984@nixpkgs.nixlore.dev> <338984.rc1741154198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#issuecomment-2325183731
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338984#discussion_r1741187029
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well you are supposed to be getting the browser updates, even on a nixos-stable channel, unless you don't update your system at all.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -261,25 +261,27 @@ rec {
+> [...]
+> +      # gcc >12.1.0 supports '-fuse-ld=mold'
+> +      # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
+> +      # https://github.com/rui314/mold#how-to-use
+> +      } // lib.optionalAttrs (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12")) {
+> +        mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+> +          NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
+> +        });
+> +      });
 
-I am happy to accept a bool flag as an override, `disableAutoUpdate` which will default to `false`. Turning it on would apply this. Current PR changes just forces the flag to user.
+All formatting commits have to be added to `.git-blame-ignore-revs` so this would have to be in a separate commit, to preserve the performance of git it would be better to format the whole file in one commit.

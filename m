@@ -1,27 +1,17 @@
-From: "99linesofcode" <99linesofcode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.localtimed.enable = true` by itself fails
-Date: Thu, 29 Aug 2024 21:30:35 +0000
-Message-ID: <293212.c2319051915@nixpkgs.nixlore.dev>
-In-Reply-To: <293212@nixpkgs.nixlore.dev>
-References: <293212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udisks2: add package option
+Date: Mon, 02 Sep 2024 13:45:15 +0000
+Message-ID: <293495.c2324798630@nixpkgs.nixlore.dev>
+In-Reply-To: <293495@nixpkgs.nixlore.dev>
+References: <293495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293212#issuecomment-2319051915
-X-GitHub-Login: 99linesofcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293495#issuecomment-2324798630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While there are a few issues with the `localtimed` module (ie. #329522) the main problem here and in the `automatic-timezoned` module is related to #321121.
-> 
-> Finding an alternative to MLS could take a while so for those looking for a workaround and willing to incur some costs associated with the Geolocation API, override `services.geoclue2.geoProviderUrl` with your own Google Maps API key like so:
-> 
-> ```nix
-> services.geoclue2.geoProviderUrl = "https://www.googleapis.com/geolocation/v1/geolocate?key=YOUR_KEY"
-> ```
-> 
-> edit: clarified that there are costs associated with using the Geolocation API
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Decided I'd rather not incur any costs either. The Archlinux Wiki mentioned a couple of providers here: https://wiki.archlinux.org/title/System_time#Setting_based_on_geolocation. Seems like all of them are commercial parties. Most offer free access either with or without creating an account and obtaining an API key. 
-
-edit: https://beacondb.net seems like a worthy FOSS alternative
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4505

@@ -1,8 +1,8 @@
 From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swayfx.nix: module init
-Date: Mon, 02 Sep 2024 20:22:29 +0000
-Message-ID: <339038.closed.1725308549@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 20:22:38 +0000
+Message-ID: <339038.reopened.1725308558@nixpkgs.nixlore.dev>
 In-Reply-To: <339038@nixpkgs.nixlore.dev>
 References: <339038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

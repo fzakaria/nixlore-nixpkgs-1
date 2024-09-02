@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.9.8 -> 0.9.11
-Date: Mon, 02 Sep 2024 21:13:13 +0000
-Message-ID: <339031.r2276154770@nixpkgs.nixlore.dev>
-In-Reply-To: <339031@nixpkgs.nixlore.dev>
-References: <339031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] invidious: 2.20240427 -> 2.20240825.2
+Date: Mon, 02 Sep 2024 21:16:08 +0000
+Message-ID: <338811.c2325307392@nixpkgs.nixlore.dev>
+In-Reply-To: <338811@nixpkgs.nixlore.dev>
+References: <338811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339031#pullrequestreview-2276154770
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338811#issuecomment-2325307392
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 338811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+  1 package built:
+
+- invidious

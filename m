@@ -1,35 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "guhou" <guhou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiolifx: 1.0.8 -> 1.0.9
-Date: Mon, 02 Sep 2024 07:38:15 +0000
-Message-ID: <338940.c2324027962@nixpkgs.nixlore.dev>
-In-Reply-To: <338940@nixpkgs.nixlore.dev>
-References: <338940@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_datafusion_33.0.0_=E2=86=92_41.0.0?=
+Date: Mon, 02 Sep 2024 07:39:13 +0000
+Message-ID: <338955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338940#issuecomment-2324027962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338955
+X-GitHub-Login: guhou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338940` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: datafusion-cli
+- Latest released version: 41.0.0
 
-  17 packages built:
+- Current version on the unstable channel: 33.0.0
+- Current version on the stable/release channel: 33.0.0
 
-- home-assistant-component-tests.lifx
-- python311Packages.aiolifx
-- python311Packages.aiolifx-connection
-- python311Packages.aiolifx-connection.dist
-- python311Packages.aiolifx-effects
-- python311Packages.aiolifx-effects.dist
-- python311Packages.aiolifx-themes
-- python311Packages.aiolifx-themes.dist
-- python311Packages.aiolifx.dist
-- python312Packages.aiolifx
-- python312Packages.aiolifx-connection
-- python312Packages.aiolifx-connection.dist
-- python312Packages.aiolifx-effects
-- python312Packages.aiolifx-effects.dist
-- python312Packages.aiolifx-themes
-- python312Packages.aiolifx-themes.dist
-- python312Packages.aiolifx.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Current version of `datafusion-cli` transitively depends on an old version of the `time` crate, which [breaks on Rust 1.80.0](https://github.com/NixOS/nixpkgs/issues/332957). Since the issue is well and truly fixed upstream, might as well bump the version.
+
+**Notify maintainers**
+
+- @happysalada
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338955

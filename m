@@ -1,52 +1,73 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: throw when using mold for targeting darwin
-Date: Mon, 02 Sep 2024 11:02:55 +0000
-Message-ID: <338984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: throw when using mold for targeting darwin
+Date: Mon, 02 Sep 2024 11:02:56 +0000
+Message-ID: <338984.patch.e8f0b7b78232@nixpkgs.nixlore.dev>
+In-Reply-To: <338984@nixpkgs.nixlore.dev>
+References: <338984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338984/commits/e8f0b7b78232b2ae5fb31de62f298b901e867a5e
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Mold does not support linking Mach-O, but still can be used on MacOS to
 emit ELF.
 
 Fixes: #338970
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/adapters.nix | 40 +++++++++++++++++++++-------------------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338984
-base-commit: 66a352a3f27a2eb2f27e42a13c6fe245d3be2b98
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 57c74fee233d..4289bcaeb991 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -261,25 +261,27 @@ rec {
+     in
+     overrideCC targetStdenv cc;
+ 
+-  useMoldLinker = stdenv: let
+-    bintools = stdenv.cc.bintools.override {
+-      extraBuildCommands = ''
+-        wrap ${stdenv.cc.bintools.targetPrefix}ld.mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.mold}/bin/ld.mold
+-        wrap ${stdenv.cc.bintools.targetPrefix}ld ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.mold}/bin/ld.mold
+-      '';
+-    };
+-  in stdenv.override (old: {
+-    allowedRequisites = null;
+-    cc = stdenv.cc.override { inherit bintools; };
+-    # gcc >12.1.0 supports '-fuse-ld=mold'
+-    # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
+-    # https://github.com/rui314/mold#how-to-use
+-    } // lib.optionalAttrs (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12")) {
+-    mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+-      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
+-    });
+-  });
+-
++  useMoldLinker = stdenv:
++    if stdenv.targetPlatform.isDarwin
++    then throw "Mold can't be used to emit Mach-O (Darwin) binaries"
++    else let
++      bintools = stdenv.cc.bintools.override {
++        extraBuildCommands = ''
++          wrap ${stdenv.cc.bintools.targetPrefix}ld.mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.mold}/bin/ld.mold
++          wrap ${stdenv.cc.bintools.targetPrefix}ld ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.mold}/bin/ld.mold
++        '';
++      };
++    in stdenv.override (old: {
++      allowedRequisites = null;
++      cc = stdenv.cc.override { inherit bintools; };
++      # gcc >12.1.0 supports '-fuse-ld=mold'
++      # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
++      # https://github.com/rui314/mold#how-to-use
++      } // lib.optionalAttrs (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12")) {
++        mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
++          NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
++        });
++      });
+ 
+   /* Modify a stdenv so that it builds binaries optimized specifically
+      for the machine they are built on.

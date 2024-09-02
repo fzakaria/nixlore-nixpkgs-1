@@ -1,143 +1,53 @@
 From: "Keto" <therealketo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ldid-procursus: Migrate to `by-name`
-Date: Mon, 02 Sep 2024 02:09:30 +0000
-Message-ID: <338919.patch.135d18025393@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ldid-procursus: Fix (possible) memory issues
+Date: Mon, 02 Sep 2024 02:09:31 +0000
+Message-ID: <338919.patch.97ceb876f088@nixpkgs.nixlore.dev>
 In-Reply-To: <338919@nixpkgs.nixlore.dev>
 References: <338919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338919/commits/135d18025393b9a9033d28ca72fd096799220045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338919/commits/97ceb876f0889e543129f9f6ccde03c20916063e
 X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Some entitlements can lead to unexepected behavior, causing
+the entire program to hang until all memory is leaked
 ---
- pkgs/by-name/ld/ldid-procursus/package.nix    | 52 +++++++++++++++++++
- .../tools/ldid-procursus/default.nix          | 44 ----------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 52 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/ld/ldid-procursus/package.nix
- delete mode 100644 pkgs/development/tools/ldid-procursus/default.nix
+ pkgs/by-name/ld/ldid-procursus/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ld/ldid-procursus/package.nix b/pkgs/by-name/ld/ldid-procursus/package.nix
-new file mode 100644
-index 000000000000..5f84a975dc21
---- /dev/null
+index 5f84a975dc21..1b964935fb24 100644
+--- a/pkgs/by-name/ld/ldid-procursus/package.nix
 +++ b/pkgs/by-name/ld/ldid-procursus/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  pkg-config,
-+  libplist,
-+  openssl,
-+}:
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   installShellFiles,
++  fetchpatch,
+   pkg-config,
+   libplist,
+   openssl,
+@@ -32,9 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
+   stripDebugFlags = [ "--strip-unneeded" ];
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
++  dontConfigure = true;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ldid-procursus";
-+  version = "2.1.5-procursus7";
-+
-+  src = fetchFromGitHub {
-+    owner = "ProcursusTeam";
-+    repo = "ldid";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-QnSmWY9zCOPYAn2VHc5H+VQXjTCyr0EuosxvKGGpDtQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
++  patches = [
++    (fetchpatch {
++      name = "fix-memory-issues-with-various-entitlements.patch";
++      url = "https://github.com/ProcursusTeam/ldid/commit/f38a095aa0cc721c40050cb074116c153608a11b.patch";
++      hash = "sha256-D5o/E2tCbuNOv2D9UVaLEx8ZiwSB/wT0hf7XaTGzxE0=";
++    })
 +  ];
 +
-+  buildInputs = [
-+    libplist
-+    openssl
-+  ];
-+
-+  stripDebugFlags = [ "--strip-unneeded" ];
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "pkg-config" "$PKG_CONFIG"
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --cmd ldid --zsh _ldid
-+  '';
-+
-+  meta = with lib; {
-+    mainProgram = "ldid";
-+    description = "Put real or fake signatures in a Mach-O binary";
-+    homepage = "https://github.com/ProcursusTeam/ldid";
-+    maintainers = with maintainers; [ keto ];
-+    platforms = platforms.unix;
-+    license = licenses.agpl3Only;
-+  };
-+})
-diff --git a/pkgs/development/tools/ldid-procursus/default.nix b/pkgs/development/tools/ldid-procursus/default.nix
-deleted file mode 100644
-index b9ffbb2fc871..000000000000
---- a/pkgs/development/tools/ldid-procursus/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, installShellFiles
--, pkg-config
--, libplist
--, openssl
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ldid-procursus";
--  version = "2.1.5-procursus7";
--
--  src = fetchFromGitHub {
--    owner = "ProcursusTeam";
--    repo = "ldid";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-QnSmWY9zCOPYAn2VHc5H+VQXjTCyr0EuosxvKGGpDtQ=";
--  };
--
--  nativeBuildInputs = [ pkg-config installShellFiles ];
--  buildInputs = [ libplist openssl ];
--
--  stripDebugFlags = [ "--strip-unneeded" ];
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--
--  postPatch = ''
--    substituteInPlace Makefile \
+   postPatch = ''
+     substituteInPlace Makefile \
 -      --replace "pkg-config" "$PKG_CONFIG"
--  '';
--
--  postInstall = ''
--    installShellCompletion --cmd ldid --zsh _ldid
--  '';
--
--  meta = with lib; {
--    mainProgram = "ldid";
--    description = "Put real or fake signatures in a Mach-O binary";
--    homepage = "https://github.com/ProcursusTeam/ldid";
--    maintainers = with maintainers; [ keto ];
--    platforms = platforms.unix;
--    license = licenses.agpl3Only;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 030e8b34b119..029c7251e276 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39662,8 +39662,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
++      --replace-fail "pkg-config" "$PKG_CONFIG"
+   '';
  
--  ldid-procursus = callPackage ../development/tools/ldid-procursus { };
--
-   xcolor = callPackage ../tools/graphics/xcolor { };
- 
-   xcfun = callPackage ../development/libraries/science/chemistry/xcfun { };
+   postInstall = ''

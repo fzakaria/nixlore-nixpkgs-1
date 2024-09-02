@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss_latest: 3.103 -> 3.104
-Date: Mon, 02 Sep 2024 20:21:38 +0000
-Message-ID: <339007.c2325270636@nixpkgs.nixlore.dev>
-In-Reply-To: <339007@nixpkgs.nixlore.dev>
-References: <339007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx.nix: module init
+Date: Mon, 02 Sep 2024 20:22:29 +0000
+Message-ID: <339038.c2325271185@nixpkgs.nixlore.dev>
+In-Reply-To: <339038@nixpkgs.nixlore.dev>
+References: <339038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339007#issuecomment-2325270636
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339038#issuecomment-2325271185
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+> What's the point of this when you can use the sway module already?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-339007-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-339007-to-staging-24.05
-git switch --create backport-339007-to-staging-24.05
-git cherry-pick -x 611ad1cb6f46fa2e3358cc98d441ca524b030ba1 4fd0cbfb5bf2c664d5bf845cd125975dbafc0427
-```
+to use swayfx we need to set seay package as swayfx that in my opinion shouldn't be this way.

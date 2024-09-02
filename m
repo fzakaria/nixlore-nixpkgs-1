@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-lsp: 0.1.9 -> 0.2.0
-Date: Mon, 02 Sep 2024 12:53:18 +0000
-Message-ID: <338692.merged.1725281598@nixpkgs.nixlore.dev>
-In-Reply-To: <338692@nixpkgs.nixlore.dev>
-References: <338692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_datafusion_33.0.0_=E2=86=92_41.0.0?=
+Date: Mon, 02 Sep 2024 12:56:46 +0000
+Message-ID: <338955.c2324699721@nixpkgs.nixlore.dev>
+In-Reply-To: <338955@nixpkgs.nixlore.dev>
+References: <338955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338692
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338955#issuecomment-2324699721
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f57a97ab5139af8483e8e6fe62fab02e0b87c35.
+I would love to help, but my laptop just broke down. If anyone makes a PR, id be happy to help merge it.

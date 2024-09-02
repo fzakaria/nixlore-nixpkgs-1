@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] vim: 9.1.0689 -> 9.1.0707
-Date: Mon, 02 Sep 2024 16:19:20 +0000
-Message-ID: <339041.merged.1725293960@nixpkgs.nixlore.dev>
-In-Reply-To: <339041@nixpkgs.nixlore.dev>
-References: <339041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: remove
+Date: Mon, 02 Sep 2024 16:20:28 +0000
+Message-ID: <339043.r2275961245@nixpkgs.nixlore.dev>
+In-Reply-To: <339043@nixpkgs.nixlore.dev>
+References: <339043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339041
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339043#pullrequestreview-2275961245
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 75669df65a8512a3504f6a980762e1ccdd49c4fd.
+Approved.
+
+I really do hope someone brings this back! But this is best for now if it is getting in the way.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

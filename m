@@ -1,15 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Mon, 02 Sep 2024 21:20:52 +0000
-Message-ID: <337253.c2325310239@nixpkgs.nixlore.dev>
-In-Reply-To: <337253@nixpkgs.nixlore.dev>
-References: <337253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hoomd-blue: 2.3.4 -> 4.8.2 and refactoring
+Date: Mon, 02 Sep 2024 22:08:54 +0000
+Message-ID: <337140.c2325337512@nixpkgs.nixlore.dev>
+In-Reply-To: <337140@nixpkgs.nixlore.dev>
+References: <337140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253#issuecomment-2325310239
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337140#issuecomment-2325337512
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hate github so much -_-
+@ofborg build python311Packages.hoomd-blue
+@ofborg build python312Packages.hoomd-blue

@@ -1,39 +1,30 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fonts broken for some applications
-Date: Mon, 02 Sep 2024 04:02:47 +0000
-Message-ID: <338933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: use meta.badPlatforms instead of assert
+Date: Mon, 02 Sep 2024 04:04:47 +0000
+Message-ID: <338858.rc1740300351@nixpkgs.nixlore.dev>
+In-Reply-To: <338858.rc1740271070@nixpkgs.nixlore.dev>
+References: <338858@nixpkgs.nixlore.dev> <338858.rc1740271070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338933
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338858#discussion_r1740300351
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -156,6 +155,9 @@ stdenv.mkDerivation rec {
+>      license = lib.licenses.gpl3Plus;
+>  
+>      platforms = with lib.platforms; linux ++ cygwin ++ freebsd ++ darwin;
+> +    # upstream does not support targeting aarch64-darwin;
+> +    # see https://inbox.sourceware.org/gdb/3185c3b8-8a91-4beb-a5d5-9db6afb93713@Spark/
+> +    badPlatforms = lib.optionals (stdenv.targetPlatform.system == "aarch64-darwin") meta.platforms;
 
-root cause is #324516 removing the `<include />` directive from `fonts.conf`. #338326 (and #338815) attempted at fixing this, but they are incomplete. as they only hot patched the `fonts.conf` installed to `/etc`, but not the one in the output of `fontconfig`, which is used by some packages.
+It seems both ([1](https://github.com/NixOS/nixpkgs/blob/b79ce4c43f9117b2912e7dbc68ccae4539259dda/pkgs/development/cuda-modules/tensorrt/fixup.nix#L110), [2](https://github.com/NixOS/nixpkgs/blob/b79ce4c43f9117b2912e7dbc68ccae4539259dda/pkgs/development/cuda-modules/setup-hooks/extension.nix#L51)) are used; either way this isn't communicating to the user that the _host_ platform has nothing to do with it, and it's a problem with the _target_ platform. I'm partial to your suggestion because it's clearer when trying to build `gdb` without cross compilation on `aarch64-darwin`. However, that implementation is not correct on certain edge cases (let me stress I can't imagine actually doing this, but still):
+```
+$ nix-instantiate --eval --expr 'with import ./. { system="aarch64-darwin"; crossSystem="aarch64-darwin"; }; lib.meta.availableOn { system = "x86_64-linux"; } gdb'
+true # incorrect
+```
 
-for example:
-
-https://github.com/NixOS/nixpkgs/blob/b79ce4c43f9117b2912e7dbc68ccae4539259dda/pkgs/applications/networking/browsers/vivaldi/default.nix#L114-L115
-
-(just search for `FONTCONFIG_FILE`, there are many more.)
-
-feels wrong to me to hardcode a fonconfig path for the application instead of using `/etc/fonts`.
-
-related: #338908
-
-### Notify maintainers
-
-@teto @K900
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/338933
+In any case, I'm not satisfied with the lack of explanation given to the user, but I couldn't find a way to defer evaluation of a `warn` to only execute if the `meta` check actually failed. Any ideas?

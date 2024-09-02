@@ -1,31 +1,37 @@
-From: "Scott Edlund" <sedlund@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfsprogs: update homepage
-Date: Mon, 02 Sep 2024 12:28:38 +0000
-Message-ID: <338994.patch.d754e0849c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <338994@nixpkgs.nixlore.dev>
-References: <338994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protobuf: protobuf_25 -> protobuf_28
+Date: Mon, 02 Sep 2024 12:33:24 +0000
+Message-ID: <338885.c2324653315@nixpkgs.nixlore.dev>
+In-Reply-To: <338885@nixpkgs.nixlore.dev>
+References: <338885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338994/commits/d754e0849c9cb1fb98411960ec84aab081920b38
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338885#issuecomment-2324653315
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/xfsprogs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+`protobuf.tests` build fine on all four major platforms.
 
-diff --git a/pkgs/tools/filesystems/xfsprogs/default.nix b/pkgs/tools/filesystems/xfsprogs/default.nix
-index 5020a7facf43..a95309053ad0 100644
---- a/pkgs/tools/filesystems/xfsprogs/default.nix
-+++ b/pkgs/tools/filesystems/xfsprogs/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
--    homepage = "https://xfs.org/";
-+    homepage = "https://xfs.wiki.kernel.org";
-     description = "SGI XFS utilities";
-     license = with licenses; [ gpl2Only lgpl21 gpl3Plus ];  # see https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git/tree/debian/copyright
-     platforms = platforms.linux;
+```
+gaetan in 🌐 cuda in nixpkgs on  protobuf28 [$] 
+❯ nix-build -A protobuf.tests --system x86_64-linux
+/nix/store/41d62gsd7xl78pj11qlfp9k909d6f88d-grpc-1.62.1
+/nix/store/bykqlv0bjv0zyzywwhz68pp55nkp0r9p-python3.12-protobuf-5.28.0
+
+gaetan in 🌐 cuda in nixpkgs on  protobuf28 [$] 
+❯ nix-build -A protobuf.tests --system aarch64-linux
+/nix/store/2kxcwsp93b5p1hzg8g3rg16y75q09lq8-grpc-1.62.1
+/nix/store/swi04sfdifiq9fykblzlfi9ddkc4dz4d-python3.12-protobuf-5.28.0
+
+gaetan in 🌐 cuda in nixpkgs on  protobuf28 [$] 
+❯ nix-build -A protobuf.tests --system x86_64-darwin
+/nix/store/lnqpvjb3iw65j7m9axmg9isyjzfimhzp-grpc-1.62.1
+/nix/store/sbgqsvpwfv7lif778prczj7s723gnq78-python3.12-protobuf-5.28.0
+
+gaetan in 🌐 cuda in nixpkgs on  protobuf28 [$] 
+❯ nix-build -A protobuf.tests --system aarch64-darwin
+/nix/store/ylqxhwxjazxdzxql0ir5lp2v0wbwfvfb-grpc-1.62.1
+/nix/store/0wrpqgp58nrbmzvipqddq0c6pj2b3gcd-python3.12-protobuf-5.28.0
+```

@@ -1,17 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_xen: sync with xen meta attributes
-Date: Mon, 02 Sep 2024 10:53:10 +0000
-Message-ID: <337253.c2324432768@nixpkgs.nixlore.dev>
-In-Reply-To: <337253@nixpkgs.nixlore.dev>
-References: <337253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-08-25
+Date: Mon, 02 Sep 2024 11:30:52 +0000
+Message-ID: <337299.rc1740762155@nixpkgs.nixlore.dev>
+In-Reply-To: <337299.rc1730681728@nixpkgs.nixlore.dev>
+References: <337299@nixpkgs.nixlore.dev> <337299.rc1730681728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337253#issuecomment-2324432768
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337299#discussion_r1740762155
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is the first time I've ever seen an offer to co-maintain a package pushed back on in Nixpkgs...
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -9812,12 +9824,13 @@ final: prev:
+>  
+>    rest-nvim = buildNeovimPlugin {
 
-I'm very sorry; this wasn't my intention at all! The original PR used to just add the maintainers to QEMU, but the conditional check to add maintainers was a bit too over-engineered. May we return to the first version of this PR and just add the `meta.maintainers` from Xen as co-maintainers? I was somewhat convinced that all `qemu_xen`-specific bugs would be related to Xen, but your view does make a lot of sense.
+If it is not really possible to update `luaPackages.rest-nvim`, maybe drop related to the plugin changes manually? Later it can be updated in a separate PR.

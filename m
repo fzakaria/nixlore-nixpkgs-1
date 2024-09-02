@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Add Chirpstack packages
-Date: Fri, 30 Aug 2024 09:15:14 +0000
-Message-ID: <298209.c2320605727@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 18:10:15 +0000
+Message-ID: <298209.c2325167554@nixpkgs.nixlore.dev>
 In-Reply-To: <298209@nixpkgs.nixlore.dev>
 References: <298209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#issuecomment-2320605727
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#issuecomment-2325167554
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4491
+@SuperSandro2000 @AndersonTorres Do you maybe have some bandwidth to merge this PR? I have addressed your previous comments already. And pipelines are passing now :)

@@ -1,53 +1,72 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fatrop: 0.0.1 -> 0.0.4, casadi: 3.6.6 -> 3.6.7
-Date: Mon, 02 Sep 2024 20:54:35 +0000
-Message-ID: <339110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fatrop: 0.0.1 -> 0.0.3
+Date: Mon, 02 Sep 2024 20:54:36 +0000
+Message-ID: <339110.patch.1cf3c6b671e5@nixpkgs.nixlore.dev>
+In-Reply-To: <339110@nixpkgs.nixlore.dev>
+References: <339110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339110/commits/1cf3c6b671e5ee3fc0f4b031199c1410afb00e39
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes: https://github.com/meco-group/fatrop/compare/v0.0.1...v0.0.3
-
-And build casadi with it, thanks to https://github.com/casadi/casadi/pull/3832
-
-And also update casadi, ref. https://github.com/casadi/casadi/releases/tag/3.6.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/meco-group/fatrop/compare/v0.0.1...0.0.3
 ---
+ pkgs/by-name/fa/fatrop/package.nix | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339110
-base-commit: 12fb820b91c84e517113b5ca8ba0fa636963a61f
+diff --git a/pkgs/by-name/fa/fatrop/package.nix b/pkgs/by-name/fa/fatrop/package.nix
+index e85eede1e2d9..bbdaf74fe1b7 100644
+--- a/pkgs/by-name/fa/fatrop/package.nix
++++ b/pkgs/by-name/fa/fatrop/package.nix
+@@ -2,6 +2,7 @@
+   blasfeo,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   lib,
+   llvmPackages,
+   python3Packages,
+@@ -11,25 +12,28 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fatrop";
+-  version = "0.0.1";
++  version = "0.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "meco-group";
+     repo = "fatrop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-c4qYh8RutRsMIx3m0oxXy73fnLTBGVZ1QjFcLEJ413Y=";
++    hash = "sha256-vCGix3qYQR9bY9GoIyBMrTNvsMgt0h7TZUye6wlH9H8=";
+   };
+ 
+-  postPatch = lib.optionalString pythonSupport ''
+-    # avoid submodule
+-    rmdir external/pybind11
+-    ln -s ${python3Packages.pybind11.src} external/pybind11
+-
+-    # install python module
+-    echo ""  >> fatropy/CMakeLists.txt
+-    echo "install(DIRECTORY fatropy DESTINATION ${python3Packages.python.sitePackages})" >> fatropy/CMakeLists.txt
+-    echo "install(TARGETS _fatropy DESTINATION ${python3Packages.python.sitePackages}/fatropy)" >> fatropy/CMakeLists.txt
+-  '';
++  patches = lib.optionals pythonSupport [
++    # fix python packaging
++    # ref. https://github.com/meco-group/fatrop/pull/17
++    # this was merged upstream and can be removed on next release
++    (fetchpatch {
++      url = "https://github.com/meco-group/fatrop/pull/17/commits/22e33c216e47df90dc060686d7d1806233642249.patch";
++      hash = "sha256-0/uSHAXVzXVyR+kklQGvraLA6sJbHzUcAp3eEHQK068=";
++    })
++    (fetchpatch {
++      url = "https://github.com/meco-group/fatrop/pull/17/commits/0c03fd9fec95de42976fed1770a15081d0874ee2.patch";
++      hash = "sha256-FenQ05rqn9EbU0wDVQQ1OFxSXj1fL/rOFKOcP8t1NwY=";
++    })
++  ];
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs =

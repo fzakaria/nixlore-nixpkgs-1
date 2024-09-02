@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.73.1 -> 1.74
-Date: Mon, 02 Sep 2024 17:39:56 +0000
-Message-ID: <339067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koboldcpp-1.73.1 -> koboldcpp-1.74
+Date: Mon, 02 Sep 2024 17:39:57 +0000
+Message-ID: <339067.patch.36199f342097@nixpkgs.nixlore.dev>
+In-Reply-To: <339067@nixpkgs.nixlore.dev>
+References: <339067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339067/commits/36199f342097d474c5840b3d31aefd5e08c08b42
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #338587.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.74
+Diff: https://github.com/LostRuins/koboldcpp/compare/v1.73.1...v1.74
+(cherry picked from commit 2137cfedcb572b8613ea03f979134ec87383468c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/339067
-base-commit: 077692a202d5452dce006f60d88f13e4921dca14
+ pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index 124cdbebd470..6b4a942fd484 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -53,13 +53,13 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "koboldcpp";
+-  version = "1.73.1";
++  version = "1.74";
+ 
+   src = fetchFromGitHub {
+     owner = "LostRuins";
+     repo = "koboldcpp";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-LRXtmQ5u+/vgcU6YC9IN2CazfDtg5+jZnJV2o9jEAaY=";
++    hash = "sha256-tGG1+EGlCUmFpx/axijonOXydurwFxqjuoeDwHxC+pc=";
+   };
+ 
+   enableParallelBuilding = true;

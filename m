@@ -1,15 +1,25 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/orca: init, enable by default on Plasma
-Date: Mon, 02 Sep 2024 18:17:33 +0000
-Message-ID: <339069.c2325174572@nixpkgs.nixlore.dev>
-In-Reply-To: <339069@nixpkgs.nixlore.dev>
-References: <339069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
+Date: Mon, 02 Sep 2024 18:18:13 +0000
+Message-ID: <339076.rc1741176576@nixpkgs.nixlore.dev>
+In-Reply-To: <339076.patch.a3fe631e5218@nixpkgs.nixlore.dev>
+References: <339076@nixpkgs.nixlore.dev> <339076.patch.a3fe631e5218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339069#issuecomment-2325174572
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741176576
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this works on GNOME we should probably enable it by default there too.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -40,6 +40,15 @@ let
+>          let
+>            grammars = map grammarToPlugin
+>              (f (tree-sitter.builtGrammars // builtGrammars));
+> +          filterDuplicateGrammars = lib.lists.foldl' (
+> +            res: new-el:
+> +              if lib.lists.any (old-el:
+> +                # `meta.name` contains something like `c-grammar-0.0.0+rev=be23d2c`
+
+Somehow `new-el.name` contains `vimplugin-treesitter-grammar-c`

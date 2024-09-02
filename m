@@ -1,153 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyradio: migrate to by-name
-Date: Mon, 02 Sep 2024 12:10:52 +0000
-Message-ID: <338991.patch.a8fd5e26011d@nixpkgs.nixlore.dev>
-In-Reply-To: <338991@nixpkgs.nixlore.dev>
-References: <338991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] leftwm: fix build, add maintainer
+Date: Mon, 02 Sep 2024 12:17:41 +0000
+Message-ID: <338992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338991/commits/a8fd5e26011debfff88171dcd91579a7a5fbae0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338992
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pyradio/default.nix | 53 ---------------------
- pkgs/by-name/py/pyradio/package.nix         | 53 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 53 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/applications/audio/pyradio/default.nix
- create mode 100644 pkgs/by-name/py/pyradio/package.nix
+- **leftwm: add maintainer `vuimuich`**
+- **leftwm: fix build**
 
-diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
-deleted file mode 100644
-index 4c1077dd7571..000000000000
---- a/pkgs/applications/audio/pyradio/default.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{ lib
--, python3Packages
--, fetchFromGitHub
--, installShellFiles
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "pyradio";
--  version = "0.9.3.11";
--
--  src = fetchFromGitHub {
--    owner = "coderholic";
--    repo = "pyradio";
--    rev = "refs/tags/${version}";
--    hash = "sha256-JvvnzIA5xhHgH87g0j60Ul0FHGhA88knsEFf1n2MQ84=";
--  };
--
--  nativeBuildInputs = [
--    installShellFiles
--  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    dnspython
--    netifaces
--    psutil
--    python-dateutil
--    requests
--    rich
--  ];
--
--  postPatch = ''
--    # Disable update check
--    substituteInPlace pyradio/config \
--      --replace-fail "distro = None" "distro = NixOS"
--  '';
--
--  checkPhase = ''
--    $out/bin/pyradio --help
--  '';
--
--  postInstall = ''
--    installManPage *.1
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.coderholic.com/pyradio/";
--    description = "Curses based internet radio player";
--    mainProgram = "pyradio";
--    changelog = "https://github.com/coderholic/pyradio/releases/tag/${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ contrun yayayayaka ];
--  };
--}
-diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
-new file mode 100644
-index 000000000000..4c1077dd7571
---- /dev/null
-+++ b/pkgs/by-name/py/pyradio/package.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "pyradio";
-+  version = "0.9.3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "coderholic";
-+    repo = "pyradio";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-JvvnzIA5xhHgH87g0j60Ul0FHGhA88knsEFf1n2MQ84=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    dnspython
-+    netifaces
-+    psutil
-+    python-dateutil
-+    requests
-+    rich
-+  ];
-+
-+  postPatch = ''
-+    # Disable update check
-+    substituteInPlace pyradio/config \
-+      --replace-fail "distro = None" "distro = NixOS"
-+  '';
-+
-+  checkPhase = ''
-+    $out/bin/pyradio --help
-+  '';
-+
-+  postInstall = ''
-+    installManPage *.1
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.coderholic.com/pyradio/";
-+    description = "Curses based internet radio player";
-+    mainProgram = "pyradio";
-+    changelog = "https://github.com/coderholic/pyradio/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ contrun yayayayaka ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 874567167e1a..d2db860bf1f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16908,8 +16908,6 @@ with pkgs;
- 
-   pw-volume = callPackage ../tools/audio/pw-volume { };
- 
--  pyradio = callPackage ../applications/audio/pyradio { };
--
-   racket = callPackage ../development/interpreters/racket {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-   };
+## Description of changes
+
+- fixes build failure with Rust 1.80.x by patching `cargo.lock` with updated `time` crate and deps (upstream version bump will take some time, as it might bring breaking changes for users)
+- adds myself to maintainers, as I am also maintainer of the upstream repo
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338992
+base-commit: 1f34eeb6720f5d8cf6b661ce44703a3aa08a973b

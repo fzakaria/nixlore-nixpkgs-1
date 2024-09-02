@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.17.3 -> 1.17.4
-Date: Mon, 02 Sep 2024 13:58:22 +0000
-Message-ID: <338309.merged.1725285502@nixpkgs.nixlore.dev>
-In-Reply-To: <338309@nixpkgs.nixlore.dev>
-References: <338309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.minari: 0.4.3 -> 0.5.0
+Date: Mon, 02 Sep 2024 14:00:39 +0000
+Message-ID: <338197.rc1740968542@nixpkgs.nixlore.dev>
+In-Reply-To: <338197.rc1740892598@nixpkgs.nixlore.dev>
+References: <338197@nixpkgs.nixlore.dev> <338197.rc1740892598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338309
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338197#discussion_r1740968542
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 654d016bb5c92aef836aab906d64bc85c403b7e6.
+> diff --git a/pkgs/development/python-modules/minari/default.nix b/pkgs/development/python-modules/minari/default.nix
+> @@ -33,56 +39,74 @@ buildPythonPackage rec {
+> [...]
+> +    h5py
+> +    jax
+> +    jaxlib
+> +    mktestdocs
+> +    pyarrow
+> +    pytestCheckHook
+> +    tqdm
+> +  ];
+
+I started doing that but:
+- I basically had to add them all, so it was not that neat.
+- I needed to explicitly add `jaxlib`
+Hence, I decided to take the fully explicit route. Though, I don't bother changing it back and use `optional-dependencies`. As you prefer.

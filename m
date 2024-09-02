@@ -1,30 +1,23 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
-Date: Mon, 02 Sep 2024 03:01:31 +0000
-Message-ID: <338010.rc1740277234@nixpkgs.nixlore.dev>
-In-Reply-To: <338010.rc1739644300@nixpkgs.nixlore.dev>
-References: <338010@nixpkgs.nixlore.dev> <338010.rc1739644300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fragment-mono: init at 1.21
+Date: Mon, 02 Sep 2024 03:15:44 +0000
+Message-ID: <337557.c2323731957@nixpkgs.nixlore.dev>
+In-Reply-To: <337557@nixpkgs.nixlore.dev>
+References: <337557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010#discussion_r1740277234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337557#issuecomment-2323731957
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
-> @@ -1,30 +1,48 @@
-> [...]
-> +in
-> +melpaBuild {
-> +  pname = "cask";
-> +  inherit version;
->  
->    src = fetchFromGitHub {
-> +    pname = "cask-source";
-> +    inherit version;
+> I see, could be clearer to write that explicitly in CONTRIBUTING.md, as I assumed `oh, forgot to insert whitespace` only meant formatting changes.
 
-I use this to track the various fetchers.
-The experience of various `hash mismatch in /nix/store/<hash>-source.drv` is confusing and horrible.
+The idea behind this is more general, and a bit hard to express in words.
+The idea is that small fixups - including but not limited to formatting - do not need an entry in the commit history.
 
-TBH I have never read this RFC.
+Further, there is another unwritten rule: the first time a package is included in Nixpkgs, it should be included as if it was done perfectly. 
+Therefore, even big fixups like "add changelog link" or "add Python as dependency (thanks EggSpam for noticing this!)" should not appear in the commit history of a new package.
+
+(Obviously there are exceptions, such as including a package that requires a modification in another existing package - but this is another story...)

@@ -1,17 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iroh: 0.21.0 -> 0.23.0
-Date: Mon, 02 Sep 2024 02:45:56 +0000
-Message-ID: <336429.r2274593796@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 02:46:16 +0000
+Message-ID: <336429.merged.1725245176@nixpkgs.nixlore.dev>
 In-Reply-To: <336429@nixpkgs.nixlore.dev>
 References: <336429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336429#pullrequestreview-2274593796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336429
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Merged into master as 2346e976a9186900bcc3c11662fb00ff782d3c77.

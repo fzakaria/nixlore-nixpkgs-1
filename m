@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
-Date: Mon, 02 Sep 2024 18:18:13 +0000
-Message-ID: <339076.rc1741176576@nixpkgs.nixlore.dev>
-In-Reply-To: <339076.patch.a3fe631e5218@nixpkgs.nixlore.dev>
-References: <339076@nixpkgs.nixlore.dev> <339076.patch.a3fe631e5218@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 18:22:56 +0000
+Message-ID: <339076.rc1741180898@nixpkgs.nixlore.dev>
+In-Reply-To: <339076.rc1741176576@nixpkgs.nixlore.dev>
+References: <339076@nixpkgs.nixlore.dev> <339076.rc1741176576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741176576
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741180898
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +              if lib.lists.any (old-el:
 > +                # `meta.name` contains something like `c-grammar-0.0.0+rev=be23d2c`
 
-Somehow `new-el.name` contains `vimplugin-treesitter-grammar-c`
+that name prefix is added by grammarToPlugin

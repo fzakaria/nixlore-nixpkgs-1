@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.73.1 -> 1.74
-Date: Mon, 02 Sep 2024 17:08:44 +0000
-Message-ID: <338587.c2325114555@nixpkgs.nixlore.dev>
-In-Reply-To: <338587@nixpkgs.nixlore.dev>
-References: <338587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: remove
+Date: Mon, 02 Sep 2024 17:09:30 +0000
+Message-ID: <339043.r2276000441@nixpkgs.nixlore.dev>
+In-Reply-To: <339043@nixpkgs.nixlore.dev>
+References: <339043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338587#issuecomment-2325114555
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339043#pullrequestreview-2276000441
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- koboldcpp
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_trilium-desktop_and_trilium-server_0.63.6_?= =?utf-8?q?=E2=86=92_0.90.4_from_TriliumNext?=
-Date: Mon, 02 Sep 2024 20:03:08 +0000
-Message-ID: <339039.c2325257056@nixpkgs.nixlore.dev>
-In-Reply-To: <339039@nixpkgs.nixlore.dev>
-References: <339039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
+Date: Mon, 02 Sep 2024 20:03:39 +0000
+Message-ID: <338768.c2325257432@nixpkgs.nixlore.dev>
+In-Reply-To: <338768@nixpkgs.nixlore.dev>
+References: <338768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339039#issuecomment-2325257056
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2325257432
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rkunschke , thank you for showing your interest.
+How often does the script get executed? There is supposed to be one release per month based on upstream FAQ. How many times a month will this get a bump - is it worth it?
 
-I have a package for TriliumNext but I didn't know it would already be requested on NixOS. I'll try to publish it as soon as possible.
+Though it seems there was no release on 16th of August, so maybe this is the wrong question.
+
+Btw. I don't get this issue since update to 0.3.2

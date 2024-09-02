@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wykurz" <wykurz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] micro-minimal: "init"
-Date: Mon, 02 Sep 2024 19:52:12 +0000
-Message-ID: <339060.c2325249143@nixpkgs.nixlore.dev>
-In-Reply-To: <339060@nixpkgs.nixlore.dev>
-References: <339060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: 0.12.0 -> 0.13.0
+Date: Mon, 02 Sep 2024 19:52:58 +0000
+Message-ID: <339071.c2325249732@nixpkgs.nixlore.dev>
+In-Reply-To: <339071@nixpkgs.nixlore.dev>
+References: <339071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339060#issuecomment-2325249143
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339071#issuecomment-2325249732
+X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing as redundant
-
-https://github.com/NixOS/nixpkgs/pull/339075
+@NixOS/nixpkgs-merge-bot merge

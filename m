@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] google-chrome: 128.0.6613.84 -> 128.0.6613.113
-Date: Mon, 02 Sep 2024 17:32:54 +0000
-Message-ID: <339049.merged.1725298374@nixpkgs.nixlore.dev>
-In-Reply-To: <339049@nixpkgs.nixlore.dev>
-References: <339049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdrop: 0.5.0 -> 0.6.0
+Date: Mon, 02 Sep 2024 17:33:41 +0000
+Message-ID: <338832.c2325136541@nixpkgs.nixlore.dev>
+In-Reply-To: <338832@nixpkgs.nixlore.dev>
+References: <338832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339049
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338832#issuecomment-2325136541
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 077692a202d5452dce006f60d88f13e4921dca14.
+Do you know why ofborg does checks for darwin and adds the `rebuild-darwin` label, although the package defines `platforms = platforms.linux;`?

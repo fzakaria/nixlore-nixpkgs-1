@@ -1,13 +1,13 @@
-From: "Assistant" <Assistant@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/syncplay: add missing options
-Date: Mon, 02 Sep 2024 22:14:38 +0000
-Message-ID: <338579.rc1741267164@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 22:16:24 +0000
+Message-ID: <338579.rc1741267592@nixpkgs.nixlore.dev>
 In-Reply-To: <338579.rc1741262460@nixpkgs.nixlore.dev>
 References: <338579@nixpkgs.nixlore.dev> <338579.rc1741262460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338579#discussion_r1741267164
-X-GitHub-Login: Assistant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338579#discussion_r1741267592
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ optionals cfg.IPv4Only [ "--ipv4-only" ]
 > +    ++ optionals cfg.IPv6Only [ "--ipv6-only" ]
 
-Should the instances where the `IP` isn't at the start be `interfaceIPv4` or `interfaceIpv4`?
+The former is vastly more common in‐tree.

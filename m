@@ -1,16 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313: 3.13.0b4 -> 3.13.0rc1
-Date: Sun, 01 Sep 2024 01:40:11 +0000
-Message-ID: <331511.c2323108372@nixpkgs.nixlore.dev>
-In-Reply-To: <331511@nixpkgs.nixlore.dev>
-References: <331511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cpplint: bump to latest head (2.0-unreleased)
+Date: Mon, 02 Sep 2024 12:42:12 +0000
+Message-ID: <331088.c2324671178@nixpkgs.nixlore.dev>
+In-Reply-To: <331088@nixpkgs.nixlore.dev>
+References: <331088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331511#issuecomment-2323108372
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331088#issuecomment-2324671178
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #338713
+Result of `nixpkgs-review pr 331088` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- cpplint
+- cpplint.dist

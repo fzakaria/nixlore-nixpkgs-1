@@ -1,17 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2024.8.13 -> 2024.8.15
-Date: Mon, 02 Sep 2024 19:53:24 +0000
-Message-ID: <338897.r2276118055@nixpkgs.nixlore.dev>
-In-Reply-To: <338897@nixpkgs.nixlore.dev>
-References: <338897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_rssh: 1.1.0 -> 1.2.0-rc2
+Date: Mon, 02 Sep 2024 19:58:57 +0000
+Message-ID: <339035.merged.1725307137@nixpkgs.nixlore.dev>
+In-Reply-To: <339035@nixpkgs.nixlore.dev>
+References: <339035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338897#pullrequestreview-2276118055
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339035
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+Merged into master as 5e50c99aa9005c5cd4a95e5f19a0c5733a901da8.

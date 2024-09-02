@@ -1,17 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bwbasic: darwin build fix, derivation cleanup / RFC format
-Date: Mon, 02 Sep 2024 04:16:12 +0000
-Message-ID: <336730.r2274643198@nixpkgs.nixlore.dev>
-In-Reply-To: <336730@nixpkgs.nixlore.dev>
-References: <336730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containerlab: 0.56.0 -> 0.57.0
+Date: Mon, 02 Sep 2024 05:15:16 +0000
+Message-ID: <336679.c2323831154@nixpkgs.nixlore.dev>
+In-Reply-To: <336679@nixpkgs.nixlore.dev>
+References: <336679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336730#pullrequestreview-2274643198
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336679#issuecomment-2323831154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that it may be better to use `version` in the url when doing the derivation cleanup, thus also changing to `finalAttrs`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But someone may think that's not really necessary, so I am not 100% sure.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4503

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils-unwrapped: 2.42 -> 2.43.1
+Subject: Re: [PATCH 0/1] sndio: 1.9.0 -> 1.10.0
 Date: Mon, 02 Sep 2024 20:56:25 +0000
-Message-ID: <332582.c2325294551@nixpkgs.nixlore.dev>
-In-Reply-To: <332582@nixpkgs.nixlore.dev>
-References: <332582@nixpkgs.nixlore.dev>
+Message-ID: <332825.c2325294561@nixpkgs.nixlore.dev>
+In-Reply-To: <332825@nixpkgs.nixlore.dev>
+References: <332825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332582#issuecomment-2325294551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332825#issuecomment-2325294561
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

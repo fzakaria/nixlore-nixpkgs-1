@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcp: 0.12.0 -> 0.13.0
-Date: Mon, 02 Sep 2024 19:53:07 +0000
-Message-ID: <339071.c2325249841@nixpkgs.nixlore.dev>
-In-Reply-To: <339071@nixpkgs.nixlore.dev>
-References: <339071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-later: Add missing dependency distutils
+Date: Mon, 02 Sep 2024 19:53:10 +0000
+Message-ID: <339085.r2276117964@nixpkgs.nixlore.dev>
+In-Reply-To: <339085@nixpkgs.nixlore.dev>
+References: <339085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339071#issuecomment-2325249841
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339085#pullrequestreview-2276117964
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
-Date: Mon, 02 Sep 2024 17:15:40 +0000
-Message-ID: <339059.c2325120896@nixpkgs.nixlore.dev>
-In-Reply-To: <339059@nixpkgs.nixlore.dev>
-References: <339059@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: surrealist-2.0.6
+Date: Mon, 02 Sep 2024 17:19:16 +0000
+Message-ID: <339056.c2325123879@nixpkgs.nixlore.dev>
+In-Reply-To: <339056@nixpkgs.nixlore.dev>
+References: <339056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#issuecomment-2325120896
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339056#issuecomment-2325123879
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course I want to help.
+another #332957 failure

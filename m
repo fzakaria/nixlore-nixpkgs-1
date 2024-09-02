@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-chrome: disable update notification
-Date: Mon, 02 Sep 2024 18:39:30 +0000
-Message-ID: <338703.reopened.1725302370@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 18:42:31 +0000
+Message-ID: <338703.c2325196452@nixpkgs.nixlore.dev>
 In-Reply-To: <338703@nixpkgs.nixlore.dev>
 References: <338703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#issuecomment-2325196452
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Can you add the arg to the Darwin wrapper too please?

@@ -1,59 +1,57 @@
-From: "crertel" <chris@kedagital.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.3.1 -> 0.3.2
-Date: Mon, 02 Sep 2024 06:12:41 +0000
-Message-ID: <338943.patch.aaf697e9e71f@nixpkgs.nixlore.dev>
-In-Reply-To: <338943@nixpkgs.nixlore.dev>
-References: <338943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 7.22.0 -> 7.22.2, -aarch64: 7.19.0 -> 7.20.0
+Date: Mon, 02 Sep 2024 06:12:42 +0000
+Message-ID: <338944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338943/commits/aaf697e9e71fcb56639855d7fbf9a47bad35be60
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338944
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/darwin.nix  | 2 +-
- pkgs/by-name/lm/lmstudio/linux.nix   | 2 +-
- pkgs/by-name/lm/lmstudio/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
-index 7c4701e5b277..2de26698e6fc 100644
---- a/pkgs/by-name/lm/lmstudio/darwin.nix
-+++ b/pkgs/by-name/lm/lmstudio/darwin.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://releases.lmstudio.ai/darwin/arm64/${version}/LM%20Studio-${version}-arm64.dmg";
--    hash = "sha256-8m+gLZqX1rz8kVxEo880FKvU046juaO2DneeBg7Sc70=";
-+    hash = "sha256-KC4nXhMkrRDRtLPnpD5UTyKzQ+xH9jhZZHnjk9gDVfo=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
-diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
-index dafa97ea79e1..c871eed4ee44 100644
---- a/pkgs/by-name/lm/lmstudio/linux.nix
-+++ b/pkgs/by-name/lm/lmstudio/linux.nix
-@@ -7,7 +7,7 @@
- let
-   src = fetchurl {
-     url = "https://releases.lmstudio.ai/linux/x86/${version}/LM_Studio-${version}.AppImage";
--    hash = "sha256-zkTSa0wgKcyKywnIZPF0b6ZzKtyHn3hqjrQPgILF0eI=";
-+    hash = "sha256-w+g7/YezpOr/mBNZbmtLMPt3xTRDIHgGTSroo6mRXxw=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 4e299deb4099..3619f799738e 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "lmstudio";
--  version = "0.3.1";
-+  version = "0.3.2";
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
-     homepage = "https://lmstudio.ai/";
+Updates:
+- amd64:
+  - https://github.com/signalapp/Signal-Desktop/releases/tag/v7.22.1
+  - https://github.com/signalapp/Signal-Desktop/releases/tag/v7.22.2
+  - https://github.com/signalapp/Signal-Desktop/releases/tag/v7.23.0
+- amd64-beta: https://github.com/signalapp/Signal-Desktop/releases/tag/v7.24.0-beta.1
+- aarch64:
+  - https://github.com/0mniteck/Signal-Desktop-Mobian/releases/tag/7.20.0
+  - https://github.com/0mniteck/Signal-Desktop-Mobian/releases/tag/7.23.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338944
+base-commit: c5011acf5eb4d4c4b72972d08f13aac1269b75e9

@@ -1,17 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/nixpkgs-vet: 0.1.2 -> 0.1.4
-Date: Mon, 02 Sep 2024 23:47:58 +0000
-Message-ID: <339119.rc1741294311@nixpkgs.nixlore.dev>
-In-Reply-To: <339119.rc1741288914@nixpkgs.nixlore.dev>
-References: <339119@nixpkgs.nixlore.dev> <339119.rc1741288914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.acme: remove `with lib;`
+Date: Mon, 02 Sep 2024 23:48:12 +0000
+Message-ID: <339101.rc1741294394@nixpkgs.nixlore.dev>
+In-Reply-To: <339101.rc1741265920@nixpkgs.nixlore.dev>
+References: <339101@nixpkgs.nixlore.dev> <339101.rc1741265920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339119#discussion_r1741294311
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339101#discussion_r1741294394
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/check-by-name/pinned-version.txt b/pkgs/test/check-by-name/pinned-version.txt
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -196,30 +195,30 @@ let
+>      # FIXME when mkChangedOptionModule supports submodules, change to that.
+>      # This is a workaround
+>      extraDomains = data.extraDomainNames ++ (
+> -      optionals
+> -      (data.extraDomains != "_mkMergedOptionModule")
+> +      lib.optionals
+> +      (data.extraDomains != "_lib.mkMergedOptionModule")
 
-Also, if we keep this file around for a bit, CI for this very PR won't fail :)
+I had a pending comment for the same 👍

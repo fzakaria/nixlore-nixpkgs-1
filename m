@@ -1,15 +1,15 @@
-From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Fri, 30 Aug 2024 22:12:48 +0000
-Message-ID: <323144.c2322437877@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_betterbird_115.9_=E2=86=92_115.12?=
+Date: Mon, 02 Sep 2024 14:28:18 +0000
+Message-ID: <323169.c2324880988@nixpkgs.nixlore.dev>
+In-Reply-To: <323169@nixpkgs.nixlore.dev>
+References: <323169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2322437877
-X-GitHub-Login: stephenstubbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323169#issuecomment-2324880988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, Nix has been so refreshing keeping things consistent between my NixOS desktop and M2 MBP. So  I would be happy to help in anyway I can if people are still needed.
+#339019

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix building for riscv32-linux
-Date: Mon, 02 Sep 2024 16:44:33 +0000
-Message-ID: <338977.c2325090703@nixpkgs.nixlore.dev>
-In-Reply-To: <338977@nixpkgs.nixlore.dev>
-References: <338977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 128.0.6613.84 -> 128.0.6613.113
+Date: Mon, 02 Sep 2024 16:44:59 +0000
+Message-ID: <339045.c2325091155@nixpkgs.nixlore.dev>
+In-Reply-To: <339045@nixpkgs.nixlore.dev>
+References: <339045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338977#issuecomment-2325090703
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339045#issuecomment-2325091155
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing and noticing that!
+Git push to origin failed for release-24.05 with exitcode 1

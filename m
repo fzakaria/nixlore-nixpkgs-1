@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxtask: 0.1.10 -> 0.1.11
-Date: Mon, 02 Sep 2024 14:28:55 +0000
-Message-ID: <337075.merged.1725287335@nixpkgs.nixlore.dev>
-In-Reply-To: <337075@nixpkgs.nixlore.dev>
-References: <337075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayprompt: init at 0.1.2
+Date: Mon, 02 Sep 2024 15:50:24 +0000
+Message-ID: <337376.merged.1725292224@nixpkgs.nixlore.dev>
+In-Reply-To: <337376@nixpkgs.nixlore.dev>
+References: <337376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337075
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337376
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75e7bc6ba0ed3332aa96b915d67760a96a9c3bf7.
+Merged into master as 9e1f17023f576acc8c5e942deb34d33fcab7dc02.

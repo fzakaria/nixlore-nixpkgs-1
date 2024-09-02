@@ -1,53 +1,143 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia: assert `open` option is manually set on drivers >= 560
-Date: Mon, 02 Sep 2024 14:54:22 +0000
-Message-ID: <339025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia: assert `open` option is manually set on drivers >= 560
+Date: Mon, 02 Sep 2024 14:54:23 +0000
+Message-ID: <339025.patch.43764ae2c337@nixpkgs.nixlore.dev>
+In-Reply-To: <339025@nixpkgs.nixlore.dev>
+References: <339025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339025/commits/43764ae2c337f5e5f6b5485a7092734f3b1fdf2d
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This requirement was introduced in
+https://github.com/NixOS/nixpkgs/pull/337289 as a way to make sure users
+"explicitly pick which version of the driver they want since nvidia
+recommends the open one, but that is incompatible with older drivers".
+This is reasonable, however the user isn't informed in any real way
+aside from the upcoming release notes
 
-This requirement was introduced in https://github.com/NixOS/nixpkgs/pull/337289 as a way to make sure users "explicitly pick which version of the driver they want since nvidia recommends the open one, but that is incompatible with older drivers". This is reasonable, however the user isn't informed in any real way aside from the upcoming release notes
-
-This has caused a [good](https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2313802016) [amount](https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2318571311) [of](https://github.com/NixOS/nixpkgs/issues/338196) [confusion](https://github.com/NixOS/nixos-hardware/issues/1092) amongst users. By introducing this assertion and using a new `useOpenModules` local variable, we can have the same behavior but display a proper error message to hopefully clear things up until we can safely make this a default
-
-https://github.com/NixOS/nixpkgs/pull/338362 was also mentioned as an alternative to this [here](https://github.com/NixOS/nixpkgs/pull/337289#discussion_r1739713732), however given our special case of it only needing to be set sometimes, I believe giving this message explicitly is a lot more user friendly
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This has caused a
+[good](https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2313802016)
+[amount](https://github.com/NixOS/nixpkgs/pull/337289#issuecomment-2318571311)
+[of](https://github.com/NixOS/nixpkgs/issues/338196)
+[confusion](https://github.com/NixOS/nixos-hardware/issues/1092) amongst
+users. By introducing this assertion and using a new `useOpenModules`
+local variable, we can have the same behavior but display a proper error
+message to hopefully clear things up until we can safely make this a
+default
 ---
+ nixos/modules/hardware/video/nvidia.nix | 32 +++++++++++++++----------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339025
-base-commit: 7cc3d690e2b52b27600082edebb37a65b9a7be1d
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 8a8cd46cdf5a..3d3165e44913 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -10,13 +10,15 @@ let
+ 
+   cfg = config.hardware.nvidia;
+ 
++  useOpenModules = cfg.open == true;
++
+   pCfg = cfg.prime;
+   syncCfg = pCfg.sync;
+   offloadCfg = pCfg.offload;
+   reverseSyncCfg = pCfg.reverseSync;
+   primeEnabled = syncCfg.enable || reverseSyncCfg.enable || offloadCfg.enable;
+   busIDType = lib.types.strMatching "([[:print:]]+[\:\@][0-9]{1,3}\:[0-9]{1,2}\:[0-9])?";
+-  ibtSupport = cfg.open || (nvidia_x11.ibtSupport or false);
++  ibtSupport = useOpenModules || (nvidia_x11.ibtSupport or false);
+   settingsFormat = pkgs.formats.keyValue { };
+ in
+ {
+@@ -257,17 +259,19 @@ in
+       open = lib.mkOption {
+         example = true;
+         description = "Whether to enable the open source NVIDIA kernel module.";
+-        type = lib.types.bool;
++        type = lib.types.nullOr lib.types.bool;
++        default = if lib.versionOlder nvidia_x11.version "560" then false else null;
+         defaultText = lib.literalExpression ''
+-          lib.mkIf (lib.versionOlder config.hardware.nvidia.package.version "560") false
++          if lib.versionOlder config.hardware.nvidia.package.version "560" then false else null
+         '';
+       };
+ 
+       gsp.enable = lib.mkEnableOption ''
+         the GPU System Processor (GSP) on the video card
+       '' // {
++        default = useOpenModules || lib.versionAtLeast nvidia_x11.version "555";
+         defaultText = lib.literalExpression ''
+-          config.hardware.nvidia.open || lib.versionAtLeast config.hardware.nvidia.package.version "555"
++          config.hardware.nvidia.open == true || lib.versionAtLeast config.hardware.nvidia.package.version "555"
+         '';
+       };
+     };
+@@ -287,6 +291,13 @@ in
+               assertion = !(nvidiaEnabled && cfg.datacenter.enable);
+               message = "You cannot configure both X11 and Data Center drivers at the same time.";
+             }
++            {
++              assertion = cfg.open != null;
++              message = ''
++                You must configure `hardware.nvidia.open` on NVIDIA driver versions >= 560.
++                It is suggested to use the open source kernel modules on Turing or later GPUs (RTX series, GTX 16xx), and the closed source modules otherwise.
++              '';
++            }
+           ];
+           boot = {
+             blacklistedKernelModules = [
+@@ -318,9 +329,6 @@ in
+             extraPackages32 = [ nvidia_x11.lib32 ];
+           };
+           environment.systemPackages = [ nvidia_x11.bin ];
+-
+-          hardware.nvidia.open = lib.mkIf (lib.versionOlder nvidia_x11.version "560") (lib.mkDefault false);
+-          hardware.nvidia.gsp.enable = lib.mkDefault (cfg.open || lib.versionAtLeast nvidia_x11.version "555");
+         })
+ 
+         # X11
+@@ -384,12 +392,12 @@ in
+             }
+ 
+             {
+-              assertion = cfg.open -> (cfg.package ? open);
++              assertion = useOpenModules -> (cfg.package ? open);
+               message = "This version of NVIDIA driver does not provide a corresponding opensource kernel driver.";
+             }
+ 
+             {
+-              assertion = cfg.open -> cfg.gsp.enable;
++              assertion = useOpenModules -> cfg.gsp.enable;
+               message = "The GSP cannot be disabled when using the opensource kernel driver.";
+             }
+ 
+@@ -592,7 +600,7 @@ in
+               "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${nvidia_x11.persistenced}/origBin/nvidia-persistenced";
+ 
+           boot = {
+-            extraModulePackages = if cfg.open then [ nvidia_x11.open ] else [ nvidia_x11.bin ];
++            extraModulePackages = if useOpenModules then [ nvidia_x11.open ] else [ nvidia_x11.bin ];
+             # nvidia-uvm is required by CUDA applications.
+             kernelModules =
+               lib.optionals config.services.xserver.enable [
+@@ -603,14 +611,14 @@ in
+               # With the open driver, nvidia-uvm does not automatically load as
+               # a softdep of the nvidia module, so we explicitly load it for now.
+               # See https://github.com/NixOS/nixpkgs/issues/334180
+-              ++ lib.optionals (config.services.xserver.enable && cfg.open) [ "nvidia_uvm" ];
++              ++ lib.optionals (config.services.xserver.enable && useOpenModules) [ "nvidia_uvm" ];
+ 
+             # If requested enable modesetting via kernel parameters.
+             kernelParams =
+               lib.optional (offloadCfg.enable || cfg.modesetting.enable) "nvidia-drm.modeset=1"
+               ++ lib.optional ((offloadCfg.enable || cfg.modesetting.enable) && lib.versionAtLeast nvidia_x11.version "545") "nvidia-drm.fbdev=1"
+               ++ lib.optional cfg.powerManagement.enable "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+-              ++ lib.optional cfg.open "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1"
++              ++ lib.optional useOpenModules "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1"
+               ++ lib.optional (config.boot.kernelPackages.kernel.kernelAtLeast "6.2" && !ibtSupport) "ibt=off";
+ 
+             # enable finegrained power management

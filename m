@@ -1,34 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.aio-georss-client: 0.12 -> 0.13
-Date: Mon, 02 Sep 2024 06:08:25 +0000
-Message-ID: <338941.patch.8c62622ea0f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aio-georss-gdacs: 0.9 -> 0.10
+Date: Mon, 02 Sep 2024 06:08:26 +0000
+Message-ID: <338941.patch.e57140886732@nixpkgs.nixlore.dev>
 In-Reply-To: <338941@nixpkgs.nixlore.dev>
 References: <338941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338941/commits/8c62622ea0f371261520a2a602fcaf3529648d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338941/commits/e57140886732935ea3b237d497a1ebc01f15636e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/exxamalte/python-aio-georss-client/compare/refs/tags/v0.12...v0.13
+Diff: https://github.com/exxamalte/python-aio-georss-gdacs/compare/refs/tags/v0.9...v0.10
 
-Changelog: https://github.com/exxamalte/python-aio-georss-client/blob/v0.13/CHANGELOG.md
+Changelog: https://github.com/exxamalte/python-aio-georss-gdacs/releases/tag/v0.10
 ---
- .../python-modules/aio-georss-client/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/aio-georss-gdacs/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-georss-client/default.nix b/pkgs/development/python-modules/aio-georss-client/default.nix
-index 8aea98efa5a4..7bdf88b7654a 100644
---- a/pkgs/development/python-modules/aio-georss-client/default.nix
-+++ b/pkgs/development/python-modules/aio-georss-client/default.nix
-@@ -17,23 +17,23 @@
+diff --git a/pkgs/development/python-modules/aio-georss-gdacs/default.nix b/pkgs/development/python-modules/aio-georss-gdacs/default.nix
+index 457f4bca26ec..c0741c8ff67c 100644
+--- a/pkgs/development/python-modules/aio-georss-gdacs/default.nix
++++ b/pkgs/development/python-modules/aio-georss-gdacs/default.nix
+@@ -3,35 +3,35 @@
+   aio-georss-client,
+   aioresponses,
+   buildPythonPackage,
+-  dateparser,
+   fetchFromGitHub,
+   pytest-asyncio,
+   pytestCheckHook,
++  python-dateutil,
+   pythonOlder,
+   setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "aio-georss-client";
--  version = "0.12";
-+  version = "0.13";
+   pname = "aio-georss-gdacs";
+-  version = "0.9";
++  version = "0.10";
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
@@ -36,10 +47,10 @@ index 8aea98efa5a4..7bdf88b7654a 100644
  
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-georss-client";
+     repo = "python-aio-georss-gdacs";
      rev = "refs/tags/v${version}";
--    hash = "sha256-qs0/TkGZlwsucnkgCBco2Pqr9mf5fZHY7ikMBKff+gA=";
-+    hash = "sha256-2qo5G/L2yh/6IXswkOyrCYnBNLDLx3EOpR53lnnpNOo=";
+-    hash = "sha256-B0qVCh2u0WleF0iv0o1/d5UIS2kbYCAqCgmNHyCpJ8Q=";
++    hash = "sha256-PhOI0v3dKTNGZLk1/5wIgvQkm4Cwfr1UYilr5rW7e3g=";
    };
  
    __darwinAllowLocalNetworking = true;
@@ -49,6 +60,9 @@ index 8aea98efa5a4..7bdf88b7654a 100644
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     aiohttp
-     haversine
-     xmltodict
+     aio-georss-client
+-    dateparser
++    python-dateutil
+   ];
+ 
+   nativeCheckInputs = [

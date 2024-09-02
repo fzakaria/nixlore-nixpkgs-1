@@ -1,292 +1,125 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] treewide: handle preDistPhases __structuredAttrs-agnostically
-Date: Mon, 02 Sep 2024 22:03:16 +0000
-Message-ID: <339117.patch.054c5f0e106d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] treewide: handle postPhases __structuredAttrs-agnostically
+Date: Mon, 02 Sep 2024 22:03:17 +0000
+Message-ID: <339117.patch.758056dac763@nixpkgs.nixlore.dev>
 In-Reply-To: <339117@nixpkgs.nixlore.dev>
 References: <339117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117/commits/054c5f0e106d8a0169582fed4c1b2ba86647f73d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117/commits/758056dac763e5368470673ae63c6fa637ba93d1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Always specify the preDistPhases attribute as a list instead of a string.
+Always specify the postPhases attribute as a list instead of a string.
 
-Append elements to the preDistPhases Bash variable using appendToVar
+Append elements to the postPhases Bash variable using appendToVar
 instead of string or Bash array concatenation.
-
-Handle element insertion before a specific element using string
-substitution as before, but handle both structured and unstructured
-attributes.
 ---
- .../vim/plugins/neovim-require-check-hook.sh      |  2 +-
- .../editors/vim/plugins/vim-command-check-hook.sh |  2 +-
- pkgs/build-support/make-darwin-bundle/default.nix |  2 +-
- .../octave-write-required-octave-packages-hook.sh |  2 +-
- .../hooks/write-required-octave-packages-hook.sh  |  2 +-
- .../python/hooks/pytest-check-hook.sh             |  2 +-
- .../python/hooks/python-catch-conflicts-hook.sh   |  2 +-
- .../python/hooks/python-imports-check-hook.sh     |  2 +-
- .../hooks/python-remove-bin-bytecode-hook.sh      |  2 +-
- .../interpreters/python/hooks/sphinx-hook.sh      |  2 +-
- .../python/hooks/unittest-check-hook.sh           |  2 +-
- .../python-modules/pytest-forked/setup-hook.sh    | 15 +++++++++++----
- .../python-modules/pytest-xdist/setup-hook.sh     | 15 +++++++++++----
- pkgs/development/python-modules/pytest/7.nix      |  4 ++--
- .../development/python-modules/pytest/default.nix |  4 ++--
- .../python2-modules/pytest/default.nix            |  4 ++--
- .../manifest-requirements-check-hook.sh           |  2 +-
- 17 files changed, 40 insertions(+), 26 deletions(-)
+ pkgs/build-support/release/binary-tarball.nix                   | 2 +-
+ pkgs/build-support/release/source-tarball.nix                   | 2 +-
+ .../setup-hooks/enable-coverage-instrumentation.sh              | 2 +-
+ pkgs/build-support/setup-hooks/make-coverage-analysis-report.sh | 2 +-
+ pkgs/build-support/setup-hooks/move-build-tree.sh               | 2 +-
+ .../interpreters/python/hooks/python-recompile-bytecode-hook.sh | 2 +-
+ pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh      | 2 +-
+ pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh      | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh b/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
-index 0c6a0010845d..e901e4fd2774 100644
---- a/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
-+++ b/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
-@@ -16,6 +16,6 @@ neovimRequireCheckHook () {
- }
+diff --git a/pkgs/build-support/release/binary-tarball.nix b/pkgs/build-support/release/binary-tarball.nix
+index 37c5f8c7ee86..aeaa8edb52be 100644
+--- a/pkgs/build-support/release/binary-tarball.nix
++++ b/pkgs/build-support/release/binary-tarball.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (
  
- echo "Using neovimRequireCheckHook"
--preDistPhases+=" neovimRequireCheckHook"
-+appendToVar preDistPhases neovimRequireCheckHook
+     prefix = "/usr/local";
  
- 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-command-check-hook.sh b/pkgs/applications/editors/vim/plugins/vim-command-check-hook.sh
-index c4ddd8e0c5af..402910fd0cbd 100644
---- a/pkgs/applications/editors/vim/plugins/vim-command-check-hook.sh
-+++ b/pkgs/applications/editors/vim/plugins/vim-command-check-hook.sh
-@@ -21,5 +21,5 @@ vimCommandCheckHook () {
- }
- 
- echo "Using vimCommandCheckHook"
--preDistPhases+=" vimCommandCheckHook"
-+appendToVar preDistPhases vimCommandCheckHook
- 
-diff --git a/pkgs/build-support/make-darwin-bundle/default.nix b/pkgs/build-support/make-darwin-bundle/default.nix
-index 52dd54b0b2c4..a80ebf8fac9e 100644
---- a/pkgs/build-support/make-darwin-bundle/default.nix
-+++ b/pkgs/build-support/make-darwin-bundle/default.nix
-@@ -22,5 +22,5 @@ writeShellScript "make-darwin-bundle-${name}" (''
-     ${writeDarwinBundle}/bin/write-darwin-bundle "''${!outputBin}" "${name}" "${exec}"
+-    postPhases = "finalPhase";
++    postPhases = [ "finalPhase" ];
    }
  
--  preDistPhases+=" makeDarwinBundlePhase"
-+  appendToVar preDistPhases makeDarwinBundlePhase
- '')
-diff --git a/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh b/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh
-index 64e87d68246f..fb808485a36a 100644
---- a/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh
-+++ b/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh
-@@ -13,5 +13,5 @@ octaveWriteRequiredOctavePackagesPhase() {
- # Yes its a bit long...
- if [ -z "${dontWriteRequiredOctavePackagesPhase-}" ]; then
-     echo "Using octaveWriteRequiredOctavePackagesPhase"
--    preDistPhases+=" octaveWriteRequiredOctavePackagesPhase"
-+    appendToVar preDistPhases octaveWriteRequiredOctavePackagesPhase
- fi
-diff --git a/pkgs/development/interpreters/octave/hooks/write-required-octave-packages-hook.sh b/pkgs/development/interpreters/octave/hooks/write-required-octave-packages-hook.sh
-index 032ea398ac56..6c5de6e4fc4f 100644
---- a/pkgs/development/interpreters/octave/hooks/write-required-octave-packages-hook.sh
-+++ b/pkgs/development/interpreters/octave/hooks/write-required-octave-packages-hook.sh
-@@ -13,5 +13,5 @@ writeRequiredOctavePackagesPhase() {
- # Yes its a bit long...
- if [ -z "${dontWriteRequiredOctavePackagesPhase-}" ]; then
-     echo "Using writeRequiredOctavePackagesPhase"
--    preDistPhases+=" writeRequiredOctavePackagesPhase"
-+    appendToVar preDistPhases writeRequiredOctavePackagesPhase
- fi
-diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-index 06694e79e492..a9e82674c5f8 100644
---- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-@@ -58,5 +58,5 @@ function pytestCheckPhase() {
+   // args //
+diff --git a/pkgs/build-support/release/source-tarball.nix b/pkgs/build-support/release/source-tarball.nix
+index 3c88ca980ba0..4effd63f740b 100644
+--- a/pkgs/build-support/release/source-tarball.nix
++++ b/pkgs/build-support/release/source-tarball.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (
+     showBuildStats = true;
  
- if [ -z "${dontUsePytestCheck-}" ] && [ -z "${installCheckPhase-}" ]; then
-     echo "Using pytestCheckPhase"
--    preDistPhases+=" pytestCheckPhase"
-+    appendToVar preDistPhases pytestCheckPhase
- fi
-diff --git a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook.sh b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook.sh
-index 0abcad3c42f2..6ba3d7f65cb4 100644
---- a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook.sh
-@@ -6,5 +6,5 @@ pythonCatchConflictsPhase() {
+     preConfigurePhases = [ "autoconfPhase" ];
+-    postPhases = "finalPhase";
++    postPhases = [ "finalPhase" ];
+ 
+     # Autoconfiscate the sources.
+     autoconfPhase = ''
+diff --git a/pkgs/build-support/setup-hooks/enable-coverage-instrumentation.sh b/pkgs/build-support/setup-hooks/enable-coverage-instrumentation.sh
+index 2b48fea4ff0b..61e9ed5705f4 100644
+--- a/pkgs/build-support/setup-hooks/enable-coverage-instrumentation.sh
++++ b/pkgs/build-support/setup-hooks/enable-coverage-instrumentation.sh
+@@ -1,4 +1,4 @@
+-postPhases+=" cleanupBuildDir"
++appendToVar postPhases cleanupBuildDir
+ 
+ # Force GCC to build with coverage instrumentation.  Also disable
+ # optimisation, since it may confuse things.
+diff --git a/pkgs/build-support/setup-hooks/make-coverage-analysis-report.sh b/pkgs/build-support/setup-hooks/make-coverage-analysis-report.sh
+index 9108b4c50355..d6a03019dc51 100644
+--- a/pkgs/build-support/setup-hooks/make-coverage-analysis-report.sh
++++ b/pkgs/build-support/setup-hooks/make-coverage-analysis-report.sh
+@@ -1,4 +1,4 @@
+-postPhases+=" coverageReportPhase"
++appendToVar postPhases coverageReportPhase
+ 
+ coverageReportPhase() {
+     lcov --directory . --capture --output-file app.info
+diff --git a/pkgs/build-support/setup-hooks/move-build-tree.sh b/pkgs/build-support/setup-hooks/move-build-tree.sh
+index 625f87965f39..29495e1d9f29 100644
+--- a/pkgs/build-support/setup-hooks/move-build-tree.sh
++++ b/pkgs/build-support/setup-hooks/move-build-tree.sh
+@@ -5,7 +5,7 @@ moveBuildDir() {
+     cd $out/.build
  }
  
- if [ -z "${dontUsePythonCatchConflicts-}" ]; then
--    preDistPhases+=" pythonCatchConflictsPhase"
-+    appendToVar preDistPhases pythonCatchConflictsPhase
- fi
-diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-index b65d6e745247..f4ef271ac1b2 100644
---- a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-@@ -18,5 +18,5 @@ pythonImportsCheckPhase () {
+-postPhases+=" removeBuildDir"
++appendToVar postPhases removeBuildDir
  
- if [ -z "${dontUsePythonImportsCheck-}" ]; then
-     echo "Using pythonImportsCheckPhase"
--    preDistPhases+=" pythonImportsCheckPhase"
-+    appendToVar preDistPhases pythonImportsCheckPhase
- fi
-diff --git a/pkgs/development/interpreters/python/hooks/python-remove-bin-bytecode-hook.sh b/pkgs/development/interpreters/python/hooks/python-remove-bin-bytecode-hook.sh
-index 1180694294db..d67c0c557353 100644
---- a/pkgs/development/interpreters/python/hooks/python-remove-bin-bytecode-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-remove-bin-bytecode-hook.sh
-@@ -13,5 +13,5 @@ pythonRemoveBinBytecodePhase () {
+ removeBuildDir() {
+     rm -rf $out/.build
+diff --git a/pkgs/development/interpreters/python/hooks/python-recompile-bytecode-hook.sh b/pkgs/development/interpreters/python/hooks/python-recompile-bytecode-hook.sh
+index 649d0c17ea0c..7ac8c2d5cc72 100644
+--- a/pkgs/development/interpreters/python/hooks/python-recompile-bytecode-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/python-recompile-bytecode-hook.sh
+@@ -20,5 +20,5 @@ pythonRecompileBytecodePhase () {
  }
  
- if [ -z "${dontUsePythonRemoveBinBytecode-}" ]; then
--    preDistPhases+=" pythonRemoveBinBytecodePhase"
-+    appendToVar preDistPhases pythonRemoveBinBytecodePhase
+ if [ -z "${dontUsePythonRecompileBytecode-}" ]; then
+-    postPhases+=" pythonRecompileBytecodePhase"
++    appendToVar postPhases pythonRecompileBytecodePhase
  fi
-diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-index 0307e83d9479..0f32a6ec0e82 100644
---- a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-@@ -69,4 +69,4 @@ installSphinxPhase() {
-     runHook postInstallSphinx
- }
- 
--preDistPhases+=" buildSphinxPhase installSphinxPhase"
-+appendToVar preDistPhases buildSphinxPhase installSphinxPhase
-diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-index f4bd34747730..64ecb13cbc71 100644
---- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-@@ -13,5 +13,5 @@ unittestCheckPhase() {
- 
- if [ -z "${dontUseUnittestCheck-}" ] && [ -z "${installCheckPhase-}" ]; then
-     echo "Using unittestCheckPhase"
--    preDistPhases+=" unittestCheckPhase"
-+    appendToVar preDistPhases unittestCheckPhase
- fi
-diff --git a/pkgs/development/python-modules/pytest-forked/setup-hook.sh b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
-index e613feadf834..0eff690e9079 100644
---- a/pkgs/development/python-modules/pytest-forked/setup-hook.sh
-+++ b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
-@@ -16,10 +16,17 @@ pytestForkedHook() {
- # until we have dependency mechanism in generic builder, we need to use this ugly hack.
- 
- if [ -z "${dontUsePytestForked-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
--    if [[ " ${preDistPhases:-} " =~ " pytestCheckPhase " ]]; then
--        preDistPhases+=" "
--        preDistPhases="${preDistPhases/ pytestCheckPhase / pytestForkedHook pytestCheckPhase }"
-+    if [[ " ${preDistPhases[*]:-} " =~ " pytestCheckPhase " ]]; then
-+        _preDistPhases="${preDistPhases[*]} "
-+        _preDistPhases="${_preDistPhases/ pytestCheckPhase / pytestForkedHook pytestCheckPhase }"
-+        if [[ -n "${__structuredAttrs-}" ]]; then
-+            preDistPhases=()
-+        else
-+            preDistPhases=""
-+        fi
-+        appendToVar preDistPhases $_preDistPhases
-+        unset _preDistPhases
-     else
--        preDistPhases+=" pytestForkedHook"
-+        appendToVar preDistPhases pytestForkedHook
+diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+index 8f1fe0e6c6ff..1b189d24d9ee 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+@@ -97,7 +97,7 @@ postPatchMkspecs() {
      fi
+ }
+ if [ -z "${dontPatchMkspecs-}" ]; then
+-    postPhases="${postPhases-}${postPhases:+ }postPatchMkspecs"
++    appendToVar postPhases postPatchMkspecs
  fi
-diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-index 4c6473cea64d..9819e0d3ec7d 100644
---- a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-+++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
-@@ -8,10 +8,17 @@ pytestXdistHook() {
- # until we have dependency mechanism in generic builder, we need to use this ugly hack.
  
- if [ -z "${dontUsePytestXdist-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
--    if [[ " ${preDistPhases:-} " =~ " pytestCheckPhase " ]]; then
--        preDistPhases+=" "
--        preDistPhases="${preDistPhases/ pytestCheckPhase / pytestXdistHook pytestCheckPhase }"
-+    if [[ " ${preDistPhases[*]:-} " =~ " pytestCheckPhase " ]]; then
-+        _preDistPhases="${preDistPhases[*]} "
-+        _preDistPhases="${_preDistPhases/ pytestCheckPhase / pytestXdistHook pytestCheckPhase }"
-+        if [[ -n "${__structuredAttrs-}" ]]; then
-+            preDistPhases=()
-+        else
-+            preDistPhases=""
-+        fi
-+        appendToVar preDistPhases $_preDistPhases
-+        unset _preDistPhases
-     else
--        preDistPhases+=" pytestXdistHook"
-+        appendToVar preDistPhases pytestXdistHook
+ qtPreHook() {
+diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+index 15a824f1cb45..1ccfbd0cba38 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+@@ -71,7 +71,7 @@ else # Only set up Qt once.
+         fi
+     }
+     if [ -z "${dontPatchMkspecs-}" ]; then
+-        postPhases="${postPhases-}${postPhases:+ }postPatchMkspecs"
++        appendToVar postPhases postPatchMkspecs
      fi
- fi
-diff --git a/pkgs/development/python-modules/pytest/7.nix b/pkgs/development/python-modules/pytest/7.nix
-index 8ca33b158e5c..3468bc73c098 100644
---- a/pkgs/development/python-modules/pytest/7.nix
-+++ b/pkgs/development/python-modules/pytest/7.nix
-@@ -87,7 +87,7 @@ let
-       pytestcachePhase() {
-           find $out -name .pytest_cache -type d -exec rm -rf {} +
-       }
--      preDistPhases+=" pytestcachePhase"
-+      appendToVar preDistPhases pytestcachePhase
  
-       # pytest generates it's own bytecode files to improve assertion messages.
-       # These files similar to cpython's bytecode files but are never laoded
-@@ -100,7 +100,7 @@ let
-           #    https://github.com/pytest-dev/pytest/blob/7.2.1/src/_pytest/assertion/rewrite.py#L51-L53
-           find $out -name "*-pytest-*.py[co]" -delete
-       }
--      preDistPhases+=" pytestRemoveBytecodePhase"
-+      appendToVar preDistPhases pytestRemoveBytecodePhase
-     '';
- 
-     pythonImportsCheck = [ "pytest" ];
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index fc5ca9c2a37b..1dcc23658394 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -84,7 +84,7 @@ buildPythonPackage rec {
-     pytestcachePhase() {
-         find $out -name .pytest_cache -type d -exec rm -rf {} +
-     }
--    preDistPhases+=" pytestcachePhase"
-+    appendToVar preDistPhases pytestcachePhase
- 
-     # pytest generates it's own bytecode files to improve assertion messages.
-     # These files similar to cpython's bytecode files but are never laoded
-@@ -97,7 +97,7 @@ buildPythonPackage rec {
-         #    https://github.com/pytest-dev/pytest/blob/7.2.1/src/_pytest/assertion/rewrite.py#L51-L53
-         find $out -name "*-pytest-*.py[co]" -delete
-     }
--    preDistPhases+=" pytestRemoveBytecodePhase"
-+    appendToVar preDistPhases pytestRemoveBytecodePhase
-   '';
- 
-   pythonImportsCheck = [ "pytest" ];
-diff --git a/pkgs/development/python2-modules/pytest/default.nix b/pkgs/development/python2-modules/pytest/default.nix
-index 0edfd3039112..fa086eb46c7c 100644
---- a/pkgs/development/python2-modules/pytest/default.nix
-+++ b/pkgs/development/python2-modules/pytest/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-         find $out -name .pytest_cache -type d -exec rm -rf {} +
-     }
- 
--    preDistPhases+=" pytestcachePhase"
-+    appendToVar preDistPhases pytestcachePhase
- 
-     # pytest generates it's own bytecode files to improve assertion messages.
-     # These files similar to cpython's bytecode files but are never laoded
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-         #    https://github.com/pytest-dev/pytest/blob/4.6.11/src/_pytest/assertion/rewrite.py#L32-L47
-         find $out -name "*-PYTEST.py[co]" -delete
-     }
--    preDistPhases+=" pytestRemoveBytecodePhase"
-+    appendToVar preDistPhases pytestRemoveBytecodePhase
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.sh b/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.sh
-index 74f29ca399ed..1fb366d13b43 100644
---- a/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.sh
-+++ b/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.sh
-@@ -21,5 +21,5 @@ function manifestCheckPhase() {
- 
- if [ -z "${dontCheckManifest-}" ] && [ -z "${installCheckPhase-}" ]; then
-     echo "Using manifestCheckPhase"
--    preDistPhases+=" manifestCheckPhase"
-+    appendToVar preDistPhases manifestCheckPhase
- fi
+     qtPreHook() {

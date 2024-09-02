@@ -1,19 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] friture: 0.49-unstable-2024-06-02 -> 0.51
-Date: Mon, 02 Sep 2024 17:17:54 +0000
-Message-ID: <339037.r2276005937@nixpkgs.nixlore.dev>
-In-Reply-To: <339037@nixpkgs.nixlore.dev>
-References: <339037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: remove
+Date: Mon, 02 Sep 2024 17:19:46 +0000
+Message-ID: <339043.c2325124275@nixpkgs.nixlore.dev>
+In-Reply-To: <339043@nixpkgs.nixlore.dev>
+References: <339043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339037#pullrequestreview-2276005937
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339043#issuecomment-2325124275
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and LGTM
-
-Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
+No need for a throw in aliases.nix?

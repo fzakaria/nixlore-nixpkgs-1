@@ -1,70 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: copernicusmarine
-Date: Mon, 02 Sep 2024 05:04:19 +0000
-Message-ID: <338378.c2323820850@nixpkgs.nixlore.dev>
-In-Reply-To: <338378@nixpkgs.nixlore.dev>
-References: <338378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.minari: 0.4.3 -> 0.5.0
+Date: Mon, 02 Sep 2024 06:04:58 +0000
+Message-ID: <338197.c2323882519@nixpkgs.nixlore.dev>
+In-Reply-To: <338197@nixpkgs.nixlore.dev>
+References: <338197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338378#issuecomment-2323820850
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338197#issuecomment-2323882519
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cant test it properly as I dont have credentials to login, but here is a starter base:
+Result of `nixpkgs-review pr 338197` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-{
-  buildPythonPackage,
-  fetchPypi,
-  click,
-  nest-asyncio,
-  pystac,
-  aiohttp,
-  cachier,
-  tqdm,
-  boto3,
-  certifi,
-  requests,
-  cftime,
-  pandas,
-  xarray,
-  semver,
-  lxml,
-  zarr,
-  dask,
-}:
+  6 packages marked as broken and skipped:
 
-buildPythonPackage rec {
-  pname = "copernicusmarine";
-  version = "1.3.3";
-  format = "wheel";
+- minari
+- minari.dist
+- python311Packages.minari
+- python311Packages.minari.dist
+- python312Packages.minari
+- python312Packages.minari.dist
 
-  src = fetchPypi {
-    inherit pname version format;
-    dist = "py3";
-    python = "py3";
-    hash = "sha256-ajU1dWIR0lJxvPwG4c6MFrm9mZo2w4Oe4cdqpEDA6iE=";
-  };
+  4 packages built:
 
-  dependencies = [
-    click
-    nest-asyncio
-    pystac
-    aiohttp
-    cachier
-    tqdm
-    boto3
-    certifi
-    requests
-    cftime
-    pandas
-    xarray
-    semver
-    lxml
-    zarr
-    dask
-  ];
-}
-```
+- python311Packages.mktestdocs
+- python311Packages.mktestdocs.dist
+- python312Packages.mktestdocs
+- python312Packages.mktestdocs.dist

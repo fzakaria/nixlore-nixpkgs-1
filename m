@@ -1,15 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buck: pin python3 to python311
-Date: Mon, 02 Sep 2024 18:07:49 +0000
-Message-ID: <338856.c2325165134@nixpkgs.nixlore.dev>
+Date: Mon, 02 Sep 2024 18:07:53 +0000
+Message-ID: <338856.merged.1725300473@nixpkgs.nixlore.dev>
 In-Reply-To: <338856@nixpkgs.nixlore.dev>
 References: <338856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338856#issuecomment-2325165134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338856
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds reasonable.
+Merged into master as 2349afa4740050369b2dc55df1c7571d659d6fdc.

@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings.trimWith: Refactor scoping
-Date: Mon, 02 Sep 2024 18:57:44 +0000
-Message-ID: <339001.merged.1725303464@nixpkgs.nixlore.dev>
-In-Reply-To: <339001@nixpkgs.nixlore.dev>
-References: <339001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: disable update notification
+Date: Mon, 02 Sep 2024 19:02:54 +0000
+Message-ID: <338703.c2325211671@nixpkgs.nixlore.dev>
+In-Reply-To: <338703@nixpkgs.nixlore.dev>
+References: <338703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339001
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#issuecomment-2325211671
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6c5083a30d6a5cf0b7bd1261a2d98bf85d032b.
+It runs on `x86_64-darwin`.

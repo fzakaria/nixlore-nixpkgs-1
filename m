@@ -1,32 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "orhnk" <orhnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: fix building for riscv32-linux
-Date: Mon, 02 Sep 2024 10:20:40 +0000
-Message-ID: <338977.patch.b714424d9214@nixpkgs.nixlore.dev>
-In-Reply-To: <338977@nixpkgs.nixlore.dev>
-References: <338977@nixpkgs.nixlore.dev>
+Subject: Package request: StayFree
+Date: Mon, 02 Sep 2024 10:21:30 +0000
+Message-ID: <338978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338977/commits/b714424d92146f0d316454a8cc119048a403fa95
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338978
+X-GitHub-Login: orhnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to 3.2, there's no linux32-riscv32 target, so we use
-linux-latomic as a best approximation in that case.
----
- pkgs/development/libraries/openssl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 5ddb26798af5..61d3c2e88350 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -87,6 +87,7 @@ let
-         x86_64-linux = "./Configure linux-x86_64";
-         x86_64-solaris = "./Configure solaris64-x86_64-gcc";
-         powerpc64-linux = "./Configure linux-ppc64";
-+        riscv32-linux = "./Configure ${if lib.versionAtLeast version "3.2" then "linux32-riscv32" else "linux-latomic"}";
-         riscv64-linux = "./Configure linux64-riscv64";
-       }.${stdenv.hostPlatform.system} or (
-         if stdenv.hostPlatform == stdenv.buildPlatform
+Free yourself from over-use and distractions. Stop wasting time!
+Seamlessly integrate all of your devices to optimize your screen time. With StayFree you can block apps and websites, understand/visualize your device usage, and stay productive.
+
+
+**Metadata**
+
+* homepage URL: https://stayfreeapps.com/
+* source URL: https://github.com/stayfree-app/desktop-releases
+* license: unfree
+* platforms: linux, windows, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338978

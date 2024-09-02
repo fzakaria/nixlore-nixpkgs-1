@@ -1,52 +1,36 @@
-From: "jmickelin" <jmickelin@users.noreply.github.com>
+From: "ro6" <ro6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgmatic: allow running under different users
-Date: Fri, 09 Aug 2024 06:05:58 +0000
-Message-ID: <275323.c2277213058@nixpkgs.nixlore.dev>
-In-Reply-To: <275323@nixpkgs.nixlore.dev>
-References: <275323@nixpkgs.nixlore.dev>
+Subject: Re: bear fails with erro
+Date: Mon, 02 Sep 2024 02:48:34 +0000
+Message-ID: <275145.c2323701650@nixpkgs.nixlore.dev>
+In-Reply-To: <275145@nixpkgs.nixlore.dev>
+References: <275145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275323#issuecomment-2277213058
-X-GitHub-Login: jmickelin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275145#issuecomment-2323701650
+X-GitHub-Login: ro6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For one service, we have three-way to write the config, two the official way, one the Nix way.
+Still doesn't work for me. Is there some requirement that that Bear be built against an older version of glibc than what you run it with? In that case, I may need to pin an older version since I'm running on CentOS 7 with glibc 2.17. Or maybe I just need to set up the environment so bear dynamically links against a glibc from the nix store at runtime? I don't know bear internals enough to know how it interacts with the program being wrapped, and whether their glibc versions need to be compatible.
 
-Note that the third way with the various `--config` profiles is also suggested "officially" in a sense:
+I'm still getting errors like:
 
-> If you need even more customizability, you can specify alternate configuration paths on the command-line with borgmatic's --config flag. (See borgmatic --help for more information.) For instance, if you want to schedule your various borgmatic backups to run at different times, you'll need multiple entries in your [scheduling software of choice](https://torsion.org/borgmatic/docs/how-to/set-up-backups/#autopilot), each entry using borgmatic's --config flag instead of relying on /etc/borgmatic.d.
-
-(https://torsion.org/borgmatic/docs/how-to/make-per-application-backups/)
-
-----
-
-For what it's worth, for the sake of just a single configuration, customizing the user isn't particularly cumbersome at all IMHO.
-
-Since the borgmatic service is triggered using a systemd timer, so you can use the plumbing that NixOS already provides for creating drop-in overrides for the corresponding unit files to tweak certain things not exposed by the NixOS module:
 ```
-{
-  services.borgmatic = {
-    enable = true;
-    ...
-  };
-  
-  systemd.services.borgmatic = {
-    serviceConfig = {
-      User = "myuser";
-      Group = "mygroup";
-    };
-  };
-
-  systemd.timers.borgmatic = {
-    timerConfig = {
-      OnCalendar = "Fri *-*-* 18:00:00";
-      WakeSystem = "true";
-    };
-  };
-}
+make: /lib64/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/f4szlnrx9x7nhm026qg0nraxw4v5d304-bear-3.1.4/lib/bear/libexec.so)
+make: /lib64/libc.so.6: version `GLIBC_2.33' not found (required by /nix/store/f4szlnrx9x7nhm026qg0nraxw4v5d304-bear-3.1.4/lib/bear/libexec.so)
+make: /lib64/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/wlffq5p6mxxgfap10sav3ij936jzqm59-glibc-2.39-52/lib/libdl.so.2)
+make: /lib64/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/wlffq5p6mxxgfap10sav3ij936jzqm59-glibc-2.39-52/lib/libdl.so.2)
+make: /lib64/libc.so.6: version `GLIBC_2.38' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.26' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.33' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.18' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.32' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libstdc++.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/wlffq5p6mxxgfap10sav3ij936jzqm59-glibc-2.39-52/lib/libm.so.6)
+make: /lib64/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/wlffq5p6mxxgfap10sav3ij936jzqm59-glibc-2.39-52/lib/libm.so.6)
+make: /lib64/libc.so.6: version `GLIBC_2.35' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libgcc_s.so.1)
+make: /lib64/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/zx9zgvy2nsxcmpn0fzx277m5lk352cdf-gcc-13.3.0-lib/lib/libgcc_s.so.1)
 ```
-All that is really needed to extend this to work with multiple profiles would be the ability to generate multiple `.service` and `.timer` files. What if each `services.borgmatic.configurations.<name>` had an optional attribute `profile`, which caused the corresponding config to be written to e.g. `/etc/borgmatic-<profile>.d/<name>.yaml`, and then the systemd unit files could be "templatized" to take the profile name as an argument (e.g. `borgmatic@nextcloud.service`)?
-
-This would avoid introducing a duplicate hierarchy of options, instead just reusing the existing `services.borgmatic.settings` and `services.borgmatic.configurations.<name>` ones. Drop-in overrides like above then let you create overrides per-profile (`systemd.services."borgmatic@nextcloud"`) _and_ globally (`systemd.services."borgmatic@"`), essentially for free.

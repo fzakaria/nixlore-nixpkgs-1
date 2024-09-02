@@ -1,65 +1,38 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libunwind.meta.pkgConfigModules: init
-Date: Mon, 02 Sep 2024 13:37:19 +0000
-Message-ID: <339006.patch.f0a86e6d1198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gst_all_1.gstreamer: use a better libunwind check
+Date: Mon, 02 Sep 2024 13:37:20 +0000
+Message-ID: <339006.patch.52b0b4ef3d2b@nixpkgs.nixlore.dev>
 In-Reply-To: <339006@nixpkgs.nixlore.dev>
 References: <339006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339006/commits/f0a86e6d119877f47452a790157def800aef5a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339006/commits/52b0b4ef3d2b1b6a76f97d0c8c50def5640ab7c1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will allow packages like gstreamer that need to find libunwind
-via pkg-config to check whether the libunwind they've been given has
-the modules they expect.
+Checking for Darwin didn't take into account that we also use a
+libunwind implementation without pkg-config on riscv32-linux.  Fix by
+checking for the presence of the pkg-config file required directly,
+rather than by using platform as a proxy.
 ---
- .../development/libraries/libunwind/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/gstreamer/core/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 1f7074866d58..6f491a5c527f 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -1,13 +1,16 @@
--{ stdenv, lib, fetchpatch, fetchFromGitHub, autoreconfHook, xz, buildPackages }:
-+{ stdenv, lib, fetchpatch, fetchFromGitHub, autoreconfHook, buildPackages
-+, xz
-+, testers
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libunwind";
-   version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "libunwind";
-     repo = "libunwind";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-rCFBHs6rCSnp5FEwbUR5veNNTqSQpFblAv8ebSPX0qE=";
-   };
- 
-@@ -50,12 +53,18 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # fails
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+    versionCheck = true;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://www.nongnu.org/libunwind";
-     description = "Portable and efficient API to determine the call-chain of a program";
-     maintainers = with maintainers; [ orivej ];
-+    pkgConfigModules = [ "libunwind" "libunwind-coredump" "libunwind-generic" "libunwind-ptrace" "libunwind-setjmp" ];
-     # https://github.com/libunwind/libunwind#libunwind
-     platforms = [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-freebsd" "i686-linux" "loongarch64-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv64-linux" "s390x-linux" "x86_64-freebsd" "x86_64-linux" "x86_64-solaris" ];
-     license = licenses.mit;
-   };
--}
-+})
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index e8f873555d70..d1094cfc8794 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -21,8 +21,9 @@
+ , buildPackages
+ , withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
+ , libunwind
+-# darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
+-, withLibunwind ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform libunwind
++, withLibunwind ?
++  lib.meta.availableOn stdenv.hostPlatform libunwind &&
++    lib.elem "libunwind" libunwind.meta.pkgConfigModules or []
+ # Checks meson.is_cross_build(), so even canExecute isn't enough.
+ , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
+ }:

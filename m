@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: Enable s390x-linux
-Date: Mon, 02 Sep 2024 14:28:34 +0000
-Message-ID: <337907.merged.1725287314@nixpkgs.nixlore.dev>
-In-Reply-To: <337907@nixpkgs.nixlore.dev>
-References: <337907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: Add Felix Singer as maintainer
+Date: Mon, 02 Sep 2024 14:45:46 +0000
+Message-ID: <337899.r2275821345@nixpkgs.nixlore.dev>
+In-Reply-To: <337899@nixpkgs.nixlore.dev>
+References: <337899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337907
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337899#pullrequestreview-2275821345
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0066cbe7bf492a6ca49c38ae4548f09e6fd33f09.
+Changes requested.
+
+You need to add an entry in `maintainer-list.nix`. See [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).

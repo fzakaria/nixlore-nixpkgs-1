@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doclifter: modernize
-Date: Mon, 02 Sep 2024 18:55:20 +0000
-Message-ID: <338036.merged.1725303320@nixpkgs.nixlore.dev>
-In-Reply-To: <338036@nixpkgs.nixlore.dev>
-References: <338036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: add python dependency elementpath
+Date: Mon, 02 Sep 2024 18:58:07 +0000
+Message-ID: <337769.r2276089269@nixpkgs.nixlore.dev>
+In-Reply-To: <337769@nixpkgs.nixlore.dev>
+References: <337769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338036
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337769#pullrequestreview-2276089269
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88c70120900f3b0b5ada4e7572c23c07299ee5fc.
+Approved.
+
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

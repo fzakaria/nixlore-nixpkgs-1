@@ -1,40 +1,31 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] SDL_compat: get rid or nested with in meta
-Date: Mon, 02 Sep 2024 21:56:42 +0000
-Message-ID: <339116.patch.00c0062e64f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] SDL_compat: remove enableParallelBuilding
+Date: Mon, 02 Sep 2024 21:56:43 +0000
+Message-ID: <339116.patch.e58ec4ceaeb7@nixpkgs.nixlore.dev>
 In-Reply-To: <339116@nixpkgs.nixlore.dev>
 References: <339116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339116/commits/00c0062e64f2543f0fdd234fe477702211c6083c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339116/commits/e58ec4ceaeb74430dc14bd9b55581942de25c041
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In cmake-based builds, it is the default.
 ---
- pkgs/by-name/sd/SDL_compat/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/sd/SDL_compat/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
-index eb097951ed47..d9f7c9b17ec4 100644
+index d9f7c9b17ec4..a35bbbbe8af6 100644
 --- a/pkgs/by-name/sd/SDL_compat/package.nix
 +++ b/pkgs/by-name/sd/SDL_compat/package.nix
-@@ -52,12 +52,12 @@ stdenv.mkDerivation rec {
-     done
-   '';
+@@ -36,7 +36,6 @@ stdenv.mkDerivation rec {
+     ++ optionals stdenv.hostPlatform.isDarwin [ libiconv Cocoa ]
+     ++ optionals openglSupport [ libGLU ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Cross-platform multimedia library - build SDL 1.2 applications against 2.0";
--    mainProgram = "sdl-config";
-     homepage = "https://www.libsdl.org/";
--    license = licenses.zlib;
--    maintainers = with maintainers; [ peterhoeg ];
--    platforms = platforms.all;
-+    license = lib.licenses.zlib;
-+    mainProgram = "sdl-config";
-+    maintainers = with lib.maintainers; [ peterhoeg ];
-+    platforms = lib.platforms.all;
-   };
- }
+-  enableParallelBuilding = true;
+ 
+   inherit (SDL1) setupHook;
+ 

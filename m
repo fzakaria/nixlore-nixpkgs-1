@@ -1,43 +1,44 @@
-From: "clanktron" <clanktron@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nwg-dock missing hotspot.css in /usr/share
-Date: Mon, 02 Sep 2024 00:21:19 +0000
-Message-ID: <338907@nixpkgs.nixlore.dev>
+Subject: invalid generated fonts.conf
+Date: Mon, 02 Sep 2024 00:21:35 +0000
+Message-ID: <338908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338907
-X-GitHub-Login: clanktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338908
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-nwg-dock should come with a hotspot.css in its /usr/share. The hotspot.css ensures the dock's hotspot is invisible, without this file it takes on the background color of the dock.
+49d33d4a6b15330b492a194edc4b67fb20a15fa1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-- install and run nwg-dock in the nixos-unstable channel
+this sed command is not escaped properly
 ```
-$ nwg-dock -nows -p left -d -hd 100000
-INFO[0000] Starting in autohiDe mode
-INFO[0000] Neither 'nwg-drawer' nor 'nwggrid' command found, and no other launcher specified; hiding the launcher button.
-INFO[0000] Using style: /home/clayton/.config/nwg-dock/style.css
-ERRO[0000] <broken file>:1:0Failed to import: Error opening file /usr/share/nwg-dock/hotspot.css: No such file or directory
+sed "5i <include ignore_missing="yes">/etc/fonts/conf.d</include>" -i $dst/../fonts.conf
 ```
+which generates a line like this:
+```xml
+<include ignore_missing=yes>/etc/fonts/conf.d</include>
+```
+which is missing double quotes around `yes`
+
 ### Notify maintainers
-@dit7ya
+
+@K900
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
-clayton@nixos ~/D/r/c/dotfiles (main)> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11pre664135.5e0ca22929f3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/338907
+GitHub: https://github.com/NixOS/nixpkgs/issues/338908

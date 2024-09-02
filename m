@@ -1,48 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.130.6 -> 0.130.7
-Date: Mon, 02 Sep 2024 12:49:31 +0000
-Message-ID: <338996.patch.516c33ac77f0@nixpkgs.nixlore.dev>
-In-Reply-To: <338996@nixpkgs.nixlore.dev>
-References: <338996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turn-rs: init at 3.1.0
+Date: Mon, 02 Sep 2024 12:49:55 +0000
+Message-ID: <338928.rc1740878695@nixpkgs.nixlore.dev>
+In-Reply-To: <338928.rc1740619014@nixpkgs.nixlore.dev>
+References: <338928@nixpkgs.nixlore.dev> <338928.rc1740619014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338996/commits/516c33ac77f0d3bff208564b5d1af75033d2928a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338928#discussion_r1740878695
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.130.7
----
- pkgs/servers/home-automation/evcc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/tu/turn-rs/package.nix b/pkgs/by-name/tu/turn-rs/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "mycrl";
+> +    repo = "turn-rs";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-AtNvvL/zNqqfCMVG2o8zrT+a1O6BkvKFf1nsvUDrvWs=";
+> +  };
+> +in
+> +rustPlatform.buildRustPackage {
+> +  inherit pname version src;
 
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index 4c6bff7e458e..42cee87e595f 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -16,20 +16,20 @@
- 
- buildGo123Module rec {
-   pname = "evcc";
--  version = "0.130.6";
-+  version = "0.130.7";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     rev = version;
--    hash = "sha256-8ThvDl/dxD2YO9Z+iVhq+JQmnL8M9RdWVfHykoRIERg=";
-+    hash = "sha256-i5a6IKLLNKMDSUM64q8V0wo835mZomiW7ZptH6y+LDU=";
-   };
- 
--  vendorHash = "sha256-L04EQwA2HYLTtYZMP2K7ubuq8IqbqHNEF9W3UmM4pOg=";
-+  vendorHash = "sha256-wAcapU6OAhsuceJrCa+caYr+po+nkl0+4Gc0QrFTvVk=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-8DfLh6RhBI6GeTSIvmXCZ8Yudt5TYnimUoAdbOYfWfw=";
-+    hash = "sha256-60F6j87T77JEt3ej4FVTc8rnnpZSGzomrQp8VPWjv6Q=";
-   };
- 
-   nativeBuildInputs = [
+finalAttrs won't work on here. It only work on mkDeviration. So, I use rec here.

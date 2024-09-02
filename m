@@ -1,60 +1,51 @@
-From: "diniamo" <diniamo53@gmail.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ani-cli: avoid `rec`
-Date: Mon, 02 Sep 2024 15:33:58 +0000
-Message-ID: <339034.patch.0ac27f49bfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <339034@nixpkgs.nixlore.dev>
-References: <339034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_rssh: 1.1.0 -> 1.2.0-rc2
+Date: Mon, 02 Sep 2024 15:38:17 +0000
+Message-ID: <339035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339034/commits/0ac27f49bfd68f9fdcbb46d271b691bc7458543d
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339035
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ani-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/an/ani-cli/package.nix b/pkgs/by-name/an/ani-cli/package.nix
-index a3d5fa98b2b5..da34a48d55e0 100644
---- a/pkgs/by-name/an/ani-cli/package.nix
-+++ b/pkgs/by-name/an/ani-cli/package.nix
-@@ -25,19 +25,19 @@ let
-   players = lib.optional withMpv mpv ++ lib.optional withVlc vlc ++ lib.optional withIina iina;
- in
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ani-cli";
-   version = "4.9";
- 
-   src = fetchFromGitHub {
-     owner = "pystardust";
-     repo = "ani-cli";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-7zuepWTtrFp9RW3zTSjPzyJ9e+09PdKgwcnV+DqPEUY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
--  runtimeDependencies = [
-+  runtimeInputs = [
-     gnugrep
-     gnused
-     curl
-@@ -52,7 +52,7 @@ stdenvNoCC.mkDerivation rec {
-     install -Dm755 ani-cli $out/bin/ani-cli
- 
-     wrapProgram $out/bin/ani-cli \
--      --prefix PATH : ${lib.makeBinPath runtimeDependencies} \
-+      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeInputs} \
-       ${lib.optionalString (builtins.length players > 0) "--suffix PATH : ${lib.makeBinPath players}"}
- 
-     runHook postInstall
-@@ -69,4 +69,4 @@ stdenvNoCC.mkDerivation rec {
-     platforms = lib.platforms.unix;
-     mainProgram = "ani-cli";
-   };
--}
-+})
+`pam_rssh` is broken on nixpkgs `master` due to the Rust 1.80.0 update (see https://github.com/NixOS/nixpkgs/issues/332957). `v1.2.0-rc2` fixes the build and adds a PAM item substitution feature.
+
+[Full changelog](https://github.com/z4yx/pam_rssh/compare/v1.1.0...v1.2.0-rc2)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339035
+base-commit: 1c59671b482fad6aeee06a27f92dff0ce79880ce

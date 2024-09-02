@@ -1,65 +1,64 @@
-From: "BridgerB" <BridgerB@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: surrealist-2.0.6
-Date: Mon, 02 Sep 2024 17:06:09 +0000
-Message-ID: <339056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
+Date: Mon, 02 Sep 2024 17:06:30 +0000
+Message-ID: <339057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339056
-X-GitHub-Login: BridgerB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-Attempt to build surrealist version 2.0.6 on NixOS 24.11.
-The build fails during the build phase.
+Build `golangci-lint` with `go_1_23`.
 
-### Build log
+Currently, the `golangci-lint` refuses to run when the project is using higher Go version than the version used to build the program (see https://github.com/golangci/golangci-lint/pull/4938).
+This was because of a severe memory leak issue when trying to run `golangci-lint` on go 1.23 project.
+
+There's no point of still building it with older version of Go since `golangci-lint` already support it since 1.60.1.
+
+Before this change:
 ```
-error: builder for '/nix/store/9z32j3nnlb3gndx4bl5k9bsmvqnv5xl2-surrealist-2.0.6.drv' failed with exit code 1;
-       last 10 log lines:
-       >    |
-       > 83 |     let items: Box<_> = format_items
-       >    |              ++++++++
-       >
-       >    Compiling tauri-macros v1.4.3
-       >    Compiling open v3.2.0
-       > For more information about this error, try `rustc --explain E0282`.
-       > error: could not compile `time` (lib) due to 1 previous error
-       > warning: build failed, waiting for other jobs to finish...
-       >     Error failed to build app: failed to build app
-       For full logs, run 'nix log /nix/store/9z32j3nnlb3gndx4bl5k9bsmvqnv5xl2-surrealist-2.0.6.drv'.
+ golangci-lint --version
+golangci-lint has version 1.60.3 built with go1.22.6 from v1.60.3 on 19700101-00:00:00
 ```
-### Additional context
-
-I reported a similar issue here:
-https://github.com/NixOS/nixpkgs/issues/336907
-
-### Notify maintainers
-
-@MDM23
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20240831.12228ff`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/bd4fmzws6n5542khxbifbkr6nrygi232-source`
-
+After this change:
 ```
+ ./result/bin/golangci-lint --version
+golangci-lint has version 1.60.3 built with go1.23.0 from v1.60.3 on 19700101-00:00:00
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/339056
+GitHub: https://github.com/NixOS/nixpkgs/pull/339057
+base-commit: fab8ea932f8f896fb8eaf882ec154779c4e8171e

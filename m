@@ -1,33 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/prometheus-exporters/knot: update for 3.4.0
-Date: Mon, 02 Sep 2024 12:42:30 +0000
-Message-ID: <338995.patch.fcc561f3902f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/doc/rl-24.11: knot 3.4.0 migration guide
+Date: Mon, 02 Sep 2024 12:42:31 +0000
+Message-ID: <338995.patch.76d4d43c6f18@nixpkgs.nixlore.dev>
 In-Reply-To: <338995@nixpkgs.nixlore.dev>
 References: <338995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338995/commits/fcc561f3902f16563a40d4b66c2840336f79c814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338995/commits/76d4d43c6f18bb37bfed00e55c7aa547896fa362
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes deprecated and now removed fields from the config.
 ---
- nixos/tests/prometheus-exporters.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 6a4abab7cc12..3d12ff128e26 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -530,9 +530,6 @@ let
-                 global-module: mod-stats
-                 dnssec-signing: off
-                 zonefile-sync: -1
--                journal-db: /var/lib/knot/journal
--                kasp-db: /var/lib/knot/kasp
--                timer-db: /var/lib/knot/timer
-                 zonefile-load: difference
-                 storage: ${pkgs.buildEnv {
-                   name = "foo";
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 54541c24ea09..877f3411c8d7 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -125,6 +125,8 @@
+ 
+ - `grafana` has been updated to version 11.1. This version doesn't support setting `http_addr` to a hostname anymore, an IP address is expected.
+ 
++- `knot-dns` has been updated to version 3.4.x. Check the [migration guide](https://www.knot-dns.cz/docs/latest/html/migration.html#upgrade-3-3-x-to-3-4-x) for breaking changes.
++
+ - `services.kubernetes.kubelet.clusterDns` now accepts a list of DNS resolvers rather than a single string, bringing the module more in line with the upstream Kubelet configuration schema.
+ 
+ - `wstunnel` has had a major version upgrade that entailed rewriting the program in Rust.

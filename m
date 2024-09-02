@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mupdf: 1.23.6 -> 1.24.0
-Date: Wed, 14 Aug 2024 16:16:59 +0000
-Message-ID: <298783.closed.1723652219@nixpkgs.nixlore.dev>
-In-Reply-To: <298783@nixpkgs.nixlore.dev>
-References: <298783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-plugin-pijul: init at 0.1.4
+Date: Mon, 02 Sep 2024 13:45:15 +0000
+Message-ID: <298698.c2324798600@nixpkgs.nixlore.dev>
+In-Reply-To: <298698@nixpkgs.nixlore.dev>
+References: <298698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298783
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298698#issuecomment-2324798600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4505

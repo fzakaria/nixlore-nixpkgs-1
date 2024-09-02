@@ -1,31 +1,29 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services.thinkfan: fix `all` & `id`
-Date: Mon, 02 Sep 2024 19:14:08 +0000
-Message-ID: <339084.patch.0646a0771b03@nixpkgs.nixlore.dev>
-In-Reply-To: <339084@nixpkgs.nixlore.dev>
-References: <339084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
+Date: Mon, 02 Sep 2024 19:15:40 +0000
+Message-ID: <339076.rc1741210214@nixpkgs.nixlore.dev>
+In-Reply-To: <339076.rc1741176576@nixpkgs.nixlore.dev>
+References: <339076@nixpkgs.nixlore.dev> <339076.rc1741176576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339084/commits/0646a0771b031c3f54d1718e6e30cc6ed8f19430
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741210214
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/thinkfan.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -40,6 +40,15 @@ let
+>          let
+>            grammars = map grammarToPlugin
+>              (f (tree-sitter.builtGrammars // builtGrammars));
+> +          filterDuplicateGrammars = lib.lists.foldl' (
+> +            res: new-el:
+> +              if lib.lists.any (old-el:
+> +                # `meta.name` contains something like `c-grammar-0.0.0+rev=be23d2c`
 
-diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
-index 9dd4c5434211..1cc5ef390aab 100644
---- a/nixos/modules/services/hardware/thinkfan.nix
-+++ b/nixos/modules/services/hardware/thinkfan.nix
-@@ -12,7 +12,7 @@ let
-       tuple = ts: lib.mkOptionType {
-         name = "tuple";
-         merge = lib.mergeOneOption;
--        check = xs: all id (zipListsWith (t: x: t.check x) ts xs);
-+        check = xs: lib.all lib.id (zipListsWith (t: x: t.check x) ts xs);
-         description = "tuple of" + lib.concatMapStrings (t: " (${t.description})") ts;
-       };
-       level = ints.unsigned;
+```nix
+lib.getName new-el == lib.getName old-el
+```
+
+With this condition for the filter it is working for me now

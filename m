@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.7.3 -> 2.7.4
-Date: Mon, 02 Sep 2024 20:56:21 +0000
-Message-ID: <331155.c2325294526@nixpkgs.nixlore.dev>
-In-Reply-To: <331155@nixpkgs.nixlore.dev>
-References: <331155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cpplint: bump to latest head (2.0-unreleased)
+Date: Mon, 02 Sep 2024 22:05:06 +0000
+Message-ID: <331088.c2325335141@nixpkgs.nixlore.dev>
+In-Reply-To: <331088@nixpkgs.nixlore.dev>
+References: <331088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331155#issuecomment-2325294526
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331088#issuecomment-2325335141
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I ended up merging https://github.com/NixOS/nixpkgs/pull/339081 over this PR for no specific reason.
+Thank you for taking the time of spinning this test up.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4506
+I will close now.

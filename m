@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline: 8.2p10 -> 8.2p13
-Date: Mon, 02 Sep 2024 20:56:22 +0000
-Message-ID: <332072.c2325294533@nixpkgs.nixlore.dev>
-In-Reply-To: <332072@nixpkgs.nixlore.dev>
-References: <332072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXfont2: 2.0.6 -> 2.0.7
+Date: Mon, 02 Sep 2024 20:56:23 +0000
+Message-ID: <332331.c2325294539@nixpkgs.nixlore.dev>
+In-Reply-To: <332331@nixpkgs.nixlore.dev>
+References: <332331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332072#issuecomment-2325294533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332331#issuecomment-2325294539
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,31 +1,25 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lastools: add geospatial team as maintainer
-Date: Mon, 02 Sep 2024 14:10:53 +0000
-Message-ID: <339018.patch.f029c456d5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <339018@nixpkgs.nixlore.dev>
-References: <339018@nixpkgs.nixlore.dev>
+Subject: Re: Package request: StayFree
+Date: Mon, 02 Sep 2024 14:12:16 +0000
+Message-ID: <338978.c2324851068@nixpkgs.nixlore.dev>
+In-Reply-To: <338978@nixpkgs.nixlore.dev>
+References: <338978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339018/commits/f029c456d5cbe8791ccdd70488b7e34d64b620f2
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338978#issuecomment-2324851068
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/LAStools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Some information for whoever wants to maintain this:
 
-diff --git a/pkgs/development/libraries/LAStools/default.nix b/pkgs/development/libraries/LAStools/default.nix
-index 5dfd6570c080..8a34168484eb 100644
---- a/pkgs/development/libraries/LAStools/default.nix
-+++ b/pkgs/development/libraries/LAStools/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     description = "Software for rapid LiDAR processing";
-     homepage = "http://lastools.org/";
-     license = licenses.unfree;
--    maintainers = with maintainers; [ stephenwithph ];
-+    maintainers = with maintainers; teams.geospatial.members ++ [ stephenwithph ];
-     platforms = platforms.unix;
-   };
- }
+- They provide some release information on `https://github.com/stayfree-app/desktop-releases/releases/download/v${version}/latest-{linux,mac}.yml`. It includes paths for the release files and the relevant SHA512 hashes, which could be used in an update script.
+- For Linux, they provide an AppImage and a `.deb` package for x86_64 only. For Darwin, they provide Aarch64 and x86_64 `.dmg`s and `.zip` files with the unpacked `.dmg`.
+- List of Linux dependencies from the Debian `control` file:
+  ```
+  Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
+  Recommends: libappindicator3-1
+  ```
+  - I imagine we'll also need to bundle `electron` with it too.
+- They have a Debian `postInstall` script that uses hardcoded paths to `/usr` and `/opt`, and will need to be rewritten. Might be easier to just use the AppImage.

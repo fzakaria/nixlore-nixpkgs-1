@@ -1,68 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.aio-georss-gdacs: 0.9 -> 0.10
-Date: Mon, 02 Sep 2024 06:08:26 +0000
-Message-ID: <338941.patch.e57140886732@nixpkgs.nixlore.dev>
-In-Reply-To: <338941@nixpkgs.nixlore.dev>
-References: <338941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aiopulse: 0.4.5 -> 0.4.6
+Date: Mon, 02 Sep 2024 06:12:36 +0000
+Message-ID: <338942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338941/commits/e57140886732935ea3b237d497a1ebc01f15636e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338942
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/exxamalte/python-aio-georss-gdacs/compare/refs/tags/v0.9...v0.10
+Changelog: https://github.com/atmurray/aiopulse/releases/tag/v0.4.6
 
-Changelog: https://github.com/exxamalte/python-aio-georss-gdacs/releases/tag/v0.10
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/aio-georss-gdacs/default.nix    | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-georss-gdacs/default.nix b/pkgs/development/python-modules/aio-georss-gdacs/default.nix
-index 457f4bca26ec..c0741c8ff67c 100644
---- a/pkgs/development/python-modules/aio-georss-gdacs/default.nix
-+++ b/pkgs/development/python-modules/aio-georss-gdacs/default.nix
-@@ -3,35 +3,35 @@
-   aio-georss-client,
-   aioresponses,
-   buildPythonPackage,
--  dateparser,
-   fetchFromGitHub,
-   pytest-asyncio,
-   pytestCheckHook,
-+  python-dateutil,
-   pythonOlder,
-   setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "aio-georss-gdacs";
--  version = "0.9";
-+  version = "0.10";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "exxamalte";
-     repo = "python-aio-georss-gdacs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-B0qVCh2u0WleF0iv0o1/d5UIS2kbYCAqCgmNHyCpJ8Q=";
-+    hash = "sha256-PhOI0v3dKTNGZLk1/5wIgvQkm4Cwfr1UYilr5rW7e3g=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aio-georss-client
--    dateparser
-+    python-dateutil
-   ];
- 
-   nativeCheckInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/338942
+base-commit: abd37c51b2299cf20aba33d1d81d51c78c9a08f6

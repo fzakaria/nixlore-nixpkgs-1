@@ -1,50 +1,91 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.yarl: 1.9.4 -> 1.13.1, python312Packages.aiohttp: 3.10.5 -> 3.10.7, python312Packages.aiohappyeyeballs: 2.3.6 -> 2.4.2
-Date: Mon, 02 Sep 2024 21:19:46 +0000
-Message-ID: <339112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.yarl: 1.9.4 -> 1.13.1
+Date: Mon, 02 Sep 2024 21:19:47 +0000
+Message-ID: <339112.patch.2c2d71985767@nixpkgs.nixlore.dev>
+In-Reply-To: <339112@nixpkgs.nixlore.dev>
+References: <339112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339112/commits/2c2d71985767f75fed36ac259aa574c49ad348a6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/aio-libs/yarl/blob/v1.12.1/CHANGES.rst
+Diff: https://github.com/aio-libs/yarl/compare/refs/tags/v1.9.4...v1.13.1
 
-https://github.com/aio-libs/aiohttp/blob/v3.10.6/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/aio-libs/yarl/blob/v1.13.1/CHANGES.rst
 ---
+ .../python-modules/yarl/default.nix           | 27 +++++++++----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339112
-base-commit: d3b4ec23eec24a7d4168f5b5f3c3ebdde72461ba
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index 0fd0f0ae6898..356e3f792639 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -1,45 +1,43 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pythonOlder,
+   cython,
+   expandvars,
+   setuptools,
+   idna,
+   multidict,
+-  typing-extensions,
++  pytest-cov-stub,
+   pytest-xdist,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "yarl";
+-  version = "1.9.4";
++  version = "1.13.1";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-Vm24ZxfPgIC5m1iwg7dzqQiuQPBmgeh+WJqXb6+CRr8=";
++  src = fetchFromGitHub {
++    owner = "aio-libs";
++    repo = "yarl";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-I6/c5Q6/SRw8PIW4rPLKhVRVPRIC+n+Cz+UrKn5Pv/0=";
+   };
+ 
+-  postPatch = ''
+-    sed -i '/cov/d' pytest.ini
+-  '';
+-
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+     expandvars
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     idna
+     multidict
+-  ] ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
++  ];
+ 
+   preCheck = ''
+     # don't import yarl from ./ so the C extension is available
+@@ -47,6 +45,7 @@ buildPythonPackage rec {
+   '';
+ 
+   nativeCheckInputs = [
++    pytest-cov-stub
+     pytest-xdist
+     pytestCheckHook
+   ];

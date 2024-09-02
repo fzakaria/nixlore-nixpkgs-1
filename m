@@ -1,441 +1,55 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] SDL1: migrate to by-name
-Date: Mon, 02 Sep 2024 21:56:47 +0000
-Message-ID: <339116.patch.43e367d40d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <339116@nixpkgs.nixlore.dev>
-References: <339116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: handle `*Phases` variables `__structuredAttrs`-agnostically
+Date: Mon, 02 Sep 2024 22:03:12 +0000
+Message-ID: <339117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339116/commits/43e367d40d6eced46ab4796994c71f686324f486
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/SDL1/find-headers.patch       |  26 ++++
- pkgs/by-name/sd/SDL1/package.nix              | 139 ++++++++++++++++++
- pkgs/by-name/sd/SDL1/setup-hook.sh            |  16 ++
- pkgs/development/libraries/SDL1/default.nix   | 139 ------------------
- .../libraries/SDL1/find-headers.patch         |  26 ----
- pkgs/development/libraries/SDL1/setup-hook.sh |  16 --
- pkgs/top-level/all-packages.nix               |   2 -
- 7 files changed, 181 insertions(+), 183 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL1/find-headers.patch
- create mode 100644 pkgs/by-name/sd/SDL1/package.nix
- create mode 100644 pkgs/by-name/sd/SDL1/setup-hook.sh
- delete mode 100644 pkgs/development/libraries/SDL1/default.nix
- delete mode 100644 pkgs/development/libraries/SDL1/find-headers.patch
- delete mode 100644 pkgs/development/libraries/SDL1/setup-hook.sh
+## Description of changes
 
-diff --git a/pkgs/by-name/sd/SDL1/find-headers.patch b/pkgs/by-name/sd/SDL1/find-headers.patch
-new file mode 100644
-index 000000000000..fd498117fd64
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL1/find-headers.patch
-@@ -0,0 +1,26 @@
-+diff --git a/sdl-config.in b/sdl-config.in
-+index e0fcc0c..bf7928a 100644
-+--- a/sdl-config.in
-++++ b/sdl-config.in
-+@@ -42,14 +42,18 @@ while test $# -gt 0; do
-+       echo @SDL_VERSION@
-+       ;;
-+     --cflags)
-+-      echo -I@includedir@/SDL @SDL_CFLAGS@
-++      SDL_CFLAGS=""
-++      for i in @includedir@/SDL $SDL_PATH; do
-++        SDL_CFLAGS="$SDL_CFLAGS -I$i"
-++      done
-++      echo $SDL_CFLAGS @SDL_CFLAGS@
-+       ;;
-+ @ENABLE_SHARED_TRUE@    --libs)
-+-@ENABLE_SHARED_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_LIBS@
-++@ENABLE_SHARED_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_LIBS@ $SDL_LIB_PATH
-+ @ENABLE_SHARED_TRUE@      ;;
-+ @ENABLE_STATIC_TRUE@@ENABLE_SHARED_TRUE@    --static-libs)
-+ @ENABLE_STATIC_TRUE@@ENABLE_SHARED_FALSE@    --libs|--static-libs)
-+-@ENABLE_STATIC_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_STATIC_LIBS@
-++@ENABLE_STATIC_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_STATIC_LIBS@ $SDL_LIB_PATH
-+ @ENABLE_STATIC_TRUE@      ;;
-+     *)
-+       echo "${usage}" 1>&2
-diff --git a/pkgs/by-name/sd/SDL1/package.nix b/pkgs/by-name/sd/SDL1/package.nix
-new file mode 100644
-index 000000000000..90d164523a79
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL1/package.nix
-@@ -0,0 +1,139 @@
-+{ lib, stdenv, config, fetchurl, fetchpatch, pkg-config, audiofile, libcap, libiconv
-+, libGLSupported ? lib.meta.availableOn stdenv.hostPlatform libGL
-+, openglSupport ? libGLSupported, libGL, libGLU
-+, alsaSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid, alsa-lib
-+, x11Support ? !stdenv.isCygwin && !stdenv.hostPlatform.isAndroid
-+, libXext, libICE, libXrandr
-+, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux && !stdenv.hostPlatform.isAndroid && lib.meta.availableOn stdenv.hostPlatform libpulseaudio, libpulseaudio
-+, darwin
-+}:
-+
-+# NOTE: When editing this expression see if the same change applies to
-+# SDL2 expression too
-+
-+let
-+  inherit (darwin.apple_sdk.frameworks) OpenGL CoreAudio CoreServices AudioUnit Kernel Cocoa GLUT;
-+  extraPropagatedBuildInputs = [ ]
-+    ++ lib.optionals x11Support [ libXext libICE libXrandr ]
-+    ++ lib.optionals (openglSupport && stdenv.isLinux) [ libGL ]
-+    # libGLU doesn’t work with Android's SDL
-+    ++ lib.optionals (openglSupport && stdenv.isLinux && (!stdenv.hostPlatform.isAndroid)) [ libGLU ]
-+    ++ lib.optionals (openglSupport && stdenv.isDarwin) [ OpenGL GLUT ]
-+    ++ lib.optional alsaSupport alsa-lib
-+    ++ lib.optional pulseaudioSupport libpulseaudio
-+    ++ lib.optional stdenv.isDarwin Cocoa;
-+  rpath = lib.makeLibraryPath extraPropagatedBuildInputs;
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "SDL";
-+  version = "1.2.15";
-+
-+  src = fetchurl {
-+    url    = "https://www.libsdl.org/release/${pname}-${version}.tar.gz";
-+    sha256 = "005d993xcac8236fpvd1iawkz4wqjybkpn8dbwaliqz5jfkidlyn";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev"; # sdl-config
-+
-+  nativeBuildInputs = [ pkg-config ]
-+    ++ lib.optional stdenv.isLinux libcap;
-+
-+  propagatedBuildInputs = [ libiconv ] ++ extraPropagatedBuildInputs;
-+
-+  buildInputs = [ ]
-+    ++ lib.optional (!stdenv.hostPlatform.isMinGW && alsaSupport) audiofile
-+    ++ lib.optionals stdenv.isDarwin [ AudioUnit CoreAudio CoreServices Kernel OpenGL ];
-+
-+  configureFlags = [
-+    "--disable-oss"
-+    "--disable-video-x11-xme"
-+    "--enable-rpath"
-+  # Building without this fails on Darwin with
-+  #
-+  #   ./src/video/x11/SDL_x11sym.h:168:17: error: conflicting types for '_XData32'
-+  #   SDL_X11_SYM(int,_XData32,(Display *dpy,register long *data,unsigned len),(dpy,data,len),return)
-+  #
-+  # Please try revert the change that introduced this comment when updating SDL.
-+  ] ++ lib.optional stdenv.isDarwin "--disable-x11-shared"
-+    ++ lib.optional (!x11Support) "--without-x"
-+    ++ lib.optional alsaSupport "--with-alsa-prefix=${alsa-lib.out}/lib";
-+
-+  patches = [
-+    ./find-headers.patch
-+
-+    # Fix window resizing issues, e.g. for xmonad
-+    # Ticket: http://bugzilla.libsdl.org/show_bug.cgi?id=1430
-+    (fetchpatch {
-+      name = "fix_window_resizing.diff";
-+      url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?msg=10;filename=fix_window_resizing.diff;att=2;bug=665779";
-+      sha256 = "1z35azc73vvi19pzi6byck31132a8w1vzrghp1x3hy4a4f9z4gc6";
-+    })
-+    # Fix drops of keyboard events for SDL_EnableUNICODE
-+    (fetchpatch {
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/0332e2bb18dc68d6892c3b653b2547afe323854b.patch";
-+      sha256 = "0g458iv6pp9sikdch6ms8svz60lf5ks2q5wgid8s9rydhk98lpp5";
-+    })
-+    # Ignore insane joystick axis events
-+    (fetchpatch {
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/ab99cc82b0a898ad528d46fa128b649a220a94f4.patch";
-+      sha256 = "1b3473sawfdbkkxaqf1hg0vn37yk8hf655jhnjwdk296z4gclazh";
-+    })
-+    # https://bugzilla.libsdl.org/show_bug.cgi?id=1769
-+    (fetchpatch {
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/5d79977ec7a6b58afa6e4817035aaaba186f7e9f.patch";
-+      sha256 = "1k7y57b1zy5afib1g7w3in36n8cswbcrzdbrjpn5cb105rnb9vmp";
-+    })
-+    # Workaround X11 bug to allow changing gamma
-+    # Ticket: https://bugs.freedesktop.org/show_bug.cgi?id=27222
-+    (fetchpatch {
-+      name = "SDL_SetGamma.patch";
-+      url = "https://src.fedoraproject.org/rpms/SDL/raw/7a07323e5cec08bea6f390526f86a1ce5341596d/f/SDL-1.2.15-x11-Bypass-SetGammaRamp-when-changing-gamma.patch";
-+      sha256 = "0x52s4328kilyq43i7psqkqg7chsfwh0aawr50j566nzd7j51dlv";
-+    })
-+    # Fix a build failure on OS X Mavericks
-+    # Ticket: https://bugzilla.libsdl.org/show_bug.cgi?id=2085
-+    (fetchpatch {
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/19039324be71738d8990e91b9ba341b2ea068445.patch";
-+      sha256 = "0ckwling2ad27c9vxgp97ndjd098d6zbrydza8b9l77k8airj98c";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/7933032ad4d57c24f2230db29f67eb7d21bb5654.patch";
-+      sha256 = "1by16firaxyr0hjvn35whsgcmq6bl0nwhnpjf75grjzsw9qvwyia";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-34568.patch";
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/d7e00208738a0bc6af302723fe64908ac35b777b.patch";
-+      sha256 = "sha256-fuxXsqZW94/C8CKu9LakppCU4zHupj66O2MngQ4BO9o=";
-+    })
-+  ];
-+
-+  postInstall = ''
-+    moveToOutput share/aclocal "$dev"
-+  '';
-+
-+  # See the same place in the expression for SDL2
-+  postFixup = ''
-+    for lib in $out/lib/*.so* ; do
-+      if [[ -L "$lib" ]]; then
-+        patchelf --set-rpath "$(patchelf --print-rpath $lib):${rpath}" "$lib"
-+      fi
-+    done
-+  '';
-+
-+  setupHook = ./setup-hook.sh;
-+
-+  passthru = { inherit openglSupport; };
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Cross-platform multimedia library";
-+    mainProgram = "sdl-config";
-+    homepage    = "http://www.libsdl.org/";
-+    maintainers = with maintainers; [ lovek323 ];
-+    platforms   = platforms.unix;
-+    license     = licenses.lgpl21;
-+  };
-+}
-diff --git a/pkgs/by-name/sd/SDL1/setup-hook.sh b/pkgs/by-name/sd/SDL1/setup-hook.sh
-new file mode 100644
-index 000000000000..54a9b3e8bfab
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL1/setup-hook.sh
-@@ -0,0 +1,16 @@
-+addSDLPath () {
-+  if [ -e "$1/include/SDL" ]; then
-+    export SDL_PATH="${SDL_PATH-}${SDL_PATH:+ }$1/include/SDL"
-+    # NB this doesn’t work with split dev packages because different packages
-+    # will contain "include/SDL/" and "lib/" directories.
-+    #
-+    # However the SDL_LIB_PATH is consumed by SDL itself and serves to locate
-+    # libraries like SDL_mixer, SDL_image, etc which are not split-package
-+    # so the check above will only trigger on them.
-+    if [ -e "$1/lib" ]; then
-+      export SDL_LIB_PATH="${SDL_LIB_PATH-}${SDL_LIB_PATH:+ }-L$1/lib"
-+    fi
-+  fi
-+}
-+
-+addEnvHooks "$hostOffset" addSDLPath
-diff --git a/pkgs/development/libraries/SDL1/default.nix b/pkgs/development/libraries/SDL1/default.nix
-deleted file mode 100644
-index 90d164523a79..000000000000
---- a/pkgs/development/libraries/SDL1/default.nix
-+++ /dev/null
-@@ -1,139 +0,0 @@
--{ lib, stdenv, config, fetchurl, fetchpatch, pkg-config, audiofile, libcap, libiconv
--, libGLSupported ? lib.meta.availableOn stdenv.hostPlatform libGL
--, openglSupport ? libGLSupported, libGL, libGLU
--, alsaSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid, alsa-lib
--, x11Support ? !stdenv.isCygwin && !stdenv.hostPlatform.isAndroid
--, libXext, libICE, libXrandr
--, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux && !stdenv.hostPlatform.isAndroid && lib.meta.availableOn stdenv.hostPlatform libpulseaudio, libpulseaudio
--, darwin
--}:
--
--# NOTE: When editing this expression see if the same change applies to
--# SDL2 expression too
--
--let
--  inherit (darwin.apple_sdk.frameworks) OpenGL CoreAudio CoreServices AudioUnit Kernel Cocoa GLUT;
--  extraPropagatedBuildInputs = [ ]
--    ++ lib.optionals x11Support [ libXext libICE libXrandr ]
--    ++ lib.optionals (openglSupport && stdenv.isLinux) [ libGL ]
--    # libGLU doesn’t work with Android's SDL
--    ++ lib.optionals (openglSupport && stdenv.isLinux && (!stdenv.hostPlatform.isAndroid)) [ libGLU ]
--    ++ lib.optionals (openglSupport && stdenv.isDarwin) [ OpenGL GLUT ]
--    ++ lib.optional alsaSupport alsa-lib
--    ++ lib.optional pulseaudioSupport libpulseaudio
--    ++ lib.optional stdenv.isDarwin Cocoa;
--  rpath = lib.makeLibraryPath extraPropagatedBuildInputs;
--in
--
--stdenv.mkDerivation rec {
--  pname = "SDL";
--  version = "1.2.15";
--
--  src = fetchurl {
--    url    = "https://www.libsdl.org/release/${pname}-${version}.tar.gz";
--    sha256 = "005d993xcac8236fpvd1iawkz4wqjybkpn8dbwaliqz5jfkidlyn";
--  };
--
--  outputs = [ "out" "dev" ];
--  outputBin = "dev"; # sdl-config
--
--  nativeBuildInputs = [ pkg-config ]
--    ++ lib.optional stdenv.isLinux libcap;
--
--  propagatedBuildInputs = [ libiconv ] ++ extraPropagatedBuildInputs;
--
--  buildInputs = [ ]
--    ++ lib.optional (!stdenv.hostPlatform.isMinGW && alsaSupport) audiofile
--    ++ lib.optionals stdenv.isDarwin [ AudioUnit CoreAudio CoreServices Kernel OpenGL ];
--
--  configureFlags = [
--    "--disable-oss"
--    "--disable-video-x11-xme"
--    "--enable-rpath"
--  # Building without this fails on Darwin with
--  #
--  #   ./src/video/x11/SDL_x11sym.h:168:17: error: conflicting types for '_XData32'
--  #   SDL_X11_SYM(int,_XData32,(Display *dpy,register long *data,unsigned len),(dpy,data,len),return)
--  #
--  # Please try revert the change that introduced this comment when updating SDL.
--  ] ++ lib.optional stdenv.isDarwin "--disable-x11-shared"
--    ++ lib.optional (!x11Support) "--without-x"
--    ++ lib.optional alsaSupport "--with-alsa-prefix=${alsa-lib.out}/lib";
--
--  patches = [
--    ./find-headers.patch
--
--    # Fix window resizing issues, e.g. for xmonad
--    # Ticket: http://bugzilla.libsdl.org/show_bug.cgi?id=1430
--    (fetchpatch {
--      name = "fix_window_resizing.diff";
--      url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?msg=10;filename=fix_window_resizing.diff;att=2;bug=665779";
--      sha256 = "1z35azc73vvi19pzi6byck31132a8w1vzrghp1x3hy4a4f9z4gc6";
--    })
--    # Fix drops of keyboard events for SDL_EnableUNICODE
--    (fetchpatch {
--      url = "https://github.com/libsdl-org/SDL-1.2/commit/0332e2bb18dc68d6892c3b653b2547afe323854b.patch";
--      sha256 = "0g458iv6pp9sikdch6ms8svz60lf5ks2q5wgid8s9rydhk98lpp5";
--    })
--    # Ignore insane joystick axis events
--    (fetchpatch {
--      url = "https://github.com/libsdl-org/SDL-1.2/commit/ab99cc82b0a898ad528d46fa128b649a220a94f4.patch";
--      sha256 = "1b3473sawfdbkkxaqf1hg0vn37yk8hf655jhnjwdk296z4gclazh";
--    })
--    # https://bugzilla.libsdl.org/show_bug.cgi?id=1769
--    (fetchpatch {
--      url = "https://github.com/libsdl-org/SDL-1.2/commit/5d79977ec7a6b58afa6e4817035aaaba186f7e9f.patch";
--      sha256 = "1k7y57b1zy5afib1g7w3in36n8cswbcrzdbrjpn5cb105rnb9vmp";
--    })
--    # Workaround X11 bug to allow changing gamma
--    # Ticket: https://bugs.freedesktop.org/show_bug.cgi?id=27222
--    (fetchpatch {
--      name = "SDL_SetGamma.patch";
--      url = "https://src.fedoraproject.org/rpms/SDL/raw/7a07323e5cec08bea6f390526f86a1ce5341596d/f/SDL-1.2.15-x11-Bypass-SetGammaRamp-when-changing-gamma.patch";
--      sha256 = "0x52s4328kilyq43i7psqkqg7chsfwh0aawr50j566nzd7j51dlv";
--    })
--    # Fix a build failure on OS X Mavericks
--    # Ticket: https://bugzilla.libsdl.org/show_bug.cgi?id=2085
--    (fetchpatch {
--      url = "https://github.com/libsdl-org/SDL-1.2/commit/19039324be71738d8990e91b9ba341b2ea068445.patch";
--      sha256 = "0ckwling2ad27c9vxgp97ndjd098d6zbrydza8b9l77k8airj98c";
--    })
--    (fetchpatch {
--      url = "https://github.com/libsdl-org/SDL-1.2/commit/7933032ad4d57c24f2230db29f67eb7d21bb5654.patch";
--      sha256 = "1by16firaxyr0hjvn35whsgcmq6bl0nwhnpjf75grjzsw9qvwyia";
--    })
--    (fetchpatch {
--      name = "CVE-2022-34568.patch";
--      url = "https://github.com/libsdl-org/SDL-1.2/commit/d7e00208738a0bc6af302723fe64908ac35b777b.patch";
--      sha256 = "sha256-fuxXsqZW94/C8CKu9LakppCU4zHupj66O2MngQ4BO9o=";
--    })
--  ];
--
--  postInstall = ''
--    moveToOutput share/aclocal "$dev"
--  '';
--
--  # See the same place in the expression for SDL2
--  postFixup = ''
--    for lib in $out/lib/*.so* ; do
--      if [[ -L "$lib" ]]; then
--        patchelf --set-rpath "$(patchelf --print-rpath $lib):${rpath}" "$lib"
--      fi
--    done
--  '';
--
--  setupHook = ./setup-hook.sh;
--
--  passthru = { inherit openglSupport; };
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "Cross-platform multimedia library";
--    mainProgram = "sdl-config";
--    homepage    = "http://www.libsdl.org/";
--    maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
--    license     = licenses.lgpl21;
--  };
--}
-diff --git a/pkgs/development/libraries/SDL1/find-headers.patch b/pkgs/development/libraries/SDL1/find-headers.patch
-deleted file mode 100644
-index fd498117fd64..000000000000
---- a/pkgs/development/libraries/SDL1/find-headers.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--diff --git a/sdl-config.in b/sdl-config.in
--index e0fcc0c..bf7928a 100644
----- a/sdl-config.in
--+++ b/sdl-config.in
--@@ -42,14 +42,18 @@ while test $# -gt 0; do
--       echo @SDL_VERSION@
--       ;;
--     --cflags)
---      echo -I@includedir@/SDL @SDL_CFLAGS@
--+      SDL_CFLAGS=""
--+      for i in @includedir@/SDL $SDL_PATH; do
--+        SDL_CFLAGS="$SDL_CFLAGS -I$i"
--+      done
--+      echo $SDL_CFLAGS @SDL_CFLAGS@
--       ;;
-- @ENABLE_SHARED_TRUE@    --libs)
---@ENABLE_SHARED_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_LIBS@
--+@ENABLE_SHARED_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_LIBS@ $SDL_LIB_PATH
-- @ENABLE_SHARED_TRUE@      ;;
-- @ENABLE_STATIC_TRUE@@ENABLE_SHARED_TRUE@    --static-libs)
-- @ENABLE_STATIC_TRUE@@ENABLE_SHARED_FALSE@    --libs|--static-libs)
---@ENABLE_STATIC_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_STATIC_LIBS@
--+@ENABLE_STATIC_TRUE@      echo -L@libdir@ @SDL_RLD_FLAGS@ @SDL_STATIC_LIBS@ $SDL_LIB_PATH
-- @ENABLE_STATIC_TRUE@      ;;
--     *)
--       echo "${usage}" 1>&2
-diff --git a/pkgs/development/libraries/SDL1/setup-hook.sh b/pkgs/development/libraries/SDL1/setup-hook.sh
-deleted file mode 100644
-index 54a9b3e8bfab..000000000000
---- a/pkgs/development/libraries/SDL1/setup-hook.sh
-+++ /dev/null
-@@ -1,16 +0,0 @@
--addSDLPath () {
--  if [ -e "$1/include/SDL" ]; then
--    export SDL_PATH="${SDL_PATH-}${SDL_PATH:+ }$1/include/SDL"
--    # NB this doesn’t work with split dev packages because different packages
--    # will contain "include/SDL/" and "lib/" directories.
--    #
--    # However the SDL_LIB_PATH is consumed by SDL itself and serves to locate
--    # libraries like SDL_mixer, SDL_image, etc which are not split-package
--    # so the check above will only trigger on them.
--    if [ -e "$1/lib" ]; then
--      export SDL_LIB_PATH="${SDL_LIB_PATH-}${SDL_LIB_PATH:+ }-L$1/lib"
--    fi
--  fi
--}
--
--addEnvHooks "$hostOffset" addSDLPath
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 687b2d1050c5..7a75f3824a4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23455,8 +23455,6 @@ with pkgs;
-   SDL = SDL_classic;
-   SDL_classic = SDL1;
- 
--  SDL1 = callPackage ../development/libraries/SDL1 { );
--
-   SDL2 = callPackage ../development/libraries/SDL2 {
-     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
-   };
+Always specify the preDistPhases attribute as a list instead of a string.
+
+Append elements to the preDistPhases Bash variable using appendToVar instead of string or Bash array concatenation.
+
+Handle element insertion before a specific element using string substitution as before, but handle both structured and unstructured attributes.
+
+State explicitly in the Nixpkgs Manual, "*Phases attributes are lists" and "elements of *Phases variables contain no spaces."
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339117
+base-commit: e2fffc83620c7fa72f60512713edac7a457abef6

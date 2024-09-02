@@ -1,49 +1,95 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "sanana" <umutinanerdogan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] limine: 7.9.1 -> 8.0.9
-Date: Mon, 02 Sep 2024 07:19:30 +0000
-Message-ID: <338953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] limine: 7.9.1 -> 8.0.9
+Date: Mon, 02 Sep 2024 07:19:31 +0000
+Message-ID: <338953.patch.1cdf8b04db02@nixpkgs.nixlore.dev>
+In-Reply-To: <338953@nixpkgs.nixlore.dev>
+References: <338953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338953/commits/1cdf8b04db024e0b75ef738b20463fd484324a16
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The package is updated to limine 8.0.9 ([changelog](https://github.com/limine-bootloader/limine/blob/v8.x/ChangeLog)) and support for disabling targets has been added (as before, all targets are built by default). I've also added myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/limine/package.nix | 40 ++++++++++++++++++++++++------
+ 1 file changed, 33 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/338953
-base-commit: 8ed9f95120762d0ed073cd6cfebf41f58347442f
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index eade9bd2d631..83aa8b43b22c 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -9,10 +9,23 @@
+   llvmPackages
+ , mtools
+ , nasm
++  # Optional features
++, enableAllTargets ? true
++, x86Support ? enableAllTargets || stdenv.targetPlatform.isx86
++, x86BiosSupport ? enableAllTargets || x86Support
++, x86BiosCdSupport ? enableAllTargets || x86BiosSupport
++, x86BiosPxeSupport ? enableAllTargets || x86BiosSupport
++, x86UefiSupport ? enableAllTargets || x86Support
++, x86_32UefiSupport ? enableAllTargets || x86UefiSupport
++, x86_64UefiSupport ? enableAllTargets || x86UefiSupport
++, aarch64UefiSupport ? enableAllTargets || stdenv.targetPlatform.isAarch64
++, riscv64UefiSupport ? enableAllTargets || stdenv.targetPlatform.isRiscV64
++, loongArch64UefiSupport ? enableAllTargets || stdenv.targetPlatform.isLoongArch64
++, uefiCdSupport ? enableAllTargets
+ }:
+ 
+ let
+-  version = "7.9.1";
++  version = "8.0.9";
+ in
+ # The output of the derivation is a tool to create bootable images using Limine
+ # as bootloader for various platforms and corresponding binary and helper files.
+@@ -24,20 +37,33 @@ stdenv.mkDerivation {
+   # Packaging that in Nix is very cumbersome.
+   src = fetchurl {
+     url = "https://github.com/limine-bootloader/limine/releases/download/v${version}/limine-${version}.tar.gz";
+-    sha256 = "sha256-cR6ilV5giwvbqUoOGbnXQnqZzUz/oL7OGZPYNoFKvy0=";
++    sha256 = "sha256-1UC/vrlPZyxcwWNlYU0+xby7VfX+dhpSSKtRZyA6tdU=";
+   };
+ 
++  hardeningDisable = [
++    # clang for riscv does not support this
++    "zerocallusedregs"
++  ];
++
+   nativeBuildInputs = [
+     llvmPackages.bintools
+     # gcc is used for the host tool, while clang is used for the bootloader.
+     llvmPackages.clang
+     llvmPackages.lld
+-    mtools
+-    nasm
+-  ];
++  ] ++
++    lib.optional x86Support nasm ++
++    lib.optional uefiCdSupport mtools;
+ 
+   configureFlags = [
+-    "--enable-all"
++    (lib.enableFeature x86BiosCdSupport "bios-cd")
++    (lib.enableFeature x86BiosPxeSupport "bios-pxe")
++    (lib.enableFeature x86BiosSupport "bios")
++    (lib.enableFeature x86_32UefiSupport "uefi-ia32")
++    (lib.enableFeature x86_64UefiSupport "uefi-x86_64")
++    (lib.enableFeature aarch64UefiSupport "uefi-aarch64")
++    (lib.enableFeature riscv64UefiSupport "uefi-riscv64")
++    (lib.enableFeature loongArch64UefiSupport "uefi-loongarch64")
++    (lib.enableFeature uefiCdSupport "uefi-cd")
+   ];
+ 
+   installFlags = [ "destdir=$out" "manprefix=/share" ];
+@@ -55,7 +81,7 @@ stdenv.mkDerivation {
+       licenses.mit # limine-efi, stb
+       licenses.zlib # tinf
+     ];
+-    # The platforms on that the Liminine binary and helper tools can run, not
++    # The platforms on that the Limine binary and helper tools can run, not
+     # necessarily the platforms for that bootable images can be created.
+     platforms = platforms.unix;
+     badPlatforms = platforms.darwin;

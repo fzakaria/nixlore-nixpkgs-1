@@ -1,30 +1,48 @@
-From: "Vedant" <83997633+vedantmgoyal9@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aliae: remove static_build
-Date: Mon, 02 Sep 2024 22:21:33 +0000
-Message-ID: <339118.patch.4ed45e0921f8@nixpkgs.nixlore.dev>
-In-Reply-To: <339118@nixpkgs.nixlore.dev>
-References: <339118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/nixpkgs-vet: 0.1.2 -> 0.1.4
+Date: Mon, 02 Sep 2024 22:22:05 +0000
+Message-ID: <339119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339118/commits/4ed45e0921f8abefaacae58cbb6f9bb0667320be
-X-GitHub-Login: vedantmgoyal9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339119
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliae/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Motivation for change
 
-diff --git a/pkgs/by-name/al/aliae/package.nix b/pkgs/by-name/al/aliae/package.nix
-index 49e4c665ad52..7d8b7c73436e 100644
---- a/pkgs/by-name/al/aliae/package.nix
-+++ b/pkgs/by-name/al/aliae/package.nix
-@@ -32,7 +32,6 @@ buildGoModule rec {
-   tags = [
-     "netgo"
-     "osusergo"
--    "static_build"
-   ];
- 
-   postInstall =
+- nixos/nixpkgs-vet#100
+
+The `nixpkgs-check-by-name` tool is expanding its scope to vet more changes across Nixpkgs.
+
+## Description of changes
+
+- [x] Rename things from `nixpkgs-check-by-name` to `nixpkgs-vet`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339119
+base-commit: 35ff1783b7abcba895ca356d6bae84b36339f939

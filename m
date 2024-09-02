@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `i18n.inputMethod.type="fcitx5"` gives build error in nix flake
-Date: Mon, 02 Sep 2024 16:58:06 +0000
-Message-ID: <339055.c2325104337@nixpkgs.nixlore.dev>
-In-Reply-To: <339055@nixpkgs.nixlore.dev>
-References: <339055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 128.0.6613.84 -> 128.0.6613.113
+Date: Mon, 02 Sep 2024 17:05:16 +0000
+Message-ID: <339045.c2325111319@nixpkgs.nixlore.dev>
+In-Reply-To: <339045@nixpkgs.nixlore.dev>
+References: <339045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339055#issuecomment-2325104337
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339045#issuecomment-2325111319
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/338621
+Git push to origin failed for release-24.05 with exitcode 1

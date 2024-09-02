@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda-git: remove incompatible patches, bump git
-Date: Sun, 01 Sep 2024 16:19:34 +0000
-Message-ID: <330693.merged.1725207574@nixpkgs.nixlore.dev>
-In-Reply-To: <330693@nixpkgs.nixlore.dev>
-References: <330693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radio-cli: init at 2.3.1
+Date: Mon, 02 Sep 2024 14:33:30 +0000
+Message-ID: <330817.c2324890854@nixpkgs.nixlore.dev>
+In-Reply-To: <330817@nixpkgs.nixlore.dev>
+References: <330817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330817#issuecomment-2324890854
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c28af594dcb3a2372062d8434501c0566fec7e43.
+Lgtm!

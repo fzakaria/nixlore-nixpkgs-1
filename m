@@ -1,52 +1,75 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo-lang: use nixpkgs openssl
-Date: Mon, 02 Sep 2024 15:23:23 +0000
-Message-ID: <339032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo-lang: use nixpkgs openssl
+Date: Mon, 02 Sep 2024 15:23:24 +0000
+Message-ID: <339032.patch.477e45e5e782@nixpkgs.nixlore.dev>
+In-Reply-To: <339032@nixpkgs.nixlore.dev>
+References: <339032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339032/commits/477e45e5e7826b6c5a054496beacf24f3a77370b
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-During the previous bump, OP switched to a vendored OpenSSL. We fix by re-introducing the non-vendored version of OpenSSL as we do in other parts of nixpkgs.
+During the previous bump, OP switched to a vendored OpenSSL.
+We fix by re-introducing the non-vendored version of OpenSSL as we do in
+other parts of nixpkgs.
 
 Change-Id: Ib7da71ed358c6c53fea143a0bf516571d4dc1970
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/development/compilers/cairo/default.nix | 16 +++++++++++++---
+ pkgs/top-level/all-packages.nix              |  4 +++-
+ 2 files changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339032
-base-commit: 2830c7c930311397d94c0b86a359c865c081c875
+diff --git a/pkgs/development/compilers/cairo/default.nix b/pkgs/development/compilers/cairo/default.nix
+index 10dc215065ab..01a338ba7263 100644
+--- a/pkgs/development/compilers/cairo/default.nix
++++ b/pkgs/development/compilers/cairo/default.nix
+@@ -2,7 +2,10 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , rustfmt
+-, perl
++, stdenv
++, pkg-config
++, openssl
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,9 +21,16 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-3ah6cHyCppkLJ2e73aGhVemyMRBl9R5a6ufWHmrJHSk=";
+ 
+-  # openssl crate requires perl during build process
++  env.OPENSSL_NO_VENDOR = 1;
++
+   nativeBuildInputs = [
+-    perl
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a48f25fe9072..704bbf7fd701 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20530,7 +20530,9 @@ with pkgs;
+ 
+   cairo = callPackage ../development/libraries/cairo { };
+ 
+-  cairo-lang = callPackage ../development/compilers/cairo { };
++  cairo-lang = callPackage ../development/compilers/cairo {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   cairomm = callPackage ../development/libraries/cairomm { };
+ 

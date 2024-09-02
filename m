@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lint-staged: 15.2.9 -> 15.2.10
-Date: Mon, 02 Sep 2024 06:44:51 +0000
-Message-ID: <338926.merged.1725259491@nixpkgs.nixlore.dev>
-In-Reply-To: <338926@nixpkgs.nixlore.dev>
-References: <338926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: add loongarch64 to supported architectures
+Date: Mon, 02 Sep 2024 06:48:44 +0000
+Message-ID: <338889.c2323941953@nixpkgs.nixlore.dev>
+In-Reply-To: <338889@nixpkgs.nixlore.dev>
+References: <338889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338926
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338889#issuecomment-2323941953
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b242aa32306fb6c1d76175316da3f3e6507d85.
+I tested cross compilation of LLVM 16.

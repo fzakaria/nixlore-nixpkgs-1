@@ -1,31 +1,43 @@
 From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: Cryolitia: rename
-Date: Mon, 02 Sep 2024 02:11:08 +0000
-Message-ID: <338920.patch.6da80774a9c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cmd-wrapped: 0.2.0 -> 0.4.1
+Date: Mon, 02 Sep 2024 02:11:09 +0000
+Message-ID: <338920.patch.7e74b626f671@nixpkgs.nixlore.dev>
 In-Reply-To: <338920@nixpkgs.nixlore.dev>
 References: <338920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338920/commits/6da80774a9c1bdd002893846a77ebfb41f232fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338920/commits/7e74b626f6718fad20783e3b23c9c0e65d3083d5
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/cm/cmd-wrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 823f040c7131..d02a6d3887ec 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4279,7 +4279,7 @@
-     keys = [ { fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788"; } ];
+diff --git a/pkgs/by-name/cm/cmd-wrapped/package.nix b/pkgs/by-name/cm/cmd-wrapped/package.nix
+index ac65ea65afa9..f98ba3bee930 100644
+--- a/pkgs/by-name/cm/cmd-wrapped/package.nix
++++ b/pkgs/by-name/cm/cmd-wrapped/package.nix
+@@ -5,16 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cmd-wrapped";
+-  version = "0.2.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "YiNNx";
+     repo = "cmd-wrapped";
+-    rev = version;
+-    hash = "sha256-YWX4T3EiBIbEG/NGShuHRyxfdVGrqQH6J42EDkRblNQ=";
++    rev = "v${version}";
++    hash = "sha256-tIvwJo33Jz9cPq6o4Ytc3VqkxEaxt0W9Fd8CNp+7vAE=";
    };
-   Cryolitia = {
--    name = "Beiyan Cryolitia";
-+    name = "Cryolitia PukNgae";
-     email = "Cryolitia@gmail.com";
-     github = "Cryolitia";
-     githubId = 23723294;
+ 
+-  cargoHash = "sha256-CM2IpWs1vGiXHvQNgHyD6cUgMYSkp5+23j+YyF9G9IE=";
++  cargoHash = "sha256-pAlAWG9Dfqhhvl7uVvzr4nx481seIwwzBg+5SSsje84=";
+ 
+   meta = with lib; {
+     description = "Find out what the past year looks like in commandline";

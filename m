@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: use meta.badPlatforms instead of assert
-Date: Mon, 02 Sep 2024 13:10:04 +0000
-Message-ID: <338858.merged.1725282604@nixpkgs.nixlore.dev>
-In-Reply-To: <338858@nixpkgs.nixlore.dev>
-References: <338858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qq: add update-date to version
+Date: Mon, 02 Sep 2024 13:11:20 +0000
+Message-ID: <338783.c2324730022@nixpkgs.nixlore.dev>
+In-Reply-To: <338783@nixpkgs.nixlore.dev>
+References: <338783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338858
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338783#issuecomment-2324730022
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842451244d71c20a13e3f24f90069871d73c009d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4504

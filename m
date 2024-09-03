@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-red: 20.3.1 -> 21
-Date: Tue, 03 Sep 2024 03:06:40 +0000
-Message-ID: <339145.merged.1725332800@nixpkgs.nixlore.dev>
-In-Reply-To: <339145@nixpkgs.nixlore.dev>
-References: <339145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheldon: enable on unix platforms
+Date: Tue, 03 Sep 2024 03:07:34 +0000
+Message-ID: <339149.c2325526280@nixpkgs.nixlore.dev>
+In-Reply-To: <339149@nixpkgs.nixlore.dev>
+References: <339149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339145
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339149#issuecomment-2325526280
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41e6a0a1e16083a244d0bd8b9f291c69cd243083.
+Welcome to nixpkgs! Please follow the commit message guidelines in [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). You should also edit the PR title to match the new commit message.
+
+As an example, your commit message can be something like this: `sheldon: enable on all platforms`

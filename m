@@ -1,28 +1,92 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _86Box-with-roms: 4.2 -> 4.2.1
-Date: Tue, 03 Sep 2024 21:33:16 +0000
-Message-ID: <339222.c2327478070@nixpkgs.nixlore.dev>
-In-Reply-To: <339222@nixpkgs.nixlore.dev>
-References: <339222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
+Date: Tue, 03 Sep 2024 21:37:32 +0000
+Message-ID: <339335.c2327485244@nixpkgs.nixlore.dev>
+In-Reply-To: <339335@nixpkgs.nixlore.dev>
+References: <339335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339222#issuecomment-2327478070
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#issuecomment-2327485244
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jchv Found this, I wonder if that is still the case:
+Result of `nixpkgs-review pr 339335` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/how-to-deal-with-two-versions-of-a-package-in-by-name/40841/4
+  1 package marked as broken and skipped:
 
-On my end, I would not mind using...
+- naps2
 
-```nix
-(_86Box.override {
-    unfreeEnableRoms = true;
-    unfreeEnableDiscord = true;
- })
- ```
- 
- ...directly, if we cannot have aliases.
+  70 packages built:
+
+- ArchiSteamFarm
+- am2rlauncher
+- avalonia-ilspy
+- beatsabermodmanager
+- bicep
+- blendfarm
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- dotnet-outdated
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- jackett
+- jellyfin
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- networkminer
+- nexusmods-app
+- nexusmods-app-unfree
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- pablodraw
+- parabolic
+- pbm
+- pinta
+- pupdate
+- recyclarr
+- retrospy
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- sonarr
+- tagger
+- technitium-dns-server
+- tone
+- torrentstream
+- wiseunpacker

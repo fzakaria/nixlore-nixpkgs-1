@@ -1,47 +1,41 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskellPackages.diohsc: unbreak
-Date: Tue, 03 Sep 2024 17:51:19 +0000
-Message-ID: <339302.patch.84d63aeb6b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Regenerate hackage-packages
+Date: Tue, 03 Sep 2024 17:51:20 +0000
+Message-ID: <339302.patch.85fcc86a724b@nixpkgs.nixlore.dev>
 In-Reply-To: <339302@nixpkgs.nixlore.dev>
 References: <339302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339302/commits/84d63aeb6b1f48cfd94c650c19250ae7de790757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339302/commits/85fcc86a724bd1548b6c2936174fa1e7782fcef0
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/hackage-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 23139af6fda2..b35c954b3ffa 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2044,6 +2044,11 @@ self: super: {
-     tls = self.tls_2_0_6;
-   });
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ab91a00f78d3..cc0445bde58f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -90550,9 +90550,7 @@ self: {
+        ];
+        description = "Gemini client";
+        license = lib.licenses.gpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "diohsc";
+-       broken = true;
+      }) {};
  
-+  # Requests version 2 of tls
-+  diohsc = super.diohsc.overrideScope (self: super: {
-+    tls = self.tls_2_0_6;
-+  });
-+
-   # Need https://github.com/obsidiansystems/cli-extras/pull/12 and more
-   cli-extras = doJailbreak super.cli-extras;
+   "diophantine" = callPackage
+@@ -153530,7 +153528,7 @@ self: {
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+        broken = true;
+-     }) {inherit (pkgs) fam;};
++     }) {fam = null;};
  
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index f76679137c90..ae2fbe6a6ef7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1319,7 +1319,6 @@ broken-packages:
-   - dijkstra-simple # failure in job https://hydra.nixos.org/build/233218373 at 2023-09-02
-   - DimensionalHash # failure in job https://hydra.nixos.org/build/233230945 at 2023-09-02
-   - dino # failure in job https://hydra.nixos.org/build/252725815 at 2024-03-16
--  - diohsc # failure in job https://hydra.nixos.org/build/259625302 at 2024-05-15
-   - diophantine # failure in job https://hydra.nixos.org/build/233229215 at 2023-09-02
-   - diplomacy # failure in job https://hydra.nixos.org/build/233207895 at 2023-09-02
-   - direct-binary-files # failure in job https://hydra.nixos.org/build/233246387 at 2023-09-02
+   "hlibgit2" = callPackage
+     ({ mkDerivation, base, bindings-DSL, git, openssl, process, zlib }:

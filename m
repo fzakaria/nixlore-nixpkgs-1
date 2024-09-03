@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei-templates: 9.9.3 -> 9.9.4
-Date: Tue, 03 Sep 2024 22:25:03 +0000
-Message-ID: <339174.merged.1725402303@nixpkgs.nixlore.dev>
-In-Reply-To: <339174@nixpkgs.nixlore.dev>
-References: <339174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: 2.2.3 -> 2.3
+Date: Tue, 03 Sep 2024 22:33:08 +0000
+Message-ID: <339216.c2327555901@nixpkgs.nixlore.dev>
+In-Reply-To: <339216@nixpkgs.nixlore.dev>
+References: <339216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339174
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339216#issuecomment-2327555901
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03a8d4ed4a7f1aeac52134d528bd97cf40d6aa1e.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
-Date: Tue, 03 Sep 2024 18:09:25 +0000
-Message-ID: <338962.merged.1725386965@nixpkgs.nixlore.dev>
-In-Reply-To: <338962@nixpkgs.nixlore.dev>
-References: <338962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: be nicer when overrideAttrs clears passthru
+Date: Tue, 03 Sep 2024 18:50:33 +0000
+Message-ID: <339042.r2278217280@nixpkgs.nixlore.dev>
+In-Reply-To: <339042@nixpkgs.nixlore.dev>
+References: <339042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339042#pullrequestreview-2278217280
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e2566ea2bf25af8b94d733bd610361226b09053.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>

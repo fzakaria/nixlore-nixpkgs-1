@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [v2] rust: Write to .cargo/config.toml instead of .cargo/config
-Date: Tue, 03 Sep 2024 16:29:10 +0000
-Message-ID: <331167.c2326955541@nixpkgs.nixlore.dev>
-In-Reply-To: <331167@nixpkgs.nixlore.dev>
-References: <331167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Tue, 03 Sep 2024 16:57:09 +0000
+Message-ID: <331150.c2327010902@nixpkgs.nixlore.dev>
+In-Reply-To: <331150@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331167#issuecomment-2326955541
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2327010902
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an improvement over the status quo either way, but: this doesn’t adjust the `fetchCargoTarball` behaviour, which is good, but that means it’s still writing to the deprecated location. Doesn’t that mean we’ll still get warnings if we don’t `mv` or `ln` it in the build hooks? Do we not use those files at all somehow?
+I've bumped to 0.6.0. You'll have to remove `~/.local/{share,state}/NexusMods.App` to test it, since this version crashes when an old version's config exists, however we still have the same issue with Avalonia...

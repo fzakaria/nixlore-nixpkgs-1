@@ -1,53 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.lightning-utilities: 0.11.6 -> 0.11.7
-Date: Tue, 03 Sep 2024 15:32:04 +0000
-Message-ID: <339111.c2326828022@nixpkgs.nixlore.dev>
-In-Reply-To: <339111@nixpkgs.nixlore.dev>
-References: <339111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/*: use pipewire by default
+Date: Tue, 03 Sep 2024 15:33:25 +0000
+Message-ID: <339209.rc1742278058@nixpkgs.nixlore.dev>
+In-Reply-To: <339209.rc1741782695@nixpkgs.nixlore.dev>
+References: <339209@nixpkgs.nixlore.dev> <339209.rc1741782695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339111#issuecomment-2326828022
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209#discussion_r1742278058
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339111` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -33,7 +33,11 @@ with lib;
+>    powerManagement.enable = true;
+>  
+>    # Enable sound in graphical iso's.
+> -  hardware.pulseaudio.enable = true;
+> +  services.pipewire = {
+> +    enable = true;
+> +    pulse.enable = true;
+> +    alsa.enable = true;
 
-  18 packages marked as broken and skipped:
+I worry that if we don’t switch the installed systems too people might reboot into a muted system anyway.
 
-- piper-train
-- piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.rising
-- python312Packages.rising.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  14 packages built:
-
-- python311Packages.lightning-utilities
-- python311Packages.lightning-utilities.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.rising
-- python311Packages.rising.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.lightning-utilities
-- python312Packages.lightning-utilities.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
+I think we’re long overdue to switch to PipeWire by default across the board.

@@ -1,44 +1,33 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] SDL_classic: red-alias it to SDL1
-Date: Tue, 03 Sep 2024 18:22:00 +0000
-Message-ID: <339311.patch.27e300bca20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] rott: update commentary citing SDL_classic
+Date: Tue, 03 Sep 2024 18:22:01 +0000
+Message-ID: <339311.patch.36d40dfc4857@nixpkgs.nixlore.dev>
 In-Reply-To: <339311@nixpkgs.nixlore.dev>
 References: <339311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339311/commits/27e300bca20e24dd7731b565293d9cefde92c595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339311/commits/36d40dfc48572c967117a38914e394e92869af94
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ pkgs/games/rott/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dd4bc389b81e..ab9843ac0e3d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1371,6 +1371,7 @@ mapAliases ({
+diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
+index 534f14bcb289..e678994e47f0 100644
+--- a/pkgs/games/rott/default.nix
++++ b/pkgs/games/rott/default.nix
+@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
+     "SHAREWARE=${if buildShareware then "1" else "0"}"
+   ];
  
-   ### S ###
- 
-+  SDL_classic = SDL1; # Added 2024-09-03
-   s2n = s2n-tls; # Added 2021-03-03
-   sandboxfs = throw "'sandboxfs' has been removed due to being unmaintained, consider using linux namespaces for sandboxing instead"; # Added 2024-06-06
-   sane-backends-git = sane-backends; # Added 2021-02-19
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1167731903c5..e8d5c39f9287 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23449,8 +23449,6 @@ with pkgs;
- 
-   SDL = SDL1;
- 
--  SDL_classic = SDL1;
--
-   SDL2 = callPackage ../development/libraries/SDL2 {
-     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
-   };
+-  # when using SDL_compat instead of SDL_classic, SDL_mixer isn't correctly
+-  # detected, but there is no harm just specifying it
++  # when using SDL_compat instead of SDL1, SDL_mixer isn't correctly detected,
++  # but there is no harm just specifying it
+   env.NIX_CFLAGS_COMPILE = toString [
+     "-I${lib.getDev SDL_mixer}/include/SDL"
+   ];

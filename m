@@ -1,27 +1,33 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openmw: fix missing collada model file parsing
-Date: Tue, 03 Sep 2024 06:01:26 +0000
-Message-ID: <339058.c2325667225@nixpkgs.nixlore.dev>
-In-Reply-To: <339058@nixpkgs.nixlore.dev>
-References: <339058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.4.1 -> 0.4.3
+Date: Tue, 03 Sep 2024 06:02:23 +0000
+Message-ID: <339151.c2325668432@nixpkgs.nixlore.dev>
+In-Reply-To: <339151@nixpkgs.nixlore.dev>
+References: <339151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339058#issuecomment-2325667225
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339151#issuecomment-2325668432
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It have the same soname? Haven't checked, but it didn't seems to compile (will take a quick look, but didn't produced the dae OSG plugin). And the change to OSG OpenMW's fork is to fix some bugs mostly related to Collada too. I've done some test, and it seems to work well (both the example suite and vanilla).
+Result of `nixpkgs-review pr 339151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(thought OpenMW lack a test suite, so it's not that expamsive)
+  4 packages marked as broken and skipped:
 
-3 sept. 2024 07:57:09 K900 ***@***.***>:
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
 
-> 
-> It does provide the same soname, but I guess that's not enough then? If that's the case, mea culpa. However: are all of these changes actually necessary for it to work? I feel like the changes to openmw itself may be unrelated?
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/339058#issuecomment-2325660010], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AFMKJZAEKLMIOYZUHF7SHNLZUVFMXAVCNFSM6AAAAABNQVQVHGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDGMRVGY3DAMBRGA].
-> You are receiving this because you authored the thread.
->
+  8 packages built:
+
+- hatch
+- hatch.dist
+- openllm
+- openllm.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

@@ -1,15 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] jupyter updates 2024-09-01
-Date: Tue, 03 Sep 2024 03:59:04 +0000
-Message-ID: <338730.merged.1725335944@nixpkgs.nixlore.dev>
-In-Reply-To: <338730@nixpkgs.nixlore.dev>
-References: <338730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
+Date: Tue, 03 Sep 2024 03:59:25 +0000
+Message-ID: <338744.rc1741396569@nixpkgs.nixlore.dev>
+In-Reply-To: <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
+References: <338744@nixpkgs.nixlore.dev> <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338730
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744#discussion_r1741396569
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ce5cba16223469f775c73031901c32f780e2790.
+> diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-j67+T+2hHtzXAcbOnh3eihOYq0Fp6XxBV2Dxw/hsncg=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    pnpm.configHook
+> +    copyDesktopItems
+
+```suggestion
+
+```
+
+What is it using for？

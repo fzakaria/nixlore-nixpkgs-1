@@ -1,17 +1,17 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastapi: fix name clash with fastapi-cli
-Date: Tue, 03 Sep 2024 12:49:03 +0000
-Message-ID: <338952.c2326441221@nixpkgs.nixlore.dev>
-In-Reply-To: <338952@nixpkgs.nixlore.dev>
-References: <338952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_27: 27.1.1 -> 27.2.0
+Date: Tue, 03 Sep 2024 12:51:36 +0000
+Message-ID: <338938.r2277349412@nixpkgs.nixlore.dev>
+In-Reply-To: <338938@nixpkgs.nixlore.dev>
+References: <338938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338952#issuecomment-2326441221
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338938#pullrequestreview-2277349412
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alternative I could see would be to remove the `fastapi` executable from fastapi-cli instead of fastapi, as fastapi-cli is being used as a module in fastapi. That would avoid breaking uses-cases like `nix run nixpkgs#python3Packages.fastapi`.
+Approved.
 
-EDIT: Or rename the `fastapi` executable from fastapi-cli to `fastapi-cli`
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

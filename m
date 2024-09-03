@@ -1,15 +1,29 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_input-leap_unstable-2023-12-27_=E2=86=92_v3?= =?utf-8?q?.0.1?=
-Date: Tue, 03 Sep 2024 08:26:34 +0000
-Message-ID: <338230.c2325904333@nixpkgs.nixlore.dev>
-In-Reply-To: <338230@nixpkgs.nixlore.dev>
-References: <338230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsers: init at 0.5.8
+Date: Tue, 03 Sep 2024 09:27:12 +0000
+Message-ID: <338358.rc1741736613@nixpkgs.nixlore.dev>
+In-Reply-To: <338358.patch.de1ce9394272@nixpkgs.nixlore.dev>
+References: <338358@nixpkgs.nixlore.dev> <338358.patch.de1ce9394272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338230#issuecomment-2325904333
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338358#discussion_r1741736613
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Input Leap has no release yet, and I'm not comfortable with it being packaged as a Git release right now. I would rather we waited. There is _no_ ETA for a release.
+> diff --git a/pkgs/by-name/br/browsers/package.nix b/pkgs/by-name/br/browsers/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  postInstall = ''
+> +    install -m 444 \
+> +        -D extra/linux/dist/software.Browsers.template.desktop \
+> +        -t $out/share/applications
+> +    mv $out/share/applications/software.Browsers.template.desktop $out/share/applications/software.Browsers.desktop
+> +    substituteInPlace \
+> +        $out/share/applications/software.Browsers.desktop \
+> +        --replace 'Exec=€ExecCommand€' 'Exec=${pname} %u'
+
+```suggestion
+        --replace-fail 'Exec=€ExecCommand€' 'Exec=${pname} %u'
+```

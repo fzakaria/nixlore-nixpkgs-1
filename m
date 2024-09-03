@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.prefixed: 0.8.0 -> 0.9.0
-Date: Tue, 03 Sep 2024 03:47:15 +0000
-Message-ID: <339161.patch.5802eb825e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <339161@nixpkgs.nixlore.dev>
-References: <339161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
+Date: Tue, 03 Sep 2024 03:47:31 +0000
+Message-ID: <339076.c2325552485@nixpkgs.nixlore.dev>
+In-Reply-To: <339076@nixpkgs.nixlore.dev>
+References: <339076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339161/commits/5802eb825e9ad3401da2cb5b5fff93441750a893
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#issuecomment-2325552485
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prefixed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@PerchunPak thanks for opening the PR and apologies for my carelessness breaking people's setups!
 
-diff --git a/pkgs/development/python-modules/prefixed/default.nix b/pkgs/development/python-modules/prefixed/default.nix
-index 8b0509006a6e..c869b7c2e04b 100644
---- a/pkgs/development/python-modules/prefixed/default.nix
-+++ b/pkgs/development/python-modules/prefixed/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "prefixed";
--  version = "0.8.0";
-+  version = "0.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-E1uT1NGKLKSSQ8xbYvegKWl1nhcBNc0BIXWfSmZs02k=";
-+    hash = "sha256-FkQD+p68gygLvEcF9LJDoog34WQxC05lw4zKseuv7rM=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+The PR looks good, was pretty much exactly what I had in mind as well. Do you know what would happen before https://github.com/NixOS/nixpkgs/pull/319233 if multiple grammars with the same name were included? I'm assuming it would take the _last_ grammar in the list (the last one to overwrite with `cp`) so we can get the same semantics with `ln -sf`, and people seemed to be fine with this. 
+
+> > I think ln -sf would be best because then it would be guaranteed to filter ALL cases where the collision would have occured, as hacky as it feels.
+> 
+> I don't think so, yes it filters all cases, but it actually just silently fails (who knows which grammar it will choose?). I think norg overlay should use grammar from nixpkgs or somehow remove nixpkgs' norg grammar. Will explore solutions tomorrow
+
+I agree that we can do better than silently overwriting. I don't personally use alternative tree-sitter grammars, and don't have much of an opinion so I'll defer to @BirdeeHub who seems to know more about this. My personal opinion is that builds failing seem to be more annoying than using the wrong grammar, and if one is so picky about tree-sitter grammars then one can manage the plugins outside of the `nvim-treesitter.withAllGrammars` mechanism.

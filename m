@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "EmanuelM153" <EmanuelM153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-call: 0.5.16 -> 0.6.3
-Date: Tue, 03 Sep 2024 03:11:36 +0000
-Message-ID: <336823.c2325529319@nixpkgs.nixlore.dev>
-In-Reply-To: <336823@nixpkgs.nixlore.dev>
-References: <336823@nixpkgs.nixlore.dev>
+Subject: Re: vscodium last update broke multiple extentions
+Date: Tue, 03 Sep 2024 04:43:45 +0000
+Message-ID: <336977.c2325592233@nixpkgs.nixlore.dev>
+In-Reply-To: <336977@nixpkgs.nixlore.dev>
+References: <336977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336823#issuecomment-2325529319
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336977#issuecomment-2325592233
+X-GitHub-Login: EmanuelM153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4507
+This bug happens with vscode version 1.92.2, with extensions pkgs.vscode-extensions.vscjava.vscode-java-pack and pkgs.vscode-extensions.redhat.java, however with vscodium it works fine.
+Should I create a separate issue?

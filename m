@@ -1,17 +1,24 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 2
-Date: Tue, 03 Sep 2024 16:19:44 +0000
-Message-ID: <335618.c2326936584@nixpkgs.nixlore.dev>
-In-Reply-To: <335618@nixpkgs.nixlore.dev>
-References: <335618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
+Date: Tue, 03 Sep 2024 16:21:39 +0000
+Message-ID: <335751.rc1742345240@nixpkgs.nixlore.dev>
+In-Reply-To: <335751.patch.ec696bd85de1@nixpkgs.nixlore.dev>
+References: <335751@nixpkgs.nixlore.dev> <335751.patch.ec696bd85de1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618#issuecomment-2326936584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#discussion_r1742345240
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Both are issues. I'm asking for the script so we know the magnitude of the mistake.
+> diff --git a/doc/hooks/tauri.section.md b/doc/hooks/tauri.section.md
+> @@ -0,0 +1,108 @@
+> +# cargo-tauri.hook {#tauri-hook}
+> +
+> +[Tauri](https://tauri.app/) is a framework for building smaller, faster, and
+> +more secure desktop applications with a web frontend
 
-I asked Felix (@Stunkymonkey) for the same thing and received this: https://github.com/NixOS/nixpkgs/pull/335603#issuecomment-2303044418
+```suggestion
+more secure desktop applications with a web frontend.
+```

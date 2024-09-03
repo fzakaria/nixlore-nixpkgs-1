@@ -1,15 +1,18 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "davidsierradz" <davidsierradz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-call: 0.5.16 -> 0.6.3
-Date: Tue, 03 Sep 2024 19:40:27 +0000
-Message-ID: <336823.merged.1725392427@nixpkgs.nixlore.dev>
-In-Reply-To: <336823@nixpkgs.nixlore.dev>
-References: <336823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-fingers: 2.1.1 -> 2.2.2
+Date: Tue, 03 Sep 2024 23:54:10 +0000
+Message-ID: <336863.c2327643837@nixpkgs.nixlore.dev>
+In-Reply-To: <336863@nixpkgs.nixlore.dev>
+References: <336863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336823
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336863#issuecomment-2327643837
+X-GitHub-Login: davidsierradz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 939b9e5d54472940ebda35619cdddb8c2c811d46.
+> Also in the previous PR the reviewer suggested that tests and source code can be removed.
+https://github.com/NixOS/nixpkgs/pull/280173#discussion_r1448437864
+
+Thanks, done

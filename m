@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
-Date: Tue, 03 Sep 2024 19:12:32 +0000
-Message-ID: <337542.rc1742549537@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 19:18:44 +0000
+Message-ID: <337542.rc1742557641@nixpkgs.nixlore.dev>
 In-Reply-To: <337542.rc1742003502@nixpkgs.nixlore.dev>
 References: <337542@nixpkgs.nixlore.dev> <337542.rc1742003502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#discussion_r1742549537
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#discussion_r1742557641
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -buildPythonPackage rec {
 > +python3Packages.buildPythonApplication rec {
 
-If its an app, maybe it should have a meta.mainProgram ?
+okay, let me add mainProgram meta.

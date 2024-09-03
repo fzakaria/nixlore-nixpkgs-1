@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailmap: remap goatastronaut0212's email
-Date: Tue, 03 Sep 2024 04:23:05 +0000
-Message-ID: <339164.merged.1725337385@nixpkgs.nixlore.dev>
-In-Reply-To: <339164@nixpkgs.nixlore.dev>
-References: <339164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
+Date: Tue, 03 Sep 2024 04:23:45 +0000
+Message-ID: <339076.r2276372568@nixpkgs.nixlore.dev>
+In-Reply-To: <339076@nixpkgs.nixlore.dev>
+References: <339076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339164
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#pullrequestreview-2276372568
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45508c1098a3fb7140ae3d86414cee8f5ee7511c.
+Approved.
+
+Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>

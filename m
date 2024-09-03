@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: fix CMake target include dirs
-Date: Tue, 03 Sep 2024 11:50:03 +0000
-Message-ID: <328851.c2326321527@nixpkgs.nixlore.dev>
-In-Reply-To: <328851@nixpkgs.nixlore.dev>
-References: <328851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {ghc,haskellPackages}: first pass at working on FreeBSD
+Date: Tue, 03 Sep 2024 14:58:43 +0000
+Message-ID: <328785.rc1742225170@nixpkgs.nixlore.dev>
+In-Reply-To: <328785.patch.ae4d6326b052@nixpkgs.nixlore.dev>
+References: <328785@nixpkgs.nixlore.dev> <328785.patch.ae4d6326b052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328851#issuecomment-2326321527
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328785#discussion_r1742225170
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1147,6 +1147,14 @@ self: super: {
+>    digestive-functors-blaze = doJailbreak super.digestive-functors-blaze;
+>    digestive-functors = doJailbreak super.digestive-functors;
+>  
+> +  # https://github.com/TeofilC/digest/pull/13
+> +  # this patch is nixpkgs specific, since we have no "base system"
+> +  digest = super.digest.overrideAttrs {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4512
+- Please fetch and apply pathces over ad hoc changing files since it's more maintainable.
+- All overrides on Haskell derivations need to use the `overrideCabal` function or further override revert any changes.

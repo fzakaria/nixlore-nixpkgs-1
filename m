@@ -1,21 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
-Date: Tue, 03 Sep 2024 01:46:45 +0000
-Message-ID: <335751.c2325456401@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 03:34:42 +0000
+Message-ID: <335751.c2325544203@nixpkgs.nixlore.dev>
 In-Reply-To: <335751@nixpkgs.nixlore.dev>
 References: <335751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#issuecomment-2325456401
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#issuecomment-2325544203
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do we move this forward ?
+The test app was replaced by an example app on upstream, but that was removed in https://github.com/tauri-apps/tauri/pull/10743
 
-@philiptaron youre against the adding of test app fo nixpkgs , is that correct ?
-I understand this was added as an example for how to use cargohook , or did i misunderstand ? 
-Would the path forward be to improve documentation and remove test app ?
-
-I dont have any strong opinons either ways, just trying to brainstorm a path to merging
+And the location of cargo-tauri has changed (https://github.com/tauri-apps/tauri/pull/10796), so I think it would be good to update it anyway.

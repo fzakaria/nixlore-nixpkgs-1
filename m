@@ -1,27 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
-Date: Tue, 03 Sep 2024 17:52:20 +0000
-Message-ID: <338962.rc1742455337@nixpkgs.nixlore.dev>
-In-Reply-To: <338962.rc1742238053@nixpkgs.nixlore.dev>
-References: <338962@nixpkgs.nixlore.dev> <338962.rc1742238053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: add additional nvidia options
+Date: Tue, 03 Sep 2024 17:54:52 +0000
+Message-ID: <338687.rc1742458138@nixpkgs.nixlore.dev>
+In-Reply-To: <338687.rc1742019992@nixpkgs.nixlore.dev>
+References: <338687@nixpkgs.nixlore.dev> <338687.rc1742019992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962#discussion_r1742455337
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338687#discussion_r1742458138
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-> @@ -38,34 +40,51 @@ let
-> [...]
-> -    substituteInPlace mkosi/qemu.py \
-> -      --replace-fail "usr/share/qemu/firmware" "${qemu}/share/qemu/firmware"
-> +  patches =
-> +    [
-> +      (replaceVars ./0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch {
-> +        UKIFY = "${systemdForMkosi}/lib/systemd/ukify";
-> +        PYTHON_PEFILE = "${python3pefile}/bin/python3.12";
-> +        MKOSI_SANDBOX = "~MKOSI_SANDBOX~"; # to satisfy replaceVars, will be replaced in postPatch
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, stdenv, buildPackages, removeReferencesTo, addDriverRunpath, pkg-config, perl, texinfo, texinfo6, yasm
+> +{ lib, config, stdenv, buildPackages, removeReferencesTo, addDriverRunpath, pkg-config, perl, texinfo, texinfo6, yasm
 
-I made a PR to implement this behavior.
+I think adding that as an option would be a bit confusing, as we already support some cuda features on our full FFmpeg version.

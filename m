@@ -1,33 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] doc/rl-2411: add PipeWire note
-Date: Tue, 03 Sep 2024 09:15:14 +0000
-Message-ID: <339209.patch.63222b4c816a@nixpkgs.nixlore.dev>
-In-Reply-To: <339209@nixpkgs.nixlore.dev>
-References: <339209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] amazon-ssm-agent: substitute --replace with --replace-fail
+Date: Tue, 03 Sep 2024 09:18:24 +0000
+Message-ID: <339210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209/commits/63222b4c816ac912868ed18f715be3a9ad90fd06
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339210
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #337268.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 864a96897211..3b60bcd95796 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -31,6 +31,10 @@
-   Users can use it by `services.displayManager.ly.enable` and config it by
-   `services.displayManager.ly.settings` to generate `/etc/ly/config.ini`
- 
-+- The default sound server for most graphical sessions has been switched from PulseAudio to PipeWire.
-+  Users that want to keep PulseAudio will want to set `services.pipewire.enable = false;` and `hardware.pulseaudio.enable = true;`.
-+  There is currently no plan to fully deprecate and remove PulseAudio, however, PipeWire should generally be preferred for new installs.
-+
- ## New Modules {#sec-release-24.11-new-modules}
- 
- - [TaskChampion Sync-Server](https://github.com/GothenburgBitFactory/taskchampion-sync-server), a [Taskwariror 3](https://taskwarrior.org/docs/upgrade-3/) sync server, replacing Taskwarrior 2's sync server named [`taskserver`](https://github.com/GothenburgBitFactory/taskserver).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339210
+base-commit: cf72c84f471082c7febd08c7a2bac196b0b6b37c

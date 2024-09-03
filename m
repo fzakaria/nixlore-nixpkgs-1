@@ -1,18 +1,27 @@
-From: "yasunori0418" <yasunori0418@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheldon: enable on unix platforms
-Date: Tue, 03 Sep 2024 04:58:31 +0000
-Message-ID: <339149.c2325603454@nixpkgs.nixlore.dev>
-In-Reply-To: <339149@nixpkgs.nixlore.dev>
-References: <339149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Tue, 03 Sep 2024 05:07:51 +0000
+Message-ID: <339136.rc1741431042@nixpkgs.nixlore.dev>
+In-Reply-To: <339136.rc1741389467@nixpkgs.nixlore.dev>
+References: <339136@nixpkgs.nixlore.dev> <339136.rc1741389467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339149#issuecomment-2325603454
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#discussion_r1741431042
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @yasunori0418 We must ask the maintainers if they can maintain darwin. If not, you can help with this.
+> diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-0.2.1-py2.py3-none-macosx_11_0_arm64.whl";
+> +        hash = lib.fakeHash;
+> +      };
+> +    }
+> +    ."${system}" or (throw "Unsupported system for ${pname}: ${system}");
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +  buildInputs = [
 
-The Mac book I'm currently using is not personally owned but by a company, so it's difficult to continue using it for package maintenance and become a maintainer...
-I'm sorry that I can't help you as a maintainer.
+Done!

@@ -1,34 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.pysigma-pipeline-crowdstrike: refactor
-Date: Tue, 03 Sep 2024 19:37:07 +0000
-Message-ID: <339325.patch.dca916e6a7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.pysigma-pipeline-crowdstrike: disable failing test
+Date: Tue, 03 Sep 2024 19:37:08 +0000
+Message-ID: <339325.patch.0a3ad55f83a3@nixpkgs.nixlore.dev>
 In-Reply-To: <339325@nixpkgs.nixlore.dev>
 References: <339325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339325/commits/dca916e6a7bddad9fd5843343daf4652fc89b141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339325/commits/0a3ad55f83a39821828d34a84477ce5cd5ee589b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-pipeline-crowdstrike/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysigma-pipeline-crowdstrike/default.nix  | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix b/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix
-index 8acb5470019e..80f5e8d9b1cd 100644
+index 80f5e8d9b1cd..89708f443d1b 100644
 --- a/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix
 +++ b/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix
-@@ -22,9 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-0uSoZC2cUgdOGE5saLlx5n0gbVPX61kkASCBFD4F5QM=";
-   };
+@@ -30,6 +30,11 @@ buildPythonPackage rec {
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   pythonImportsCheck = [ "sigma.pipelines.crowdstrike" ];
  
--  propagatedBuildInputs = [ pysigma ];
-+  dependencies = [ pysigma ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
++  disabledTests = [
++    # Windows binary not mocked
++    "test_crowdstrike_pipeline_parentimage"
++  ];
++
+   meta = with lib; {
+     description = "Library to support CrowdStrike pipeline for pySigma";
+     homepage = "https://github.com/SigmaHQ/pySigma-pipeline-crowdstrike";

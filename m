@@ -1,42 +1,42 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: continue finessing the text and names for nixpkgs-vet
-Date: Tue, 03 Sep 2024 21:14:39 +0000
-Message-ID: <339354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: continue finessing the text and names for nixpkgs-vet
+Date: Tue, 03 Sep 2024 21:14:40 +0000
+Message-ID: <339354.patch.cc45e69475de@nixpkgs.nixlore.dev>
+In-Reply-To: <339354@nixpkgs.nixlore.dev>
+References: <339354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339354/commits/cc45e69475dedd3e97192ceef4d744a2ecfd967d
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow-on from https://github.com/NixOS/nixpkgs/pull/339119; see https://github.com/NixOS/nixpkgs/pull/339119#discussion_r1742688385 for rationale.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/339354
-base-commit: 8119f8743a58a3379bd69454d7ce514da2200a73
+ .github/workflows/nixpkgs-vet.yml | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+index 31bca993187c..4f244b94feff 100644
+--- a/.github/workflows/nixpkgs-vet.yml
++++ b/.github/workflows/nixpkgs-vet.yml
+@@ -1,6 +1,8 @@
+-# Checks pkgs/by-name (see pkgs/by-name/README.md) using the `nixpkgs-vet` tool (see https://github.com/NixOS/nixpkgs-vet)
++# `nixpkgs-vet` is a tool to vet Nixpkgs: its architecture, package structure, and more.
++# Among other checks, it makes sure that `pkgs/by-name` (see `../../pkgs/by-name/README.md`) follows the validity rules outlined in [RFC 140](https://github.com/NixOS/rfcs/pull/140).
+ # When you make changes to this workflow, please also update `ci/nixpkgs-vet.sh` to reflect the impact of your work to the CI.
+-name: Check pkgs/by-name
++# See https://github.com/NixOS/nixpkgs-vet for details on the tool and its checks.
++name: Vet nixpkgs
+ 
+ on:
+   # Using pull_request_target instead of pull_request avoids having to approve first time contributors.
+@@ -18,7 +20,7 @@ permissions: {}
+ 
+ jobs:
+   check:
+-    name: pkgs-by-name-check
++    name: nixpkgs-vet
+     # This needs to be x86_64-linux, because we depend on the tooling being pre-built in the GitHub releases.
+     runs-on: ubuntu-latest
+     # This should take 1 minute at most, but let's be generous. The default of 6 hours is definitely too long.

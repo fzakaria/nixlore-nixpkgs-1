@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/nixpkgs-vet: 0.1.2 -> 0.1.4
-Date: Tue, 03 Sep 2024 18:30:50 +0000
-Message-ID: <339119.rc1742499396@nixpkgs.nixlore.dev>
-In-Reply-To: <339119.rc1741293447@nixpkgs.nixlore.dev>
-References: <339119@nixpkgs.nixlore.dev> <339119.rc1741293447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendme: 0.14.0 -> 0.15.0
+Date: Tue, 03 Sep 2024 18:30:54 +0000
+Message-ID: <339168.merged.1725388254@nixpkgs.nixlore.dev>
+In-Reply-To: <339168@nixpkgs.nixlore.dev>
+References: <339168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339119#discussion_r1742499396
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339168
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/check-by-name.sh b/maintainers/scripts/check-by-name.sh
-
-I think I'll follow this advice and keep it until https://nixpk.gs/pr-tracker.html?pr=339119 makes it to the various channels.
+Merged into master as f79ee9d6f2fac5e8223fd49cf35b19ada3555a7a.

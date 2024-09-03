@@ -1,92 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
-Date: Tue, 03 Sep 2024 21:37:32 +0000
-Message-ID: <339335.c2327485244@nixpkgs.nixlore.dev>
-In-Reply-To: <339335@nixpkgs.nixlore.dev>
-References: <339335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: remove config.avahi
+Date: Tue, 03 Sep 2024 21:38:26 +0000
+Message-ID: <339339.c2327486401@nixpkgs.nixlore.dev>
+In-Reply-To: <339339@nixpkgs.nixlore.dev>
+References: <339339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#issuecomment-2327485244
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339339#issuecomment-2327486401
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339335` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- naps2
-
-  70 packages built:
-
-- ArchiSteamFarm
-- am2rlauncher
-- avalonia-ilspy
-- beatsabermodmanager
-- bicep
-- blendfarm
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- depotdownloader
-- dotnet-outdated
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- ilspycmd
-- jackett
-- jellyfin
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- omnisharp-roslyn
-- opentabletdriver
-- openutau
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pupdate
-- recyclarr
-- retrospy
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- tagger
-- technitium-dns-server
-- tone
-- torrentstream
-- wiseunpacker
+I think the difference is that it was intentional that it would apply to the `*Support`s.

@@ -1,27 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-skip: init at 1.0.1
-Date: Tue, 03 Sep 2024 08:37:21 +0000
-Message-ID: <339027.rc1741662467@nixpkgs.nixlore.dev>
-In-Reply-To: <339027.patch.268db320794c@nixpkgs.nixlore.dev>
-References: <339027@nixpkgs.nixlore.dev> <339027.patch.268db320794c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json2ts: init at v15.0.2
+Date: Tue, 03 Sep 2024 08:38:19 +0000
+Message-ID: <339040.c2325928194@nixpkgs.nixlore.dev>
+In-Reply-To: <339040@nixpkgs.nixlore.dev>
+References: <339040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339027#discussion_r1741662467
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339040#issuecomment-2325928194
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ani-skip/package.nix b/pkgs/by-name/an/ani-skip/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    install -D skip.lua $out/share/mpv/scripts/skip.lua
-> +    install -Dm 755 ani-skip $out/bin/ani-skip
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  postFixup = ''
-> +    sed -i "s,\(--script-opts=%s\),--script=$out/share/mpv/scripts/skip.lua \1," $out/bin/ani-skip
-
-Would be better to use`substituteInPlace` here instead of `sed`. Generally more readable syntax.
+Ah the meta conventions ^^. Messed up the names.

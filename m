@@ -1,41 +1,31 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/85] Regenerate hackage-packages
-Date: Tue, 03 Sep 2024 15:11:14 +0000
-Message-ID: <339272.patch.85fcc86a724b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/85] Add info about override removal
+Date: Tue, 03 Sep 2024 15:11:15 +0000
+Message-ID: <339272.patch.bfc503e1bec3@nixpkgs.nixlore.dev>
 In-Reply-To: <339272@nixpkgs.nixlore.dev>
 References: <339272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/85fcc86a724bd1548b6c2936174fa1e7782fcef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/bfc503e1bec3d68073831b54438207fa56431a28
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/hackage-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ab91a00f78d3..cc0445bde58f 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -90550,9 +90550,7 @@ self: {
-        ];
-        description = "Gemini client";
-        license = lib.licenses.gpl3Only;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "diohsc";
--       broken = true;
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b35c954b3ffa..4672d23e48ca 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2044,7 +2044,7 @@ self: super: {
+     tls = self.tls_2_0_6;
+   });
  
-   "diophantine" = callPackage
-@@ -153530,7 +153528,7 @@ self: {
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
-        broken = true;
--     }) {inherit (pkgs) fam;};
-+     }) {fam = null;};
- 
-   "hlibgit2" = callPackage
-     ({ mkDerivation, base, bindings-DSL, git, openssl, process, zlib }:
+-  # Requests version 2 of tls
++  # Requests version 2 of tls, can be removed once it's the default
+   diohsc = super.diohsc.overrideScope (self: super: {
+     tls = self.tls_2_0_6;
+   });

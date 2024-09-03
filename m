@@ -1,15 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `srcOnly` does not work with `stdenvAdapters` which set `env.NIX_CFLAGS_COMPILE`
-Date: Fri, 23 Aug 2024 14:19:22 +0000
-Message-ID: <269539.c2307195258@nixpkgs.nixlore.dev>
-In-Reply-To: <269539@nixpkgs.nixlore.dev>
-References: <269539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mouse-actions-gui: init at 0.4.4
+Date: Tue, 03 Sep 2024 16:33:49 +0000
+Message-ID: <269518.merged.1725381229@nixpkgs.nixlore.dev>
+In-Reply-To: <269518@nixpkgs.nixlore.dev>
+References: <269518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269539#issuecomment-2307195258
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269518
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce with `(self: super: { stdenv = super.impureUseNativeOptimizations super.stdenv; })` as a system-level overlay.
+Merged into master as 74065337aa65213e36d20c387b3226570ed7e0bc.

@@ -1,17 +1,17 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
-Date: Tue, 03 Sep 2024 03:00:54 +0000
-Message-ID: <339059.r2276321803@nixpkgs.nixlore.dev>
-In-Reply-To: <339059@nixpkgs.nixlore.dev>
-References: <339059@nixpkgs.nixlore.dev>
+Subject: Re: Release Schedule for 24.11
+Date: Tue, 03 Sep 2024 03:02:00 +0000
+Message-ID: <339153.c2325522098@nixpkgs.nixlore.dev>
+In-Reply-To: <339153@nixpkgs.nixlore.dev>
+References: <339153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#pullrequestreview-2276321803
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339153#issuecomment-2325522098
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: schnow265 <schnow265@users.noreply.github.com>
+https://discourse.nixos.org/t/24-11-release-cycle-coming-up/51549/1

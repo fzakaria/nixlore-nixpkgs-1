@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {gjs,geocode-glib}.tests.installed-tests: Fix
-Date: Tue, 03 Sep 2024 16:39:59 +0000
-Message-ID: <338891.merged.1725381599@nixpkgs.nixlore.dev>
-In-Reply-To: <338891@nixpkgs.nixlore.dev>
-References: <338891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.8.1874 -> 4.0.9.2244
+Date: Tue, 03 Sep 2024 16:54:31 +0000
+Message-ID: <338719.merged.1725382471@nixpkgs.nixlore.dev>
+In-Reply-To: <338719@nixpkgs.nixlore.dev>
+References: <338719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338891
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338719
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5b6e67c6764ba8acd108af0e7d16a26907df9014.
+Merged into master as d52e3211304fe654f251864d6dd2cabbef321568.

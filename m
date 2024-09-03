@@ -1,76 +1,76 @@
-From: "Lin Jian" <me@linj.tech>
+From: "lomenzel" <lomenzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.p4-16-mode: fix build
-Date: Tue, 03 Sep 2024 08:56:15 +0000
-Message-ID: <339207.patch.20b6f6fa5f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <339207@nixpkgs.nixlore.dev>
-References: <339207@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.xmlschema
+Date: Tue, 03 Sep 2024 09:00:00 +0000
+Message-ID: <339208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339207/commits/20b6f6fa5f8b83710bd3de33ed255f480e8b12e4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339208
+X-GitHub-Login: lomenzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/269588786
-(cherry picked from commit 8f295e4d422130d9beba34564f37d42e33e93811)
----
- .../elisp-packages/nongnu-devel-packages.nix   | 18 +++++++++++++++++-
- .../emacs/elisp-packages/nongnu-packages.nix   | 15 +++++++++++++++
- 2 files changed, 32 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-index 01bca0ff1f8a..7b156aeaaa49 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-packages.nix
-@@ -35,7 +35,23 @@ let
- 
-       super = imported;
- 
--      overrides = { };
-+      overrides = {
-+        p4-16-mode = super.p4-16-mode.overrideAttrs {
-+          # workaround https://github.com/NixOS/nixpkgs/issues/301795
-+          prePatch = ''
-+            mkdir tmp-untar-dir
-+            pushd tmp-untar-dir
-+
-+            tar --extract --verbose --file=$src
-+            content_directory=$(echo p4-16-mode-*)
-+            cp --verbose $content_directory/p4-16-mode-pkg.el $content_directory/p4-pkg.el
-+            src=$PWD/$content_directory.tar
-+            tar --create --verbose --file=$src $content_directory
-+
-+            popd
-+          '';
-+        };
-+      };
- 
-     in
-     super // overrides
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-index beca93ea4c35..4f827f545ac6 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-@@ -30,6 +30,21 @@ self: let
-     super = imported;
- 
-     overrides = {
-+      p4-16-mode = super.p4-16-mode.overrideAttrs {
-+        # workaround https://github.com/NixOS/nixpkgs/issues/301795
-+        prePatch = ''
-+          mkdir tmp-untar-dir
-+          pushd tmp-untar-dir
-+
-+          tar --extract --verbose --file=$src
-+          content_directory=$(echo p4-16-mode-*)
-+          cp --verbose $content_directory/p4-16-mode-pkg.el $content_directory/p4-pkg.el
-+          src=$PWD/$content_directory.tar
-+          tar --create --verbose --file=$src $content_directory
-+
-+          popd
-+        '';
-+      };
-     };
- 
-   in super // overrides);
+Steps to reproduce the behavior:
+1. enable the matrix-synapse service
+
+### Build log
+```
+error: builder for '/nix/store/f7527m7lidrc8bykiqbwxwggglxxirqw-python3.12-xmlschema-3.3.2.drv' failed with exit code 1;
+       last 10 log lines:
+       >         with self.assertRaises((pickle.PicklingError, AttributeError)) as ec:
+       >             pickle.dumps(schema)
+       > >       self.assertIn("Can't pickle", str(ec.exception))
+       > E       AssertionError: "Can't pickle" not found in "Can't get local object 'TestXMLSchema10.test_pickling_subclassed_schema__issue_263.<locals>.CustomLocalXMLSchema'"
+       >
+       > tests/validators/test_schemas.py:705: AssertionError
+       > =========================== short test summary info ============================
+       > FAILED tests/validators/test_schemas.py::TestXMLSchema10::test_pickling_subclassed_schema__issue_263 - AssertionError: "Can't pickle" not found in "Can't get local object 'TestXM...
+       > FAILED tests/validators/test_schemas.py::TestXMLSchema11::test_pickling_subclassed_schema__issue_263 - AssertionError: "Can't pickle" not found in "Can't get local object 'TestXM...
+       > ========== 2 failed, 1343 passed, 19 skipped, 2 deselected in 33.36s ===========
+
+```
+### Additional context
+
+i tried to build it as dependency for matrix-synapse
+```console
+│           ┌─ ⚠ python3.12-xmlschema-3.3.2 failed with exit code 1 after ⏱ 37s in pytestCheckPhase
+│        ┌─ ⏸ python3.12-pysaml2-7.5.0
+│     ┌─ ⏸ matrix-synapse-1.113.0
+│  ┌─ ⏸ matrix-synapse-wrapped-1.113.0
+├─ ⏸ matrix-synapse-register_new_matrix_user
+```
+building manually seems to work though. i am confused
+```console
+leonard@desktop: /home/leonard
+➜   nix build nixpkgs\#python312Packages.xmlschema
+leonard@desktop: /home/leonard 
+➜   nix build nixpkgs\#matrix-synapse
+leonard@desktop: /home/leonard
+➜  
+```
+### Notify maintainers
+
+this package has no maintainer and the last change was done by a bot
+
+### Metadata
+```console
+➜   nix run nixpkgs\#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.0-rc4, NixOS, 24.11 (Vicuna), 24.11.20240824.d0e1602`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/ia1zpg1s63v6b3vin3n7bxxjgcs51s2r-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339208

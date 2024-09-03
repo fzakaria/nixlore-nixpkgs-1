@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocstrings: 0.25.2 -> 0.26.0
-Date: Tue, 03 Sep 2024 22:16:23 +0000
-Message-ID: <339271.merged.1725401783@nixpkgs.nixlore.dev>
-In-Reply-To: <339271@nixpkgs.nixlore.dev>
-References: <339271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `nix-direnv`: 3.0.5 -> 3.0.6
+Date: Tue, 03 Sep 2024 22:17:49 +0000
+Message-ID: <339358.r2278617582@nixpkgs.nixlore.dev>
+In-Reply-To: <339358@nixpkgs.nixlore.dev>
+References: <339358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339271
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339358#pullrequestreview-2278617582
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74b34d69ee146bae50ca418d24313d92439b1dd7.
+Approved.
+
+LGTM
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

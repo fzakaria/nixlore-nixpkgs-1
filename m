@@ -1,22 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freebsd: set `BOOTSTRAPPING` when building for Linux
-Date: Tue, 03 Sep 2024 02:28:51 +0000
-Message-ID: <337351.rc1741356619@nixpkgs.nixlore.dev>
-In-Reply-To: <337351.rc1730450881@nixpkgs.nixlore.dev>
-References: <337351@nixpkgs.nixlore.dev> <337351.rc1730450881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayimg: 2.3 -> 3.2
+Date: Tue, 03 Sep 2024 05:10:49 +0000
+Message-ID: <337114.merged.1725340249@nixpkgs.nixlore.dev>
+In-Reply-To: <337114@nixpkgs.nixlore.dev>
+References: <337114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337351#discussion_r1741356619
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337114
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
-> @@ -89,6 +89,7 @@ lib.makeOverridable (
->        # Since STRIP in `makeFlags` has to be a flag, not the binary itself
->        STRIPBIN = "${stdenv'.cc.bintools.targetPrefix}strip";
->      }
-> +    // lib.optionalAttrs (!stdenv.hostPlatform.isFreeBSD) { BOOTSTRAPPING = true; }
-
-I pushed an additional commit which moves all the environment variables in this file to env.
+Merged into master as 0978171bed39d91867a524e958b7c750ea03497a.

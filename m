@@ -1,15 +1,17 @@
-From: "rkunschke" <rkunschke@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_trilium-desktop_and_trilium-server_0.63.6_?= =?utf-8?q?=E2=86=92_0.90.4_from_TriliumNext?=
-Date: Tue, 03 Sep 2024 11:48:18 +0000
-Message-ID: <339039.c2326318537@nixpkgs.nixlore.dev>
-In-Reply-To: <339039@nixpkgs.nixlore.dev>
-References: <339039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: 2.6.7 -> 2.6.8
+Date: Tue, 03 Sep 2024 11:53:23 +0000
+Message-ID: <338808.c2326328589@nixpkgs.nixlore.dev>
+In-Reply-To: <338808@nixpkgs.nixlore.dev>
+References: <338808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339039#issuecomment-2326318537
-X-GitHub-Login: rkunschke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338808#issuecomment-2326328589
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eliandoran  I've created a package request now: https://github.com/NixOS/nixpkgs/issues/339237
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1939

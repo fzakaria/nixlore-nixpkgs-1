@@ -1,42 +1,40 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: continue finessing the text and names for nixpkgs-vet
-Date: Tue, 03 Sep 2024 21:14:40 +0000
-Message-ID: <339354.patch.cc45e69475de@nixpkgs.nixlore.dev>
-In-Reply-To: <339354@nixpkgs.nixlore.dev>
-References: <339354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: remove config.avahi
+Date: Tue, 03 Sep 2024 21:22:50 +0000
+Message-ID: <339339.c2327460020@nixpkgs.nixlore.dev>
+In-Reply-To: <339339@nixpkgs.nixlore.dev>
+References: <339339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339354/commits/cc45e69475dedd3e97192ceef4d744a2ecfd967d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339339#issuecomment-2327460020
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/nixpkgs-vet.yml | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> I guess this would break `config.avahi.gtk3Support = false;`. Do we care?
 
-diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
-index 31bca993187c..4f244b94feff 100644
---- a/.github/workflows/nixpkgs-vet.yml
-+++ b/.github/workflows/nixpkgs-vet.yml
-@@ -1,6 +1,8 @@
--# Checks pkgs/by-name (see pkgs/by-name/README.md) using the `nixpkgs-vet` tool (see https://github.com/NixOS/nixpkgs-vet)
-+# `nixpkgs-vet` is a tool to vet Nixpkgs: its architecture, package structure, and more.
-+# Among other checks, it makes sure that `pkgs/by-name` (see `../../pkgs/by-name/README.md`) follows the validity rules outlined in [RFC 140](https://github.com/NixOS/rfcs/pull/140).
- # When you make changes to this workflow, please also update `ci/nixpkgs-vet.sh` to reflect the impact of your work to the CI.
--name: Check pkgs/by-name
-+# See https://github.com/NixOS/nixpkgs-vet for details on the tool and its checks.
-+name: Vet nixpkgs
- 
- on:
-   # Using pull_request_target instead of pull_request avoids having to approve first time contributors.
-@@ -18,7 +20,7 @@ permissions: {}
- 
- jobs:
-   check:
--    name: pkgs-by-name-check
-+    name: nixpkgs-vet
-     # This needs to be x86_64-linux, because we depend on the tooling being pre-built in the GitHub releases.
-     runs-on: ubuntu-latest
-     # This should take 1 minute at most, but let's be generous. The default of 6 hours is definitely too long.
+It would also break:
+
+- [ ] `config.avahi.dbus = pkgs.dbus.override { patches = [ ./crazy-stuff.patch ]; }`
+- [ ] `config.avahi.expat = ...`
+- [ ] `config.avahi.fetchpatch = ...`
+- [ ] `config.avahi.fetchurl = ...`
+- [ ] `config.avahi.gettext = ...`
+- [ ] `config.avahi.glib = ...`
+- [ ] `config.avahi.gtk3 = ...`
+- [ ] `config.avahi.lib = ...`
+- [ ] `config.avahi.libdaemon = ...`
+- [ ] `config.avahi.libevent = ...`
+- [ ] `config.avahi.libiconv = ...`
+- [ ] `config.avahi.libpcap = ...`
+- [ ] `config.avahi.nixosTests = ...`
+- [ ] `config.avahi.pkg-config = ...`
+- [ ] `config.avahi.python = ...`
+- [ ] `config.avahi.qt5 = ...`
+- [ ] `config.avahi.qt5Support = boolean-expr`
+- [ ] `config.avahi.stdenv = ...`
+- [ ] `config.avahi.withLibdnssdCompat = boolean-exp`
+- [ ] `config.avahi.withPython = boolean-expr`
+
+I do indeed claim that we don't care.

@@ -1,19 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: 5.7 -> 5.7.1
-Date: Tue, 03 Sep 2024 07:06:10 +0000
-Message-ID: <338976.r2276575760@nixpkgs.nixlore.dev>
-In-Reply-To: <338976@nixpkgs.nixlore.dev>
-References: <338976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-branchless: fix build
+Date: Tue, 03 Sep 2024 07:06:37 +0000
+Message-ID: <339023.r2276575375@nixpkgs.nixlore.dev>
+In-Reply-To: <339023@nixpkgs.nixlore.dev>
+References: <339023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338976#pullrequestreview-2276575760
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339023#pullrequestreview-2276575375
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-I'm still unsure on the reasoning for prefixing the `rev` with `refs/tags/`, but it seems to be a common approach.
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Why are there tests that are not `_pty` or `_interactive` in there? These shouldn't fail.

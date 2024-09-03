@@ -1,107 +1,15 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-direnv: Update resholve solutions from upstream
-Date: Tue, 03 Sep 2024 22:13:18 +0000
-Message-ID: <339358.patch.ea8ab50f9e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <339358@nixpkgs.nixlore.dev>
-References: <339358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: Use nix from $PATH
+Date: Tue, 03 Sep 2024 22:14:07 +0000
+Message-ID: <339295.c2327535645@nixpkgs.nixlore.dev>
+In-Reply-To: <339295@nixpkgs.nixlore.dev>
+References: <339295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339358/commits/ea8ab50f9e8c3f782145124ca48ffa6a225e0504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339295#issuecomment-2327535645
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream recently changed their resholve solutions somewhat to support
-using the ambient Nix on the user's `$PATH` or falling back to the
-default nixpkgs stable `nix` otherwise. Let's update our definitions to
-match.
-
-See: https://github.com/nix-community/nix-direnv/pull/513
----
- pkgs/by-name/ni/nix-direnv/package.nix | 45 +++++++++++++++++---------
- 1 file changed, 30 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nix-direnv/package.nix b/pkgs/by-name/ni/nix-direnv/package.nix
-index c6a96e4abab8..ff56c097c29a 100644
---- a/pkgs/by-name/ni/nix-direnv/package.nix
-+++ b/pkgs/by-name/ni/nix-direnv/package.nix
-@@ -1,4 +1,11 @@
--{ resholve, lib, coreutils, direnv, nix, fetchFromGitHub }:
-+{
-+  resholve,
-+  lib,
-+  coreutils,
-+  nix,
-+  fetchFromGitHub,
-+  writeText,
-+}:
- 
- # resholve does not yet support `finalAttrs` call pattern hence `rec`
- # https://github.com/abathur/resholve/issues/107
-@@ -13,11 +20,6 @@ resholve.mkDerivation rec {
-     hash = "sha256-oNqhPqgQT92yxbKmcgX4F3e2yTUPyXYG7b2xQm3TvQw=";
-   };
- 
--  # skip min version checks which are redundant when built with nix
--  postPatch = ''
--    sed -i 1iNIX_DIRENV_SKIP_VERSION_CHECK=1 direnvrc
--  '';
--
-   installPhase = ''
-     runHook preInstall
-     install -m400 -D direnvrc $out/share/nix-direnv/direnvrc
-@@ -28,7 +30,7 @@ resholve.mkDerivation rec {
-     default = {
-       scripts = [ "share/nix-direnv/direnvrc" ];
-       interpreter = "none";
--      inputs = [ coreutils nix ];
-+      inputs = [ coreutils ];
-       fake = {
-         builtin = [
-           "PATH_add"
-@@ -43,23 +45,36 @@ resholve.mkDerivation rec {
-           # cannot be reached when built with nix
-           "shasum"
-         ];
-+        external = [
-+          # We want to reference the ambient Nix when possible, and have custom logic
-+          # for the fallback
-+          "nix"
-+        ];
-       };
-       keep = {
-         "$cmd" = true;
-         "$direnv" = true;
-+
-+        # Nix fallback implementation
-+        "$_nix_direnv_nix" = true;
-+        "$ambient_nix" = true;
-+        "$NIX_DIRENV_FALLBACK_NIX" = true;
-       };
--      execer = [
--        "cannot:${direnv}/bin/direnv"
--        "cannot:${nix}/bin/nix"
--      ];
-+      prologue =
-+        (writeText "prologue.sh" ''
-+          NIX_DIRENV_FALLBACK_NIX=''${NIX_DIRENV_FALLBACK_NIX:-${lib.getExe nix}}
-+        '').outPath;
-     };
-   };
- 
-   meta = {
-     description = "Fast, persistent use_nix implementation for direnv";
--    homepage    = "https://github.com/nix-community/nix-direnv";
--    license     = lib.licenses.mit;
--    platforms   = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ mic92 bbenne10 ];
-+    homepage = "https://github.com/nix-community/nix-direnv";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      mic92
-+      bbenne10
-+    ];
-   };
- }
+@K900 Thanks for the pointer, I've opened #339358 to update `nix-direnv` to 3.0.6!

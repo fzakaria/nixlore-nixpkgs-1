@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sshfs: 2024.4.1 -> 2024.6.0
-Date: Tue, 03 Sep 2024 18:52:12 +0000
-Message-ID: <339316.c2327200334@nixpkgs.nixlore.dev>
-In-Reply-To: <339316@nixpkgs.nixlore.dev>
-References: <339316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.21 -> 0.11.22
+Date: Tue, 03 Sep 2024 18:52:20 +0000
+Message-ID: <339133.r2278223201@nixpkgs.nixlore.dev>
+In-Reply-To: <339133@nixpkgs.nixlore.dev>
+References: <339133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339316#issuecomment-2327200334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339133#pullrequestreview-2278223201
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
-
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- python311Packages.dvc-ssh
-- python311Packages.dvc-ssh.dist
-- python311Packages.sshfs
-- python311Packages.sshfs.dist
-- python312Packages.dvc-ssh
-- python312Packages.dvc-ssh.dist
-- python312Packages.sshfs
-- python312Packages.sshfs.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

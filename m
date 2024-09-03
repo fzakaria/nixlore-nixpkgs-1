@@ -1,105 +1,63 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] SDL_compat: rewrite
-Date: Tue, 03 Sep 2024 18:21:51 +0000
-Message-ID: <339311.patch.ad2899f18282@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] SDL_classic: hide parameters under package expression
+Date: Tue, 03 Sep 2024 18:21:52 +0000
+Message-ID: <339311.patch.245276a92526@nixpkgs.nixlore.dev>
 In-Reply-To: <339311@nixpkgs.nixlore.dev>
 References: <339311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339311/commits/ad2899f18282c4585bb4f7ceb924ea04f8c59e68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339311/commits/245276a92526f1f1eb4cfa58836a70b5165653dc
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs design pattern
-- get rid of nested with in meta
 ---
- pkgs/by-name/sd/SDL_compat/package.nix | 40 +++++++++++++-------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/SDL/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix            | 7 +------
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
-index a5f3d6360f89..a2ac5f6d2887 100644
---- a/pkgs/by-name/sd/SDL_compat/package.nix
-+++ b/pkgs/by-name/sd/SDL_compat/package.nix
-@@ -1,39 +1,39 @@
- { lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, pkg-config
- , SDL2
-+, cmake
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index 8038407090b4..90d164523a79 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -5,16 +5,19 @@
+ , x11Support ? !stdenv.isCygwin && !stdenv.hostPlatform.isAndroid
+ , libXext, libICE, libXrandr
+ , pulseaudioSupport ? config.pulseaudio or stdenv.isLinux && !stdenv.hostPlatform.isAndroid && lib.meta.availableOn stdenv.hostPlatform libpulseaudio, libpulseaudio
+-, OpenGL, GLUT, CoreAudio, CoreServices, AudioUnit, Kernel, Cocoa
 +, darwin
-+, fetchFromGitHub
-+, libGLU
- , libiconv
- , mesa
-+, pkg-config
-+, stdenv
-+# Boolean flags
- , libGLSupported ? lib.elem stdenv.hostPlatform.system mesa.meta.platforms
- , openglSupport ? libGLSupported
--, libGLU
--, darwin
  }:
  
+ # NOTE: When editing this expression see if the same change applies to
+ # SDL2 expression too
+ 
  let
--  inherit (lib) optionals makeLibraryPath;
-   inherit (darwin.apple_sdk.frameworks) Cocoa;
-   inherit (darwin) autoSignDarwinBinariesHook;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL_compat";
-   version = "1.2.68";
++  inherit (darwin.apple_sdk.frameworks) OpenGL CoreAudio CoreServices AudioUnit Kernel Cocoa GLUT;
+   extraPropagatedBuildInputs = [ ]
+     ++ lib.optionals x11Support [ libXext libICE libXrandr ]
+-    ++ lib.optionals (openglSupport && stdenv.isLinux) [ libGL libGLU ]
++    ++ lib.optionals (openglSupport && stdenv.isLinux) [ libGL ]
++    # libGLU doesn’t work with Android's SDL
++    ++ lib.optionals (openglSupport && stdenv.isLinux && (!stdenv.hostPlatform.isAndroid)) [ libGLU ]
+     ++ lib.optionals (openglSupport && stdenv.isDarwin) [ OpenGL GLUT ]
+     ++ lib.optional alsaSupport alsa-lib
+     ++ lib.optional pulseaudioSupport libpulseaudio
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6cba631e167d..2b24f02e0d46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23447,12 +23447,7 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "sdl12-compat";
--    rev = "release-" + version;
-+    rev = "release-" + finalAttrs.version;
-     hash = "sha256-f2dl3L7/qoYNl4sjik1npcW/W09zsEumiV9jHuKnUmM=";
-   };
+   scope-lite = callPackage ../development/libraries/scope-lite { };
  
-   nativeBuildInputs = [ cmake pkg-config ]
--    ++ optionals (stdenv.isDarwin && stdenv.isAarch64) [ autoSignDarwinBinariesHook ];
-+    ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ autoSignDarwinBinariesHook ];
+-  SDL_classic = callPackage ../development/libraries/SDL ({
+-    inherit (darwin.apple_sdk.frameworks) OpenGL CoreAudio CoreServices AudioUnit Kernel Cocoa GLUT;
+-  } // lib.optionalAttrs stdenv.hostPlatform.isAndroid {
+-    # libGLU doesn’t work with Android’s SDL
+-    libGLU = null;
+-  });
++  SDL_classic = callPackage ../development/libraries/SDL { };
  
-   propagatedBuildInputs = [ SDL2 ]
--    ++ optionals stdenv.hostPlatform.isDarwin [ libiconv Cocoa ]
--    ++ optionals openglSupport [ libGLU ];
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv Cocoa ]
-+    ++ lib.optionals openglSupport [ libGLU ];
+   SDL = SDL_classic;
  
-   enableParallelBuilding = true;
- 
-@@ -43,20 +43,20 @@ stdenv.mkDerivation rec {
-     for lib in $out/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}* ; do
-       if [[ -L "$lib" ]]; then
-         ${if stdenv.hostPlatform.isDarwin then ''
--          install_name_tool ${lib.strings.concatMapStrings (x: " -add_rpath ${makeLibraryPath [x]} ") propagatedBuildInputs} "$lib"
-+          install_name_tool ${lib.strings.concatMapStrings (x: " -add_rpath ${lib.makeLibraryPath [x]} ") finalAttrs.propagatedBuildInputs} "$lib"
-         '' else ''
--          patchelf --set-rpath "$(patchelf --print-rpath $lib):${makeLibraryPath propagatedBuildInputs}" "$lib"
-+          patchelf --set-rpath "$(patchelf --print-rpath $lib):${lib.makeLibraryPath finalAttrs.propagatedBuildInputs}" "$lib"
-         ''}
-       fi
-     done
-   '';
- 
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://www.libsdl.org/";
-     description = "Cross-platform multimedia library - build SDL 1.2 applications against 2.0";
-+    license = lib.licenses.zlib;
-     mainProgram = "sdl-config";
--    homepage = "https://www.libsdl.org/";
--    license = licenses.zlib;
--    maintainers = with maintainers; [ peterhoeg ];
--    platforms = platforms.all;
-+    maintainers = lib.teams.sdl.members ++ (with lib.maintainers; [ peterhoeg ]);
-+    platforms = lib.platforms.all;
-   };
--}
-+})

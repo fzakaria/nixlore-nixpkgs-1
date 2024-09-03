@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/firewall: fix reverse path check failures with IPsec
-Date: Tue, 03 Sep 2024 13:27:30 +0000
-Message-ID: <310857.rc1742065152@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 14:46:42 +0000
+Message-ID: <310857.rc1742205603@nixpkgs.nixlore.dev>
 In-Reply-To: <310857.rc1628284585@nixpkgs.nixlore.dev>
 References: <310857@nixpkgs.nixlore.dev> <310857.rc1628284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1742065152
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1742205603
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      # can't validate IPsec rules
 > +      sed '/meta ipsec/d' -i ruleset.conf
 
-Is it possible to make this dependent on the kernel config for ipsec being enabled? Is there a way to access it from a module?
+@mkg20001 It's a good idea, but IIRC inspecting the kernel config at eval time is not possible due to IFD.

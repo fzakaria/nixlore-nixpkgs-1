@@ -1,50 +1,283 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fittrackee: 0.8.6 -> 0.8.8
-Date: Tue, 03 Sep 2024 17:27:03 +0000
-Message-ID: <339297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fittrackee: rename from fit-trackee
+Date: Tue, 03 Sep 2024 17:27:04 +0000
+Message-ID: <339297.patch.389bca777e37@nixpkgs.nixlore.dev>
+In-Reply-To: <339297@nixpkgs.nixlore.dev>
+References: <339297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339297/commits/389bca777e371b17d631c4836c3262aa31fc1776
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/SamR1/FitTrackee/compare/refs/tags/v0.8.6...v0.8.8
-
-Changelog: https://github.com/SamR1/FitTrackee/blob/refs/tags/v0.8.8/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The former aligns with what the package is called on PyPI.
 ---
+ pkgs/by-name/fi/fittrackee/package.nix        | 111 ++++++++++++++++++
+ .../geospatial/fit-trackee/default.nix        | 111 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 -
+ 4 files changed, 112 insertions(+), 113 deletions(-)
+ create mode 100644 pkgs/by-name/fi/fittrackee/package.nix
+ delete mode 100644 pkgs/servers/geospatial/fit-trackee/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339297
-base-commit: 0bf3a8e9889cd7b430d2416d606beda9d333b5d7
+diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
+new file mode 100644
+index 000000000000..c066ffd5e63e
+--- /dev/null
++++ b/pkgs/by-name/fi/fittrackee/package.nix
+@@ -0,0 +1,111 @@
++{ lib
++, python3
++, fetchFromGitHub
++, fetchPypi
++, postgresql
++, postgresqlTestHook
++}:
++let
++  python = python3.override {
++    self = python;
++    packageOverrides = self: super: {
++      sqlalchemy = super.sqlalchemy_1_4;
++
++      flask-sqlalchemy = super.flask-sqlalchemy.overridePythonAttrs (oldAttrs: rec {
++        version = "3.0.5";
++
++        src = fetchPypi {
++          pname = "flask_sqlalchemy";
++          inherit version;
++          hash = "sha256-xXZeWMoUVAG1IQbA9GF4VpJDxdolVWviwjHsxghnxbE=";
++        };
++      });
++    };
++  };
++
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "fittrackee";
++  version = "0.8.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "SamR1";
++    repo = "FitTrackee";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-lTDS+HfYG6ayXDotu7M2LUrw+1ZhQ0ftw0rTn4Mr3rQ=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail psycopg2-binary psycopg2
++  '';
++
++  build-system = [
++    python.pkgs.poetry-core
++  ];
++
++  pythonRelaxDeps = [
++    "authlib"
++    "flask-limiter"
++    "gunicorn"
++    "pyjwt"
++    "pyopenssl"
++  ];
++
++  dependencies = with python.pkgs; [
++    authlib
++    babel
++    click
++    dramatiq
++    flask
++    flask-bcrypt
++    flask-dramatiq
++    flask-limiter
++    flask-migrate
++    flask-sqlalchemy
++    gpxpy
++    gunicorn
++    humanize
++    psycopg2
++    pyjwt
++    pyopenssl
++    pytz
++    shortuuid
++    sqlalchemy
++    staticmap
++    ua-parser
++  ] ++ dramatiq.optional-dependencies.redis
++    ++ flask-limiter.optional-dependencies.redis;
++
++  pythonImportsCheck = [ "fittrackee" ];
++
++  nativeCheckInputs = with python.pkgs; [
++    pytestCheckHook
++    freezegun
++    postgresqlTestHook
++    postgresql
++    time-machine
++  ];
++
++  pytestFlagsArray = [
++    "fittrackee"
++  ];
++
++  postgresqlTestSetupPost = ''
++    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABASE?host=$PGHOST
++  '';
++
++  preCheck = ''
++    export TMP=$(mktemp -d)
++  '';
++
++  meta = {
++    description = "Self-hosted outdoor activity tracker";
++    homepage = "https://github.com/SamR1/FitTrackee";
++    changelog = "https://github.com/SamR1/FitTrackee/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ traxys ];
++  };
++}
+diff --git a/pkgs/servers/geospatial/fit-trackee/default.nix b/pkgs/servers/geospatial/fit-trackee/default.nix
+deleted file mode 100644
+index 72ddd146a88c..000000000000
+--- a/pkgs/servers/geospatial/fit-trackee/default.nix
++++ /dev/null
+@@ -1,111 +0,0 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-, fetchPypi
+-, postgresql
+-, postgresqlTestHook
+-}:
+-let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      sqlalchemy = super.sqlalchemy_1_4;
+-
+-      flask-sqlalchemy = super.flask-sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.0.5";
+-
+-        src = fetchPypi {
+-          pname = "flask_sqlalchemy";
+-          inherit version;
+-          hash = "sha256-xXZeWMoUVAG1IQbA9GF4VpJDxdolVWviwjHsxghnxbE=";
+-        };
+-      });
+-    };
+-  };
+-
+-in
+-python.pkgs.buildPythonApplication rec {
+-  pname = "fit-trackee";
+-  version = "0.8.6";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "SamR1";
+-    repo = "FitTrackee";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-lTDS+HfYG6ayXDotu7M2LUrw+1ZhQ0ftw0rTn4Mr3rQ=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail psycopg2-binary psycopg2
+-  '';
+-
+-  build-system = [
+-    python.pkgs.poetry-core
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "authlib"
+-    "flask-limiter"
+-    "gunicorn"
+-    "pyjwt"
+-    "pyopenssl"
+-  ];
+-
+-  dependencies = with python.pkgs; [
+-    authlib
+-    babel
+-    click
+-    dramatiq
+-    flask
+-    flask-bcrypt
+-    flask-dramatiq
+-    flask-limiter
+-    flask-migrate
+-    flask-sqlalchemy
+-    gpxpy
+-    gunicorn
+-    humanize
+-    psycopg2
+-    pyjwt
+-    pyopenssl
+-    pytz
+-    shortuuid
+-    sqlalchemy
+-    staticmap
+-    ua-parser
+-  ] ++ dramatiq.optional-dependencies.redis
+-    ++ flask-limiter.optional-dependencies.redis;
+-
+-  pythonImportsCheck = [ "fittrackee" ];
+-
+-  nativeCheckInputs = with python.pkgs; [
+-    pytestCheckHook
+-    freezegun
+-    postgresqlTestHook
+-    postgresql
+-    time-machine
+-  ];
+-
+-  pytestFlagsArray = [
+-    "fittrackee"
+-  ];
+-
+-  postgresqlTestSetupPost = ''
+-    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABASE?host=$PGHOST
+-  '';
+-
+-  preCheck = ''
+-    export TMP=$(mktemp -d)
+-  '';
+-
+-  meta = {
+-    description = "Self-hosted outdoor activity tracker";
+-    homepage = "https://github.com/SamR1/FitTrackee";
+-    changelog = "https://github.com/SamR1/FitTrackee/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.agpl3Only;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ traxys ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d89be65d4e3c..3f3b4ca2f0f7 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -464,6 +464,7 @@ mapAliases ({
+   firmwareLinuxNonfree = linux-firmware; # Added 2022-01-09
+   fishfight = jumpy; # Added 2022-08-03
+   fitnesstrax = throw "fitnesstrax was removed from nixpkgs because it disappeared upstream and no longer compiles"; # added 2023-07-04
++  fit-trackee = fittrackee; # added 2024-09-03
+   flashrom-stable = flashprog;   # Added 2024-03-01
+   flatbuffers_2_0 = flatbuffers; # Added 2022-05-12
+   flintqs = throw "FlintQS has been removed due to lack of maintenance and security issues; use SageMath or FLINT instead"; # Added 2024-03-21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c734ccfa5358..e15d23e64c26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25955,8 +25955,6 @@ with pkgs;
+ 
+   ### SERVERS / GEOSPATIAL
+ 
+-  fit-trackee = callPackage ../servers/geospatial/fit-trackee { };
+-
+   martin = callPackage ../servers/geospatial/martin {
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };

@@ -1,30 +1,38 @@
-From: "mr-cheffy" <mr-cheffy@users.noreply.github.com>
+From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Zen Browser
-Date: Mon, 02 Sep 2024 23:15:51 +0000
-Message-ID: <327982.c2325372229@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 04:09:13 +0000
+Message-ID: <327982.c2325567523@nixpkgs.nixlore.dev>
 In-Reply-To: <327982@nixpkgs.nixlore.dev>
 References: <327982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2325372229
-X-GitHub-Login: mr-cheffy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2325567523
+X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, im zen's creator. I just wanted to say that 
+Sorry for late.
 
+> is not being applied because it's appending to `mozconfig` (that doesn't exist) and `surfer build` overrides.
 
+It's actually applies, `mozconfig` was defined at
+```nix
+mozconfig = ''
+  ac_add_options --disable-bootstrap
+  ac_add_options --with-libclang-path=${llvmPackagesBuildBuild.libclang.lib}/lib
+  ac_add_options --with-wasi-sysroot=${wasiSysRoot}
+'';
+```
 
-> ```nix
->     runHook preConfigure
-> 
->     export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system
->     export WASM_CC=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}cc
->     export WASM_CXX=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}c++
->     echo "${mozconfig}" > mozconfig
-> 
->     runHook postConfigure
-> ```
+And there is a `customConfig` in Surfer's build command that reads a `mozconfig` in `$pwd`
+```ts
+// Allow a custom config to be placed in /mozconfig. This will not be committed
+// to origin
+let customConfig = existsSync(join(process.cwd(), 'mozconfig'))
+  ? readFileSync(join(process.cwd(), 'mozconfig')).toString()
+  : ''
+```
+https://github.com/zen-browser/surfer/blob/main/src/commands/build.ts#L70-L74
 
-is not being applied because it's appending to `mozconfig` (that doesn't exist) and `surfer build` overrides. I suggest adding it to the `common/mozconfig` file... but again, I dont know anything about nix so I may be wrong
+`echo ${mozconfig} > mozconfig` will write `mozconfig` to `./mozconfig`, so it works fine.

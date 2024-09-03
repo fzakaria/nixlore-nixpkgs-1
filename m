@@ -1,31 +1,30 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openshift: remove bachp as maintainer
-Date: Tue, 03 Sep 2024 20:03:49 +0000
-Message-ID: <339336.patch.458e48eb518f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitlab-runner: remove bachp as maintainer
+Date: Tue, 03 Sep 2024 20:03:50 +0000
+Message-ID: <339336.patch.9656e3f80081@nixpkgs.nixlore.dev>
 In-Reply-To: <339336@nixpkgs.nixlore.dev>
 References: <339336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339336/commits/458e48eb518f2d5a43a6214922c7a765a2d7936b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339336/commits/9656e3f8008102a5c7bda86503ed8037d0bda628
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/openshift/default.nix | 2 +-
+ pkgs/by-name/gi/gitlab-runner/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-index 2ac931ba414b..ea67231bfcc8 100644
---- a/pkgs/applications/networking/cluster/openshift/default.nix
-+++ b/pkgs/applications/networking/cluster/openshift/default.nix
-@@ -60,7 +60,7 @@ buildGoModule rec {
-     description = "Build, deploy, and manage your applications with Docker and Kubernetes";
-     homepage = "http://www.openshift.org";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ offline bachp moretea stehessel ];
-+    maintainers = with maintainers; [ offline moretea stehessel ];
-     mainProgram = "oc";
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index a4806b80c244..61d2af6ac7c8 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -70,6 +70,6 @@ buildGoModule rec {
+     license = licenses.mit;
+     homepage = "https://docs.gitlab.com/runner/";
+     platforms = platforms.unix ++ platforms.darwin;
+-    maintainers = with maintainers; [ bachp zimbatm ] ++ teams.gitlab.members;
++    maintainers = with maintainers; [ zimbatm ] ++ teams.gitlab.members;
    };
  }

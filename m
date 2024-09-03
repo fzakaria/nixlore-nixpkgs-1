@@ -1,46 +1,38 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] power-profiles-daemon: use finalAttrs
-Date: Tue, 03 Sep 2024 13:05:40 +0000
-Message-ID: <339242.patch.122e267f17be@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] power-profiles-daemon: add updateScript
+Date: Tue, 03 Sep 2024 13:05:41 +0000
+Message-ID: <339242.patch.0436990db5df@nixpkgs.nixlore.dev>
 In-Reply-To: <339242@nixpkgs.nixlore.dev>
 References: <339242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339242/commits/122e267f17bed0da20ecbd9767cad29521987ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339242/commits/0436990db5df100bdd2a845af04fe78532a7eb55
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/power-profiles-daemon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/power-profiles-daemon/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/po/power-profiles-daemon/package.nix b/pkgs/by-name/po/power-profiles-daemon/package.nix
-index 0a4c7f67560c..cee6fa727890 100644
+index cee6fa727890..c1fb546461e4 100644
 --- a/pkgs/by-name/po/power-profiles-daemon/package.nix
 +++ b/pkgs/by-name/po/power-profiles-daemon/package.nix
-@@ -26,7 +26,7 @@
+@@ -24,6 +24,7 @@
+   systemd,
+   python3,
    nixosTests,
++  nix-update-script,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "power-profiles-daemon";
-   version = "0.22";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -124,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.freedesktop.org";
-     owner = "upower";
-     repo = "power-profiles-daemon";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "sha256-NzaneS/Za73HSK2abBZNmP+ZPbhIG+JXfBTPHm2vBeU=";
-   };
- 
-@@ -141,4 +141,4 @@ stdenv.mkDerivation rec {
-       lyndeno
-     ];
-   };
--}
-+})
+   passthru = {
++    updateScript = nix-update-script { };
+     tests = {
+       nixos = nixosTests.power-profiles-daemon;
+     };

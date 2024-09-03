@@ -1,15 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/nixpkgs-vet: 0.1.2 -> 0.1.4
-Date: Tue, 03 Sep 2024 20:18:07 +0000
-Message-ID: <339119.c2327362362@nixpkgs.nixlore.dev>
-In-Reply-To: <339119@nixpkgs.nixlore.dev>
-References: <339119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] chromedriver,{ungoogled-,}chromium: 128.0.6613.113-1 -> 128.0.6613.119-1
+Date: Tue, 03 Sep 2024 20:18:43 +0000
+Message-ID: <339340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339119#issuecomment-2327362362
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339340
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohh, we should totally move `pkgs/test/nixpkgs-vet` to `ci/nixpkgs-vet` actually. It really doesn't fit in `pkgs/test`, but `ci` didn't exist back then. Might be best to do it in this PR so we don't have to do this keeping-around-some-old-files dance multiple times
+Bot-based backport to `release-24.05`, triggered by a label in #339306.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339340
+base-commit: 2f9feac1f96bc72c29ae4271805d1c6856c93213

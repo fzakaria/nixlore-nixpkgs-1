@@ -1,16 +1,16 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.xmlschema
-Date: Tue, 03 Sep 2024 16:58:00 +0000
-Message-ID: <339208.c2327012406@nixpkgs.nixlore.dev>
-In-Reply-To: <339208@nixpkgs.nixlore.dev>
-References: <339208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support/rust: fix warning "`build/.cargo/config` is deprecated"
+Date: Tue, 03 Sep 2024 17:01:39 +0000
+Message-ID: <339281.c2327019151@nixpkgs.nixlore.dev>
+In-Reply-To: <339281@nixpkgs.nixlore.dev>
+References: <339281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339208#issuecomment-2327012406
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339281#issuecomment-2327019151
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed on master with https://github.com/NixOS/nixpkgs/pull/338637
-Just did not get to `nixos-unstable` yet.
+I'm fine to close mine in favor of #331167, sind it catches a bunch of cases I missed (like `pkgs/servers/clickhouse/default.nix`).
+The only thing my PR has over @mmlb theirs is the automatic symlinks for backwards compatibility.

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glow: 1.5.1 -> 2.0.0
-Date: Tue, 03 Sep 2024 10:55:25 +0000
-Message-ID: <337155.c2326224622@nixpkgs.nixlore.dev>
-In-Reply-To: <337155@nixpkgs.nixlore.dev>
-References: <337155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.45.5 -> 1.46.2
+Date: Tue, 03 Sep 2024 10:59:20 +0000
+Message-ID: <337541.r2277103007@nixpkgs.nixlore.dev>
+In-Reply-To: <337541@nixpkgs.nixlore.dev>
+References: <337541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337155#issuecomment-2326224622
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337541#pullrequestreview-2277103007
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4511
+Reviewed-by: uncenter <uncenter@users.noreply.github.com>

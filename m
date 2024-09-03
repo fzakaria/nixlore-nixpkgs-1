@@ -1,25 +1,32 @@
-From: "rkunschke" <rkunschke@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: TriliumNext-server and TriliumNext-desktop
-Date: Tue, 03 Sep 2024 11:45:02 +0000
-Message-ID: <339237@nixpkgs.nixlore.dev>
+Subject: Re: `luarocks-packages-updater` script is flaky
+Date: Tue, 03 Sep 2024 11:48:57 +0000
+Message-ID: <339236.c2326319646@nixpkgs.nixlore.dev>
+In-Reply-To: <339236@nixpkgs.nixlore.dev>
+References: <339236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339237
-X-GitHub-Login: rkunschke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2326319646
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TriliumNext Notes is an open-source, cross-platform hierarchical note taking application with focus on building large personal knowledge bases.
+The package listed in the final stacktrace is not always the same by the way.
 
-**Metadata**
-* source URL: https://github.com/TriliumNext/Notes
-* license: AGPL-3,0
-* platforms: linux, windows, mac
-
-TriliumNext is the successor of Trilium which is in maintenance mode now (https://github.com/zadam/trilium/issues/4620). I've already posted a request to update for the original Trilium package (https://github.com/NixOS/nixpkgs/issues/339039) but it's seems to be a possible solution not to silently update the package to a fork but providing a separate package for TriliumNext.
-
-The fork seems to be in active and well maintained. I already use TriliumNext on my arch-based client and would like to migrate my nix-based server instance to TriliumNext.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/339237
+Also, earlier during the execution, those error messages appear several times (although they do not directly stop execution):
+```
+Error: LuaRocks dev bug (please report at https://github.com/luarocks/luarocks/issues).
+Arch.: linux-x86_64
+...0-unstable-2024-04-29/share/lua/5.2/luarocks/cmd/nix.lua:350: attempt to concatenate local 'src_str' (a nil value)
+stack traceback:
+	...0-unstable-2024-04-29/share/lua/5.2/luarocks/cmd/nix.lua:350: in function 'convert_spec2nix'
+	...0-unstable-2024-04-29/share/lua/5.2/luarocks/cmd/nix.lua:544: in function <...0-unstable-2024-04-29/share/lua/5.2/luarocks/cmd/nix.lua:483>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	...nix-0-unstable-2024-04-29/share/lua/5.2/luarocks/cmd.lua:672: in function 'run_command'
+	...luarocks-nix-0-unstable-2024-04-29/bin/.luarocks-wrapped:39: in main chunk
+	[C]: in ?
+Error: https://api.github.com/repos/leafo/moonscript/commits?per_page=1: status code 403
+Call to nurl --indent 2 https://github.com/leafo/moonscript.git failed with status: nil
+```

@@ -1,54 +1,94 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] spyder: 5.5.6 -> 6.0.0
-Date: Tue, 03 Sep 2024 06:56:22 +0000
-Message-ID: <339189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.qtconsole: 5.5.2 -> 5.6.0
+Date: Tue, 03 Sep 2024 06:56:23 +0000
+Message-ID: <339189.patch.c133b4252005@nixpkgs.nixlore.dev>
+In-Reply-To: <339189@nixpkgs.nixlore.dev>
+References: <339189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339189/commits/c133b42520052b01e622af669fb2bdb8457a9570
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **python312Packages.qtconsole: 5.5.2 -> 5.6.0**
-- **python312Packages.qtconsole: add GaetanLepage as maintainer**
-- **python312Packages.spyder-kernels: 2.5.2 -> 3.0.0**
-- **spyder: 5.5.6 -> 6.0.0**
-
-cc @gebner
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://qtconsole.readthedocs.io/en/stable/changelog.html#changes-in-jupyter-qt-console
 ---
+ .../python-modules/qtconsole/default.nix      | 34 +++++++++++--------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339189
-base-commit: a1cc56bd62c051449a5f828040cbb4eaa1692c94
+diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
+index b8e1280ceb3d..aa92c94c7476 100644
+--- a/pkgs/development/python-modules/qtconsole/default.nix
++++ b/pkgs/development/python-modules/qtconsole/default.nix
+@@ -1,30 +1,34 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   ipykernel,
+   jupyter-core,
+   jupyter-client,
+   pygments,
+   pyqt5,
+-  pytestCheckHook,
+-  pythonOlder,
+-  pyzmq,
+   qtpy,
+-  setuptools,
+   traitlets,
++
++  # tests
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "qtconsole";
+-  version = "5.5.2";
++  version = "5.6.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-a1+xEnSyl0Y3Bq+E3LvVySJzsfYZ5tJdCIdLCohRaYk=";
++  src = fetchFromGitHub {
++    owner = "jupyter";
++    repo = "qtconsole";
++    rev = "refs/tags/${version}";
++    hash = "sha256-V82tGAmpvfGeUoewtJXXsBBXx2HNcV9/IMJxJg3bJL8=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -35,7 +39,6 @@ buildPythonPackage rec {
+     jupyter-client
+     pygments
+     pyqt5
+-    pyzmq
+     qtpy
+     traitlets
+   ];
+@@ -47,11 +50,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "qtconsole" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Jupyter Qt console";
+     mainProgram = "jupyter-qtconsole";
+     homepage = "https://qtconsole.readthedocs.io/";
+-    license = licenses.bsd3;
+-    platforms = platforms.unix;
++    changelog = "https://qtconsole.readthedocs.io/en/stable/changelog.html#changes-in-jupyter-qt-console";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.unix;
+   };
+ }

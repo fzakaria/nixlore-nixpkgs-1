@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
-Date: Tue, 03 Sep 2024 04:05:48 +0000
-Message-ID: <339076.rc1741399200@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 04:08:11 +0000
+Message-ID: <339076.rc1741400153@nixpkgs.nixlore.dev>
 In-Reply-To: <339076.rc1741393150@nixpkgs.nixlore.dev>
 References: <339076@nixpkgs.nixlore.dev> <339076.rc1741393150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741399200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741400153
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +              ) res
 > +              then res
 
-and if you do have duplicates, you cant DO a ton about it outside of finding the second plugin thats pulling the extra copies and overriding its dependecies away so youd be stuck with the warnings. Techincally you COULD get rid of them but the average user wouldnt be able to, and the advanced user wouldnt want to search that hard to remove them
+if you were to add a warning, it would have to be AFTER filtering, and done in bash.
+
+So, if we did ln -sf IN ADDITION to this filter, we could do a quick [ -e $file ] && echo "duplicates!!!: $name" warning before it to at least let people know it unpredictably skipped one even despite the filter. Its of limited usefulness though
+
+but warning on every item we filter is a no go

@@ -1,27 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
-Date: Tue, 03 Sep 2024 04:23:01 +0000
-Message-ID: <339076.rc1741407187@nixpkgs.nixlore.dev>
-In-Reply-To: <339076.rc1741393150@nixpkgs.nixlore.dev>
-References: <339076@nixpkgs.nixlore.dev> <339076.rc1741393150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailmap: remap goatastronaut0212's email
+Date: Tue, 03 Sep 2024 04:23:05 +0000
+Message-ID: <339164.merged.1725337385@nixpkgs.nixlore.dev>
+In-Reply-To: <339164@nixpkgs.nixlore.dev>
+References: <339164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741407187
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339164
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -40,6 +40,15 @@ let
-> [...]
->              (f (tree-sitter.builtGrammars // builtGrammars));
-> +          filterDuplicateGrammars = lib.lists.foldl' (
-> +            res: new-el:
-> +              if lib.lists.any (old-el:
-> +                # `meta.name` contains something like `c-grammar-0.0.0+rev=be23d2c`
-> +                new-el.meta.name == old-el.meta.name
-> +              ) res
-> +              then res
-
-sounds good. I'll tentatively approve then, and defer to you for additional comments.
+Merged into master as 45508c1098a3fb7140ae3d86414cee8f5ee7511c.

@@ -1,27 +1,26 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
-Date: Tue, 03 Sep 2024 07:50:41 +0000
-Message-ID: <338962.rc1741594461@nixpkgs.nixlore.dev>
-In-Reply-To: <338962.rc1741559228@nixpkgs.nixlore.dev>
-References: <338962@nixpkgs.nixlore.dev> <338962.rc1741559228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gstreamer: use a better libunwind check
+Date: Tue, 03 Sep 2024 07:54:00 +0000
+Message-ID: <339006.rc1741598874@nixpkgs.nixlore.dev>
+In-Reply-To: <339006.rc1741316576@nixpkgs.nixlore.dev>
+References: <339006@nixpkgs.nixlore.dev> <339006.rc1741316576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962#discussion_r1741594461
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339006#discussion_r1741598874
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-> @@ -38,34 +40,51 @@ let
-> [...]
-> +    ++ lib.optional withQemu (
-> +      replaceVars ./0003-Fix-QEMU-firmware-path.patch {
-> +        QEMU_FIRMWARE = "${qemu}/share/qemu/firmware";
-> +      }
-> +    );
-> +
-> +  postPatch = ''
-> +    # As we need the $out reference, we can't use `replaceVars` here.
+> diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+> @@ -21,8 +21,9 @@
+>  , buildPackages
+>  , withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
+>  , libunwind
+> -# darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
+> -, withLibunwind ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform libunwind
+> +, withLibunwind ?
+> +  lib.meta.availableOn stdenv.hostPlatform libunwind &&
+> +    lib.elem "libunwind" libunwind.meta.pkgConfigModules or []
 
-I think it's still easier to follow along than having *that many* `substituteInPlaces`, like @philiptaron mentioned. I don't think we need to get rid of `substituteInPlace` entirely, but the whole `postPatch` block (without formatting of an kind) being minimal seems like a good trade-off to me.
+I also find it confusing, but unless we can enforce parentheses treewide, I think it's better to teach it through exposure, rather than making it rare and therefore even more surprising.

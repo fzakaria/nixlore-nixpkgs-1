@@ -1,38 +1,81 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.plotly: Add kaleido to dependencies
-Date: Tue, 03 Sep 2024 00:56:29 +0000
-Message-ID: <339136.patch.534c90d223c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.kaleido: Add passthru.tests
+Date: Tue, 03 Sep 2024 00:56:30 +0000
+Message-ID: <339136.patch.46c1ce890a74@nixpkgs.nixlore.dev>
 In-Reply-To: <339136@nixpkgs.nixlore.dev>
 References: <339136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136/commits/534c90d223c32bf88b7aba3399fa69936c25fbf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136/commits/46c1ce890a749f6c17b07ce87237e7ebccf5af42
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/kaleido/default.nix            |  3 +++
+ pkgs/development/python-modules/kaleido/tests.nix | 15 +++++++++++++++
+ pkgs/development/python-modules/kaleido/tests.py  | 11 +++++++++++
+ 3 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kaleido/tests.nix
+ create mode 100644 pkgs/development/python-modules/kaleido/tests.py
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 6623b8ace1ee..8327af2ce6c2 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -5,6 +5,7 @@
-   setuptools,
-   packaging,
-   tenacity,
+diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
+index 726ab291845c..a0229b95be15 100644
+--- a/pkgs/development/python-modules/kaleido/default.nix
++++ b/pkgs/development/python-modules/kaleido/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   python,
+   buildPythonPackage,
++  callPackage,
+   fetchurl,
+   autoPatchelfHook,
+   bash,
+@@ -96,6 +97,8 @@ buildPythonPackage rec {
+     #ln -s ${lato}/share/fonts/lato/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato/
+   '';
+ 
++  passthru.tests.kaleido = callPackage ./tests.nix { };
++
+   meta = {
+     description = "Fast static image export for web-based visualization libraries with zero dependencies";
+     homepage = "https://github.com/plotly/Kaleido";
+diff --git a/pkgs/development/python-modules/kaleido/tests.nix b/pkgs/development/python-modules/kaleido/tests.nix
+new file mode 100644
+index 000000000000..e09f4947a563
+--- /dev/null
++++ b/pkgs/development/python-modules/kaleido/tests.nix
+@@ -0,0 +1,15 @@
++{
++  runCommand,
++  python,
++  plotly,
++  pandas,
 +  kaleido,
- }:
- 
- buildPythonPackage rec {
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-   dependencies = [
-     packaging
-     tenacity
-+    kaleido
-   ];
- 
-   pythonImportsCheck = [ "plotly" ];
++}:
++
++runCommand "${kaleido.pname}-tests" {
++  nativeBuildInputs = [
++    python
++    plotly
++    pandas
++  ];
++} "python3 ${./tests.py}"
+diff --git a/pkgs/development/python-modules/kaleido/tests.py b/pkgs/development/python-modules/kaleido/tests.py
+new file mode 100644
+index 000000000000..0cbcaaae60be
+--- /dev/null
++++ b/pkgs/development/python-modules/kaleido/tests.py
+@@ -0,0 +1,11 @@
++import plotly.express as px
++import os
++import os.path
++
++out = os.environ["out"]
++if not os.path.exists(out):
++  os.makedirs(out)
++
++outfile = os.path.join(out, "figure.png")
++fig = px.scatter(px.data.iris(), x="sepal_length", y="sepal_width", color="species")
++fig.write_image(outfile, engine="kaleido")

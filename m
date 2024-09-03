@@ -1,43 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hurl: add versionCheckHook
-Date: Tue, 03 Sep 2024 23:12:08 +0000
-Message-ID: <339363.patch.91386b03ef16@nixpkgs.nixlore.dev>
-In-Reply-To: <339363@nixpkgs.nixlore.dev>
-References: <339363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.losant-rest: 1.19.9 -> 1.19.10
+Date: Tue, 03 Sep 2024 23:12:54 +0000
+Message-ID: <339364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339363/commits/91386b03ef16aaf29ff670e946ee8c5a0af8fa3e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/hurl/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Diff: https://github.com/Losant/losant-rest-python/compare/refs/tags/v1.19.9...v1.19.10
 
-diff --git a/pkgs/by-name/hu/hurl/package.nix b/pkgs/by-name/hu/hurl/package.nix
-index e9903ddeb76c..119452bc1bd1 100644
---- a/pkgs/by-name/hu/hurl/package.nix
-+++ b/pkgs/by-name/hu/hurl/package.nix
-@@ -8,6 +8,7 @@
- , openssl
- , stdenv
- , curl
-+, versionCheckHook
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -35,8 +36,11 @@ rustPlatform.buildRustPackage rec {
-     curl
-   ];
- 
--  # Tests require network access to a test server
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  # The actual tests require network access to a test server, but we can run an install check
-   doCheck = false;
-+  doInstallCheck = true;
- 
-   postInstall = ''
-     installManPage docs/manual/hurl.1 docs/manual/hurlfmt.1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339364
+base-commit: 634043a18a8d1232f0616485e37148b4672e5f92

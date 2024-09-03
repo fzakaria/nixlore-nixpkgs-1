@@ -1,17 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rustPlatform.fetchCargoTarball: support pname+version
-Date: Tue, 03 Sep 2024 20:28:55 +0000
-Message-ID: <332975.rc1742648283@nixpkgs.nixlore.dev>
-In-Reply-To: <332975.rc1742626930@nixpkgs.nixlore.dev>
-References: <332975@nixpkgs.nixlore.dev> <332975.rc1742626930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rustdesk-server: suppport enable rustdesk's signal server and relay server seperately and rename an option
+Date: Tue, 03 Sep 2024 20:34:32 +0000
+Message-ID: <333023.rc1742655576@nixpkgs.nixlore.dev>
+In-Reply-To: <333023.patch.97f1e5df091a@nixpkgs.nixlore.dev>
+References: <333023@nixpkgs.nixlore.dev> <333023.patch.97f1e5df091a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975#discussion_r1742648283
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333023#discussion_r1742655576
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gnome-podcasts/default.nix b/pkgs/applications/audio/gnome-podcasts/default.nix
+> diff --git a/nixos/modules/services/monitoring/rustdesk-server.nix b/nixos/modules/services/monitoring/rustdesk-server.nix
+> @@ -18,30 +18,54 @@ in {
+>        '';
+>      };
+>  
+> -    relayIP = mkOption {
 
-Also true, if someone's updating one of these packages, they should get a build failure if they don't update the cargo hash (assuming the file changed).
+We should add mkRenamedOption for the options which got removed and can be mapped to new ones and mkRemovedOption for those who cannot be mapped.

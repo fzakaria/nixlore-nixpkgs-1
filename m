@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: add options for defining chains and flowtables
-Date: Mon, 02 Sep 2024 13:45:14 +0000
-Message-ID: <297871.c2324798578@nixpkgs.nixlore.dev>
-In-Reply-To: <297871@nixpkgs.nixlore.dev>
-References: <297871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zenergy: init at 0-unstable-2024-10-10
+Date: Tue, 03 Sep 2024 04:32:56 +0000
+Message-ID: <297598.rc1741412362@nixpkgs.nixlore.dev>
+In-Reply-To: <297598.rc1638547813@nixpkgs.nixlore.dev>
+References: <297598@nixpkgs.nixlore.dev> <297598.rc1638547813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297871#issuecomment-2324798578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297598#discussion_r1741412362
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/zenergy/default.nix b/pkgs/os-specific/linux/zenergy/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    substituteInPlace Makefile --replace-fail "PWD modules_install" "PWD INSTALL_MOD_PATH=$out modules_install"
+> +  '';
+> +
+> +  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+> +
+> +  installPhase = ''
+> +    make modules_install KDIR=${kernelDirectory}
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4505
+@SuperSandro2000 can you also give me an update on this?

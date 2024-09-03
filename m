@@ -1,17 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "yasunori0418" <yasunori0418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `digikam` is broken on `nixos-unstable`
-Date: Tue, 03 Sep 2024 09:11:20 +0000
-Message-ID: <339193.c2325998382@nixpkgs.nixlore.dev>
-In-Reply-To: <339193@nixpkgs.nixlore.dev>
-References: <339193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheldon: enable on unix platforms
+Date: Tue, 03 Sep 2024 09:11:39 +0000
+Message-ID: <339149.c2325998995@nixpkgs.nixlore.dev>
+In-Reply-To: <339149@nixpkgs.nixlore.dev>
+References: <339149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339193#issuecomment-2325998382
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339149#issuecomment-2325998995
+X-GitHub-Login: yasunori0418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've no idea how to debug this or what it even means
+Result of `nixpkgs-review pr 339149` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-My thoughts exactly 😅 I'll try to get some detail about what broke it.
+  1 package built:
+
+- sheldon

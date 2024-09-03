@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.4.1 -> 0.4.3
-Date: Tue, 03 Sep 2024 06:03:34 +0000
-Message-ID: <339151.c2325669857@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 06:04:57 +0000
+Message-ID: <339151.c2325671567@nixpkgs.nixlore.dev>
 In-Reply-To: <339151@nixpkgs.nixlore.dev>
 References: <339151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339151#issuecomment-2325669857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339151#issuecomment-2325671567
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339151` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 339151` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 

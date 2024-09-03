@@ -1,43 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.1.0689 -> 9.1.0707
-Date: Tue, 03 Sep 2024 05:32:05 +0000
-Message-ID: <339177.patch.90534869fb97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] vim: 9.1.0689 -> 9.1.0707
+Date: Tue, 03 Sep 2024 05:33:17 +0000
+Message-ID: <339177.merged.1725341597@nixpkgs.nixlore.dev>
 In-Reply-To: <339177@nixpkgs.nixlore.dev>
 References: <339177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339177/commits/90534869fb973c7d8d49f343ff1c999d19f06e55
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339177
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes 2 heap-buffer-overflows (GHSA-4ghr-c62x-cqfh / CVE-2024-43802, GHSA-wxf9-c5gx-qrwr).
-
-https://www.openwall.com/lists/oss-security/2024/08/31/1
-https://www.openwall.com/lists/oss-security/2024/08/25/1
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 4113157d4f24..5b9cfec4cb32 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0689";
-+  version = "9.1.0707";
- 
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-87y/STnGB2Yf64TMwCd6VCFF2kvy+DmNyaXVKPIc86E=";
-+    hash = "sha256-iHOLABPk5B7Sh7EBYnM7wdxnK2Wv7q4WS3FEp780SV4=";
-   };
- 
-   enableParallelBuilding = true;
+Merged into staging-next as 1ca2d1d4e2d69f9eb8342e88c876a27a6ac73b79.

@@ -1,31 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitebrowser: Fix build for macOS
-Date: Tue, 03 Sep 2024 09:54:36 +0000
-Message-ID: <339218.rc1741775572@nixpkgs.nixlore.dev>
-In-Reply-To: <339218.patch.8eb4a0d304ca@nixpkgs.nixlore.dev>
-References: <339218@nixpkgs.nixlore.dev> <339218.patch.8eb4a0d304ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Flarum: fix installation and client interface issues
+Date: Tue, 03 Sep 2024 09:57:58 +0000
+Message-ID: <339202.rc1741780500@nixpkgs.nixlore.dev>
+In-Reply-To: <339202.rc1741744245@nixpkgs.nixlore.dev>
+References: <339202@nixpkgs.nixlore.dev> <339202.rc1741744245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339218#discussion_r1741775572
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339202#discussion_r1741780500
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sqlitebrowser/default.nix b/pkgs/development/tools/database/sqlitebrowser/default.nix
-> @@ -1,30 +1,35 @@
-> [...]
->    version = "3.13.0";
->  
->    src = fetchFromGitHub {
-> -    owner = pname;
-> -    repo = pname;
-> -    rev = "v${version}";
-> +    owner = finalAttrs.pname;
-> +    repo = finalAttrs.pname;
+> diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
+> @@ -194,8 +201,7 @@ in {
+>          cp -f ${cfg.package}/share/php/flarum/{extend.php,site.php,flarum} .
+>          ln -sf ${cfg.package}/share/php/flarum/vendor .
+>          ln -sf ${cfg.package}/share/php/flarum/public/index.php public/
+> -        chmod a+x . public
+> -        chmod +x site.php extend.php flarum
+> +        chmod 775 -R ${cfg.stateDir}
 
-```suggestion
-    repo = "sqlitebrowser";
-```
-
-https://github.com/NixOS/nixpkgs/issues/277994
+Just to ensure that the files and directory inside the `stateDir` will have the 755 permission. As stated in: https://docs.flarum.org/install/#folder-ownership.

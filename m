@@ -1,49 +1,33 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <michael.adler@siemens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citrix_workspace: remove myself from maintainer's list
-Date: Tue, 03 Sep 2024 09:31:34 +0000
-Message-ID: <339215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix_workspace: remove myself from maintainer's list
+Date: Tue, 03 Sep 2024 09:31:35 +0000
+Message-ID: <339215.patch.d37b21abc312@nixpkgs.nixlore.dev>
+In-Reply-To: <339215@nixpkgs.nixlore.dev>
+References: <339215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339215/commits/d37b21abc312a4375fd3941c5a0b176c37ece61f
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no way to test this anymore (and luckily, I don't have to use it anymore).
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I have no way to test this anymore (and luckily, I don't have to use
+it anymore).
 ---
+ .../applications/networking/remote/citrix-workspace/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339215
-base-commit: e95622a6fffd5e058adb127dcdeec1ee5518108c
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index 231defdc34c5..18c3da84c3bf 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -238,7 +238,7 @@ stdenv.mkDerivation rec {
+     description = "Citrix Workspace";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     platforms = [ "x86_64-linux" ] ++ optional (versionOlder version "24") "i686-linux";
+-    maintainers = with maintainers; [ michaeladler ];
++    maintainers = [ ];
+     inherit homepage;
+   };
+ }

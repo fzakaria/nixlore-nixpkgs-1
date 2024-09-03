@@ -1,50 +1,75 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "Finn Landweber" <finn@landweber.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.system-fileio: disable checks
-Date: Tue, 03 Sep 2024 20:25:55 +0000
-Message-ID: <339341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.system-fileio: disable checks
+Date: Tue, 03 Sep 2024 20:25:56 +0000
+Message-ID: <339341.patch.e2af344be55e@nixpkgs.nixlore.dev>
+In-Reply-To: <339341@nixpkgs.nixlore.dev>
+References: <339341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339341/commits/e2af344be55ec2e783a8dcdb63791c20c163a1c6
 X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This disables tests of system-fileio as they don't typecheck after ghc 8.4.
-It seems to be introduced by an api update of the unix library.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++--
+ pkgs/development/haskell-modules/configuration-darwin.nix    | 3 ---
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 1 -
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ 4 files changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339341
-base-commit: ae3938baff8c4b0177bfb5b876172b0fa56ced74
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 23139af6fda2..9209523242eb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2548,8 +2548,9 @@ self: super: {
+     relative = "dependent-sum-template";
+   }) super.dependent-sum-template;
+ 
+-  # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
+-  system-fileio = doJailbreak super.system-fileio;
++  # doJailbreak: too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
++  # dontCheck:   tests don't typecheck after ghc 8.4 (possibly introduced by api change of unix library)
++  system-fileio = doJailbreak (dontCheck super.system-fileio);
+ 
+   # Bounds too strict on base and ghc-prim: https://github.com/tibbe/ekg-core/pull/43 (merged); waiting on hackage release
+   ekg-core = assert super.ekg-core.version == "0.1.1.7"; doJailbreak super.ekg-core;
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 5933627583a6..3159f3b31536 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -83,9 +83,6 @@ self: super: ({
+   with-utf8 = addExtraLibrary pkgs.libiconv super.with-utf8;
+   with-utf8_1_1_0_0 = addExtraLibrary pkgs.libiconv super.with-utf8_1_1_0_0;
+ 
+-  # the system-fileio tests use canonicalizePath, which fails in the sandbox
+-  system-fileio = dontCheck super.system-fileio;
+-
+   git-annex = overrideCabal (drv: {
+     # We can't use testFlags since git-annex side steps the Cabal test mechanism
+     preCheck = drv.preCheck or "" + ''
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index 4a194192ee4b..4272012f27a3 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -69,7 +69,6 @@ self: super: {
+   hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
+   http-api-data = doJailbreak super.http-api-data;
+   persistent-sqlite = dontCheck super.persistent-sqlite;
+-  system-fileio = dontCheck super.system-fileio;  # avoid dependency on broken "patience"
+   unicode-transforms = dontCheck super.unicode-transforms;
+   wl-pprint-extras = doJailbreak super.wl-pprint-extras; # containers >=0.4 && <0.6 is too tight; https://github.com/ekmett/wl-pprint-extras/issues/17
+   RSA = dontCheck super.RSA; # https://github.com/GaloisInc/RSA/issues/14
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 69c1d1eb9d1d..4e6717de27ba 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5887,7 +5887,6 @@ broken-packages:
+   - system-command # failure in job https://hydra.nixos.org/build/233239356 at 2023-09-02
+   - systemd-ntfy # failure in job https://hydra.nixos.org/build/236686880 at 2023-10-04
+   - system-extra # failure in job https://hydra.nixos.org/build/233203137 at 2023-09-02
+-  - system-fileio # failure in job https://hydra.nixos.org/build/252731084 at 2024-03-16
+   - system-inotify # failure in job https://hydra.nixos.org/build/233206871 at 2023-09-02
+   - system-lifted # failure in job https://hydra.nixos.org/build/233236013 at 2023-09-02
+   - system-linux-proc # failure in job https://hydra.nixos.org/build/233209447 at 2023-09-02

@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
-Date: Tue, 03 Sep 2024 04:05:33 +0000
-Message-ID: <339076.rc1741399099@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 04:05:48 +0000
+Message-ID: <339076.rc1741399200@nixpkgs.nixlore.dev>
 In-Reply-To: <339076.rc1741393150@nixpkgs.nixlore.dev>
 References: <339076@nixpkgs.nixlore.dev> <339076.rc1741393150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741399099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741399200
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ) res
 > +              then res
 
-unfortunately, too noisy... if you have duplicates its highly possible to have the ENTIRE set duplicated, not just a couple.
+and if you do have duplicates, you cant DO a ton about it outside of finding the second plugin thats pulling the extra copies and overriding its dependecies away so youd be stuck with the warnings. Techincally you COULD get rid of them but the average user wouldnt be able to, and the advanced user wouldnt want to search that hard to remove them

@@ -1,32 +1,30 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] nixos/installer: don't enable Pulseaudio
-Date: Tue, 03 Sep 2024 09:15:09 +0000
-Message-ID: <339209.patch.78d6adf386e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] nixos/lomiri: don't enable Pulseaudio
+Date: Tue, 03 Sep 2024 09:15:10 +0000
+Message-ID: <339209.patch.c6777a9dd887@nixpkgs.nixlore.dev>
 In-Reply-To: <339209@nixpkgs.nixlore.dev>
 References: <339209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209/commits/78d6adf386e16acfdf8907b8cd00cd30338d4501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209/commits/c6777a9dd8876b349098863830ab2d0c55700892
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installer/cd-dvd/installation-cd-graphical-base.nix        | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/modules/services/desktop-managers/lomiri.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-index 60df3987b4c0..7f7ab9ede47e 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-@@ -32,9 +32,6 @@ with lib;
-   # there is no power management backend such as upower).
-   powerManagement.enable = true;
+diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
+index b486dd6b30b4..151bdc42c725 100644
+--- a/nixos/modules/services/desktop-managers/lomiri.nix
++++ b/nixos/modules/services/desktop-managers/lomiri.nix
+@@ -50,7 +50,6 @@ in {
+       };
+     };
  
--  # Enable sound in graphical iso's.
--  hardware.pulseaudio.enable = true;
--
-   # VM guest additions to improve host-guest interaction
-   services.spice-vdagentd.enable = true;
-   services.qemuGuest.enable = true;
+-    hardware.pulseaudio.enable = lib.mkDefault true;
+     networking.networkmanager.enable = lib.mkDefault true;
+ 
+     systemd.packages = with pkgs.lomiri; [

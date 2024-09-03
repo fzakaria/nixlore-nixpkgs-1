@@ -1,17 +1,25 @@
-From: "gdw2vs" <gdw2vs@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lima fault when using docker template with go < 1.23.0
-Date: Tue, 03 Sep 2024 17:53:36 +0000
-Message-ID: <339296.c2327105818@nixpkgs.nixlore.dev>
-In-Reply-To: <339296@nixpkgs.nixlore.dev>
-References: <339296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceVars.withoutCheck: init
+Date: Tue, 03 Sep 2024 17:53:53 +0000
+Message-ID: <339303.rc1742456992@nixpkgs.nixlore.dev>
+In-Reply-To: <339303.patch.dc17aed4595c@nixpkgs.nixlore.dev>
+References: <339303@nixpkgs.nixlore.dev> <339303.patch.dc17aed4595c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339296#issuecomment-2327105818
-X-GitHub-Login: gdw2vs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339303#discussion_r1742456992
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something's fishy.  When I build lima with the unstable go v1.23.0 (e.g. `nix-shell -p go_1_23`) I still get the stack trace.  When I build with the go provided by `devbox global add go@1.23.0`, it works.  I would've expected these to be the same derivation.  I have more learning to do.  
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1329,7 +1329,9 @@ with pkgs;
+>  
+>    replaceDependency = callPackage ../build-support/replace-dependency.nix { };
+>  
+> -  replaceVars = callPackage ../build-support/replace-vars { };
+> +  replaceVars = callPackage ../build-support/replace-vars { } // {
+> +    withoutCheck = callPackage ../build-support/replace-vars { doCheck = false; };
+> +  };
 
-It would be helpful if someone running on nixos proper can let me know whether `limactl` is working for them with the docker template.
+I don’t understand how this works. `(x: x) // { }` is an error. Is this some `__functor` magic? I think I would prefer something like `replaceVarsWith { doCheck = false; } ./file { … }`, where `replaceVars = replaceVarsWith { }`.

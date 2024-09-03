@@ -1,21 +1,25 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "rkunschke" <rkunschke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkPythonEditablePackage: init
-Date: Tue, 03 Sep 2024 11:42:53 +0000
-Message-ID: <339228.r2277147804@nixpkgs.nixlore.dev>
-In-Reply-To: <339228@nixpkgs.nixlore.dev>
-References: <339228@nixpkgs.nixlore.dev>
+Subject: Package request: TriliumNext-server and TriliumNext-desktop
+Date: Tue, 03 Sep 2024 11:45:02 +0000
+Message-ID: <339237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339228#pullrequestreview-2277147804
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339237
+X-GitHub-Login: rkunschke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+TriliumNext Notes is an open-source, cross-platform hierarchical note taking application with focus on building large personal knowledge bases.
 
-Thank you for this!
+**Metadata**
+* source URL: https://github.com/TriliumNext/Notes
+* license: AGPL-3,0
+* platforms: linux, windows, mac
 
-Think i found a typo, commented a bit on docs and found a single semantic change I'd like to see: prepending, not appending to `sys.path`.
+TriliumNext is the successor of Trilium which is in maintenance mode now (https://github.com/zadam/trilium/issues/4620). I've already posted a request to update for the original Trilium package (https://github.com/NixOS/nixpkgs/issues/339039) but it's seems to be a possible solution not to silently update the package to a fork but providing a separate package for TriliumNext.
 
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+The fork seems to be in active and well maintained. I already use TriliumNext on my arch-based client and would like to migrate my nix-based server instance to TriliumNext.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339237

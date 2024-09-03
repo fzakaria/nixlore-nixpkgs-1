@@ -1,22 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.losant-rest: 1.19.9 -> 1.19.10
-Date: Tue, 03 Sep 2024 23:17:12 +0000
-Message-ID: <339364.c2327609936@nixpkgs.nixlore.dev>
-In-Reply-To: <339364@nixpkgs.nixlore.dev>
-References: <339364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.latexrestricted: init at 0.4.0; latexminted: 0.1.0b9 -> 0.1.0b16
+Date: Tue, 03 Sep 2024 23:20:08 +0000
+Message-ID: <339361.rc1742804683@nixpkgs.nixlore.dev>
+In-Reply-To: <339361.patch.4e57ff32d99e@nixpkgs.nixlore.dev>
+References: <339361@nixpkgs.nixlore.dev> <339361.patch.4e57ff32d99e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339364#issuecomment-2327609936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361#discussion_r1742804683
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339364` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/latexrestricted/default.nix b/pkgs/development/python-modules/latexrestricted/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-AMfDTruJKejDdXW98VkeeEwELql5566bsL1SutLDpso=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
 
-  4 packages built:
-
-- python311Packages.losant-rest
-- python311Packages.losant-rest.dist
-- python312Packages.losant-rest
-- python312Packages.losant-rest.dist
+Looks like that you need to run `nixfmt` again.

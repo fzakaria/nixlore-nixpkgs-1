@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: be nicer when overrideAttrs clears passthru
-Date: Tue, 03 Sep 2024 18:54:14 +0000
-Message-ID: <339042.merged.1725389654@nixpkgs.nixlore.dev>
-In-Reply-To: <339042@nixpkgs.nixlore.dev>
-References: <339042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reveal-md: 6.1.2 -> 6.1.3
+Date: Tue, 03 Sep 2024 19:25:59 +0000
+Message-ID: <338647.r2278295138@nixpkgs.nixlore.dev>
+In-Reply-To: <338647@nixpkgs.nixlore.dev>
+References: <338647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339042
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338647#pullrequestreview-2278295138
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e21bc6af9b313944aaca5f6e8ccbbf4a9c978f7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

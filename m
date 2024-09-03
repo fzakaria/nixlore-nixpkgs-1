@@ -1,17 +1,15 @@
-From: "rubenhoenle" <rubenhoenle@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container-structure-test: 1.18.1 -> 1.19.1
-Date: Tue, 03 Sep 2024 21:04:40 +0000
-Message-ID: <339312.r2278499009@nixpkgs.nixlore.dev>
-In-Reply-To: <339312@nixpkgs.nixlore.dev>
-References: <339312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/nixpkgs-vet: 0.1.2 -> 0.1.4
+Date: Tue, 03 Sep 2024 21:05:17 +0000
+Message-ID: <339119.c2327436410@nixpkgs.nixlore.dev>
+In-Reply-To: <339119@nixpkgs.nixlore.dev>
+References: <339119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339312#pullrequestreview-2278499009
-X-GitHub-Login: rubenhoenle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339119#issuecomment-2327436410
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rubenhoenle <rubenhoenle@users.noreply.github.com>
+I don't think we need to bother backporting, because anything that only goes to release branches won't affect Nixpkgs long-term

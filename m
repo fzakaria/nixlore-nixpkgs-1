@@ -1,31 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sscep: init at 0.10.0
-Date: Tue, 03 Sep 2024 12:43:05 +0000
-Message-ID: <336812.rc1741996747@nixpkgs.nixlore.dev>
-In-Reply-To: <336812.patch.35c38039443a@nixpkgs.nixlore.dev>
-References: <336812@nixpkgs.nixlore.dev> <336812.patch.35c38039443a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.46.1 -> 1.47.0
+Date: Tue, 03 Sep 2024 14:22:11 +0000
+Message-ID: <336919.c2326658950@nixpkgs.nixlore.dev>
+In-Reply-To: <336919@nixpkgs.nixlore.dev>
+References: <336919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336812#discussion_r1741996747
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336919#issuecomment-2326658950
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sscep/package.nix b/pkgs/by-name/ss/sscep/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    autoconf
-> +    automake
-> +    libtool
-> +    pkg-config
-> +  ];
-> +
-> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-
-```suggestion
-  passthru.updateScript = nix-update-script { };
-```
-
-Should have a smaller footprint
+`changefinder` was also dropped: https://github.com/netdata/netdata/pull/18370
+I believe it was added only because of netdata, and used only here: https://github.com/NixOS/nixpkgs/blob/3736dd89d4c831157739051315be405e87ed9249/nixos/modules/services/monitoring/netdata.nix#L221
+But I don't know what is the process of removing something from nixpkgs. Probably it's better to do in a separate PR.

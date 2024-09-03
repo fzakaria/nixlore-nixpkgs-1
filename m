@@ -1,22 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ovh: 1.1.2 -> 1.2.0
-Date: Tue, 03 Sep 2024 17:17:50 +0000
-Message-ID: <339291.c2327047538@nixpkgs.nixlore.dev>
-In-Reply-To: <339291@nixpkgs.nixlore.dev>
-References: <339291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gdlv_1.10.0_=E2=86=92_1.12.0?=
+Date: Tue, 03 Sep 2024 17:19:31 +0000
+Message-ID: <339294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339291#issuecomment-2327047538
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339294
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: gdlv
+- Latest released version: 1.10.0
 
-  4 packages built:
+- Current version on the unstable channel: 1.10.0
+- Current version on the stable/release channel: 1.10.0
 
-- python311Packages.ovh
-- python311Packages.ovh.dist
-- python312Packages.ovh
-- python312Packages.ovh.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@mmlb
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339294

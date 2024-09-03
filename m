@@ -1,29 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms: init at 1.6.0
-Date: Tue, 03 Sep 2024 12:06:50 +0000
-Message-ID: <338575.rc1741940734@nixpkgs.nixlore.dev>
-In-Reply-To: <338575.patch.7d95d63b8507@nixpkgs.nixlore.dev>
-References: <338575@nixpkgs.nixlore.dev> <338575.patch.7d95d63b8507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 24.05.2 -> 24.05.4
+Date: Tue, 03 Sep 2024 12:06:52 +0000
+Message-ID: <338990.rc1741940771@nixpkgs.nixlore.dev>
+In-Reply-To: <338990.patch.a8f5ef66e5d6@nixpkgs.nixlore.dev>
+References: <338990@nixpkgs.nixlore.dev> <338990.patch.a8f5ef66e5d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338575#discussion_r1741940734
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338990#discussion_r1741940771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dms/package.nix b/pkgs/by-name/dm/dms/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/servers/web-apps/bookstack/default.nix b/pkgs/servers/web-apps/bookstack/default.nix
+> @@ -16,13 +16,13 @@ let
 > [...]
-> +buildGoModule rec {
-> +  pname = "dms";
-> +  version = "1.6.0";
-> +  src = fetchFromGitHub {
-> +    owner = "anacrolix";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-QwRLNCXDu/dKh2o17AyASlVQPIEOX6e4kTINa2ZzZkU=";
+> +  version = "24.05.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "bookstackapp";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "13yln6b5j9plkcrp1mwfvgcv67gm2ayb2l2grhw2h4ncqnvmxhwv";
+> +    sha256 = "1aa4im2khxycv5i2ff23ss91p4kr7d2a4yhjm0k0n6av64zhz2x3";
 
 ```suggestion
-    hash = "sha256-QwRLNCXDu/dKh2o17AyASlVQPIEOX6e4kTINa2ZzZkU=";
+    hash = "sha256-o4sPPzFbGQsmqBJ6okQ7eZIbktZDOCdi2cx3OEWNRKk=";
 ```

@@ -1,51 +1,47 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages.diohsc: unbreak
-Date: Tue, 03 Sep 2024 17:51:18 +0000
-Message-ID: <339302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.diohsc: unbreak
+Date: Tue, 03 Sep 2024 17:51:19 +0000
+Message-ID: <339302.patch.84d63aeb6b1f@nixpkgs.nixlore.dev>
+In-Reply-To: <339302@nixpkgs.nixlore.dev>
+References: <339302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339302/commits/84d63aeb6b1f48cfd94c650c19250ae7de790757
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`diohsc` is marked as broken because it fails to build with `tls` 1.8. It builds successfully with `tls` 2.0.6.
-
-## Things done
-
-Override scope of `diohsc` and mark it as non broken.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339302
-base-commit: ae3938baff8c4b0177bfb5b876172b0fa56ced74
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 23139af6fda2..b35c954b3ffa 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2044,6 +2044,11 @@ self: super: {
+     tls = self.tls_2_0_6;
+   });
+ 
++  # Requests version 2 of tls
++  diohsc = super.diohsc.overrideScope (self: super: {
++    tls = self.tls_2_0_6;
++  });
++
+   # Need https://github.com/obsidiansystems/cli-extras/pull/12 and more
+   cli-extras = doJailbreak super.cli-extras;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index f76679137c90..ae2fbe6a6ef7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1319,7 +1319,6 @@ broken-packages:
+   - dijkstra-simple # failure in job https://hydra.nixos.org/build/233218373 at 2023-09-02
+   - DimensionalHash # failure in job https://hydra.nixos.org/build/233230945 at 2023-09-02
+   - dino # failure in job https://hydra.nixos.org/build/252725815 at 2024-03-16
+-  - diohsc # failure in job https://hydra.nixos.org/build/259625302 at 2024-05-15
+   - diophantine # failure in job https://hydra.nixos.org/build/233229215 at 2023-09-02
+   - diplomacy # failure in job https://hydra.nixos.org/build/233207895 at 2023-09-02
+   - direct-binary-files # failure in job https://hydra.nixos.org/build/233246387 at 2023-09-02

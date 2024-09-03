@@ -1,49 +1,56 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openjfx22: 22.0.1-ga -> 22.0.2-ga; openjfx{11,17,21,22}: add upstream patch for FFmpeg 7
-Date: Tue, 03 Sep 2024 22:03:12 +0000
-Message-ID: <339357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjfx22: 22.0.1-ga -> 22.0.2-ga
+Date: Tue, 03 Sep 2024 22:03:13 +0000
+Message-ID: <339357.patch.ca7cb5d6ea1d@nixpkgs.nixlore.dev>
+In-Reply-To: <339357@nixpkgs.nixlore.dev>
+References: <339357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339357/commits/ca7cb5d6ea1dde0f3fb050cb4e086cbfb136d7a4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream just added FFmpeg 7 support in https://github.com/openjdk/jfx/pull/1552. The patch applies cleanly to 22.0.2-ga, and only required a trivial conflict resolution in an XML file for 21. The backport to 11 and 17 I’m not as thoroughly confident about (I had to make a judgement call of using `base->frame->pts` to replace the local variable that isn’t in the old version because it was added for H.265 support), but all of these do compile.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (`openjfx11`)
-  - [x] aarch64-linux (`openjfx{17,21,22}`)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/openjdk/openjfx/22/default.nix | 4 ++--
+ pkgs/development/compilers/openjdk/openjfx/22/deps.json   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339357
-base-commit: 0c6f662da58a302eaea955e95b1b308cecf3912f
+diff --git a/pkgs/development/compilers/openjdk/openjfx/22/default.nix b/pkgs/development/compilers/openjdk/openjfx/22/default.nix
+index 4359a880ec04..28c8b14c7844 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/22/default.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/22/default.nix
+@@ -25,7 +25,7 @@
+ let
+   pname = "openjfx-modular-sdk";
+   major = "22";
+-  update = ".0.1";
++  update = ".0.2";
+   build = "-ga";
+   repover = "${major}${update}${build}";
+   jdk = openjdk21_headless;
+@@ -38,7 +38,7 @@ in stdenv.mkDerivation {
+     owner = "openjdk";
+     repo = "jfx22u";
+     rev = repover;
+-    hash = "sha256-VoEufSO+LciUCvoAM86MG1iMjCA3FSb60Ik4OP2Rk/Q=";
++    hash = "sha256-7Q9nZ2p3KfQPt1A2ULwk64OU/5/ghEkcsf9ECD6Ln2g=";
+   };
+ 
+   buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_6 ];
+diff --git a/pkgs/development/compilers/openjdk/openjfx/22/deps.json b/pkgs/development/compilers/openjdk/openjfx/22/deps.json
+index 9ce577967ae2..a5b5a76852bf 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/22/deps.json
++++ b/pkgs/development/compilers/openjdk/openjfx/22/deps.json
+@@ -7,8 +7,8 @@
+   }
+  },
+  "https://github.com": {
+-  "unicode-org/icu/releases/download/release-73-1/icu4c-73_1-data-bin-l": {
+-   "zip": "sha256-QDgpjuAqDDiRcYXvj/Tr3pyLVSx3f9A+TfbGtLGCXiA="
++  "unicode-org/icu/releases/download/release-74-2/icu4c-74_2-data-bin-l": {
++   "zip": "sha256-Ks2xuYIigECWPRg7LdnTISUsYT4PTbIT1LvBBBfN5Wk="
+   }
+  },
+  "https://repo.maven.apache.org/maven2": {

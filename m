@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: fix library search paths on x86_64-linux
-Date: Tue, 03 Sep 2024 03:16:01 +0000
-Message-ID: <332577.merged.1725333361@nixpkgs.nixlore.dev>
-In-Reply-To: <332577@nixpkgs.nixlore.dev>
-References: <332577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aioswitcher: 3.4.3 -> 4.0.3
+Date: Tue, 03 Sep 2024 07:02:46 +0000
+Message-ID: <332965.c2325750468@nixpkgs.nixlore.dev>
+In-Reply-To: <332965@nixpkgs.nixlore.dev>
+References: <332965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332577
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332965#issuecomment-2325750468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd5e70bfab56f8bf273f3bda82a7f736818179f3.
+Result of `nixpkgs-review pr 332965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.switcher_kis
+- python311Packages.aioswitcher
+- python311Packages.aioswitcher.dist
+- python312Packages.aioswitcher
+- python312Packages.aioswitcher.dist

@@ -1,27 +1,31 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
-Date: Tue, 03 Sep 2024 19:24:45 +0000
-Message-ID: <337542.rc1742566359@nixpkgs.nixlore.dev>
-In-Reply-To: <337542.rc1742004188@nixpkgs.nixlore.dev>
-References: <337542@nixpkgs.nixlore.dev> <337542.rc1742004188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura: 0.5.6 -> 0.5.8, all plugins updated
+Date: Tue, 03 Sep 2024 19:33:20 +0000
+Message-ID: <337383.r2278309881@nixpkgs.nixlore.dev>
+In-Reply-To: <337383@nixpkgs.nixlore.dev>
+References: <337383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#discussion_r1742566359
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337383#pullrequestreview-2278309881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyunormalize/default.nix b/pkgs/development/python-modules/pyunormalize/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  version = "15.1.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-z0qHRRoPHLdpEaqX9DL0V54fVkovDITOSIxzpzkBtsE=";
-> +  };
-> +
-> +  doCheck = true;
+fails to build
 
-okay, removed.
+```
+Dependency mupdf found: NO. Found 1.23.6 but need: '>=1.24'
+Did not find CMake 'cmake'
+Found CMake: NO
+Run-time dependency mupdf found: NO (tried pkgconfig and cmake)
+Has header "mupdf/fitz/version.h" : YES 
+Has header "mupdf/fitz.h" : YES 
+Has header "mupdf/pdf.h" : YES 
+Library mupdf found: YES
+meson.build:45:4: ERROR: Problem encountered: mupdf 1.24 or newer is required
+A full log can be found at /build/zathura-pdf-mupdf-0.4.4/build/meson-logs/meson-log.txt
+error: builder for '/nix/store/bvc3qjc4jrf7lndwlr0g00yw8wsscffv-zathura-pdf-mupdf-0.4.4.drv' failed with exit code 1;
+```
+
+Also it would be better to do each update in its own commit. Then ofborg would also build all packages.

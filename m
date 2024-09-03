@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms: init at 1.6.0
-Date: Tue, 03 Sep 2024 12:08:09 +0000
-Message-ID: <338575.rc1741942554@nixpkgs.nixlore.dev>
-In-Reply-To: <338575.patch.7d95d63b8507@nixpkgs.nixlore.dev>
-References: <338575@nixpkgs.nixlore.dev> <338575.patch.7d95d63b8507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 24.05.2 -> 24.05.4
+Date: Tue, 03 Sep 2024 12:14:32 +0000
+Message-ID: <338990.c2326371851@nixpkgs.nixlore.dev>
+In-Reply-To: <338990@nixpkgs.nixlore.dev>
+References: <338990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338575#discussion_r1741942554
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338990#issuecomment-2326371851
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dms/package.nix b/pkgs/by-name/dm/dms/package.nix
-> @@ -0,0 +1,27 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
+> > can we also backport this?
+> 
+> sure, just add the label for it if you think it should be
 
-```suggestion
-}:
-
-```
+Thanks for quickly reviewing and merging it. will add label for backport. What should i do after cherry-pick? should i open another PR?

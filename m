@@ -1,62 +1,33 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ell: 0.67 -> 0.68, iwd: 2.19 -> 2.20
-Date: Tue, 03 Sep 2024 06:06:59 +0000
-Message-ID: <339183.patch.e4bf5a79e903@nixpkgs.nixlore.dev>
-In-Reply-To: <339183@nixpkgs.nixlore.dev>
-References: <339183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.4.1 -> 0.4.3
+Date: Tue, 03 Sep 2024 06:07:29 +0000
+Message-ID: <339151.c2325674701@nixpkgs.nixlore.dev>
+In-Reply-To: <339151@nixpkgs.nixlore.dev>
+References: <339151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339183/commits/e4bf5a79e903aeba8b25db6deb31af52aca14b84
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339151#issuecomment-2325674701
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.68
-- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=2.20
----
- pkgs/os-specific/linux/ell/default.nix | 4 ++--
- pkgs/os-specific/linux/iwd/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 339151` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index 651493746361..e5ae448284eb 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.67";
-+  version = "0.68";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
-     rev = version;
--    hash = "sha256-PIxPhKqsxybkLQerkQ15kTRh0oW812lWbCGEig11KQk=";
-+    hash = "sha256-1T2VL/7vSIVVmJQ3n3+swFE/faUTT3mHaskdi/TUJFY=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index f19c73f7bfc5..bc75892e37ca 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -13,12 +13,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iwd";
--  version = "2.19";
-+  version = "2.20";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     rev = version;
--    hash = "sha256-LIzcV8OvtHItMpgFVHDQhUisD3kaMPMESd3cgOaIu/8=";
-+    hash = "sha256-jKYF4wW/wKyOMrgxxU7AU0XN677X1vVjrPgjnX/gOqc=";
-   };
- 
-   outputs = [ "out" "man" "doc" ]
+  6 packages marked as broken and skipped:
+
+- openllm
+- openllm.dist
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

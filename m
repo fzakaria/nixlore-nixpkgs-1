@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal-dock: init at 2.2
-Date: Mon, 02 Sep 2024 23:50:46 +0000
-Message-ID: <332121.merged.1725321046@nixpkgs.nixlore.dev>
-In-Reply-To: <332121@nixpkgs.nixlore.dev>
-References: <332121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readline: 8.2p10 -> 8.2p13
+Date: Tue, 03 Sep 2024 03:06:25 +0000
+Message-ID: <332072.r2276325218@nixpkgs.nixlore.dev>
+In-Reply-To: <332072@nixpkgs.nixlore.dev>
+References: <332072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332121
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332072#pullrequestreview-2276325218
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bb83ee52dbf5765bbc495dc208a0a5543f1c730.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

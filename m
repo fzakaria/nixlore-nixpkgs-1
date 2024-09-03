@@ -1,19 +1,18 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
-Date: Tue, 03 Sep 2024 15:07:52 +0000
-Message-ID: <338962.r2277735861@nixpkgs.nixlore.dev>
-In-Reply-To: <338962@nixpkgs.nixlore.dev>
-References: <338962@nixpkgs.nixlore.dev>
+Subject: Re: fonts broken for some applications
+Date: Tue, 03 Sep 2024 15:30:50 +0000
+Message-ID: <338933.c2326824860@nixpkgs.nixlore.dev>
+In-Reply-To: <338933@nixpkgs.nixlore.dev>
+References: <338933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962#pullrequestreview-2277735861
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338933#issuecomment-2326824860
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Er no, we have package tests and NixOS tests, it's documented in the manual.
+https://nixos.org/manual/nixpkgs/stable/#var-meta-tests-packages
 
-Love the patches, since it's _so_ much more context on what's being changed and why.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+And half the time it's people not even checking if their PRs eval, so that's not even at the level of writing package tests. We just need more restraint and less self-merges and other rushed merges.

@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-bsblan: 0.5.18 -> 0.6.2
-Date: Tue, 03 Sep 2024 11:42:06 +0000
-Message-ID: <333892.c2326307600@nixpkgs.nixlore.dev>
-In-Reply-To: <333892@nixpkgs.nixlore.dev>
-References: <333892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig: 6.21.3 -> 6.22.0
+Date: Tue, 03 Sep 2024 12:16:58 +0000
+Message-ID: <334049.r2277263290@nixpkgs.nixlore.dev>
+In-Reply-To: <334049@nixpkgs.nixlore.dev>
+References: <334049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333892#issuecomment-2326307600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334049#pullrequestreview-2277263290
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant-component-tests.bsblan
-- python312Packages.python-bsblan
-- python312Packages.python-bsblan.dist
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

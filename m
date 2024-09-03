@@ -1,39 +1,20 @@
-From: "Florian Agbuya" <fa@m-labs.ph>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flarum: disable automatic DB creation
-Date: Tue, 03 Sep 2024 08:32:09 +0000
-Message-ID: <339202.patch.1032b5fa9585@nixpkgs.nixlore.dev>
-In-Reply-To: <339202@nixpkgs.nixlore.dev>
-References: <339202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
+Date: Tue, 03 Sep 2024 08:33:49 +0000
+Message-ID: <339057.rc1741657450@nixpkgs.nixlore.dev>
+In-Reply-To: <339057.rc1741488236@nixpkgs.nixlore.dev>
+References: <339057@nixpkgs.nixlore.dev> <339057.rc1741488236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339202/commits/1032b5fa9585bb72626d43e31694f65324422dd5
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057#discussion_r1741657450
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/flarum.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+> @@ -1,6 +1,6 @@
+> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
+> +{ buildGo123Module, fetchFromGitHub, lib, installShellFiles }:
 
-diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
-index d13037aa8472..95ebcc23e7e8 100644
---- a/nixos/modules/services/web-apps/flarum.nix
-+++ b/nixos/modules/services/web-apps/flarum.nix
-@@ -106,8 +106,14 @@ in {
- 
-     createDatabaseLocally = mkOption {
-       type = types.bool;
--      default = true;
--      description = "Create the database and database user locally, and run installation.";
-+      default = false;
-+      description = ''
-+        Create the database and database user locally, and run installation.
-+
-+        WARNING: Due to https://github.com/flarum/framework/issues/4018, this option is set
-+        to false by default. The 'flarum install' command may delete existing database tables.
-+        Only set this to true if you are certain you are working with a fresh, empty database.
-+      '';
-     };
-   };
- 
+Ah okay, I don't really understand how things work in nixpkgs tbh so you might have the better answer than me. For now the most important thing for me is `golangci-lint` and `gopls` because it has a really nasty habit of freezing my system with all RAM and CPU maxed out whenever I open my LSP enabled Neovim on a project with latest go.mod file so I think these two should always use latest available Go version when possible.

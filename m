@@ -1,27 +1,27 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms: init at 1.6.0
-Date: Tue, 03 Sep 2024 17:43:53 +0000
-Message-ID: <338575.rc1742445999@nixpkgs.nixlore.dev>
-In-Reply-To: <338575.rc1741761377@nixpkgs.nixlore.dev>
-References: <338575@nixpkgs.nixlore.dev> <338575.rc1741761377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
+Date: Tue, 03 Sep 2024 17:52:20 +0000
+Message-ID: <338962.rc1742455337@nixpkgs.nixlore.dev>
+In-Reply-To: <338962.rc1742238053@nixpkgs.nixlore.dev>
+References: <338962@nixpkgs.nixlore.dev> <338962.rc1742238053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338575#discussion_r1742445999
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962#discussion_r1742455337
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dms/package.nix b/pkgs/by-name/dm/dms/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+> @@ -38,34 +40,51 @@ let
 > [...]
-> +}:
-> +buildGoModule rec {
-> +  pname = "dms";
-> +  version = "1.6.0";
-> +  src = fetchFromGitHub {
-> +    owner = "anacrolix";
-> +    repo = pname;
-> +    rev = "v${version}";
+> -    substituteInPlace mkosi/qemu.py \
+> -      --replace-fail "usr/share/qemu/firmware" "${qemu}/share/qemu/firmware"
+> +  patches =
+> +    [
+> +      (replaceVars ./0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch {
+> +        UKIFY = "${systemdForMkosi}/lib/systemd/ukify";
+> +        PYTHON_PEFILE = "${python3pefile}/bin/python3.12";
+> +        MKOSI_SANDBOX = "~MKOSI_SANDBOX~"; # to satisfy replaceVars, will be replaced in postPatch
 
-Updated
+I made a PR to implement this behavior.

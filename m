@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysensibo: 1.0.36 -> 1.1.0
-Date: Tue, 03 Sep 2024 15:18:08 +0000
-Message-ID: <335900.merged.1725376688@nixpkgs.nixlore.dev>
-In-Reply-To: <335900@nixpkgs.nixlore.dev>
-References: <335900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 2
+Date: Tue, 03 Sep 2024 16:19:44 +0000
+Message-ID: <335618.c2326936584@nixpkgs.nixlore.dev>
+In-Reply-To: <335618@nixpkgs.nixlore.dev>
+References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335900
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618#issuecomment-2326936584
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 75fc14da77bd45ede8dbba5757958250eb0db85a.
+> Both are issues. I'm asking for the script so we know the magnitude of the mistake.
+
+I asked Felix (@Stunkymonkey) for the same thing and received this: https://github.com/NixOS/nixpkgs/pull/335603#issuecomment-2303044418

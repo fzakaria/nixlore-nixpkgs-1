@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vencord: 1.9.5 -> 1.10.1
-Date: Tue, 03 Sep 2024 08:31:46 +0000
-Message-ID: <332423.c2325914888@nixpkgs.nixlore.dev>
-In-Reply-To: <332423@nixpkgs.nixlore.dev>
-References: <332423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nomachine-client: update to 8.13.1_1 and fix breakage
+Date: Tue, 03 Sep 2024 09:47:41 +0000
+Message-ID: <332551.c2326083427@nixpkgs.nixlore.dev>
+In-Reply-To: <332551@nixpkgs.nixlore.dev>
+References: <332551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332423#issuecomment-2325914888
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332551#issuecomment-2326083427
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is #8567
+Also fixing the build should not be an extra commit. Merged the older PR instead.

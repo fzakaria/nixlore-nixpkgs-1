@@ -1,49 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ovh: 1.1.2 -> 1.2.0
-Date: Tue, 03 Sep 2024 16:44:04 +0000
-Message-ID: <339291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ovh: 1.1.2 -> 1.2.0
+Date: Tue, 03 Sep 2024 16:44:05 +0000
+Message-ID: <339291.patch.dc89da7c161c@nixpkgs.nixlore.dev>
+In-Reply-To: <339291@nixpkgs.nixlore.dev>
+References: <339291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339291/commits/dc89da7c161cdf0caa9ec90d8d0716df48dd686d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ovh/python-ovh/blob/v1.2.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ovh/default.nix            | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339291
-base-commit: 7165262c19af4add1e4547429dbfbdb0c1e7883a
+diff --git a/pkgs/development/python-modules/ovh/default.nix b/pkgs/development/python-modules/ovh/default.nix
+index f1cfb0536739..f32ebc23797a 100644
+--- a/pkgs/development/python-modules/ovh/default.nix
++++ b/pkgs/development/python-modules/ovh/default.nix
+@@ -5,21 +5,28 @@
+   pytestCheckHook,
+   pythonOlder,
+   requests,
++  requests-oauthlib,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ovh";
+-  version = "1.1.2";
+-  format = "setuptools";
++  version = "1.2.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Yarx6ymS/Vr4Gbpa3Qgmbp7eLgAkUeOhYGpMNn3aoE8=";
++    hash = "sha256-0xHwjsF7YsxhIWs9rPA+6J+VodqQNqWV2sKfydeYuCc=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [
++    requests
++    requests-oauthlib
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -32,6 +39,11 @@ buildPythonPackage rec {
+     "test_config_from_invalid_ini_file"
+     "test_config_from_only_one_file"
+     "test_endpoints"
++    # Tests require API key
++    "test_config_oauth2"
++    "test_config_invalid_both"
++    "test_config_invalid_oauth2"
++    "test_config_incompatible_oauth2"
+   ];
+ 
+   meta = with lib; {

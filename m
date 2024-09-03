@@ -1,145 +1,17 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qrcp: migrate to by-name
-Date: Tue, 03 Sep 2024 18:57:13 +0000
-Message-ID: <339319.patch.dcb32231391a@nixpkgs.nixlore.dev>
-In-Reply-To: <339319@nixpkgs.nixlore.dev>
-References: <339319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rotary-embedding-torch: 0.6.5 -> 0.7.0
+Date: Tue, 03 Sep 2024 18:57:59 +0000
+Message-ID: <339167.r2278235966@nixpkgs.nixlore.dev>
+In-Reply-To: <339167@nixpkgs.nixlore.dev>
+References: <339167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339319/commits/dcb32231391a6b2e039ab672883f21d679806ae0
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339167#pullrequestreview-2278235966
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qr/qrcp/package.nix       | 49 ++++++++++++++++++++++++++
- pkgs/tools/networking/qrcp/default.nix | 49 --------------------------
- pkgs/top-level/all-packages.nix        |  2 --
- 3 files changed, 49 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/qr/qrcp/package.nix
- delete mode 100644 pkgs/tools/networking/qrcp/default.nix
+Approved.
 
-diff --git a/pkgs/by-name/qr/qrcp/package.nix b/pkgs/by-name/qr/qrcp/package.nix
-new file mode 100644
-index 000000000000..748412e17cba
---- /dev/null
-+++ b/pkgs/by-name/qr/qrcp/package.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+buildGoModule rec {
-+  pname = "qrcp";
-+  version = "0.11.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "claudiodangelis";
-+    repo = "qrcp";
-+    rev = version;
-+    hash = "sha256-MmWBcDtZUDX5IV7XXifBp7KfeRh+0qU4vdfCoMv/UNk=";
-+  };
-+
-+  vendorHash = "sha256-lqGPPyoSO12MyeYIuYcqDVHukj7oR3zmHgsS6SxY3yo=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [ "-s" "-w" "-X github.com/claudiodangelis/qrcp/version.version=${version}" ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd qrcp \
-+      --bash <($out/bin/qrcp completion bash) \
-+      --fish <($out/bin/qrcp completion fish) \
-+      --zsh <($out/bin/qrcp completion zsh)
-+  '';
-+
-+  meta = {
-+    homepage = "https://qrcp.sh/";
-+    description = "Transfer files over wifi by scanning a QR code from your terminal";
-+    longDescription = ''
-+      qrcp binds a web server to the address of your Wi-Fi network
-+      interface on a random port and creates a handler for it. The default
-+      handler serves the content and exits the program when the transfer is
-+      complete.
-+    '';
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    mainProgram = "qrcp";
-+  };
-+}
-diff --git a/pkgs/tools/networking/qrcp/default.nix b/pkgs/tools/networking/qrcp/default.nix
-deleted file mode 100644
-index 748412e17cba..000000000000
---- a/pkgs/tools/networking/qrcp/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ lib
--, stdenv
--, buildGoModule
--, fetchFromGitHub
--, installShellFiles
--}:
--
--buildGoModule rec {
--  pname = "qrcp";
--  version = "0.11.3";
--
--  src = fetchFromGitHub {
--    owner = "claudiodangelis";
--    repo = "qrcp";
--    rev = version;
--    hash = "sha256-MmWBcDtZUDX5IV7XXifBp7KfeRh+0qU4vdfCoMv/UNk=";
--  };
--
--  vendorHash = "sha256-lqGPPyoSO12MyeYIuYcqDVHukj7oR3zmHgsS6SxY3yo=";
--
--  subPackages = [ "." ];
--
--  ldflags = [ "-s" "-w" "-X github.com/claudiodangelis/qrcp/version.version=${version}" ];
--
--  nativeBuildInputs = [
--    installShellFiles
--  ];
--
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd qrcp \
--      --bash <($out/bin/qrcp completion bash) \
--      --fish <($out/bin/qrcp completion fish) \
--      --zsh <($out/bin/qrcp completion zsh)
--  '';
--
--  meta = {
--    homepage = "https://qrcp.sh/";
--    description = "Transfer files over wifi by scanning a QR code from your terminal";
--    longDescription = ''
--      qrcp binds a web server to the address of your Wi-Fi network
--      interface on a random port and creates a handler for it. The default
--      handler serves the content and exits the program when the transfer is
--      complete.
--    '';
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fgaz ];
--    mainProgram = "qrcp";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c734ccfa5358..49e87c02c978 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11874,8 +11874,6 @@ with pkgs;
- 
-   qprint = callPackage ../tools/text/qprint { };
- 
--  qrcp = callPackage ../tools/networking/qrcp { };
--
-   qrscan = callPackage ../tools/misc/qrscan { };
- 
-   qtikz = libsForQt5.callPackage ../applications/graphics/ktikz { };
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

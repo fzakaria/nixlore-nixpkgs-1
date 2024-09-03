@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moarvm: 2024.06 -> 2024.08
-Date: Tue, 03 Sep 2024 09:29:32 +0000
-Message-ID: <334643.closed.1725355772@nixpkgs.nixlore.dev>
-In-Reply-To: <334643@nixpkgs.nixlore.dev>
-References: <334643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymupdf: fix "mupdf not found" import error
+Date: Tue, 03 Sep 2024 11:00:58 +0000
+Message-ID: <334596.c2326234774@nixpkgs.nixlore.dev>
+In-Reply-To: <334596@nixpkgs.nixlore.dev>
+References: <334596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334643
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334596#issuecomment-2326234774
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should we merge this?

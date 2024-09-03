@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] nixos/fontconfig: hack to put everyone's fonts back
-Date: Tue, 03 Sep 2024 20:23:39 +0000
-Message-ID: <338326.c2327370691@nixpkgs.nixlore.dev>
-In-Reply-To: <338326@nixpkgs.nixlore.dev>
-References: <338326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeromq: enable curve support
+Date: Tue, 03 Sep 2024 20:50:21 +0000
+Message-ID: <338064.r2278475703@nixpkgs.nixlore.dev>
+In-Reply-To: <338064@nixpkgs.nixlore.dev>
+References: <338064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338326#issuecomment-2327370691
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064#pullrequestreview-2278475703
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/tests-are-failing-due-to-missing-fontconfig-config/51487/9
+Reviewed-by: risicle <risicle@users.noreply.github.com>

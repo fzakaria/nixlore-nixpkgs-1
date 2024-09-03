@@ -1,15 +1,16 @@
-From: "Eisfunke" <Eisfunke@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: use unique path for devicetree blob
-Date: Mon, 02 Sep 2024 21:42:14 +0000
-Message-ID: <336263.c2325322646@nixpkgs.nixlore.dev>
-In-Reply-To: <336263@nixpkgs.nixlore.dev>
-References: <336263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changelog-d: 1.0 -> 1.0.1
+Date: Tue, 03 Sep 2024 07:45:21 +0000
+Message-ID: <336060.c2325822678@nixpkgs.nixlore.dev>
+In-Reply-To: <336060@nixpkgs.nixlore.dev>
+References: <336060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336263#issuecomment-2325322646
-X-GitHub-Login: Eisfunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336060#issuecomment-2325822678
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed this problem as well and was about to make a PR with the code I used [in my variant of the original systemd-boot devicetree PR](https://github.com/NixOS/nixpkgs/pull/330195/files) to fix the problem when I noticed it had already been fixed here. Thank you.
+Successfully created backport PR for `release-24.05`:
+- #339196

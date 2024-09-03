@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add which to stdenv
-Date: Tue, 03 Sep 2024 03:56:10 +0000
-Message-ID: <339152.c2325558213@nixpkgs.nixlore.dev>
-In-Reply-To: <339152@nixpkgs.nixlore.dev>
-References: <339152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.22.0 -> 2.23.0
+Date: Tue, 03 Sep 2024 03:56:30 +0000
+Message-ID: <339156.r2276354362@nixpkgs.nixlore.dev>
+In-Reply-To: <339156@nixpkgs.nixlore.dev>
+References: <339156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339152#issuecomment-2325558213
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339156#pullrequestreview-2276354362
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd recommended adding it to `nativeBuildInputs`, or patch the calls out. The needs of one package isn't a good reason to increase stdenv's footprint even more.
+Approved.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

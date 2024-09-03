@@ -1,8 +1,8 @@
 From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pymupdf: fix "mupdf not found" import error
-Date: Tue, 03 Sep 2024 11:00:58 +0000
-Message-ID: <334596.closed.1725361258@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 11:01:01 +0000
+Message-ID: <334596.reopened.1725361261@nixpkgs.nixlore.dev>
 In-Reply-To: <334596@nixpkgs.nixlore.dev>
 References: <334596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

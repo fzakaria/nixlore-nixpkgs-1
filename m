@@ -1,40 +1,40 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] gst_all_1.gstreamer: 1.24.3 -> 1.24.7
-Date: Tue, 03 Sep 2024 02:01:14 +0000
-Message-ID: <339147.patch.2f7222d34d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] gst_all_1.gst-plugins-base: 1.24.3 -> 1.24.7
+Date: Tue, 03 Sep 2024 02:01:15 +0000
+Message-ID: <339147.patch.830fd9c48bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <339147@nixpkgs.nixlore.dev>
 References: <339147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339147/commits/2f7222d34d9bd99616cc4ab190475e31e59ff4db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339147/commits/830fd9c48bf4a5fc00e8fbdf940730998c41d5af
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/core/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index e8f873555d70..746243f06444 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 06ec7d629b3c..731ac039da62 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -49,7 +49,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gstreamer";
+   pname = "gst-plugins-base";
 -  version = "1.24.3";
 +  version = "1.24.7";
  
-   outputs = [
-     "bin"
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" "dev" ];
+ 
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
      inherit (finalAttrs) pname version;
    in fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-EiXvSjKfrhytxexyfaskmtVn6AcoeUk1Yc65HtNKpBQ=";
-+    hash = "sha256-wOdbEkxSu3oMPc23NLKtJg6nKGqHRc8upinUyEnmqVg=";
+-    hash = "sha256-8QlDl+qnky8G5X67sHWqM6osduS3VjChawLI1K9Ggy4=";
++    hash = "sha256-FSjRdGo5Mpn1rBfr8ToypmAgLx4p0KhSoiUPagWaL9o=";
    };
  
-   depsBuildBuild = [
+   strictDeps = true;

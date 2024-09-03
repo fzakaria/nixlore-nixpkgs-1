@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.0689 -> 9.1.0707
-Date: Tue, 03 Sep 2024 07:19:43 +0000
-Message-ID: <338683.c2325778103@nixpkgs.nixlore.dev>
-In-Reply-To: <338683@nixpkgs.nixlore.dev>
-References: <338683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkosi: 22 -> 24.3-unstable-2024-08-28
+Date: Tue, 03 Sep 2024 07:21:07 +0000
+Message-ID: <338962.rc1741555245@nixpkgs.nixlore.dev>
+In-Reply-To: <338962.rc1741050621@nixpkgs.nixlore.dev>
+References: <338962@nixpkgs.nixlore.dev> <338962.rc1741050621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338683#issuecomment-2325778103
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338962#discussion_r1741555245
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I did not see that the xxd change was already in staging-next when I opened this :)
+> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+> @@ -38,35 +39,52 @@ let
+> [...]
+> +
+> +      # Rather than calling mkosi from mkosi with sys.executable, which doesn't use the Python wrappers for PATH
+> +      # and PYTHONPATH, we call the wrapped binary as an entrypoint.
+> +      substituteInPlace mkosi/run.py \
+> +        --replace-fail 'sys.executable, "-SI", mkosi.sandbox.__file__' "\"$out/bin/mkosi-sandbox\"" \
+> +        --replace-fail '"python3" if tools or not exe.is_relative_to("/usr") else exe, "-SI", "/sandbox.py"' "\"$out/bin/mkosi-sandbox\""
+> +      substituteInPlace mkosi/__init__.py \
+> +        --replace-fail '"python3" if (tools and config.tools_tree) or not exe.is_relative_to("/usr") else exe' "\"${python3pefile}/bin/python3.12\""
+
+Refactored that :)

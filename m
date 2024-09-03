@@ -1,45 +1,17 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.69.153 -> 1.69.162
-Date: Tue, 03 Sep 2024 17:06:00 +0000
-Message-ID: <339292.patch.2ae2daf06948@nixpkgs.nixlore.dev>
-In-Reply-To: <339292@nixpkgs.nixlore.dev>
-References: <339292@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_19160_=E2=86=92_19207?=
+Date: Tue, 03 Sep 2024 17:11:59 +0000
+Message-ID: <339279.r2278023515@nixpkgs.nixlore.dev>
+In-Reply-To: <339279@nixpkgs.nixlore.dev>
+References: <339279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339292/commits/2ae2daf06948b36babe5ca232e9bcc61942994ad
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339279#pullrequestreview-2278023515
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-69-162/566686
----
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index e73772ce4155..caddc7e0be62 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.69.153";
-+        version = "1.69.162";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-4j5Byts8mawq3Z7pgVhtujE+RR/uOb5MIC4iip0GtEw=";
-+        hash = "sha256-uG3I91XyuEn/ZFjlv84041ZTCslkC5XElag/4R7MBHc=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.69.153";
-+        version = "1.69.162";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-a5Hg7DoasbTQ7NOcx6XZ9zQosT5Y+TgQW5XCyYmIZDw=";
-+        hash = "sha256-O8sf0sw6ljemNdSJwHyX2JjqQWEuKvSP9hj0H2VXQC8=";
-         platform = "x86_64-linux";
-       }
-     else
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,36 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_stirling-pdf_0.26.1_=E2=86=92_0.28.3?=
-Date: Tue, 03 Sep 2024 10:38:17 +0000
-Message-ID: <339229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases.*.withOptions
+Date: Tue, 03 Sep 2024 10:38:44 +0000
+Message-ID: <339195.c2326191596@nixpkgs.nixlore.dev>
+In-Reply-To: <339195@nixpkgs.nixlore.dev>
+References: <339195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339229
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#issuecomment-2326191596
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `stirling-pdf`
-- Latest released version: 0.28.3
-- Current version on the unstable channel: 0.26.1
-- Current version on the stable/release channel: 0.23.1
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> Could the option use `apply` instead
 
-I wasn't sure how to do the update correctly, having never touched Gradle packaging.
-
-**Notify maintainers**
-@TomaSajt
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/339229
+I don't quite understand the meaning of this sentence, possibly because I am not a native English speaker. Do you mean assigning a separate type to each option rather than using str for all of them?

@@ -1,34 +1,21 @@
-From: "aleksana" <me@aleksana.moe>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] md-tui: add anas to maintainers
-Date: Tue, 03 Sep 2024 12:23:26 +0000
-Message-ID: <339239.patch.69fdcd4af5ef@nixpkgs.nixlore.dev>
-In-Reply-To: <339239@nixpkgs.nixlore.dev>
-References: <339239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonarr: avoid fetch-deps in updateScript
+Date: Tue, 03 Sep 2024 12:26:58 +0000
+Message-ID: <339220.r2277289017@nixpkgs.nixlore.dev>
+In-Reply-To: <339220@nixpkgs.nixlore.dev>
+References: <339220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339239/commits/69fdcd4af5efcb10c76be98bb7c9b21583cfd02a
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339220#pullrequestreview-2277289017
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/md-tui/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/md/md-tui/package.nix b/pkgs/by-name/md/md-tui/package.nix
-index 743616e8dc61..8c74b4b29580 100644
---- a/pkgs/by-name/md/md-tui/package.nix
-+++ b/pkgs/by-name/md/md-tui/package.nix
-@@ -38,7 +38,10 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/henriklovhaug/md-tui";
-     changelog = "https://github.com/henriklovhaug/md-tui/blob/${src.rev}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      anas
-+    ];
-     platforms = lib.platforms.all;
-     mainProgram = "mdt";
-   };
+I don't think I like this idea.  It makes the package much more of an outlier in terms of how it interacts with the dotnet infrastructure, and will be difficult to maintain.
+
+I think what you're seeing with the timings is just the fact that by default, fetch-deps restores for all supported RIDs, and with your custom fetcher, it's only using one.
+
+If that's not the case, I'd like to investigate the performance problem.

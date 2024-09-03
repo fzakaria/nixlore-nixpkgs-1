@@ -1,33 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.1 -> 0.4.3
-Date: Tue, 03 Sep 2024 06:07:29 +0000
-Message-ID: <339151.c2325674701@nixpkgs.nixlore.dev>
-In-Reply-To: <339151@nixpkgs.nixlore.dev>
-References: <339151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmw: fix missing collada model file parsing
+Date: Tue, 03 Sep 2024 06:08:33 +0000
+Message-ID: <339058.c2325676178@nixpkgs.nixlore.dev>
+In-Reply-To: <339058@nixpkgs.nixlore.dev>
+References: <339058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339151#issuecomment-2325674701
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339058#issuecomment-2325676178
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339151` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- openllm
-- openllm.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-
-  6 packages built:
-
-- hatch
-- hatch.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+They have the same soname? I see collada-dom have libcollada-dom2.5-dp.so while opencollada only have .a for static linking. Now, maybe I don’t understand it correctly (or have failed to build opencollada with the dynamic flag, but isn’t that the default on NixPkgs) ? Anyway, I’ll split those commits.

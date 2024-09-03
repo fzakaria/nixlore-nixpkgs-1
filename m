@@ -1,74 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-music: 5.13.2 -> 5.14.0
-Date: Tue, 03 Sep 2024 00:48:20 +0000
-Message-ID: <339135.patch.1e1478f958b8@nixpkgs.nixlore.dev>
-In-Reply-To: <339135@nixpkgs.nixlore.dev>
-References: <339135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Tue, 03 Sep 2024 00:56:27 +0000
+Message-ID: <339136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339135/commits/1e1478f958b89fa49144007985fb3417b8862bcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yandex-music/info.json    | 8 ++++----
- pkgs/by-name/ya/yandex-music/package.nix  | 4 ++--
- pkgs/by-name/ya/yandex-music/ym_info.json | 8 ++++----
- 3 files changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ya/yandex-music/info.json b/pkgs/by-name/ya/yandex-music/info.json
-index 809ec521526a..abd8451dd321 100644
---- a/pkgs/by-name/ya/yandex-music/info.json
-+++ b/pkgs/by-name/ya/yandex-music/info.json
-@@ -1,7 +1,7 @@
- {
-   "branch": "master",
--  "commit_hash": "4ac238a00ca0b36e9755e55e54a22d3107ba443c",
--  "commit_message": "Update packages",
--  "date": "2024-08-27",
--  "tag": "v5.13.2"
-+  "commit_hash": "8d7a26f3f3095044dd08422d9bca5607aa173103",
-+  "commit_message": "Merge pull request #105 from byBenPuls/master",
-+  "date": "2024-09-02",
-+  "tag": "v5.14.0"
- }
-diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-index 581bea890456..a4a450af0b4a 100644
---- a/pkgs/by-name/ya/yandex-music/package.nix
-+++ b/pkgs/by-name/ya/yandex-music/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "yandex-music";
--  version = "5.13.2";
-+  version = "5.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "cucumber-sp";
-     repo = "yandex-music-linux";
-     rev = "v${version}";
--    hash = "sha256-yQX2GEulAQ02BndpwAAwGdTYtUlNXCgsCUdmXxPwtKU=";
-+    hash = "sha256-M0UcnrYtlrRY1sN65UPXcgEAzcdSpKWeHn4kbLDRRaw=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ya/yandex-music/ym_info.json b/pkgs/by-name/ya/yandex-music/ym_info.json
-index 4a1609ca7119..7ea7db9e9cda 100644
---- a/pkgs/by-name/ya/yandex-music/ym_info.json
-+++ b/pkgs/by-name/ya/yandex-music/ym_info.json
-@@ -1,9 +1,9 @@
- {
-   "ym": {
--    "version": "5.13.2",
--    "exe_name": "Yandex_Music_x64_5.13.2.exe",
--    "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.13.2.exe",
--    "exe_sha256": "ac7a489a59e074358559f544a26143ca81a6bdfa41481242f3419b76eaffdb0b"
-+    "version": "5.14.0",
-+    "exe_name": "Yandex_Music_x64_5.14.0.exe",
-+    "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.14.0.exe",
-+    "exe_sha256": "b7a0a974666e68b5ed324a72ca9f53dcbdb35271e2b48fe5adc6bc6c8876e03d"
-   },
-   "electron": {
-     "version": "29.4.6",
+I'm sorry, I literally couldn't figure out how to do a source build. If someone would like to figure it out for themselves, uh, good luck!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339136
+base-commit: 3c799ef618f8a0ea383898b7e8877fcec4783988

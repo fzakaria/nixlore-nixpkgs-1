@@ -1,21 +1,20 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonarr: avoid fetch-deps in updateScript
-Date: Tue, 03 Sep 2024 12:26:58 +0000
-Message-ID: <339220.r2277289017@nixpkgs.nixlore.dev>
-In-Reply-To: <339220@nixpkgs.nixlore.dev>
-References: <339220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] chatzone-desktop: init at 5.2.1
+Date: Tue, 03 Sep 2024 12:29:14 +0000
+Message-ID: <339240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339220#pullrequestreview-2277289017
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339240
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.05`, triggered by a label in #311654.
 
-I don't think I like this idea.  It makes the package much more of an outlier in terms of how it interacts with the dotnet infrastructure, and will be difficult to maintain.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-I think what you're seeing with the timings is just the fact that by default, fetch-deps restores for all supported RIDs, and with your custom fetcher, it's only using one.
-
-If that's not the case, I'd like to investigate the performance problem.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339240
+base-commit: a707b5d68de9cb877c3e345d2bc51e198bdd2c13

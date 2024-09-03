@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
-Date: Tue, 03 Sep 2024 19:42:47 +0000
-Message-ID: <338010.merged.1725392567@nixpkgs.nixlore.dev>
-In-Reply-To: <338010@nixpkgs.nixlore.dev>
-References: <338010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
+Date: Tue, 03 Sep 2024 19:45:45 +0000
+Message-ID: <337781.c2327300882@nixpkgs.nixlore.dev>
+In-Reply-To: <337781@nixpkgs.nixlore.dev>
+References: <337781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#issuecomment-2327300882
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beebab82c72067ca21a0976bcca02537310f14e4.
+Why does this need a very old llvm version instead of using llvmPackages (which defaults to 18)? I was able to build servo without that requirement via cargo.

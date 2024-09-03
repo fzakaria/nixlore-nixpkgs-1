@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libtracefs: 1.7.0 -> 1.8.1 + other updates
-Date: Tue, 03 Sep 2024 19:54:41 +0000
-Message-ID: <332184.merged.1725393281@nixpkgs.nixlore.dev>
-In-Reply-To: <332184@nixpkgs.nixlore.dev>
-References: <332184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vencord: 1.9.5 -> 1.10.1
+Date: Tue, 03 Sep 2024 20:28:48 +0000
+Message-ID: <332423.c2327378940@nixpkgs.nixlore.dev>
+In-Reply-To: <332423@nixpkgs.nixlore.dev>
+References: <332423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332423#issuecomment-2327378940
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9672f8a7000bae04b81fdcedd37114c36f001df9.
+I have compromised on setting a hardcoded `VENCORD_HASH` that shouldn't be relevant for anything besides the updated (that is disabled in our build).

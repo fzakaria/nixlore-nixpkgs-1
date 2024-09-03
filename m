@@ -1,39 +1,16 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.orange-canvas-core: mark as broken on darwin
-Date: Tue, 03 Sep 2024 07:23:23 +0000
-Message-ID: <339192.patch.42d4d73b7e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <339192@nixpkgs.nixlore.dev>
-References: <339192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spyder: 5.5.6 -> 6.0.0
+Date: Tue, 03 Sep 2024 07:25:10 +0000
+Message-ID: <339189.c2325787286@nixpkgs.nixlore.dev>
+In-Reply-To: <339189@nixpkgs.nixlore.dev>
+References: <339189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339192/commits/42d4d73b7e6f9112fa709dc3d499e3eff6cf8cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339189#issuecomment-2325787286
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/orange-canvas-core/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
-index 260be1e38626..523e4f857af2 100644
---- a/pkgs/development/python-modules/orange-canvas-core/default.nix
-+++ b/pkgs/development/python-modules/orange-canvas-core/default.nix
-@@ -24,6 +24,8 @@
-   qt5,
-   pytest-qt,
-   pytestCheckHook,
-+
-+  stdenv,
- }:
- 
- buildPythonPackage rec {
-@@ -91,5 +93,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/biolab/orange-canvas-core/releases/tag/${version}";
-     license = [ lib.licenses.gpl3 ];
-     maintainers = [ lib.maintainers.lucasew ];
-+    # Segmentation fault during tests
-+    broken = stdenv.isDarwin;
-   };
- }
+`orange3` is failing because of one of its other dependencies (`orange-canvas-core`) is broken.
+Although this is unrelated, I submitted a fix in #339192

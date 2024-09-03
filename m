@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "21CSM" <21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtraceevent: 1.8.2 -> 1.8.3
-Date: Sun, 01 Sep 2024 11:35:25 +0000
-Message-ID: <329910.c2323300479@nixpkgs.nixlore.dev>
-In-Reply-To: <329910@nixpkgs.nixlore.dev>
-References: <329910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: 5.3.4 -> 5.4.1
+Date: Tue, 03 Sep 2024 03:54:36 +0000
+Message-ID: <329842.closed.1725335676@nixpkgs.nixlore.dev>
+In-Reply-To: <329842@nixpkgs.nixlore.dev>
+References: <329842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329910#issuecomment-2323300479
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329842
+X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4499
+Closed without merging.

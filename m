@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve-editor-gui: init at 0.6.1
-Date: Tue, 03 Sep 2024 17:41:21 +0000
-Message-ID: <337931.rc1742443230@nixpkgs.nixlore.dev>
-In-Reply-To: <337931.patch.110d71aa9837@nixpkgs.nixlore.dev>
-References: <337931@nixpkgs.nixlore.dev> <337931.patch.110d71aa9837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.cask: use melpaBuild
+Date: Tue, 03 Sep 2024 18:21:17 +0000
+Message-ID: <338010.rc1742488996@nixpkgs.nixlore.dev>
+In-Reply-To: <338010.rc1741460741@nixpkgs.nixlore.dev>
+References: <338010@nixpkgs.nixlore.dev> <338010.rc1741460741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337931#discussion_r1742443230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338010#discussion_r1742488996
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sieve-editor-gui/package.nix b/pkgs/by-name/si/sieve-editor-gui/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+> @@ -1,30 +1,42 @@
 > [...]
-> +    hash = "sha256-wl6dwKoGan+DrpXk2p1fD/QN/C2qT4h/g3N73gF8sOI=";
-> +  };
-> +
-> +  npmDepsHash = "sha256-a2I9csxFZJekG1uCOHqdRaLLi5v/BLTz4SU+uBd855A=";
-> +
-> +  nativeBuildInputs = [
-> +    electron
-> +    copyDesktopItems
+>  
+> -  nativeBuildInputs = [ emacs ];
+> -  buildInputs = [
+> -    bash
+> -    python3
+> -  ]
+> -  ++ (with emacs.pkgs; [
+> +  packageRequires = [
 
-```suggestion
-    copyDesktopItems
-    nodePackages.gulp
-```
+Afaicr I take them from (older?) Cask file: https://github.com/cask/cask/blob/master/Cask

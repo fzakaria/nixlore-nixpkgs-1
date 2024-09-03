@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> 11
-Date: Tue, 03 Sep 2024 20:22:28 +0000
-Message-ID: <337875.rc1742641328@nixpkgs.nixlore.dev>
-In-Reply-To: <337875.patch.83a5df546b33@nixpkgs.nixlore.dev>
-References: <337875@nixpkgs.nixlore.dev> <337875.patch.83a5df546b33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats.libraries.bats-detik: 1.3.0 -> 1.3.2
+Date: Tue, 03 Sep 2024 20:25:19 +0000
+Message-ID: <338040.merged.1725395119@nixpkgs.nixlore.dev>
+In-Reply-To: <338040@nixpkgs.nixlore.dev>
+References: <338040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337875#discussion_r1742641328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338040
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-> @@ -1,158 +1,295 @@
-> [...]
-> +    packageOverrides =
-> +      ps: with ps; [
-> +        luafilesystem
-> +        moonscript
-> +      ];
-> +  };
-> +
-> +  # from subprojects folder
-
-Do we really cannot use the system libraries?
+Merged into master as 1cafed561b8fa70bf6084a179ea962111cc0080f.

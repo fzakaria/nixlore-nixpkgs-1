@@ -1,15 +1,15 @@
-From: "pierrot-lc" <pierrot-lc@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing lua dependency of the LuaSnip nvim plugin
-Date: Mon, 02 Sep 2024 06:32:39 +0000
-Message-ID: <306367.closed.1725258759@nixpkgs.nixlore.dev>
-In-Reply-To: <306367@nixpkgs.nixlore.dev>
-References: <306367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: add version test
+Date: Tue, 03 Sep 2024 11:44:42 +0000
+Message-ID: <306146.merged.1725363882@nixpkgs.nixlore.dev>
+In-Reply-To: <306146@nixpkgs.nixlore.dev>
+References: <306146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306367
-X-GitHub-Login: pierrot-lc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306146
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5a20c5e55ba316777356f5448ec6f60fff893d4f.

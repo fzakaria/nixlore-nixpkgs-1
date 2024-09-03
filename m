@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openmw: fix missing collada model file parsing
-Date: Tue, 03 Sep 2024 11:19:44 +0000
-Message-ID: <339058.c2326267457@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 11:20:20 +0000
+Message-ID: <339058.c2326268565@nixpkgs.nixlore.dev>
 In-Reply-To: <339058@nixpkgs.nixlore.dev>
 References: <339058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339058#issuecomment-2326267457
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339058#issuecomment-2326268565
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_Well, ended up dividing it into 3 different update, actually_
+Thanks, this is a lot cleaner.

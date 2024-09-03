@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yasunori0418" <yasunori0418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlc: 1.14 -> 1.15
-Date: Tue, 03 Sep 2024 09:19:57 +0000
-Message-ID: <339211.patch.175fb428bd6d@nixpkgs.nixlore.dev>
-In-Reply-To: <339211@nixpkgs.nixlore.dev>
-References: <339211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheldon: enable on unix platforms
+Date: Tue, 03 Sep 2024 09:20:53 +0000
+Message-ID: <339149.rc1741727574@nixpkgs.nixlore.dev>
+In-Reply-To: <339149.rc1741504925@nixpkgs.nixlore.dev>
+References: <339149@nixpkgs.nixlore.dev> <339149.rc1741504925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339211/commits/175fb428bd6d2afb904fce695a1e67ccc4c3967e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339149#discussion_r1741727574
+X-GitHub-Login: yasunori0418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
+> @@ -61,7 +61,6 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://github.com/rossmacarthur/sheldon";
+>      license = with licenses; [ mit ];
+>      maintainers = with maintainers; [ seqizz ];
+> -    platforms = platforms.linux;
 
-diff --git a/pkgs/tools/misc/wlc/default.nix b/pkgs/tools/misc/wlc/default.nix
-index 46683480de3c..29eda8696d12 100644
---- a/pkgs/tools/misc/wlc/default.nix
-+++ b/pkgs/tools/misc/wlc/default.nix
-@@ -7,11 +7,11 @@ with python3.pkgs;
- 
- buildPythonPackage rec {
-   pname = "wlc";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QMF41B6a2jMSdhjeFoRQq+K1YJAEz96msHLzX6wVqSc=";
-+    hash = "sha256-0T8cMq5Mrv/Ygo6BfYho3sjFuu8dYZyUMtJc5gabuG4=";
-   };
- 
-   propagatedBuildInputs = [
+@jopejoe1 
+
+Thank you for your review.
+I think `platforms.unix` is better because sheldon has binary releases for linux and mac.
+I will try building again with this fix.

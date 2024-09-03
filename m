@@ -1,60 +1,93 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update k3s packages and init v1.31.0
-Date: Tue, 03 Sep 2024 14:54:00 +0000
-Message-ID: <339264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] k3s_1_28: 1.28.12+k3s1 -> 1.28.13+k3s1
+Date: Tue, 03 Sep 2024 14:54:01 +0000
+Message-ID: <339264.patch.941e3ccbc418@nixpkgs.nixlore.dev>
+In-Reply-To: <339264@nixpkgs.nixlore.dev>
+References: <339264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339264/commits/941e3ccbc418133f031a157e4a28c1870a685173
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This updates/initializes all k3s releases that are not end of life to the most recent version. The ryantm bot has problems to update packages, the previously used Go version for [1.28.x](https://r.ryantm.com/log/k3s_1_28/2024-08-31.log) and [1.29.x](https://r.ryantm.com/log/k3s_1_29/2024-09-02.log) didn't work, he hasn't tried in a while for [1.30.x](https://r.ryantm.com/log/k3s_1_30/) (probably due to the `k3s` alias?) and I'm not too sure yet why it fails for [k3s](https://r.ryantm.com/log/k3s/2024-08-28.log) (probably also because it's an alias?). However, I will come back to this when I have time as I think it would take a lot of work from our hands.
-
-I'm not sure whether these should be backported, following the [versioning docs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/docs/VERSIONING.md) `1.28` and `1.29` shouldn't be on 24.05 anyway and `1.28` will reach end of life on 2024-10-28. Do you think  it would be fine to only backport `1.30` to `24.05`?
-
-Releases:
-
 https://github.com/k3s-io/k3s/releases/tag/v1.28.13%2Bk3s1
-https://github.com/k3s-io/k3s/releases/tag/v1.29.8%2Bk3s1
-https://github.com/k3s-io/k3s/releases/tag/v1.30.4%2Bk3s1
-https://github.com/k3s-io/k3s/releases/tag/v1.31.0%2Bk3s1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cluster/k3s/1_28/images-versions.json        | 16 ++++++++--------
+ .../networking/cluster/k3s/1_28/versions.nix     | 12 ++++++------
+ pkgs/top-level/all-packages.nix                  |  4 ++--
+ 3 files changed, 16 insertions(+), 16 deletions(-)
 
-@NixOS/k3s
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339264
-base-commit: 7269a546e10604ce3f675112bf2bc6ee4519972b
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+index f5e27995f056..04c0f6616107 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
++++ b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+@@ -1,18 +1,18 @@
+ {
+   "airgap-images-amd64": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.12%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
+-    "sha256": "0dhzkn5y3ng7blyxj4bwrhbq5qvl3hq1hzg0h9633h8swv0xbsss"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
++    "sha256": "1v3vyrb86xijyvljs0s0skhxpjbarjqg2sx9m40332dfq9din7xq"
+   },
+   "airgap-images-arm": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.12%2Bk3s1/k3s-airgap-images-arm.tar.zst",
+-    "sha256": "1225nqsfg7p6iq7a7qibzf3d0r7iwn53hnd9w6l189dxqna97015"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-arm.tar.zst",
++    "sha256": "0yifpx6vix5bjzkz81i5rsn89hkpp0rhk77ndl1lgy66pq4csbmm"
+   },
+   "airgap-images-arm64": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.12%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
+-    "sha256": "1lic564naj9323dkkq0z0y10n3j3yfmhixargqqs60syanfvj2p7"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
++    "sha256": "1p8zf47pghhjqhrcvmzdbcfxxy78pjpqwvmhm3wdidsa8xyy375a"
+   },
+   "images-list": {
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.12%2Bk3s1/k3s-images.txt",
+-    "sha256": "1my3lfs5rfazcnnpsc9dj84dfnxx88xydrl86z6yw5n5p84x4nif"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.28.13%2Bk3s1/k3s-images.txt",
++    "sha256": "1f1d33jn4g5b6zmzdzzm4ffwfrmjwh60v9gnph0ysxjwsq1k0pxp"
+   }
+ }
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+index a6149c0d6e51..9128fbda8dfb 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+@@ -1,15 +1,15 @@
+ {
+-  k3sVersion = "1.28.12+k3s1";
+-  k3sCommit = "4717e2a58e04f0ba3d9f43d574a7eff01dea9146";
+-  k3sRepoSha256 = "02wywlqqna0dj9cam6q3ykb3p5mi96f6lclrg5yhjky7jdvkffds";
+-  k3sVendorHash = "sha256-RyUlaGQnfrCm4cB5FRs9IAeF+zn4LzAXmIViU3o30Z4=";
++  k3sVersion = "1.28.13+k3s1";
++  k3sCommit = "47737e1c4c941325574e8aa14e4a3af2e596f696";
++  k3sRepoSha256 = "1x66n36lxcvi5d9bdz0f1w2p24493rh3vbk1pskqd1f3v3fbv7kn";
++  k3sVendorHash = "sha256-/knBr0l7dZ6lX9QpohyPNrFEi4WQpNM01zOE5bCIB2E=";
+   chartVersions = import ./chart-versions.nix;
+   imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
+   k3sRootVersion = "0.14.0";
+   k3sRootSha256 = "15cs9faw3jishsb5nhgmb5ldjc47hkwf7hz2126fp8ahf80m0fcl";
+   k3sCNIVersion = "1.4.0-k3s2";
+   k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
+-  containerdVersion = "1.7.17-k3s1.28";
+-  containerdSha256 = "0nhhx932j551ran3kkvyp4nmsg5c71mq0g6jrcbs2j4nn7yqdkhm";
++  containerdVersion = "1.7.20-k3s2.28";
++  containerdSha256 = "0jqqa9202d94qd7g8d5zy161snlsc42cdjpmp50w4j3pnp2i1cki";
+   criCtlVersion = "1.26.0-rc.0-k3s1";
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5886f745ff6d..4610c81d0744 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31091,8 +31091,8 @@ with pkgs;
+   inherit (callPackage ../applications/networking/cluster/k3s {
+     buildGoModule = buildGo121Module;
+     go = go_1_21;
+-  }) k3s_1_28 k3s_1_29;
+-  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_30;
++  }) k3s_1_29;
++  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_28 k3s_1_30;
+   k3s = k3s_1_30;
+ 
+   k3sup = callPackage ../applications/networking/cluster/k3sup { };

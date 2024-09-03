@@ -1,15 +1,15 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_picom-pijulius_8.2-unstable-2024-07-01_?= =?utf-8?q?=E2=86=92_8.2-unstable-2024-08-19?=
-Date: Tue, 03 Sep 2024 22:39:35 +0000
-Message-ID: <336787.closed.1725403175@nixpkgs.nixlore.dev>
-In-Reply-To: <336787@nixpkgs.nixlore.dev>
-References: <336787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-08-19
+Date: Tue, 03 Sep 2024 23:57:19 +0000
+Message-ID: <336581.c2327646389@nixpkgs.nixlore.dev>
+In-Reply-To: <336581@nixpkgs.nixlore.dev>
+References: <336581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336787
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336581#issuecomment-2327646389
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+oh totally forgot to merge this :c

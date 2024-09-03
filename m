@@ -1,23 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/orca: init, enable by default on Plasma
-Date: Tue, 03 Sep 2024 13:54:27 +0000
-Message-ID: <339069.c2326591439@nixpkgs.nixlore.dev>
-In-Reply-To: <339069@nixpkgs.nixlore.dev>
-References: <339069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: the ping frequency can now also be configured for the server
+Date: Tue, 03 Sep 2024 13:55:40 +0000
+Message-ID: <339232.rc1742111046@nixpkgs.nixlore.dev>
+In-Reply-To: <339232.rc1742087430@nixpkgs.nixlore.dev>
+References: <339232@nixpkgs.nixlore.dev> <339232.rc1742087430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339069#issuecomment-2326591439
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339232#discussion_r1742111046
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this works on GNOME we should probably enable it by default there too.
+> diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
+> @@ -232,13 +239,6 @@ let
+>            default = true;
+>          };
+>  
+> -        # The original argument name `websocketPingFrequency` is a misnomer, as the frequency is the inverse of the interval.
+> -        websocketPingInterval = lib.mkOption {
 
-GNOME currently adds this by default: https://github.com/NixOS/nixpkgs/blob/8b4061fd60ccc3b3f44b73faa7c983eacf7a6f7b/nixos/modules/services/x11/desktop-managers/gnome.nix#L368-L393
-
-As does Cinnamon: https://github.com/NixOS/nixpkgs/blob/8b4061fd60ccc3b3f44b73faa7c983eacf7a6f7b/nixos/modules/services/x11/desktop-managers/cinnamon.nix#L173-L176
-
-Though I don’t know if they turns on `speechd`. Perhaps we should migrate them to this option. @K900 would you prefer other people handle that?
-
-Have we confirmed that it will actually read out the controls in the installer? If it does, then there’s some important gap between the Plasma and GNOME ISOs that is making Qt apps inaccessible in the former, and I don’t know enough Qt to guess what it might be.
+It's not needed, the option for the client doesn't change, we merge `commonOptions` into the options for both client and server, so moving the option there just makes it available for the server as well as for the client.

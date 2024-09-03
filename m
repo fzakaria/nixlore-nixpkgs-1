@@ -1,71 +1,48 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] micro.wrapper: init
-Date: Tue, 03 Sep 2024 23:48:00 +0000
-Message-ID: <339368.patch.c16c239724e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] {micro-full,micro-with-wl-clipboard,micro-with-xclip}: "init"
+Date: Tue, 03 Sep 2024 23:48:01 +0000
+Message-ID: <339368.patch.7ab079fe17bf@nixpkgs.nixlore.dev>
 In-Reply-To: <339368@nixpkgs.nixlore.dev>
 References: <339368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339368/commits/c16c239724e9de50787ba6b793f603049dfe4e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339368/commits/7ab079fe17bf64f2aa3bf112ca2b10b1c79c4d1b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/micro/package.nix |  1 +
- pkgs/by-name/mi/micro/wrapper.nix | 33 +++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/mi/micro/wrapper.nix
+ pkgs/top-level/all-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/by-name/mi/micro/package.nix b/pkgs/by-name/mi/micro/package.nix
-index 2e678546b456..8f2bb8488db3 100644
---- a/pkgs/by-name/mi/micro/package.nix
-+++ b/pkgs/by-name/mi/micro/package.nix
-@@ -63,6 +63,7 @@ let
-         inherit callPackage;
-         directory = ./tests;
-       };
-+      wrapper = callPackage ./wrapper.nix { micro = self; };
-     };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa1a6a2616e8..3e066ff09648 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25113,6 +25113,25 @@ with pkgs;
  
-     meta = {
-diff --git a/pkgs/by-name/mi/micro/wrapper.nix b/pkgs/by-name/mi/micro/wrapper.nix
-new file mode 100644
-index 000000000000..1455fb44c447
---- /dev/null
-+++ b/pkgs/by-name/mi/micro/wrapper.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  micro,
-+  makeWrapper,
-+  symlinkJoin,
-+  # configurable options
-+  extraPackages ? [ ],
-+}:
+   meteor = callPackage ../servers/meteor { };
+ 
++  micro-full = micro.wrapper.override {
++    extraPackages = [
++      wl-clipboard
++      xclip
++    ];
++  };
 +
-+symlinkJoin {
-+  name = "micro-wrapped-${micro.version}";
-+  inherit (micro) pname version outputs;
++  micro-with-wl-clipboard = micro.wrapper.override {
++    extraPackages = [
++      wl-clipboard
++    ];
++  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
++  micro-with-xclip = micro.wrapper.override {
++    extraPackages = [
++      xclip
++    ];
++  };
 +
-+  paths = [ micro ];
-+
-+  postBuild = ''
-+    ${lib.concatMapStringsSep "\n" (
-+      output: "ln --verbose --symbolic --no-target-directory ${micro.${output}} \$${output}"
-+    ) (lib.remove "out" micro.outputs)}
-+
-+    pushd $out/bin
-+    for f in *; do
-+      rm $f
-+      makeWrapper ${micro}/bin/$f $f \
-+        --prefix PATH ":" "${lib.makeBinPath extraPackages}"
-+    done
-+    popd
-+  '';
-+
-+  meta = micro.meta;
-+}
+   micronaut = callPackage ../development/tools/micronaut { };
+ 
+   minio = callPackage ../servers/minio { };

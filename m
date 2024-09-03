@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 2
-Date: Tue, 03 Sep 2024 08:55:31 +0000
-Message-ID: <335618.c2325965196@nixpkgs.nixlore.dev>
-In-Reply-To: <335618@nixpkgs.nixlore.dev>
-References: <335618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/timesyncd: allow NTP servers advertised by DHCP to be used
+Date: Tue, 03 Sep 2024 10:37:57 +0000
+Message-ID: <335755.c2326190225@nixpkgs.nixlore.dev>
+In-Reply-To: <335755@nixpkgs.nixlore.dev>
+References: <335755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618#issuecomment-2325965196
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335755#issuecomment-2326190225
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both are issues. I'm asking for the script so we know the magnitude of the mistake.
+This needs another rebase, due to conflicts in the release notes.

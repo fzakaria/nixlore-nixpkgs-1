@@ -1,15 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 1.8.13 -> 1.8.14
-Date: Tue, 03 Sep 2024 00:42:56 +0000
-Message-ID: <338324.merged.1725324176@nixpkgs.nixlore.dev>
-In-Reply-To: <338324@nixpkgs.nixlore.dev>
-References: <338324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: Re-enable some tests
+Date: Tue, 03 Sep 2024 01:15:53 +0000
+Message-ID: <338070.rc1741324804@nixpkgs.nixlore.dev>
+In-Reply-To: <338070.patch.0b1ffdb47af4@nixpkgs.nixlore.dev>
+References: <338070@nixpkgs.nixlore.dev> <338070.patch.0b1ffdb47af4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338324
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338070#discussion_r1741324804
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ff7c8dff0bb47a3d1c08f1cfc29ef9fadb917c.
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -104,6 +104,9 @@ buildPythonApplication rec {
+>      # Skip `test_ssh_bootstrap_with_different_launchers` when launcher is `zsh` since it causes:
+>      # OSError: master_fd is in error condition
+>      ./disable-test_ssh_bootstrap_with_different_launchers.patch
+> +
+> +    # Fix test failures due to using global zsh config in build env
+> +    ./0001-Set-IN_NIX_SHELL-1-for-tests.patch
+
+How about set `export IN_NIX_SHELL=1` in `preCheck` instead?
+We would like to avoid a patch if possible, as it is more difficult to maintain.

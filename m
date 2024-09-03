@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "jaschutte" <jaschutte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add pam_rssh support
-Date: Tue, 03 Sep 2024 09:12:25 +0000
-Message-ID: <336609.c2326001940@nixpkgs.nixlore.dev>
-In-Reply-To: <336609@nixpkgs.nixlore.dev>
-References: <336609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drop roblox clients
+Date: Tue, 03 Sep 2024 12:28:41 +0000
+Message-ID: <336748.c2326399089@nixpkgs.nixlore.dev>
+In-Reply-To: <336748@nixpkgs.nixlore.dev>
+References: <336748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336609#issuecomment-2326001940
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336748#issuecomment-2326399089
+X-GitHub-Login: jaschutte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that #339035 has been merged, I believe that this PR is ready.
-
-I added a warning if both `authorizedKeysFile` and `authorizedKeysCommand` are set, and an assertion that at least one of them is set if the module is enabled.
+Like the comment above said, Vinegar and Grapejuice still work wonders for developing in Roblox Studio. They still serve a valuable purpose and I would like to see this reverted.

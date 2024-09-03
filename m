@@ -1,101 +1,95 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/85] haskellPackages.weeder: 2.8.0 -> 2.9.0
-Date: Tue, 03 Sep 2024 15:11:46 +0000
-Message-ID: <339272.patch.cc27161f1ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/85] haskellPackages.xmonad-contrib: restrict to < 0.18.1 to match xmonad
+Date: Tue, 03 Sep 2024 15:11:47 +0000
+Message-ID: <339272.patch.9d2a706ae7b3@nixpkgs.nixlore.dev>
 In-Reply-To: <339272@nixpkgs.nixlore.dev>
 References: <339272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/cc27161f1ce3a5f5526d0ff2aa61107fcfdce3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/9d2a706ae7b358268e77a281a86facbd271df515
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We can't update to xmonad >= 0.18 yet since Stackage LTS only includes
+0.17.*.
 ---
- .../haskell-modules/configuration-common.nix  |  7 ++++
- .../configuration-hackage2nix/main.yaml       |  2 --
- .../haskell-modules/hackage-packages.nix      | 32 -------------------
- 3 files changed, 7 insertions(+), 34 deletions(-)
+ .../haskell-modules/configuration-common.nix  |  5 ++++
+ .../configuration-hackage2nix/main.yaml       |  2 ++
+ .../haskell-modules/hackage-packages.nix      | 26 +++++++++++++++++++
+ 3 files changed, 33 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fd9710402b02..5c35cba3a70a 100644
+index 5c35cba3a70a..6e6792c1a7fc 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -185,6 +185,13 @@ self: super: {
-   http-api-data = doJailbreak super.http-api-data;
-   tasty-discover = doJailbreak super.tasty-discover;
+@@ -1464,6 +1464,11 @@ self: super: {
+     '';
+   }) super.hledger-flow;
  
-+  # Out of date test data: https://github.com/ocharles/weeder/issues/176
-+  weeder = appendPatch (pkgs.fetchpatch {
-+    name = "weeder-2.9.0-test-fix-expected.patch";
-+    url = "https://github.com/ocharles/weeder/commit/56028d0c80fe89d4f2ae25275aedb72714fec7da.patch";
-+    sha256 = "10zkvclyir3zf21v41zdsvg68vrkq89n64kv9k54742am2i4aygf";
-+  }) super.weeder;
++  # xmonad-contrib >= 0.18.1 for latest XMonad
++  xmonad-contrib_0_18_1 = super.xmonad-contrib_0_18_1.override {
++    xmonad = self.xmonad_0_18_0;
++  };
 +
-   # Allow aeson == 2.1.*
-   # https://github.com/hdgarrood/aeson-better-errors/issues/23
-   aeson-better-errors = lib.pipe super.aeson-better-errors [
+   # Chart-tests needs and compiles some modules from Chart itself
+   Chart-tests = overrideCabal (old: {
+     # https://github.com/timbod7/haskell-chart/issues/233
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index cb0e9538c901..54de9da13f79 100644
+index 54de9da13f79..15bb0c421782 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -34,8 +34,6 @@ default-package-overrides:
+@@ -34,6 +34,8 @@ default-package-overrides:
    - chs-cabal < 0.1.1.2 # Incompatible with Cabal < 3.12
    # 2024-08-17: Stackage doesn't contain hnix-store-core >= 0.8 yet, so we need to restrict hnix-store-remote
    - hnix-store-remote < 0.7
--  # 2024-08-26: test failure for >= 2.9 https://github.com/ocharles/weeder/issues/176
--  - weeder < 2.9.0
++  # 2024-09-12: match xmonad 0.17.* from Stackage LTS
++  - xmonad-contrib < 0.18.1
  
  
  extra-packages:
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f46ba590af11..867105f67a8e 100644
+index 867105f67a8e..46071ca84040 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -332494,37 +332494,6 @@ self: {
+@@ -337742,6 +337742,31 @@ self: {
       }) {};
  
-   "weeder" = callPackage
--    ({ mkDerivation, aeson, algebraic-graphs, async, base, bytestring
--     , containers, directory, filepath, generic-lens, ghc, hspec, lens
--     , mtl, optparse-applicative, parallel, process, regex-tdfa, text
--     , toml-reader, transformers
--     }:
--     mkDerivation {
--       pname = "weeder";
--       version = "2.8.0";
--       sha256 = "086vni1i0sqy2xva63xdx1ppvwygyn1dav2bykggd6j1jrwi0m5p";
--       isLibrary = true;
--       isExecutable = true;
--       libraryHaskellDepends = [
--         algebraic-graphs async base bytestring containers directory
--         filepath generic-lens ghc lens mtl optparse-applicative parallel
--         regex-tdfa text toml-reader transformers
--       ];
--       executableHaskellDepends = [
--         base bytestring containers directory filepath ghc
--         optparse-applicative transformers
--       ];
--       testHaskellDepends = [
--         aeson algebraic-graphs base containers directory filepath ghc hspec
--         process text toml-reader
--       ];
--       description = "Detect dead code";
--       license = lib.licenses.bsd3;
--       mainProgram = "weeder";
--       maintainers = [ lib.maintainers.maralorn ];
--     }) {};
--
--  "weeder_2_9_0" = callPackage
-     ({ mkDerivation, aeson, algebraic-graphs, async, base, bytestring
-      , containers, directory, filepath, generic-lens, ghc, Glob
-      , hspec-discover, hspec-expectations, lens, mtl
-@@ -332551,7 +332520,6 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Detect dead code";
+   "xmonad-contrib" = callPackage
++    ({ mkDerivation, base, bytestring, containers, deepseq, directory
++     , filepath, hspec, mtl, process, QuickCheck, random, time, unix
++     , utf8-string, X11, X11-xft, xmonad
++     }:
++     mkDerivation {
++       pname = "xmonad-contrib";
++       version = "0.18.0";
++       sha256 = "1ccccz7jmksm2j5maqdfq2z135ggpdh0fl92k87w05663hxq1cb4";
++       libraryHaskellDepends = [
++         base bytestring containers deepseq directory filepath mtl process
++         random time unix utf8-string X11 X11-xft xmonad
++       ];
++       testHaskellDepends = [
++         base bytestring containers deepseq directory hspec mtl process
++         QuickCheck random time unix utf8-string X11 xmonad
++       ];
++       description = "Community-maintained extensions for xmonad";
++       license = lib.licenses.bsd3;
++       maintainers = [
++         lib.maintainers.dschrempf lib.maintainers.ivanbrennan
++         lib.maintainers.peti lib.maintainers.slotThe
++       ];
++     }) {};
++
++  "xmonad-contrib_0_18_1" = callPackage
+     ({ mkDerivation, base, bytestring, containers, deepseq, directory
+      , filepath, hspec, mtl, process, QuickCheck, random, time
+      , transformers, unix, utf8-string, X11, X11-xft, xmonad
+@@ -337760,6 +337785,7 @@ self: {
+        ];
+        description = "Community-maintained extensions for xmonad";
         license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "weeder";
-        maintainers = [ lib.maintainers.maralorn ];
-      }) {};
++       hydraPlatforms = lib.platforms.none;
+        maintainers = [
+          lib.maintainers.dschrempf lib.maintainers.ivanbrennan
+          lib.maintainers.peti lib.maintainers.slotThe

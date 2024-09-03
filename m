@@ -1,79 +1,38 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/85] release-haskell.nix: don't try to build pkgsMusl on non x86_64-linux
-Date: Tue, 03 Sep 2024 15:11:38 +0000
-Message-ID: <339272.patch.5cd41e16a64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/85] haskell.compiler.ghc{96,98,910}: use emscripten installCC for ghcjs
+Date: Tue, 03 Sep 2024 15:11:39 +0000
+Message-ID: <339272.patch.7fff04332d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <339272@nixpkgs.nixlore.dev>
 References: <339272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/5cd41e16a64f45e8688a0f028bd74f54b8cc6d80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/7fff04332d2c70b64c6929e92aa5f90361dfff4e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 322bab828488c44c434b2fab7fcb15b640970cc8, ghc no longer self
-reports its restricted platforms for e.g. pkgsMusl, so we need to
-reflect this in the jobset in order to keep the evaluation errors tab
-clean.
+An oversight in 884a76c5e61c25d94695433101b9a9d46814193d: We need to
+mirror the isGhcjs condition of targetCC (toolsForTarget) for installCC
+as well. (Note that in practice, targetCC == installCC for ghcjs since
+it is cross-only (?).)
 ---
- pkgs/top-level/release-haskell.nix | 39 ++++++++++++++++--------------
- 1 file changed, 21 insertions(+), 18 deletions(-)
+ pkgs/development/compilers/ghc/common-hadrian.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 65f0ad17b512..f882cb4fa2f4 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -394,19 +394,7 @@ let
-       };
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index f9b24f291aaa..1727cf0f871d 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -285,7 +285,10 @@ let
  
-       # GHCs linked to musl.
--      pkgsMusl.haskell.compiler = lib.recursiveUpdate
--        (packagePlatforms pkgs.pkgsMusl.haskell.compiler)
--        {
--          # remove musl ghc865Binary since it is known to be broken and
--          # causes an evaluation error on darwin.
--          ghc865Binary = {};
--
--          ghcjs = {};
--          ghcjs810 = {};
--        };
--
--      # Get some cache going for MUSL-enabled GHC.
--      pkgsMusl.haskellPackages =
-+      pkgsMusl =
-         removePlatforms
-           [
-             # pkgsMusl is compiled natively with musl.  It is not
-@@ -420,11 +408,26 @@ let
-             "aarch64-darwin"
-           ]
-           {
--            inherit (packagePlatforms pkgs.pkgsMusl.haskellPackages)
--              hello
--              lens
--              random
--              ;
-+            haskell.compiler = lib.recursiveUpdate
-+              (packagePlatforms pkgs.pkgsMusl.haskell.compiler)
-+              {
-+                # remove musl ghc865Binary since it is known to be broken and
-+                # causes an evaluation error on darwin.
-+                ghc865Binary = {};
-+
-+                ghcjs = {};
-+                ghcjs810 = {};
-+              };
-+
-+            # Get some cache going for MUSL-enabled GHC.
-+            haskellPackages =
-+              {
-+                inherit (packagePlatforms pkgs.pkgsMusl.haskellPackages)
-+                  hello
-+                  lens
-+                  random
-+                ;
-+              };
-           };
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
+-  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
++  installCC =
++    if targetPlatform.isGhcjs
++    then pkgsHostTarget.emscripten
++    else pkgsHostTarget.targetPackages.stdenv.cc;
  
-       # Test some statically linked packages to catch regressions
+   # toolPath calculates the absolute path to the name tool associated with a
+   # given `stdenv.cc` derivation, i.e. it picks the correct derivation to take

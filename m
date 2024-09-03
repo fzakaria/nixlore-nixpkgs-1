@@ -1,19 +1,31 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo: 1.18.0 -> 1.18.2
-Date: Tue, 03 Sep 2024 23:36:10 +0000
-Message-ID: <339344.r2278685284@nixpkgs.nixlore.dev>
-In-Reply-To: <339344@nixpkgs.nixlore.dev>
-References: <339344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.latexrestricted: init at 0.4.0; latexminted: 0.1.0b9 -> 0.1.0b16
+Date: Tue, 03 Sep 2024 23:43:49 +0000
+Message-ID: <339361.rc1742817923@nixpkgs.nixlore.dev>
+In-Reply-To: <339361.rc1742804683@nixpkgs.nixlore.dev>
+References: <339361@nixpkgs.nixlore.dev> <339361.rc1742804683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339344#pullrequestreview-2278685284
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361#discussion_r1742817923
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/latexrestricted/default.nix b/pkgs/development/python-modules/latexrestricted/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-AMfDTruJKejDdXW98VkeeEwELql5566bsL1SutLDpso=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
 
-Built Chromium, ran Chromium, works.
+I have run the following command, and it did not produced any further changes, and the automatic tests passed.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+```console
+nix-shell -p nixfmt-rfc-style --run "nixfmt pkgs/development/python-modules/latexrestricted/default.nix"
+````

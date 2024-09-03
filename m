@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
-Date: Tue, 03 Sep 2024 20:39:27 +0000
-Message-ID: <323231.rc1742661694@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 20:39:37 +0000
+Message-ID: <323231.rc1742661911@nixpkgs.nixlore.dev>
 In-Reply-To: <323231@nixpkgs.nixlore.dev>
 References: <323231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#discussion_r1742661694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#discussion_r1742661911
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/st/stash/update.nu b/pkgs/by-name/st/stash/update.nu
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +enter ($env.FILE_PWD? | default $env.PWD)
+> +
+> +const versionFile = "version.json"
+> +
+> +let current = open $versionFile
+> +
+> +let latestTag = http get https://api.github.com/repos/stashapp/stash/tags?per_page=1 | get 0
 
-Please use a common language like bash or python a wide range of people understands
+This must take an optional GITHUB_TOKEN

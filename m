@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] spyder: 5.5.6 -> 6.0.0
-Date: Tue, 03 Sep 2024 07:02:25 +0000
-Message-ID: <339189.c2325749885@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 07:05:12 +0000
+Message-ID: <339189.c2325754451@nixpkgs.nixlore.dev>
 In-Reply-To: <339189@nixpkgs.nixlore.dev>
 References: <339189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339189#issuecomment-2325749885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339189#issuecomment-2325754451
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339189` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 339189` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages failed to build:
 

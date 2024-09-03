@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianobar: 2022.04.01 -> 2022.04.01-unstable-2024-08-16
-Date: Tue, 03 Sep 2024 10:19:57 +0000
-Message-ID: <338702.r2277015674@nixpkgs.nixlore.dev>
-In-Reply-To: <338702@nixpkgs.nixlore.dev>
-References: <338702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-24.05] python312: 3.12.4 -> 3.12.5
+Date: Tue, 03 Sep 2024 10:28:45 +0000
+Message-ID: <338814.r2277037176@nixpkgs.nixlore.dev>
+In-Reply-To: <338814@nixpkgs.nixlore.dev>
+References: <338814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338702#pullrequestreview-2277015674
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338814#pullrequestreview-2277037176
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Tested on all four platforms.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

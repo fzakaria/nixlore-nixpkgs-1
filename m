@@ -1,25 +1,26 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `xsltproc` from `libxslt` produces broken man pages from docbook files
-Date: Tue, 03 Sep 2024 05:35:30 +0000
-Message-ID: <339078.c2325639798@nixpkgs.nixlore.dev>
-In-Reply-To: <339078@nixpkgs.nixlore.dev>
-References: <339078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmw: fix missing collada model file parsing
+Date: Tue, 03 Sep 2024 05:39:34 +0000
+Message-ID: <339058.c2325643976@nixpkgs.nixlore.dev>
+In-Reply-To: <339058@nixpkgs.nixlore.dev>
+References: <339058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339078#issuecomment-2325639798
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339058#issuecomment-2325643976
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original issue reported in #299081 seems to be different, however [this comment](https://github.com/NixOS/nixpkgs/issues/299081#issuecomment-2266028957) is about the same thing that I've noticed.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've done a bit of digging why the `xdg-user-dir` is unaffected and it turns out that it is using online stylesheets while `xmlto` and `xdg-mime` are using those found `docbook-xsl-ns` package, i.e., (simplified)
-```sh
-xsltproc http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl xdg-user-dir.xml
-```
-vs.
-```sh
-xsltproc "/nix/store/[hash]-docbook-xsl-ns-1.79.2/xml/xsl/docbook/manpages/docbook.xsl" xdg-mime.xml
-```
-The latter is probably the right choice for reproducibility purposes but it currently generates broken man pages.
+  2 packages failed to build:
+
+- portmod
+- portmod.dist
+
+  3 packages built:
+
+- collada-dom
+- openmw
+- openmw-tes3mp

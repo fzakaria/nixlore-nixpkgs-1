@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Tue, 03 Sep 2024 21:34:04 +0000
-Message-ID: <332699.rc1742719098@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.r2278539735@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.r2278539735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aioswitcher: 3.4.3 -> 4.0.3
+Date: Tue, 03 Sep 2024 21:34:09 +0000
+Message-ID: <332965.merged.1725399249@nixpkgs.nixlore.dev>
+In-Reply-To: <332965@nixpkgs.nixlore.dev>
+References: <332965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1742719098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332965
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/taler/exchange.nix b/nixos/modules/services/taler/exchange.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +
-> +{
-> +  options.services.taler.exchange = {
-> +    enable = lib.mkEnableOption "the GNU Taler exchange";
-> +    package = lib.mkPackageOption pkgs "taler-exchange" { };
-> +    denominationConfig = lib.mkOption {
-> +      type = lib.types.lines;
-> +      default = throw "You must set the denomination config `services.taler.exchange.denominationConfig`.";
-
-We cannot use throw here
+Merged into home-assistant as bf9f7e2cb0eb3dcbb580cbf9b51af1b7d22bcce7.

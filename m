@@ -1,52 +1,71 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.latexrestricted: init at 0.4.0; latexminted: 0.1.0b9 -> 0.1.0b16
-Date: Tue, 03 Sep 2024 22:50:54 +0000
-Message-ID: <339361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.latexrestricted: init at 0.4.0
+Date: Tue, 03 Sep 2024 22:50:55 +0000
+Message-ID: <339361.patch.4e57ff32d99e@nixpkgs.nixlore.dev>
+In-Reply-To: <339361@nixpkgs.nixlore.dev>
+References: <339361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361/commits/4e57ff32d99eb2aa633580de27c10b21ecba794b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- python312Packages.latexrestricted: init at [0.4.0](https://pypi.org/project/latexrestricted/)
-- latexminted: 0.1.0b9 -> [0.1.0b16](https://pypi.org/project/latexminted/#description)
-
-`latexrestricted` is a Python library for creating executables compatible with LaTeX restricted shell escape.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../latexrestricted/default.nix               | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/latexrestricted/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339361
-base-commit: b130d400f0de932d0fd30a968bcd8a170c618270
+diff --git a/pkgs/development/python-modules/latexrestricted/default.nix b/pkgs/development/python-modules/latexrestricted/default.nix
+new file mode 100644
+index 000000000000..394176397b74
+--- /dev/null
++++ b/pkgs/development/python-modules/latexrestricted/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchPypi,
++  buildPythonPackage,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "latexrestricted";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-AMfDTruJKejDdXW98VkeeEwELql5566bsL1SutLDpso=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "latexrestricted" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/gpoore/latexrestricted";
++    description = "Python library for creating executables compatible with LaTeX restricted shell escape";
++    changelog = "https://github.com/gpoore/latexrestricted/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.lppl13c;
++    maintainers = with lib.maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9d0c8f1966ac..e29d94551e95 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6827,6 +6827,8 @@ self: super: with self; {
+ 
+   latexify-py = callPackage ../development/python-modules/latexify-py { };
+ 
++  latexrestricted = callPackage ../development/python-modules/latexrestricted { };
++
+   launchpadlib = callPackage ../development/python-modules/launchpadlib { };
+ 
+   laundrify-aio = callPackage ../development/python-modules/laundrify-aio { };

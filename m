@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nocaselist: 2.0.2 -> 2.0.3
-Date: Tue, 03 Sep 2024 16:41:50 +0000
-Message-ID: <339282.c2326983389@nixpkgs.nixlore.dev>
-In-Reply-To: <339282@nixpkgs.nixlore.dev>
-References: <339282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/*: use pipewire by default
+Date: Tue, 03 Sep 2024 16:42:40 +0000
+Message-ID: <339209.rc1742375374@nixpkgs.nixlore.dev>
+In-Reply-To: <339209.rc1741782695@nixpkgs.nixlore.dev>
+References: <339209@nixpkgs.nixlore.dev> <339209.rc1741782695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339282#issuecomment-2326983389
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209#discussion_r1742375374
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -33,7 +33,11 @@ with lib;
+>    powerManagement.enable = true;
+>  
+>    # Enable sound in graphical iso's.
+> -  hardware.pulseaudio.enable = true;
+> +  services.pipewire = {
+> +    enable = true;
+> +    pulse.enable = true;
+> +    alsa.enable = true;
 
-  9 packages built:
-
-- check-esxi-hardware
-- python311Packages.nocaselist
-- python311Packages.nocaselist.dist
-- python311Packages.pywbem
-- python311Packages.pywbem.dist
-- python312Packages.nocaselist
-- python312Packages.nocaselist.dist
-- python312Packages.pywbem
-- python312Packages.pywbem.dist
+People should expect the live ISO to have the same default configuration as the installed system.

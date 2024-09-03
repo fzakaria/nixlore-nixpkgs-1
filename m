@@ -1,19 +1,17 @@
-From: "MDM23" <MDM23@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
-Date: Tue, 03 Sep 2024 19:07:25 +0000
-Message-ID: <335751.c2327228558@nixpkgs.nixlore.dev>
-In-Reply-To: <335751@nixpkgs.nixlore.dev>
-References: <335751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 1
+Date: Tue, 03 Sep 2024 19:19:58 +0000
+Message-ID: <335603.c2327251773@nixpkgs.nixlore.dev>
+In-Reply-To: <335603@nixpkgs.nixlore.dev>
+References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#issuecomment-2327228558
-X-GitHub-Login: MDM23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603#issuecomment-2327251773
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently updating `surrealist` to the latest version, which requires cargo-tauri v2. Do you see any way to have v1 and v2 as top-level packages with the new hook?
+Okay I've started running it locally, but it seems to be quite slow, not sure when it'll finish.
 
-Initially, I just overwrote it locally:
-
-https://github.com/NixOS/nixpkgs/pull/335619/files#diff-7593db6b9b5b36a086f481cfdce0d8629e002817795794ab40592d321f2e93c2R27
+~~bash was not the right language for this but I'm in too deep now~~

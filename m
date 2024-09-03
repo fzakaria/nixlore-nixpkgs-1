@@ -1,15 +1,27 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leftwm: fix build, add maintainer
-Date: Tue, 03 Sep 2024 05:52:30 +0000
-Message-ID: <338992.c2325657299@nixpkgs.nixlore.dev>
-In-Reply-To: <338992@nixpkgs.nixlore.dev>
-References: <338992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
+Date: Tue, 03 Sep 2024 06:17:07 +0000
+Message-ID: <338744.rc1741485383@nixpkgs.nixlore.dev>
+In-Reply-To: <338744.rc1741396569@nixpkgs.nixlore.dev>
+References: <338744@nixpkgs.nixlore.dev> <338744.rc1741396569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338992#issuecomment-2325657299
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744#discussion_r1741485383
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the merge!
+> diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-j67+T+2hHtzXAcbOnh3eihOYq0Fp6XxBV2Dxw/hsncg=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    pnpm.configHook
+> +    copyDesktopItems
+
+Where will it use? Only MakedesktopItem used.

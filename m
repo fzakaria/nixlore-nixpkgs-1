@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/*: use pipewire by default
-Date: Tue, 03 Sep 2024 11:13:06 +0000
-Message-ID: <339209.rc1741875488@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 11:13:34 +0000
+Message-ID: <339209.rc1741876017@nixpkgs.nixlore.dev>
 In-Reply-To: <339209.rc1741782695@nixpkgs.nixlore.dev>
 References: <339209@nixpkgs.nixlore.dev> <339209.rc1741782695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209#discussion_r1741875488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339209#discussion_r1741876017
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    pulse.enable = true;
 > +    alsa.enable = true;
 
-Should we than also enable this by default in gnome.nix as a follow up pull request?
+Also don't we need to disable pulseaudio here because gnome enables it?

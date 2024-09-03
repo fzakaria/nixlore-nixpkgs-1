@@ -1,54 +1,80 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/85] haskell.compiler.ghc96*: use patch for unlit workaround
-Date: Tue, 03 Sep 2024 15:11:59 +0000
-Message-ID: <339272.patch.6c00c676f1cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/85] haskell.compiler.ghc9*: fix rpath on aarch64-linux
+Date: Tue, 03 Sep 2024 15:12:00 +0000
+Message-ID: <339272.patch.8bf0041dc667@nixpkgs.nixlore.dev>
 In-Reply-To: <339272@nixpkgs.nixlore.dev>
 References: <339272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/6c00c676f1cf0aa0aedd3c77e77d93b4c912356a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339272/commits/8bf0041dc66713c90b626ed890138d87fa7c5555
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a bit cleaner and more robust in case this will be backported to
-9.6.7 (should it happen).
----
- .../development/compilers/ghc/common-hadrian.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+In #339272, an elusive regression was found where the stage 2 binaries
+held a reference to the boot compiler in their rpath. This issue only
+affected GHC 9.6 versions built on aarch64-linux.
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index f9c81dd4b203..eba0761334d2 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -184,6 +184,15 @@
-             hash = "sha256-MpvTmFFsNiPDoOp9BhZyWeapeibQ77zgEV+xzZ1UAXs=";
-           })
-         ]
-+        ++ lib.optionals (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8") [
-+          # Fix unlit being installed under a different name than is used in the
-+          # settings file: https://gitlab.haskell.org/ghc/ghc/-/issues/23317
-+          (fetchpatch {
-+            name = "ghc-9.6-fix-unlit-path.patch";
-+            url = "https://gitlab.haskell.org/ghc/ghc/-/commit/8fde4ac84ec7b1ead238cb158bbef48555d12af9.patch";
-+            hash = "sha256-3+CyRBpebEZi8YpS22SsdGQHqi0drR7cCKPtKbR3zyE=";
-+          })
-+        ]
-         ++ lib.optionals (stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64) [
-           # Prevent the paths module from emitting symbols that we don't use
-           # when building with separate outputs.
-@@ -656,13 +665,6 @@ stdenv.mkDerivation ({
-         else "${llvmPackages.clang}/bin/${llvmPackages.clang.targetPrefix}clang"
-       }"
-   ''
--  # Work around a GHC bug which causes unlit to be installed under a different
--  # name than is used in the settings file.
--  # https://gitlab.haskell.org/ghc/ghc/-/issues/23317
--  + lib.optionalString (lib.versionOlder version "9.8") ''
--    ghc-settings-edit "$settingsFile" \
--      "unlit command" "\$topdir/bin/${targetPrefix}unlit"
--  ''
-   + ''
- 
-     # Install the bash completion file.
+For still unknown reason, this issue goes away when using a source built
+GHC instead of the binary GHC we derive from upstream's bindists.
+Knowing more would be great, obviously, but at least this issue goes
+away with GHC 9.8.*…
+
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
+---
+ pkgs/top-level/haskell-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 2d54063e0074..168a1baaf851 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -270,6 +270,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -288,6 +293,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -306,6 +316,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -324,6 +339,11 @@ in {
+           bb.packages.ghc928
+         else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+           bb.packages.ghc928
++        else if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isLinux then
++          # For unknown reasons, compiling with a bindist GHC causes the final
++          # GHC's rpaths to contain the boot compiler on aarch64-linux / GHC 9.6.*.
++          # Note: Unclear if this is due to host or build aarch64-linux.
++          bb.packages.ghc928
+         else
+           bb.packages.ghc924Binary;
+       inherit (buildPackages.python3Packages) sphinx;

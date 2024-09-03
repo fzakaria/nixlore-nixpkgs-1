@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] deepin desktop environment: 2024.09 update
-Date: Tue, 03 Sep 2024 11:18:59 +0000
-Message-ID: <338402.rc1741882644@nixpkgs.nixlore.dev>
-In-Reply-To: <338402.patch.b24f36864244@nixpkgs.nixlore.dev>
-References: <338402@nixpkgs.nixlore.dev> <338402.patch.b24f36864244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.minari: 0.4.3 -> 0.5.0
+Date: Tue, 03 Sep 2024 11:38:14 +0000
+Message-ID: <338197.rc1741905276@nixpkgs.nixlore.dev>
+In-Reply-To: <338197.rc1740892598@nixpkgs.nixlore.dev>
+References: <338197@nixpkgs.nixlore.dev> <338197.rc1740892598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338402#discussion_r1741882644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338197#discussion_r1741905276
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/core/dde-tray-loader/default.nix b/pkgs/desktops/deepin/core/dde-tray-loader/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/development/python-modules/minari/default.nix b/pkgs/development/python-modules/minari/default.nix
+> @@ -33,56 +39,74 @@ buildPythonPackage rec {
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "dde-tray-loader";
-> +  version = "0.0.11";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "linuxdeepin";
-> +    repo = "dde-tray-loader";
-> +    rev = "${finalAttrs.version}";
+> +    h5py
+> +    jax
+> +    jaxlib
+> +    mktestdocs
+> +    pyarrow
+> +    pytestCheckHook
+> +    tqdm
+> +  ];
 
-```suggestion
-    rev = finalAttrs.version;
-```
+you can make this convenient like https://github.com/NixOS/nixpkgs/blob/21576aba43e604a95cc45c25248f39f3989ebe36/pkgs/by-name/mu/music-assistant/package.nix#L108

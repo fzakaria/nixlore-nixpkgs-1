@@ -1,13 +1,13 @@
-From: "nakato" <nakato@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/firewall: fix reverse path check failures with IPsec
-Date: Tue, 03 Sep 2024 07:17:28 +0000
-Message-ID: <310857.rc1741550496@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 07:35:36 +0000
+Message-ID: <310857.rc1741574709@nixpkgs.nixlore.dev>
 In-Reply-To: <310857.rc1628284585@nixpkgs.nixlore.dev>
 References: <310857@nixpkgs.nixlore.dev> <310857.rc1628284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1741550496
-X-GitHub-Login: nakato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1741574709
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,13 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      # can't validate IPsec rules
 > +      sed '/meta ipsec/d' -i ruleset.conf
 
-Ah, it's conditional in a module, not a module to itself.
-*CONFIG_XFRM* must be set, which gets selected by *CONFIG_NFT_XFRM*, which is hidden behind *CONFIG_XFRM_USER*.  Clear as mud.
-
-https://elixir.bootlin.com/linux/v6.10.7/source/net/netfilter/nft_meta.c#L515
-
-I'm really glad you put those source references in the commit message, it helped a ton in finding that.
-
-> I don't remember, but the rule have been excluded from the check. I'm not sure how that error is possible.
-
-Error was not in the check, it was on actual rule load.
+Uhm, I checked that the rule worked on a standard NixOS kernel. Do you have a custom kernel?

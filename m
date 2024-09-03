@@ -1,27 +1,29 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: support dm-verity
-Date: Tue, 03 Sep 2024 15:17:29 +0000
-Message-ID: <336983.rc1742253477@nixpkgs.nixlore.dev>
+Date: Tue, 03 Sep 2024 15:20:41 +0000
+Message-ID: <336983.rc1742258285@nixpkgs.nixlore.dev>
 In-Reply-To: <336983.patch.d0213a75e0ac@nixpkgs.nixlore.dev>
 References: <336983@nixpkgs.nixlore.dev> <336983.patch.d0213a75e0ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336983#discussion_r1742253477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336983#discussion_r1742258285
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -31,8 +31,13 @@
+> diff --git a/nixos/modules/system/boot/systemd/dm-verity.nix b/nixos/modules/system/boot/systemd/dm-verity.nix
+> @@ -0,0 +1,57 @@
 > [...]
->    `services.displayManager.ly.settings` to generate `/etc/ly/config.ini`
->  
-> +- Support for mounting filesystems from block devices protected with [dm-verity](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
-> +  was added through the `boot.initrd.systemd.dmVerity` option.
+> +      # dm-verity needs additional udev rules from LVM to work.
+> +      services.lvm.enable = true;
 > +
->  ## New Modules {#sec-release-24.11-new-modules}
->  
-> +## New Services {#sec-release-24.11-new-services}
+> +      # The additional targets and store paths allow users to integrate verity-protected devices
+> +      # through the systemd tooling.
+> +      systemd = {
+> +        additionalUpstreamUnits = [
+> +          "veritysetup-pre.target"
 
-I don't understand the empty modules section introduced here. All of the things below here look like modules -- some _also_ look like services, and in any case it doesn't seem related to `dm-verity`.
+https://github.com/systemd/systemd/blob/main/units/veritysetup-pre.target
+
+Referred to in the [`generator_write_veritysetup_unit_section`](https://github.com/systemd/systemd/blob/49e54aaa18f2dc8c26be0202e112c938325c9da2/src/shared/generator.c#L888-L910) function.

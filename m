@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonarr: avoid fetch-deps in updateScript
-Date: Tue, 03 Sep 2024 20:04:10 +0000
-Message-ID: <339220.c2327336211@nixpkgs.nixlore.dev>
-In-Reply-To: <339220@nixpkgs.nixlore.dev>
-References: <339220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.factorio: fix escapeShellArg
+Date: Tue, 03 Sep 2024 20:04:43 +0000
+Message-ID: <339115.c2327337417@nixpkgs.nixlore.dev>
+In-Reply-To: <339115@nixpkgs.nixlore.dev>
+References: <339115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339220#issuecomment-2327336211
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339115#issuecomment-2327337417
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fetch-deps building all dependencies and starting an entire development shell with stdenv, phases, hooks and whatnot
+`nix-shell -p nixpkgs-review --run "nixpkgs-review pr https://github.com/NixOS/nixpkgs/pull/339115"`
 
-Without doing this, it seems like it would be difficult to identify nuget package dependencies that are provided by those dependencies (buildInputs) and wired up with the dotnet hooks.
+when I try to run this it only builds disko, might have to do with it being a draft, but i assume that this should be the fix regardless

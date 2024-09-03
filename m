@@ -1,15 +1,15 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.13.2 -> 5.14.0
-Date: Tue, 03 Sep 2024 03:36:06 +0000
-Message-ID: <339135.c2325545058@nixpkgs.nixlore.dev>
-In-Reply-To: <339135@nixpkgs.nixlore.dev>
-References: <339135@nixpkgs.nixlore.dev>
+Subject: Re: Remove LoveIsGrief from maintainers list
+Date: Tue, 03 Sep 2024 03:36:17 +0000
+Message-ID: <339089.c2325545144@nixpkgs.nixlore.dev>
+In-Reply-To: <339089@nixpkgs.nixlore.dev>
+References: <339089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339135#issuecomment-2325545058
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339089#issuecomment-2325545144
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Just create a PR?

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geesefs: 0.41.1 -> 0.41.2
-Date: Tue, 03 Sep 2024 19:02:03 +0000
-Message-ID: <339247.merged.1725390123@nixpkgs.nixlore.dev>
-In-Reply-To: <339247@nixpkgs.nixlore.dev>
-References: <339247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] {SDL1, SDL_compat}: migrate to by-name
+Date: Tue, 03 Sep 2024 19:03:19 +0000
+Message-ID: <339311.c2327219860@nixpkgs.nixlore.dev>
+In-Reply-To: <339311@nixpkgs.nixlore.dev>
+References: <339311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339247
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339311#issuecomment-2327219860
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb1f3b95b3f5066847f9c7bb2a6fe3dedddfcb69.
+Related: https://github.com/NixOS/nixpkgs/pull/274836

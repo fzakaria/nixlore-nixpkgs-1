@@ -1,17 +1,17 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-later: Add missing dependency distutils
-Date: Tue, 03 Sep 2024 05:55:22 +0000
-Message-ID: <339085.r2276462393@nixpkgs.nixlore.dev>
-In-Reply-To: <339085@nixpkgs.nixlore.dev>
-References: <339085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 11.0 -> 11.1
+Date: Tue, 03 Sep 2024 05:56:01 +0000
+Message-ID: <339173.r2276463210@nixpkgs.nixlore.dev>
+In-Reply-To: <339173@nixpkgs.nixlore.dev>
+References: <339173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339085#pullrequestreview-2276462393
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339173#pullrequestreview-2276463210
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: tboerger <tboerger@users.noreply.github.com>
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>

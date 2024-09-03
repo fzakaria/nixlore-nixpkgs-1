@@ -1,47 +1,63 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] schismtracker: 20240328 -> 20240809
-Date: Tue, 03 Sep 2024 08:28:45 +0000
-Message-ID: <339201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] schismtracker: 20240328 -> 20240809
+Date: Tue, 03 Sep 2024 08:28:46 +0000
+Message-ID: <339201.patch.681df675914c@nixpkgs.nixlore.dev>
+In-Reply-To: <339201@nixpkgs.nixlore.dev>
+References: <339201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339201/commits/681df675914c2d69d1aa4046071d4c6cf1d0306d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/schismtracker/default.nix             | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339201
-base-commit: 1f20f29afc062d092282fdfdc53a18dd2b011bb1
+diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
+index bc6a406ba2f5..df6d6875ded4 100644
+--- a/pkgs/applications/audio/schismtracker/default.nix
++++ b/pkgs/applications/audio/schismtracker/default.nix
+@@ -3,7 +3,8 @@
+ , fetchFromGitHub
+ , autoreconfHook
+ , alsa-lib
+-, python3
++, perl
++, pkg-config
+ , SDL2
+ , libXext
+ , Cocoa
+@@ -11,19 +12,27 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "schismtracker";
+-  version = "20240328";
++  version = "20240809";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-hoP/14lbqsuQ37oJDErPoQWWk04UshImmApCFrf5wno=";
++    sha256 = "sha256-J4al7XU+vvehDnp2fRrVesWyUN4i63g5btUkjarpXbk=";
+   };
+ 
++  # If we let it try to get the version from git, it will fail and fall back
++  # on running `date`, which will output the epoch, which is considered invalid
++  # in this assert: https://github.com/schismtracker/schismtracker/blob/a106b57e0f809b95d9e8bcf5a3975d27e0681b5a/schism/version.c#L112
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace-fail 'git log' 'echo ${version} #'
++  '';
++
+   configureFlags = [ "--enable-dependency-tracking" ]
+     ++ lib.optional stdenv.isDarwin "--disable-sdltest";
+ 
+-  nativeBuildInputs = [ autoreconfHook python3 ];
++  nativeBuildInputs = [ autoreconfHook perl pkg-config ];
+ 
+   buildInputs = [ SDL2 ]
+     ++ lib.optionals stdenv.isLinux [ alsa-lib libXext ]

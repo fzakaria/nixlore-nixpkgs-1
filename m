@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbrowse: 2.14.0 -> 2.15.0
-Date: Wed, 04 Sep 2024 17:14:49 +0000
-Message-ID: <339549.c2329594200@nixpkgs.nixlore.dev>
-In-Reply-To: <339549@nixpkgs.nixlore.dev>
-References: <339549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.latexrestricted: init at 0.4.0; latexminted: 0.1.0b9 -> 0.1.0b16
+Date: Wed, 04 Sep 2024 17:15:50 +0000
+Message-ID: <339361.rc1744156564@nixpkgs.nixlore.dev>
+In-Reply-To: <339361.rc1742804683@nixpkgs.nixlore.dev>
+References: <339361@nixpkgs.nixlore.dev> <339361.rc1742804683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339549#issuecomment-2329594200
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361#discussion_r1744156564
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/python-modules/latexrestricted/default.nix b/pkgs/development/python-modules/latexrestricted/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-AMfDTruJKejDdXW98VkeeEwELql5566bsL1SutLDpso=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+
+Done.

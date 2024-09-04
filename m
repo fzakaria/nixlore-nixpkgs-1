@@ -1,27 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passhole: init at 1.10.0
-Date: Wed, 04 Sep 2024 14:31:31 +0000
-Message-ID: <338373.rc1743917618@nixpkgs.nixlore.dev>
-In-Reply-To: <338373.rc1743674189@nixpkgs.nixlore.dev>
-References: <338373@nixpkgs.nixlore.dev> <338373.rc1743674189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2024.07.12 -> 2024.08.23
+Date: Wed, 04 Sep 2024 14:32:57 +0000
+Message-ID: <338103.r2280419406@nixpkgs.nixlore.dev>
+In-Reply-To: <338103@nixpkgs.nixlore.dev>
+References: <338103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373#discussion_r1743917618
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338103#pullrequestreview-2280419406
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passhole/package.nix b/pkgs/by-name/pa/passhole/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    ++ [ pykeepass-cache ];
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    ${python3}/bin/python test/tests.py
-> +  '';
-> +
-> +  meta = with lib; {
+Approved.
 
-This will make the eval slow.
+Works well for me on macOS aarch64
+
+Reviewed-by: gracicot <gracicot@users.noreply.github.com>

@@ -1,68 +1,22 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
-Date: Wed, 04 Sep 2024 02:49:44 +0000
-Message-ID: <339335.c2327811361@nixpkgs.nixlore.dev>
-In-Reply-To: <339335@nixpkgs.nixlore.dev>
-References: <339335@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 02:51:16 +0000
+Message-ID: <339335.rc1742917506@nixpkgs.nixlore.dev>
+In-Reply-To: <339335.rc1742860625@nixpkgs.nixlore.dev>
+References: <339335@nixpkgs.nixlore.dev> <339335.rc1742860625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#issuecomment-2327811361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#discussion_r1742917506
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339335` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -25,6 +25,8 @@ buildDotnetModule (finalAttrs: {
+>      hash = "sha256-FzQphMhiC1g+6qmk/R1v4rq2ldy35NcaWm0RR1UlwLA=";
+>    };
+>  
+> +  enableParallelBuilding = false;
 
-  2 packages marked as broken and skipped:
-
-- certdump
-- pablodraw
-
-  45 packages built:
-
-- ArchiSteamFarm
-- avalonia-ilspy
-- azure-functions-core-tools
-- bicep
-- blendfarm
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- btcpayserver-altcoins
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- depotdownloader
-- dotnet-outdated
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- ilspycmd
-- jackett
-- jellyfin
-- juniper
-- knossosnet
-- kryptor
-- libation
-- lubelogger
-- marksman
-- msbuild
-- nbxplorer
-- netcoredbg
-- omnisharp-roslyn
-- openutau
-- recyclarr
-- roslyn
-- roslyn-ls
-- sonarr
-- tests.dotnet.structured-attrs.no-structured-attrs
-- torrentstream
-- wiseunpacker
+It was in the first nixpkgs-review, on aarch64-linux.  Something we should look into.

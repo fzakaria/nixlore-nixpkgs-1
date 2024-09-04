@@ -1,19 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 1.4.5 -> 1.4.6
-Date: Wed, 04 Sep 2024 07:46:42 +0000
-Message-ID: <339413.r2279262167@nixpkgs.nixlore.dev>
-In-Reply-To: <339413@nixpkgs.nixlore.dev>
-References: <339413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.5.0 -> 1.5.1
+Date: Wed, 04 Sep 2024 07:49:13 +0000
+Message-ID: <339450.merged.1725436153@nixpkgs.nixlore.dev>
+In-Reply-To: <339450@nixpkgs.nixlore.dev>
+References: <339450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339413#pullrequestreview-2279262167
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339450
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-oh, I hadn't updated libbpf to be by-name. Maybe later...
-
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+Merged into master as c02521d9f091974a76325784211e6bc7f79a9278.

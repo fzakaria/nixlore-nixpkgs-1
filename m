@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cpu-x: fix gtk support
-Date: Wed, 04 Sep 2024 03:12:49 +0000
-Message-ID: <335367.c2327829380@nixpkgs.nixlore.dev>
-In-Reply-To: <335367@nixpkgs.nixlore.dev>
-References: <335367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdb: 1.4.10 -> 1.4.12
+Date: Wed, 04 Sep 2024 05:08:05 +0000
+Message-ID: <335299.c2327931464@nixpkgs.nixlore.dev>
+In-Reply-To: <335299@nixpkgs.nixlore.dev>
+References: <335299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335367#issuecomment-2327829380
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335299#issuecomment-2327931464
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #339400
+> @trofi Did you check why so many packages fail to build? Specifically all samba packages seem to fail.
+
+Where do you see it?

@@ -1,15 +1,17 @@
-From: "antipatico" <antipatico@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] balatro: init at 1.0.1n, lovely-injector: init at 0.6.0
-Date: Wed, 04 Sep 2024 18:29:24 +0000
-Message-ID: <338610.c2329720929@nixpkgs.nixlore.dev>
-In-Reply-To: <338610@nixpkgs.nixlore.dev>
-References: <338610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-branchless: fix build
+Date: Wed, 04 Sep 2024 19:03:17 +0000
+Message-ID: <339023.r2281027341@nixpkgs.nixlore.dev>
+In-Reply-To: <339023@nixpkgs.nixlore.dev>
+References: <339023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338610#issuecomment-2329720929
-X-GitHub-Login: antipatico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339023#pullrequestreview-2281027341
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went through all the changes, waiting for feedback by the reviewer.
+Approved.
+
+Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>

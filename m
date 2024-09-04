@@ -1,131 +1,70 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] virtualisation-options: init
-Date: Wed, 04 Sep 2024 12:54:32 +0000
-Message-ID: <339535.patch.39df221e77df@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] macos-builder: use virtualisation.diskSize...
+Date: Wed, 04 Sep 2024 12:54:33 +0000
+Message-ID: <339535.patch.94634e82f805@nixpkgs.nixlore.dev>
 In-Reply-To: <339535@nixpkgs.nixlore.dev>
 References: <339535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339535/commits/39df221e77df89edb01151ad413c251bd8d52830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339535/commits/94634e82f80535c068ffabb6b2388333a9a17978
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see header comment in virtualisation-options.nix
----
- nixos/modules/virtualisation/qemu-vm.nix      | 14 ++---
- .../virtualisation/virtualisation-options.nix | 60 +++++++++++++++++++
- 2 files changed, 66 insertions(+), 8 deletions(-)
- create mode 100644 nixos/modules/virtualisation/virtualisation-options.nix
+...and drop virtualisation.darwin-builder.diskSize.
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index d2a17664e9a1..7b9b5086dbb9 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -325,11 +325,15 @@ let
-     OVMF = cfg.efi.OVMF;
-   };
- 
-+  virtualisationOptions = import ./virtualisation-options.nix;
-+
- in
- 
- {
+This makes negative diskSizes illegal.
+---
+ nixos/modules/profiles/macos-builder.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+index a0a9de0848e3..28832d2b7157 100644
+--- a/nixos/modules/profiles/macos-builder.nix
++++ b/nixos/modules/profiles/macos-builder.nix
+@@ -20,6 +20,19 @@ in
    imports = [
-+    ./virtualisation-options.nix
-     ../profiles/qemu-guest.nix
-+    virtualisationOptions.diskSize
-     (mkRenamedOptionModule
-       [
-         "virtualisation"
-@@ -385,14 +389,6 @@ in
-       '';
-     };
+     ../virtualisation/qemu-vm.nix
  
--    virtualisation.diskSize = mkOption {
--      type = types.ints.positive;
--      default = 1024;
--      description = ''
--        The disk size in megabytes of the virtual machine.
--      '';
++    (lib.mkRenamedOptionModuleWith {
++      sinceRelease = 2411;
++      from = [
++        "virtualisation"
++        "darwin-builder"
++        "diskSize"
++      ];
++      to = [
++        "virtualisation"
++        "diskSize"
++      ];
++    })
++
+     # Avoid a dependency on stateVersion
+     {
+       disabledModules = [
+@@ -35,13 +48,9 @@ in
+     }
+   ];
+ 
++  options.virtualisation.description = "The maximum disk space allocated to the runner in megabytes";
++
+   options.virtualisation.darwin-builder = with lib; {
+-    diskSize = mkOption {
+-      default = 20 * 1024;
+-      type = types.int;
+-      example = 30720;
+-      description = "The maximum disk space allocated to the runner in MB";
 -    };
--
-     virtualisation.diskImage = mkOption {
-       type = types.nullOr types.str;
-       default = "./${config.system.name}.qcow2";
-@@ -1238,6 +1234,8 @@ in
-     # override by setting `virtualisation.fileSystems = lib.mkForce { };`.
-     fileSystems = lib.mkIf (cfg.fileSystems != { }) (mkVMOverride cfg.fileSystems);
+     memorySize = mkOption {
+       default = 3 * 1024;
+       type = types.int;
+@@ -239,7 +248,7 @@ in
+     '';
  
-+    virtualisation.diskSizeAutoSupported = false;
-+
-     virtualisation.fileSystems =
-       let
-         mkSharedDir = tag: share: {
-diff --git a/nixos/modules/virtualisation/virtualisation-options.nix b/nixos/modules/virtualisation/virtualisation-options.nix
-new file mode 100644
-index 000000000000..5040a7916d84
---- /dev/null
-+++ b/nixos/modules/virtualisation/virtualisation-options.nix
-@@ -0,0 +1,60 @@
-+# This modules declares shared options for virtual machines,
-+# containers and anything else in `virtualisation`.
-+#
-+# This is useful to declare e.g. defaults for
-+# `virtualisation.diskSize` once, while building multiple
-+# different image formats of a NixOS configuration.
-+#
-+# Additional options can be migrated over time from
-+# `modules/virtualisation/qemu-vm.nix` and others.
-+# Please keep defaults and descriptions here generic
-+# and independent of i.e. hypervisor-specific notes
-+# and defaults where.
-+# Those can be added in the consuming modules where needed.
-+# needed.
-+let
-+  _file = ./virtualisation-options.nix;
-+  key = _file;
-+in
-+{
-+  diskSize =
-+    { lib, config, ... }:
-+    let
-+      t = lib.types;
-+    in
-+    {
-+      inherit _file key;
-+
-+      options = {
-+        virtualisation.diskSizeAutoSupported = lib.mkOption {
-+          type = t.bool;
-+          default = true;
-+          description = ''
-+            Whether the current image builder or vm runner supports `virtualisation.diskSize = "auto".`
-+          '';
-+          internal = true;
-+        };
-+
-+        virtualisation.diskSize = lib.mkOption {
-+          type = t.either (t.enum [ "auto" ]) t.ints.positive;
-+          default = "auto";
-+          description = ''
-+            The disk size in megabytes of the virtual machine.
-+          '';
-+        };
-+      };
-+
-+      config =
-+        let
-+          inherit (config.virtualisation) diskSize diskSizeAutoSupported;
-+        in
-+        {
-+          assertions = [
-+            {
-+              assertion = diskSize != "auto" || diskSizeAutoSupported;
-+              message = "Setting virtualisation.diskSize to `auto` is not supported by the current image build or vm runner; use an explicit size.";
-+            }
-+          ];
-+        };
-+    };
-+}
+     virtualisation = {
+-      diskSize = cfg.diskSize;
++      diskSize = lib.mkDefault (20 * 1024);
+ 
+       memorySize = cfg.memorySize;
+ 

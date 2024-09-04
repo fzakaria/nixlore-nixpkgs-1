@@ -1,47 +1,44 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimcats: 1.0.2 -> 1.1.0
-Date: Wed, 04 Sep 2024 17:30:08 +0000
-Message-ID: <339596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimcats: 1.0.2 -> 1.1.0
+Date: Wed, 04 Sep 2024 17:30:09 +0000
+Message-ID: <339596.patch.3969c3116a00@nixpkgs.nixlore.dev>
+In-Reply-To: <339596@nixpkgs.nixlore.dev>
+References: <339596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339596/commits/3969c3116a00923e716030d86c0ba94469b59759
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vi/vimcats/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339596
-base-commit: b130d400f0de932d0fd30a968bcd8a170c618270
+diff --git a/pkgs/by-name/vi/vimcats/package.nix b/pkgs/by-name/vi/vimcats/package.nix
+index 60be4b64a402..756016c6b647 100644
+--- a/pkgs/by-name/vi/vimcats/package.nix
++++ b/pkgs/by-name/vi/vimcats/package.nix
+@@ -8,18 +8,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vimcats";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mrcjkb";
+     repo = "vimcats";
+     rev = "v${version}";
+-    sha256 = "sha256-YZPLZgC0v5zw/+X3r0G1MZ+46c0K8J3ClFQYH5BqbUE=";
++    sha256 = "sha256-QV/eIy6yd6Lnmo8XV+E37/oCZCC3jlPu31emH0MgiO4=";
+   };
+ 
+   buildFeatures = [ "cli" ];
+ 
+-  cargoHash = "sha256-gxCsB8lx9gTEsWV3uCX2TKTzxCUZ9JHo+1+voU7gKhY=";
++  cargoHash = "sha256-LBiuh7OkEoOkoPXCeGnDQLSlRIMkbiWyCv0dk0y7swk=";
+ 
+   passthru.tests.version = testers.testVersion { package = vimcats; };
+ 

@@ -1,22 +1,17 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
-Date: Wed, 04 Sep 2024 01:12:02 +0000
-Message-ID: <339335.rc1742860625@nixpkgs.nixlore.dev>
-In-Reply-To: <339335.patch.4b61c573e2ba@nixpkgs.nixlore.dev>
-References: <339335@nixpkgs.nixlore.dev> <339335.patch.4b61c573e2ba@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 01:12:08 +0000
+Message-ID: <339335.r2278753369@nixpkgs.nixlore.dev>
+In-Reply-To: <339335@nixpkgs.nixlore.dev>
+References: <339335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#discussion_r1742860625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#pullrequestreview-2278753369
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -25,6 +25,8 @@ buildDotnetModule (finalAttrs: {
->      hash = "sha256-FzQphMhiC1g+6qmk/R1v4rq2ldy35NcaWm0RR1UlwLA=";
->    };
->  
-> +  enableParallelBuilding = false;
+Approved.
 
-I assume you tried to build in parallel but it failed?
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

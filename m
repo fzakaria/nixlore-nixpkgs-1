@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdb: 1.4.10 -> 1.4.12
-Date: Wed, 04 Sep 2024 05:08:05 +0000
-Message-ID: <335299.c2327931464@nixpkgs.nixlore.dev>
-In-Reply-To: <335299@nixpkgs.nixlore.dev>
-References: <335299@nixpkgs.nixlore.dev>
+Subject: Re: bun.fetchDeps & bun.ConfigHook
+Date: Wed, 04 Sep 2024 07:09:28 +0000
+Message-ID: <335534.c2328085119@nixpkgs.nixlore.dev>
+In-Reply-To: <335534@nixpkgs.nixlore.dev>
+References: <335534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335299#issuecomment-2327931464
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335534#issuecomment-2328085119
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @trofi Did you check why so many packages fail to build? Specifically all samba packages seem to fail.
-
-Where do you see it?
+Putting off, since I have school work.

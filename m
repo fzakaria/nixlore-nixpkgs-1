@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lammps: 2Aug2023_update4 -> 29Aug2024
-Date: Wed, 04 Sep 2024 11:13:29 +0000
-Message-ID: <339514.patch.04cac8ac3574@nixpkgs.nixlore.dev>
-In-Reply-To: <339514@nixpkgs.nixlore.dev>
-References: <339514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] bookstack: 24.05.3 -> 24.05.4
+Date: Wed, 04 Sep 2024 11:13:35 +0000
+Message-ID: <339492.c2328625280@nixpkgs.nixlore.dev>
+In-Reply-To: <339492@nixpkgs.nixlore.dev>
+References: <339492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339514/commits/04cac8ac35745874c8e2ab79428f2de201a3f8e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339492#issuecomment-2328625280
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/lammps/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+i've checked the changes and they match what the latest master has. i think this cherry-pick test fails as NixOS 24.04 had bookstack upgrade  v24.05.3 -> v24.05.4 and the unstable had v24.05.2 -> v24.05.4.
 
-diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 30253dfe493a..40529487b655 100644
---- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -46,14 +46,14 @@
- stdenv.mkDerivation (finalAttrs: {
-   # LAMMPS has weird versioning convention. Updates should go smoothly with:
-   # nix-update --commit lammps --version-regex 'stable_(.*)'
--  version = "2Aug2023_update4";
-+  version = "29Aug2024";
-   pname = "lammps";
- 
-   src = fetchFromGitHub {
-     owner = "lammps";
-     repo = "lammps";
-     rev = "stable_${finalAttrs.version}";
--    hash = "sha256-4y41kRO1iKFoCDVe6Dap4njcFa3z+9acKomoxOL7ipI=";
-+    hash = "sha256-UySWbJPubl318IA2MeTrz3Ya+9YyVOeR/Fs4aYI1R2o=";
-   };
-   preConfigure = ''
-     cd cmake
+So when i cherry-picked it, i used `--strategy-option theirs` and merged the new changes. Should work fine as the final file is same as whats on master.
+
+@SuperSandro2000

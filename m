@@ -1,17 +1,46 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ethercat: Kernel module, documentation, NixOS module and VM test
-Date: Wed, 04 Sep 2024 08:20:50 +0000
-Message-ID: <302959.r2279246525@nixpkgs.nixlore.dev>
-In-Reply-To: <302959@nixpkgs.nixlore.dev>
-References: <302959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
+Date: Wed, 04 Sep 2024 19:03:03 +0000
+Message-ID: <302759.c2329776255@nixpkgs.nixlore.dev>
+In-Reply-To: <302759@nixpkgs.nixlore.dev>
+References: <302759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959#pullrequestreview-2279246525
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2329776255
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should probably build the documentation in the `buildPhase`, e.g. in `postBuild`, and only move the files to `$doc` in the `postInstall` hook. I haven't built this derivation yet, is the documentation reproducable? It seems to include the build time in the pdf.
+@kalekseev @teto 
 
-The PDF files should be copied to `$doc/share/doc/`, so that they are actually merged in `/run/current-system/sw/share/doc` if you have `documentation.doc.enable = true` in your NixOS config.
+Just pulled and ran this PR. The build passes fine but the runtime blows up with an error 
+
+```
+node:internal/modules/cjs/loader:1148
+  throw err;
+  ^
+
+Error: Cannot find module '/nix/store/mfiy2g44i2lxmj9rdxns3zhvqdf4cv81-playwright-core-1.46.0/package/cli.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)
+    at Module._load (node:internal/modules/cjs/loader:986:27)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:174:12)
+    at node:internal/main/run_main_module:28:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+```
+
+Just reviewed the locations and code and it seems like ```cli.js``` is no longer found in ```/package/cli.js``` but instead it's jut in the top level directory.
+
+The following is the fix in ```playwright/default.nix```:
+
+```diff
+# Set the correct driver path with the help of a patch in patches
+substituteInPlace playwright/_impl/_driver.py \
+  --replace-fail "@node@" "${lib.getExe nodejs}" \
+-  --replace-fail "@driver@" "${driver}/package/cli.js"
++  --replace-fail "@driver@" "${driver}/cli.js"
+```
+
+maybe in the future we should add a simple test that runs ```playwright --version``` after build.

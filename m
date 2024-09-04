@@ -1,22 +1,15 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
-Date: Wed, 04 Sep 2024 20:02:29 +0000
-Message-ID: <339616.c2329870412@nixpkgs.nixlore.dev>
-In-Reply-To: <339616@nixpkgs.nixlore.dev>
-References: <339616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.16 -> 0.3.18
+Date: Wed, 04 Sep 2024 20:02:45 +0000
+Message-ID: <339588.c2329870779@nixpkgs.nixlore.dev>
+In-Reply-To: <339588@nixpkgs.nixlore.dev>
+References: <339588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#issuecomment-2329870412
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339588#issuecomment-2329870779
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> nix build .#easytier
-> tree result
-result
-└── bin
-    ├── easytier-cli
-    └── easytier-core
-```
+@tjbck the patch I include in this PR is fixing the issue on Nix. Do you think it would be useful to create a PR against `open-webui` too? Or maybe you have a better idea for the implementation?

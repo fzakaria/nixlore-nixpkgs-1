@@ -1,27 +1,19 @@
-From: "cipher-clone" <cipher-clone@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passhole: init at 1.10.0
-Date: Wed, 04 Sep 2024 15:14:51 +0000
-Message-ID: <338373.rc1743987804@nixpkgs.nixlore.dev>
-In-Reply-To: <338373.rc1743673632@nixpkgs.nixlore.dev>
-References: <338373@nixpkgs.nixlore.dev> <338373.rc1743673632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: add linux plartform, 0.47.10 -> 0.54.3
+Date: Wed, 04 Sep 2024 15:44:44 +0000
+Message-ID: <338533.c2329414750@nixpkgs.nixlore.dev>
+In-Reply-To: <338533@nixpkgs.nixlore.dev>
+References: <338533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373#discussion_r1743987804
-X-GitHub-Login: cipher-clone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338533#issuecomment-2329414750
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passhole/package.nix b/pkgs/by-name/pa/passhole/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +      pykeepass
-> +      rpyc
-> +      python-daemon
-> +    ];
-> +  };
-> +in
-> +python3.pkgs.buildPythonPackage rec {
-> +  inherit pname version;
+Ah. The error for x86_64-linux is different:
 
-Removed `rec` in 6658d18c3762fc3fea7c2a7543771a89699e6d99. Did a quick search, and it looks like `let...in` is preferred over `rec` (https://nix.dev/guides/best-practices#recursive-attribute-set-rec).
+    {{storeDir}}/bin/swiftformat: cannot execute: required file not found
+
+When this derivation is run under Linux, the binary is named `swiftformat_linux`, not `swiftformat`. I think we should probably rename `swiftformat_linux` to `swiftformat` after unzipping when the user is on Linux.

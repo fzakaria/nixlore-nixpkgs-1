@@ -1,41 +1,33 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-browser: 13.5.2 -> 13.5.3
-Date: Wed, 04 Sep 2024 17:17:39 +0000
-Message-ID: <339590.patch.83fd501d7bad@nixpkgs.nixlore.dev>
-In-Reply-To: <339590@nixpkgs.nixlore.dev>
-References: <339590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.16 -> 0.3.18
+Date: Wed, 04 Sep 2024 17:18:59 +0000
+Message-ID: <339588.c2329601520@nixpkgs.nixlore.dev>
+In-Reply-To: <339588@nixpkgs.nixlore.dev>
+References: <339588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339590/commits/83fd501d7bad57b8235f294c9fb2ff07d7f7317b
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339588#issuecomment-2329601520
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/13.5.3
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There's a huge stacktrace in the tests:
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 876cf96d5077..42cb084e0588 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -90,7 +90,7 @@ let
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "13.5.2";
-+  version = "13.5.3";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -102,7 +102,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-CXcaJLgG448tjTlOcxGwT/w1qWaokpVXbBZ6cLxWcNc=";
-+      hash = "sha256-rJKOkVfWs5q3eF+ffeBLIQaAMtoR7KzoNQlv64iNWJ8=";
-     };
-   };
- 
+```
+vm-test-run-open-webui> machine # [   14.784135] open-webui[810]: │ ❱  240 │   │   raise SameFileError("{!r} and {!r} are the same file".format( │
+vm-test-run-open-webui> machine # [   14.784910] open-webui[810]: │    241 │                                                                     │
+vm-test-run-open-webui> machine # [   14.785681] open-webui[810]: │    242 │   file_size = 0                                                     │
+vm-test-run-open-webui> machine # [   14.786454] open-webui[810]: │    243 │   for i, fn in enumerate([src, dst]):                               │
+vm-test-run-open-webui> machine # [   14.787251] open-webui[810]: │                                                                              │
+vm-test-run-open-webui> machine # [   14.787970] open-webui[810]: │ ╭───────────────────────────────── locals ─────────────────────────────────╮ │
+vm-test-run-open-webui> machine # [   14.789460] open-webui[810]: │ │             dst = PosixPath('/var/lib/private/open-webui/.webui_secret_… │ │
+vm-test-run-open-webui> machine # [   14.790259] open-webui[810]: │ │ follow_symlinks = True                                                   │ │
+vm-test-run-open-webui> machine # [   14.791046] open-webui[810]: │ │             src = PosixPath('/var/lib/private/open-webui/.webui_secret_… │ │
+vm-test-run-open-webui> machine # [   14.791801] open-webui[810]: │ ╰──────────────────────────────────────────────────────────────────────────╯ │
+vm-test-run-open-webui> machine # [   14.793354] open-webui[810]: ╰──────────────────────────────────────────────────────────────────────────────╯
+vm-test-run-open-webui> machine # [   14.794934] open-webui[810]: SameFileError: PosixPath('/var/lib/private/open-webui/.webui_secret_key') and
+vm-test-run-open-webui> machine # [   14.795667] open-webui[810]: PosixPath('/var/lib/private/open-webui/.webui_secret_key') are the same file
+```
+
+#investigationOngoing

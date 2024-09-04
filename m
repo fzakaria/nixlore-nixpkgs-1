@@ -1,19 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.150.4 -> 0.151.1
-Date: Wed, 04 Sep 2024 16:56:04 +0000
-Message-ID: <339569.r2280780878@nixpkgs.nixlore.dev>
-In-Reply-To: <339569@nixpkgs.nixlore.dev>
-References: <339569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake-edit: init at 0.1.0
+Date: Wed, 04 Sep 2024 17:00:39 +0000
+Message-ID: <339571.r2280790064@nixpkgs.nixlore.dev>
+In-Reply-To: <339571@nixpkgs.nixlore.dev>
+References: <339571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339569#pullrequestreview-2280780878
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339571#pullrequestreview-2280790064
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs on x86_64 NixOS
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

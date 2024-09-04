@@ -1,20 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
-Date: Wed, 04 Sep 2024 09:56:30 +0000
-Message-ID: <339057.rc1743430604@nixpkgs.nixlore.dev>
-In-Reply-To: <339057.rc1743401346@nixpkgs.nixlore.dev>
-References: <339057@nixpkgs.nixlore.dev> <339057.rc1743401346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update k3s packages and init v1.31.0
+Date: Wed, 04 Sep 2024 09:58:33 +0000
+Message-ID: <339264.rc1743433524@nixpkgs.nixlore.dev>
+In-Reply-To: <339264.rc1742429186@nixpkgs.nixlore.dev>
+References: <339264@nixpkgs.nixlore.dev> <339264.rc1742429186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057#discussion_r1743430604
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339264#discussion_r1743433524
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-> @@ -1,6 +1,6 @@
-> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
-> +{ buildGo123Module, fetchFromGitHub, lib, installShellFiles }:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31088,11 +31088,12 @@ with pkgs;
+> [...]
+> -  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_30;
+> +  inherit (callPackage ../applications/networking/cluster/k3s { })
+> +    k3s_1_28
+> +    k3s_1_29
+> +    k3s_1_30
+> +    k3s_1_31
+> +    ;
+>    k3s = k3s_1_30;
 
-in my local project, I override `buildGoModule` for `gopls`, `golangcl-lint` and few others, each time I update `nixpkgs`, I have to fix arguments, because `callPackage` augments keep changing
+I guess we'll have to change this in the backport pr.

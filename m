@@ -1,15 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Thunderbird (after 1f7e8091666d506cec7a1384cbbc5f018f2174cb)
-Date: Wed, 04 Sep 2024 01:57:32 +0000
-Message-ID: <339377.closed.1725415052@nixpkgs.nixlore.dev>
-In-Reply-To: <339377@nixpkgs.nixlore.dev>
-References: <339377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iptables: add `meta.mainProgram`
+Date: Wed, 04 Sep 2024 01:58:04 +0000
+Message-ID: <339332.c2327759075@nixpkgs.nixlore.dev>
+In-Reply-To: <339332@nixpkgs.nixlore.dev>
+References: <339332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339377
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339332#issuecomment-2327759075
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> I'd say a highly common usecase would be to also use ip6tables.
+
+I really don't think people are using an IPv6 utility nearly as much as an IPv4 one, but I don't care that much, so I'll just close this.

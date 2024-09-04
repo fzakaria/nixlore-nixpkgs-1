@@ -1,15 +1,19 @@
-From: "nakato" <nakato@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/firewall: fix reverse path check failures with IPsec"
-Date: Wed, 04 Sep 2024 02:13:31 +0000
-Message-ID: <339393.c2327772064@nixpkgs.nixlore.dev>
-In-Reply-To: <339393@nixpkgs.nixlore.dev>
-References: <339393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {micro-full,micro-with-wl-clipboard,micro-with-xclip}: "init"
+Date: Wed, 04 Sep 2024 02:22:37 +0000
+Message-ID: <339368.r2278813984@nixpkgs.nixlore.dev>
+In-Reply-To: <339368@nixpkgs.nixlore.dev>
+References: <339368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339393#issuecomment-2327772064
-X-GitHub-Login: nakato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339368#pullrequestreview-2278813984
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @mkg20001
+Approved.
+
+diff lgtm, can't test due to traveling
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

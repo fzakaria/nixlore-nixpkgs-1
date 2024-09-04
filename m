@@ -1,63 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-logging: 3.10.0 -> 3.11.2
-Date: Wed, 04 Sep 2024 08:55:24 +0000
-Message-ID: <339491.patch.dbbc22ed8f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <339491@nixpkgs.nixlore.dev>
-References: <339491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] bookstack: 24.05.3 -> 24.05.4
+Date: Wed, 04 Sep 2024 08:56:30 +0000
+Message-ID: <339492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339491/commits/dbbc22ed8f6bb1cfc42bf7c69956dadcf94a8ccb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339492
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-logging/blob/v3.11.2/CHANGELOG.md
----
- .../python-modules/google-cloud-logging/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+(cherry picked from commit a8f5ef66e5d6e7f03a2c7af026d096372f651c74)
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index 9fbd08a30863..cd8eab718411 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -11,6 +11,7 @@
-   google-cloud-testutils,
-   grpc-google-iam-v1,
-   mock,
-+  opentelemetry-api,
-   pandas,
-   proto-plus,
-   protobuf,
-@@ -23,24 +24,26 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-logging";
--  version = "3.10.0";
-+  version = "3.11.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-2T00c1EkDdsUz+IBmHotMs+df0eLiy+r7TAVtCWzJ08=";
-+    pname = "google_cloud_logging";
-+    inherit version;
-+    hash = "sha256-SJdEHCt09u2pGBwjqIFyI7YUWUMxSoIdZLcp0wdmyys=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     google-api-core
-     google-cloud-appengine-logging
-     google-cloud-audit-log
-     google-cloud-core
-     grpc-google-iam-v1
-+    opentelemetry-api
-     proto-plus
-     protobuf
-   ] ++ google-api-core.optional-dependencies.grpc;
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+https://github.com/NixOS/nixpkgs/pull/338990
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339492
+base-commit: 6f6c45b5134a8ee2e465164811e451dcb5ad86e3

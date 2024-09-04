@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gex: refactor
-Date: Wed, 04 Sep 2024 14:05:41 +0000
-Message-ID: <339540.c2329165644@nixpkgs.nixlore.dev>
-In-Reply-To: <339540@nixpkgs.nixlore.dev>
-References: <339540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq: 8.20+rc1 -> 8.20.0
+Date: Wed, 04 Sep 2024 14:06:09 +0000
+Message-ID: <339547.c2329166722@nixpkgs.nixlore.dev>
+In-Reply-To: <339547@nixpkgs.nixlore.dev>
+References: <339547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339540#issuecomment-2329165644
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339547#issuecomment-2329166722
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So gex and qtalarm don't depend on each other...?
+Thanks!
+
+I don't know, the main drawback is probably native_compute but I don't know what's the status of native_compute on nix anyway.
+Maybe @CohenCyril or @Zimmi48 have a more informed opinion.

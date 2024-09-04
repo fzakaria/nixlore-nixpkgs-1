@@ -1,27 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dendropy: 4.5.1 -> 5.0.2
-Date: Wed, 04 Sep 2024 16:05:32 +0000
-Message-ID: <326199.rc1744064955@nixpkgs.nixlore.dev>
-In-Reply-To: <326199.rc1677255589@nixpkgs.nixlore.dev>
-References: <326199@nixpkgs.nixlore.dev> <326199.rc1677255589@nixpkgs.nixlore.dev>
+Subject: Re: Can't override rust toolchain since #319153
+Date: Wed, 04 Sep 2024 18:12:38 +0000
+Message-ID: <326112.c2329693108@nixpkgs.nixlore.dev>
+In-Reply-To: <326112@nixpkgs.nixlore.dev>
+References: <326112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326199#discussion_r1744064955
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326112#issuecomment-2329693108
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
-> @@ -1,45 +1,47 @@
-> [...]
-> -    "test_findall_multiple"
-> -  ];
-> +  nativeCheckInputs = [ pytestCheckHook ];
->  
->    pythonImportsCheck = [ "dendropy" ];
->  
-> -  meta = with lib; {
-> +  env.DENDROPY_PAUP_EXECUTABLE_PATH = if paupIntegration then lib.getExe paup else "NONE";
-
-Okay, then I will make it a separate PR.
+@bouk One problem with your reproducer is that it uses the `lib.makeOverridable` for `buildRustCrate` which takes an arg called `rust` not `rustc`. I think that still wouldn't have solved it. I made some changes in the PR that would allow passing a custom toolchain via the `lib.makeOverridable` but also using `buildRustCrate.override`. I did some refactoring to get rid of the `rustc'` and `cargo'` variables.

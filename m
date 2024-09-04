@@ -1,15 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.12.5 -> 4.13.0
-Date: Wed, 04 Sep 2024 06:32:49 +0000
-Message-ID: <339414.merged.1725431569@nixpkgs.nixlore.dev>
-In-Reply-To: <339414@nixpkgs.nixlore.dev>
-References: <339414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fiona: 1.9.6 -> 1.10.0
+Date: Wed, 04 Sep 2024 06:33:20 +0000
+Message-ID: <339443.c2328028086@nixpkgs.nixlore.dev>
+In-Reply-To: <339443@nixpkgs.nixlore.dev>
+References: <339443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339443#issuecomment-2328028086
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68e8147879367a57ac7527d5e4e7dc6c8b28ca9b.
+Result of `nixpkgs-review pr 339443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.inequality
+- python311Packages.inequality.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python311Packages.momepy
+- python311Packages.momepy.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.inequality
+- python312Packages.inequality.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.momepy
+- python312Packages.momepy.dist

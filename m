@@ -1,27 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qgroundcontrol: fix qgroundcontrol module
-Date: Tue, 03 Sep 2024 21:36:56 +0000
-Message-ID: <336183.rc1742722486@nixpkgs.nixlore.dev>
-In-Reply-To: <336183.rc1742710837@nixpkgs.nixlore.dev>
-References: <336183@nixpkgs.nixlore.dev> <336183.rc1742710837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutty: init at 0.16-unstable-2024-08-18
+Date: Wed, 04 Sep 2024 07:06:41 +0000
+Message-ID: <336255.c2328080320@nixpkgs.nixlore.dev>
+In-Reply-To: <336255@nixpkgs.nixlore.dev>
+References: <336255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336183#discussion_r1742722486
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336255#issuecomment-2328080320
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/qgroundcontrol.nix b/nixos/modules/programs/qgroundcontrol.nix
-> @@ -40,12 +40,14 @@ in
-> [...]
->      security.wrappers.qgroundcontrol = {
-> -      source = lib.getExe cfg.package;
-> -      owner = "root"; # Sensible default; not setuid so this is not a security risk
-> -      group = "tty";
-> -      setgid = true;
-> +      source = pkgs.writeShellScript "qgroundcontrol-securitywrapper" ''
-> +        exec ${lib.getExe pkgs.securitywrap} --reset-uid --set-real-gid dialout ${lib.getExe cfg.package} $@
-> +      '';
+ofBorg has okay'ed everything except "zutty.passthru.tests on aarch64-darwin" which will be skipped (darwin is [not supported](https://github.com/NixOS/nixpkgs/pull/336255/files#diff-f74a8bad5debfaeb697a41681939b9ebe6704d885dbe7297a3449b4551d13b12R49)). 
 
-Unfortunately, it looks like it, unless you want me to patch GTK to remove that check. But that check is there for a good reason.
+@s0me1newithhand7s This looks good to me now. Could you have a look into this, please?
+
+@wegank You had checked https://github.com/NixOS/nixpkgs/pull/257156 so could you maybe approve & merge here? I think the other PR could then be closed.

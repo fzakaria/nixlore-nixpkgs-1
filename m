@@ -1,25 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] melodeon: init at 0.4.1
-Date: Wed, 04 Sep 2024 02:55:07 +0000
-Message-ID: <337782.rc1742919597@nixpkgs.nixlore.dev>
-In-Reply-To: <337782.patch.3cee65f2f0fc@nixpkgs.nixlore.dev>
-References: <337782@nixpkgs.nixlore.dev> <337782.patch.3cee65f2f0fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpt4all: 2.8.0 -> 3.2.1
+Date: Wed, 04 Sep 2024 03:23:25 +0000
+Message-ID: <337747.c2327838018@nixpkgs.nixlore.dev>
+In-Reply-To: <337747@nixpkgs.nixlore.dev>
+References: <337747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337782#discussion_r1742919597
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337747#issuecomment-2327838018
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/melodeon/package.nix b/pkgs/by-name/me/melodeon/package.nix
-> @@ -0,0 +1,44 @@
-> +{
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  gcc,
+> > @polygon any thoughts? the bot added you to review this :p
+> 
+> Looks like @drupol pulled a nice bait and switch on me. I maintained this out-of-tree because I only sporadically find time for maintenance work. Then he pushed for adoption into Nixpkgs and removed himself as a maintainer shortly after.
+> 
+> I will look into this, but it can take some time. If anyone wants to co-maintain this package, feel free to take over.
 
-```suggestion
-```
+I can work on it more if needed :) I want some more nix experience.

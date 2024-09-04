@@ -1,71 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "applejag" <applejag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build failure: python3Packages.pdf-plumber unit tests fail due to error in python3Packages.pdfminer-six
-Date: Wed, 04 Sep 2024 22:13:08 +0000
-Message-ID: <339639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kubecolor: 0.3.3 -> 0.4.0, and fix included packages
+Date: Wed, 04 Sep 2024 22:15:40 +0000
+Message-ID: <339640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339639
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339640
+X-GitHub-Login: applejag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Build `python3Packages.pdf-plumber`.
-2. Observe the following errors:
-```sh
-error: builder for '/nix/store/w7pdx4lww37a02r5adqz7995snf2nblv-python3.12-pdfplumber-0.11.3.drv' failed with exit code 1;
-       last 10 log lines:
-       > >       mediabox_params: List[Any] = [
-       >             resolve1(mediabox_param) for mediabox_param in self.attrs["MediaBox"]
-       >         ]
-       > E       TypeError: 'PDFObjRef' object is not iterable
-       >
-       > /nix/store/w9s0k1122y818alyzvgyj3xlrbq0n0s9-python3.12-pdfminer-six-20240706/lib/python3.12/site-packages/pdfminer/pdfpage.py:63: TypeError
-       > =========================== short test summary info ============================
-       > FAILED tests/test_basics.py::Test::test_annots - TypeError: 'PDFObjRef' object is not iterable
-       > FAILED tests/test_basics.py::Test::test_annots_rotated - TypeError: 'PDFObjRef' object is not iterable
-```
-### Additional context
+- **kubecolor: 0.3.3 -> 0.4.0**:
+  https://github.com/kubecolor/kubecolor/releases/tag/v0.4.0
 
-This is due to a bug in pdfminer-six. With its six-month release cycle, its downstream derivations will continue to fail for a long time.
+- **kubecolor: only include root package**:
+  the repository contains multiple executable Go "main" packages used for things like generating documentation and running tests, but only the root package should be a published executable artifact from the kubecolor repository. They were accidentally included from the beginning, and have no practical use for the end-users.
 
-See https://github.com/pdfminer/pdfminer.six/issues/1004
+## Things done
 
-There is a patch available at https://github.com/dhdaines/pdfminer.six/commit/ad101c152c71431a21bfa5a8dbe33b3ba385ceec
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-For `pdf-plumber`:
-@happysalada @fabaff
-
-For `pdfminer-six`:
-@psyanticy @marsam @dotlambda
-
-cc: @natsukium relative to jupyter-lab
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240828.71e91c4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos-23.05"`
- - channels(sec): `""`
- - nixpkgs: `/nix/store/887hpp8a2i99n9jjwcvz6qkhhhqsvzkg-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/339639
+GitHub: https://github.com/NixOS/nixpkgs/pull/339640
+base-commit: 98d5d99cf6517b6ae13fb1f697d23b76223787ca

@@ -1,17 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hextazy: 0.4 -> 0.6
-Date: Wed, 04 Sep 2024 02:28:40 +0000
-Message-ID: <329376.r2278819485@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 04:42:01 +0000
+Message-ID: <329376.c2327903310@nixpkgs.nixlore.dev>
 In-Reply-To: <329376@nixpkgs.nixlore.dev>
 References: <329376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329376#pullrequestreview-2278819485
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329376#issuecomment-2327903310
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4515

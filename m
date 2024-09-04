@@ -1,21 +1,19 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Tue, 27 Aug 2024 19:07:19 +0000
-Message-ID: <287923.c2313312512@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 01:32:05 +0000
+Message-ID: <287923.c2327735614@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2313312512
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2327735614
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If you want to use nox with this module just override the pkg config to `qbittorrent-nox` which is also something that this PR by default should use if it's intended to use headless
-> 
-> ERRATA: this option already uses `qbittorrent-nox` as the default package
-> 
-> @Redhawk18
+`meta.mainProgram` isn't being set correctly. I'm still getting this warning when building my system:
 
-But this pr is incomplete, very complex with settings, and the author is not able to work on it.
+```
+trace: evaluation warning: getExe: Package "qbittorrent-nox-4.6.5" does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo "bar".
+```

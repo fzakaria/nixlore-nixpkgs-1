@@ -1,33 +1,17 @@
-From: "Korny666" <phtde@web.de>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm.fetchDeps: add proxy support
-Date: Wed, 04 Sep 2024 12:29:49 +0000
-Message-ID: <339524.patch.33b1b01e0128@nixpkgs.nixlore.dev>
-In-Reply-To: <339524@nixpkgs.nixlore.dev>
-References: <339524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] single-file-cli: remove chromedriver from nativeCheckInputs
+Date: Wed, 04 Sep 2024 12:30:02 +0000
+Message-ID: <339062.r2280020925@nixpkgs.nixlore.dev>
+In-Reply-To: <339062@nixpkgs.nixlore.dev>
+References: <339062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339524/commits/33b1b01e0128cee76dc3b1855af45421a180ccd2
-X-GitHub-Login: Korny666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339062#pullrequestreview-2280020925
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When proxys are set in the enviroment respect them.
-Such as https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/build-support/fetchurl/default.nix#L26
----
- pkgs/development/tools/pnpm/fetch-deps/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-index e5032da10590..4ef68fdd50c8 100644
---- a/pkgs/development/tools/pnpm/fetch-deps/default.nix
-+++ b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-@@ -46,6 +46,8 @@
-           yq
-         ];
- 
-+        impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-+
-         installPhase = ''
-           runHook preInstall
- 
+Reviewed-by: n8henrie <n8henrie@users.noreply.github.com>

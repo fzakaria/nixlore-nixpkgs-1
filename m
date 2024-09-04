@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.1.0 - 10.1.1
-Date: Wed, 04 Sep 2024 16:07:57 +0000
-Message-ID: <339545.c2329467761@nixpkgs.nixlore.dev>
-In-Reply-To: <339545@nixpkgs.nixlore.dev>
-References: <339545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "e2fsprogs: build fuse2fs on darwin"
+Date: Wed, 04 Sep 2024 16:08:48 +0000
+Message-ID: <339412.c2329469603@nixpkgs.nixlore.dev>
+In-Reply-To: <339412@nixpkgs.nixlore.dev>
+References: <339412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339545#issuecomment-2329467761
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339412#issuecomment-2329469603
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir this was already broken in previous versions. Someone will need to figure out how to fix the darwin build.
+We’ve circled back around to https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1712951994 here. I agree that we should just gate the problematic dependencies behind a single feature flag and use that for the compiler tools.

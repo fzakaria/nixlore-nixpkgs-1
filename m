@@ -1,15 +1,15 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wg-netns: init at 2.3.4
-Date: Wed, 04 Sep 2024 16:11:49 +0000
-Message-ID: <338770.c2329475681@nixpkgs.nixlore.dev>
-In-Reply-To: <338770@nixpkgs.nixlore.dev>
-References: <338770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] home-assistant: 2024.8.3 -> 2024.9.0
+Date: Wed, 04 Sep 2024 16:12:15 +0000
+Message-ID: <338722.c2329476600@nixpkgs.nixlore.dev>
+In-Reply-To: <338722@nixpkgs.nixlore.dev>
+References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338770#issuecomment-2329475681
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722#issuecomment-2329476600
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure why job  OfBorg / wg-netns.passthru.tests on aarch64-darwin  is pending, since platforms is Linux only.
+https://pypi.org/project/homeassistant/2024.9.0/

@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
-Date: Wed, 04 Sep 2024 23:31:03 +0000
-Message-ID: <339619.c2330320756@nixpkgs.nixlore.dev>
-In-Reply-To: <339619@nixpkgs.nixlore.dev>
-References: <339619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.awkward: disable failing tests
+Date: Wed, 04 Sep 2024 23:31:13 +0000
+Message-ID: <339613.rc1744618446@nixpkgs.nixlore.dev>
+In-Reply-To: <339613.r2281574206@nixpkgs.nixlore.dev>
+References: <339613@nixpkgs.nixlore.dev> <339613.r2281574206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#issuecomment-2330320756
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339613#discussion_r1744618446
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the fix is to both pin cuda 12.3 and disable lto?
+> diff --git a/pkgs/development/python-modules/ctypesgen/default.nix b/pkgs/development/python-modules/ctypesgen/default.nix
+
+This is extra

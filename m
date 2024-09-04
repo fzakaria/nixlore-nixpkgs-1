@@ -1,15 +1,24 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netfetch: init at 5.2.10
-Date: Wed, 04 Sep 2024 02:55:57 +0000
-Message-ID: <338698.merged.1725418557@nixpkgs.nixlore.dev>
-In-Reply-To: <338698@nixpkgs.nixlore.dev>
-References: <338698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms: init at 1.6.0
+Date: Wed, 04 Sep 2024 02:59:43 +0000
+Message-ID: <338575.rc1742921817@nixpkgs.nixlore.dev>
+In-Reply-To: <338575.patch.7d95d63b8507@nixpkgs.nixlore.dev>
+References: <338575@nixpkgs.nixlore.dev> <338575.patch.7d95d63b8507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338575#discussion_r1742921817
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4d6c6149fda2410fd81693040c1a14ee2ceff0.
+> diff --git a/pkgs/by-name/dm/dms/package.nix b/pkgs/by-name/dm/dms/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  stdenv,
+
+```suggestion
+```
+
+Not used

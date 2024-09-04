@@ -1,388 +1,49 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-crc32c: 1.5.0 -> 1.6.0
-Date: Wed, 04 Sep 2024 09:14:39 +0000
-Message-ID: <339485.c2328336334@nixpkgs.nixlore.dev>
-In-Reply-To: <339485@nixpkgs.nixlore.dev>
-References: <339485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-cloud-org-policy: 1.11.0 -> 1.11.1
+Date: Wed, 04 Sep 2024 09:14:41 +0000
+Message-ID: <339500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339485#issuecomment-2328336334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://github.com/googleapis/python-org-policy/blob/v1.11.1/CHANGELOG.md
 
-  16 packages failed to build:
+## Description of changes
 
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.ibis-framework
-- python312Packages.ibis-framework.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- wal_e
-- wal_e.dist
+## Things done
 
-  351 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- aider-chat
-- aider-chat.dist
-- authentik
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- barman
-- barman.dist
-- browsr
-- browsr.dist
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- mycli
-- mycli.dist
-- paperless-ngx
-- pretalx
-- pretalx.dist
-- pretalx.static
-- pretix
-- pretix.dist
-- python311Packages.bash-kernel
-- python311Packages.bash-kernel.dist
-- python311Packages.bpemb
-- python311Packages.bpemb.dist
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.cloudpathlib
-- python311Packages.cloudpathlib.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-google-analytics-app
-- python311Packages.django-google-analytics-app.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.filedepot
-- python311Packages.filedepot.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gcsfs
-- python311Packages.gcsfs.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery.dist
-- python311Packages.google-cloud-storage
-- python311Packages.google-cloud-storage.dist
-- python311Packages.google-crc32c
-- python311Packages.google-crc32c.dist
-- python311Packages.google-resumable-media
-- python311Packages.google-resumable-media.dist
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.graspologic
-- python311Packages.graspologic.dist
-- python311Packages.jupysql
-- python311Packages.jupysql.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-embeddings-ollama
-- python311Packages.llama-index-embeddings-ollama.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-graph-stores-nebula
-- python311Packages.llama-index-graph-stores-nebula.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-graph-stores-neptune
-- python311Packages.llama-index-graph-stores-neptune.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-ollama
-- python311Packages.llama-index-llms-ollama.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.papermill
-- python311Packages.papermill.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.pins
-- python311Packages.pins.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- python311Packages.snakemake
-- python311Packages.snakemake-storage-plugin-s3
-- python311Packages.snakemake-storage-plugin-s3.dist
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- python311Packages.snakemake.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- python312Packages.bash-kernel
-- python312Packages.bash-kernel.dist
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.celery
-- python312Packages.celery-redbeat
-- python312Packages.celery-redbeat.dist
-- python312Packages.celery-singleton
-- python312Packages.celery-singleton.dist
-- python312Packages.celery.dist
-- python312Packages.cloudpathlib
-- python312Packages.cloudpathlib.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.django-celery-beat
-- python312Packages.django-celery-beat.dist
-- python312Packages.django-celery-email
-- python312Packages.django-celery-email.dist
-- python312Packages.django-celery-results
-- python312Packages.django-celery-results.dist
-- python312Packages.django-google-analytics-app
-- python312Packages.django-google-analytics-app.dist
-- python312Packages.django-health-check
-- python312Packages.django-health-check.dist
-- python312Packages.django-raster
-- python312Packages.django-raster.dist
-- python312Packages.django-storages
-- python312Packages.django-storages.dist
-- python312Packages.djmail
-- python312Packages.djmail.dist
-- python312Packages.duckdb
-- python312Packages.duckdb-engine
-- python312Packages.duckdb-engine.dist
-- python312Packages.duckdb.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-gs
-- python312Packages.dvc-gs.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvc-task
-- python312Packages.dvc-task.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.filedepot
-- python312Packages.filedepot.dist
-- python312Packages.flower
-- python312Packages.flower.dist
-- python312Packages.fuzzytm
-- python312Packages.fuzzytm.dist
-- python312Packages.gcsfs
-- python312Packages.gcsfs.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.google-cloud-automl
-- python312Packages.google-cloud-automl.dist
-- python312Packages.google-cloud-bigquery
-- python312Packages.google-cloud-bigquery.dist
-- python312Packages.google-cloud-storage
-- python312Packages.google-cloud-storage.dist
-- python312Packages.google-crc32c
-- python312Packages.google-crc32c.dist
-- python312Packages.google-resumable-media
-- python312Packages.google-resumable-media.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.graspologic
-- python312Packages.graspologic.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.papermill
-- python312Packages.papermill.dist
-- python312Packages.pathy
-- python312Packages.pathy.dist
-- python312Packages.pins
-- python312Packages.pins.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python312Packages.smart-open
-- python312Packages.smart-open.dist
-- snakemake (python312Packages.snakemake)
-- python312Packages.snakemake-storage-plugin-s3
-- python312Packages.snakemake-storage-plugin-s3.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python312Packages.snakemake.dist)
-- python312Packages.sqlglot
-- python312Packages.sqlglot.dist
-- python312Packages.weasel
-- python312Packages.weasel.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- tandoor-recipes
-- weblate
-- weblate.dist
-- weblate.static
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339500
+base-commit: 473bffa247153527d91e1d95d7c573ae9cf262f2

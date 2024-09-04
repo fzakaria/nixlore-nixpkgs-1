@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi, yazi-unwrapped: 0.3.2 -> 0.3.3
-Date: Wed, 04 Sep 2024 18:54:09 +0000
-Message-ID: <339605.c2329761921@nixpkgs.nixlore.dev>
-In-Reply-To: <339605@nixpkgs.nixlore.dev>
-References: <339605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.20.0 -> 0.21.0
+Date: Wed, 04 Sep 2024 19:03:11 +0000
+Message-ID: <339595.c2329776450@nixpkgs.nixlore.dev>
+In-Reply-To: <339595@nixpkgs.nixlore.dev>
+References: <339595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339605#issuecomment-2329761921
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339595#issuecomment-2329776450
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes regressions from the previous one.
-
-I tested the new functionality (except those for Windows Terminal) and they're working fine.
+Thanks!

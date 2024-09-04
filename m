@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Edwolt" <Edwolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.39.5 -> 1.39.6
-Date: Wed, 04 Sep 2024 12:44:00 +0000
-Message-ID: <339531.patch.9827d943d68b@nixpkgs.nixlore.dev>
-In-Reply-To: <339531@nixpkgs.nixlore.dev>
-References: <339531@nixpkgs.nixlore.dev>
+Subject: Libreoffice crash when pressing F1
+Date: Wed, 04 Sep 2024 12:44:09 +0000
+Message-ID: <339532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339531/commits/9827d943d68b6e2e1f911c6e6ca1df49461240b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339532
+X-GitHub-Login: Edwolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/deck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When pressing F1, the program crashes and opend the document recover dialog
 
-diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
-index 63cc06b0dc8e..608739266618 100644
---- a/pkgs/applications/networking/deck/default.nix
-+++ b/pkgs/applications/networking/deck/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "deck";
--  version = "1.39.5";
-+  version = "1.39.6";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     rev = "v${version}";
--    hash = "sha256-kG7eT9g4akiQV2dpZuIi3uabW2lnCm2SF2uT/wFIUiA=";
-+    hash = "sha256-IiwS+NsjXW4kVAaJnsI8HEAl2pPRQr3K2ZpC7n/VjU4=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -21,7 +21,7 @@ buildGoModule rec {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-3iUnNSelViAgmwsA9XZg50+JGbizamiM1Y64rZ7KeFo=";
-+  vendorHash = "sha256-wpTXuyeUIPg6WPzVyOIFadodlKHzr5DeDeHhDRKsYbY=";
- 
-   postInstall = ''
-     installShellCompletion --cmd deck \
+### Steps To Reproduce
+1. Open a libreoffice app (libreoffice writer, libreoffice calc, libreoffice impress, ...)
+2. Hit F1
+3. The app exhibt the document recover dialog
+
+### Expected behavior
+Open the help dialog
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/66d42d2b-d81d-4160-adc3-f210309345a1)
+
+### Notify maintainers
+@raskin
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.47, NixOS, 24.05 (Uakari), 24.05.20240827.36bae45`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339532

@@ -1,23 +1,23 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jira-cli-go: add fish completions
-Date: Wed, 04 Sep 2024 18:36:10 +0000
-Message-ID: <339509.r2280978841@nixpkgs.nixlore.dev>
-In-Reply-To: <339509@nixpkgs.nixlore.dev>
-References: <339509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lmcloud: 1.2.1 -> .1.2.2
+Date: Wed, 04 Sep 2024 18:39:06 +0000
+Message-ID: <339360.rc1744257823@nixpkgs.nixlore.dev>
+In-Reply-To: <339360.rc1744252541@nixpkgs.nixlore.dev>
+References: <339360@nixpkgs.nixlore.dev> <339360.rc1744252541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339509#pullrequestreview-2280978841
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339360#discussion_r1744257823
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/lmcloud/default.nix b/pkgs/development/python-modules/lmcloud/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "lmcloud";
+> -  version = "1.2.1";
+> +  version = ".1.2.2";
 
-Result of `nixpkgs-review pr 339509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jira-cli-go
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+fixed in https://github.com/NixOS/nixpkgs/pull/338722

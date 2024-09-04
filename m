@@ -1,32 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deprecate `pkgs/top-level/impure.nix`
-Date: Wed, 04 Sep 2024 21:52:36 +0000
-Message-ID: <339635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] OpenSSL maintenance 2024/09
+Date: Wed, 04 Sep 2024 21:53:42 +0000
+Message-ID: <339614.c2330209735@nixpkgs.nixlore.dev>
+In-Reply-To: <339614@nixpkgs.nixlore.dev>
+References: <339614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339635
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614#issuecomment-2330209735
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently have to tell people to jump through hoops like
+Happy with the general approach here as discussed on Matrix, but I’m −1 on introducing 3.1 as yet another version, when we’ll already have 3.0, 3.2, and 3.3. Ideally we’d only have one version of OpenSSL; Arch, Alpine, and Void ship 3.3 and 1.1, and Fedora ships only 3.2.
 
-```nix
-pkgs = import nixpkgs { config = {}; overlays = []; system = builtins.currentSystem; };
-```
-
-as a measure of defensive programming because the convenient top-level entry-point is a footgun for beginners who happened to do the right thing and read the Nixpkgs reference manual. Unfortunately [it confronts you with ancient documentation on configuring Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/#chap-packageconfig).
-
-We could of course dismantle the manual and tuck away the old stuff, but that wouldn't make the right thing appear more pleasant:
-
-```nix
-pkgs = import "${nixpkgs}/pkgs/top-level" { localSystem.system = builtins.currentSystem; };
-```
-
-I would like to believe that no one is putting anything in environment variables and user directories to manipulate the outcome of Nix evaluations any more.
-
-How about we litter all impure parts with warnings for a release, and then just remove them altogether?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/339635
+I think that we should rename `openssl_3` to `openssl_3_0` if it’s no longer going to be the default, though that might be unnecessary churn if we can hopefully remove it after the 24.11 release.

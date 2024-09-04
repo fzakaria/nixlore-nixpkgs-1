@@ -1,21 +1,33 @@
-From: "alixinne" <alixinne@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-branchless: fix build
-Date: Wed, 04 Sep 2024 12:58:10 +0000
-Message-ID: <339023.c2328958177@nixpkgs.nixlore.dev>
-In-Reply-To: <339023@nixpkgs.nixlore.dev>
-References: <339023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
+Date: Wed, 04 Sep 2024 13:34:01 +0000
+Message-ID: <338768.c2329072823@nixpkgs.nixlore.dev>
+In-Reply-To: <338768@nixpkgs.nixlore.dev>
+References: <338768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339023#issuecomment-2328958177
-X-GitHub-Login: alixinne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2329072823
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why are there tests that are not `_pty` or `_interactive` in there? These shouldn't fail.
+> How often does the script get executed? There is supposed to be one release per month based on upstream FAQ. How many times a month will this get a bump - is it worth it?
+> 
+> Though it seems there was no release on 16th of August, so maybe this is the wrong question.
+> 
+> Btw. I don't get this issue since update to 0.3.2
 
-I did run a `git bisect` the other day and it started failing with the update of Git in nixos-unstable to 2.46.0. Users seem to be reporting issues with Git 2.46.0 as well, so I'm not sure we should disable those tests indeed:
-- https://github.com/arxanas/git-branchless/issues/1388
-- https://github.com/arxanas/git-branchless/issues/1381
+I think if we're updating using the latest unstable commit, then the updater bot might only call it when a new release is available according to repology. So it might be a quite manual process. However, this might be a quite hasty decision on my side, which was born out of how the maintainer reacted, giving me no information, etc. etc.
 
-Those issues don't seem to have been traced back to Git 2.46.0 yet, but "updates to Git" are mentioned in https://github.com/arxanas/git-branchless/issues/1321#issuecomment-2125636129
+There was no update on the 16th of August, and I assume it was because of "some issue/blocker", as is written in the  FAQ as well.
+
+I still have the issue even on 0.3.2 sadly. But it is much better than it was previously :)
+
+-----
+
+I think as of now, I'll remove the latest commit (bumping it to unstable), and I'll keep myself as maintainer together with @Rutherther of course. I'll keep the update script as well, but it will track the releases, instead of latest commit (also given there happens a lot of commits here and there).
+
+In the future we might decide that it should track the latest commit in the branch, but it might then be a good idea to split it up into a `mautrix-meta` and `mautrix-meta_unstable`, or something along those lines.
+
+Does this sound reasonable?

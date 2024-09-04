@@ -1,16 +1,20 @@
-From: "KoHcoJlb" <KoHcoJlb@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "e2fsprogs: build fuse2fs on darwin"
-Date: Wed, 04 Sep 2024 15:32:13 +0000
-Message-ID: <339412.c2329387052@nixpkgs.nixlore.dev>
-In-Reply-To: <339412@nixpkgs.nixlore.dev>
-References: <339412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gossip: add missing wayland-scanner dependency
+Date: Wed, 04 Sep 2024 15:34:35 +0000
+Message-ID: <339552.c2329392911@nixpkgs.nixlore.dev>
+In-Reply-To: <339552@nixpkgs.nixlore.dev>
+References: <339552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339412#issuecomment-2329387052
-X-GitHub-Login: KoHcoJlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339552#issuecomment-2329392911
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or `xar` could use `e2fsprogs` with fuse disabled
-`macfuse` went closed-source awhile back, so It's not possible to build it from source
+> > trace: evaluation warning: The package set `androidndkPkgs_23b` has been renamed to `androidndkPkgs_23`.
+> 
+> Eval on master is broken, this needs to be fixed first, and the PR rebased on top of it.
+
+It's not, and rebase shouldn't be needed
+Also the "trace" message is simply a trace, the error was elsewhere

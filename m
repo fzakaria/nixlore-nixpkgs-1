@@ -1,15 +1,27 @@
-From: "CameronNemo" <CameronNemo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: fix withPackages invocation
-Date: Tue, 03 Sep 2024 18:07:33 +0000
-Message-ID: <331660.c2327127892@nixpkgs.nixlore.dev>
-In-Reply-To: <331660@nixpkgs.nixlore.dev>
-References: <331660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
+Date: Wed, 04 Sep 2024 14:30:22 +0000
+Message-ID: <331580.rc1743915772@nixpkgs.nixlore.dev>
+In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
+References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331660#issuecomment-2327127892
-X-GitHub-Login: CameronNemo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1743915772
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin nah, fuck microsoft. I'm here to fix bugs, not fill out forms with personal info.
+> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    installShellFiles
+> -    pandoc
+> -  ];
+> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
+>  
+>    makeFlags = [
+>      "VERSION=${finalAttrs.version}"
+> +    "DESTDIR=${placeholder "out"}"
+
+Yay! The patch was merged!

@@ -1,69 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-resumable-media: 2.7.1 -> 2.7.2
-Date: Wed, 04 Sep 2024 09:24:43 +0000
-Message-ID: <339502.patch.c6430046a489@nixpkgs.nixlore.dev>
-In-Reply-To: <339502@nixpkgs.nixlore.dev>
-References: <339502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-securitycenter: 1.33.0 -> 1.34.0
+Date: Wed, 04 Sep 2024 09:27:27 +0000
+Message-ID: <339489.c2328364503@nixpkgs.nixlore.dev>
+In-Reply-To: <339489@nixpkgs.nixlore.dev>
+References: <339489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339502/commits/c6430046a489b436b9ea641132c53ff5b38eb684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339489#issuecomment-2328364503
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-resumable-media-python/blob/v2.7.2/CHANGELOG.md
----
- .../google-resumable-media/default.nix         | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 339489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-resumable-media/default.nix b/pkgs/development/python-modules/google-resumable-media/default.nix
-index 504987669e7e..6eccefa6d26d 100644
---- a/pkgs/development/python-modules/google-resumable-media/default.nix
-+++ b/pkgs/development/python-modules/google-resumable-media/default.nix
-@@ -11,26 +11,30 @@
-   pytestCheckHook,
-   pythonOlder,
-   requests,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "google-resumable-media";
--  version = "2.7.1";
--  format = "setuptools";
-+  version = "2.7.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-6uRRp7LizbqqD9LrAMyKHuXpXha1VZc1nLw9J9fZDjM=";
-+    pname = "google_resumable_media";
-+    inherit version;
-+    hash = "sha256-UoCu1GKfK2C4R7DUL5hX/Uk1wRryZnRN8z2AdMrpL+A=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     google-auth
-     google-crc32c
-   ];
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     requests = [ requests ];
-     aiohttp = [ aiohttp ];
-   };
-@@ -40,7 +44,7 @@ buildPythonPackage rec {
-     mock
-     pytest-asyncio
-     pytestCheckHook
--  ] ++ passthru.optional-dependencies.requests;
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   preCheck = ''
-     # prevent shadowing imports
+  4 packages built:
+
+- python311Packages.google-cloud-securitycenter
+- python311Packages.google-cloud-securitycenter.dist
+- python312Packages.google-cloud-securitycenter
+- python312Packages.google-cloud-securitycenter.dist

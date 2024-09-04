@@ -1,45 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-timelogs: 0.3.0 -> 0.4.0
+Subject: [PATCH 1/1] libmodsecurity: 3.0.12 -> 3.0.13
 Date: Wed, 04 Sep 2024 02:58:22 +0000
-Message-ID: <339395.patch.2a303421ed38@nixpkgs.nixlore.dev>
-In-Reply-To: <339395@nixpkgs.nixlore.dev>
-References: <339395@nixpkgs.nixlore.dev>
+Message-ID: <339396.patch.9e41610ef394@nixpkgs.nixlore.dev>
+In-Reply-To: <339396@nixpkgs.nixlore.dev>
+References: <339396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339395/commits/2a303421ed3827b795845400a298434a56d53a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339396/commits/9e41610ef394a8feebcbcad71b3d7e8ab09768dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitlab-timelogs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/libmodsecurity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-timelogs/package.nix b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-index 4a7778ab95bc..23c03763e314 100644
---- a/pkgs/by-name/gi/gitlab-timelogs/package.nix
-+++ b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
+index 06fc4e5c6d92..83dc2bff29da 100644
+--- a/pkgs/tools/security/libmodsecurity/default.nix
++++ b/pkgs/tools/security/libmodsecurity/default.nix
+@@ -6,13 +6,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "gitlab-timelogs";
--  version = "0.3.0";
-+  version = "0.4.0";
+ stdenv.mkDerivation rec {
+   pname = "libmodsecurity";
+-  version = "3.0.12";
++  version = "3.0.13";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-n+Jvm4RqHkXIeQcY55iOEBgwvbr77vLMhqxXgdau5MQ=";
-+    hash = "sha256-EWFzMNuNquHR0grmmi14vuraIwvrmkw88QAYkvbO2QM=";
+   src = fetchFromGitHub {
+     owner = "owasp-modsecurity";
+     repo = "ModSecurity";
+     rev = "v${version}";
+-    hash = "sha256-WIFAg9LvKAC8e3gpcIxtNHT53AIfPtUTyrv30woxP4M=";
++    hash = "sha256-+z31t007NLCAFG/Lsj5j/AbBDPkI2wjbH5yM5vipH04=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
-       iconv
-     ];
- 
--  cargoHash = "sha256-REE7DWY0l4TTDTwWFWVr3Zk/oLQlOjrbFEWSFUlBEig=";
-+  cargoHash = "sha256-IXiIrX+nR7uB7UYqdVgKR+IHJlRl0i0cklwITGF5jAg=";
- 
-   meta = {
-     description = " CLI utility to support you with your time logs in GitLab";

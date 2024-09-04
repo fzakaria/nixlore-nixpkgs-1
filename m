@@ -1,27 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "jottr" <jottr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
-Date: Wed, 04 Sep 2024 16:33:59 +0000
-Message-ID: <337109.rc1744101807@nixpkgs.nixlore.dev>
-In-Reply-To: <337109.rc1744026385@nixpkgs.nixlore.dev>
-References: <337109@nixpkgs.nixlore.dev> <337109.rc1744026385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
+Date: Wed, 04 Sep 2024 16:39:53 +0000
+Message-ID: <337331.c2329533620@nixpkgs.nixlore.dev>
+In-Reply-To: <337331@nixpkgs.nixlore.dev>
+References: <337331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1744101807
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#issuecomment-2329533620
+X-GitHub-Login: jottr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qbittorrent-nox.nix b/nixos/modules/services/torrent/qbittorrent-nox.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +{
-> +  meta = {
-> +    doc = ./qbittorrent-nox.md;
-> +    maintainers = with lib.maintainers; [ redhawk ];
-> +  };
-> +
-> +  options.services.qbittorrent-nox = {
-> +    enable = lib.mkEnableOption "qBittorrent-nox headless";
-
-Can you prove that qbittorrent with the qt desktop ui can run headless?
+Can this please be merged now?

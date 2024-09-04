@@ -1,27 +1,30 @@
-From: "cipher-clone" <cipher-clone@users.noreply.github.com>
+From: "coadler" <coadler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passhole: init at 1.10.0
-Date: Wed, 04 Sep 2024 14:33:07 +0000
-Message-ID: <338373.rc1743920124@nixpkgs.nixlore.dev>
-In-Reply-To: <338373.rc1743674189@nixpkgs.nixlore.dev>
-References: <338373@nixpkgs.nixlore.dev> <338373.rc1743674189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wush: init at 0.1.2
+Date: Wed, 04 Sep 2024 14:58:31 +0000
+Message-ID: <338382.rc1743962313@nixpkgs.nixlore.dev>
+In-Reply-To: <338382.patch.3643aa216202@nixpkgs.nixlore.dev>
+References: <338382@nixpkgs.nixlore.dev> <338382.patch.3643aa216202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373#discussion_r1743920124
-X-GitHub-Login: cipher-clone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338382#discussion_r1743962313
+X-GitHub-Login: coadler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passhole/package.nix b/pkgs/by-name/pa/passhole/package.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/by-name/wu/wush/package.nix b/pkgs/by-name/wu/wush/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    ++ [ pykeepass-cache ];
+> +    "-s -w -X main.version=${version}"
+> +  ];
 > +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    ${python3}/bin/python test/tests.py
-> +  '';
+> +  CGO_ENABLED = 0;
 > +
 > +  meta = with lib; {
+> +    homepage = "https://github.com/coder/wush";
+> +    description = "CLI P2P file transfer tool over wireguard";
 
-Why though? I ran a quick `grep -rI "meta = with lib;.*" | wc -l` and I got 22961 results. So, I think the syntax is already pretty favored in the codebase. Is there a specific reason for you suggesting otherwise?
+```suggestion
+    description = "Transfer files between computers via WireGuard";
+```
+To stay in line with the homebrew pkg https://github.com/Homebrew/homebrew-core/pull/183296/files#diff-abeabfe2c810a79c21facd1fe5fc7f0d6f805b11318540027fc2e55866f8e44aR2

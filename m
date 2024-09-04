@@ -1,13 +1,13 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
-Date: Wed, 04 Sep 2024 22:22:36 +0000
-Message-ID: <334674.rc1744578612@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 22:53:15 +0000
+Message-ID: <334674.rc1744597686@nixpkgs.nixlore.dev>
 In-Reply-To: <334674.rc1730336118@nixpkgs.nixlore.dev>
 References: <334674@nixpkgs.nixlore.dev> <334674.rc1730336118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#discussion_r1744578612
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#discussion_r1744597686
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.updateScript = nix-update-script { };
 > +
 
-This appears to be only working for python-libs that are published via some kind of dependency-hub not only via github - can you confirm?
+Sorry, I noticed that python-update-libraries checks github releases but not tags.
+That's why it did not update this package.
 
-For me I need this that the `maintainers/scripts/update.nix` recognizes new releases on GitHub for the package e.g. `nix-shell maintainers/scripts/update.nix --argstr package python3Packages.proton-vpn-api-core`
+https://github.com/NixOS/nixpkgs/blob/3c799ef618f8a0ea383898b7e8877fcec4783988/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py#L265-L267
+
+I will fix this, but it's not a blocker.

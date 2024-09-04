@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
-Date: Wed, 04 Sep 2024 22:35:53 +0000
-Message-ID: <338334.c2330268930@nixpkgs.nixlore.dev>
-In-Reply-To: <338334@nixpkgs.nixlore.dev>
-References: <338334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 2.2.3 -> 2.2.5
+Date: Wed, 04 Sep 2024 22:50:14 +0000
+Message-ID: <338434.c2330282798@nixpkgs.nixlore.dev>
+In-Reply-To: <338434@nixpkgs.nixlore.dev>
+References: <338434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2330268930
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338434#issuecomment-2330282798
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm against moving numpy to buildInputs because I think that the lack of propagation of numpy greatly impacts downstream packages.
+> weird I got build failures:
 
-Another thing I can try to do, is iterate (with `git grep`) all the _direct_ dependent packages of `h5py`, `pythran`, `scipy`, `matplotlib` & `contourpy` and make sure that they get a `numpy` from other dependencies and if not, I'll add it myself.
+Could those be related to the test failures we had [a while ago](https://github.com/NixOS/nixpkgs/pull/318545#issuecomment-2156747658)?

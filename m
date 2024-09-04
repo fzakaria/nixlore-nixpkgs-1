@@ -1,17 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_zulip:_5.11.0_?= =?utf-8?q?=E2=86=92_5.11.1?=
-Date: Wed, 04 Sep 2024 16:05:37 +0000
-Message-ID: <339322.r2280663920@nixpkgs.nixlore.dev>
-In-Reply-To: <339322@nixpkgs.nixlore.dev>
-References: <339322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix eval related to `with lib;` removal
+Date: Wed, 04 Sep 2024 16:06:10 +0000
+Message-ID: <339356.rc1744065713@nixpkgs.nixlore.dev>
+In-Reply-To: <339356.patch.f6306c096199@nixpkgs.nixlore.dev>
+References: <339356@nixpkgs.nixlore.dev> <339356.patch.f6306c096199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339322#pullrequestreview-2280663920
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339356#discussion_r1744065713
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+> @@ -205,13 +205,13 @@ in {
+>        preStart =
+>          let replacePlugins =
+>                lib.optionalString (cfg.plugins != null) (
+> -                let pluginCmds = lib.attrsets.lib.mapAttrsToList
+> +                let pluginCmds = lib.attrsets.mapAttrsToList
 
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+Real issue; could be shorter
+
+```suggestion
+                let pluginCmds = lib.mapAttrsToList
+```

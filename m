@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bvngee" <bvngee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dalfox: 2.9.2 -> 2.9.3
-Date: Wed, 04 Sep 2024 01:50:10 +0000
-Message-ID: <339386.patch.8bc180d34afa@nixpkgs.nixlore.dev>
-In-Reply-To: <339386@nixpkgs.nixlore.dev>
-References: <339386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
+Date: Wed, 04 Sep 2024 01:50:48 +0000
+Message-ID: <339384.c2327751896@nixpkgs.nixlore.dev>
+In-Reply-To: <339384@nixpkgs.nixlore.dev>
+References: <339384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339386/commits/8bc180d34afa54bb5fe3dee02ec636c025e1ea6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#issuecomment-2327751896
+X-GitHub-Login: bvngee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/dalfox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oh and I assume I should @ maintainers:
 
-diff --git a/pkgs/tools/security/dalfox/default.nix b/pkgs/tools/security/dalfox/default.nix
-index b41ca04f7798..b12b23a29b1d 100644
---- a/pkgs/tools/security/dalfox/default.nix
-+++ b/pkgs/tools/security/dalfox/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "dalfox";
--  version = "2.9.2";
-+  version = "2.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "hahwul";
-     repo = "dalfox";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-sKW6UYSPgXkZbLiOeYru/XpG/Cpvvhwos6Z5J/WxjXo=";
-+    hash = "sha256-tg8TXPeGINGDBR3HOWYRXrg7ioBFhX1V7N1wRzHI0/c=";
-   };
- 
--  vendorHash = "sha256-0eNaH82iCmxaie+nA9qxEWb8Uq6LaEQoU9wRFJ+GFv0=";
-+  vendorHash = "sha256-SXNkMaUZ2jYoSmlmss4lFwpgxvqRF0D27KpANJveaq4=";
- 
-   ldflags = [
-     "-w"
+@amarshall

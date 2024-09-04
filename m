@@ -1,15 +1,18 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchis-theme: 2024-05-30 -> 2024-09-02
-Date: Wed, 04 Sep 2024 20:11:34 +0000
-Message-ID: <339008.merged.1725480694@nixpkgs.nixlore.dev>
-In-Reply-To: <339008@nixpkgs.nixlore.dev>
-References: <339008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] home-assistant: 2024.8.3 -> 2024.9.0
+Date: Wed, 04 Sep 2024 20:27:47 +0000
+Message-ID: <338722.c2329910364@nixpkgs.nixlore.dev>
+In-Reply-To: <338722@nixpkgs.nixlore.dev>
+References: <338722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339008
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338722#issuecomment-2329910364
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 788508253d14d0d1424e71c7f24c631dfd9e2a0f.
+Any idea why `home-assistant.tests.components.dremel_3d_printer` fails? The relevant error message is
+```
+requests_mock.exceptions.NoMockAddress: No mock address: POST http://1.2.3.4:80/command
+```

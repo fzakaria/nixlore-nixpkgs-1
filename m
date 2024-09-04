@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hwspeedy" <hwspeedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
-Date: Tue, 03 Sep 2024 21:01:44 +0000
-Message-ID: <323231.rc1742688146@nixpkgs.nixlore.dev>
-In-Reply-To: <323231.patch.8814ab8ab5a0@nixpkgs.nixlore.dev>
-References: <323231@nixpkgs.nixlore.dev> <323231.patch.8814ab8ab5a0@nixpkgs.nixlore.dev>
+Subject: Re: Update request: hardinfo 0.x -> 2.x (new upstream)
+Date: Wed, 04 Sep 2024 19:25:31 +0000
+Message-ID: <323355.c2329811550@nixpkgs.nixlore.dev>
+In-Reply-To: <323355@nixpkgs.nixlore.dev>
+References: <323355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#discussion_r1742688146
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323355#issuecomment-2329811550
+X-GitHub-Login: hwspeedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-> @@ -0,0 +1,504 @@
-> [...]
-> +        );
-> +        ExecStart = getExe cfg.package;
-> +
-> +        ProtectHome = "tmpfs";
-> +        BindReadOnlyPaths = mkIf (cfg.settings != { }) (map (stash: "-${stash.path}") cfg.settings.stash);
-> +
-> +        # hardening
-> +
-
-```suggestion
-```
+Version 2.1.14 released with patches for Nix/NixOs + more: https://github.com/hardinfo2/hardinfo2/releases/tag/release-2.1.14

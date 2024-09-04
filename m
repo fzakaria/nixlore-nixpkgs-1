@@ -1,23 +1,20 @@
-From: "kylerisse" <kylerisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocrypt: 1.41 -> 1.42
-Date: Wed, 04 Sep 2024 03:06:21 +0000
-Message-ID: <339392.r2278848643@nixpkgs.nixlore.dev>
-In-Reply-To: <339392@nixpkgs.nixlore.dev>
-References: <339392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.05] cpu-x: fix gtk support
+Date: Wed, 04 Sep 2024 03:12:48 +0000
+Message-ID: <339400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339392#pullrequestreview-2278848643
-X-GitHub-Login: kylerisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339400
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #335367.
 
-Result of `nixpkgs-review pr 339392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  1 package built:
-
-- picocrypt
-
-Reviewed-by: kylerisse <kylerisse@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339400
+base-commit: 6f6c45b5134a8ee2e465164811e451dcb5ad86e3

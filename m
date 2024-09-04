@@ -1,17 +1,38 @@
 From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unl0kr: 2.0.0 -> 3.2.0
-Date: Wed, 04 Sep 2024 21:18:37 +0000
-Message-ID: <319126.c2330163962@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 21:27:35 +0000
+Message-ID: <319126.c2330177286@nixpkgs.nixlore.dev>
 In-Reply-To: <319126@nixpkgs.nixlore.dev>
 References: <319126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319126#issuecomment-2330163962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319126#issuecomment-2330177286
 X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I use an [overlay for 3.2.0](https://github.com/Electrostasy/dots/blob/30f93f117cfaadd82a68ab0c5532031e4cfc21eb/overlays/unl0kr_3_update.nix) since 3.0.0 without issues on 1 device (a 2022 Asus ROG Flow Z13). The only differences (from what I can tell) are that I do not fetch submodules and I do not specify `strictDeps = false`. Maybe this is relevant?
+Maybe I'm doing it wrong, but I added this as a module in my flake:
 
-Only this? unl0kr does not execute on my system
+```
+                                ({inputs, pkgs, ...}: {
+                                        nixpkgs.overlays = [
+                                                (final: prev: {
+                                                  # Contains various fixes since 2.0.0.
+
+                                                  unl0kr = prev.unl0kr.overrideAttrs (finalAttrs: oldAttrs: {
+                                                    version = "3.2.0";
+
+                                                    src = oldAttrs.src.override {
+                                                      owner = "postmarketOS";
+                                                      repo = "buffybox";
+                                                      rev = finalAttrs.version;
+                                                      hash = "sha256-nZX7mSY9IBIhVNmOD6mXI1IF2TgyKLc00a8ADAvVLB0=";
+                                                    };
+
+                                                    sourceRoot = "${finalAttrs.src.name}/unl0kr";
+                                                  });
+                                                })
+                                        ];
+                                }) # Overlays
+```

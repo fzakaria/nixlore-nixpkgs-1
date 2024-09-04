@@ -1,23 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cgahr" <cgahr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.gardena-bluetooth: 1.4.2 -> 1.4.3
-Date: Wed, 04 Sep 2024 08:15:35 +0000
-Message-ID: <339458.c2328209835@nixpkgs.nixlore.dev>
-In-Reply-To: <339458@nixpkgs.nixlore.dev>
-References: <339458@nixpkgs.nixlore.dev>
+Subject: Package request: dwlb
+Date: Wed, 04 Sep 2024 08:15:47 +0000
+Message-ID: <339470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339458#issuecomment-2328209835
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339470
+X-GitHub-Login: cgahr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  5 packages built:
+A fast, feature-complete bar for [dwl](https://codeberg.org/dwl/dwl).
 
-- home-assistant-component-tests.gardena_bluetooth
-- python311Packages.gardena-bluetooth
-- python311Packages.gardena-bluetooth.dist
-- python312Packages.gardena-bluetooth
-- python312Packages.gardena-bluetooth.dist
+**Metadata**
+
+* homepage URL: https://github.com/kolunmi/dwlb
+* source URL: https://github.com/kolunmi/dwlb
+* license: GNU
+* platforms: `inherit (wayland.meta) platforms;` (I don't know what those are, but if it runs wayland, it should run this bar)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339470

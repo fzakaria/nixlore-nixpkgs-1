@@ -1,18 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
-Date: Wed, 04 Sep 2024 21:21:50 +0000
-Message-ID: <339136.c2330169456@nixpkgs.nixlore.dev>
-In-Reply-To: <339136@nixpkgs.nixlore.dev>
-References: <339136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mubeng: 0.14.2 -> 0.15.3
+Date: Wed, 04 Sep 2024 21:22:01 +0000
+Message-ID: <339266.r2281424530@nixpkgs.nixlore.dev>
+In-Reply-To: <339266@nixpkgs.nixlore.dev>
+References: <339266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#issuecomment-2330169456
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339266#pullrequestreview-2281424530
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I figured out what you meant. Does ofborg not recognize the `python3Packages.xxx` format?
+Approved.
 
-Right, hence the note here to explicitly specify the version:
-https://github.com/NixOS/nixpkgs/blob/105030f1b542eb3b353f027f53c2dc4a0d1f4618/doc/languages-frameworks/python.section.md?plain=1#L2020-L2023
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

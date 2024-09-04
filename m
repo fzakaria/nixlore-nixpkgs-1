@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox: 129.0.2 -> 130.0; 128.1.0esr -> 128.2.0esr; 115.14.0esr -> 115.15.0esr
-Date: Wed, 04 Sep 2024 00:20:01 +0000
-Message-ID: <339285.c2327672741@nixpkgs.nixlore.dev>
-In-Reply-To: <339285@nixpkgs.nixlore.dev>
-References: <339285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: handle duplicate grammars
+Date: Wed, 04 Sep 2024 00:22:35 +0000
+Message-ID: <339076.c2327676324@nixpkgs.nixlore.dev>
+In-Reply-To: <339076@nixpkgs.nixlore.dev>
+References: <339076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339285#issuecomment-2327672741
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339076#issuecomment-2327676324
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> I see one issue: Grammars are being filtered based on the meta information, but during the copy process, this meta information is dropped. This would create the same issue when different revisions of the same grammar exist.
+> 
+> As mentioned in [NotAShelf/nvf#368](https://github.com/NotAShelf/nvf/issues/368), the revision info can be appended to the grammar filename since treesitter only looks for filetype at the start of the filename, ignoring the rest.
+> 
+> I doubt anyone is including different versions of the same grammar, but for sake of correctness we should handle that edge case.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-339285-to-release-24.05 origin/release-24.05
-cd .worktree/backport-339285-to-release-24.05
-git switch --create backport-339285-to-release-24.05
-git cherry-pick -x f258df8d6fd55b6d3f67f2268199d17ec968f1bb 1513714dd6ebb66ce8342f37701f9eb95445bd86 b553f338163999d5d656a7517bc9c08ce1564a6d b2a450bebb6bfba10b2e8f52f80fcecb865d5568 1f7e8091666d506cec7a1384cbbc5f018f2174cb
-```
+thats why I suggested `lib.getName`, outside of that the other option is `ln -sf`
+
+packDir uses `lib.getName` to strip the stuff off the names to make the plugin filenames and it seems to strip them properly, and it solves the issue for me.
+
+With meta as it is now though, yeah that does not work. But with my [suggested changes](https://github.com/NixOS/nixpkgs/pull/339076#discussion_r1741210898) it should, and does for me
+
+I dont care which is chosen, `lib.getName` and `ln -sf` both work, but one of them should be chosen soon.

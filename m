@@ -1,23 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mailhog: add setSendmail option
-Date: Wed, 04 Sep 2024 11:23:18 +0000
-Message-ID: <339283.rc1743581161@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 11:23:52 +0000
+Message-ID: <339283.rc1743582286@nixpkgs.nixlore.dev>
 In-Reply-To: <339283.patch.5e83e20cb788@nixpkgs.nixlore.dev>
 References: <339283@nixpkgs.nixlore.dev> <339283.patch.5e83e20cb788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339283#discussion_r1743581161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339283#discussion_r1743582286
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/mailhog.nix b/nixos/modules/services/mail/mailhog.nix
-> @@ -13,6 +13,9 @@ let
->      ++ cfg.extraArgs
->    );
->  
-> +  mhsendmail = pkgs.writeShellScriptBin "mailhog-sendmail" ''
-> +    ${pkgs.mailhog}/bin/MailHog sendmail $@
+> @@ -75,5 +80,13 @@ in
+>          StateDirectory = "mailhog";
+>        };
+>      };
+> +
+> +    services.mail.sendmailSetuidWrapper = lib.mkIf cfg.setSendmail {
+> +      program = "sendmail";
+> +      source = "${mhsendmail}/bin/mailhog-sendmail";
 
-This should use exec and probably lib.getExe
+We can use lib.getExe here too

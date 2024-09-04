@@ -1,49 +1,39 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
-Date: Wed, 04 Sep 2024 22:28:55 +0000
-Message-ID: <339643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
+Date: Wed, 04 Sep 2024 22:28:56 +0000
+Message-ID: <339643.patch.3e2e5daab499@nixpkgs.nixlore.dev>
+In-Reply-To: <339643@nixpkgs.nixlore.dev>
+References: <339643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643/commits/3e2e5daab49949fa069c477ad7b424b375ef42dd
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See the minor confusion at https://github.com/NixOS/nixpkgs/pull/339136#issuecomment-2329997524
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/python.section.md | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339643
-base-commit: 84173eb8cf87c0088974ccb1d8f584bd1633e1a1
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index d94acf130a2c..779cb36cc73f 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -2017,10 +2017,12 @@ The following rules are desired to be respected:
+ * `meta.platforms` takes the default value in many cases.
+   It does not need to be set explicitly unless the package requires a specific platform.
+ * The file is formatted with `nixfmt-rfc-style`.
+-* Commit names of Python libraries should reflect that they are Python
+-  libraries, so write for example `python311Packages.numpy: 1.11 -> 1.12`.
+-  It is highly recommended to specify the current default version to enable
+-  automatic build by ofborg.
++* Commit names of Python libraries must reflect that they are Python
++  libraries (e.g. `python311Packages.numpy: 1.11 -> 1.12` rather than `numpy: 1.11 -> 1.12`).
++* The current default version of python should be included
++  in commit messages to enable automatic builds by ofborg.
++  For example `python311Packages.numpy: 1.11 -> 1.12` should be used rather
++  than `python3Packages.numpy: 1.11 -> 1.12`.
+   Note that `pythonPackages` is an alias for `python27Packages`.
+ * Attribute names in `python-packages.nix` as well as `pname`s should match the
+   library's name on PyPI, but be normalized according to [PEP

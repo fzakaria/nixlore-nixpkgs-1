@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux-fingers: 2.1.1 -> 2.2.2
-Date: Wed, 04 Sep 2024 06:50:01 +0000
-Message-ID: <336863.rc1743165921@nixpkgs.nixlore.dev>
-In-Reply-To: <336863.patch.c9c7974117d1@nixpkgs.nixlore.dev>
-References: <336863@nixpkgs.nixlore.dev> <336863.patch.c9c7974117d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: support dm-verity
+Date: Wed, 04 Sep 2024 07:41:21 +0000
+Message-ID: <336983.rc1743230957@nixpkgs.nixlore.dev>
+In-Reply-To: <336983.rc1742316540@nixpkgs.nixlore.dev>
+References: <336983@nixpkgs.nixlore.dev> <336983.rc1742316540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336863#discussion_r1743165921
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336983#discussion_r1743230957
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/nixos/tests/dm-verity.nix b/nixos/tests/dm-verity.nix
+> @@ -0,0 +1,239 @@
 > [...]
-> +    postInstall = ''
-> +      shopt -s dotglob extglob
-> +      rm -rv !("tmux-fingers.tmux"|"bin")
-> +      shopt -u dotglob extglob
-> +    '';
 > +
-> +    doCheck = false;
-> +    doInstallCheck = false;
+> +        systemd = {
+> +          enable = true;
+> +          dmVerity.enable = true;
+> +          root = "custom"; # systemd-veritysetup-generator takes care of mounting /
+> +
+> +          # We manually supply the config for systemd-tmpfiles, as the NixOS module doesn't
+> +          # support tmpfiles config in the initrd, but the service is running anyways.
 
-Maybe add a comment why tests won't work.
+Actually, it's already merged: https://github.com/NixOS/nixpkgs/pull/307528
+
+I'll need to adapt to using that, I guess.

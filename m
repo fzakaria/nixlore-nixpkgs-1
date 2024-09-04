@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nbr" <nbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sqlalchemy: 2.0.32 -> 2.0.33
-Date: Wed, 04 Sep 2024 15:49:21 +0000
-Message-ID: <339381.merged.1725464961@nixpkgs.nixlore.dev>
-In-Reply-To: <339381@nixpkgs.nixlore.dev>
-References: <339381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wkhtmltopdf: restore support for aarch64-linux
+Date: Wed, 04 Sep 2024 15:52:25 +0000
+Message-ID: <339451.r2280633857@nixpkgs.nixlore.dev>
+In-Reply-To: <339451@nixpkgs.nixlore.dev>
+References: <339451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339381
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339451#pullrequestreview-2280633857
+X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 858e37f6b43a329ed838f4f1c70eb62aa66bba0e.
+Approved.
+
+Thanks, this seems reasonable to me!
+
+Reviewed-by: nbr <nbr@users.noreply.github.com>

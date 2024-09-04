@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.fiona: 1.9.6 -> 1.10.0
-Date: Wed, 04 Sep 2024 06:33:20 +0000
-Message-ID: <339443.c2328028086@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 06:35:42 +0000
+Message-ID: <339443.c2328031878@nixpkgs.nixlore.dev>
 In-Reply-To: <339443@nixpkgs.nixlore.dev>
 References: <339443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339443#issuecomment-2328028086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339443#issuecomment-2328031878
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 339443` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   20 packages built:
 

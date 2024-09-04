@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gickup: 0.10.34 -> 0.10.36
-Date: Wed, 04 Sep 2024 21:00:39 +0000
-Message-ID: <339598.c2330078666@nixpkgs.nixlore.dev>
-In-Reply-To: <339598@nixpkgs.nixlore.dev>
-References: <339598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimcats: 1.0.2 -> 1.1.0
+Date: Wed, 04 Sep 2024 21:10:11 +0000
+Message-ID: <339596.r2281389327@nixpkgs.nixlore.dev>
+In-Reply-To: <339596@nixpkgs.nixlore.dev>
+References: <339596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339598#issuecomment-2330078666
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339596#pullrequestreview-2281389327
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

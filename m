@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] weblate: address additional review on package and dependencies
-Date: Wed, 04 Sep 2024 10:54:33 +0000
-Message-ID: <338217.merged.1725447273@nixpkgs.nixlore.dev>
-In-Reply-To: <338217@nixpkgs.nixlore.dev>
-References: <338217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] _86Box: 4.1.1 -> 4.2
+Date: Wed, 04 Sep 2024 11:10:01 +0000
+Message-ID: <338116.c2328615037@nixpkgs.nixlore.dev>
+In-Reply-To: <338116@nixpkgs.nixlore.dev>
+References: <338116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338217
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338116#issuecomment-2328615037
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d423e1e19dc5cb40056289cfaa4099099adcdef4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1940

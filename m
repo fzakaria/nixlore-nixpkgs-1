@@ -1,12 +1,12 @@
 From: "nakato" <nakato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/firewall: fix reverse path check failures with IPsec
-Date: Tue, 03 Sep 2024 23:18:12 +0000
-Message-ID: <310857.rc1742803641@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 00:16:35 +0000
+Message-ID: <310857.rc1742834236@nixpkgs.nixlore.dev>
 In-Reply-To: <310857.rc1628284585@nixpkgs.nixlore.dev>
 References: <310857@nixpkgs.nixlore.dev> <310857.rc1628284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1742803641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1742834236
 X-GitHub-Login: nakato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,30 +21,39 @@ Content-Transfer-Encoding: 8bit
 > +      # can't validate IPsec rules
 > +      sed '/meta ipsec/d' -i ruleset.conf
 
-> Also, this rule is not "extremely opaque", I'm pretty sure other distributions have similar rules.
+Actually, with the implication of the failed load in mind, should this be considered a security issue?
 
-What is required to be enabled in the kernel is extremely opaque.  I never called the rule opaque.
+1. If the kernel is built with `autoModules = false`, the required configuration to load the firewall will not exist unless the user has explicitly searched for and enabled XFRM kernel configuration.
+  * Previous behaviour, due to common-config, is that the firewall works due to the requirements being pulled in through `common-config.nix`
+  * https://github.com/NixOS/nixpkgs/blob/344e3016dc155ac5ca981d628948ef994bec9921/pkgs/os-specific/linux/kernel/common-config.nix#L289-L301
 
-> Since IPsec support is enabled by default in the kernel
+2. Configuration switches
+   - Upon a live configuration switch, the new rules fail to load and the old rules stay in place.  Unless you catch the nftables.service error you won't know of the failure.  Upon reboot there will be no firewall, services will be accessible to the internet, if forwarding is enabled all traffic will pass.
+   - Configuration switch with "nixos-rebuild boot", there will be no warning, the machine will boot, and there will be no firewall, services will be accessible to the internet, if forwarding is enabled all traffic will pass.
 
-It's not.  It's enabled by the default kernel building with support for everything through `autoModules`.
+3. Implications:
+  * Users services bound on `0.0.0.0` or `::1` or services that do not support listen address configuration may now be exposed to the greater internet.
+  * If the impacted device is a router it will now pass traffic unimpeded between the internet and the internal zone.  This is especially true for IPv6 traffic as it doesn't need NAT.
+    * Not all internal devices can run their own firewall, such as printers, IoT devices, etc.
 
-> I think it's reasonable that the default firewall rules shouldn't be breaking it in subtle ways.
+Explicit ping @mkg20001 due to the question at hand here around this being a potential security regression.
 
-Custom kernels should work with base configuration without needing to enable some undocumented config options.  There is no discoverability of why the ipsec rule fails.  No help-text in kconfig, grepping for ipsec across the whole kernel source tree turns up nothing.
+I'm not sure how to use the platforms listed in https://github.com/NixOS/nixpkgs/blob/344e3016dc155ac5ca981d628948ef994bec9921/lib/systems/platforms.nix , but as far as I can tell, nftables will be broken on the following now:
+* pc_simplekernel
+* pogoplug4
+* sheevaplug
+* zero-gravitas
+* zero-sugar
+* utilite
+* guruplug
+* beaglebone
+* fuloong2f_n32
 
-And when nftables fails to start, it breaks by subtly deciding to forward all traffic instead of dropping all but the allowed traffic as configured, or dropping everything, because it fails open.
+I've also found other repositories doing kernel builds with `autoModules = false` via github search.
 
-> I think it's reasonable that the default firewall rules shouldn't be breaking it in subtle ways.
+https://github.com/search?q=autoModules+%3D+false++language%3ANix+&type=code
 
-Not having ipsec enabled should also not break in a way where you have to roll your own firewall, there is no way to disable this one rule, and it is included here for something else to work that is configured elsewhere.
+For example, this repository is active with the last commit being 5 days ago, https://github.com/anduril/jetpack-nixos/blob/17635c8913c2b9e61c0ec384cff5de389bbac4af/kernel/default.nix#L47, has actively enabled nftables modules and does not have XFRM modules enabled.
 
-None of the default configs in `arch/arm64/configs` have XFRM enabled.  Only 4 of the 75 in arm, and those are device specific ones not default.  This means it's very difficult to get this right when configuring the kernel as the NFT toggle is missing.
-
-> If a kernel module is not available the failure should be upon loading the rules.
-
-The kernel module is available, it doesn't have optional features compiled in.
-
----
-
-I really do not think this should be here by default.  If it does stay though, then the required kernel config need to be explicitly enabled by including it in `pkgs/os-specific/linux/kernel/common-config.nix`.
+There's a couple in nixos-hardware too:
+https://github.com/search?q=repo%3ANixOS%2Fnixos-hardware%20autoModules&type=code

@@ -1,17 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `nix-direnv`: 3.0.5 -> 3.0.6
-Date: Wed, 04 Sep 2024 17:28:44 +0000
-Message-ID: <339358.c2329618848@nixpkgs.nixlore.dev>
-In-Reply-To: <339358@nixpkgs.nixlore.dev>
-References: <339358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] viceroy: 0.11.0 -> 0.12.0
+Date: Wed, 04 Sep 2024 17:31:46 +0000
+Message-ID: <339522.merged.1725471106@nixpkgs.nixlore.dev>
+In-Reply-To: <339522@nixpkgs.nixlore.dev>
+References: <339522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339358#issuecomment-2329618848
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339522
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the direnv nixos module, because the module uses `.override { nix = config.nix.package }`. I think it would be nice to add a fix for the module within this PR too.
-
-https://github.com/NixOS/nixpkgs/blob/b130d400f0de932d0fd30a968bcd8a170c618270/nixos/modules/programs/direnv.nix#L64
+Merged into release-24.05 as 4ff37627cbaf75b8cf573633d9c0f36a205df0ea.

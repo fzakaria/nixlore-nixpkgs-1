@@ -1,17 +1,15 @@
-From: "0poss" <0poss@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: allow for user-provided (`.overrideAttrs`) out-of-tree patches to be passed to chromium-unwrapped
-Date: Tue, 27 Aug 2024 21:41:51 +0000
-Message-ID: <276884.c2313630293@nixpkgs.nixlore.dev>
-In-Reply-To: <276884@nixpkgs.nixlore.dev>
-References: <276884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: set meta attribute for bootstrap binary derivation
+Date: Wed, 04 Sep 2024 14:27:27 +0000
+Message-ID: <276857.merged.1725460047@nixpkgs.nixlore.dev>
+In-Reply-To: <276857@nixpkgs.nixlore.dev>
+References: <276857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276884#issuecomment-2313630293
-X-GitHub-Login: 0poss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276857
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any issue or pull request focused on refactoring the Chromium derivation? Perhaps something that provides insights on potential improvements?
-
-Additionally, I haven't been able to find any clear and comprehensive documentation on how the Chromium derivation works. Does such documentation exist somewhere?
+Merged into master as 0b68b152e270d45df844edbc3b1e2d99f0cd19de.

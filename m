@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-dlna-browser: remove loveisgrief from maintainers
-Date: Wed, 04 Sep 2024 22:02:19 +0000
-Message-ID: <339372.c2330227856@nixpkgs.nixlore.dev>
-In-Reply-To: <339372@nixpkgs.nixlore.dev>
-References: <339372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Wed, 04 Sep 2024 22:17:19 +0000
+Message-ID: <339136.c2330249186@nixpkgs.nixlore.dev>
+In-Reply-To: <339136@nixpkgs.nixlore.dev>
+References: <339136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339372#issuecomment-2330227856
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#issuecomment-2330249186
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #339638
+Okay, that's not particularly clear. I'll open a PR to rephrase that.

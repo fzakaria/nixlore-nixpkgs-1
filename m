@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fonts: Fix nested quotes in fontconfig.nix
-Date: Wed, 04 Sep 2024 15:51:58 +0000
-Message-ID: <338815.c2329432576@nixpkgs.nixlore.dev>
-In-Reply-To: <338815@nixpkgs.nixlore.dev>
-References: <338815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wg-netns: init at 2.3.4
+Date: Wed, 04 Sep 2024 16:11:49 +0000
+Message-ID: <338770.c2329475681@nixpkgs.nixlore.dev>
+In-Reply-To: <338770@nixpkgs.nixlore.dev>
+References: <338770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338815#issuecomment-2329432576
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338770#issuecomment-2329475681
+X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tests-are-failing-due-to-missing-fontconfig-config/51487/12
+Unsure why job  OfBorg / wg-netns.passthru.tests on aarch64-darwin  is pending, since platforms is Linux only.

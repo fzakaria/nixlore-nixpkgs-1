@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _86Box-with-roms: 4.2 -> 4.2.1
-Date: Wed, 04 Sep 2024 12:00:23 +0000
-Message-ID: <339222.c2328777102@nixpkgs.nixlore.dev>
-In-Reply-To: <339222@nixpkgs.nixlore.dev>
-References: <339222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okta-aws-cli: 2.3.0 -> 2.3.1
+Date: Wed, 04 Sep 2024 12:00:27 +0000
+Message-ID: <339411.r2279936837@nixpkgs.nixlore.dev>
+In-Reply-To: <339411@nixpkgs.nixlore.dev>
+References: <339411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339222#issuecomment-2328777102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339411#pullrequestreview-2279936837
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1941
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

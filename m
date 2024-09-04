@@ -1,43 +1,98 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.torch: 2.4.0 -> 2.4.1
-Date: Wed, 04 Sep 2024 22:24:29 +0000
-Message-ID: <339642.patch.76b6fea4bb49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.torch-bin: sort inputs correctly
+Date: Wed, 04 Sep 2024 22:24:30 +0000
+Message-ID: <339642.patch.69960432b814@nixpkgs.nixlore.dev>
 In-Reply-To: <339642@nixpkgs.nixlore.dev>
 References: <339642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339642/commits/76b6fea4bb49c74bc9b839accfecbf3e21ed2d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339642/commits/69960432b81421a5854e50b313575481f3c24f4b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/pytorch/compare/refs/tags/v2.4.0...v2.4.1
-
-Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.4.1
 ---
- pkgs/development/python-modules/torch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/torch/bin.nix | 37 +++++++++++--------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index bd6b1b262837..32b4525b60e8 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -214,7 +214,7 @@ in
- buildPythonPackage rec {
-   pname = "torch";
-   # Don't forget to update torch-bin to the same version.
--  version = "2.4.0";
-+  version = "2.4.1";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+index 4ecaac16be18..216bde861e76 100644
+--- a/pkgs/development/python-modules/torch/bin.nix
++++ b/pkgs/development/python-modules/torch/bin.nix
+@@ -1,27 +1,34 @@
+ {
+   lib,
+   stdenv,
+-  buildPythonPackage,
+-  autoAddDriverRunpath,
+-  fetchurl,
+   python,
+-  pythonAtLeast,
++  buildPythonPackage,
+   pythonOlder,
++  pythonAtLeast,
++  fetchurl,
++
++  # nativeBuildInputs
+   addDriverRunpath,
+-  callPackage,
++  autoAddDriverRunpath,
++  autoPatchelfHook,
++
++  # buildInputs
+   cudaPackages,
++
++  # dependencies
++  filelock,
+   future,
++  jinja2,
++  networkx,
+   numpy,
+-  autoPatchelfHook,
+   pyyaml,
+   requests,
+   setuptools,
+-  typing-extensions,
+   sympy,
+-  jinja2,
+-  networkx,
+-  filelock,
++  typing-extensions,
+   triton,
++
++  callPackage,
+ }:
  
-   disabled = pythonOlder "3.8.0";
-@@ -232,7 +232,7 @@ buildPythonPackage rec {
-     repo = "pytorch";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-s49rtarGNNFpnNG+kfJtZLE8ND53Ma201I0cOjeFSts=";
-+    hash = "sha256-x/zM/57syr46CP1TfGaefSjzvNm4jJbWFZGVGyzPMg8=";
-   };
+ let
+@@ -44,8 +51,8 @@ buildPythonPackage {
  
-   patches =
+   nativeBuildInputs = lib.optionals stdenv.isLinux [
+     addDriverRunpath
+-    autoPatchelfHook
+     autoAddDriverRunpath
++    autoPatchelfHook
+   ];
+ 
+   buildInputs = lib.optionals stdenv.isLinux (
+@@ -77,16 +84,16 @@ buildPythonPackage {
+   ];
+ 
+   dependencies = [
++    filelock
+     future
++    jinja2
++    networkx
+     numpy
+     pyyaml
+     requests
+     setuptools
+-    typing-extensions
+     sympy
+-    jinja2
+-    networkx
+-    filelock
++    typing-extensions
+   ] ++ lib.optionals (stdenv.isLinux && stdenv.isx86_64) [ triton ];
+ 
+   postInstall = ''

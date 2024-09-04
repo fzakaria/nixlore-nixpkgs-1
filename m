@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump unl0kr to version 2.0.3
-Date: Wed, 04 Sep 2024 17:13:07 +0000
-Message-ID: <339575.c2329591430@nixpkgs.nixlore.dev>
-In-Reply-To: <339575@nixpkgs.nixlore.dev>
-References: <339575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputstream-adaptive: add symlink to libcdm_aarch64_loader, remove symlink for libssd_wv
+Date: Wed, 04 Sep 2024 17:16:58 +0000
+Message-ID: <339580.c2329597924@nixpkgs.nixlore.dev>
+In-Reply-To: <339580@nixpkgs.nixlore.dev>
+References: <339580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339575#issuecomment-2329591430
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339580#issuecomment-2329597924
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased
+Please use the commit message format as mentioned in the contributing guidelines, rebase, and force-push

@@ -1,27 +1,20 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] repak: init at 0.2.2
-Date: Wed, 04 Sep 2024 22:55:02 +0000
-Message-ID: <338242.rc1744598803@nixpkgs.nixlore.dev>
-In-Reply-To: <338242.patch.b3ee3dcf43b0@nixpkgs.nixlore.dev>
-References: <338242@nixpkgs.nixlore.dev> <338242.patch.b3ee3dcf43b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python313FreeThreading: fix build
+Date: Wed, 04 Sep 2024 23:11:33 +0000
+Message-ID: <338430.c2330302862@nixpkgs.nixlore.dev>
+In-Reply-To: <338430@nixpkgs.nixlore.dev>
+References: <338430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338242#discussion_r1744598803
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338430#issuecomment-2330302862
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/repak/package.nix b/pkgs/by-name/re/repak/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "repak";
-> +  version = "0.2.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "trumank";
-> +    repo = pname;
+Result of `nixpkgs-review pr 338430` at 54c7352e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Avoid `pname`. Use "repak" instead.
+  2 packages built successfully:
+
+- python313FreeThreading
+- python313FreeThreading.debug

@@ -1,32 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Neuro-NX" <Neuro-NX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spoofer: enable parallel building
-Date: Wed, 04 Sep 2024 21:40:05 +0000
-Message-ID: <339633.patch.4af52b7b1d16@nixpkgs.nixlore.dev>
-In-Reply-To: <339633@nixpkgs.nixlore.dev>
-References: <339633@nixpkgs.nixlore.dev>
+Subject: Package request: XnViewMP Image and Video management
+Date: Wed, 04 Sep 2024 21:42:08 +0000
+Message-ID: <339634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339633/commits/4af52b7b1d167b7c52d91fa647c199832209511f
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339634
+X-GitHub-Login: Neuro-NX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at -j20.
----
- pkgs/tools/networking/spoofer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+**Project description**
+XnView MP is a versatile and powerful photo viewer, image management, image resizer.
 
-diff --git a/pkgs/tools/networking/spoofer/default.nix b/pkgs/tools/networking/spoofer/default.nix
-index bf969ae5d1f5..c022aad78238 100644
---- a/pkgs/tools/networking/spoofer/default.nix
-+++ b/pkgs/tools/networking/spoofer/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
- 
-   dontWrapQtApps = true;
- 
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     homepage = "https://www.caida.org/projects/spoofer";
-     description = "Assess and report on deployment of source address validation";
+XnView MP is an image browser, viewer, manager, and converter which runs on multiple platforms like Windows, MacOS, and Linux. MP stands for Multi Platform.
+
+Uses cataloguing and rating feature that can optionally write to a XMP file. [See here](https://www.xnview.com/wiki/index.php/Cataloging_Features_in_XnView_MP).
+
+XnViewMP  now supports playback of video media so it can double as a video management tool as well.
+
+Options for module:
+- set configuration file path - xnview.ini
+- set thumbnail path - Thumbs.db
+- set database path - XnView.db
+- AppImage -> portable mode
+  To run an AppImage as portable, the module needs to generate two folders `${pname}.config` and `${pname}.home` in the same directory path as the .AppImage binary. Then once the program opens, files should be automatically stored in path `{pname}.home/.xnviewmp`.
+
+**Metadata**
+
+Edit:
+- Changed URL to point directly to tarball with versioning number.
+- Link to related package for ArchLinux which could be helpful. https://aur.archlinux.org/packages/xnviewmp
+
+* homepage URL: https://www.xnview.com/en/xnviewmp/
+* source URL: https://download.xnview.com/old_versions/XnView_MP/
+* bug tracker URL: https://www.xnview.com/mantisbt/view_all_bug_page.php
+* license: freeware
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339634

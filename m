@@ -1,15 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zeromq: enable curve support
-Date: Wed, 04 Sep 2024 02:54:35 +0000
-Message-ID: <338064.merged.1725418475@nixpkgs.nixlore.dev>
-In-Reply-To: <338064@nixpkgs.nixlore.dev>
-References: <338064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prow: unstable-2020-04-01 -> 0-unstable-2024-08-27
+Date: Wed, 04 Sep 2024 04:14:30 +0000
+Message-ID: <338144.c2327877753@nixpkgs.nixlore.dev>
+In-Reply-To: <338144@nixpkgs.nixlore.dev>
+References: <338144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338064
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338144#issuecomment-2327877753
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4556bb7e18482131c3bf8ef5d36355771e413e2d.
+Result of `nixpkgs-review pr 338144` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- prow

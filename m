@@ -1,15 +1,21 @@
-From: "techie2000" <techie2000@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aicommit2: init at 2.1.5
-Date: Sat, 31 Aug 2024 15:31:24 +0000
-Message-ID: <329349.c2322934328@nixpkgs.nixlore.dev>
-In-Reply-To: <329349@nixpkgs.nixlore.dev>
-References: <329349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hextazy: 0.4 -> 0.6
+Date: Wed, 04 Sep 2024 02:22:21 +0000
+Message-ID: <329376.c2327779282@nixpkgs.nixlore.dev>
+In-Reply-To: <329376@nixpkgs.nixlore.dev>
+References: <329376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329349#issuecomment-2322934328
-X-GitHub-Login: techie2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329376#issuecomment-2327779282
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the original requestor, I'm enquiring if there is anything I can do help to nudge this to the next stage?
+Result of `nixpkgs-review pr 329376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hextazy
+
+Tested the binary and each features, working all fine.

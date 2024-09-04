@@ -1,12 +1,12 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Wed, 04 Sep 2024 08:14:49 +0000
-Message-ID: <332699.rc1743277952@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.rc1742718360@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.rc1742718360@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 08:24:52 +0000
+Message-ID: <332699.rc1743292630@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1742720241@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1742720241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1743277952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1743292630
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/taler/exchange.nix b/nixos/modules/services/taler/exchange.nix
 > @@ -0,0 +1,184 @@
 > [...]
-> +    "secmod-rsa"
-> +  ];
-> +  services = servicesDB ++ servicesNoDB;
-> +  dbName = "taler-exchange-httpd";
-> +  # taler-exchange needs a runtime dir shared between the taler services. Crypto
-> +  # helpers put their sockets here for instance and the httpd connects to them.
-> +  runtimeDir = "/run/taler-system-runtime/";
-> +  talerEnabled = config.services.taler.enable;
+> +    };
+> +
+> +    systemd.services =
+> +      lib.genAttrs (map (n: "taler-exchange-${n}") services) (name: {
+> +        serviceConfig = {
+> +          DynamicUser = true;
+> +          User = name;
+> +          Group = "taler-exchange"; # TODO refactor into constant
 
-This has already been done.
+The group name is used in other parts of the module, that's why we're using a variable ([here](https://github.com/NixOS/nixpkgs/pull/332699/files#diff-7c8ae3dbbd2b175f1e5d71e2fe0876f8e4d5b285c5681a2948d3ba5023d6b6c2R27)).

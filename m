@@ -1,62 +1,22 @@
-From: "lelgenio" <lelgenio@lelgenio.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] uglify-js: 3.18.0 -> 3.19.3
-Date: Wed, 04 Sep 2024 01:05:31 +0000
-Message-ID: <339380.patch.b829051ea497@nixpkgs.nixlore.dev>
-In-Reply-To: <339380@nixpkgs.nixlore.dev>
-References: <339380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
+Date: Wed, 04 Sep 2024 01:12:02 +0000
+Message-ID: <339335.rc1742860625@nixpkgs.nixlore.dev>
+In-Reply-To: <339335.patch.4b61c573e2ba@nixpkgs.nixlore.dev>
+References: <339335@nixpkgs.nixlore.dev> <339335.patch.4b61c573e2ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339380/commits/b829051ea4976b8558cc0a41b596b273d8df5311
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#discussion_r1742860625
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ug/uglify-js/package-lock.json | 4 ++--
- pkgs/by-name/ug/uglify-js/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -25,6 +25,8 @@ buildDotnetModule (finalAttrs: {
+>      hash = "sha256-FzQphMhiC1g+6qmk/R1v4rq2ldy35NcaWm0RR1UlwLA=";
+>    };
+>  
+> +  enableParallelBuilding = false;
 
-diff --git a/pkgs/by-name/ug/uglify-js/package-lock.json b/pkgs/by-name/ug/uglify-js/package-lock.json
-index 961c9ef4314f..4725496e9840 100644
---- a/pkgs/by-name/ug/uglify-js/package-lock.json
-+++ b/pkgs/by-name/ug/uglify-js/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "uglify-js",
--  "version": "3.18.0",
-+  "version": "3.19.3",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "uglify-js",
--      "version": "3.18.0",
-+      "version": "3.19.3",
-       "license": "BSD-2-Clause",
-       "bin": {
-         "uglifyjs": "bin/uglifyjs"
-diff --git a/pkgs/by-name/ug/uglify-js/package.nix b/pkgs/by-name/ug/uglify-js/package.nix
-index 910ce0dc4e2e..b664a63046ba 100644
---- a/pkgs/by-name/ug/uglify-js/package.nix
-+++ b/pkgs/by-name/ug/uglify-js/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "uglify-js";
--  version = "3.18.0";
-+  version = "3.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "mishoo";
-     repo = "UglifyJS";
-     rev = "v${version}";
--    hash = "sha256-m+OEcvWEk4RX0C4re9TFZpkcBvSwl7qfIM+56t100ws=";
-+    hash = "sha256-sMLQSB1+ux/ya/J22KGojlAxWhtPQdk22KdHy43zdyg=";
-   };
- 
--  npmDepsHash = "sha256-iLWmNifHpVvFSFXkfItVpGlh6za9T9wSr1Af4CQQSGM=";
-+  npmDepsHash = "sha256-/Xb8DT7vSzZPEd+Z+z1BlFnrOeOwGP+nGv2K9iz6lKI=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+I assume you tried to build in parallel but it failed?

@@ -1,13 +1,13 @@
-From: "cipher-clone" <cipher-clone@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] passhole: init at 1.10.0
-Date: Wed, 04 Sep 2024 14:29:56 +0000
-Message-ID: <338373.rc1743915010@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 14:31:17 +0000
+Message-ID: <338373.rc1743917227@nixpkgs.nixlore.dev>
 In-Reply-To: <338373.rc1743673632@nixpkgs.nixlore.dev>
 References: <338373@nixpkgs.nixlore.dev> <338373.rc1743673632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373#discussion_r1743915010
-X-GitHub-Login: cipher-clone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373#discussion_r1743917227
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +python3.pkgs.buildPythonPackage rec {
 > +  inherit pname version;
 
-Same as my comment about. Let me know if this is not favored.
+It is meaningless to use both rec and let...in

@@ -1,35 +1,46 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/postgresql: fix documentation markdown
+Subject: [PATCH 0/1] python312Packages.pythran: 0.15.0 -> 0.16.1
 Date: Wed, 04 Sep 2024 20:57:13 +0000
-Message-ID: <339622.patch.f3ece34945e1@nixpkgs.nixlore.dev>
-In-Reply-To: <339622@nixpkgs.nixlore.dev>
-References: <339622@nixpkgs.nixlore.dev>
+Message-ID: <339623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339622/commits/f3ece34945e145358cd8c2604b37fb683393f510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339623
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the doc build fails as:
+## Description of changes
 
-    $ nix build -f nixos config.system.build.manual.manualHTML -L
-    ...
-    nixos-manual-html> RuntimeError: heading in line 366 does not have an id
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/databases/postgresql.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-index 4de0ca9d2e90..77c87e3f063b 100644
---- a/nixos/modules/services/databases/postgresql.md
-+++ b/nixos/modules/services/databases/postgresql.md
-@@ -363,6 +363,6 @@ postgresql.withJIT.pname
- 
- evaluates to `"foobar"`.
- 
--## Notable differences to upstream
-+## Notable differences to upstream {#module-services-postgres-upstream-deviation}
- 
- - To avoid circular dependencies between default and -dev outputs, the output of the `pg_config` system view has been removed.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339623
+base-commit: 2968039179b07caa2550c7889347f6ee30c5dba4

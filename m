@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] ethercat: Kernel module, documentation, NixOS module and VM test
-Date: Tue, 03 Sep 2024 20:04:04 +0000
-Message-ID: <302959.rc1742618960@nixpkgs.nixlore.dev>
-In-Reply-To: <302959.patch.798293f5ace1@nixpkgs.nixlore.dev>
-References: <302959@nixpkgs.nixlore.dev> <302959.patch.798293f5ace1@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 06:34:07 +0000
+Message-ID: <302959.rc1743148615@nixpkgs.nixlore.dev>
+In-Reply-To: <302959.rc1742615527@nixpkgs.nixlore.dev>
+References: <302959@nixpkgs.nixlore.dev> <302959.rc1742615527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959#discussion_r1742618960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959#discussion_r1743148615
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
-> @@ -57,6 +67,39 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/et/ethercat/kernel.nix b/pkgs/by-name/et/ethercat/kernel.nix
+> @@ -0,0 +1,199 @@
 > [...]
-> +    make -C doxygen-output/latex
-> +    cp -r doxygen-output/latex/refman.pdf $doc/ethercat_ref.pdf
-> +
-> +    echo "Build LateX manual"
-> +    mkdir -p documentation/external
-> +    make -C documentation
-> +    make -C documentation index
-> +    make -C documentation
+> +stdenv.mkDerivation (
+> +  finalAttrs:
+> +  (
+> +    with pkgs.ethercat;
+> +    {
+> +      inherit version;
+> +      inherit src;
+> +      inherit meta;
 
-Not sure if the build time is worth it. Also pdf's could be a bit bigger.
+@SuperSandro2000 I think you somehow reviewer an outdated commit of the PR.
+
+Its already fixed in 14a1b28727fac1532a2b21269c0f5f0d317e4405

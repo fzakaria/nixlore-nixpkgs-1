@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] _86Box: 4.1.1 -> 4.2
-Date: Wed, 04 Sep 2024 11:10:01 +0000
-Message-ID: <338116.c2328615037@nixpkgs.nixlore.dev>
-In-Reply-To: <338116@nixpkgs.nixlore.dev>
-References: <338116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.14.0 -> 0.16.1
+Date: Wed, 04 Sep 2024 11:21:04 +0000
+Message-ID: <338425.c2328647694@nixpkgs.nixlore.dev>
+In-Reply-To: <338425@nixpkgs.nixlore.dev>
+References: <338425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338116#issuecomment-2328615037
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338425#issuecomment-2328647694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1940
+Yeah, Darwin usually takes forever to run.

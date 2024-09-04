@@ -1,49 +1,67 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-gpu-tools: 1.27.1 -> 1.29
-Date: Wed, 04 Sep 2024 15:26:45 +0000
-Message-ID: <339567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-gpu-tools: 1.27.1 -> 1.29
+Date: Wed, 04 Sep 2024 15:26:46 +0000
+Message-ID: <339567.patch.dd31d1bd4b3b@nixpkgs.nixlore.dev>
+In-Reply-To: <339567@nixpkgs.nixlore.dev>
+References: <339567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339567/commits/dd31d1bd4b3bb90aebe3414b53b97685330031b8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Musl patch is no longer necessary, but we'll need a new one before https://github.com/NixOS/nixpkgs/pull/229439.  I've sent it to the list, so we'll be able to fetch it, but it hasn't shown up in the archives yet, so we can apply it later.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/intel-gpu-tools/default.nix       | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339567
-base-commit: 4c37eef00301f549db49492f840f8de96075547b
+diff --git a/pkgs/development/tools/misc/intel-gpu-tools/default.nix b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
+index dcafe4ceeff4..63cb5f676539 100644
+--- a/pkgs/development/tools/misc/intel-gpu-tools/default.nix
++++ b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, fetchpatch
+ 
+ # build time
+ , bison
+@@ -43,25 +42,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-gpu-tools";
+-  version = "1.27.1";
++  version = "1.29";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "drm";
+     repo = "igt-gpu-tools";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7Z9Y7uUjtjdQbB+xV/fvO18xB18VV7fBZqw1fI7U0jQ=";
++    hash = "sha256-t6DeFmIgTomMNwE53n5JicnvuCd/QfpNYWCdwPwc30E=";
+   };
+ 
+-  patches = [
+-    # fixes pkgsMusl.intel-gpu-tools
+-    # https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/138
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/void-linux/void-packages/111918317d06598fe1459dbe139923404f3f4b9d/srcpkgs/igt-gpu-tools/patches/musl.patch";
+-      hash = "sha256-cvtwZg7js7O/Ww7puBTfVzLRji2bHTyV91+PvpH8qrg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     bison
+     docbook_xsl
+@@ -102,7 +92,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preConfigure = ''
+-    patchShebangs tests man
++    patchShebangs lib man scripts tests
+   '';
+ 
+   hardeningDisable = [ "bindnow" ];

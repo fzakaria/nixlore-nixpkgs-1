@@ -1,27 +1,27 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] outfly: init at v0.14.0
-Date: Wed, 04 Sep 2024 17:11:41 +0000
-Message-ID: <337116.rc1744151738@nixpkgs.nixlore.dev>
-In-Reply-To: <337116.rc1730256103@nixpkgs.nixlore.dev>
-References: <337116@nixpkgs.nixlore.dev> <337116.rc1730256103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent-nox: init
+Date: Wed, 04 Sep 2024 17:42:11 +0000
+Message-ID: <337109.rc1744191612@nixpkgs.nixlore.dev>
+In-Reply-To: <337109.rc1744027594@nixpkgs.nixlore.dev>
+References: <337109@nixpkgs.nixlore.dev> <337109.rc1744027594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337116#discussion_r1744151738
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337109#discussion_r1744191612
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/outfly/package.nix b/pkgs/by-name/ou/outfly/package.nix
-> @@ -0,0 +1,96 @@
+> diff --git a/nixos/modules/services/torrent/qbittorrent-nox.nix b/nixos/modules/services/torrent/qbittorrent-nox.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +    })
-> +  ];
-> +  meta = {
-> +    description = "A breathtaking 3D space game in the rings of Jupiter";
-> +    homepage = "https://yunicode.itch.io/outgly";
-> +    downloadPage = "https://codeberg.org/outfly/outfly/releases";
-> +    changelog = "https://codeberg.org/outfly/outfly/releases/tag/v${version}";
-> +    license = lib.licenses.gpl3;
+> +      default = "/var/lib/qbittorrent-nox";
+> +      description = "The directory where qBittorrent-nox stores its data files.";
+> +    };
+> +
+> +    openFirewall = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = "Open services.qbittorrent-nox.port to the outside network.";
 
-Thanks for weighing in. after talking to the author i will wait for the next release, which should resolve the licensing problematic
+I mildly disagree here, at least on wording. The option (currently) only opens the webui port and not any other (not yet managed by this module) ports used by qbittorrent. We should be clear on exactly what we are opening up to external traffic in this case.

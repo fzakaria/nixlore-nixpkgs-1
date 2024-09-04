@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.11.0 -> 0.12.0
-Date: Wed, 04 Sep 2024 12:12:14 +0000
-Message-ID: <339433.merged.1725451934@nixpkgs.nixlore.dev>
-In-Reply-To: <339433@nixpkgs.nixlore.dev>
-References: <339433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 7.7.0 -> 7.7.1
+Date: Wed, 04 Sep 2024 12:12:56 +0000
+Message-ID: <339432.r2279971511@nixpkgs.nixlore.dev>
+In-Reply-To: <339432@nixpkgs.nixlore.dev>
+References: <339432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339432#pullrequestreview-2279971511
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe49e88d77a549aa1bee46bd295bf2091ffe2056.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

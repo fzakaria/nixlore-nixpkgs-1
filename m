@@ -1,15 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glamoroustoolkit: 1.0.11 -> 1.0.42
-Date: Wed, 04 Sep 2024 18:11:29 +0000
-Message-ID: <339546.c2329691228@nixpkgs.nixlore.dev>
-In-Reply-To: <339546@nixpkgs.nixlore.dev>
-References: <339546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `nix-direnv`: 3.0.5 -> 3.0.6
+Date: Wed, 04 Sep 2024 18:20:18 +0000
+Message-ID: <339358.c2329705793@nixpkgs.nixlore.dev>
+In-Reply-To: <339358@nixpkgs.nixlore.dev>
+References: <339358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339546#issuecomment-2329691228
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339358#issuecomment-2329705793
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe because wayland?
+@Frontear The NixOS module should still be able to do that — the `nix` argument is still defined and used here:
+
+https://github.com/NixOS/nixpkgs/blob/ea8ab50f9e8c3f782145124ca48ffa6a225e0504/pkgs/by-name/ni/nix-direnv/package.nix#L65

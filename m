@@ -1,20 +1,20 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initrd: use the new tmpfiles options to create tmpfiles config
-Date: Wed, 04 Sep 2024 09:55:46 +0000
-Message-ID: <339503.r2279577261@nixpkgs.nixlore.dev>
-In-Reply-To: <339503@nixpkgs.nixlore.dev>
-References: <339503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
+Date: Wed, 04 Sep 2024 09:56:30 +0000
+Message-ID: <339057.rc1743430604@nixpkgs.nixlore.dev>
+In-Reply-To: <339057.rc1743401346@nixpkgs.nixlore.dev>
+References: <339057@nixpkgs.nixlore.dev> <339057.rc1743401346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339503#pullrequestreview-2279577261
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057#discussion_r1743430604
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+> @@ -1,6 +1,6 @@
+> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
+> +{ buildGo123Module, fetchFromGitHub, lib, installShellFiles }:
 
-Thank you :+1: 
-Haven't used the new initrd tmpfiles in combination with initrd networking / resolved so far
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+in my local project, I override `buildGoModule` for `gopls`, `golangcl-lint` and few others, each time I update `nixpkgs`, I have to fix arguments, because `callPackage` augments keep changing

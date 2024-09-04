@@ -1,50 +1,171 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-magnumclient: init at 4.7.0
-Date: Wed, 04 Sep 2024 20:15:35 +0000
-Message-ID: <339618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-magnumclient: init at 4.7.0
+Date: Wed, 04 Sep 2024 20:15:36 +0000
+Message-ID: <339618.patch.fc34fc1c85a3@nixpkgs.nixlore.dev>
+In-Reply-To: <339618@nixpkgs.nixlore.dev>
+References: <339618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339618/commits/fc34fc1c85a3807d384f0b7814637f65b7b2ffcb
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 Add Magnum Client package, a client for the OpenStack Magnum container orchestration engine service.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-magnumclient/default.nix           | 97 +++++++++++++++++++
+ .../python-openstackclient/default.nix        |  2 +
+ pkgs/top-level/all-packages.nix               |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 102 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-magnumclient/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339618
-base-commit: b1e6fba311ced58cb0fe79691d99536ec9cc5b30
+diff --git a/pkgs/development/python-modules/python-magnumclient/default.nix b/pkgs/development/python-modules/python-magnumclient/default.nix
+new file mode 100644
+index 000000000000..06866a59ce84
+--- /dev/null
++++ b/pkgs/development/python-modules/python-magnumclient/default.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  decorator,
++  fetchFromGitHub,
++  fixtures,
++  keystoneauth1,
++  openstackdocstheme,
++  os-client-config,
++  osc-lib,
++  oslo-i18n,
++  oslo-log,
++  oslo-serialization,
++  oslo-utils,
++  oslotest,
++  osprofiler,
++  pbr,
++  prettytable,
++  python-openstackclient,
++  pythonOlder,
++  requests-mock,
++  requests,
++  setuptools,
++  sphinxHook,
++  stestr,
++  testtools,
++}:
++
++buildPythonPackage rec {
++  pname = "python-magnumclient";
++  version = "4.7.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "openstack";
++    repo = "python-magnumclient";
++    rev = "refs/tags/${version}";
++    hash = "sha256-2JHI3CB/DSZZ4LXzL3PCUSmubTciUXtZkc5jpeEc4kk=";
++  };
++
++  env.PBR_VERSION = version;
++
++  nativeBuildInputs = [
++    openstackdocstheme
++    sphinxHook
++  ];
++
++  sphinxBuilders = [ "man" ];
++
++  build-system = [
++    pbr
++    setuptools
++  ];
++
++  dependencies = [
++    cryptography
++    decorator
++    keystoneauth1
++    os-client-config
++    osc-lib
++    oslo-i18n
++    oslo-log
++    oslo-serialization
++    oslo-utils
++    prettytable
++    requests
++  ];
++
++  nativeCheckInputs = [
++    fixtures
++    python-openstackclient
++    osprofiler
++    oslotest
++    requests-mock
++    stestr
++    testtools
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "magnumclient" ];
++
++  meta = {
++    homepage = "https://github.com/openstack/python-magnumclient";
++    description = "Client library for OpenStack Magnum API";
++    license = lib.licenses.asl20;
++    mainProgram = "magnum";
++    maintainers = lib.teams.openstack.members;
++  };
++}
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index 3f3989283f74..dcc7464297e8 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -12,6 +12,7 @@
+   python-heatclient,
+   python-ironicclient,
+   python-keystoneclient,
++  python-magnumclient,
+   python-manilaclient,
+   python-mistralclient,
+   python-neutronclient,
+@@ -74,6 +75,7 @@ buildPythonPackage rec {
+         python-designateclient
+         python-heatclient
+         python-ironicclient
++        python-magnumclient
+         python-manilaclient
+         python-mistralclient
+         python-neutronclient
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 804ab2b4ac35..9ffa0ae9dc1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22944,6 +22944,7 @@ with pkgs;
+   glanceclient = with python311Packages; toPythonApplication python-glanceclient;
+   heatclient = with python311Packages; toPythonApplication python-heatclient;
+   ironicclient = with python311Packages; toPythonApplication python-ironicclient;
++  magnumclient = with python311Packages; toPythonApplication python-magnumclient;
+   manilaclient = with python311Packages; toPythonApplication python-manilaclient;
+   mistralclient = with python311Packages; toPythonApplication python-mistralclient;
+   swiftclient = with python311Packages; toPythonApplication python-swiftclient;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2dad059a3965..a15c969a0fa2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12641,6 +12641,8 @@ self: super: with self; {
+ 
+   python-magic = callPackage ../development/python-modules/python-magic { };
+ 
++  python-magnumclient = callPackage ../development/python-modules/python-magnumclient { };
++
+   python-manilaclient = callPackage ../development/python-modules/python-manilaclient { };
+ 
+   python-mapnik = callPackage ../development/python-modules/python-mapnik rec {

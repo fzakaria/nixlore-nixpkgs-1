@@ -1,55 +1,89 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "Alistair Grant" <alistairgrant@fastmail.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glamoroustoolkit: 1.0.11 -> 1.0.42
-Date: Wed, 04 Sep 2024 13:41:13 +0000
-Message-ID: <339546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glamoroustoolkit: 1.0.11 -> 1.0.42
+Date: Wed, 04 Sep 2024 13:41:14 +0000
+Message-ID: <339546.patch.ec892659a06a@nixpkgs.nixlore.dev>
+In-Reply-To: <339546@nixpkgs.nixlore.dev>
+References: <339546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339546/commits/ec892659a06ad3afc28ed1e1e29efa5b5a978687
 X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging changes:
+Changes:
 
-- Work around an issue with patchelf 0.12 and later by using patchelf 0.11 (see https://github.com/NixOS/patchelf/issues/546)
+- Work around an issue with patchelf 0.12 and later by using patchelf
+  0.11 (see https://github.com/NixOS/patchelf/issues/546)
 - Set "dontStrip = true" as patchelf 0.11 corrupts libWinit.so
-- Add dependencies for new library libWebView.so
-
-## Description of changes
-
-See https://github.com/feenkcom/gtoolkit-vm/releases/tag/v1.0.42
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Add dependencies for new library libWebView
 ---
+ .../tools/glamoroustoolkit/default.nix        | 24 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339546
-base-commit: 13c7cdc211e375ead8b14a78448b8512161e934e
+diff --git a/pkgs/development/tools/glamoroustoolkit/default.nix b/pkgs/development/tools/glamoroustoolkit/default.nix
+index 05b74f6339be..84304cb10e99 100644
+--- a/pkgs/development/tools/glamoroustoolkit/default.nix
++++ b/pkgs/development/tools/glamoroustoolkit/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , stdenv
+ , fetchzip
++, fetchurl
++, patchelf
+ , wrapGAppsHook3
+ , cairo
+ , dbus
+@@ -18,25 +20,38 @@
+ , libglvnd
+ , libuuid
+ , libxcb
++, harfbuzz        # libWebView.so
++, libsoup_3       # libWebView.so
++, webkitgtk_4_1   # libWebView.so
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glamoroustoolkit";
+-  version = "1.0.11";
++  version = "1.0.42";
+ 
+   src = fetchzip {
+     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
+     stripRoot = false;
+-    hash = "sha256-GQeYR232zoHLIt1AzznD7rp6u4zMiAdj1+0OfXfT6AQ=";
++    hash = "sha256-CwWJ5hntnfE9/xBNlV5yCp/Ndd0xj7rQHVopwKLAgSU=";
+   };
+ 
+-  nativeBuildInputs = [ wrapGAppsHook3 ];
++  nativeBuildInputs = [
++    wrapGAppsHook3
++    (patchelf.overrideAttrs (old: {
++      version = "0.11";
++      src = fetchurl {
++        url = "https://nixos.org/releases/patchelf/patchelf-0.11/patchelf-0.11.tar.bz2";
++        sha256 = "16ms3ijcihb88j3x6cl8cbvhia72afmfcphczb9cfwr0gbc22chx";
++      };
++    }))
++  ];
+ 
+   sourceRoot = ".";
+ 
+   dontConfigure = true;
+   dontBuild = true;
+   dontPatchELF = true;
++  dontStrip = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -65,6 +80,9 @@ preFixup = let
+       libglvnd
+       libuuid
+       libxcb
++      harfbuzz
++      libsoup_3
++      webkitgtk_4_1
+       stdenv.cc.cc.lib
+     ];
+   in ''

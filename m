@@ -1,42 +1,23 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkMeta: Expose checkValidity and add to all-packages
-Date: Wed, 04 Sep 2024 17:51:51 +0000
-Message-ID: <339597.patch.ca0bd35097d7@nixpkgs.nixlore.dev>
-In-Reply-To: <339597@nixpkgs.nixlore.dev>
-References: <339597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputstream-adaptive: add symlink to libcdm_aarch64_loader, remove symlink for libssd_wv
+Date: Wed, 04 Sep 2024 17:52:36 +0000
+Message-ID: <339580.rc1744204466@nixpkgs.nixlore.dev>
+In-Reply-To: <339580.patch.11c4e6b9dfe9@nixpkgs.nixlore.dev>
+References: <339580@nixpkgs.nixlore.dev> <339580.patch.11c4e6b9dfe9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339597/commits/ca0bd35097d7b7346a773d3349134b94aeb9f5d5
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339580#discussion_r1744204466
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/check-meta.nix | 2 +-
- pkgs/top-level/all-packages.nix    | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix b/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix
+> @@ -31,7 +31,7 @@ buildKodiBinaryAddon rec {
+>    extraRuntimeDependencies = [ glib nspr nss stdenv.cc.cc.lib ];
+>  
+>    extraInstallPhase = let n = namespace; in ''
+> -    ln -s $out/lib/addons/${n}/libssd_wv.so $out/${addonDir}/${n}/libssd_wv.so
+> +    ln -s $out/lib/addons/${n}/libcdm_aarch64_loader.so $out/${addonDir}/${n}/libcdm_aarch64_loader.so
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 502343f01fb3..f5efd67782b5 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -517,4 +517,4 @@ let
-         );
-   };
- 
--in { inherit assertValidity commonMeta; }
-+in { inherit assertValidity commonMeta checkValidity; }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 804ab2b4ac35..25d49407ef1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -226,6 +226,8 @@ with pkgs;
-       }
-     '');
- 
-+  checkMeta = callPackage ../stdenv/generic/check-meta.nix { };
-+
-   # addDriverRunpath is the preferred package name, as this enables
-   # many more scenarios than just opengl now.
-   addDriverRunpath = callPackage ../build-support/add-driver-runpath { };
+As for the harmless dangling link on non-aarch64, maybe you could use `stdenv.hostPlatform.isAarch64` check to avoid it.

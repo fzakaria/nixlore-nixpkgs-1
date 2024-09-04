@@ -1,19 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sig: init at 0.1.3
-Date: Wed, 04 Sep 2024 03:00:34 +0000
-Message-ID: <336927.r2278844401@nixpkgs.nixlore.dev>
-In-Reply-To: <336927@nixpkgs.nixlore.dev>
-References: <336927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sscep: init at 0.10.0
+Date: Wed, 04 Sep 2024 06:21:41 +0000
+Message-ID: <336812.rc1743136110@nixpkgs.nixlore.dev>
+In-Reply-To: <336812.rc1741996747@nixpkgs.nixlore.dev>
+References: <336812@nixpkgs.nixlore.dev> <336812.rc1741996747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336927#pullrequestreview-2278844401
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336812#discussion_r1743136110
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ss/sscep/package.nix b/pkgs/by-name/ss/sscep/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoconf
+> +    automake
+> +    libtool
+> +    pkg-config
+> +  ];
+> +
+> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
-Waiting for darwin build
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Resolved with 38c9e6d45d83fa1d0ed81929f031a274f1dfd526

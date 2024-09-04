@@ -1,12 +1,12 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sfcgal: init at 1.5.2
-Date: Wed, 04 Sep 2024 14:21:57 +0000
-Message-ID: <338058.rc1743901052@nixpkgs.nixlore.dev>
-In-Reply-To: <338058.rc1743138872@nixpkgs.nixlore.dev>
-References: <338058@nixpkgs.nixlore.dev> <338058.rc1743138872@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 14:23:09 +0000
+Message-ID: <338058.rc1743903120@nixpkgs.nixlore.dev>
+In-Reply-To: <338058.patch.4cc4221e41b8@nixpkgs.nixlore.dev>
+References: <338058@nixpkgs.nixlore.dev> <338058.patch.4cc4221e41b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338058#discussion_r1743901052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338058#discussion_r1743903120
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "sfcgal";
-> +  version = "1.5.2";
+> +  cmake,
+> +  cgal,
+> +  boost,
+> +  mpfr,
+> +  gmp,
+> +}:
 > +
-> +  src = fetchFromGitLab {
-> +    owner = "sfcgal";
-> +    repo = "SFCGAL";
-> +    rev = "v${version}";
+> +stdenv.mkDerivation rec {
 
-when you use (finalAttrs:{}), only finalAttrs.version can be used.
-
-It is the best choice to use finalAttrs if possible.
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

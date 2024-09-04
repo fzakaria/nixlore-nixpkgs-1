@@ -1,21 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dwl` fails to build in custom flake
-Date: Wed, 04 Sep 2024 14:32:18 +0000
-Message-ID: <339520.c2329233376@nixpkgs.nixlore.dev>
-In-Reply-To: <339520@nixpkgs.nixlore.dev>
-References: <339520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2024-08-27 -> 2024-09-01
+Date: Wed, 04 Sep 2024 14:35:41 +0000
+Message-ID: <339190.merged.1725460541@nixpkgs.nixlore.dev>
+In-Reply-To: <339190@nixpkgs.nixlore.dev>
+References: <339190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339520#issuecomment-2329233376
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339190
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure why it's an issue with my Flake
-
-Because you're not using the `dwl` in nixpkgs, you're using your own package expression, as the nature of dwl is of course to "bring your own code"; why would this relate to nixpkgs?
-
-Also `dwl` is already on `v0.7` in nixpkgs, there's no reason to override the `src`.
-
-The segfault depends on whatever patches you've added and if they're written correctly, etc.
+Merged into master as 08eabd49ce48aa2b1fe951a260ac997f14287c66.

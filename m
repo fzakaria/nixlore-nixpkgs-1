@@ -1,17 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kas: 4.2 -> 4.4
-Date: Wed, 04 Sep 2024 14:18:43 +0000
-Message-ID: <339338.r2280378716@nixpkgs.nixlore.dev>
-In-Reply-To: <339338@nixpkgs.nixlore.dev>
-References: <339338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq: 8.20+rc1 -> 8.20.0
+Date: Wed, 04 Sep 2024 14:19:04 +0000
+Message-ID: <339547.c2329199229@nixpkgs.nixlore.dev>
+In-Reply-To: <339547@nixpkgs.nixlore.dev>
+References: <339547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339338#pullrequestreview-2280378716
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339547#issuecomment-2329199229
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Native-compute has been disabled for a while. Currently, running `coqtop -native-compiler yes` yields:
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+> Warning: Native compiler is disabled, -native-compiler yes option ignored.

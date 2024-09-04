@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ydata-profiling: 4.8.3 -> 4.9.0
-Date: Wed, 04 Sep 2024 22:33:09 +0000
-Message-ID: <339527.c2330266177@nixpkgs.nixlore.dev>
-In-Reply-To: <339527@nixpkgs.nixlore.dev>
-References: <339527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.acme: remove `with lib;`
+Date: Wed, 04 Sep 2024 22:40:57 +0000
+Message-ID: <339101.c2330273827@nixpkgs.nixlore.dev>
+In-Reply-To: <339101@nixpkgs.nixlore.dev>
+References: <339101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339527#issuecomment-2330266177
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339101#issuecomment-2330273827
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.ydata-profiling python312Packages.ydata-profiling
+@ofborg test acme

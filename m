@@ -1,15 +1,19 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dwl` fails to build in custom flake
-Date: Wed, 04 Sep 2024 12:37:14 +0000
-Message-ID: <339520.c2328878153@nixpkgs.nixlore.dev>
-In-Reply-To: <339520@nixpkgs.nixlore.dev>
-References: <339520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedtest-go: 1.7.8 -> 1.7.9
+Date: Wed, 04 Sep 2024 12:37:33 +0000
+Message-ID: <339519.c2328878941@nixpkgs.nixlore.dev>
+In-Reply-To: <339519@nixpkgs.nixlore.dev>
+References: <339519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339520#issuecomment-2328878153
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339519#issuecomment-2328878941
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why it's an issue with my Flake - I was wondering if it was `pkg-config` related. I'll have another look.
+Result of `nixpkgs-review pr 339519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- speedtest-go

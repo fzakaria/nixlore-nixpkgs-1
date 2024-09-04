@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fyta-cli: 0.5.1 -> 0.6.6
-Date: Wed, 04 Sep 2024 19:24:13 +0000
-Message-ID: <335893.merged.1725477853@nixpkgs.nixlore.dev>
-In-Reply-To: <335893@nixpkgs.nixlore.dev>
-References: <335893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-icons: 0-unstable-2024-08-04 -> 1.0.0-alpha.1-unstable2024-08-16
+Date: Wed, 04 Sep 2024 20:57:55 +0000
+Message-ID: <335645.r2281325808@nixpkgs.nixlore.dev>
+In-Reply-To: <335645@nixpkgs.nixlore.dev>
+References: <335645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335893
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335645#pullrequestreview-2281325808
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

@@ -1,44 +1,37 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] openssl: switch to new download URL scheme (Github releases)
-Date: Wed, 04 Sep 2024 19:51:27 +0000
-Message-ID: <339614.patch.38f10f915a4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] openssl: set default to openssl_3_3
+Date: Wed, 04 Sep 2024 19:51:28 +0000
+Message-ID: <339614.patch.7932bf565673@nixpkgs.nixlore.dev>
 In-Reply-To: <339614@nixpkgs.nixlore.dev>
 References: <339614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614/commits/38f10f915a4bed4dd392d4fe411106e5842f4013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614/commits/7932bf565673e9192a18dcc4f23ad1c69644e437
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSSL used to provide their software downloads on openssl.org.
-Now they use links to Github releases.
-
-OpenSSL 1.1.1w is also available at Github, but with a small
-difference in the URL scheme.
+OpenSSL releases different versions in parallel (currently active are
+3.0.x, 3.1.x, 3.2.x, 3.3.x). IMHO We should try to stay on the most recent
+release line, as probably not all security relevant fixes are identified
+as such upstream and get backported.
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/development/libraries/openssl/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 0f1749b2389b..c9051bd23eb0 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -25,7 +25,13 @@ let
-     inherit version;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c04d093c616a..8fe90d0d8c5f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22889,7 +22889,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) Security;
+   };
  
-     src = fetchurl {
--      url = "https://www.openssl.org/source/openssl-${version}.tar.gz";
-+      url = if lib.versionOlder version "3.0" then
-+        let
-+          versionFixed = builtins.replaceStrings ["."] ["_"] version;
-+        in
-+          "https://github.com/openssl/openssl/releases/download/OpenSSL_${versionFixed}/openssl-${version}.tar.gz"
-+      else
-+        "https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz";
-       inherit hash;
-     };
+-  openssl = openssl_3;
++  openssl = openssl_3_3;
  
+   openssl_legacy = openssl.override {
+     conf = ../development/libraries/openssl/3.0/legacy.cnf;

@@ -1,19 +1,19 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add support for more assemblers in pwntools
-Date: Wed, 04 Sep 2024 20:44:57 +0000
-Message-ID: <339556.r2281232236@nixpkgs.nixlore.dev>
-In-Reply-To: <339556@nixpkgs.nixlore.dev>
-References: <339556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.fuzzy-logic-toolkit: 0.6.0 -> 0.6.1
+Date: Wed, 04 Sep 2024 20:46:44 +0000
+Message-ID: <339606.r2281240792@nixpkgs.nixlore.dev>
+In-Reply-To: <339606@nixpkgs.nixlore.dev>
+References: <339606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#pullrequestreview-2281232236
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339606#pullrequestreview-2281240792
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I tested the assemblers/disassemblers in both the binaries and the python package, and everything seems to work.
+All tests passing.
 
-Reviewed-by: kristoff3r <kristoff3r@users.noreply.github.com>
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.unpoller: remove `with lib;`
-Date: Wed, 04 Sep 2024 21:52:53 +0000
-Message-ID: <339094.merged.1725486773@nixpkgs.nixlore.dev>
-In-Reply-To: <339094@nixpkgs.nixlore.dev>
-References: <339094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_2.53.1_=E2=86=92_2.54.1?=
+Date: Wed, 04 Sep 2024 21:57:40 +0000
+Message-ID: <339345.merged.1725487060@nixpkgs.nixlore.dev>
+In-Reply-To: <339345@nixpkgs.nixlore.dev>
+References: <339345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339094
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339345
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7ed3794f0551950aa752ab4aad4261eb0e5e621.
+Merged into master as 98d5d99cf6517b6ae13fb1f697d23b76223787ca.

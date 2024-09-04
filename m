@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.awkward: disable failing tests
-Date: Wed, 04 Sep 2024 23:31:17 +0000
-Message-ID: <339613.r2281574206@nixpkgs.nixlore.dev>
-In-Reply-To: <339613@nixpkgs.nixlore.dev>
-References: <339613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
+Date: Wed, 04 Sep 2024 23:34:21 +0000
+Message-ID: <339619.c2330323804@nixpkgs.nixlore.dev>
+In-Reply-To: <339619@nixpkgs.nixlore.dev>
+References: <339619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339613#pullrequestreview-2281574206
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#issuecomment-2330323804
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> So the fix is to both pin cuda 12.3 and disable lto?
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Correct. As usual, not something I set out to do, but discovered because I ran into a build failure and then tried to reproduce on master... and it failed there, too.

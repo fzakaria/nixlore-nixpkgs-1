@@ -1,20 +1,28 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi, yazi-unwrapped: 0.3.2 -> 0.3.3
-Date: Wed, 04 Sep 2024 20:13:05 +0000
-Message-ID: <339605.c2329887569@nixpkgs.nixlore.dev>
-In-Reply-To: <339605@nixpkgs.nixlore.dev>
-References: <339605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prow: unstable-2020-04-01 -> 0-unstable-2024-08-27
+Date: Wed, 04 Sep 2024 20:15:00 +0000
+Message-ID: <339592.c2329890549@nixpkgs.nixlore.dev>
+In-Reply-To: <339592@nixpkgs.nixlore.dev>
+References: <339592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339605#issuecomment-2329887569
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339592#issuecomment-2329890549
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @katexochen can you fix your commit, I don't think it likes the sign-off part. Other than that, it works.
 
-  2 packages built:
+I don't think the sign-off is the problem, the check is for changes from the original commits diff. I removed the `A ` from the beginning of the description during rebase, as that shouldn't be there and it was removed in another commit on master and the check noticed that change. It is also explicitly saying that it is only something to watch out for and not a blocker.
 
-- yazi
-- yazi-unwrapped
+```diff
+     -  meta = with lib; {
+    --    description = "Kubernetes based CI/CD system";
+    +-    description = "A Kubernetes based CI/CD system";
+     +  nativeCheckInputs = [ git ];
+     +
+     +  meta = {
+```
+
+> Note this should not necessarily be treated as a hard fail, but a reviewer's attention should be drawn to it and github actions have no way of doing that but to raise a 'failure'

@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldeep: 1.0.59 -> 1.0.60
-Date: Wed, 04 Sep 2024 08:11:23 +0000
-Message-ID: <339456.r2279318212@nixpkgs.nixlore.dev>
-In-Reply-To: <339456@nixpkgs.nixlore.dev>
-References: <339456@nixpkgs.nixlore.dev>
+Subject: Re: GlamorousToolkit does not work with the recent image
+Date: Wed, 04 Sep 2024 08:12:37 +0000
+Message-ID: <339328.c2328203987@nixpkgs.nixlore.dev>
+In-Reply-To: <339328@nixpkgs.nixlore.dev>
+References: <339328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339456#pullrequestreview-2279318212
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339328#issuecomment-2328203987
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Right... recent versions of `patchelf`, i.e. 0.12 and later, fail on the GT VM executable, see https://github.com/NixOS/patchelf/issues/546 .
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+If I can figure out how to use `patchelf` 0.11 in the [derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/glamoroustoolkit/default.nix) I'll be able to update the build.  Any hints appreciated :-)

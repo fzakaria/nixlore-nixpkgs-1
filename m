@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdrtools: fix riscv64-linux build
-Date: Wed, 04 Sep 2024 05:08:08 +0000
-Message-ID: <338586.merged.1725426488@nixpkgs.nixlore.dev>
-In-Reply-To: <338586@nixpkgs.nixlore.dev>
-References: <338586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] qq: enable wayland-ime
+Date: Wed, 04 Sep 2024 06:18:41 +0000
+Message-ID: <338760.c2328008109@nixpkgs.nixlore.dev>
+In-Reply-To: <338760@nixpkgs.nixlore.dev>
+References: <338760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338586
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338760#issuecomment-2328008109
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 755f8f94751bc49ae8dd1d7edc5afeefd7f959dc.
+This is only a backport. It should be another PR if want to support gnome.

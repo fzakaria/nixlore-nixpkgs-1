@@ -1,15 +1,32 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "nimr0d" <nimr0d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iptables: add `meta.mainProgram`
-Date: Wed, 04 Sep 2024 01:30:39 +0000
-Message-ID: <339332.c2327734301@nixpkgs.nixlore.dev>
-In-Reply-To: <339332@nixpkgs.nixlore.dev>
-References: <339332@nixpkgs.nixlore.dev>
+Subject: Package request: avante.nvim
+Date: Wed, 04 Sep 2024 01:32:40 +0000
+Message-ID: <339382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339332#issuecomment-2327734301
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339382
+X-GitHub-Login: nimr0d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant that's fair, but I also think that the most used program is absolutely going to be `iptables`, and isn't that what `meta.mainProgram` is for? It also doesn't really hurt to add it, as people can just specify the path to the binary they want if it isn't `iptables`, and it makes it easier for people making scripts to be able to use `lib.getExe`.
+**Project description**
+
+avante.nvim is a Neovim plugin designed to emulate the behaviour of the Cursor AI IDE. It provides users with AI-driven code suggestions and the ability to apply these recommendations directly to their source files with minimal effort.
+
+**Metadata**
+
+* homepage URL: https://github.com/yetone/avante.nvim
+* source URL: https://github.com/yetone/avante.nvim
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339382

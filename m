@@ -1,19 +1,25 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.fuzzy-logic-toolkit: 0.6.0 -> 0.6.1
-Date: Wed, 04 Sep 2024 20:46:44 +0000
-Message-ID: <339606.r2281240792@nixpkgs.nixlore.dev>
-In-Reply-To: <339606@nixpkgs.nixlore.dev>
-References: <339606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-nextest: 0.9.72 -> 0.9.77
+Date: Wed, 04 Sep 2024 20:53:07 +0000
+Message-ID: <339621.c2330024104@nixpkgs.nixlore.dev>
+In-Reply-To: <339621@nixpkgs.nixlore.dev>
+References: <339621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339606#pullrequestreview-2281240792
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339621#issuecomment-2330024104
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 339621` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-All tests passing.
+  7 packages built:
 
-Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
+- cargo-nextest
+- castor
+- egglog
+- eureka-ideas
+- python-launcher
+- termusic
+- the-way

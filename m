@@ -1,52 +1,59 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feishin: 0.7.3 -> 0.8.0
-Date: Wed, 04 Sep 2024 03:02:51 +0000
-Message-ID: <339399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feishin: 0.7.3 -> 0.8.0
+Date: Wed, 04 Sep 2024 03:02:52 +0000
+Message-ID: <339399.patch.fd54de48a531@nixpkgs.nixlore.dev>
+In-Reply-To: <339399@nixpkgs.nixlore.dev>
+References: <339399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339399/commits/fd54de48a531c3cd0f4bb159cdf22092129b028f
 X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-**Diff:** https://github.com/jeffvli/feishin/compare/v0.7.3...v0.8.0
-**Changelog:** https://github.com/jeffvli/feishin/releases/tag/v0.8.0
-
-**Contributors:** @onny (and @jlbribeiro, me)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/jeffvli/feishin/compare/v0.7.3...v0.8.0
+Changelog:
+- https://github.com/jeffvli/feishin/releases/tag/v0.8.0
 ---
+ pkgs/by-name/fe/feishin/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339399
-base-commit: dbcc712e46a1ec3bcbd532fd69e8c2dd03df738a
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+index 8b4c8d8aac1e..068faa5d4918 100644
+--- a/pkgs/by-name/fe/feishin/package.nix
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ let
+   pname = "feishin";
+-  version = "0.7.3";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jeffvli";
+     repo = "feishin";
+     rev = "v${version}";
+-    hash = "sha256-UOY0wjWGK7sal/qQbbkHjFUIA49QtbO+Ei6hSTOyHWk=";
++    hash = "sha256-KaZA7ZAeN6f1PWMeUl0Z4Xl/S/uD2vLPHM5uM+dIbko=";
+   };
+ 
+   electron = electron_31;
+@@ -26,7 +26,7 @@ buildNpmPackage {
+   inherit pname version;
+ 
+   inherit src;
+-  npmDepsHash = "sha256-FLo8FCpxvh2Iqd3pkpgwRZ4f2viX4iET64VAuXN362g=";
++  npmDepsHash = "sha256-1BG4U6x+e204KdrIh0S/rrdj/3wh2iuuWQgFXLjO3iw=";
+ 
+   npmFlags = [ "--legacy-peer-deps" ];
+   makeCacheWritable = true;
+@@ -60,7 +60,7 @@ buildNpmPackage {
+         inherit version;
+ 
+         src = "${src}/release/app";
+-        npmDepsHash = "sha256-fQV2yqyNZCjeNUekBaXUsND2lIZYYz07YQ6TGoFxT9Q=";
++        npmDepsHash = "sha256-//K8jiO3nEHs08l9eMDW2HnZBeBgxBMai2omoCI7wQw=";
+ 
+         npmFlags = [ "--ignore-scripts" ];
+         dontNpmBuild = true;

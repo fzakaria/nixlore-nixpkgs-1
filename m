@@ -1,32 +1,25 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edid-decode: fetch sources over HTTPS
-Date: Wed, 04 Sep 2024 13:09:53 +0000
-Message-ID: <339539.patch.a71316fce978@nixpkgs.nixlore.dev>
-In-Reply-To: <339539@nixpkgs.nixlore.dev>
-References: <339539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceVars.withoutCheck: init
+Date: Wed, 04 Sep 2024 13:10:19 +0000
+Message-ID: <339303.rc1743764234@nixpkgs.nixlore.dev>
+In-Reply-To: <339303.rc1742456992@nixpkgs.nixlore.dev>
+References: <339303@nixpkgs.nixlore.dev> <339303.rc1742456992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339539/commits/a71316fce978bf483aeccea2723be4eda6fad2f3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339303#discussion_r1743764234
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git:// protocol is plain text.
----
- pkgs/tools/misc/edid-decode/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1329,7 +1329,9 @@ with pkgs;
+>  
+>    replaceDependency = callPackage ../build-support/replace-dependency.nix { };
+>  
+> -  replaceVars = callPackage ../build-support/replace-vars { };
+> +  replaceVars = callPackage ../build-support/replace-vars { } // {
+> +    withoutCheck = callPackage ../build-support/replace-vars { doCheck = false; };
+> +  };
 
-diff --git a/pkgs/tools/misc/edid-decode/default.nix b/pkgs/tools/misc/edid-decode/default.nix
-index 24c4266424a7..e80f6b18ca66 100644
---- a/pkgs/tools/misc/edid-decode/default.nix
-+++ b/pkgs/tools/misc/edid-decode/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-   ];
- 
-   src = fetchgit {
--    url = "git://linuxtv.org/edid-decode.git";
-+    url = "https://git.linuxtv.org/edid-decode.git";
-     rev = "3d635499e4aca3319f0796ba787213c981c5a770";
-     hash = "sha256-bqzO39YM/3h9p37xaGJAw9xERgWOD+4yqO/XQiq/QqM=";
-   };
+I agree with @emilazy that `__functor` should be avoided when possible, it can be very confusing. I like the idea of `replaceVarsWith` more, especially because the same pattern is being used elsewhere too. Check out the [docs for `lib.fileset.gitTracked`](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.fileset.gitTracked) as an example how such a pair of functions can be crosslinked together in the docs, but nesting one under the other would also be fine imo.

@@ -1,42 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-bigquery-datatransfer: 3.15.4 -> 3.15.6
-Date: Wed, 04 Sep 2024 08:18:56 +0000
-Message-ID: <339471.patch.3c9f5e1d54c2@nixpkgs.nixlore.dev>
-In-Reply-To: <339471@nixpkgs.nixlore.dev>
-References: <339471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-cloud-automl: 2.13.4 -> 2.13.5
+Date: Wed, 04 Sep 2024 08:19:11 +0000
+Message-ID: <339472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339471/commits/3c9f5e1d54c2b80ebabd5e947cb96927b8e608ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339472
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-bigquery-datatransfer-v3.15.6/packages/google-cloud-bigquery-datatransfer/CHANGELOG.md
----
- .../google-cloud-bigquery-datatransfer/default.nix         | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Changelog: https://github.com/googleapis/google-cloud-python/tree/google-cloud-automl-v2.13.5/packages/google-cloud-automl
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index 7830d012c7c7..293fd4a55937 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -16,14 +16,15 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery-datatransfer";
--  version = "3.15.4";
-+  version = "3.15.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-rjVTnrJIUMJsnh/vdpiiL9e4g0iZP9ftYksVQd6cG4M=";
-+    pname = "google_cloud_bigquery_datatransfer";
-+    inherit version;
-+    hash = "sha256-oO370z1iS61vWVxHi+XYNNRjwi033zIG6YhLi7BnYXg=";
-   };
- 
-   build-system = [ setuptools ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339472
+base-commit: 257b16bb0429b5b7df10bbc15348f66ddc5671b5

@@ -1,76 +1,44 @@
 From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Add a withAllFeatures argument
-Date: Wed, 04 Sep 2024 14:42:47 +0000
-Message-ID: <339556.patch.e714bc16ef23@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Add mips and fix up the abi for arm
+Date: Wed, 04 Sep 2024 14:42:48 +0000
+Message-ID: <339556.patch.1f6b20cd3bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <339556@nixpkgs.nixlore.dev>
 References: <339556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556/commits/e714bc16ef23f9c537d7f3d984b72a5ad6a41853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556/commits/1f6b20cd3bfe46242d5184f1289f72e5318283cb
 X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pwntools/default.nix       | 23 ++++++++++---------
- pkgs/top-level/python-packages.nix            | 12 +---------
- 2 files changed, 13 insertions(+), 22 deletions(-)
+ pkgs/development/python-modules/pwntools/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index 2b161c97ae84..b833ba7332be 100644
+index b833ba7332be..04a025265a6f 100644
 --- a/pkgs/development/python-modules/pwntools/default.nix
 +++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -27,17 +27,18 @@
-   zstandard,
-   installShellFiles,
-   pkgsCross,
--  withAarch64 ? false,
--  withAvr ? false,
--  withAmd64 ? false,
--  withArm ? false,
--  withI386 ? false,
--  withM68k ? false,
--  withMsp430 ? false,
--  withPowerpc ? false,
--  withRiscv32 ? false,
--  withRiscv64 ? false,
--  withS390 ? false,
-+  withAllFeatures ? false,
-+  withAarch64 ? withAllFeatures,
-+  withAvr ? withAllFeatures,
-+  withAmd64 ? withAllFeatures,
-+  withArm ? withAllFeatures,
-+  withI386 ? withAllFeatures,
-+  withM68k ? withAllFeatures,
-+  withMsp430 ? withAllFeatures,
-+  withPowerpc ? withAllFeatures,
-+  withRiscv32 ? withAllFeatures,
-+  withRiscv64 ? withAllFeatures,
-+  withS390 ? withAllFeatures,
- }:
- 
- let
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7b7a989e056..2fb50a2cbaf7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10692,17 +10692,7 @@ self: super: with self; {
- 
-   pwntools-full = callPackage ../development/python-modules/pwntools {
-     debugger = pkgs.gdb;
--    withAarch64 = true;
--    withAvr = true;
--    withAmd64 = true;
--    withArm = true;
--    withI386 = true;
--    withM68k = true;
--    withMsp430 = true;
--    withPowerpc = true;
--    withRiscv32 = true;
--    withRiscv64 = true;
--    withS390 = true;
-+    withAllFeatures = true;
-   };
- 
-   py-air-control = callPackage ../development/python-modules/py-air-control { };
+@@ -34,6 +34,8 @@
+   withArm ? withAllFeatures,
+   withI386 ? withAllFeatures,
+   withM68k ? withAllFeatures,
++  withMips ? withAllFeatures,
++  withMips64 ? withAllFeatures,
+   withMsp430 ? withAllFeatures,
+   withPowerpc ? withAllFeatures,
+   withRiscv32 ? withAllFeatures,
+@@ -47,9 +49,11 @@ let
+     lib.optionals withAarch64 [ pkgsCross.aarch64-embedded.buildPackages.binutils ]
+     ++ lib.optionals withAvr [ pkgsCross.avr.buildPackages.binutils ]
+     ++ lib.optionals withAmd64 [ pkgsCross.x86_64-embedded.buildPackages.binutils ]
+-    ++ lib.optionals withArm [ pkgsCross.armhf-embedded.buildPackages.binutils ]
++    ++ lib.optionals withArm [ pkgsCross.arm-embedded.buildPackages.binutils ]
+     ++ lib.optionals withI386 [ pkgsCross.i686-embedded.buildPackages.binutils ]
+     ++ lib.optionals withM68k [ pkgsCross.m68k.buildPackages.binutils ]
++    ++ lib.optionals withMips [ pkgsCross.mips-embedded.buildPackages.binutils ]
++    ++ lib.optionals withMips64 [ pkgsCross.mips64-embedded.buildPackages.binutils ]
+     ++ lib.optionals withMsp430 [ pkgsCross.msp430.buildPackages.binutils-unwrapped ]
+     ++ lib.optionals withPowerpc [ pkgsCross.ppc-embedded.buildPackages.binutils ]
+     ++ lib.optionals withRiscv32 [ pkgsCross.riscv32-embedded.buildPackages.binutils ]

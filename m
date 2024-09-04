@@ -1,22 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-automl: 2.13.4 -> 2.13.5
-Date: Wed, 04 Sep 2024 09:36:27 +0000
-Message-ID: <339472.c2328382996@nixpkgs.nixlore.dev>
-In-Reply-To: <339472@nixpkgs.nixlore.dev>
-References: <339472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
+Date: Wed, 04 Sep 2024 09:37:06 +0000
+Message-ID: <339057.rc1743401346@nixpkgs.nixlore.dev>
+In-Reply-To: <339057.patch.2bd2d99287d2@nixpkgs.nixlore.dev>
+References: <339057@nixpkgs.nixlore.dev> <339057.patch.2bd2d99287d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339472#issuecomment-2328382996
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057#discussion_r1743401346
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+> @@ -1,6 +1,6 @@
+> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
+> +{ buildGo123Module, fetchFromGitHub, lib, installShellFiles }:
 
-  4 packages built:
+such overrides should be done in `all-packages.nix`
 
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python312Packages.google-cloud-automl
-- python312Packages.google-cloud-automl.dist
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults
+
+i know these docs are for by-name, but same argument applies

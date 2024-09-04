@@ -1,53 +1,119 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add support for more assemblers in pwntools
-Date: Wed, 04 Sep 2024 14:42:45 +0000
-Message-ID: <339556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Add support for more assemblers in pwntools
+Date: Wed, 04 Sep 2024 14:42:46 +0000
+Message-ID: <339556.patch.b8a32b0ca27b@nixpkgs.nixlore.dev>
+In-Reply-To: <339556@nixpkgs.nixlore.dev>
+References: <339556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556/commits/b8a32b0ca27be948eabb327d854bedb905ad38fe
 X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds a pwntools-full packages to both `python-packages.nix` and `all-packages.nix`. This package will depend on the relevant binutils from `pkgsCross` to support the pwntools feature of assembly to different architectures.
-
-Ideally a lot more architectures would be supported, as this is just a subset of the architectures supported by pwntools. However I was unsure about the procedure for adding more architectures to `lib/systems/examples.nix`.
-
-I didn't know the proper way to get the python package to look in the correct location, so I patched the source code instead. Let me know if this is not the proper way of doing it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pwntools/default.nix       | 31 ++++++++++++++++++-
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            | 15 +++++++++
+ 3 files changed, 47 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339556
-base-commit: 93674b2dab2fee1e0bab029810cf19c5d345a748
+diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+index 390c65120854..2b161c97ae84 100644
+--- a/pkgs/development/python-modules/pwntools/default.nix
++++ b/pkgs/development/python-modules/pwntools/default.nix
+@@ -26,10 +26,35 @@
+   unix-ar,
+   zstandard,
+   installShellFiles,
++  pkgsCross,
++  withAarch64 ? false,
++  withAvr ? false,
++  withAmd64 ? false,
++  withArm ? false,
++  withI386 ? false,
++  withM68k ? false,
++  withMsp430 ? false,
++  withPowerpc ? false,
++  withRiscv32 ? false,
++  withRiscv64 ? false,
++  withS390 ? false,
+ }:
+ 
+ let
+   debuggerName = lib.strings.getName debugger;
++  binutilsList =
++    lib.optionals withAarch64 [ pkgsCross.aarch64-embedded.buildPackages.binutils ]
++    ++ lib.optionals withAvr [ pkgsCross.avr.buildPackages.binutils ]
++    ++ lib.optionals withAmd64 [ pkgsCross.x86_64-embedded.buildPackages.binutils ]
++    ++ lib.optionals withArm [ pkgsCross.armhf-embedded.buildPackages.binutils ]
++    ++ lib.optionals withI386 [ pkgsCross.i686-embedded.buildPackages.binutils ]
++    ++ lib.optionals withM68k [ pkgsCross.m68k.buildPackages.binutils ]
++    ++ lib.optionals withMsp430 [ pkgsCross.msp430.buildPackages.binutils-unwrapped ]
++    ++ lib.optionals withPowerpc [ pkgsCross.ppc-embedded.buildPackages.binutils ]
++    ++ lib.optionals withRiscv32 [ pkgsCross.riscv32-embedded.buildPackages.binutils ]
++    ++ lib.optionals withRiscv64 [ pkgsCross.riscv64-embedded.buildPackages.binutils ]
++    ++ lib.optionals withS390 [ pkgsCross.s390.buildPackages.binutils ];
++  binutilsPath = lib.makeBinPath binutilsList;
+ in
+ buildPythonPackage rec {
+   pname = "pwntools";
+@@ -45,6 +70,10 @@ buildPythonPackage rec {
+     # Upstream hardcoded the check for the command `gdb-multiarch`;
+     # Forcefully use the provided debugger, as `gdb` (hence `pwndbg`) is built with multiarch in `nixpkgs`.
+     sed -i 's/gdb-multiarch/${debuggerName}/' pwnlib/gdb.py
++
++    # Make sure the binutils paths are searched by the assembler
++    substituteInPlace pwnlib/asm.py \
++      --replace "environ['PATH']" "(environ['PATH'] + os.pathsep + '${binutilsPath}').strip(os.pathsep)"
+   '';
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -74,7 +103,7 @@ buildPythonPackage rec {
+     unicorn
+     unix-ar
+     zstandard
+-  ];
++  ] ++ binutilsList;
+ 
+   doCheck = false; # no setuptools tests for the package
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index adfbdf2cd206..5125bb67fff5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38635,6 +38635,8 @@ with pkgs;
+ 
+   pwntools = with python3Packages; toPythonApplication pwntools;
+ 
++  pwntools-full = with python3Packages; toPythonApplication pwntools-full;
++
+   putty = callPackage ../applications/networking/remote/putty {
+     gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
+   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2dad059a3965..a7b7a989e056 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10690,6 +10690,21 @@ self: super: with self; {
+     debugger = pkgs.gdb;
+   };
+ 
++  pwntools-full = callPackage ../development/python-modules/pwntools {
++    debugger = pkgs.gdb;
++    withAarch64 = true;
++    withAvr = true;
++    withAmd64 = true;
++    withArm = true;
++    withI386 = true;
++    withM68k = true;
++    withMsp430 = true;
++    withPowerpc = true;
++    withRiscv32 = true;
++    withRiscv64 = true;
++    withS390 = true;
++  };
++
+   py-air-control = callPackage ../development/python-modules/py-air-control { };
+ 
+   py-air-control-exporter = callPackage ../development/python-modules/py-air-control-exporter { };

@@ -1,111 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
-Date: Wed, 04 Sep 2024 03:34:45 +0000
-Message-ID: <339335.c2327846718@nixpkgs.nixlore.dev>
-In-Reply-To: <339335@nixpkgs.nixlore.dev>
-References: <339335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.1.13 -> 1.1.14
+Date: Wed, 04 Sep 2024 03:39:49 +0000
+Message-ID: <339157.merged.1725421189@nixpkgs.nixlore.dev>
+In-Reply-To: <339157@nixpkgs.nixlore.dev>
+References: <339157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#issuecomment-2327846718
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339157
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  93 packages built:
-
-- ArchiSteamFarm
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- azure-functions-core-tools
-- beatsabermodmanager
-- bicep
-- blendfarm
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-outdated
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- ps3-disc-dumper
-- pupdate
-- recyclarr
-- retrospy
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.project-references
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.structured-attrs.no-structured-attrs
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.dotnet.use-dotnet-from-env.without-fallback
-- tone
-- torrentstream
-- wasabibackend
-- wiseunpacker
-- xivlauncher
+Merged into master as 4b2d1e315bc8c9d7da5c6b0a00c1e425c120f850.

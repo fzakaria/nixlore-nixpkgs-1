@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] plumed: 2.9.1 -> 2.9.2
-Date: Wed, 04 Sep 2024 03:57:05 +0000
-Message-ID: <339408.patch.b9aa424d5790@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gromacsPlumed: 2023 -> 2024.2
+Date: Wed, 04 Sep 2024 03:57:06 +0000
+Message-ID: <339408.patch.8a74e82c777b@nixpkgs.nixlore.dev>
 In-Reply-To: <339408@nixpkgs.nixlore.dev>
 References: <339408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339408/commits/b9aa424d5790cc061ebe993cb7912aa52db03f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339408/commits/8a74e82c777bf81abbb4868257840119a815adec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/chemistry/plumed/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/molecular-dynamics/gromacs/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/plumed/default.nix b/pkgs/development/libraries/science/chemistry/plumed/default.nix
-index b70d2146b2da..643ee2bc228c 100644
---- a/pkgs/development/libraries/science/chemistry/plumed/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/plumed/default.nix
-@@ -8,13 +8,13 @@ assert !blas.isILP64;
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index 6531002ceb31..916ac73deecc 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -40,8 +40,8 @@ let
+   source =
+     if enablePlumed then
+       {
+-        version = "2023";
+-        hash = "sha256-rJLG2nL7vMpBT9io2Xnlbs8XxMHNq+0tpc+05yd7e6g=";
++        version = "2024.2";
++        hash = "sha256-gCp+M18uiVdw9XsVnk7DaOuw/yzm2sz3BsboAlw2hSs=";
+       }
+     else
+       {
+@@ -61,7 +61,7 @@ in stdenv.mkDerivation rec {
+   patches = [ ./pkgconfig.patch ];
  
- stdenv.mkDerivation rec {
-   pname = "plumed";
--  version = "2.9.1";
-+  version = "2.9.2";
+   postPatch = lib.optionalString enablePlumed ''
+-    plumed patch -p -e gromacs-2023
++    plumed patch -p -e gromacs-${source.version}
+   '';
  
-   src = fetchFromGitHub {
-     owner = "plumed";
-     repo = "plumed2";
-     rev = "v${version}";
--    hash = "sha256-68/ajM87ApEXUs4xPIq7Vfmzl7Ms4ck6jnjlIv7woMs=";
-+    hash = "sha256-jNvdbfh1krNMrOFqkEHMy60mjsG/Wp6MQg0gHEjDA5U=";
-   };
- 
-   postPatch = ''
+   outputs = [ "out" "dev" "man" ];

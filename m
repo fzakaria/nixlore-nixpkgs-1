@@ -1,16 +1,15 @@
-From: "josvazg" <josvazg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.14.0 -> 0.16.1
-Date: Wed, 04 Sep 2024 09:01:01 +0000
-Message-ID: <338425.c2328305690@nixpkgs.nixlore.dev>
-In-Reply-To: <338425@nixpkgs.nixlore.dev>
-References: <338425@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libuv
+Date: Wed, 04 Sep 2024 10:16:19 +0000
+Message-ID: <338114.c2328469413@nixpkgs.nixlore.dev>
+In-Reply-To: <338114@nixpkgs.nixlore.dev>
+References: <338114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338425#issuecomment-2328305690
-X-GitHub-Login: josvazg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338114#issuecomment-2328469413
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newbie here, not sure if this is normal but some test has been queue for over 4 days, is that normal @michojel ?
-Is there anything we should do or just wait more?
+Upstream bug report: https://github.com/libuv/libuv/issues/4526

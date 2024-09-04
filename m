@@ -1,19 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers-list: remove loveisgrief
-Date: Wed, 04 Sep 2024 22:01:04 +0000
-Message-ID: <339609.r2281483365@nixpkgs.nixlore.dev>
-In-Reply-To: <339609@nixpkgs.nixlore.dev>
-References: <339609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.150.4 -> 0.151.1
+Date: Wed, 04 Sep 2024 22:01:43 +0000
+Message-ID: <339569.c2330225989@nixpkgs.nixlore.dev>
+In-Reply-To: <339569@nixpkgs.nixlore.dev>
+References: <339569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339609#pullrequestreview-2281483365
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339569#issuecomment-2330225989
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 339569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. Added a backport tag to the other PR.
+  1 package built:
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+- zed-editor

@@ -1,19 +1,20 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-edit: init at 0.1.0
-Date: Wed, 04 Sep 2024 16:00:18 +0000
-Message-ID: <339571.c2329451854@nixpkgs.nixlore.dev>
-In-Reply-To: <339571@nixpkgs.nixlore.dev>
-References: <339571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] python312Packages.django_4: 4.2.15 -> 4.2.16
+Date: Wed, 04 Sep 2024 16:00:20 +0000
+Message-ID: <339572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339571#issuecomment-2329451854
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339572
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-24.05`, triggered by a label in #339373.
 
-  1 package built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- flake-edit
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339572
+base-commit: 9b1cd6b376679c4d6d0f79da61fc2a93ed3e930c

@@ -1,24 +1,25 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: fix system authentication
-Date: Wed, 04 Sep 2024 20:57:38 +0000
-Message-ID: <339384.rc1744464460@nixpkgs.nixlore.dev>
-In-Reply-To: <339384.rc1742908447@nixpkgs.nixlore.dev>
-References: <339384@nixpkgs.nixlore.dev> <339384.rc1742908447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Wed, 04 Sep 2024 21:05:13 +0000
+Message-ID: <339136.rc1744484450@nixpkgs.nixlore.dev>
+In-Reply-To: <339136.patch.46c1ce890a74@nixpkgs.nixlore.dev>
+References: <339136@nixpkgs.nixlore.dev> <339136.patch.46c1ce890a74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339384#discussion_r1744464460
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#discussion_r1744484450
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -173,6 +181,10 @@ in buildNpmPackage rec {
->        --set-default ELECTRON_IS_DEV 0 \
->        --inherit-argv0
->  
-> +    # The polkit policy file should be kept up to date with the one bitwarden-desktop source code; see
-> +    # https://github.com/bitwarden/clients/blob/76021b48171b5471a4872cb9d9404c50fbc2fe05/apps/desktop/src/platform/main/biometric/biometric.unix.main.ts#L12-L27
-> +    install -Dm644 ${./com.bitwarden.Bitwarden.policy} $out/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
+> diff --git a/pkgs/development/python-modules/kaleido/tests.nix b/pkgs/development/python-modules/kaleido/tests.nix
+> @@ -0,0 +1,15 @@
+> +{
+> +  runCommand,
+> +  python3,
 
-Will probably need to patch an `export` to get to it, but yes, I think that’s preferable. Ideally a patch upstream to expose it (or extract the inline string to a file instead, maybe).
+```suggestion
+  python,
+```
+
+Missed this earlier, oops. (We really should have a check for this.)

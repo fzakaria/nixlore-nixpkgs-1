@@ -1,50 +1,35 @@
-From: "Edwolt" <Edwolt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libreoffice crash when pressing F1
-Date: Wed, 04 Sep 2024 12:44:09 +0000
-Message-ID: <339532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.latexrestricted: init at 0.4.0; latexminted: 0.1.0b9 -> 0.1.0b16
+Date: Wed, 04 Sep 2024 12:44:17 +0000
+Message-ID: <339361.rc1743718469@nixpkgs.nixlore.dev>
+In-Reply-To: <339361.patch.4e57ff32d99e@nixpkgs.nixlore.dev>
+References: <339361@nixpkgs.nixlore.dev> <339361.patch.4e57ff32d99e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339532
-X-GitHub-Login: Edwolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361#discussion_r1743718469
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When pressing F1, the program crashes and opend the document recover dialog
+> diff --git a/pkgs/development/python-modules/latexrestricted/default.nix b/pkgs/development/python-modules/latexrestricted/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-AMfDTruJKejDdXW98VkeeEwELql5566bsL1SutLDpso=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
 
-### Steps To Reproduce
-1. Open a libreoffice app (libreoffice writer, libreoffice calc, libreoffice impress, ...)
-2. Hit F1
-3. The app exhibt the document recover dialog
-
-### Expected behavior
-Open the help dialog
-
-### Screenshots
-![image](https://github.com/user-attachments/assets/66d42d2b-d81d-4160-adc3-f210309345a1)
-
-### Notify maintainers
-@raskin
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.47, NixOS, 24.05 (Uakari), 24.05.20240827.36bae45`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/etc/nix/path/nixpkgs`
+```suggestion
+  pythonImportsCheck = [ "latexrestricted" ];
+  
+  # upstream has no tests
+  doCheck = false;
 ```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/339532
+Could you add `pythonImportsCheck` for a smoke check?
+Also, we encourage enabling tests, so we'd like to explicitly disable `checkPhase` if there is no tests.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#testing-python-packages-testing-python-packages

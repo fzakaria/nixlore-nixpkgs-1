@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: be nicer when overrideAttrs clears passthru
-Date: Wed, 04 Sep 2024 08:20:06 +0000
-Message-ID: <339042.c2328218996@nixpkgs.nixlore.dev>
-In-Reply-To: <339042@nixpkgs.nixlore.dev>
-References: <339042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms: init at 1.6.0
+Date: Wed, 04 Sep 2024 08:25:09 +0000
+Message-ID: <338575.rc1743293093@nixpkgs.nixlore.dev>
+In-Reply-To: <338575.rc1742921817@nixpkgs.nixlore.dev>
+References: <338575@nixpkgs.nixlore.dev> <338575.rc1742921817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339042#issuecomment-2328218996
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338575#discussion_r1743293093
+X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The complete code puts a static asset into passthru. Since the original package has not passthru, being required to merge it felt unintuitive.
+> diff --git a/pkgs/by-name/dm/dms/package.nix b/pkgs/by-name/dm/dms/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  stdenv,
+
+Updated

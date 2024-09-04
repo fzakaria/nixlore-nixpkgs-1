@@ -1,23 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] modules/virtualisation: add shared options, merge various diskSize options
-Date: Wed, 04 Sep 2024 22:19:12 +0000
-Message-ID: <339535.rc1744576445@nixpkgs.nixlore.dev>
-In-Reply-To: <339535.rc1744161471@nixpkgs.nixlore.dev>
-References: <339535@nixpkgs.nixlore.dev> <339535.rc1744161471@nixpkgs.nixlore.dev>
+Subject: Re: Akku commands print warnings from Guile
+Date: Wed, 04 Sep 2024 22:25:46 +0000
+Message-ID: <339501.c2330258509@nixpkgs.nixlore.dev>
+In-Reply-To: <339501@nixpkgs.nixlore.dev>
+References: <339501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339535#discussion_r1744576445
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339501#issuecomment-2330258509
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-> @@ -223,12 +248,16 @@ in
->      '';
->  
->      virtualisation = {
-> -      diskSize = cfg.diskSize;
-> +      diskSize = lib.mkDefault 20 * 1024;
-
-Thank you!
+Yeah, akku works well enough to nixify its packages (akkuPackages attrset). I'll take a look at suppressing warnings in the next week. Thank you for reporting this!

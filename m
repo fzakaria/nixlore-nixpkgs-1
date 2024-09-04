@@ -1,15 +1,26 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencv with cuda support
-Date: Wed, 04 Sep 2024 12:33:30 +0000
-Message-ID: <338315.c2328867314@nixpkgs.nixlore.dev>
-In-Reply-To: <338315@nixpkgs.nixlore.dev>
-References: <338315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
+Date: Wed, 04 Sep 2024 12:34:58 +0000
+Message-ID: <338267.rc1743702015@nixpkgs.nixlore.dev>
+In-Reply-To: <338267.rc1737464879@nixpkgs.nixlore.dev>
+References: <338267@nixpkgs.nixlore.dev> <338267.rc1737464879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338315#issuecomment-2328867314
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r1743702015
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk Could you take a look?
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -312,17 +379,84 @@ let
+>      badPlatforms = platforms;
+>    };
+>  
+> -  checkMetaAttr = k: v:
+> -    if metaTypes?${k} then
+> -      if typeCheck metaTypes.${k} v then
+> +  # Type of a meta.problems.* value
+> +  problemTypes = with lib.types; {
+
+I think I found it, it should be all right now.

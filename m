@@ -1,27 +1,30 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sscep: init at 0.10.0
-Date: Wed, 04 Sep 2024 06:23:42 +0000
-Message-ID: <336812.rc1743137958@nixpkgs.nixlore.dev>
-In-Reply-To: <336812.rc1741994338@nixpkgs.nixlore.dev>
-References: <336812@nixpkgs.nixlore.dev> <336812.rc1741994338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-fingers: 2.1.1 -> 2.2.2
+Date: Wed, 04 Sep 2024 06:49:32 +0000
+Message-ID: <336863.rc1743165305@nixpkgs.nixlore.dev>
+In-Reply-To: <336863.patch.c9c7974117d1@nixpkgs.nixlore.dev>
+References: <336863@nixpkgs.nixlore.dev> <336863.patch.c9c7974117d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336812#discussion_r1743137958
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336863#discussion_r1743165305
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sscep/package.nix b/pkgs/by-name/ss/sscep/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    libtool
-> +    pkg-config
-> +  ];
 > +
-> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+> +    doCheck = false;
+> +    doInstallCheck = false;
 > +
-> +  meta = with lib; {
-> +    description = "SSCEP is a client-only implementation of the SCEP (Cisco System's Simple Certificate Enrollment Protocol).";
+> +    nativeBuildInputs = [
+> +      crystal
+> +      shards
+> +    ];
 
-Resolved with 38c9e6d45d83fa1d0ed81929f031a274f1dfd526
+Never used this builder, but usually these would be part of the default inputs. Is this not the case for `buildCrystalPackage`?
+
+```suggestion
+```

@@ -1,50 +1,75 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] openssl_3_2: 3.2.2 -> 3.2.3
-Date: Wed, 04 Sep 2024 19:51:31 +0000
-Message-ID: <339614.patch.2cd1c935bbf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ibm-sw-tpm2: 1682 -> 1682-unstable-2024-08-02
+Date: Wed, 04 Sep 2024 19:51:32 +0000
+Message-ID: <339614.patch.7eb51a716e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <339614@nixpkgs.nixlore.dev>
 References: <339614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614/commits/2cd1c935bbf5542d1be812be0ae9d3d1a36eb5ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614/commits/7eb51a716e4d1f29287db5e49d6fb79da28f5847
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contains two CVE fixes.
+In order to fix build with more recent OpenSSL versions (3.2.x+)
+use new Github upstream URL, which is more recent than the sourceforge
+release.
 
-* Fixed possible denial of service in X.509 name checks. (CVE-2024-6119)
-* Fixed possible buffer overread in SSL_select_next_proto(). (CVE-2024-5535)
-
-Changelog: https://github.com/openssl/openssl/blob/openssl-3.2/CHANGES.md#changes-between-322-and-323-3-sep-2024
+Only a tag and no release is made, so use the unstable versioning
+scheme.
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/development/libraries/openssl/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/tools/security/ibm-sw-tpm2/default.nix | 27 ++++++---------------
+ 1 file changed, 8 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 9bf58ff4889f..0313841dce30 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -309,8 +309,8 @@ in {
+diff --git a/pkgs/tools/security/ibm-sw-tpm2/default.nix b/pkgs/tools/security/ibm-sw-tpm2/default.nix
+index 76123a7c893f..8030b5ba1565 100644
+--- a/pkgs/tools/security/ibm-sw-tpm2/default.nix
++++ b/pkgs/tools/security/ibm-sw-tpm2/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+-, fetchurl
+-, fetchpatch
++, fetchFromGitHub
+ , openssl
+ }:
+ let
+@@ -12,28 +11,18 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ibm-sw-tpm2";
+-  version = "1682";
++  version = "1682-unstable-2024-08-02";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/ibmswtpm2/ibmtpm${version}.tar.gz";
+-    hash = "sha256-PLZC+HGheyPVCwRuX5X0ScIodBX8HnrrS9u4kg28s48=";
++  src = fetchFromGitHub {
++    owner = "kgoldman";
++    repo = "ibmswtpm2";
++    rev = "rev183-2024-08-02";
++    hash = "sha256-D2GAkiePBow2iixYMOOeJrnh5hk2lO07dV++lK4X8qE=";
    };
  
-   openssl_3_2 = common {
--    version = "3.2.2";
--    hash = "sha256-GXFJwY2enyksQ/BACsq6EuX1LKz+BQ89GZJ36nOOwuc=";
-+    version = "3.2.3";
-+    hash = "sha256-UrXxxrgCK8WGjDCMVPt3cF5wLWxvRZT5mg3yFqz0Yjk=";
- 
-     patches = [
-       ./3.0/nix-ssl-cert-file.patch
-@@ -319,8 +319,6 @@ in {
-       # This patch disables build-time detection.
-       ./3.0/openssl-disable-kernel-detection.patch
- 
--      ./3.3/CVE-2024-5535.patch
+-  patches = [
+-    # Backport openssl-3.1 from development branch.
+-    # Can be removed with next release.
+-    (fetchpatch {
+-      name = "openssl-3.1.patch";
+-      url = "https://github.com/kgoldman/ibmswtpm2/commit/15501bf4973d334ca9420fa2fb0f0fe1800871e0.patch";
+-      includes = [ "TpmToOsslMath.h" ];
+-      stripLen = 1;
+-      hash = "sha256-8TwyZVy8pQwq5Fl8cy9xJWtdckwL+QK0+DL5EHDLYUY=";
+-    })
+-  ];
 -
-       (if stdenv.hostPlatform.isDarwin
-        then ./3.2/use-etc-ssl-certs-darwin.patch
-        else ./3.2/use-etc-ssl-certs.patch)
+   buildInputs = [ openssl ];
+ 
+-  sourceRoot = "src";
++  sourceRoot = "${src.name}/src";
+ 
+   inherit makefile;
+ 

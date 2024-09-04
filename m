@@ -1,15 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.3.2 -> 4.4.0
-Date: Wed, 04 Sep 2024 20:45:23 +0000
-Message-ID: <337764.c2329962855@nixpkgs.nixlore.dev>
-In-Reply-To: <337764@nixpkgs.nixlore.dev>
-References: <337764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnupatch: 2.7.6 -> 2.7.6-unstable-2024-08-25
+Date: Wed, 04 Sep 2024 22:45:33 +0000
+Message-ID: <337961.c2330277996@nixpkgs.nixlore.dev>
+In-Reply-To: <337961@nixpkgs.nixlore.dev>
+References: <337961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337764#issuecomment-2329962855
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337961#issuecomment-2330277996
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ThePuzzlemaker for the links and the comment, and sorry it took me a while to get back to this. I added that upstream open patch to the PR, and I didn't experience the GLib-GIO-ERROR error you experienced - it is a common issue on systems without classic desktop environments. I also suspect it was an issue with musescore 4.3.2 (could you check?). If indeed that is the case, I won't try to solve that during the update.
+The error is misleading, but the underlying problem seems to be that `pkgs.gnupatch` isn't actually pointing to the definition in `pkgs/by-name`, neither before nor after this PR:
+
+```
+nix-repl> builtins.unsafeGetAttrPos "gnupatch" pkgs
+{
+  column = 33;
+  file = "/home/ncasil/src/nixpkgs/pkgs/stdenv/linux/default.nix";
+  line = 679;
+}
+```
+
+Not entirely sure why that happens, because both `all-packages.nix` and `pkgs/by-name` should override stdenv definitions: https://github.com/NixOS/nixpkgs/blob/3c799ef618f8a0ea383898b7e8877fcec4783988/pkgs/top-level/stage.nix#L348-L355

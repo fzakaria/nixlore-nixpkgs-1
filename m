@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.fuzzy-logic-toolkit: 0.6.0 -> 0.6.1
-Date: Wed, 04 Sep 2024 18:53:09 +0000
-Message-ID: <339606.patch.21ea50b59e90@nixpkgs.nixlore.dev>
-In-Reply-To: <339606@nixpkgs.nixlore.dev>
-References: <339606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoraxy: 3.1.0 -> 3.1.1
+Date: Wed, 04 Sep 2024 18:53:12 +0000
+Message-ID: <339564.c2329760276@nixpkgs.nixlore.dev>
+In-Reply-To: <339564@nixpkgs.nixlore.dev>
+References: <339564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339606/commits/21ea50b59e90faf147cecb8127dd7d950ccac067
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339564#issuecomment-2329760276
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../octave-modules/fuzzy-logic-toolkit/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/octave-modules/fuzzy-logic-toolkit/default.nix b/pkgs/development/octave-modules/fuzzy-logic-toolkit/default.nix
-index 05f15cfb1519..5d6a188bd77d 100644
---- a/pkgs/development/octave-modules/fuzzy-logic-toolkit/default.nix
-+++ b/pkgs/development/octave-modules/fuzzy-logic-toolkit/default.nix
-@@ -5,13 +5,13 @@
- 
- buildOctavePackage rec {
-   pname = "fuzzy-logic-toolkit";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "lmarkowsky";
-     repo = "fuzzy-logic-toolkit";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-veU+3DPFJ2IeGw5PkpxGO8Oo9qEyR890hs4IAzbfxls=";
-+    sha256 = "sha256-lnYzX4rq3j7rrbD8m0EnrWpbMJD6tqtMVCYu4mlLFCM=";
-   };
- 
-   meta = with lib; {
+On x86_64-darwin:
+```sh
+zoraxy> Building subPackage .
+zoraxy> # imuslab.com/zoraxy/mod/ganserv
+zoraxy> mod/ganserv/authkey.go:22:6: undefined: isAdmin
+zoraxy> mod/ganserv/authkey.go:33:15: undefined: readAuthTokenAsAdmin
+zoraxy> mod/ganserv/authkey.go:43:6: undefined: isAdmin
+zoraxy> mod/ganserv/authkey.go:45:15: undefined: readAuthTokenAsAdmin
+zoraxy> # imuslab.com/zoraxy/mod/sshprox
+zoraxy> mod/sshprox/sshprox.go:124:20: undefined: gotty
+zoraxy> mod/sshprox/sshprox.go:131:22: undefined: gotty
+zoraxy> mod/sshprox/utils.go:28:12: undefined: gotty
+error: builder for '/nix/store/q4dzxb5grjwky5b0g0ymrh6hdnibbx9r-zoraxy-3.1.1.drv' failed with exit code 1;
+```

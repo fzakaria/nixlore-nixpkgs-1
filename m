@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prow: unstable-2020-04-01 -> 0-unstable-2024-08-27
-Date: Wed, 04 Sep 2024 20:05:09 +0000
-Message-ID: <339592.c2329874543@nixpkgs.nixlore.dev>
-In-Reply-To: <339592@nixpkgs.nixlore.dev>
-References: <339592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.14.100 -> 3.14.104
+Date: Wed, 04 Sep 2024 20:06:28 +0000
+Message-ID: <339607.c2329876671@nixpkgs.nixlore.dev>
+In-Reply-To: <339607@nixpkgs.nixlore.dev>
+References: <339607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339592#issuecomment-2329874543
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339607#issuecomment-2329876671
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen can you fix your commit, I don't think it likes the sign-off part. Other than that, it works.
+@NixOS/nixpkgs-merge-bot merge

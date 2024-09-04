@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening Firefox opens Librewolf (if installed)
-Date: Wed, 04 Sep 2024 21:35:27 +0000
-Message-ID: <338537.c2330187188@nixpkgs.nixlore.dev>
-In-Reply-To: <338537@nixpkgs.nixlore.dev>
-References: <338537@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opencv with cuda support
+Date: Wed, 04 Sep 2024 21:41:01 +0000
+Message-ID: <338315.c2330194521@nixpkgs.nixlore.dev>
+In-Reply-To: <338315@nixpkgs.nixlore.dev>
+References: <338315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338537#issuecomment-2330187188
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338315#issuecomment-2330194521
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then session disambiguation doesn't work. Something to fix for Librewolf, not Firefox.
+#339619 would close this; I'm working on it at the moment.
+
+OpenCV 4.10 supports CUDA 12.4+, but we only have 4.9 packaged right now. Not sure how invasive the changes are to support CUDA 12.4+, but if it's a must-have you can try finding the patches and applying them with `overrideAttrs`.

@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: micro-headless (or similar)
-Date: Tue, 03 Sep 2024 23:49:33 +0000
-Message-ID: <338934.c2327640233@nixpkgs.nixlore.dev>
-In-Reply-To: <338934@nixpkgs.nixlore.dev>
-References: <338934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: disable update notification
+Date: Wed, 04 Sep 2024 02:12:20 +0000
+Message-ID: <338703.rc1742895059@nixpkgs.nixlore.dev>
+In-Reply-To: <338703.rc1741201769@nixpkgs.nixlore.dev>
+References: <338703@nixpkgs.nixlore.dev> <338703.rc1741201769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338934#issuecomment-2327640233
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#discussion_r1742895059
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/\ I would suggest a huge load of modifications in your idea, so here is my implementation:  #339368
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -243,6 +243,7 @@ let
+>          --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addDriverRunpath.driverLink}/share" \
+>          --set CHROME_WRAPPER  "google-chrome-$dist" \
+>          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+> +        --add-flags "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'" \
+
+I tried this but the final quoting seemed weird... can you help me with this or maybe we can forgo it for submission?

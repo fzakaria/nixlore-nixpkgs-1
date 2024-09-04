@@ -1,33 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.3 -> 0.4.4
-Date: Wed, 04 Sep 2024 06:13:45 +0000
-Message-ID: <339428.c2328002185@nixpkgs.nixlore.dev>
-In-Reply-To: <339428@nixpkgs.nixlore.dev>
-References: <339428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "e2fsprogs: build fuse2fs on darwin"
+Date: Wed, 04 Sep 2024 06:14:32 +0000
+Message-ID: <339412.c2328003119@nixpkgs.nixlore.dev>
+In-Reply-To: <339412@nixpkgs.nixlore.dev>
+References: <339412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339428#issuecomment-2328002185
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339412#issuecomment-2328003119
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339428` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- openllm
-- openllm.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-
-  6 packages built:
-
-- hatch
-- hatch.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+Okay, the commit landed in `staging-next` now and broke as expected.

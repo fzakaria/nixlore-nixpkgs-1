@@ -1,24 +1,27 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-branchless: fix build
-Date: Wed, 04 Sep 2024 07:38:37 +0000
-Message-ID: <339023.c2328137818@nixpkgs.nixlore.dev>
-In-Reply-To: <339023@nixpkgs.nixlore.dev>
-References: <339023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
+Date: Wed, 04 Sep 2024 07:50:21 +0000
+Message-ID: <338795.rc1743243553@nixpkgs.nixlore.dev>
+In-Reply-To: <338795.rc1741372290@nixpkgs.nixlore.dev>
+References: <338795@nixpkgs.nixlore.dev> <338795.rc1741372290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339023#issuecomment-2328137818
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1743243553
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niklaskorz I don't know if this is a valuable option but we could do something like:
+> diff --git a/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
+> @@ -0,0 +1,60 @@
+> [...]
+> ++++ b/src/process_pipeline.c
+> +@@ -171,7 +171,15 @@ mp_process_find_all_processors(GtkListStore *store)
+> +                         store, &iter, 0, buffer, 1, "(system) postprocess.sh", -1);
+> +         }
+> + 
+> +-        // Check packaged /usr/share/megapixels/postprocess.sh
+> ++        // Check system /run/current-system/sw/share/megapixels/postprocess.sh
+> ++        sprintf(buffer, "/run/current-system/sw/share/megapixels/postprocess.sh");
 
-```nix
-preCheck = lib.optionals stdenv.isDarwin ''
-  # Need an UTF-8 locale for test_I test.
-  export LANG=en_US.UTF-8
-'';
-```
-
-Any thoughts on this approach?
+@donovanglover what do you think?

@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
-Date: Wed, 04 Sep 2024 14:30:22 +0000
-Message-ID: <331580.rc1743915772@nixpkgs.nixlore.dev>
-In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
-References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.python-{watcherclient,zaqarclient,zunclient}: init
+Date: Wed, 04 Sep 2024 19:52:49 +0000
+Message-ID: <331610.c2329854855@nixpkgs.nixlore.dev>
+In-Reply-To: <331610@nixpkgs.nixlore.dev>
+References: <331610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1743915772
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331610#issuecomment-2329854855
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
-> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    installShellFiles
-> -    pandoc
-> -  ];
-> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
->  
->    makeFlags = [
->      "VERSION=${finalAttrs.version}"
-> +    "DESTDIR=${placeholder "out"}"
-
-Yay! The patch was merged!
+Rebased against master branch and solved conflicts

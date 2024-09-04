@@ -1,27 +1,30 @@
-From: "matteo4375" <matteo4375@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: use fhsenv to fix minecraft >1.19 and unmark as broken
-Date: Tue, 03 Sep 2024 21:31:42 +0000
-Message-ID: <326374.rc1742715777@nixpkgs.nixlore.dev>
-In-Reply-To: <326374.rc1741968360@nixpkgs.nixlore.dev>
-References: <326374@nixpkgs.nixlore.dev> <326374.rc1741968360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dendropy: 4.5.1 -> 5.0.2
+Date: Wed, 04 Sep 2024 13:15:54 +0000
+Message-ID: <326199.rc1743775207@nixpkgs.nixlore.dev>
+In-Reply-To: <326199.rc1677255589@nixpkgs.nixlore.dev>
+References: <326199@nixpkgs.nixlore.dev> <326199.rc1677255589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326374#discussion_r1742715777
-X-GitHub-Login: matteo4375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326199#discussion_r1743775207
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
-> @@ -1,12 +1,11 @@
+> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
+> @@ -1,45 +1,47 @@
 > [...]
-> +, fetchzip
->  , nixosTests
->  , copyDesktopItems
->  , makeDesktopItem
-> -, makeWrapper
-> -, wrapGAppsHook3
-> -, gobject-introspection
-> -, jre # old or modded versions of the game may require Java 8 (https://aur.archlinux.org/packages/minecraft-launcher/#pinned-674960)
+> -    "test_findall_multiple"
+> -  ];
+> +  nativeCheckInputs = [ pytestCheckHook ];
+>  
+>    pythonImportsCheck = [ "dendropy" ];
+>  
+> -  meta = with lib; {
+> +  env.DENDROPY_PAUP_EXECUTABLE_PATH = if paupIntegration then lib.getExe paup else "NONE";
 
-Yes, it does work with old minecraft versions because the minecraft launcher automatically downloads the required java runtimes
+The upstream looks like it is running an integration test.
+https://github.com/jeetsukumaran/DendroPy/blob/a27a6d46e5a7e1c9573b3022a18f3005cd8b996e/.github/workflows/ci.yaml#L30-L37
+
+I'm not willing to expose `checkValidity` just for the four tests in this package.

@@ -1,17 +1,20 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auditd: fix service ordering
-Date: Wed, 04 Sep 2024 09:52:56 +0000
-Message-ID: <339465.r2279569779@nixpkgs.nixlore.dev>
-In-Reply-To: <339465@nixpkgs.nixlore.dev>
-References: <339465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
+Date: Wed, 04 Sep 2024 09:53:24 +0000
+Message-ID: <339057.rc1743426291@nixpkgs.nixlore.dev>
+In-Reply-To: <339057.rc1743401346@nixpkgs.nixlore.dev>
+References: <339057@nixpkgs.nixlore.dev> <339057.rc1743401346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339465#pullrequestreview-2279569779
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057#discussion_r1743426291
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+> @@ -1,6 +1,6 @@
+> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
+> +{ buildGo123Module, fetchFromGitHub, lib, installShellFiles }:
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+IMO this doesn't really matter

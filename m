@@ -1,25 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceVars.withoutCheck: init
-Date: Wed, 04 Sep 2024 13:13:35 +0000
-Message-ID: <339303.rc1743770784@nixpkgs.nixlore.dev>
-In-Reply-To: <339303.rc1742456992@nixpkgs.nixlore.dev>
-References: <339303@nixpkgs.nixlore.dev> <339303.rc1742456992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Wed, 04 Sep 2024 13:18:19 +0000
+Message-ID: <339136.c2329023102@nixpkgs.nixlore.dev>
+In-Reply-To: <339136@nixpkgs.nixlore.dev>
+References: <339136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339303#discussion_r1743770784
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#issuecomment-2329023102
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1329,7 +1329,9 @@ with pkgs;
->  
->    replaceDependency = callPackage ../build-support/replace-dependency.nix { };
->  
-> -  replaceVars = callPackage ../build-support/replace-vars { };
-> +  replaceVars = callPackage ../build-support/replace-vars { } // {
-> +    withoutCheck = callPackage ../build-support/replace-vars { doCheck = false; };
-> +  };
-
-All right, I'll do `replaceVarsWith`.
+@ofborg build python312Packages.kaleido python311Packages.kaleido

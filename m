@@ -1,15 +1,27 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ac-library: init at 1.5.1
-Date: Wed, 04 Sep 2024 06:11:37 +0000
-Message-ID: <338071.c2327999699@nixpkgs.nixlore.dev>
-In-Reply-To: <338071@nixpkgs.nixlore.dev>
-References: <338071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfcgal: init at 1.5.2
+Date: Wed, 04 Sep 2024 06:24:21 +0000
+Message-ID: <338058.rc1743138589@nixpkgs.nixlore.dev>
+In-Reply-To: <338058.patch.4cc4221e41b8@nixpkgs.nixlore.dev>
+References: <338058@nixpkgs.nixlore.dev> <338058.patch.4cc4221e41b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338071#issuecomment-2327999699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338058#discussion_r1743138589
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Done.
+> diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    gmp
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  patches = [ ./cmake-fix.patch ];
+> +
+> +  meta = with lib; {
+
+avoid `with lib` here.

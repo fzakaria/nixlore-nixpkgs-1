@@ -1,27 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
-Date: Wed, 04 Sep 2024 11:48:16 +0000
-Message-ID: <338267.rc1743625586@nixpkgs.nixlore.dev>
-In-Reply-To: <338267.rc1737464879@nixpkgs.nixlore.dev>
-References: <338267@nixpkgs.nixlore.dev> <338267.rc1737464879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] taler: 0.12 -> 0.13
+Date: Wed, 04 Sep 2024 12:06:13 +0000
+Message-ID: <338184.c2328794602@nixpkgs.nixlore.dev>
+In-Reply-To: <338184@nixpkgs.nixlore.dev>
+References: <338184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r1743625586
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338184#issuecomment-2328794602
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -312,17 +379,84 @@ let
->      badPlatforms = platforms;
->    };
->  
-> -  checkMetaAttr = k: v:
-> -    if metaTypes?${k} then
-> -      if typeCheck metaTypes.${k} v then
-> +  # Type of a meta.problems.* value
-> +  problemTypes = with lib.types; {
-
-Yes that looks fine :)
-`any (value: v == value) values` could be replaced by `elem v values`
+We should have added aliases to aliases.nix, too, otherwise fine for me.

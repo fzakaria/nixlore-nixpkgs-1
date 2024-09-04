@@ -1,12 +1,12 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.latexrestricted: init at 0.4.0; latexminted: 0.1.0b9 -> 0.1.0b16
-Date: Wed, 04 Sep 2024 17:15:50 +0000
-Message-ID: <339361.rc1744156564@nixpkgs.nixlore.dev>
-In-Reply-To: <339361.rc1742804683@nixpkgs.nixlore.dev>
-References: <339361@nixpkgs.nixlore.dev> <339361.rc1742804683@nixpkgs.nixlore.dev>
+Date: Wed, 04 Sep 2024 17:16:33 +0000
+Message-ID: <339361.rc1744157378@nixpkgs.nixlore.dev>
+In-Reply-To: <339361.rc1743718469@nixpkgs.nixlore.dev>
+References: <339361@nixpkgs.nixlore.dev> <339361.rc1743718469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361#discussion_r1744156564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339361#discussion_r1744157378
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/latexrestricted/default.nix b/pkgs/development/python-modules/latexrestricted/default.nix
 > @@ -0,0 +1,29 @@
 > [...]
-> +  src = fetchPypi {
 > +    inherit pname version;
 > +    hash = "sha256-AMfDTruJKejDdXW98VkeeEwELql5566bsL1SutLDpso=";
 > +  };
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  build-system = [
 > +    setuptools
 > +  ];
+> +
 
 Done.

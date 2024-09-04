@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filesender: 2.48 -> 2.49
-Date: Wed, 04 Sep 2024 09:41:52 +0000
-Message-ID: <339504.patch.b181c313bcee@nixpkgs.nixlore.dev>
-In-Reply-To: <339504@nixpkgs.nixlore.dev>
-References: <339504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-audit-log: 0.2.5 -> 0.3.0
+Date: Wed, 04 Sep 2024 09:42:41 +0000
+Message-ID: <339473.c2328395635@nixpkgs.nixlore.dev>
+In-Reply-To: <339473@nixpkgs.nixlore.dev>
+References: <339473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339504/commits/b181c313bcee62669f8b3afb4f45339cdcbc58e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339473#issuecomment-2328395635
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filesender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 339473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/fi/filesender/package.nix b/pkgs/by-name/fi/filesender/package.nix
-index 6cf4f36fd870..27a6cf73e76b 100644
---- a/pkgs/by-name/fi/filesender/package.nix
-+++ b/pkgs/by-name/fi/filesender/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "filesender";
--  version = "2.48";
-+  version = "2.49";
- 
-   src = fetchFromGitHub {
-     owner = "filesender";
-     repo = "filesender";
-     rev = "filesender-${finalAttrs.version}";
--    hash = "sha256-lXA9XZ5gbfut2EQ5bF2w8rhAEM++8rQseWviKwfRWGk=";
-+    hash = "sha256-GNhborbwV9G2x7pLDyxGVCtTf4AIaMYQGAKNJPzedzo=";
-   };
- 
-   patches = [
+  8 packages marked as broken and skipped:
+
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  28 packages built:
+
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.google-cloud-audit-log
+- python311Packages.google-cloud-audit-log.dist
+- python311Packages.google-cloud-error-reporting
+- python311Packages.google-cloud-error-reporting.dist
+- python311Packages.google-cloud-logging
+- python311Packages.google-cloud-logging.dist
+- python311Packages.orbax-checkpoint
+- python311Packages.orbax-checkpoint.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.google-cloud-audit-log
+- python312Packages.google-cloud-audit-log.dist
+- python312Packages.google-cloud-error-reporting
+- python312Packages.google-cloud-error-reporting.dist
+- python312Packages.google-cloud-logging
+- python312Packages.google-cloud-logging.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist

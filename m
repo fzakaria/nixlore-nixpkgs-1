@@ -1,22 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: disable update notification
-Date: Wed, 04 Sep 2024 19:37:00 +0000
-Message-ID: <338703.rc1744319226@nixpkgs.nixlore.dev>
-In-Reply-To: <338703.rc1741201769@nixpkgs.nixlore.dev>
-References: <338703@nixpkgs.nixlore.dev> <338703.rc1741201769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
+Date: Wed, 04 Sep 2024 19:38:37 +0000
+Message-ID: <338795.rc1744320969@nixpkgs.nixlore.dev>
+In-Reply-To: <338795.rc1741372290@nixpkgs.nixlore.dev>
+References: <338795@nixpkgs.nixlore.dev> <338795.rc1741372290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338703#discussion_r1744319226
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1744320969
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -243,6 +243,7 @@ let
->          --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addDriverRunpath.driverLink}/share" \
->          --set CHROME_WRAPPER  "google-chrome-$dist" \
->          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-> +        --add-flags "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'" \
+> diff --git a/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
+> @@ -0,0 +1,60 @@
+> [...]
+> ++++ b/src/process_pipeline.c
+> +@@ -171,7 +171,15 @@ mp_process_find_all_processors(GtkListStore *store)
+> +                         store, &iter, 0, buffer, 1, "(system) postprocess.sh", -1);
+> +         }
+> + 
+> +-        // Check packaged /usr/share/megapixels/postprocess.sh
+> ++        // Check system /run/current-system/sw/share/megapixels/postprocess.sh
+> ++        sprintf(buffer, "/run/current-system/sw/share/megapixels/postprocess.sh");
 
-I pushed the change and rebased to latest master. Please test this change. ([example](https://github.com/NixOS/nixpkgs/pull/319126#issuecomment-2329773287))
+Done.

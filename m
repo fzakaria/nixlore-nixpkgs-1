@@ -1,42 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-bigtable: 2.24.0 -> 2.26.0
-Date: Wed, 04 Sep 2024 08:23:43 +0000
-Message-ID: <339477.patch.fada3fac4751@nixpkgs.nixlore.dev>
-In-Reply-To: <339477@nixpkgs.nixlore.dev>
-References: <339477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1223 -> 3.0.1224
+Date: Wed, 04 Sep 2024 08:25:13 +0000
+Message-ID: <339475.c2328229772@nixpkgs.nixlore.dev>
+In-Reply-To: <339475@nixpkgs.nixlore.dev>
+References: <339475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339477/commits/fada3fac47515a83007d769d115525b3af23dbb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339475#issuecomment-2328229772
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-bigtable/blob/v2.26.0/CHANGELOG.md
----
- .../python-modules/google-cloud-bigtable/default.nix       | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 339475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-index 116e83effc96..91896114390e 100644
---- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-@@ -17,14 +17,15 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigtable";
--  version = "2.24.0";
-+  version = "2.26.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-rOdfYso8UtZhnU/3rtmCEpyuUIuvd22BszMT9PnqXtQ=";
-+    pname = "google_cloud_bigtable";
-+    inherit version;
-+    hash = "sha256-g88QrbMzNISzme+uWk0kEhfBiFxj/bmwTCaTAXYrGLc=";
-   };
- 
-   build-system = [ setuptools ];
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

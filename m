@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nakoo" <nakoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: stable2407-1 -> stable2407-2
-Date: Wed, 04 Sep 2024 15:20:48 +0000
-Message-ID: <339014.merged.1725463248@nixpkgs.nixlore.dev>
-In-Reply-To: <339014@nixpkgs.nixlore.dev>
-References: <339014@nixpkgs.nixlore.dev>
+Subject: Re: fonts broken for some applications
+Date: Wed, 04 Sep 2024 15:33:32 +0000
+Message-ID: <338933.c2329390083@nixpkgs.nixlore.dev>
+In-Reply-To: <338933@nixpkgs.nixlore.dev>
+References: <338933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339014
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338933#issuecomment-2329390083
+X-GitHub-Login: nakoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c37eef00301f549db49492f840f8de96075547b.
+> The fix should be making its way to channels very soon.
+
+Is there a PR tracker related to this?

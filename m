@@ -1,32 +1,111 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_nixel_4.1.0_=E2=86=92_5.1.1?=
-Date: Wed, 04 Sep 2024 03:29:14 +0000
-Message-ID: <339404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDotnetModule: inherit enableParallelBuilding
+Date: Wed, 04 Sep 2024 03:34:45 +0000
+Message-ID: <339335.c2327846718@nixpkgs.nixlore.dev>
+In-Reply-To: <339335@nixpkgs.nixlore.dev>
+References: <339335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339404
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339335#issuecomment-2327846718
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: nixel
-- Latest released version: 5.1.1
-- Current version on the unstable channel: 4.1.0
-- Current version on the stable/release channel: 4.1.0
+Result of `nixpkgs-review pr 339335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  93 packages built:
 
-Notify maintainers
-@kamadorueda 
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/339404
+- ArchiSteamFarm
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- azure-functions-core-tools
+- beatsabermodmanager
+- bicep
+- blendfarm
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-outdated
+- eventstore
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nexusmods-app
+- nexusmods-app-unfree
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- parabolic
+- pbm
+- pinta
+- ps3-disc-dumper
+- pupdate
+- recyclarr
+- retrospy
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- sonarr
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tone
+- torrentstream
+- wasabibackend
+- wiseunpacker
+- xivlauncher

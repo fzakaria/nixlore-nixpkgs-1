@@ -1,29 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
-Date: Wed, 04 Sep 2024 23:39:04 +0000
-Message-ID: <339619.rc1744622459@nixpkgs.nixlore.dev>
-In-Reply-To: <339619.rc1744617600@nixpkgs.nixlore.dev>
-References: <339619@nixpkgs.nixlore.dev> <339619.rc1744617600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
+Date: Wed, 04 Sep 2024 23:45:45 +0000
+Message-ID: <339643.rc1744626459@nixpkgs.nixlore.dev>
+In-Reply-To: <339643.patch.00a43d7d03a4@nixpkgs.nixlore.dev>
+References: <339643@nixpkgs.nixlore.dev> <339643.patch.00a43d7d03a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#discussion_r1744622459
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643#discussion_r1744626459
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-> @@ -304,192 +308,196 @@ effectiveStdenv.mkDerivation {
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -2017,10 +2017,12 @@ The following rules are desired to be respected:
 > [...]
-> +    (cmakeBool "OPENCV_ENABLE_PKG_CONFIG" true)
-> +    (cmakeBool "WITH_IPP" enableIpp)
-> +    (cmakeBool "WITH_TIFF" enableTIFF)
-> +    (cmakeBool "WITH_WEBP" enableWebP)
-> +    (cmakeBool "WITH_JPEG" enableJPEG)
-> +    (cmakeBool "WITH_PNG" enablePNG)
-> +    (cmakeBool "WITH_OPENEXR" enableEXR)
-> +    (cmakeBool "WITH_OPENJPEG" enableJPEG2000)
+> -  It is highly recommended to specify the current default version to enable
+> -  automatic build by ofborg.
+> +* Commit names of Python libraries must reflect that they are Python
+> +  libraries (e.g. `python311Packages.numpy: 1.11 -> 1.12`).
+> +* The current default version of python should be included
+> +  in commit messages to enable automatic builds by ofborg.
+> +  For example `python311Packages.numpy: 1.11 -> 1.12` should be used rather
+> +  than `python3Packages.numpy: 1.11 -> 1.12`.
 
-I really need to get better about making stacked PRs, sorry about that :l
+IIRC, this is out of date ~~and ofborg will build both package sets if you use `python3Packages`~~ (not sure if this was ever true). Therefore this advice is actually counterproductive.
 
-I'd also like a shirt with something like "Nixpkgs? More like *Nitspkgs*!"
+Disclaimer: I have not verified this recently.

@@ -1,71 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperion-ng: 2.0.14 -> 2.0.16
-Date: Thu, 05 Sep 2024 09:37:19 +0000
-Message-ID: <339753.patch.b745b4f77cf3@nixpkgs.nixlore.dev>
-In-Reply-To: <339753@nixpkgs.nixlore.dev>
-References: <339753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtest: 1.14.0 -> 1.15.2
+Date: Thu, 05 Sep 2024 09:39:11 +0000
+Message-ID: <339754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339753/commits/b745b4f77cf3d6ec227aed31302065b5f974a2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339754
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/hyperion-ng/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix                 | 4 +---
- 2 files changed, 5 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/video/hyperion-ng/default.nix b/pkgs/applications/video/hyperion-ng/default.nix
-index 00c2467624b8..50c00e03c4ef 100644
---- a/pkgs/applications/video/hyperion-ng/default.nix
-+++ b/pkgs/applications/video/hyperion-ng/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub
- , cmake, wrapQtAppsHook, perl
- , flatbuffers, protobuf, mbedtls
--, hidapi, libcec, libusb1
-+, alsa-lib, hidapi, libcec, libusb1
- , libX11, libxcb, libXrandr, python3
- , qtbase, qtserialport, qtsvg, qtx11extras
- , withRPiDispmanx ? false, libraspberrypi
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hyperion.ng";
--  version = "2.0.14";
-+  version = "2.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "hyperion-project";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Y1PZ+YyPMZEX4fBpMG6IVT1gtXR9ZHlavJMCQ4KAenc=";
-+    hash = "sha256-nQPtJw9DOKMPGI5trxZxpP+z2PYsbRKqOQEyaGzvmmA=";
-     # needed for `dependencies/external/`:
-     # * rpi_ws281x` - not possible to use as a "system" lib
-     # * qmdnsengine - not in nixpkgs yet
-@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
-+    alsa-lib
-     hidapi
-     libusb1
-     libX11
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 327ad752c650..3cbf8f5f0ab4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30663,9 +30663,7 @@ with pkgs;
- 
-   hydroxide = callPackage ../applications/networking/hydroxide { };
- 
--  hyperion-ng = libsForQt5.callPackage ../applications/video/hyperion-ng {
--    protobuf = protobuf_21;
--  };
-+  hyperion-ng = libsForQt5.callPackage ../applications/video/hyperion-ng { };
- 
-   hyperledger-fabric = callPackage ../tools/misc/hyperledger-fabric { };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339754
+base-commit: 2968039179b07caa2550c7889347f6ee30c5dba4

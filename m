@@ -1,49 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: cherry-pick fixes for software rendering fallback
-Date: Thu, 05 Sep 2024 08:41:57 +0000
-Message-ID: <339741.patch.02a4d9a72848@nixpkgs.nixlore.dev>
-In-Reply-To: <339741@nixpkgs.nixlore.dev>
-References: <339741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: 1.3.10 -> 1.3.11
+Date: Thu, 05 Sep 2024 08:42:32 +0000
+Message-ID: <339740.c2330948263@nixpkgs.nixlore.dev>
+In-Reply-To: <339740@nixpkgs.nixlore.dev>
+References: <339740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339741/commits/02a4d9a728489f78a8265d84c6fd6c1057f449d1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339740#issuecomment-2330948263
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Result of `nixpkgs-review pr 339740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index dc722d44243f..3593faa13edb 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -6,6 +6,7 @@
- , expat
- , fetchCrate
- , fetchFromGitLab
-+, fetchpatch
- , file
- , flex
- , glslang
-@@ -139,6 +140,18 @@ in stdenv.mkDerivation {
- 
-   patches = [
-     ./opencl.patch
-+
-+    # dril/swrast fixes
-+    # FIXME: remove when backported upstream
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/06d417af80bc1f171cadc338e63a7aa75c877754.diff";
-+      hash = "sha256-JbrygyjtgNcQlggv1X+3HWf4WRWdtyeEvg3jwthEspM=";
-+    })
-+
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/56ac37845487b62f495428b0f20d145489f621e2.diff";
-+      hash = "sha256-J6P7k6SuOqRzmeqiiAc+QgBDp5nIBY+sPwvnQ+hlCW8=";
-+    })
-   ];
- 
-   postPatch = ''
+  20 packages built:
+
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python311Packages.rioxarray
+- python311Packages.rioxarray.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist
+- python312Packages.rioxarray
+- python312Packages.rioxarray.dist

@@ -1,22 +1,29 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove myself from maintainer list of packages I don't use anymore
-Date: Thu, 05 Sep 2024 21:44:25 +0000
-Message-ID: <339910.rc1746191035@nixpkgs.nixlore.dev>
-In-Reply-To: <339910.patch.3732e94603ad@nixpkgs.nixlore.dev>
-References: <339910@nixpkgs.nixlore.dev> <339910.patch.3732e94603ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
+Date: Thu, 05 Sep 2024 21:44:28 +0000
+Message-ID: <339874.rc1746191070@nixpkgs.nixlore.dev>
+In-Reply-To: <339874.patch.7b69d089ca4c@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev> <339874.patch.7b69d089ca4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339910#discussion_r1746191035
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#discussion_r1746191070
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pius/default.nix b/pkgs/tools/security/pius/default.nix
-> @@ -36,6 +36,5 @@ python3Packages.buildPythonApplication {
->      license = lib.licenses.gpl2Only;
->  
->      platforms = lib.platforms.gnu ++ lib.platforms.linux;
-> -    maintainers = with lib.maintainers; [ kierdavis ];
+> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+> @@ -34,6 +40,66 @@ in {
+> [...]
+> +            -v no \
+> +            -w "$WINDOW" \
+> +            -c "$CONTAINER" \
+> +            -q "$QUALITY" \
+> +            -k "$CODEC" \
+> +            -ac "$AUDIO_CODEC" \
+> +            -a "$AUDIO" \
+> +            -a "''${AUDIO_DEVICE:-$(${lib.getExe' pkgs.pulseaudio "pactl"} get-default-sink).monitor}" \
 
-The maintainers attribute should be kept when removing yourself from each list
+pactl is no longer needed to use the default audio output device, the string "default_output" can now be used (this has also been fixed in the upstream systemd service file).
+If you set AUDIO_DEVICE default value to default_output on line 66 then this line can be changed to -a "$AUDIO_DEVICE".
+The above -a "$AUDIO" also doesn't do anything in this case so it can be removed.

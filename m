@@ -1,52 +1,51 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: switch to `switch-to-configuration-ng` by default
-Date: Thu, 05 Sep 2024 08:17:14 +0000
-Message-ID: <339727.c2330897734@nixpkgs.nixlore.dev>
-In-Reply-To: <339727@nixpkgs.nixlore.dev>
-References: <339727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmpi: fix cross eval, clean up
+Date: Thu, 05 Sep 2024 08:17:45 +0000
+Message-ID: <339736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727#issuecomment-2330897734
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339736
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To make sure that all the tests still pass, we could (ab)use the python-test-refactoring hydra jobset.
+## Description of changes
 
-We discussed this on Matrix and the conclusion was:
+Fix `error: makeWrapper/makeShellWrapper must be in nativeBuildInputs.` during cross eval. Some dependencies won't build so this doesn't fix the actual build completely but it's a small improvement nonetheless.
 
-1. The `switchTest{,Ng}` test is already pretty comprehensive.
-2. If this blocks the channel then we revert.
-3. If all the channel blockers pass then any failure in the remaining non‐blocking tests probably isn’t catastrophic (otherwise it ought to be a channel blocker).
-4. In the worst case of 3, we roll back and things outside the happy path are broken for a few days; pretty standard for NixOS.
+And I don't see why we need `autoconf` here? There are no autoconf scripts, it's not in the dependency list in the README and the script itself doesn't call out to it / check for it?
 
-I don’t have any objection to doing a Hydra jobset, but I also personally think that it’s probably not necessary. This rewrite is pretty well‐scoped and well‐tested and the channel‐blocking tests are there as a stopgap. I expect most likely nothing to break from this, as opposed to something like the upcoming systemd stage 1 change, which I would be shocked if it didn’t break *someone’s* configuration, so I personally consider this change low on the cowboy scale given the amount of care that has gone into the new implementation and its opt‐in availability.
+## Things done
 
-> Won't this change break `nixos-rebuild` for current users of `switch-to-configuration-ng`?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-No. The old behaviour is:
+---
 
-* nothing set: Perl program
-* `enable = false`: no program
-* `enable = true`: Perl program
-* `enableNg = false`: Perl program
-* `enableNg = true`: error
-* `enable = false` and `enableNg = false`: no program
-* `enable = false` and `enableNg = true`: Rust program
-* `enable = true` and `enableNg = true`: error
-* `enable = true` and `enableNg = false`: Perl program
+Add a :+1: [reaction] to [pull requests you find important].
 
-We make it so that the two options don’t conflict; instead, `enableNg` takes priority if both are set, and defaults to `enable`. With changes in bold, the new behaviour is:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-* nothing set: **Rust program**
-* `enable = false`: no program
-* `enable = true`: **Rust program**
-* `enableNg = false`: Perl program
-* `enableNg = true`: **Rust program**
-* `enable = false` and `enableNg = false`: no program
-* `enable = false` and `enableNg = true`: Rust program
-* `enable = true` and `enableNg = true`: **Rust program**
-* `enable = true` and `enableNg = false`: Perl program
-
-So this should maintain compatibility with every previous configuration, except that the default choice has changed. If you can think of a better way to describe this in the commit message I can try to amend it, but it’s a little subtle.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339736
+base-commit: 2495ff4bfa35bd99a3096f766d06cfc9f591708b

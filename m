@@ -1,37 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/perlless: remove redundant `system.switch.enableNg`
-Date: Thu, 05 Sep 2024 07:07:10 +0000
-Message-ID: <339727.patch.866a8e220c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/doc/perlless: remove outdated warning
+Date: Thu, 05 Sep 2024 07:07:11 +0000
+Message-ID: <339727.patch.a5cfd68cb192@nixpkgs.nixlore.dev>
 In-Reply-To: <339727@nixpkgs.nixlore.dev>
 References: <339727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727/commits/866a8e220c20d46cfd25417dd2645de44464d5d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727/commits/a5cfd68cb1924b961be5cf2d86d9ac6cbe58fa5b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now on by default.
 ---
- nixos/modules/profiles/perlless.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ nixos/doc/manual/configuration/profiles/perlless.section.md | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
-index cb98895743d5..c331a9088267 100644
---- a/nixos/modules/profiles/perlless.nix
-+++ b/nixos/modules/profiles/perlless.nix
-@@ -2,13 +2,6 @@
+diff --git a/nixos/doc/manual/configuration/profiles/perlless.section.md b/nixos/doc/manual/configuration/profiles/perlless.section.md
+index bf055971cfc4..9ee70ed3b49c 100644
+--- a/nixos/doc/manual/configuration/profiles/perlless.section.md
++++ b/nixos/doc/manual/configuration/profiles/perlless.section.md
+@@ -1,11 +1,5 @@
+ # Perlless {#sec-perlless}
  
- {
- 
--  # switch-to-configuration-ng reimplements switch-to-configuration, but
--  # without perl.
--  system.switch = lib.mkDefault {
--    enable = false;
--    enableNg = true;
--  };
+-::: {.warning}
+-If you enable this profile, you will NOT be able to switch to a new
+-configuration and thus you will not be able to rebuild your system with
+-nixos-rebuild!
+-:::
 -
-   # Remove perl from activation
-   boot.initrd.systemd.enable = lib.mkDefault true;
-   system.etc.overlay.enable = lib.mkDefault true;
+ Render your system completely perlless (i.e. without the perl interpreter). This
+ includes a mechanism so that your build fails if it contains a Nix store path
+ that references the string "perl".

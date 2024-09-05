@@ -1,19 +1,19 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2Packages.idris2Lsp: fix cross eval
-Date: Thu, 05 Sep 2024 14:22:29 +0000
-Message-ID: <339737.r2283228048@nixpkgs.nixlore.dev>
-In-Reply-To: <339737@nixpkgs.nixlore.dev>
-References: <339737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] jujutsu: refactor, add emily to maintainers
+Date: Thu, 05 Sep 2024 14:23:13 +0000
+Message-ID: <339702.r2283230227@nixpkgs.nixlore.dev>
+In-Reply-To: <339702@nixpkgs.nixlore.dev>
+References: <339702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339737#pullrequestreview-2283228048
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339702#pullrequestreview-2283230227
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+I absolutely despise every aesthetic choice made by nixfmt and absolutely reject it everywhere on my own codebases. But I'll live with it here I guess.
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

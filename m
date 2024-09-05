@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpcap: 1.10.4 -> 1.10.5
-Date: Thu, 05 Sep 2024 12:43:37 +0000
-Message-ID: <339181.r2282890033@nixpkgs.nixlore.dev>
-In-Reply-To: <339181@nixpkgs.nixlore.dev>
-References: <339181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] modules/virtualisation: add shared options, merge various diskSize options
+Date: Thu, 05 Sep 2024 12:57:16 +0000
+Message-ID: <339535.c2331614789@nixpkgs.nixlore.dev>
+In-Reply-To: <339535@nixpkgs.nixlore.dev>
+References: <339535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339181#pullrequestreview-2282890033
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339535#issuecomment-2331614789
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Uh yeah finally someone is doing that :D It was on my TODO list since I started working on nixos-generators ;)

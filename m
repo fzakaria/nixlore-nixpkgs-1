@@ -1,15 +1,15 @@
-From: "luiswirth" <luiswirth@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fonts broken for some applications
-Date: Thu, 05 Sep 2024 13:19:49 +0000
-Message-ID: <338933.c2331667016@nixpkgs.nixlore.dev>
-In-Reply-To: <338933@nixpkgs.nixlore.dev>
-References: <338933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.62.1 -> 1.66.1
+Date: Thu, 05 Sep 2024 13:38:29 +0000
+Message-ID: <338875.merged.1725543509@nixpkgs.nixlore.dev>
+In-Reply-To: <338875@nixpkgs.nixlore.dev>
+References: <338875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338933#issuecomment-2331667016
-X-GitHub-Login: luiswirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338875
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This did fix many of my applications. But wezterm is for instance still broken... So this issue is not fully fixed.
+Merged into staging as 41cab8fa0a4b0878a734716281d0cb4bcb978ee3.

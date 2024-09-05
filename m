@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.blocksat-cli: 2.4.6 -> 2.4.7
-Date: Thu, 05 Sep 2024 20:20:43 +0000
-Message-ID: <339793.merged.1725567643@nixpkgs.nixlore.dev>
-In-Reply-To: <339793@nixpkgs.nixlore.dev>
-References: <339793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_16: 16.1.4 -> 16.2.0
+Date: Thu, 05 Sep 2024 20:23:35 +0000
+Message-ID: <339830.c2332567657@nixpkgs.nixlore.dev>
+In-Reply-To: <339830@nixpkgs.nixlore.dev>
+References: <339830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339793
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339830#issuecomment-2332567657
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51a01039039d411c49ee2ab81ce3c005b51bd810.
+@kieeps, welcome aboard! :) You've done everything correctly. I was merely wondering aloud in case someone with access to the bot knows what's up.
+The next steps are: possibly another maintainer will review a different architecture, and then a merger will merge. There are no specific timelines, but there is a thread on the discourse you can post to get more eyes on the PR if there is ever a time when no one reviews within a reasonable period.

@@ -1,17 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.3.16 -> 0.3.18
-Date: Thu, 05 Sep 2024 13:14:54 +0000
-Message-ID: <339588.r2283024808@nixpkgs.nixlore.dev>
-In-Reply-To: <339588@nixpkgs.nixlore.dev>
-References: <339588@nixpkgs.nixlore.dev>
+Subject: Re: moonlight-qt: incorrect window decorations on GNOME (nixos unstable)
+Date: Thu, 05 Sep 2024 13:19:45 +0000
+Message-ID: <339608.c2331666869@nixpkgs.nixlore.dev>
+In-Reply-To: <339608@nixpkgs.nixlore.dev>
+References: <339608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339588#pullrequestreview-2283024808
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339608#issuecomment-2331666869
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It seems the problem is not specific to moonlight-qt, more like a configuration problem. The issue should be closed?
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+I'm not a Gnome user, so I don't really know about the details. Perhaps you could ask on https://discourse.nixos.org?

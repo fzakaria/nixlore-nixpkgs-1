@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ctypesgen: init at 1.1.1
-Date: Thu, 05 Sep 2024 06:14:02 +0000
-Message-ID: <339719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ctypesgen: init at 1.1.1
+Date: Thu, 05 Sep 2024 06:14:03 +0000
+Message-ID: <339719.patch.85bbba4a1826@nixpkgs.nixlore.dev>
+In-Reply-To: <339719@nixpkgs.nixlore.dev>
+References: <339719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339719/commits/85bbba4a182609170fe7f97ba7aa84cad3592616
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,74 @@ Content-Transfer-Encoding: 8bit
 Pure-python wrapper generator for ctypes
 
 https://github.com/ctypesgen/ctypesgen
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ctypesgen/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ctypesgen/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339719
-base-commit: b963959f2d46bfc1ea436890ba21b59a77599a10
+diff --git a/pkgs/development/python-modules/ctypesgen/default.nix b/pkgs/development/python-modules/ctypesgen/default.nix
+new file mode 100644
+index 000000000000..7eea6b726717
+--- /dev/null
++++ b/pkgs/development/python-modules/ctypesgen/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  unittestCheckHook,
++  pythonOlder,
++  setuptools-scm,
++  setuptools,
++  toml,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "ctypesgen";
++  version = "1.1.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "ctypesgen";
++    repo = "ctypesgen";
++    rev = "refs/tags/${version}";
++    hash = "sha256-TwIWPellmjMpTGQ+adJBLNMdAqB0kLOMl4YAubvXKqo=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++    toml
++    wheel
++  ];
++
++  # Various compiler errors
++  doCheck = false;
++
++  pythonImportsCheck = [ "ctypesgen" ];
++
++  meta = with lib; {
++    description = "Pure-python wrapper generator for ctypes";
++    homepage = "https://github.com/ctypesgen/ctypesgen";
++    changelog = "https://github.com/ctypesgen/ctypesgen/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53d67680d8da..c0c58de9c748 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2700,6 +2700,8 @@ self: super: with self; {
+     ctranslate2-cpp = pkgs.ctranslate2;
+   };
+ 
++  ctypesgen = callPackage ../development/python-modules/ctypesgen { };
++
+   cu2qu = callPackage ../development/python-modules/cu2qu { };
+ 
+   customtkinter = callPackage ../development/python-modules/customtkinter { };

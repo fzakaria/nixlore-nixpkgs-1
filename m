@@ -1,15 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2Packages.idris2Lsp: fix cross eval
-Date: Thu, 05 Sep 2024 14:25:36 +0000
-Message-ID: <339737.c2331828414@nixpkgs.nixlore.dev>
-In-Reply-To: <339737@nixpkgs.nixlore.dev>
-References: <339737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] jujutsu: refactor, add emily to maintainers
+Date: Thu, 05 Sep 2024 14:28:47 +0000
+Message-ID: <339702.c2331838521@nixpkgs.nixlore.dev>
+In-Reply-To: <339702@nixpkgs.nixlore.dev>
+References: <339702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339737#issuecomment-2331828414
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339702#issuecomment-2331838521
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, do you mind updating the PR title and commit message to reflect the package in question living at `idris2Packages.idris2Lsp` relative to the top level rather than `idris2-lsp`?
+I have plenty of bones to pick with the style, but it’ll get swept up in the treewide before 24.11 anyway, so might as well bite the bullet now :)
+
+(I think the “new files must be formatted” CI lint would complain if I hadn’t done it, anyway, given the `pkgs/by-name` move.)

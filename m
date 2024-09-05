@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mistral-rs: 0.1.18 -> 0.3.0
-Date: Tue, 03 Sep 2024 10:32:16 +0000
-Message-ID: <323788.r2277045367@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 11:36:38 +0000
+Message-ID: <323788.merged.1725536198@nixpkgs.nixlore.dev>
 In-Reply-To: <323788@nixpkgs.nixlore.dev>
 References: <323788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323788#pullrequestreview-2277045367
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323788
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as 50ffdeb609aed85136b6ba70cebed62f31d12e01.

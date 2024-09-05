@@ -1,10 +1,12 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "paumr" <paum@bdisk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alot: v0.10 -> v0.11
-Date: Thu, 05 Sep 2024 16:31:05 +0000
-Message-ID: <339844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alot: v0.10 -> v0.11
+Date: Thu, 05 Sep 2024 16:31:06 +0000
+Message-ID: <339844.patch.53f3f689bea6@nixpkgs.nixlore.dev>
+In-Reply-To: <339844@nixpkgs.nixlore.dev>
+References: <339844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339844/commits/53f3f689bea6a05c8aa1c04ab5177c2f5488913a
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,57 @@ notable changes:
 - the project moved from `setup.py` to `pyproject`
 - `setuptools-scm` was introduced as a build dependency
 - `notmuch` is now used in the unittests
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/alot/default.nix         | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339844
-base-commit: 41120cbe97a9c617c79f321f022a0aec654b6c55
+diff --git a/pkgs/applications/networking/mailreaders/alot/default.nix b/pkgs/applications/networking/mailreaders/alot/default.nix
+index 9fb1732c788b..97fa3a8f8618 100644
+--- a/pkgs/applications/networking/mailreaders/alot/default.nix
++++ b/pkgs/applications/networking/mailreaders/alot/default.nix
+@@ -5,12 +5,14 @@
+ , gnupg
+ , gawk
+ , procps
++, notmuch
+ , withManpage ? false
+ }:
+ 
+ with python311.pkgs; buildPythonApplication rec {
+   pname = "alot";
+-  version = "0.10";
++  version = "0.11";
++  pyproject = true;
+ 
+   outputs = [
+     "out"
+@@ -23,8 +25,8 @@ with python311.pkgs; buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "pazz";
+     repo = "alot";
+-    rev = version;
+-    sha256 = "sha256-1reAq8X9VwaaZDY5UfvcFzHDKd71J88CqJgH3+ANjis=";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-mXaRzl7260uxio/BQ36BCBxgKhl1r0Rc6PwFZA8qNqc=";
+   };
+ 
+   postPatch = ''
+@@ -32,7 +34,9 @@ with python311.pkgs; buildPythonApplication rec {
+       --replace /usr/share "$out/share"
+   '';
+ 
+-  nativeBuildInputs = lib.optional withManpage sphinx;
++  nativeBuildInputs = [
++    setuptools-scm
++  ] ++ lib.optional withManpage sphinx;
+ 
+   propagatedBuildInputs = [
+     configobj
+@@ -53,6 +57,7 @@ with python311.pkgs; buildPythonApplication rec {
+     mock
+     procps
+     pytestCheckHook
++    notmuch
+   ];
+ 
+   postBuild = lib.optionalString withManpage [

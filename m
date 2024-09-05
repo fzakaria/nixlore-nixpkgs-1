@@ -1,17 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
-Date: Thu, 05 Sep 2024 13:42:06 +0000
-Message-ID: <338768.c2331719037@nixpkgs.nixlore.dev>
-In-Reply-To: <338768@nixpkgs.nixlore.dev>
-References: <338768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hdf5plugin: 4.4.0 -> 5.0.0
+Date: Thu, 05 Sep 2024 14:10:29 +0000
+Message-ID: <338913.merged.1725545429@nixpkgs.nixlore.dev>
+In-Reply-To: <338913@nixpkgs.nixlore.dev>
+References: <338913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2331719037
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338913
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the changes. I noticed we already have passthru assigned, so maybe it would be worth while putting the update script there rather than having separate passthru entry? Or is there a reason why you went this way?
-
-No reason at all, I put them together now :)
+Merged into master as f0010d7d7eb371013af0340569ecaa068bfdf2b9.

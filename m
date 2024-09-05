@@ -1,19 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "xd50more" <xd50more@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: 2.5.1-unstable-2024-08-18 -> 2.5.1-unstable-2024-09-06
-Date: Thu, 05 Sep 2024 15:37:33 +0000
-Message-ID: <339820.r2283444559@nixpkgs.nixlore.dev>
-In-Reply-To: <339820@nixpkgs.nixlore.dev>
-References: <339820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayland support dolphin
+Date: Thu, 05 Sep 2024 15:37:58 +0000
+Message-ID: <339831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339820#pullrequestreview-2283444559
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339831
+X-GitHub-Login: xd50more
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+qtwayland client side is the wayland platform plugin, provides a way to run Qt applications as Wayland clients without this, Qt applications only work on x11/xwayland
 
-This is fast! LGTM.
-
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339831
+base-commit: 0400761fcc25c4cc9755d45aa5e67163b5b09aae

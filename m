@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3PackagesWithNumpy2: init
-Date: Thu, 05 Sep 2024 03:49:36 +0000
-Message-ID: <339657.c2330540398@nixpkgs.nixlore.dev>
-In-Reply-To: <339657@nixpkgs.nixlore.dev>
-References: <339657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] jujutsu: refactor, add emily to maintainers
+Date: Thu, 05 Sep 2024 03:51:11 +0000
+Message-ID: <339702.c2330541536@nixpkgs.nixlore.dev>
+In-Reply-To: <339702@nixpkgs.nixlore.dev>
+References: <339702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339657#issuecomment-2330540398
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339702#issuecomment-2330541536
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there a lot of expected breakages from the Numpy 2 upgrade? In that case this package set might also be a great to have so that breakages can be seen on Hydra. People depending  on Numpy 2 would be incentivised to use it and submit fixes for breakages.
+> cc @bbigras – did you want to co‐maintain this?
+
+Yeah, you can add me as a maintainer too. :)

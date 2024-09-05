@@ -1,58 +1,98 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "Konstantin Astafurov" <konstantin.astafurov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] akku: 1.1.0 -> 1.1.0-unstable-2024-03-03
-Date: Thu, 05 Sep 2024 17:27:17 +0000
-Message-ID: <339857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akku: 1.1.0 -> 1.1.0-unstable-2024-03-03
+Date: Thu, 05 Sep 2024 17:27:18 +0000
+Message-ID: <339857.patch.5fbe9b6e9190@nixpkgs.nixlore.dev>
+In-Reply-To: <339857@nixpkgs.nixlore.dev>
+References: <339857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339857/commits/5fbe9b6e9190854cc5bde6fdf3dfb85bcec5fcbf
 X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-closes #339501
-
-cc @nagy @rc-zb
-
-Running akku prints guile warnings in this format:
-`WARNING: (guile-user): imported module (rnrs) overrides core binding `<something>'`
-
-There was a PR to address this in the main repo: https://gitlab.com/akkuscm/akku/-/merge_requests/7, merged Feb 8, 2021, which was after the version we're currently using (v1.1.0, released on Feb 6). I bumped akku to 1.1.0-unstable-2024-03-03, and that removed the guile-user warnings.
-
-However, one thing to consider: akkuPackages.akku is still on v1.1.0. Should I override the akkuDerivation's src to bump it as well?
-
-## Things done
-I built all the akkuPackages on x86_64-linux.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/akku/akku.nix    | 18 ++++++------------
+ .../package-management/akku/akkuDerivation.nix |  3 +--
+ .../package-management/akku/overrides.nix      |  9 ++++++---
+ 3 files changed, 13 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339857
-base-commit: 458c073712070ab3287fe2aa3fdee0aed93d0847
+diff --git a/pkgs/tools/package-management/akku/akku.nix b/pkgs/tools/package-management/akku/akku.nix
+index 40d5b8e15633..3b205776d0d3 100644
+--- a/pkgs/tools/package-management/akku/akku.nix
++++ b/pkgs/tools/package-management/akku/akku.nix
+@@ -1,26 +1,20 @@
+-{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, guile, curl, substituteAll }:
++{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, git, guile, curl }:
+ stdenv.mkDerivation rec {
+   pname = "akku";
+-  version = "1.1.0";
++  version = "1.1.0-unstable-2024-03-03";
+ 
+   src = fetchFromGitLab {
+     owner = "akkuscm";
+     repo = "akku";
+-    rev = "v${version}";
+-    sha256 = "1pi18aamg1fd6f9ynfl7zx92052xzf0zwmhi2pwcwjs1kbah19f5";
++    rev = "cb996572fe0dbe74a42d2abeafadffaea2bf8ae3";
++    sha256 = "sha256-6xqASnFxzz0yE5oJnh15SOB74PVrVkMVwS3PwKAmgks=";
+   };
+ 
+-  patches = [
+-    # substitute libcurl path
+-    (substituteAll {
+-      src = ./hardcode-libcurl.patch;
+-      libcurl = "${curl.out}/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary}";
+-    })
+-  ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+-  buildInputs = [ guile ];
++  # akku calls curl commands
++  buildInputs = [ guile curl git ];
+ 
+   # Use a dummy package index to boostrap Akku
+   preBuild = ''
+diff --git a/pkgs/tools/package-management/akku/akkuDerivation.nix b/pkgs/tools/package-management/akku/akkuDerivation.nix
+index 1c34518ad5c9..5b4609c3abaa 100644
+--- a/pkgs/tools/package-management/akku/akkuDerivation.nix
++++ b/pkgs/tools/package-management/akku/akkuDerivation.nix
+@@ -18,8 +18,7 @@ stdenv.mkDerivation ({
+     # only install the project
+     rm -f Akku.lock Akku.manifest
+ 
+-    # build, filter out guile warnings
+-    akku install 2>&1 | grep -v "\(guile-user\)" - | cat
++    akku install
+ 
+     # make sure akku metadata is present during testing and onwards
+     echo $PWD $CHEZSCHEMELIBDIRS \
+diff --git a/pkgs/tools/package-management/akku/overrides.nix b/pkgs/tools/package-management/akku/overrides.nix
+index 4b72545d91a4..8617a3bdb5fc 100644
+--- a/pkgs/tools/package-management/akku/overrides.nix
++++ b/pkgs/tools/package-management/akku/overrides.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, akku, curl, git, substituteAll }:
++{ stdenv, lib, akku, curl, git }:
+ let
+   joinOverrides =
+     overrides: pkg: old:
+@@ -39,11 +39,14 @@ in
+   };
+ 
+   akku = joinOverrides [
++    # uses chez
+     (addToBuildInputs [ curl git ])
+     (pkg: old: {
+-      # hardcode-libcurl
+-      patches = akku.patches;
++      # bump akku to 1.1.0-unstable-2024-03-03
++      src = akku.src;
+     })
++    # not a tar archive
++    (pkg: old: removeAttrs old [ "unpackPhase" ])
+   ];
+ 
+   # circular dependency on wak-trc-testing !?

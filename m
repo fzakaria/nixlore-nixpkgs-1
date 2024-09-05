@@ -1,51 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pikepdf: 9.1.1 -> 9.2.1
-Date: Thu, 05 Sep 2024 01:16:17 +0000
-Message-ID: <339669.patch.897b3162c511@nixpkgs.nixlore.dev>
-In-Reply-To: <339669@nixpkgs.nixlore.dev>
-References: <339669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
+Date: Thu, 05 Sep 2024 01:19:22 +0000
+Message-ID: <339643.rc1744683136@nixpkgs.nixlore.dev>
+In-Reply-To: <339643.rc1744626459@nixpkgs.nixlore.dev>
+References: <339643@nixpkgs.nixlore.dev> <339643.rc1744626459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339669/commits/897b3162c511dee343f7896ca3aa33a2f0b4a418
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643#discussion_r1744683136
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v9.1.1...v9.2.1
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -2017,10 +2017,12 @@ The following rules are desired to be respected:
+> [...]
+> -  It is highly recommended to specify the current default version to enable
+> -  automatic build by ofborg.
+> +* Commit names of Python libraries must reflect that they are Python
+> +  libraries (e.g. `python311Packages.numpy: 1.11 -> 1.12`).
+> +* The current default version of python should be included
+> +  in commit messages to enable automatic builds by ofborg.
+> +  For example `python311Packages.numpy: 1.11 -> 1.12` should be used rather
+> +  than `python3Packages.numpy: 1.11 -> 1.12`.
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v9.2.1/docs/releasenotes/version9.rst
----
- pkgs/development/python-modules/pikepdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 2f3ace4dd7e5..da280313c9e9 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "9.1.1";
-+  version = "9.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -33,14 +33,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pikepdf";
-     repo = "pikepdf";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     # The content of .git_archival.txt is substituted upon tarball creation,
-     # which creates indeterminism if master no longer points to the tag.
-     # See https://github.com/jbarlow83/OCRmyPDF/issues/841
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-++je4tKnXr504Yl9VBH9dc9fycDrMstRN5hu4s/oe9w=";
-+    hash = "sha256-k50Wg/JvHgOULocUsYRjYH+q1M+5DTFLBZzHC6io+To=";
-   };
- 
-   patches = [
+I have been checking python libraries for over a year and have never had it work. Maybe they missed that someone ran it manually.
+People don't read much documentation, but they often ask reviewers to show them documentation.
+It needs to be clearly stated to avoid unnecessary discussion.

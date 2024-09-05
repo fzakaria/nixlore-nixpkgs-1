@@ -1,15 +1,20 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.25.0 -> 1.28.0
-Date: Thu, 05 Sep 2024 14:42:51 +0000
-Message-ID: <339769.c2331881821@nixpkgs.nixlore.dev>
-In-Reply-To: <339769@nixpkgs.nixlore.dev>
-References: <339769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nomachine-client: 8.4.2 -> 8.13.1
+Date: Thu, 05 Sep 2024 14:43:25 +0000
+Message-ID: <339815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339769#issuecomment-2331881821
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339815
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly I wasn't able to reproduce the `rollup` build failure when building on Darwin. Let me poke at it for a minute on my Linux laptop since the currently known fix is so fragile.
+Bot-based backport to `release-24.05`, triggered by a label in #330789.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339815
+base-commit: 42c150fca4656860e9646bb65dde317275fd6c0c

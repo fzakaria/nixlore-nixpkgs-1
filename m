@@ -1,19 +1,27 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: fix cross-compiling to armv7
-Date: Thu, 05 Sep 2024 20:15:20 +0000
-Message-ID: <339822.r2283996851@nixpkgs.nixlore.dev>
-In-Reply-To: <339822@nixpkgs.nixlore.dev>
-References: <339822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocstrings-python: 1.10.9 -> 1.11.1
+Date: Thu, 05 Sep 2024 20:15:31 +0000
+Message-ID: <339893.c2332555095@nixpkgs.nixlore.dev>
+In-Reply-To: <339893@nixpkgs.nixlore.dev>
+References: <339893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339822#pullrequestreview-2283996851
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339893#issuecomment-2332555095
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 339893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, also ofborg's build is successful
+  9 packages built:
 
-Reviewed-by: Kamillaova <Kamillaova@users.noreply.github.com>
+- netbox (netbox_3_7)
+- python311Packages.mkdocstrings-python
+- python311Packages.mkdocstrings-python.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.mkdocstrings-python
+- python312Packages.mkdocstrings-python.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist

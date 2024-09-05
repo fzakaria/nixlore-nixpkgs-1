@@ -1,23 +1,66 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gex: refactor
-Date: Thu, 05 Sep 2024 19:36:37 +0000
-Message-ID: <339540.rc1746069116@nixpkgs.nixlore.dev>
-In-Reply-To: <339540.patch.22ec7eeb94ce@nixpkgs.nixlore.dev>
-References: <339540@nixpkgs.nixlore.dev> <339540.patch.22ec7eeb94ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.asyncssh: 2.15.0 -> 2.17.0
+Date: Thu, 05 Sep 2024 19:42:59 +0000
+Message-ID: <339462.c2332504831@nixpkgs.nixlore.dev>
+In-Reply-To: <339462@nixpkgs.nixlore.dev>
+References: <339462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339540#discussion_r1746069116
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339462#issuecomment-2332504831
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gex/package.nix b/pkgs/by-name/ge/gex/package.nix
-> @@ -29,9 +32,6 @@ rustPlatform.buildRustPackage rec {
->        darwin.apple_sdk.frameworks.Security
->      ];
->  
-> -  # force the libgit2-sys crate to use the system libgit2 library
-> -  LIBGIT2_NO_VENDOR = 1;
+Result of `nixpkgs-review pr 339462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-can you point to upstream `git2-rs` why we don't need this? my understanding is that this env needs to be set otherwise libgit2 will be compiled from vendored sources in the libgit2-sys crate
+  48 packages built:
+
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- home-assistant-component-tests.androidtv
+- home-assistant-component-tests.asuswrt
+- python311Packages.aioasuswrt
+- python311Packages.aioasuswrt.dist
+- python311Packages.asyncssh
+- python311Packages.asyncssh.dist
+- python311Packages.dvc
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.gto
+- python311Packages.gto.dist
+- python311Packages.scmrepo
+- python311Packages.scmrepo.dist
+- python311Packages.spyder
+- python311Packages.spyder.dist
+- python311Packages.sshfs
+- python311Packages.sshfs.dist
+- python312Packages.aioasuswrt
+- python312Packages.aioasuswrt.dist
+- python312Packages.asyncssh
+- python312Packages.asyncssh.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-ssh
+- python312Packages.dvc-ssh.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.gto
+- python312Packages.gto.dist
+- python312Packages.scmrepo
+- python312Packages.scmrepo.dist
+- spyder (python312Packages.spyder)
+- spyder.dist (python312Packages.spyder.dist)
+- python312Packages.sshfs
+- python312Packages.sshfs.dist

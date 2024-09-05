@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mailchecker: 6.0.5 -> 6.0.8
-Date: Thu, 05 Sep 2024 19:57:33 +0000
-Message-ID: <339885.patch.746d9c2d3024@nixpkgs.nixlore.dev>
-In-Reply-To: <339885@nixpkgs.nixlore.dev>
-References: <339885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos: support dm-verity"
+Date: Thu, 05 Sep 2024 19:57:51 +0000
+Message-ID: <339886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339885/commits/746d9c2d30246a1b99321ac0bf6e8c638b99dc96
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339886
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FGRibreau/mailchecker/blob/v6.0.8/CHANGELOG.md
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#336983
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index 2216aa7937cd..1ade04030dc1 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "6.0.5";
-+  version = "6.0.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jdcewXJO8I83zvAKb4UbKmuQC4SUbtS5H+RmFDTNwcI=";
-+    hash = "sha256-3Og42v2DAquCPvzL6sRnKbs5nZuAO2AWa+UkltWR43Y=";
-   };
- 
-   build-system = [ setuptools ];
+@nikstur and I had some thoughts on the PR that we didn't get to share in the original PR before it was merged. It seems easiest to just revert it and get the changes in after some discussion.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339886
+base-commit: 8edc668914d98186a4d63dd649c189b3458cf10a

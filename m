@@ -1,17 +1,21 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "pacjo" <pacjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desed: init at 1.2.1
-Date: Thu, 05 Sep 2024 14:02:01 +0000
-Message-ID: <339759.c2331767970@nixpkgs.nixlore.dev>
-In-Reply-To: <339759@nixpkgs.nixlore.dev>
-References: <339759@nixpkgs.nixlore.dev>
+Subject: Re: moonlight-qt: incorrect window decorations on GNOME (nixos unstable)
+Date: Thu, 05 Sep 2024 14:14:24 +0000
+Message-ID: <339608.c2331797703@nixpkgs.nixlore.dev>
+In-Reply-To: <339608@nixpkgs.nixlore.dev>
+References: <339608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339759#issuecomment-2331767970
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339608#issuecomment-2331797703
+X-GitHub-Login: pacjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since [SoptikHa2/desed#29](https://github.com/SoptikHa2/desed/pull/29) is merged I recommend bumping to the latest unstable. This allows us to drop the vendored lock file.
+> It seems the problem is not specific to moonlight-qt, more like a configuration problem. The issue should be closed?
 
-Nice! Does this look ok? https://github.com/NixOS/nixpkgs/compare/3aaf20d1803f6ff04d17971a2c65baf311dd2612..110e5ec788e56608f9aa35f1df4f539c09808985
+I think so.
+
+> I'm not a Gnome user, so I don't really know about the details. Perhaps you could ask on https://discourse.nixos.org/?
+
+Sure, thanks for the suggestion.

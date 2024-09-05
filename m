@@ -1,31 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magicard-cups-driver: init at 1.4.0
-Date: Thu, 05 Sep 2024 14:13:54 +0000
-Message-ID: <338852.rc1745627528@nixpkgs.nixlore.dev>
-In-Reply-To: <338852.patch.573794c4f9be@nixpkgs.nixlore.dev>
-References: <338852@nixpkgs.nixlore.dev> <338852.patch.573794c4f9be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-skip: init at 1.0.1
+Date: Thu, 05 Sep 2024 14:14:13 +0000
+Message-ID: <339027.c2331797283@nixpkgs.nixlore.dev>
+In-Reply-To: <339027@nixpkgs.nixlore.dev>
+References: <339027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338852#discussion_r1745627528
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339027#issuecomment-2331797283
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magicard-cups-driver/package.nix b/pkgs/by-name/ma/magicard-cups-driver/package.nix
-> @@ -0,0 +1,171 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "magicard-cups-driver";
-> +  version = "1.4.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://f08ddbe93aa02eaf9a6c-f08cd513e3a8c914f4f8f62af1786149.ssl.cf3.rackcdn.com/magicard_ltd-linux_driver-${version}.tar.gz";
-> +    hash = "sha256-OAdpxnGMqVcf3bEtYQ9PACZFJvq8gzhGxuBBnliwoso=";
+@SuperSandro2000 any chance we could make progress on this (the remaining CI action seems to be stuck, and there are no tests anyway)?
 
-with changing the fetcher the hash also changes
-
-```suggestion
-    hash = "sha256-1k2Twn1JBizw/tzQ0xF1uJIecblRd6VurB7FAUop5F0=;
-```
+If you're not convinced by my message above, imagine the following scenario (which has happened to me multiple times with other packages): a user wants a new commit from upstream, but they haven't done a release with it, and the nixpkgs package follows its release cycle, so they have to override the src themself. If there were dependencies introduced since the last release, they would have to add those too, and if the dependencies are hardcoded, instead of being an attribute, the user would have to override the postPatch phase (copying and modifying the original), which, in my opinion, is bad.

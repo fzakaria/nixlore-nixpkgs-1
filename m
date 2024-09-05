@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] project-lemonlime: init at 0.3.5
-Date: Wed, 04 Sep 2024 12:22:21 +0000
-Message-ID: <329904.c2328837249@nixpkgs.nixlore.dev>
-In-Reply-To: <329904@nixpkgs.nixlore.dev>
-References: <329904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.34 -> 1.35
+Date: Thu, 05 Sep 2024 00:20:07 +0000
+Message-ID: <329781.c2330364231@nixpkgs.nixlore.dev>
+In-Reply-To: <329781@nixpkgs.nixlore.dev>
+References: <329781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329904#issuecomment-2328837249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329781#issuecomment-2330364231
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1942
+This will need a rebase.

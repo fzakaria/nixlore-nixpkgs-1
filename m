@@ -1,17 +1,17 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
-Date: Tue, 03 Sep 2024 19:07:34 +0000
-Message-ID: <324248.r2278255623@nixpkgs.nixlore.dev>
-In-Reply-To: <324248@nixpkgs.nixlore.dev>
-References: <324248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ranger: make ueberzug default for image preview
+Date: Thu, 05 Sep 2024 14:25:25 +0000
+Message-ID: <324319.c2331827959@nixpkgs.nixlore.dev>
+In-Reply-To: <324319@nixpkgs.nixlore.dev>
+References: <324319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#pullrequestreview-2278255623
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324319#issuecomment-2331827959
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please solve merge conflicts.
 
-Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>
+@smancill should be good now

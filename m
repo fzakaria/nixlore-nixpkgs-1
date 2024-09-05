@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 4
-Date: Thu, 05 Sep 2024 19:35:56 +0000
-Message-ID: <335631.c2332494252@nixpkgs.nixlore.dev>
-In-Reply-To: <335631@nixpkgs.nixlore.dev>
-References: <335631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-static-sites-client: 1.0.026911 -> 19449a00c0269fefc8f29a6d01801c4b19308181
+Date: Thu, 05 Sep 2024 20:30:47 +0000
+Message-ID: <335758.c2332578676@nixpkgs.nixlore.dev>
+In-Reply-To: <335758@nixpkgs.nixlore.dev>
+References: <335758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631#issuecomment-2332494252
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335758#issuecomment-2332578676
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey -- unlike part 3, I did review this.
+> Is the suspiciously looking build number expected?
+
+Looks so.

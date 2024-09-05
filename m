@@ -1,17 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python311Packages.{torch,torch-bin}: 2.4.0 -> 2.4.1
-Date: Thu, 05 Sep 2024 17:51:03 +0000
-Message-ID: <339642.r2283729522@nixpkgs.nixlore.dev>
-In-Reply-To: <339642@nixpkgs.nixlore.dev>
-References: <339642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] go: Backport go 1.23 to nixos-24.05
+Date: Thu, 05 Sep 2024 17:54:53 +0000
+Message-ID: <339654.c2332325169@nixpkgs.nixlore.dev>
+In-Reply-To: <339654@nixpkgs.nixlore.dev>
+References: <339654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339642#pullrequestreview-2283729522
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339654#issuecomment-2332325169
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> One thing, there is no single commit that I can pick to cherry pick.
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Then you may need to cherry-pick multiple commits. That's fine, but creating an entirely new commit on the release-* branch isn't.

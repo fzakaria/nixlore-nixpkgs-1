@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: fix advanced-git-search-nvim override
-Date: Thu, 05 Sep 2024 09:55:11 +0000
-Message-ID: <339742.c2331101768@nixpkgs.nixlore.dev>
-In-Reply-To: <339742@nixpkgs.nixlore.dev>
-References: <339742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_2: 2.2.5 -> 2.2.6
+Date: Thu, 05 Sep 2024 09:55:32 +0000
+Message-ID: <339696.c2331102433@nixpkgs.nixlore.dev>
+In-Reply-To: <339696@nixpkgs.nixlore.dev>
+References: <339696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339742#issuecomment-2331101768
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339696#issuecomment-2331102433
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for adding the check. `nixpkgs-review pr 339742` fails though. Probably because the plugin needs to call those freaking `setup` function or because it cant find a dependency. Depending on your motivation let's fix (maybe nvimRequireCheck is easier to run) or get rid of the check.
+> looks like a lot 6.11 compat merged as well … maybe good enough to compile with 6.11 for `zfs-unstable`’s maximum version for the bold?
+
+I don't think that's a good idea, maybe OpenZFS team had a reason not to mark it compatible with 6.11

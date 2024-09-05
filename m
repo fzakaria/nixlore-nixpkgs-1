@@ -1,17 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
-Date: Thu, 05 Sep 2024 14:12:27 +0000
-Message-ID: <339805.c2331793301@nixpkgs.nixlore.dev>
-In-Reply-To: <339805@nixpkgs.nixlore.dev>
-References: <339805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-appconfiguration: 1.6.0 -> 1.7.1
+Date: Thu, 05 Sep 2024 14:12:57 +0000
+Message-ID: <339801.c2331794484@nixpkgs.nixlore.dev>
+In-Reply-To: <339801@nixpkgs.nixlore.dev>
+References: <339801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805#issuecomment-2331793301
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339801#issuecomment-2331794484
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think it might make sense to set `OPENSSL_NO_VENDOR` (and other ubiquitous vendoring variables) by default in the Rust hooks to help prevent this kind of thing before we actually fix Rust packaging?
+Result of `nixpkgs-review pr 339801` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, I think it should be in cargoSetupHook.
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python311Packages.azure-appconfiguration
+- python311Packages.azure-appconfiguration.dist
+- python312Packages.azure-appconfiguration
+- python312Packages.azure-appconfiguration.dist

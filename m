@@ -1,17 +1,22 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextflow: 22.10.6 -> 24.08.0-edge + remove buildFHSEnv + compile from source + add tests
-Date: Thu, 05 Sep 2024 07:03:16 +0000
-Message-ID: <339197.c2330760328@nixpkgs.nixlore.dev>
-In-Reply-To: <339197@nixpkgs.nixlore.dev>
-References: <339197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: build with `buildGo123Module`
+Date: Thu, 05 Sep 2024 07:18:33 +0000
+Message-ID: <339057.rc1744933840@nixpkgs.nixlore.dev>
+In-Reply-To: <339057.rc1743401346@nixpkgs.nixlore.dev>
+References: <339057@nixpkgs.nixlore.dev> <339057.rc1743401346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#issuecomment-2330760328
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339057#discussion_r1744933840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, and upon further testing, not using `buildFSHEnv` doesn't work :(
+> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+> @@ -1,6 +1,6 @@
+> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
+> +{ buildGo123Module, fetchFromGitHub, lib, installShellFiles }:
 
-EDIT: It does now.
+For normal packages yes, go is backwards compatible, but packages that deeply go into the compile process like linters may compile but sometimes don't properly work and need a fix because some internal changed.
+
+Also if we need to wait for a few days and updates to some packages, the point of a buildGoModule_latest twingles.

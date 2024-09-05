@@ -1,39 +1,52 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 2.9.7 -> 2.9.10
-Date: Thu, 05 Sep 2024 16:25:14 +0000
-Message-ID: <339840.patch.8275caf0b488@nixpkgs.nixlore.dev>
-In-Reply-To: <339840@nixpkgs.nixlore.dev>
-References: <339840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-es: fix missing node_modules directories
+Date: Thu, 05 Sep 2024 16:25:52 +0000
+Message-ID: <339841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339840/commits/8275caf0b488e8bdfae595124e428ee9404f3b88
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339841
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.haproxy.org/download/2.9/src/CHANGELOG
+## Description of changes
 
-Fixes: CVE-2024-45506
+Fixes runtime error where some dependencies cannot be found in `node_modules` due to broken symlinks: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-2186894801
+
+It's possible to fix this in npm-install-hooks itself: https://github.com/NixOS/nixpkgs/pull/333759.
+However I haven't gotten a response yet, so I created this workaround to get the package fixed without any risk of breaking other packages.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index 225c4b1c8cd9..118f9631fa67 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -29,11 +29,11 @@ let
-   sslPkg = sslPkgs.${sslLibrary};
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "2.9.7";
-+  version = "2.9.10";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-0aClbwCKjS8Ae8DDffaylSUg0fTd4zuNOAJxDlFYwTE=";
-+    hash = "sha256-xWG3XhAxE13Hc8e7ru725T0koqzNJ6DrzliDzbEmQMA=";
-   };
- 
-   buildInputs = [ sslPkg zlib libxcrypt ]
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339841
+base-commit: 41120cbe97a9c617c79f321f022a0aec654b6c55

@@ -1,16 +1,32 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Ithvr" <Ithvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sunshine module does not autostart
-Date: Thu, 05 Sep 2024 20:16:32 +0000
-Message-ID: <339865.c2332556722@nixpkgs.nixlore.dev>
-In-Reply-To: <339865@nixpkgs.nixlore.dev>
-References: <339865@nixpkgs.nixlore.dev>
+Subject: Package request: Apple Music Desktop
+Date: Thu, 05 Sep 2024 20:16:44 +0000
+Message-ID: <339897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339865#issuecomment-2332556722
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339897
+X-GitHub-Login: Ithvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is expected behavior -- pretty the unit will not start if it's just enabled after the target is reached -- it will either need to be started manually, or the system (or DE) will need to be restarted to re-trigger everything needed for the target.
-@Scrumplex thoughts on if this seems reasonable?
+**Project description**
+
+An Electron app that provides a native Apple Music experience for Linux
+
+**Metadata**
+
+* homepage URL: https://github.com/Alex313031/apple-music-desktop
+* source URL: https://github.com/Alex313031/apple-music-desktop
+* license: bsd.
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339897

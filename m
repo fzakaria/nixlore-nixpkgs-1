@@ -1,53 +1,42 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: 2407 -> 2409
-Date: Thu, 05 Sep 2024 09:58:38 +0000
-Message-ID: <339762.patch.288c1b49af4b@nixpkgs.nixlore.dev>
-In-Reply-To: <339762@nixpkgs.nixlore.dev>
-References: <339762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.2 -> 1.7.4
+Date: Thu, 05 Sep 2024 10:01:07 +0000
+Message-ID: <339761.c2331115497@nixpkgs.nixlore.dev>
+In-Reply-To: <339761@nixpkgs.nixlore.dev>
+References: <339761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339762/commits/288c1b49af4bc3ef3cdcfe2edd22406f5c05a8c2
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339761#issuecomment-2331115497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dolphin-emu/dolphin/compare/refs/tags/2407...2409
----
- pkgs/applications/emulators/dolphin-emu/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 339761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
-index 3ba6288a9887..123ca313ec85 100644
---- a/pkgs/applications/emulators/dolphin-emu/default.nix
-+++ b/pkgs/applications/emulators/dolphin-emu/default.nix
-@@ -50,17 +50,18 @@
- , moltenvk
- , OpenGL
- , VideoToolbox
-+, xcbuild
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolphin-emu";
--  version = "2407";
-+  version = "2409";
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-8W4KyIj+rhDkWnQogjpzlEJVo3HJenfpWKimSyMGN7c=";
-+    hash = "sha256-x4ZtV/5bwUjcmdYneG7n7uFVyPmYj0sD8TXEqsqbUFU=";
-     fetchSubmodules = true;
-   };
- 
-@@ -70,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     wrapQtAppsHook
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    xcbuild # for plutil
-   ];
- 
-   buildInputs = [
+  24 packages built:
+
+- ghdorker
+- ghdorker.dist
+- python311Packages.execnb
+- python311Packages.execnb.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.fastcore
+- python311Packages.fastcore.dist
+- python311Packages.fastdownload
+- python311Packages.fastdownload.dist
+- python311Packages.ghapi
+- python311Packages.ghapi.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist

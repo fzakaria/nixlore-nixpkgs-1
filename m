@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notation: 1.1.1 -> 1.2.0
-Date: Thu, 05 Sep 2024 11:05:09 +0000
-Message-ID: <338121.c2331238607@nixpkgs.nixlore.dev>
-In-Reply-To: <338121@nixpkgs.nixlore.dev>
-References: <338121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
+Date: Thu, 05 Sep 2024 11:28:46 +0000
+Message-ID: <338267.rc1745293759@nixpkgs.nixlore.dev>
+In-Reply-To: <338267.rc1744672101@nixpkgs.nixlore.dev>
+References: <338267@nixpkgs.nixlore.dev> <338267.rc1744672101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338121#issuecomment-2331238607
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r1745293759
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -372,7 +444,56 @@ let
+> [...]
+> -  checkMeta = meta: optionals config.checkMeta (concatMap (attr: checkMetaAttr attr meta.${attr}) (attrNames meta));
+> +  checkMeta = meta: optionals config.checkMeta (concatMap (attr: checkMetaAttr attr meta.${attr}) (attrNames meta)
+> +
+> +    # Extended checks for problems, as they do not fit the module system
+> +    ++ lib.optionals (meta ? problems) (
+> +
+> +      # Check problem kinds are correct
+> +      lib.pipe meta.problems [
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4519
+What could be used to have better performance whilst keeping the same or similar functionality ?

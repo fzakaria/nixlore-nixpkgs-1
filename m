@@ -1,50 +1,64 @@
-From: "guiguid" <guiguid@users.noreply.github.com>
+From: "Guillaume DELVIT" <guiguidgithub@dgir.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlpage: 0.25.0 -> 0.28.0
-Date: Thu, 05 Sep 2024 17:29:44 +0000
-Message-ID: <339858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlpage 0.25.0 -> 0.28.0
+Date: Thu, 05 Sep 2024 17:29:45 +0000
+Message-ID: <339858.patch.001a3c1c2198@nixpkgs.nixlore.dev>
+In-Reply-To: <339858@nixpkgs.nixlore.dev>
+References: <339858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339858/commits/001a3c1c219830bd6d20c156e7723f5e867ac69c
 X-GitHub-Login: guiguid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update SQLPage to [0.28.0 release](https://github.com/lovasoa/SQLpage/releases)
-with apexcharts@3.52.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sqlpage/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339858
-base-commit: 4764ce988357a7f7ce0b4a562145977c5efbc712
+diff --git a/pkgs/servers/sqlpage/default.nix b/pkgs/servers/sqlpage/default.nix
+index f0372b926fc8..c7c06a6d50c4 100644
+--- a/pkgs/servers/sqlpage/default.nix
++++ b/pkgs/servers/sqlpage/default.nix
+@@ -11,8 +11,8 @@
+ 
+ let
+   apexcharts = fetchurl {
+-    url = "https://cdn.jsdelivr.net/npm/apexcharts@3.50.0/dist/apexcharts.min.js";
+-    hash = "sha256-pLaS+eABqnCs0TLhRUEBQVLeF7RSlW5LjsmS7eV4iKI=";
++    url = "https://cdn.jsdelivr.net/npm/apexcharts@3.52.0/dist/apexcharts.min.js";
++    hash = "sha256-2sxp9+shRA5LMxzhgx+fpeQPIY2ZWgBdt4mp5V2Yn+E=";
+   };
+   tablerCss = fetchurl {
+     url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css";
+@@ -42,18 +42,18 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlpage";
+-  version = "0.25.0";
++  version = "0.28.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lovasoa";
+     repo = "SQLpage";
+     rev = "v${version}";
+-    hash = "sha256-ixxTaJ72EqGqvopcIr/7kRfFyK9p5laAmu7+jR5Tp1I=";
++    hash = "sha256-veqkHjIbR4qENarmXHakDDG4Rxq9mUD/io+dfwaWAqg=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace sqlpage/apexcharts.js \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/apexcharts@3.50.0/dist/apexcharts.min.js */' \
++      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/apexcharts@3.52.0/dist/apexcharts.min.js */' \
+       "$(cat ${apexcharts})"
+     substituteInPlace sqlpage/sqlpage.css \
+       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css */' \
+@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage rec {
+       "$(cat ${tomselect})"
+     '';
+ 
+-  cargoHash = "sha256-yD82/h5dgcvp8OBfAoRfkq+YsauPncaRjfGM7dRQq5E=";
++  cargoHash = "sha256-idX3uU1nSI2a93srlJ1HvKcwVD0C4FmkQKTEYod5qgg=";
+ 
+   nativeBuildInputs = [
+     pkg-config

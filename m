@@ -1,37 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: support dm-verity
-Date: Thu, 05 Sep 2024 16:14:23 +0000
-Message-ID: <336983.rc1745829421@nixpkgs.nixlore.dev>
-In-Reply-To: <336983.rc1744598052@nixpkgs.nixlore.dev>
-References: <336983@nixpkgs.nixlore.dev> <336983.rc1744598052@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 17:01:35 +0000
+Message-ID: <336983.c2332228849@nixpkgs.nixlore.dev>
+In-Reply-To: <336983@nixpkgs.nixlore.dev>
+References: <336983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336983#discussion_r1745829421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336983#issuecomment-2332228849
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/dm-verity.nix b/nixos/modules/system/boot/systemd/dm-verity.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      # dm-verity needs additional udev rules from LVM to work.
-> +      services.lvm.enable = true;
-> +
-> +      # The additional targets and store paths allow users to integrate verity-protected devices
-> +      # through the systemd tooling.
-> +      systemd = {
-> +        additionalUpstreamUnits = [
-> +          # https://github.com/systemd/systemd/blob/main/units/veritysetup-pre.target
+Next time, I'll use "intent to merge in a day" @nikstur, rather than merging immediately.
 
-I think that's my doing, or at least my accidental prompting. When I review, I leave comments where I try to find out what the various constituent parts that are referenced land. Being able to show the research done -- as it were, notes on the margin of the page -- is a critical part of how I review that something is fit for purpose. 
+I do think that the test as currently written has value to me, even if it's not minimal. It's a worked example of how I could configure my own system to use `dm-verity`.
 
-* What does this service/tool do? 
-* Where are its docs? 
-* What other things can it do, other than what this particular PR lights up?
-
-By commenting on the PR and linking the material, I hope to bring it into the conversation, so that others reviewing it might also bring new answers and new questions prompted by the source material.
-
-I **don't** mean by commenting in the view that these URLs and reference material need to land in the source. Having them be clickable in the PR review is enough of a breadcrumb to follow, in my view. 
-
-Though, unlike the view you express above, I don't find them particularly irksome.
+Beyond the value of a minimal test, I think that holding a PR up because of test minimality is the wrong approach. Tests have no backwards compatibility concerns and can be iterated on easily in future PRs. I see that @msanft has already [started on that](https://github.com/NixOS/nixpkgs/pull/339745). The feedback cycle is much more effective with real-world experience in addition to a canned test. As a result, I'd rather get code velocity and some forward movement, _especially_ if the module's options are sane and minimal themselves.

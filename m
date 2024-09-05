@@ -1,19 +1,18 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "xd50more" <xd50more@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nuitka: remove ccache dependency
-Date: Thu, 05 Sep 2024 15:11:11 +0000
-Message-ID: <339804.r2283374861@nixpkgs.nixlore.dev>
-In-Reply-To: <339804@nixpkgs.nixlore.dev>
-References: <339804@nixpkgs.nixlore.dev>
+Subject: Svg support dolphin
+Date: Thu, 05 Sep 2024 15:11:25 +0000
+Message-ID: <339825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339804#pullrequestreview-2283374861
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339825
+X-GitHub-Login: xd50more
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Pretty much no icon themes worked for me. Even breeze did not work. In my opinion it is not obvious that qtsvg needs to be installed separately simply to have normal icon function. I had to waste a lot of time in order to realize i was simply missing a dependency. And no info about it anywhere.
 
-LGTM, thanks.
+fix: qtsvg should be added to dolphin buildinputs.
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339825

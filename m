@@ -1,49 +1,83 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "xinyangli" <lixinyang411@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oidc-agent: reformat code, fix wrong man page location
-Date: Thu, 05 Sep 2024 04:19:06 +0000
-Message-ID: <339707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oidc-agent: reformat code, fix wrong man page location
+Date: Thu, 05 Sep 2024 04:19:07 +0000
+Message-ID: <339707.patch.57737e22bd80@nixpkgs.nixlore.dev>
+In-Reply-To: <339707@nixpkgs.nixlore.dev>
+References: <339707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339707/commits/57737e22bd80c08ebc53cc204f4abd3a2e7108ee
 X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream use wrong install path for man pages on linux ([code](https://github.com/indigo-dc/oidc-agent/blob/8f4ab12af49cc4ae0e7471026ef562d828155dad/Makefile#L116C1-L129C57)). We need to override these with Makefile variables to install man pages in the correct path.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oi/oidc-agent/package.nix | 41 ++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339707
-base-commit: 233f326a0056b87c8eee0340515812a4bc595291
+diff --git a/pkgs/by-name/oi/oidc-agent/package.nix b/pkgs/by-name/oi/oidc-agent/package.nix
+index 2be9a24f7db6..b1e3dcd844ff 100644
+--- a/pkgs/by-name/oi/oidc-agent/package.nix
++++ b/pkgs/by-name/oi/oidc-agent/package.nix
+@@ -1,15 +1,16 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, curl
+-, webkitgtk
+-, libmicrohttpd
+-, libsecret
+-, qrencode
+-, libsodium
+-, pkg-config
+-, help2man
+-, nix-update-script
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  curl,
++  webkitgtk,
++  libmicrohttpd,
++  libsecret,
++  qrencode,
++  libsodium,
++  pkg-config,
++  help2man,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -39,14 +40,23 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [ "PREFIX=$(out)" "BIN_PATH=$(out)" "LIB_PATH=$(out)/lib" ];
++  makeFlags = [
++    "PREFIX=$(out)"
++    "BIN_PATH=$(out)"
++    "PROMPT_BIN_PATH=$(out)"
++    "LIB_PATH=$(out)/lib"
++  ];
+ 
+-  installTargets = [ "install_bin" "install_lib" "install_conf" ];
++  installTargets = [
++    "install_bin"
++    "install_lib"
++    "install_conf"
++  ];
+ 
+   postFixup = ''
+     # Override with patched binary to be used by help2man
+     cp -r $out/bin/* bin
+-    make install_man PREFIX=$out
++    make install_man PREFIX=$out MAN_PATH=$out/share/man PROMPT_MAN_PATH=$out/share/man
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -58,4 +68,3 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+   };
+ }
+-

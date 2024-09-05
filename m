@@ -1,47 +1,141 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Kier Davis" <me@kierdavis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remove myself from maintainer list of packages I don't use anymore
-Date: Thu, 05 Sep 2024 21:14:55 +0000
-Message-ID: <339910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove kierdavis
+Date: Thu, 05 Sep 2024 21:14:56 +0000
+Message-ID: <339910.patch.3732e94603ad@nixpkgs.nixlore.dev>
+In-Reply-To: <339910@nixpkgs.nixlore.dev>
+References: <339910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339910/commits/3732e94603adee495be0bc455fb3b5e38893398a
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                       | 6 ------
+ nixos/modules/services/computing/boinc/client.nix     | 2 +-
+ pkgs/applications/graphics/unigine-valley/default.nix | 2 +-
+ pkgs/development/tools/modd/default.nix               | 2 +-
+ pkgs/games/freesweep/default.nix                      | 2 +-
+ pkgs/games/pysolfc/default.nix                        | 2 +-
+ pkgs/os-specific/linux/intel-ocl/default.nix          | 2 +-
+ pkgs/tools/security/hashcat/default.nix               | 2 +-
+ pkgs/tools/security/pius/default.nix                  | 2 +-
+ 9 files changed, 8 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339910
-base-commit: 546d20c12034ccc0363b3e05a9dd5c7f05953356
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 958948d62b19..36238b2d3581 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10868,12 +10868,6 @@
+     githubId = 8798449;
+     name = "kidsan";
+   };
+-  kierdavis = {
+-    email = "kierdavis@gmail.com";
+-    github = "kierdavis";
+-    githubId = 845652;
+-    name = "Kier Davis";
+-  };
+   kiike = {
+     email = "me@enric.me";
+     github = "kiike";
+diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
+index f5d7ab8d8cb2..f22e6360e0fd 100644
+--- a/nixos/modules/services/computing/boinc/client.nix
++++ b/nixos/modules/services/computing/boinc/client.nix
+@@ -108,6 +108,6 @@ in
+     };
+ 
+     meta = {
+-      maintainers = with lib.maintainers; [kierdavis];
++      maintainers = with lib.maintainers; [ ];
+     };
+   }
+diff --git a/pkgs/applications/graphics/unigine-valley/default.nix b/pkgs/applications/graphics/unigine-valley/default.nix
+index ff6f30b6c5e9..b64f136629ed 100644
+--- a/pkgs/applications/graphics/unigine-valley/default.nix
++++ b/pkgs/applications/graphics/unigine-valley/default.nix
+@@ -130,7 +130,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://unigine.com/products/benchmarks/valley/";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree; # see also: $out/$instPath/documentation/License.pdf
+-    maintainers = [ lib.maintainers.kierdavis ];
++    maintainers = [ ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     mainProgram = "valley";
+   };
+diff --git a/pkgs/development/tools/modd/default.nix b/pkgs/development/tools/modd/default.nix
+index af05842a252d..23116255c0de 100644
+--- a/pkgs/development/tools/modd/default.nix
++++ b/pkgs/development/tools/modd/default.nix
+@@ -20,6 +20,6 @@ buildGoModule rec {
+     mainProgram = "modd";
+     homepage = "https://github.com/cortesi/modd";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ kierdavis ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/games/freesweep/default.nix b/pkgs/games/freesweep/default.nix
+index 6013f17a03a7..5e658947e803 100644
+--- a/pkgs/games/freesweep/default.nix
++++ b/pkgs/games/freesweep/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     mainProgram = "freesweep";
+     homepage = "https://github.com/rwestlund/freesweep";
+     license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ kierdavis ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/games/pysolfc/default.nix b/pkgs/games/pysolfc/default.nix
+index cff2915093e5..8d63aaed9488 100644
+--- a/pkgs/games/pysolfc/default.nix
++++ b/pkgs/games/pysolfc/default.nix
+@@ -106,6 +106,6 @@ python311Packages.buildPythonApplication rec {
+     mainProgram = "pysol.py";
+     homepage = "https://pysolfc.sourceforge.io";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ kierdavis ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/intel-ocl/default.nix b/pkgs/os-specific/linux/intel-ocl/default.nix
+index b1451421d69b..3b83b16cb09e 100644
+--- a/pkgs/os-specific/linux/intel-ocl/default.nix
++++ b/pkgs/os-specific/linux/intel-ocl/default.nix
+@@ -73,6 +73,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://software.intel.com/en-us/articles/opencl-drivers";
+     license = lib.licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = [ lib.maintainers.kierdavis ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
+index dc3a5390da3c..55201b3d8483 100644
+--- a/pkgs/tools/security/hashcat/default.nix
++++ b/pkgs/tools/security/hashcat/default.nix
+@@ -81,6 +81,6 @@ stdenv.mkDerivation rec {
+     homepage    = "https://hashcat.net/hashcat/";
+     license     = licenses.mit;
+     platforms   = platforms.unix;
+-    maintainers = with maintainers; [ felixalbrigtsen kierdavis zimbatm ];
++    maintainers = with maintainers; [ felixalbrigtsen zimbatm ];
+   };
+ }
+diff --git a/pkgs/tools/security/pius/default.nix b/pkgs/tools/security/pius/default.nix
+index aa9687ba3a41..4fedf054a387 100644
+--- a/pkgs/tools/security/pius/default.nix
++++ b/pkgs/tools/security/pius/default.nix
+@@ -36,6 +36,6 @@ python3Packages.buildPythonApplication {
+     license = lib.licenses.gpl2Only;
+ 
+     platforms = lib.platforms.gnu ++ lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ kierdavis ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }

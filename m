@@ -1,17 +1,19 @@
-From: "kieeps" <kieeps@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_16: 16.1.4 -> 16.2.0
-Date: Thu, 05 Sep 2024 20:15:10 +0000
-Message-ID: <339830.c2332554573@nixpkgs.nixlore.dev>
-In-Reply-To: <339830@nixpkgs.nixlore.dev>
-References: <339830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix cross-compiling to armv7
+Date: Thu, 05 Sep 2024 20:15:20 +0000
+Message-ID: <339822.r2283996851@nixpkgs.nixlore.dev>
+In-Reply-To: <339822@nixpkgs.nixlore.dev>
+References: <339822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339830#issuecomment-2332554573
-X-GitHub-Login: kieeps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339822#pullrequestreview-2283996851
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Something seems to be up with the bot. I'm listed as a maintainer for teleport_16, but it seems not to assign any maintainer to reviews for it.
+Approved.
 
-yea i'm not sure how it usually works :D it's my first contrib here so I'm kind of observing and trying to figure out what comes next :)
+LGTM, also ofborg's build is successful
+
+Reviewed-by: Kamillaova <Kamillaova@users.noreply.github.com>

@@ -1,18 +1,19 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2tv-lite: 1.16.1 -> 1.17.0
-Date: Thu, 05 Sep 2024 14:29:16 +0000
-Message-ID: <339809.c2331840578@nixpkgs.nixlore.dev>
-In-Reply-To: <339809@nixpkgs.nixlore.dev>
-References: <339809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.25.0 -> 1.28.0
+Date: Thu, 05 Sep 2024 14:30:10 +0000
+Message-ID: <339769.c2331843066@nixpkgs.nixlore.dev>
+In-Reply-To: <339769@nixpkgs.nixlore.dev>
+References: <339769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339809#issuecomment-2331840578
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339769#issuecomment-2331843066
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually this is a duplicate of (and conflicts with) https://github.com/NixOS/nixpkgs/pull/339810
-so maybe this should be closed.
+Result of `nixpkgs-review pr 339769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Should I do that?
+  1 package built:
+
+- bruno

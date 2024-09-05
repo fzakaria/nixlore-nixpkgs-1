@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.garmin_connect: init at unstable-2024-08-31
-Date: Thu, 05 Sep 2024 10:48:28 +0000
-Message-ID: <338572.c2331207699@nixpkgs.nixlore.dev>
-In-Reply-To: <338572@nixpkgs.nixlore.dev>
-References: <338572@nixpkgs.nixlore.dev>
+Subject: Re: xanmod_stable fails to build with ZFS support.
+Date: Thu, 05 Sep 2024 10:49:14 +0000
+Message-ID: <338764.c2331209012@nixpkgs.nixlore.dev>
+In-Reply-To: <338764@nixpkgs.nixlore.dev>
+References: <338764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338572#issuecomment-2331207699
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338764#issuecomment-2331209012
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI isn't happy with formatting.
+Yeah, I was aware. I did try `pkgs.linuxPackages_xanmod`, which was unfruitful last time I tried.
+
+It would be useful to have an option like `config.boot.zfs.package.latestCompatibleLinuxPackages;`, but for other kernels, via an argument passed to the module. Would that be possible, do you think - maybe I should open an feature request?

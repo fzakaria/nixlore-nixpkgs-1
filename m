@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lxml-html-clean: 0.2.0 -> 0.2.2
-Date: Thu, 05 Sep 2024 06:30:59 +0000
-Message-ID: <339453.merged.1725517859@nixpkgs.nixlore.dev>
-In-Reply-To: <339453@nixpkgs.nixlore.dev>
-References: <339453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.6.11 -> 0.6.12
+Date: Thu, 05 Sep 2024 06:39:34 +0000
+Message-ID: <339269.c2330719879@nixpkgs.nixlore.dev>
+In-Reply-To: <339269@nixpkgs.nixlore.dev>
+References: <339269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339453
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339269#issuecomment-2330719879
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51704cb0080ff047d0dc136203a488aa96b3dea7.
+Result of `nixpkgs-review pr 339269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-llvm-cov

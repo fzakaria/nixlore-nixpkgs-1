@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2411: improve wording of macOS version warning
-Date: Thu, 05 Sep 2024 15:11:46 +0000
-Message-ID: <339587.merged.1725549106@nixpkgs.nixlore.dev>
-In-Reply-To: <339587@nixpkgs.nixlore.dev>
-References: <339587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
+Date: Thu, 05 Sep 2024 15:28:06 +0000
+Message-ID: <339616.c2332015294@nixpkgs.nixlore.dev>
+In-Reply-To: <339616@nixpkgs.nixlore.dev>
+References: <339616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339587
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#issuecomment-2332015294
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74b480507fd77319790f21fe1c9c4d76fc20d979.
+@yunfachi Done. Thanks for review!

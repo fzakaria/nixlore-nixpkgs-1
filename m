@@ -1,21 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 3
-Date: Wed, 04 Sep 2024 22:59:47 +0000
-Message-ID: <335623.c2330291509@nixpkgs.nixlore.dev>
-In-Reply-To: <335623@nixpkgs.nixlore.dev>
-References: <335623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] cargo-tauri.hook: init
+Date: Thu, 05 Sep 2024 00:31:47 +0000
+Message-ID: <335751.rc1744650504@nixpkgs.nixlore.dev>
+In-Reply-To: <335751.rc1742363590@nixpkgs.nixlore.dev>
+References: <335751@nixpkgs.nixlore.dev> <335751.rc1742363590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623#issuecomment-2330291509
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335751#discussion_r1744650504
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @philiptaron how should we continue here? do we consider my script as too bad?
+> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.nix b/pkgs/by-name/ca/cargo-tauri/hook.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +let
+> +  kernelName = stdenv.hostPlatform.parsed.kernel.name;
+> +in
+> +makeSetupHook {
+> +  name = "tauri-hook";
+> +
+> +  propagatedBuildInputs = [
+> +    cargo
 
-The fallout has made me pretty reticent to continue. It takes me about an hour to review these, and I'm provably fallible with the defects that have slipped through. I also have to switch over to $work$ for a bit, so I'm a bit slower than I was before.
-
-My initial idea that 150 commits would be doable was pretty ambitious in retrospect, having reviewed three of these big boys so far. I think I could give a more thorough review if it were down in the ~50 range.
-
-Did you see that I reviewed part 4?
+Yeah I could look at helping @getchoo by adding a comment to this.

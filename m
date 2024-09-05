@@ -1,51 +1,237 @@
-From: "diadatp" <diadatp@users.noreply.github.com>
+From: "diadatp" <git@diadatp.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP Cpp2IL: init at 2022.1.0-pre-release.17
-Date: Thu, 05 Sep 2024 22:07:07 +0000
-Message-ID: <339920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Cpp2IL: init at 2022.1.0-pre-release.17
+Date: Thu, 05 Sep 2024 22:07:08 +0000
+Message-ID: <339920.patch.7f9908aef39e@nixpkgs.nixlore.dev>
+In-Reply-To: <339920@nixpkgs.nixlore.dev>
+References: <339920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339920/commits/7f9908aef39eb3992d3e9b94c1593d27385c7b6b
 X-GitHub-Login: diadatp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This pull request introduces [CPP2IL](https://github.com/SamboyCoding/Cpp2IL), a powerful tool for reverse engineering Unity IL2CPP binaries.
-
-I'm opening this (draft) PR early to work on the packaging publicly. Currently, this PR only packages the main CPP2IL program and does not build or include the plugins. Are there any nixpkgs conventions for handling plugin architectures? I am leaning towards a `withPlugins` type solution.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cpp2il/deps.nix    | 159 +++++++++++++++++++++++++++++
+ pkgs/by-name/cp/cpp2il/package.nix |  45 ++++++++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/cp/cpp2il/deps.nix
+ create mode 100644 pkgs/by-name/cp/cpp2il/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339920
-base-commit: c39e9041e8e371ee72a8e28217d7dd9072cd6ef6
+diff --git a/pkgs/by-name/cp/cpp2il/deps.nix b/pkgs/by-name/cp/cpp2il/deps.nix
+new file mode 100644
+index 000000000000..0d059a510320
+--- /dev/null
++++ b/pkgs/by-name/cp/cpp2il/deps.nix
+@@ -0,0 +1,159 @@
++{ fetchNuGet }:
++[
++  (fetchNuGet {
++    pname = "AsmResolver";
++    version = "6.0.0-beta.1";
++    hash = "sha256-ZW61z6Qmztdy2NaiqxvNcP5RWBIiIO6CWNnqYq0MwoA=";
++  })
++  (fetchNuGet {
++    pname = "AsmResolver.DotNet";
++    version = "6.0.0-beta.1";
++    hash = "sha256-VoTiIr2/r2my6sg2AOEeiqz9vZhWtq5mGaW2Hx90Uo4=";
++  })
++  (fetchNuGet {
++    pname = "AsmResolver.PE";
++    version = "6.0.0-beta.1";
++    hash = "sha256-tTU/flTxRJaC4gkmI/gctqIriGIMntkgTs51TqzcQlg=";
++  })
++  (fetchNuGet {
++    pname = "AsmResolver.PE.File";
++    version = "6.0.0-beta.1";
++    hash = "sha256-hPuFrpcm2VMiYEirsL4kYmAhOzjwjNXUklIfYJEonLo=";
++  })
++  (fetchNuGet {
++    pname = "AssetRipper.CIL";
++    version = "1.1.0";
++    hash = "sha256-cmB+Z9/HddmJPWwUsQFwSdfQiN+PDopa4R/N3aaAAeE=";
++  })
++  (fetchNuGet {
++    pname = "AssetRipper.Gee.External.Capstone";
++    version = "2.3.2";
++    hash = "sha256-IrcwjWUR0hAO2dmDVIFCd82pJYnpnrRrUMd8Z0dcVjk=";
++  })
++  (fetchNuGet {
++    pname = "AssetRipper.Primitives";
++    version = "3.1.2";
++    hash = "sha256-8+ColCmLU5JM3S14ylyGRZE/syuds0+XLO0QHHfNfEM=";
++  })
++  (fetchNuGet {
++    pname = "CommandLineParser";
++    version = "2.9.1";
++    hash = "sha256-ApU9y1yX60daSjPk3KYDBeJ7XZByKW8hse9NRZGcjeo=";
++  })
++  (fetchNuGet {
++    pname = "Disarm";
++    version = "2022.1.0-master.34";
++    hash = "sha256-wSaOu4BCh1IznKQZqTE1KPhQKLzkDYA3EKWrC9No5Kw=";
++    url = "https://nuget.samboy.dev/v3/package/disarm/2022.1.0-master.34/disarm.2022.1.0-master.34.nupkg";
++  })
++  (fetchNuGet {
++    pname = "Iced";
++    version = "1.21.0";
++    hash = "sha256-0xYTYX4935Ejm7yUqMWHhJtCNuj4oqK6Weojl6FIfHo=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.Bcl.HashCode";
++    version = "1.1.1";
++    hash = "sha256-gP6ZhEsjjbmw6a477sm7UuOvGFFTxZYfRE2kKxK8jnc=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.Build.Tasks.Git";
++    version = "8.0.0";
++    hash = "sha256-vX6/kPij8vNAu8f7rrvHHhPrNph20IcufmrBgZNxpQA=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.NET.ILLink.Analyzers";
++    version = "7.0.100-1.23401.1";
++    hash = "sha256-jGyhmj7DZxTv9Hir6YonkpL+SDsRore8Ph4RNN+2q94=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.NET.ILLink.Tasks";
++    version = "7.0.100-1.23401.1";
++    hash = "sha256-n95rHugj0BOtCBvv5209zJ5ttPX0A2+RWLjEwwtxgRA=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.NETCore.Platforms";
++    version = "1.1.0";
++    hash = "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.NETFramework.ReferenceAssemblies";
++    version = "1.0.3";
++    hash = "sha256-FBoJP5DHZF0QHM0xLm9yd4HJZVQOuSpSKA+VQRpphEE=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.NETFramework.ReferenceAssemblies.net472";
++    version = "1.0.3";
++    hash = "sha256-/6ClVwo5+RE5kWTQWB/93vmbXj37ql8iDlziKWm89Xw=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.SourceLink.Common";
++    version = "8.0.0";
++    hash = "sha256-AfUqleVEqWuHE7z2hNiwOLnquBJ3tuYtbkdGMppHOXc=";
++  })
++  (fetchNuGet {
++    pname = "Microsoft.SourceLink.GitHub";
++    version = "8.0.0";
++    hash = "sha256-hNTkpKdCLY5kIuOmznD1mY+pRdJ0PKu2HypyXog9vb0=";
++  })
++  (fetchNuGet {
++    pname = "MonoMod.Backports";
++    version = "1.1.0";
++    hash = "sha256-ruRX10/u+lRfMKr0UMbCVYS/nUK5fzV4+8ujJXBnles=";
++  })
++  (fetchNuGet {
++    pname = "MonoMod.ILHelpers";
++    version = "1.0.1";
++    hash = "sha256-0yOtx1f9V5k+IZx4vu8RQ/Ctw3ICyYAU8XSOefQnVp4=";
++  })
++  (fetchNuGet {
++    pname = "NETStandard.Library";
++    version = "2.0.3";
++    hash = "sha256-Prh2RPebz/s8AzHb2sPHg3Jl8s31inv9k+Qxd293ybo=";
++  })
++  (fetchNuGet {
++    pname = "Pastel";
++    version = "4.2.0";
++    hash = "sha256-gpVgKkbof6Q5azCbyyVXK1fBU2VzMooYt7/OKrml7Cw=";
++  })
++  (fetchNuGet {
++    pname = "PolySharp";
++    version = "1.14.1";
++    hash = "sha256-l6hz+SG+cEO817xTMq4DbJSJVnRe6Ffr+uJGVj/t170=";
++  })
++  (fetchNuGet {
++    pname = "System.Buffers";
++    version = "4.5.1";
++    hash = "sha256-wws90sfi9M7kuCPWkv1CEYMJtCqx9QB/kj0ymlsNaxI=";
++  })
++  (fetchNuGet {
++    pname = "System.Memory";
++    version = "4.5.5";
++    hash = "sha256-EPQ9o1Kin7KzGI5O3U3PUQAZTItSbk9h/i4rViN3WiI=";
++  })
++  (fetchNuGet {
++    pname = "System.Numerics.Vectors";
++    version = "4.4.0";
++    hash = "sha256-auXQK2flL/JpnB/rEcAcUm4vYMCYMEMiWOCAlIaqu2U=";
++  })
++  (fetchNuGet {
++    pname = "System.Numerics.Vectors";
++    version = "4.5.0";
++    hash = "sha256-qdSTIFgf2htPS+YhLGjAGiLN8igCYJnCCo6r78+Q+c8=";
++  })
++  (fetchNuGet {
++    pname = "System.Runtime.CompilerServices.Unsafe";
++    version = "4.5.3";
++    hash = "sha256-lnZMUqRO4RYRUeSO8HSJ9yBHqFHLVbmenwHWkIU20ak=";
++  })
++  (fetchNuGet {
++    pname = "System.Runtime.InteropServices.RuntimeInformation";
++    version = "4.3.0";
++    hash = "sha256-MYpl6/ZyC6hjmzWRIe+iDoldOMW1mfbwXsduAnXIKGA=";
++  })
++  (fetchNuGet {
++    pname = "System.ValueTuple";
++    version = "4.5.0";
++    hash = "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI=";
++  })
++]
+diff --git a/pkgs/by-name/cp/cpp2il/package.nix b/pkgs/by-name/cp/cpp2il/package.nix
+new file mode 100644
+index 000000000000..945c56352e9f
+--- /dev/null
++++ b/pkgs/by-name/cp/cpp2il/package.nix
+@@ -0,0 +1,45 @@
++{
++  buildDotnetModule,
++  dotnetCorePackages,
++  fetchFromGitHub,
++  lib,
++}:
++
++buildDotnetModule (finalAttrs: {
++  pname = "Cpp2IL";
++  version = "2022.1.0-pre-release.17";
++
++  src = fetchFromGitHub {
++    owner = "SamboyCoding";
++    repo = "Cpp2IL";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-1rh62mkphwNVgeNDGaukem/M58gGv7DFvyAMI/QpStI=";
++  };
++
++  nugetDeps = ./deps.nix;
++
++  projectFile = "Cpp2IL/Cpp2IL.csproj";
++
++  dotnet-sdk =
++    with dotnetCorePackages;
++    combinePackages [
++      sdk_6_0
++      sdk_7_0
++      sdk_8_0
++    ];
++
++  dotnet-runtime = dotnetCorePackages.runtime_7_0;
++
++  dotnetInstallFlags = [ "-p:TargetFramework=net7.0" ];
++
++  executables = [ "Cpp2IL" ];
++
++  meta = {
++    description = "Tool to reverse Unity's IL2CPP toolchain";
++    homepage = "https://github.com/SamboyCoding/Cpp2IL";
++    license = lib.licenses.mit;
++    mainProgram = "Cpp2IL";
++    maintainers = with lib.maintainers; [ diadatp ];
++    platforms = lib.platforms.unix;
++  };
++})

@@ -1,49 +1,64 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpv: get rid of that darwin callPackage call
-Date: Thu, 05 Sep 2024 23:20:55 +0000
-Message-ID: <339927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpv: use overrideSDK instead of darwin.apple_sdk_11_0.callPackage
+Date: Thu, 05 Sep 2024 23:20:56 +0000
+Message-ID: <339927.patch.bb9827644bf3@nixpkgs.nixlore.dev>
+In-Reply-To: <339927@nixpkgs.nixlore.dev>
+References: <339927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339927/commits/bb9827644bf3a5dda22918e5aa320dee80ac7486
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Provisory title.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/default.nix | 12 +++---------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339927
-base-commit: d89b0969aca1ccfd66c8440b5e41f6fb4280c8bf
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 5b255be9a1a5..f5b7ed866dab 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -71,6 +71,8 @@
+   xcbuild,
+   zimg,
+ 
++  overrideSDK,
++
+   # Boolean
+   alsaSupport ? stdenv.isLinux,
+   archiveSupport ? true,
+@@ -119,17 +121,9 @@ let
+     ;
+   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
+ 
+-  overrideSDK =
+-    platform: version:
+-    platform // lib.optionalAttrs (platform ? darwinMinVersion) { darwinMinVersion = version; };
+-
+   stdenv' =
+     if swiftSupport && stdenv.isDarwin && stdenv.isx86_64 then
+-      stdenv.override (old: {
+-        buildPlatform = overrideSDK old.buildPlatform "11.0";
+-        hostPlatform = overrideSDK old.hostPlatform "11.0";
+-        targetPlatform = overrideSDK old.targetPlatform "11.0";
+-      })
++      overrideSDK stdenv "11.0" stdenv
+     else
+       stdenv;
+ in
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc9a79c6c780..b97c304de605 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31932,7 +31932,7 @@ with pkgs;
+     libdvdnav = libdvdnav_4_2_1;
+   } // (config.mplayer or {}));
+ 
+-  mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
++  mpv-unwrapped = callPackage ../applications/video/mpv {
+     stdenv = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
+     inherit lua;
+   };

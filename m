@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mglazer" <mglazer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.islpy: 2024.1 -> 2024.2
-Date: Thu, 05 Sep 2024 12:19:45 +0000
-Message-ID: <339720.c2331376893@nixpkgs.nixlore.dev>
-In-Reply-To: <339720@nixpkgs.nixlore.dev>
-References: <339720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] go: Backport go 1.23 to nixos-24.05
+Date: Thu, 05 Sep 2024 12:24:07 +0000
+Message-ID: <339654.c2331393593@nixpkgs.nixlore.dev>
+In-Reply-To: <339654@nixpkgs.nixlore.dev>
+References: <339654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339720#issuecomment-2331376893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339654#issuecomment-2331393593
+X-GitHub-Login: mglazer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339720` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Thanks. Missed a few details there.
 
-  6 packages marked as broken and skipped:
-
-- python311Packages.loopy
-- python311Packages.loopy.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-
-  2 packages built:
-
-- python311Packages.islpy
-- python311Packages.islpy.dist
+One thing, there is no single commit that I can pick to cherry pick. I'm backporting the entire package definition.

@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gex: refactor
-Date: Thu, 05 Sep 2024 12:42:22 +0000
-Message-ID: <339540.c2331518917@nixpkgs.nixlore.dev>
-In-Reply-To: <339540@nixpkgs.nixlore.dev>
-References: <339540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: 1.10.4 -> 1.10.5
+Date: Thu, 05 Sep 2024 12:43:37 +0000
+Message-ID: <339181.r2282890033@nixpkgs.nixlore.dev>
+In-Reply-To: <339181@nixpkgs.nixlore.dev>
+References: <339181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339540#issuecomment-2331518917
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339181#pullrequestreview-2282890033
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa  Sorry, I just find that I develop on QTalarm branch.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
-Date: Thu, 05 Sep 2024 12:08:15 +0000
-Message-ID: <338267.rc1745342752@nixpkgs.nixlore.dev>
-In-Reply-To: <338267.rc1744672101@nixpkgs.nixlore.dev>
-References: <338267@nixpkgs.nixlore.dev> <338267.rc1744672101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgcat: 1.1.1 -> 1.2.0
+Date: Thu, 05 Sep 2024 14:45:08 +0000
+Message-ID: <338411.merged.1725547508@nixpkgs.nixlore.dev>
+In-Reply-To: <338411@nixpkgs.nixlore.dev>
+References: <338411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r1745342752
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338411
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -372,7 +444,56 @@ let
-> [...]
-> -  checkMeta = meta: optionals config.checkMeta (concatMap (attr: checkMetaAttr attr meta.${attr}) (attrNames meta));
-> +  checkMeta = meta: optionals config.checkMeta (concatMap (attr: checkMetaAttr attr meta.${attr}) (attrNames meta)
-> +
-> +    # Extended checks for problems, as they do not fit the module system
-> +    ++ lib.optionals (meta ? problems) (
-> +
-> +      # Check problem kinds are correct
-> +      lib.pipe meta.problems [
-
-And just in general: Read the `lib` implementations you're using here and understand that Nix is not very optimised. 
-Sadly we don't have good guidance on how to write performant Nix code.
-`NIX_SHOW_STATS=1` is your friend.
+Merged into master as 27711621d5ceeba4d1f0f73d0ace14b585d75459.

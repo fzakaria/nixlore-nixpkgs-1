@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runiq: 2.0.0 -> 2.0.0-unstable-2024-08-19
-Date: Thu, 05 Sep 2024 08:47:56 +0000
-Message-ID: <338346.merged.1725526076@nixpkgs.nixlore.dev>
-In-Reply-To: <338346@nixpkgs.nixlore.dev>
-References: <338346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notation: 1.1.1 -> 1.2.0
+Date: Thu, 05 Sep 2024 11:05:09 +0000
+Message-ID: <338121.c2331238607@nixpkgs.nixlore.dev>
+In-Reply-To: <338121@nixpkgs.nixlore.dev>
+References: <338121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338346
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338121#issuecomment-2331238607
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e688054ebb810679309eb82f0b9f7198d81607.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4519

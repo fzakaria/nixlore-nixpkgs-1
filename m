@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rustPlatform.fetchCargoTarball: support pname+version
-Date: Thu, 05 Sep 2024 16:32:33 +0000
-Message-ID: <332975.rc1745853341@nixpkgs.nixlore.dev>
-In-Reply-To: <332975.rc1745787466@nixpkgs.nixlore.dev>
-References: <332975@nixpkgs.nixlore.dev> <332975.rc1745787466@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 16:34:35 +0000
+Message-ID: <332975.rc1745855764@nixpkgs.nixlore.dev>
+In-Reply-To: <332975.rc1745789326@nixpkgs.nixlore.dev>
+References: <332975@nixpkgs.nixlore.dev> <332975.rc1745789326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975#discussion_r1745853341
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975#discussion_r1745855764
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
 > @@ -1,116 +1,150 @@
 > [...]
+> +          echo
+> +          echo "ERROR: The Cargo.lock file doesn't exist"
+> +          echo
+> +          echo "Cargo.lock is needed to make sure that cargoHash/cargoSha256 doesn't change"
+> +          echo "when the registry is updated."
+> +          echo
 > +
-> +      if [[ -n "$NIX_CRATES_INDEX" ]]; then
-> +      cat >$CARGO_HOME/config.toml <<EOF
-> +      [source.crates-io]
-> +      replace-with = 'mirror'
-> +      [source.mirror]
-> +      registry = "$NIX_CRATES_INDEX"
-> +      EOF
+> +          exit 1
 
-The indentation error is present in the base branch. ~~, but sure, I can fix it~~
-
-Actually if I indent this then the contents of the toml file will be indented.
-The only line that's indentable is L93 but that might look even more confusing :face_with_diagonal_mouth:
+Oh yes, this is just me noticing formatting due to, well, the formatting being impacted with `nixfmt`.

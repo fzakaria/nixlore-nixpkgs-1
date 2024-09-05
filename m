@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-datafactory: 8.0.0 -> 9.0.0
-Date: Thu, 05 Sep 2024 14:41:05 +0000
-Message-ID: <339813.c2331873949@nixpkgs.nixlore.dev>
-In-Reply-To: <339813@nixpkgs.nixlore.dev>
-References: <339813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.25.0 -> 1.28.0
+Date: Thu, 05 Sep 2024 14:42:51 +0000
+Message-ID: <339769.c2331881821@nixpkgs.nixlore.dev>
+In-Reply-To: <339769@nixpkgs.nixlore.dev>
+References: <339769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339813#issuecomment-2331873949
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339769#issuecomment-2331881821
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.azure-mgmt-datafactory
-- python311Packages.azure-mgmt-datafactory.dist
-- python312Packages.azure-mgmt-datafactory
-- python312Packages.azure-mgmt-datafactory.dist
+Oddly I wasn't able to reproduce the `rollup` build failure when building on Darwin. Let me poke at it for a minute on my Linux laptop since the currently known fix is so fragile.

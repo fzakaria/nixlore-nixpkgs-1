@@ -1,44 +1,33 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] gpu-screen-recorder-gtk: add finalAttrs pattern
-Date: Thu, 05 Sep 2024 19:00:01 +0000
-Message-ID: <339874.patch.2e74ecd620fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] gpu-screen-recorder-gtk: sort meta
+Date: Thu, 05 Sep 2024 19:00:02 +0000
+Message-ID: <339874.patch.5668a1c2962d@nixpkgs.nixlore.dev>
 In-Reply-To: <339874@nixpkgs.nixlore.dev>
 References: <339874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874/commits/2e74ecd620fbd6054bb93cacbba9720d4013dfc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874/commits/5668a1c2962d49071b7c42f514a09be7bcad5a1a
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Keenan Weaver <keenanweaver@protonmail.com>
 ---
- .../video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
-index 200fceea5e64..ad212af1db81 100644
+index ad212af1db81..62c845d3a290 100644
 --- a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
 +++ b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
-@@ -21,12 +21,12 @@
-   wrapperDir ? "/run/wrappers/bin",
- }:
+@@ -70,9 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gpu-screen-recorder-gtk";
-   version = "4.1.11";
- 
-   src = fetchurl {
--    url = "https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.4.1.11.tar.gz";
-+    url = "https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.${finalAttrs.version}.tar.gz";
-     hash = "sha256-aLdzMOtKGR0llt+CyTVVX5xc18L9ddlYApe+dcqGRWY=";
-   };
- 
-@@ -76,4 +76,4 @@ stdenv.mkDerivation {
+   meta = {
+     description = "GTK frontend for gpu-screen-recorder.";
+-    mainProgram = "gpu-screen-recorder-gtk";
+     homepage = "https://git.dec05eba.com/gpu-screen-recorder-gtk/about/";
+     license = lib.licenses.gpl3Only;
++    mainProgram = "gpu-screen-recorder-gtk";
      maintainers = with lib.maintainers; [ babbaj ];
      platforms = [ "x86_64-linux" ];
    };
--}
-+})

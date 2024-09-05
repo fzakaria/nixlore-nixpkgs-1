@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: unpin protobuf_21 where possible
-Date: Thu, 05 Sep 2024 07:13:18 +0000
-Message-ID: <339631.rc1744926987@nixpkgs.nixlore.dev>
-In-Reply-To: <339631@nixpkgs.nixlore.dev>
-References: <339631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: switch to `switch-to-configuration-ng` by default
+Date: Thu, 05 Sep 2024 07:15:16 +0000
+Message-ID: <339727.c2330780059@nixpkgs.nixlore.dev>
+In-Reply-To: <339727@nixpkgs.nixlore.dev>
+References: <339727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339631#discussion_r1744926987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727#issuecomment-2330780059
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-> @@ -44,14 +44,13 @@ buildPythonPackage rec {
->  
->    buildInputs = [
->      abseil-cpp
-> -    protobuf
-> +    python-protobuf
+Wow, I completely missed that development, but it's cool to see that this is a thing now! Thanks a lot to everyone involved!
 
-The matching protobuf version should be taken from passthru https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/protobuf/4.nix#L119
+I guess I'll enable it on a bunch of my systems to give it a tiny bit more real-world coverage %)

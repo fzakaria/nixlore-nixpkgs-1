@@ -1,19 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add support for more assemblers in pwntools
-Date: Thu, 05 Sep 2024 15:55:08 +0000
-Message-ID: <339556.r2283487868@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 16:09:18 +0000
+Message-ID: <339556.c2332130910@nixpkgs.nixlore.dev>
 In-Reply-To: <339556@nixpkgs.nixlore.dev>
 References: <339556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#pullrequestreview-2283487868
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#issuecomment-2332130910
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Your solution is not really practical.
 
-pkgsCross is not intended to be used in packages like this.  It's supposed to be a layer above the package set.  (I know there are some other packages that are doing the wrong thing because it was missed in review.)
-
-Generally, the way to do this would be to build support in for just `pkgsBuildTarget.binutils-wrapped`, and then build `buildPackages.pwntools` for whatever architecture you want to work with.
+Pwntools is a hacking tool meant to work with different architectures than your own. You might work with many different architectures at the same time and you might not know ahead of time which ones you need.

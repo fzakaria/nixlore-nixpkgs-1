@@ -1,66 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.asyncssh: 2.15.0 -> 2.17.0
-Date: Thu, 05 Sep 2024 19:42:59 +0000
-Message-ID: <339462.c2332504831@nixpkgs.nixlore.dev>
-In-Reply-To: <339462@nixpkgs.nixlore.dev>
-References: <339462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Thu, 05 Sep 2024 19:46:20 +0000
+Message-ID: <339136.c2332509863@nixpkgs.nixlore.dev>
+In-Reply-To: <339136@nixpkgs.nixlore.dev>
+References: <339136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339462#issuecomment-2332504831
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#issuecomment-2332509863
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I think @emilazy has identified the issue. I'm attempting to verify it on a Darwin machine so we can disable the appropriate tests.
 
-  48 packages built:
-
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- home-assistant-component-tests.androidtv
-- home-assistant-component-tests.asuswrt
-- python311Packages.aioasuswrt
-- python311Packages.aioasuswrt.dist
-- python311Packages.asyncssh
-- python311Packages.asyncssh.dist
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-ssh
-- python311Packages.dvc-ssh.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.gto
-- python311Packages.gto.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
-- python311Packages.spyder
-- python311Packages.spyder.dist
-- python311Packages.sshfs
-- python311Packages.sshfs.dist
-- python312Packages.aioasuswrt
-- python312Packages.aioasuswrt.dist
-- python312Packages.asyncssh
-- python312Packages.asyncssh.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvc-ssh
-- python312Packages.dvc-ssh.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.gto
-- python312Packages.gto.dist
-- python312Packages.scmrepo
-- python312Packages.scmrepo.dist
-- spyder (python312Packages.spyder)
-- spyder.dist (python312Packages.spyder.dist)
-- python312Packages.sshfs
-- python312Packages.sshfs.dist
+I can't get the build to break for me on Darwin, even with sandboxing enabled. Should I file a PR that conditionally disables the passthrough test on Darwin and removes the `broken` flag?

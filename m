@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
-Date: Thu, 05 Sep 2024 00:42:32 +0000
-Message-ID: <339643.rc1744660016@nixpkgs.nixlore.dev>
-In-Reply-To: <339643.rc1744626459@nixpkgs.nixlore.dev>
-References: <339643@nixpkgs.nixlore.dev> <339643.rc1744626459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: fix typo in sourceRoot section
+Date: Thu, 05 Sep 2024 00:43:46 +0000
+Message-ID: <339604.merged.1725497026@nixpkgs.nixlore.dev>
+In-Reply-To: <339604@nixpkgs.nixlore.dev>
+References: <339604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643#discussion_r1744660016
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339604
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -2017,10 +2017,12 @@ The following rules are desired to be respected:
-> [...]
-> -  It is highly recommended to specify the current default version to enable
-> -  automatic build by ofborg.
-> +* Commit names of Python libraries must reflect that they are Python
-> +  libraries (e.g. `python311Packages.numpy: 1.11 -> 1.12`).
-> +* The current default version of python should be included
-> +  in commit messages to enable automatic builds by ofborg.
-> +  For example `python311Packages.numpy: 1.11 -> 1.12` should be used rather
-> +  than `python3Packages.numpy: 1.11 -> 1.12`.
-
-python3Packages does not work on ofborg, I (wearily) nit about it for that reason.
+Merged into master as 8dce4a006342f48d372f206f0f5d9590a53ed9ee.

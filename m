@@ -1,47 +1,153 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-24.05] python312Packages.kaleido: init at 0.2.1
-Date: Thu, 05 Sep 2024 16:24:23 +0000
-Message-ID: <339839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.kaleido: init at 0.2.1
+Date: Thu, 05 Sep 2024 16:24:24 +0000
+Message-ID: <339839.patch.ff6949ead667@nixpkgs.nixlore.dev>
+In-Reply-To: <339839@nixpkgs.nixlore.dev>
+References: <339839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339839/commits/ff6949ead667444578cdbc161a1e92efa1b4721d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 25ad2d11ec45cbc6c908b78de63ad49aba401f9f)
 ---
+ .../python-modules/kaleido/default.nix        | 113 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 115 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kaleido/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339839
-base-commit: 60caaea288dc3ab3febf4d73163fe3cf0670665a
+diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
+new file mode 100644
+index 000000000000..726ab291845c
+--- /dev/null
++++ b/pkgs/development/python-modules/kaleido/default.nix
+@@ -0,0 +1,113 @@
++{
++  lib,
++  stdenv,
++  python,
++  buildPythonPackage,
++  fetchurl,
++  autoPatchelfHook,
++  bash,
++  dejavu_fonts,
++  expat,
++  fontconfig,
++  lato,
++  libGL,
++  makeWrapper,
++  nspr,
++  nss,
++  sbclPackages,
++  sqlite,
++}:
++
++buildPythonPackage rec {
++  pname = "kaleido";
++  version = "0.2.1";
++  format = "wheel";
++
++  src =
++    {
++      # This library is so cursed that I have to use fetchurl instead of fetchPypi. I am not happy.
++      x86_64-linux = fetchurl {
++        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-manylinux1_x86_64.whl";
++        hash = "sha256-qiHPG/HHj4+lCp99ReEAPDh709b+CnZ8+780S5W9w6g=";
++      };
++      aarch64-linux = fetchurl {
++        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-manylinux2014_aarch64.whl";
++        hash = "sha256-hFgZhEyAgslGnZwX5CYh+/hcKyN++KhuyKhSf5i2USo=";
++      };
++      x86_64-darwin = fetchurl {
++        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-macosx_10_11_x86_64.whl";
++        hash = "sha256-ym9z5/8AquvyhD9z8dO6zeGTDvUEEJP+drg6FXhQSac=";
++      };
++      aarch64-darwin = fetchurl {
++        url = "https://files.pythonhosted.org/packages/py2.py3/k/kaleido/kaleido-${version}-py2.py3-none-macosx_11_0_arm64.whl";
++        hash = "sha256-u5pdH3EDV9XUMu4kDvZlim0STD5hCTWBe0tC2px4fAU=";
++      };
++    }
++    ."${stdenv.hostPlatform.system}"
++      or (throw "Unsupported system for ${pname}: ${stdenv.hostPlatform.system}");
++
++  nativeBuildInputs = (lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]) ++ [
++    makeWrapper
++  ];
++  buildInputs = [
++    bash
++    dejavu_fonts
++    expat
++    fontconfig
++    lato
++    libGL
++    nspr
++    nss
++    sbclPackages.cl-dejavu
++    sqlite
++  ];
++
++  pythonImportsCheck = [ "kaleido" ];
++
++  postInstall = ''
++    # Expose kaleido binary
++    mkdir -p $out/bin
++    ln -s $out/${python.sitePackages}/kaleido/executable/bin/kaleido $out/bin/kaleido
++
++    # Replace bundled swiftshader with libGL
++    rm -rf $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
++    ln -s ${libGL}/lib $out/${python.sitePackages}/kaleido/executable/bin/swiftshader
++
++    # Relace bundled libraries with nixpkgs-packaged libraries
++    rm -rf $out/${python.sitePackages}/kaleido/executable/lib
++    mkdir -p $out/${python.sitePackages}/kaleido/executable/lib
++    ln -s ${expat}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++    ln -s ${nspr}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++    ln -s ${nss}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++    ln -s ${sqlite}/lib/* $out/${python.sitePackages}/kaleido/executable/lib/
++
++    # Replace bundled font configuration with nixpkgs-packaged font configuration
++    rm -rf $out/${python.sitePackages}/kaleido/executable/etc/fonts
++    mkdir -p $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d
++    ln -s ${fontconfig}/etc/fonts/fonts.conf $out/${python.sitePackages}/kaleido/executable/etc/fonts/
++    ls -s ${fontconfig}/etc/fonts/conf.d/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
++    ln -s ${sbclPackages.cl-dejavu}/dejavu-fonts-ttf-2.37/fontconfig/* $out/${python.sitePackages}/kaleido/executable/etc/fonts/conf.d/
++
++    # Replace bundled fonts with nixpkgs-packaged fonts
++    # Currently this causes an issue where the fonts aren't found. I'm not sure why, so I'm leaving this commented out for now.
++    #rm -rf $out/${python.sitePackages}/kaleido/executable/xdg/fonts
++    #mkdir -p $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/dejavu $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato
++    #ln -s ${dejavu_fonts}/share/fonts/truetype/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/dejavu/
++    #ln -s ${lato}/share/fonts/lato/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato/
++  '';
++
++  meta = {
++    description = "Fast static image export for web-based visualization libraries with zero dependencies";
++    homepage = "https://github.com/plotly/Kaleido";
++    changelog = "https://github.com/plotly/Kaleido/releases";
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ]; # Trust me, I'm not happy. But after literal hours of trying to reverse-engineer their build system and getting nowhere, I'll use the stupid binaries >:(
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 08b43f44af7a..dc70f8c0aa4d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6332,6 +6332,8 @@ self: super: with self; {
+ 
+   kaldi-active-grammar = callPackage ../development/python-modules/kaldi-active-grammar { };
+ 
++  kaleido = callPackage ../development/python-modules/kaleido { };
++
+   kanidm = callPackage ../development/python-modules/kanidm { };
+ 
+   kaptan = callPackage ../development/python-modules/kaptan { };

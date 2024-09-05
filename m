@@ -1,17 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glamoroustoolkit: 1.0.11 -> 1.0.42
-Date: Thu, 05 Sep 2024 18:35:34 +0000
-Message-ID: <339709.r2283813770@nixpkgs.nixlore.dev>
-In-Reply-To: <339709@nixpkgs.nixlore.dev>
-References: <339709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.msoffcrypto-tool: 5.4.1 -> 5.4.2
+Date: Thu, 05 Sep 2024 18:45:36 +0000
+Message-ID: <339764.merged.1725561936@nixpkgs.nixlore.dev>
+In-Reply-To: <339764@nixpkgs.nixlore.dev>
+References: <339764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339709#pullrequestreview-2283813770
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+Merged into master as 46efe723a959517dd03992b27c542a9b1a2da10a.

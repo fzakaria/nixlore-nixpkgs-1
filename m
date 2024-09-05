@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastapi-cli: fix name clash with fastapi
-Date: Thu, 05 Sep 2024 15:04:27 +0000
-Message-ID: <339728.merged.1725548667@nixpkgs.nixlore.dev>
-In-Reply-To: <339728@nixpkgs.nixlore.dev>
-References: <339728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glamoroustoolkit: 1.0.11 -> 1.0.42
+Date: Thu, 05 Sep 2024 15:05:26 +0000
+Message-ID: <339709.c2331960004@nixpkgs.nixlore.dev>
+In-Reply-To: <339709@nixpkgs.nixlore.dev>
+References: <339709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339728
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339709#issuecomment-2331960004
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9d7486ff729cb33b3c478c3f2f0d927562eb8de.
+Weird, I was able to build this with `nix build '.#glamoroustoolkit'` in the nixpkgs repo.

@@ -1,24 +1,18 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.80.1 -> 1.81.0
-Date: Thu, 05 Sep 2024 17:17:34 +0000
-Message-ID: <339854.rc1745907079@nixpkgs.nixlore.dev>
-In-Reply-To: <339854.patch.49e1abe53938@nixpkgs.nixlore.dev>
-References: <339854@nixpkgs.nixlore.dev> <339854.patch.49e1abe53938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.25.0 -> 1.28.0
+Date: Thu, 05 Sep 2024 17:19:34 +0000
+Message-ID: <339769.c2332260220@nixpkgs.nixlore.dev>
+In-Reply-To: <339769@nixpkgs.nixlore.dev>
+References: <339769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#discussion_r1745907079
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339769#issuecomment-2332260220
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -109,6 +109,9 @@ in stdenv.mkDerivation (finalAttrs: {
->      "--tools=rustc,rustdoc,rust-analyzer-proc-macro-srv"
->      "--enable-rpath"
->      "--enable-vendor"
-> +    # For Nixpkgs it makes more sense to use stdenv's linker than
-> +    # letting rustc build its own.
-> +    "--disable-lld"
+I tried to reproduce the rollup issue in a fresh docker container, but the package built. On my host machine I'm running a few days older nixos-unstable, but the nix version seems to be older than it should be: 2.18.5. Possibly related: https://github.com/NixOS/nix/issues/10680.
+I removed the rollup patch, if ofborg can build it I'm happy, but still curious why did it happen.
 
-Maybe this is worth splitting into a different commit/what made you change this with this bump?
+@ofborg build bruno

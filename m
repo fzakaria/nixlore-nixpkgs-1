@@ -1,23 +1,26 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "tinou98" <tinou98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: move to by-name
-Date: Thu, 05 Sep 2024 21:31:50 +0000
-Message-ID: <339851.rc1746179858@nixpkgs.nixlore.dev>
-In-Reply-To: <339851.rc1746178673@nixpkgs.nixlore.dev>
-References: <339851@nixpkgs.nixlore.dev> <339851.rc1746178673@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox-[beta/devedition]-unwrapped-130.0b2
+Date: Thu, 05 Sep 2024 21:34:28 +0000
+Message-ID: <339824.c2332666484@nixpkgs.nixlore.dev>
+In-Reply-To: <339824@nixpkgs.nixlore.dev>
+References: <339824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339851#discussion_r1746179858
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339824#issuecomment-2332666484
+X-GitHub-Login: tinou98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoom-us/update.sh b/pkgs/by-name/zo/zoom-us/update.sh
-> @@ -4,7 +4,7 @@
->  set -eu -o pipefail
->  
->  scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
-> -nixpkgs=$(realpath "$scriptDir"/../../../../..)
-> +nixpkgs=$(realpath "$scriptDir"/../../../..)
+It seems that the relevant error from the logs is :
+```
+thread 'main' panicked at src/bindgen/config.rs:1125:34:
+called `Result::unwrap()` on an `Err` value: 
+Couldn't parse config file: TOML parse error at line 364, column 1
+    |
+364 | \"Keyframe\" = \"Keyframe\"
+    | ^
+      duplicate key `Keyframe` in table `export.rename`.
+```
 
-I think as an upgrade script, it's fine. Perhaps some future person (yourself even) will cause this script to be made better.
+The source file (`servo/ports/geckolib/cbindgen.toml`) is erroneous on 130.0b2, but also in b3 and b4. It seems to be fixed since 130.0b5

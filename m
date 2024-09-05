@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/firewall: fix reverse path check failures with IPsec"
-Date: Thu, 05 Sep 2024 18:32:55 +0000
-Message-ID: <339393.c2332392924@nixpkgs.nixlore.dev>
-In-Reply-To: <339393@nixpkgs.nixlore.dev>
-References: <339393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.kaleido: init at 0.2.1
+Date: Thu, 05 Sep 2024 18:34:53 +0000
+Message-ID: <339136.c2332396035@nixpkgs.nixlore.dev>
+In-Reply-To: <339136@nixpkgs.nixlore.dev>
+References: <339136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339393#issuecomment-2332392924
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339136#issuecomment-2332396035
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The contributor of this feature does not seem interested in working towards a solution that does not break systems running kernels built with "autoModules = false" while supporting this feature, and as this silently breaks firewalls into an insecure state and poses an immediate security issue I propose this be reverted until a solution that does not break such systems is proposed.
+I wouldn’t quite call that an impurity. `libGL` itself is `libglvnd`, a perfectly pure, standard, Nix‐packaged library. That library happens to delegate to a system OpenGL driver at runtime, which I would say makes it *late‐bound*, rather than impure per se; the properties of the Nix build aren’t being violated at any point.
 
-It's not that I'm not interested, I think it's simply not possible: to not have IPsec packets fail the reverse path check we must add these rules and the kernel must have the nft_xfrm module to load the firewall with these rules.
-
-The only way I see would be to add the rules conditionally on the kernel having the right modules. You can't inspect the kernel config file because requires IFD, I've found a couple of modules using `kernel.features`, but I don't understand how that works.
+Anyway, that’s not too relevant to macOS, where every system framework is built inside Nix against purely‐packaged stubs listing the available symbols, and which is then linked against the OS‐level framework code at runtime by the dynamic loader. (So in a sense, every system library is like `libGL` on Darwin.)

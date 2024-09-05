@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.caqti: 2.1.1 -> 2.1.2
-Date: Thu, 05 Sep 2024 01:37:09 +0000
-Message-ID: <339676.patch.70b41b8be4a5@nixpkgs.nixlore.dev>
-In-Reply-To: <339676@nixpkgs.nixlore.dev>
-References: <339676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add support for more assemblers in pwntools
+Date: Thu, 05 Sep 2024 01:40:59 +0000
+Message-ID: <339556.rc1744694595@nixpkgs.nixlore.dev>
+In-Reply-To: <339556.patch.e929f2c97bfb@nixpkgs.nixlore.dev>
+References: <339556@nixpkgs.nixlore.dev> <339556.patch.e929f2c97bfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339676/commits/70b41b8be4a5958d10d470d8d6d31d9f441cda6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#discussion_r1744694595
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/caqti/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+> @@ -26,10 +26,35 @@
+> [...]
+> +  withArm ? false,
+> +  withI386 ? false,
+> +  withM68k ? false,
+> +  withMsp430 ? false,
+> +  withPowerpc ? false,
+> +  withRiscv32 ? false,
+> +  withRiscv64 ? false,
+> +  withS390 ? false,
 
-diff --git a/pkgs/development/ocaml-modules/caqti/default.nix b/pkgs/development/ocaml-modules/caqti/default.nix
-index 218f4cf3c120..f379d8600520 100644
---- a/pkgs/development/ocaml-modules/caqti/default.nix
-+++ b/pkgs/development/ocaml-modules/caqti/default.nix
-@@ -15,13 +15,13 @@
- 
- buildDunePackage rec {
-   pname = "caqti";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/paurkedal/ocaml-caqti/releases/download/v${version}/caqti-v${version}.tbz";
--    hash = "sha256-SDpTX0HiZBkX/BgyzkrRX/w/ToKDsbMBiiYXNJWDCQo=";
-+    hash = "sha256-uk39X/lDdrXgA/aCQQt7OzksC7qgJTZ5/nZxwuB+iVs=";
-   };
- 
-   buildInputs = [ dune-site ];
+```suggestion
+  pkgsCross,
+  withAarch64 ? !withAllFeatures,
+  withAvr ? !withAllFeatures,
+  withAmd64 ? !withAllFeatures,
+  withArm ? !withAllFeatures,
+  withI386 ? !withAllFeatures,
+  withM68k ? !withAllFeatures,
+  withMsp430 ? !withAllFeatures,
+  withPowerpc ? !withAllFeatures,
+  withRiscv32 ? !withAllFeatures,
+  withRiscv64 ? !withAllFeatures,
+  withS390 ? !withAllFeatures,
+  withAllFeatures? false,
+```
+
+Maybe like this?

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nixfmt as told by ci
-Date: Thu, 05 Sep 2024 20:24:33 +0000
-Message-ID: <339898.patch.0c3ff997a79d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] emiluaPlugins: recurseIntoAttrs
+Date: Thu, 05 Sep 2024 20:24:34 +0000
+Message-ID: <339898.patch.6cb162ece8aa@nixpkgs.nixlore.dev>
 In-Reply-To: <339898@nixpkgs.nixlore.dev>
 References: <339898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339898/commits/0c3ff997a79dc371c05288ec7e1a126d76749101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339898/commits/6cb162ece8aae073ccc68d0f03088f51af4445bb
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,77 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../emilua-plugins/beast/default.nix          | 33 ++++++++++++-------
- pkgs/top-level/emilua-plugins.nix             | 15 ++++++---
- 2 files changed, 31 insertions(+), 17 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/emilua-plugins/beast/default.nix b/pkgs/development/emilua-plugins/beast/default.nix
-index 13adc424bfe2..245170cae710 100644
---- a/pkgs/development/emilua-plugins/beast/default.nix
-+++ b/pkgs/development/emilua-plugins/beast/default.nix
-@@ -1,12 +1,13 @@
--{ stdenv
--, emilua
--, meson
--, gperf
--, ninja
--, asciidoctor
--, pkg-config
--, fetchFromGitLab
--, gitUpdater
-+{
-+  stdenv,
-+  emilua,
-+  meson,
-+  gperf,
-+  ninja,
-+  asciidoctor,
-+  pkg-config,
-+  fetchFromGitLab,
-+  gitUpdater,
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2fca084f0e93..6e176d86fc6f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16630,8 +16630,9 @@ with pkgs;
+   zuo = callPackage ../development/interpreters/zuo { };
  
- stdenv.mkDerivation (self: {
-@@ -20,9 +21,17 @@ stdenv.mkDerivation (self: {
-     hash = "sha256-HvfEigHJTZelPvHFk22PWxkTFEajHJXfiCndxXHVgq8=";
-   };
+   ### LUA interpreters
+-  emiluaPlugins = callPackage ./emilua-plugins.nix {}
+-    (callPackage ../development/interpreters/emilua { });
++  emiluaPlugins = recurseIntoAttrs
++    (callPackage ./emilua-plugins.nix {}
++      (callPackage ../development/interpreters/emilua { }));
  
--  buildInputs = [ emilua asciidoctor gperf ];
-+  buildInputs = [
-+    emilua
-+    asciidoctor
-+    gperf
-+  ];
+   inherit (emiluaPlugins) emilua;
  
--  nativeBuildInputs = [ meson pkg-config ninja ];
-+  nativeBuildInputs = [
-+    meson
-+    pkg-config
-+    ninja
-+  ];
- 
--  passthru.updateScript = gitUpdater {rev-prefix="v";};
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- })
-diff --git a/pkgs/top-level/emilua-plugins.nix b/pkgs/top-level/emilua-plugins.nix
-index 2d0d3a087589..a4387b18e653 100644
---- a/pkgs/top-level/emilua-plugins.nix
-+++ b/pkgs/top-level/emilua-plugins.nix
-@@ -1,7 +1,12 @@
--{lib, newScope, pkgs, config }:
-+{
-+  lib,
-+  newScope,
-+  pkgs,
-+  config,
-+}:
- 
- emilua:
--  (lib.makeScope newScope (self: {
--    inherit emilua;
--    beast = self.callPackage ../development/emilua-plugins/beast {};
--  }))
-+(lib.makeScope newScope (self: {
-+  inherit emilua;
-+  beast = self.callPackage ../development/emilua-plugins/beast { };
-+}))

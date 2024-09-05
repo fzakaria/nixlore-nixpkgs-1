@@ -1,53 +1,137 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
-Date: Thu, 05 Sep 2024 18:59:55 +0000
-Message-ID: <339874@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] gpu-screen-recorder: unstable-2024-07-05 -> 4.1.11
+Date: Thu, 05 Sep 2024 18:59:56 +0000
+Message-ID: <339874.patch.90dfc4d37184@nixpkgs.nixlore.dev>
+In-Reply-To: <339874@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874/commits/90dfc4d3718405a01147403f7df66a2daa8c3139
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update `gpu-screen-recorder{-,gtk}` to 4.1.11
-- Use `lib.mesonBool` in `mesonFlags = [ ... ]`
-- Add `addDriverRunpath.driverLink` to `LD_LIBRARY_PATH` for both
-- https://github.com/NixOS/nixpkgs/pull/339874#discussion_r1788687308
-- Remove patch `0001-Don-t-install-systemd-unit-files-using-absolute-path` as it's no longer needed (surpass by `(lib.mesonBool "systemd" false)`)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Keenan Weaver <keenanweaver@protonmail.com>
 ---
+ ...stemd-unit-files-using-absolute-path.patch | 25 -------------
+ .../video/gpu-screen-recorder/default.nix     | 37 ++++++++++++-------
+ 2 files changed, 23 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/video/gpu-screen-recorder/0001-Don-t-install-systemd-unit-files-using-absolute-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339874
-base-commit: a5c84766614cf1cd101c6a928b7e95aa788f87fa
+diff --git a/pkgs/applications/video/gpu-screen-recorder/0001-Don-t-install-systemd-unit-files-using-absolute-path.patch b/pkgs/applications/video/gpu-screen-recorder/0001-Don-t-install-systemd-unit-files-using-absolute-path.patch
+deleted file mode 100644
+index 1403d59b86ba..000000000000
+--- a/pkgs/applications/video/gpu-screen-recorder/0001-Don-t-install-systemd-unit-files-using-absolute-path.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From cd8c6561079ee4c53b4bed390edd75a730ac685d Mon Sep 17 00:00:00 2001
+-From: Tim Schumacher <timschumi@gmx.de>
+-Date: Thu, 4 Jul 2024 16:26:36 +0200
+-Subject: [PATCH] Don't install systemd unit files using absolute paths
+-
+----
+- meson.build | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/meson.build b/meson.build
+-index a188f16..7807abe 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -54,7 +54,7 @@ executable('gsr-kms-server', 'kms/server/kms_server.c', dependencies : dependenc
+- executable('gpu-screen-recorder', src, dependencies : dep, install : true)
+- 
+- if get_option('systemd') == true
+--    install_data(files('extra/gpu-screen-recorder.service'), install_dir : '/usr/lib/systemd/user')
+-+    install_data(files('extra/gpu-screen-recorder.service'), install_dir : 'lib/systemd/user')
+- endif
+- 
+- if get_option('capabilities') == true
+--- 
+-2.45.1
+-
+diff --git a/pkgs/applications/video/gpu-screen-recorder/default.nix b/pkgs/applications/video/gpu-screen-recorder/default.nix
+index 663d82640247..6b9a4f0ed251 100644
+--- a/pkgs/applications/video/gpu-screen-recorder/default.nix
++++ b/pkgs/applications/video/gpu-screen-recorder/default.nix
+@@ -5,11 +5,14 @@
+   makeWrapper,
+   meson,
+   ninja,
++  addDriverRunpath,
+   pkg-config,
+   libXcomposite,
+   libpulseaudio,
++  dbus,
+   ffmpeg,
+   wayland,
++  pipewire,
+   libdrm,
+   libva,
+   libglvnd,
+@@ -22,14 +25,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "gpu-screen-recorder";
+-  version = "unstable-2024-07-05";
++  version = "4.1.11";
+ 
+-  # Snapshot tarballs use the following versioning format:
+-  # printf "r%s.%s\n" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+   src = fetchurl {
+-    url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.r641.48cd80f.tar.gz";
+-    hash = "sha256-hIEK8EYIxQTTiFePPZf4V0nsxqxkfcDeOG9GK9whn+0=";
++    url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.4.1.11.tar.gz";
++    hash = "sha256-XCs40MzObfNtErxnN3rYQ722TAiREcbaJZet+VJfimg=";
+   };
++
+   sourceRoot = ".";
+ 
+   nativeBuildInputs = [
+@@ -42,7 +44,9 @@ stdenv.mkDerivation {
+   buildInputs = [
+     libXcomposite
+     libpulseaudio
++    dbus
+     ffmpeg
++    pipewire
+     wayland
+     libdrm
+     libva
+@@ -52,22 +56,27 @@ stdenv.mkDerivation {
+     libXfixes
+   ];
+ 
+-  patches = [ ./0001-Don-t-install-systemd-unit-files-using-absolute-path.patch ];
+-
+   mesonFlags = [
+-    "-Dsystemd=true"
+-
+-    # Capabilities are handled by security.wrappers if possible.
+-    "-Dcapabilities=false"
++    # Enable Wayland support
++    (lib.mesonBool "portal" true)
++    # Handle by the module
++    (lib.mesonBool "capabilities" false)
++    (lib.mesonBool "systemd" false)
++    (lib.mesonBool "nvidia_suspend_fix" false)
+   ];
+ 
+   postInstall = ''
+     mkdir $out/bin/.wrapped
+     mv $out/bin/gpu-screen-recorder $out/bin/.wrapped/
+     makeWrapper "$out/bin/.wrapped/gpu-screen-recorder" "$out/bin/gpu-screen-recorder" \
+-    --prefix LD_LIBRARY_PATH : ${libglvnd}/lib \
+-    --prefix PATH : ${wrapperDir} \
+-    --suffix PATH : $out/bin
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          libglvnd
++          addDriverRunpath.driverLink
++        ]
++      }" \
++      --prefix PATH : "${wrapperDir}" \
++      --suffix PATH : "$out/bin"
+   '';
+ 
+   meta = {

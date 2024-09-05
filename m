@@ -1,55 +1,237 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] waydroid: 1.4.2 -> 1.4.3; add update script, move to by-name, format, and other cleanup
-Date: Thu, 05 Sep 2024 19:46:57 +0000
-Message-ID: <339882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] waydroid: move to by-name
+Date: Thu, 05 Sep 2024 19:46:58 +0000
+Message-ID: <339882.patch.1d62d9a07deb@nixpkgs.nixlore.dev>
+In-Reply-To: <339882@nixpkgs.nixlore.dev>
+References: <339882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339882/commits/1d62d9a07debae7ac02cfbc6b8d53be94d559eed
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/waydroid/waydroid/compare/1.4.2...1.4.3
-
-- **waydroid: move to by-name**
-- **waydroid: nixfmt**
-- **waydroid: modernise**
-- **waydroid: set updateScript**
-- **waydroid: 1.4.2 -> 1.4.3**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waydroid/package.nix        | 95 +++++++++++++++++++++
+ pkgs/os-specific/linux/waydroid/default.nix | 95 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 95 insertions(+), 97 deletions(-)
+ create mode 100644 pkgs/by-name/wa/waydroid/package.nix
+ delete mode 100644 pkgs/os-specific/linux/waydroid/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339882
-base-commit: b76ca8dbf375667b9e52af6814d586c5c524dc9c
+diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
+new file mode 100644
+index 000000000000..5e29b911ca54
+--- /dev/null
++++ b/pkgs/by-name/wa/waydroid/package.nix
+@@ -0,0 +1,95 @@
++{ lib
++, fetchFromGitHub
++, fetchpatch
++, python3Packages
++, dnsmasq
++, gawk
++, getent
++, gobject-introspection
++, gtk3
++, kmod
++, lxc
++, iproute2
++, iptables
++, util-linux
++, wrapGAppsHook3
++, wl-clipboard
++, runtimeShell
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "waydroid";
++  version = "1.4.2";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
++  };
++
++  patches = [
++    # https://github.com/waydroid/waydroid/pull/1218
++    (fetchpatch {
++      url = "https://github.com/waydroid/waydroid/commit/595e0e5b309a79fedaa07d90b9073ddcb156314c.patch";
++      hash = "sha256-A+rUmJbFFhMZ5WpT+QBCTEcn82wJuvmi8Wbcsio41Nk=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    dbus-python
++    gbinder-python
++    pyclip
++    pygobject3
++  ];
++
++  dontUseSetuptoolsBuild = true;
++  dontUsePipInstall = true;
++  dontUseSetuptoolsCheck = true;
++  dontWrapPythonPrograms = true;
++  dontWrapGApps = true;
++
++  installPhase = ''
++    make install PREFIX=$out USE_SYSTEMD=0
++  '';
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++
++    patchShebangs --host $out/lib/waydroid/data/scripts
++    wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
++      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables ]}
++
++    wrapPythonProgramsIn $out/lib/waydroid/ "${lib.concatStringsSep " " ([
++      "$out"
++    ] ++ propagatedBuildInputs ++ [
++      gawk
++      kmod
++      lxc
++      util-linux
++      wl-clipboard
++    ])}"
++
++    substituteInPlace $out/lib/waydroid/tools/helpers/*.py \
++      --replace '"sh"' '"${runtimeShell}"'
++  '';
++
++  meta = {
++    description = "Waydroid is a container-based approach to boot a full Android system on a regular GNU/Linux system like Ubuntu";
++    mainProgram = "waydroid";
++    homepage = "https://github.com/waydroid/waydroid";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ mcaju ];
++  };
++}
+diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+deleted file mode 100644
+index 5e29b911ca54..000000000000
+--- a/pkgs/os-specific/linux/waydroid/default.nix
++++ /dev/null
+@@ -1,95 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, fetchpatch
+-, python3Packages
+-, dnsmasq
+-, gawk
+-, getent
+-, gobject-introspection
+-, gtk3
+-, kmod
+-, lxc
+-, iproute2
+-, iptables
+-, util-linux
+-, wrapGAppsHook3
+-, wl-clipboard
+-, runtimeShell
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "waydroid";
+-  version = "1.4.2";
+-  format = "other";
+-
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
+-  };
+-
+-  patches = [
+-    # https://github.com/waydroid/waydroid/pull/1218
+-    (fetchpatch {
+-      url = "https://github.com/waydroid/waydroid/commit/595e0e5b309a79fedaa07d90b9073ddcb156314c.patch";
+-      hash = "sha256-A+rUmJbFFhMZ5WpT+QBCTEcn82wJuvmi8Wbcsio41Nk=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    gobject-introspection
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    gtk3
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    dbus-python
+-    gbinder-python
+-    pyclip
+-    pygobject3
+-  ];
+-
+-  dontUseSetuptoolsBuild = true;
+-  dontUsePipInstall = true;
+-  dontUseSetuptoolsCheck = true;
+-  dontWrapPythonPrograms = true;
+-  dontWrapGApps = true;
+-
+-  installPhase = ''
+-    make install PREFIX=$out USE_SYSTEMD=0
+-  '';
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-
+-    patchShebangs --host $out/lib/waydroid/data/scripts
+-    wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
+-      --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables ]}
+-
+-    wrapPythonProgramsIn $out/lib/waydroid/ "${lib.concatStringsSep " " ([
+-      "$out"
+-    ] ++ propagatedBuildInputs ++ [
+-      gawk
+-      kmod
+-      lxc
+-      util-linux
+-      wl-clipboard
+-    ])}"
+-
+-    substituteInPlace $out/lib/waydroid/tools/helpers/*.py \
+-      --replace '"sh"' '"${runtimeShell}"'
+-  '';
+-
+-  meta = {
+-    description = "Waydroid is a container-based approach to boot a full Android system on a regular GNU/Linux system like Ubuntu";
+-    mainProgram = "waydroid";
+-    homepage = "https://github.com/waydroid/waydroid";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ mcaju ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52ca9a5efcb9..7c944b2edf1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3915,8 +3915,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Carbon;
+   };
+ 
+-  waydroid = callPackage ../os-specific/linux/waydroid { };
+-
+   wgo = callPackage ../development/tools/wgo { };
+ 
+   wiiload = callPackage ../development/tools/wiiload { };

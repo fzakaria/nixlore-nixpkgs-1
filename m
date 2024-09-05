@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "python312Packages.numba: use a single numpy version; don't propagate it"
-Date: Thu, 05 Sep 2024 00:00:39 +0000
-Message-ID: <338884.merged.1725494439@nixpkgs.nixlore.dev>
-In-Reply-To: <338884@nixpkgs.nixlore.dev>
-References: <338884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jay: 1.4.0 -> 1.5.0
+Date: Thu, 05 Sep 2024 01:11:53 +0000
+Message-ID: <339003.merged.1725498713@nixpkgs.nixlore.dev>
+In-Reply-To: <339003@nixpkgs.nixlore.dev>
+References: <339003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338884
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339003
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05238d57d6dfd6cd4e8fe708a796ff5d02a1b77c.
+Merged into master as f961d282619dc6194892785a195d57a57acc83aa.

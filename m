@@ -1,195 +1,49 @@
-From: "K900" <me@0upti.me>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.universal-remote-card: 3.9.4 -> 4.0.0, rename
-Date: Thu, 05 Sep 2024 09:00:34 +0000
-Message-ID: <339743.patch.f38abcc7a40f@nixpkgs.nixlore.dev>
-In-Reply-To: <339743@nixpkgs.nixlore.dev>
-References: <339743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-arm-embedded: 13.2.rel1 -> 13.3.rel1
+Date: Thu, 05 Sep 2024 09:02:44 +0000
+Message-ID: <339744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339743/commits/f38abcc7a40f8c7628386807c53d58478fa28877
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339744
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../android-tv-card/default.nix               | 39 -------------------
- .../android-tv-card/dont-call-git.patch       | 17 --------
- .../custom-lovelace-modules/default.nix       | 14 +++++--
- .../universal-remote-card/default.nix         | 39 +++++++++++++++++++
- .../universal-remote-card/dont-call-git.patch | 17 ++++++++
- 5 files changed, 67 insertions(+), 59 deletions(-)
- delete mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
- delete mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch
+## Description of changes
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-deleted file mode 100644
-index 270f979bae86..000000000000
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ lib
--, buildNpmPackage
--, fetchFromGitHub
--}:
--
--buildNpmPackage rec {
--  pname = "android-tv-card";
--  version = "3.9.4";
--
--  src = fetchFromGitHub {
--    owner = "Nerwyn";
--    repo = "android-tv-card";
--    rev = version;
--    hash = "sha256-I50WNH/OL7O6YrZ0yf+uPJc05STJrjP8DS/wfaSBTHU=";
--  };
--
--  patches = [ ./dont-call-git.patch ];
--
--  npmDepsHash = "sha256-cuc7+QziclvJWp7MncLjkzfub5UbWYPVoUC/DZfs38g=";
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir $out
--    cp dist/android-tv-card.min.js $out
--
--    runHook postInstall
--  '';
--
--  passthru.entrypoint = "android-tv-card.min.js";
--
--  meta = with lib; {
--    description = "Universal Customizable TV Remote Card, with HA actions, super configurable touchpad, slider, haptics, and keyboard";
--    homepage = "https://github.com/Nerwyn/android-tv-card";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ k900 ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
-deleted file mode 100644
-index ad409a30dc26..000000000000
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/webpack.config.js b/webpack.config.js
--index 469ffe1..3233c4b 100644
----- a/webpack.config.js
--+++ b/webpack.config.js
--@@ -1,11 +1,7 @@
-- const path = require('path');
-- const { execSync } = require('child_process');
-- 
---let env =
---	execSync('git branch --show-current').toString().trim() == 'main'
---		? 'production'
---		: 'development';
---env = 'production';
--+let env = 'production';
-- 
-- module.exports = {
-- 	mode: env,
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-index f716973d14b9..6271c3681bb1 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-@@ -1,9 +1,10 @@
--{ callPackage
-+{
-+  lib,
-+  pkgs,
-+  callPackage,
- }:
- 
- {
--  android-tv-card = callPackage ./android-tv-card { };
--
-   apexcharts-card = callPackage ./apexcharts-card { };
- 
-   atomic-calendar-revive = callPackage ./atomic-calendar-revive { };
-@@ -32,7 +33,14 @@
- 
-   template-entity-row = callPackage ./template-entity-row { };
- 
-+  universal-remote-card = callPackage ./universal-remote-card { };
-+
-   valetudo-map-card = callPackage ./valetudo-map-card { };
- 
-   zigbee2mqtt-networkmap = callPackage ./zigbee2mqtt-networkmap { };
- }
-+// lib.optionalAttrs pkgs.config.allowAliases {
-+  android-tv-card =
-+    lib.warn "`home-assistant-custom-lovelace-modules.android-tv-card` has been renamed to `universal-remote-card`"
-+    pkgs.home-assistant-custom-lovelace-modules.universal-remote-card;
-+}
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
-new file mode 100644
-index 000000000000..97ef82f9cf9a
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "universal-remote-card";
-+  version = "4.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Nerwyn";
-+    repo = "android-tv-card";
-+    rev = version;
-+    hash = "sha256-vQfXsEMYPga816X8eGYdjgpou38KfMtLcKjIGkT25xU=";
-+  };
-+
-+  patches = [ ./dont-call-git.patch ];
-+
-+  npmDepsHash = "sha256-lFpgO/5JEmnl1wXLuy/OqncxPSx96BTydbprGEN+feM=";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp dist/universal-remote-card.min.js $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.entrypoint = "universal-remote-card.min.js";
-+
-+  meta = with lib; {
-+    description = "Completely customizable universal remote card for Home Assistant. Supports multiple platforms out of the box";
-+    homepage = "https://github.com/Nerwyn/android-tv-card";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ k900 ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch
-new file mode 100644
-index 000000000000..ad409a30dc26
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/dont-call-git.patch
-@@ -0,0 +1,17 @@
-+diff --git a/webpack.config.js b/webpack.config.js
-+index 469ffe1..3233c4b 100644
-+--- a/webpack.config.js
-++++ b/webpack.config.js
-+@@ -1,11 +1,7 @@
-+ const path = require('path');
-+ const { execSync } = require('child_process');
-+ 
-+-let env =
-+-	execSync('git branch --show-current').toString().trim() == 'main'
-+-		? 'production'
-+-		: 'development';
-+-env = 'production';
-++let env = 'production';
-+ 
-+ module.exports = {
-+ 	mode: env,
+- version update
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339744
+base-commit: b38a69d58dadefebea5de460393eb382a39d8ff4

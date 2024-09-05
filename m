@@ -1,22 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheldon: enable on unix platforms
-Date: Thu, 05 Sep 2024 02:05:03 +0000
-Message-ID: <339149.r2281717602@nixpkgs.nixlore.dev>
-In-Reply-To: <339149@nixpkgs.nixlore.dev>
-References: <339149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/endlessh-go: allow overriding package
+Date: Thu, 05 Sep 2024 02:05:38 +0000
+Message-ID: <339459.rc1744708334@nixpkgs.nixlore.dev>
+In-Reply-To: <339459.rc1743678795@nixpkgs.nixlore.dev>
+References: <339459@nixpkgs.nixlore.dev> <339459.rc1743678795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339149#pullrequestreview-2281717602
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339459#discussion_r1744708334
+X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/endlessh-go.nix b/nixos/modules/services/security/endlessh-go.nix
+> @@ -86,7 +88,7 @@ in
+>          {
+>            Restart = "always";
+>            ExecStart = with cfg; concatStringsSep " " ([
+> -            "${pkgs.endlessh-go}/bin/endlessh-go"
+> +            "${cfg.package}/bin/endlessh-go"
 
-I agree with @eclairevoyant 's [comment](https://github.com/NixOS/nixpkgs/pull/339149#discussion_r1742301489) and suggest removing `meta.platforms`, but I don't think it's wrong to specify `platforms.unix` explicitly, since this package targets unix shells, as @emilazy  [said](https://github.com/NixOS/nixpkgs/pull/339149#issuecomment-2326937038).
-In any case, I don't think this is a blocker, so I'll merge it.
-
-Thanks for your contribution! Welcome to nixpkgs🎉
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+thanks! committed.

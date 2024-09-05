@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.19.1 -> 0.19.2
-Date: Thu, 05 Sep 2024 10:29:23 +0000
-Message-ID: <339694.r2282517537@nixpkgs.nixlore.dev>
-In-Reply-To: <339694@nixpkgs.nixlore.dev>
-References: <339694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sink-rotate: fix cross
+Date: Thu, 05 Sep 2024 10:30:13 +0000
+Message-ID: <339733.c2331174300@nixpkgs.nixlore.dev>
+In-Reply-To: <339733@nixpkgs.nixlore.dev>
+References: <339733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339694#pullrequestreview-2282517537
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339733#issuecomment-2331174300
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+@mightyiam I was trying some other cross compilation stuff, ran into this errror, grepped nixpkgs to see what might be affecting me and when I saw < 10 instances of it I thought I might as well try to fix it across the board.

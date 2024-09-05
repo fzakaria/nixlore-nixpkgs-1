@@ -1,21 +1,23 @@
-From: "nakato" <nakato@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/firewall: fix reverse path check failures with IPsec"
-Date: Thu, 05 Sep 2024 22:30:57 +0000
-Message-ID: <339393.c2332751205@nixpkgs.nixlore.dev>
-In-Reply-To: <339393@nixpkgs.nixlore.dev>
-References: <339393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gex: refactor
+Date: Thu, 05 Sep 2024 22:50:19 +0000
+Message-ID: <339540.rc1746281325@nixpkgs.nixlore.dev>
+In-Reply-To: <339540.rc1746069116@nixpkgs.nixlore.dev>
+References: <339540@nixpkgs.nixlore.dev> <339540.rc1746069116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339393#issuecomment-2332751205
-X-GitHub-Login: nakato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339540#discussion_r1746281325
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm **strongly against** adding this back in as a default.  It needs to go into the ipsec configuration.
+> diff --git a/pkgs/by-name/ge/gex/package.nix b/pkgs/by-name/ge/gex/package.nix
+> @@ -29,9 +32,6 @@ rustPlatform.buildRustPackage rec {
+>        darwin.apple_sdk.frameworks.Security
+>      ];
+>  
+> -  # force the libgit2-sys crate to use the system libgit2 library
+> -  LIBGIT2_NO_VENDOR = 1;
 
-Additionally, I've been looking at adding a test to make sure firewall rules don't get broken by additions to the default behaviour, however on x86_64 common_config is very broken which indicates that other platforms are in a worse spot on that front and will silently ignore unknown options in common_config as `ignoreConfigErrors = true;`, so adding it to common_config still leaves a pretty big door for failure open.
-
-It's a big impact for a router to lose its firewall rules, and they do not tend to be x86_64, so the nix default is such that the operator won't even notice the addition failed.   Servers are similarly bad.  Both of these are headless use-cases with varying levels of remoteness and ability to get to them to rollback boots.
-
-Not having IPsec is valid, as valid as building our kernels with `DRM = no;` to drop all the graphics drivers.
+@evanrichter the libgit2 in nixpkgs is too new for this package.

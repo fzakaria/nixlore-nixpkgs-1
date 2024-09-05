@@ -1,43 +1,68 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mpv: refactor stdenv' setting
-Date: Thu, 05 Sep 2024 23:20:58 +0000
-Message-ID: <339927.patch.2c6884906ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mpv: set swift to swiftPackages.swift
+Date: Thu, 05 Sep 2024 23:20:59 +0000
+Message-ID: <339927.patch.44d9d9715fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <339927@nixpkgs.nixlore.dev>
 References: <339927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339927/commits/2c6884906ba804f5d3eda2a5b6e679a6635ffd40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339927/commits/44d9d9715fdcaa8709d7413cd22c4d03f7dc26f0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index fd345b5456cd..bfdc4df54da4 100644
+index bfdc4df54da4..4367246ff1ce 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -122,13 +122,14 @@ let
-     ;
-   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
+@@ -53,6 +53,7 @@
+   nixosTests,
+   nv-codec-headers-11,
+   openalSoft,
++  overrideSDK,
+   pipewire,
+   pkg-config,
+   python3,
+@@ -60,7 +61,7 @@
+   shaderc, # instead of spirv-cross
+   speex,
+   stdenv,
+-  swift,
++  swiftPackages,
+   testers,
+   vapoursynth,
+   vulkan-headers,
+@@ -70,10 +71,6 @@
+   wayland-scanner,
+   xcbuild,
+   zimg,
+-
+-  overrideSDK,
+-  swiftPackages, # TODO: set swift to match swiftPackages
+-
+   # Boolean
+   alsaSupport ? stdenv.isLinux,
+   archiveSupport ? true,
+@@ -174,7 +171,7 @@ stdenv'.mkDerivation (finalAttrs: {
  
--  stdenv' = let
--    stdenv'' = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
--  in
--    if swiftSupport && stdenv''.isDarwin && stdenv''.isx86_64 then
--      overrideSDK stdenv'' "11.0"
-+  stdenv' =
-+    if stdenv.isDarwin then
-+      if swiftSupport && stdenv.isx86_64 then
-+        overrideSDK swiftPackages.stdenv "11.0"
-+      else
-+        swiftPackages.stdenv
-     else
--      stdenv'';
-+      stdenv;
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "mpv";
+   # Ensure we reference 'lib' (not 'out') of Swift.
+   preConfigure = lib.optionalString swiftSupport ''
+-    export SWIFT_LIB_DYNAMIC="${lib.getLib swift.swift}/lib/swift/macosx"
++    export SWIFT_LIB_DYNAMIC="${lib.getLib swiftPackages.swift.swift}/lib/swift/macosx"
+   '';
+ 
+   mesonFlags =
+@@ -211,7 +208,7 @@ stdenv'.mkDerivation (finalAttrs: {
+       buildPackages.darwin.sigtool
+       xcbuild.xcrun
+     ]
+-    ++ lib.optionals swiftSupport [ swift ]
++    ++ lib.optionals swiftSupport [ swiftPackages.swift ]
+     ++ lib.optionals waylandSupport [ wayland-scanner ];
+ 
+   buildInputs =

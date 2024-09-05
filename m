@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] project-lemonlime: init at 0.3.5
-Date: Thu, 05 Sep 2024 01:44:10 +0000
-Message-ID: <329904.rc1744696336@nixpkgs.nixlore.dev>
-In-Reply-To: <329904.patch.e860604f344f@nixpkgs.nixlore.dev>
-References: <329904@nixpkgs.nixlore.dev> <329904.patch.e860604f344f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lanraragi: 0.9.10 -> 0.9.21
+Date: Thu, 05 Sep 2024 15:20:47 +0000
+Message-ID: <329996.c2331996626@nixpkgs.nixlore.dev>
+In-Reply-To: <329996@nixpkgs.nixlore.dev>
+References: <329996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329904#discussion_r1744696336
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329996#issuecomment-2331996626
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/project-lemonlime/package.nix b/pkgs/by-name/pr/project-lemonlime/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    rev = "refs/tags/${finalAttrs.version}";
-> +    hash = "sha256-h/aE1+ED+RkXqFcsb23rboA+Dd7kiom3XiIRqb4oYkQ=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    qt5.wrapQtAppsHook
+Result of `nixpkgs-review pr 329996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Qt 6 should be preferred if there are no issues with it. Upstream provided https://github.com/Project-LemonLime/Project_LemonLime/blob/master/CMakeLists.txt#L47
+  1 package built:
 
-(Also qt6.qtwayland!)
+- lanraragi

@@ -1,40 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240903 -> 1.0.2.20240905
-Date: Thu, 05 Sep 2024 20:47:52 +0000
-Message-ID: <339902.c2332603814@nixpkgs.nixlore.dev>
-In-Reply-To: <339902@nixpkgs.nixlore.dev>
-References: <339902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix cross-compiling to armv7
+Date: Thu, 05 Sep 2024 20:48:25 +0000
+Message-ID: <339822.r2284050407@nixpkgs.nixlore.dev>
+In-Reply-To: <339822@nixpkgs.nixlore.dev>
+References: <339822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339902#issuecomment-2332603814
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339822#pullrequestreview-2284050407
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
+Could you amend the commit message with an explanationi why this fixes cross?
 
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
+From my naive stand-point, this should practically be a no-op, no?
 
-  15 packages built:
+Certainly is cleaner like this but I'd still like to have it on record why this fixes cross as it's not immediately obvious.
 
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,17 +1,25 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [v2] rust: Write to .cargo/config.toml instead of .cargo/config
-Date: Wed, 04 Sep 2024 14:50:03 +0000
-Message-ID: <331167.c2329278111@nixpkgs.nixlore.dev>
-In-Reply-To: <331167@nixpkgs.nixlore.dev>
-References: <331167@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: switching not working with run0
+Date: Thu, 05 Sep 2024 13:02:48 +0000
+Message-ID: <331484.c2331627015@nixpkgs.nixlore.dev>
+In-Reply-To: <331484@nixpkgs.nixlore.dev>
+References: <331484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331167#issuecomment-2329278111
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331484#issuecomment-2331627015
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From discussion on Matrix I think we decided that we don’t need to support 5+ year old compilers in Nixpkgs.
+Just tried this and `run0 nixos-rebuild switch` seems to work now for me by and large. The only extra error I get is:
 
-Fair enough. And if there would be a package that could absolutely not be built on a newer rust, they could create the symlink in their derivation anyways.
+    perl: warning: Setting locale failed.
+    perl: warning: Please check that your locale settings:
+            LANGUAGE = (unset),
+            LC_ALL = (unset),
+            LANG = "en_GB.UTF-8"
+        are supported and installed on your system.
+    perl: warning: Falling back to the standard locale ("C").
+
+Other than that it seems to work as expected.

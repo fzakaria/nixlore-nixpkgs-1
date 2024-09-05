@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-folder-size-exporter: init at 0.5.1
-Date: Thu, 05 Sep 2024 14:42:53 +0000
-Message-ID: <318540.rc1745682566@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 17:14:32 +0000
+Message-ID: <318540.rc1745903578@nixpkgs.nixlore.dev>
 In-Reply-To: <318540.rc1742409010@nixpkgs.nixlore.dev>
 References: <318540@nixpkgs.nixlore.dev> <318540.rc1742409010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318540#discussion_r1745682566
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318540#discussion_r1745903578
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    directory = {
 
-Yes, but is this option really necessary? Why would you use something other than `/var/lib/prometheus-folder-size-exporter`?
+Maybe not the ``folder`` but definitely the ``root``, since someone may want to have it store the info on a mounted drive.
+
+Can remove the folder if ye want, dosent really matter too much

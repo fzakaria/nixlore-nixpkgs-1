@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-modeltranslation: 0.19.7 -> 0.19.8
-Date: Thu, 05 Sep 2024 03:06:46 +0000
-Message-ID: <339700.patch.acd8757d352a@nixpkgs.nixlore.dev>
-In-Reply-To: <339700@nixpkgs.nixlore.dev>
-References: <339700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
+Date: Thu, 05 Sep 2024 03:06:56 +0000
+Message-ID: <339616.rc1744742338@nixpkgs.nixlore.dev>
+In-Reply-To: <339616.patch.c65e2f7d280c@nixpkgs.nixlore.dev>
+References: <339616@nixpkgs.nixlore.dev> <339616.patch.c65e2f7d280c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339700/commits/acd8757d352af03a7b51ba28c480bbc27d2cb3d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#discussion_r1744742338
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-modeltranslation/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  nativeBuildInputs = [ protobuf ];
+> +
+> +  buildNoDefaultFeatures = stdenv.isMips;
+> +  buildFeatures = lib.optional stdenv.isMips [ "mips" ] ++ lib.optional withQuic [ "quic" ];
+> +
+> +  doCheck = false; # tests failed due to heavy rely on network
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
-index 35cd50fe4f53..1ede02a766a6 100644
---- a/pkgs/development/python-modules/django-modeltranslation/default.nix
-+++ b/pkgs/development/python-modules/django-modeltranslation/default.nix
-@@ -13,7 +13,7 @@
- let
-   # 0.18.12 was yanked from PyPI, it refers to this issue:
-   # https://github.com/deschler/django-modeltranslation/issues/701
--  version = "0.19.7";
-+  version = "0.19.8";
- in
- buildPythonPackage {
-   pname = "django-modeltranslation";
-@@ -23,7 +23,7 @@ buildPythonPackage {
-     owner = "deschler";
-     repo = "django-modeltranslation";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jZm51HmK4pgEPeDirMkbLdLJQONspjuqSc2HgiSCtOY=";
-+    hash = "sha256-23htGjPtupmg/oSO/5SuxOfbDmRQKrqx2/lvfqYp7dA=";
-   };
- 
-   disabled = pythonOlder "3.6";
+```suggestion
+  meta = {
+```

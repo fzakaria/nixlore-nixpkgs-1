@@ -1,49 +1,54 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "PopeRigby" <poperigby@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-zscript: init at 2023-10-02
-Date: Thu, 05 Sep 2024 04:52:11 +0000
-Message-ID: <339710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-zscript: init at 2023-10-02
+Date: Thu, 05 Sep 2024 04:52:12 +0000
+Message-ID: <339710.patch.ef0222642c15@nixpkgs.nixlore.dev>
+In-Reply-To: <339710@nixpkgs.nixlore.dev>
+References: <339710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339710/commits/ef0222642c1506fd1b6df257d036d223770f87a4
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the [vim-zscript](https://github.com/marrub--/vim-zscript) plugin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339710
-base-commit: b94f2597143d383aeed61a8f036b596d34a26dfc
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 84e554df35f8..68350f77fece 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16963,6 +16963,18 @@ final: prev:
+     meta.homepage = "https://github.com/michal-h21/vim-zettel/";
+   };
+ 
++  vim-zscript = buildVimPlugin {
++    pname = "vim-zscript";
++    version = "2023-10-02";
++    src = fetchFromGitHub {
++      owner = "marrub--";
++      repo = "vim-zscript";
++      rev = "8c9352effb0847f838dbe32dc946ab38937b3d26";
++      sha256 = "1q619ial566gbf93d8v13njkhqx6blmcp402cpa3may4npf3qric";
++    };
++    meta.homepage = "https://github.com/marrub--/vim-zscript/";
++  };
++
+   vim2hs = buildVimPlugin {
+     pname = "vim2hs";
+     version = "2014-04-16";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index fa97d6ce8961..597df01f2eb4 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1430,6 +1430,7 @@ https://github.com/mg979/vim-xtabline/,,
+ https://github.com/stephpy/vim-yaml/,,
+ https://github.com/mindriot101/vim-yapf/,,
+ https://github.com/michal-h21/vim-zettel/,HEAD,
++https://github.com/marrub--/vim-zscript/,HEAD,
+ https://github.com/dag/vim2hs/,,
+ https://github.com/monkoose/vim9-stargate/,HEAD,
+ https://github.com/dominikduda/vim_current_word/,,

@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.msgraph-sdk: 1.5.4 -> 1.6.0
-Date: Thu, 05 Sep 2024 16:18:02 +0000
-Message-ID: <339838.patch.b412bc98bac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.msgraph-sdk: update chagnelog entry
+Date: Thu, 05 Sep 2024 16:18:03 +0000
+Message-ID: <339838.patch.513dcf4078c3@nixpkgs.nixlore.dev>
 In-Reply-To: <339838@nixpkgs.nixlore.dev>
 References: <339838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339838/commits/b412bc98bac129b43a98bb506fe5dc308bc38ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339838/commits/513dcf4078c32f1b3430af6ed3f1ac8219fe8211
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/msgraph-sdk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 2f676433386c..cbd0d770deb1 100644
+index cbd0d770deb1..375f11c1a67e 100644
 --- a/pkgs/development/python-modules/msgraph-sdk/default.nix
 +++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.5.4";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ty9e+xJ3+h4d0hmwtiZA9k5WMeuvT4iwNpR06KRpnfI=";
-+    hash = "sha256-Mrw77ln/7P/nNOGlxkqsoBH39ghp1Pc/a17ggbKuaUA=";
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Microsoft Graph SDK for Python";
+     homepage = "https://github.com/microsoftgraph/msgraph-sdk-python";
+-    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   build-system = [ flit-core ];

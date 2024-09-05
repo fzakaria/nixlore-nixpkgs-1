@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] emilua: 0.7.3 -> 0.10.1
-Date: Thu, 05 Sep 2024 20:24:28 +0000
-Message-ID: <339898.patch.31b900b15274@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] emiluaPlugins: init scope
+Date: Thu, 05 Sep 2024 20:24:29 +0000
+Message-ID: <339898.patch.93bd1ce196ee@nixpkgs.nixlore.dev>
 In-Reply-To: <339898@nixpkgs.nixlore.dev>
 References: <339898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339898/commits/31b900b152740fdf6d71afd36b635c20be51e0f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339898/commits/93bd1ce196eef1767a73f152f105571142dad247
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/development/interpreters/emilua/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix   | 5 ++++-
+ pkgs/top-level/emilua-plugins.nix | 6 ++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/top-level/emilua-plugins.nix
 
-diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index 6baa1a5d9c6b..72f8f5353652 100644
---- a/pkgs/development/interpreters/emilua/default.nix
-+++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -50,13 +50,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "emilua";
--  version = "0.7.3";
-+  version = "0.10.1";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 804ab2b4ac35..2fca084f0e93 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16630,7 +16630,10 @@ with pkgs;
+   zuo = callPackage ../development/interpreters/zuo { };
  
-   src = fetchFromGitLab {
-     owner = "emilua";
-     repo = "emilua";
-     rev = "v${version}";
--    hash = "sha256-j8ohhqHjSBgc4Xk9PcQNrbADmsz4VH2zCv+UNqiCv4I=";
-+    hash = "sha256-D6XKXik9nWQ6t6EF6dLbRGB60iFbPUM8/H8iFAz1QlE=";
-   };
+   ### LUA interpreters
+-  emilua = callPackage ../development/interpreters/emilua { };
++  emiluaPlugins = callPackage ./emilua-plugins.nix {}
++    (callPackage ../development/interpreters/emilua { });
++
++  inherit (emiluaPlugins) emilua;
  
-   buildInputs = [
+   luaInterpreters = callPackage ./../development/interpreters/lua-5 { };
+   inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_2_1 luajit_2_0 luajit_openresty;
+diff --git a/pkgs/top-level/emilua-plugins.nix b/pkgs/top-level/emilua-plugins.nix
+new file mode 100644
+index 000000000000..e411b696900f
+--- /dev/null
++++ b/pkgs/top-level/emilua-plugins.nix
+@@ -0,0 +1,6 @@
++{lib, newScope, pkgs, config }:
++
++emilua:
++  (lib.makeScope newScope (self: {
++    inherit emilua;
++  }))

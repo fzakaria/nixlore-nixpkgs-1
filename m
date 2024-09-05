@@ -1,15 +1,20 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
-Date: Thu, 05 Sep 2024 06:01:37 +0000
-Message-ID: <338768.c2330668720@nixpkgs.nixlore.dev>
-In-Reply-To: <338768@nixpkgs.nixlore.dev>
-References: <338768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-scan: 5.3.4 -> 5.4.3
+Date: Thu, 05 Sep 2024 06:33:14 +0000
+Message-ID: <338839.c2330710786@nixpkgs.nixlore.dev>
+In-Reply-To: <338839@nixpkgs.nixlore.dev>
+References: <338839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2330668720
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338839#issuecomment-2330710786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the changes. I noticed we already have passthru assigned, so maybe it would be worth while putting the update script there rather than having separate passthru entry? Or is there a reason why you went this way?
+Result of `nixpkgs-review pr 338839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- dep-scan
+- dep-scan.dist

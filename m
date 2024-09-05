@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] libcosmicAppHook: init
-Date: Thu, 05 Sep 2024 14:13:41 +0000
-Message-ID: <339287.c2331796098@nixpkgs.nixlore.dev>
-In-Reply-To: <339287@nixpkgs.nixlore.dev>
-References: <339287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] modules/virtualisation: add shared options, merge various diskSize options
+Date: Thu, 05 Sep 2024 14:16:48 +0000
+Message-ID: <339535.c2331805046@nixpkgs.nixlore.dev>
+In-Reply-To: <339535@nixpkgs.nixlore.dev>
+References: <339535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339287#issuecomment-2331796098
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339535#issuecomment-2331805046
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please make sure to explain the motivation in the commit message. At first glance this looks very complicated…
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It simplifies building and packaging all apps made with libcosmic, also there is the fact that there was no hook for building libcosmic apps before, so every maintainer freestyled it. This provides a level of standarization.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4521

@@ -1,84 +1,83 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.sysrsync: init at 1.1.1
-Date: Thu, 05 Sep 2024 23:37:58 +0000
-Message-ID: <339931.patch.589165439ba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.snakemake-storage-plugin-fs: init at 1.0.6
+Date: Thu, 05 Sep 2024 23:37:59 +0000
+Message-ID: <339931.patch.5f021139808b@nixpkgs.nixlore.dev>
 In-Reply-To: <339931@nixpkgs.nixlore.dev>
 References: <339931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339931/commits/589165439ba23f58d9bc6f791bfe8a129f1994f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339931/commits/5f021139808bc033574d16202c9a0dfdc09d4beb
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sysrsync/default.nix       | 45 +++++++++++++++++++
+ .../snakemake-storage-plugin-fs/default.nix   | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/sysrsync/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
 
-diff --git a/pkgs/development/python-modules/sysrsync/default.nix b/pkgs/development/python-modules/sysrsync/default.nix
+diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
 new file mode 100644
-index 000000000000..809ca324cce1
+index 000000000000..64c6d4b421d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/sysrsync/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  poetry-core,
-+  setuptools,
-+  rsync,
-+  toml,
++  snakemake,
++  snakemake-interface-storage-plugins,
++  snakemake-interface-common,
++  sysrsync,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sysrsync";
-+  version = "1.1.1";
++  pname = "snakemake-storage-plugin-fs";
++  version = "1.0.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "gchamon";
++    owner = "snakemake";
 +    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-2Sz3JrNmIGOnad+qjRzbAgsFEzDtwBT0KLEFyQKZra4=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-9A2W+V0d9K1Ei4WXqIZfIcOYsWgpGVP7P/ANy8jOGu0=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace sysrsync/command_maker.py \
-+      --replace-fail "'rsync'" "'${rsync}/bin/rsync'"
-+  '';
-+
-+  build-system = [
-+    poetry-core
-+    setuptools
-+  ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    toml
++    snakemake-interface-storage-plugins
++    snakemake-interface-common
++    sysrsync
 +  ];
 +
-+  pythonImportsCheck = [ "sysrsync" ];
++  # The current tests are not worth dealing with cyclic dependency on snakemake
++  doCheck = false;
++
++  # Use nothing due to a cyclic dependency on snakemake
++  pythonImportsCheck = [ ];
 +
 +  meta = with lib; {
-+    description = "Simple and safe system's rsync wrapper for Python";
-+    homepage = "https://github.com/gchamon/sysrsync";
++    description = "A Snakemake storage plugin that reads and writes from a locally mounted filesystem using rsync";
++    homepage = "https://github.com/snakemake/snakemake-storage-plugin-fs";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2dad059a3965..351ea1f87167 100644
+index 351ea1f87167..74f812848b2a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15033,6 +15033,8 @@ self: super: with self; {
+@@ -14352,6 +14352,8 @@ self: super: with self; {
  
-   syslog-rfc5424-formatter = callPackage ../development/python-modules/syslog-rfc5424-formatter { };
+   snakemake-interface-storage-plugins = callPackage ../development/python-modules/snakemake-interface-storage-plugins { };
  
-+  sysrsync = callPackage ../development/python-modules/sysrsync { };
++  snakemake-storage-plugin-fs = callPackage ../development/python-modules/snakemake-storage-plugin-fs { };
 +
-   systembridge = callPackage ../development/python-modules/systembridge { };
+   snakemake-storage-plugin-s3 = callPackage ../development/python-modules/snakemake-storage-plugin-s3 { };
  
-   systembridgeconnector = callPackage ../development/python-modules/systembridgeconnector { };
+   snakemake-storage-plugin-xrootd = callPackage ../development/python-modules/snakemake-storage-plugin-xrootd { };

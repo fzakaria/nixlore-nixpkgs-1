@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bphenriques" <bphenriques@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] go: Backport go 1.23 to nixos-24.05
-Date: Thu, 05 Sep 2024 17:54:53 +0000
-Message-ID: <339654.c2332325169@nixpkgs.nixlore.dev>
-In-Reply-To: <339654@nixpkgs.nixlore.dev>
-References: <339654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_2: 2.2.5 -> 2.2.6
+Date: Thu, 05 Sep 2024 17:56:06 +0000
+Message-ID: <339696.c2332327168@nixpkgs.nixlore.dev>
+In-Reply-To: <339696@nixpkgs.nixlore.dev>
+References: <339696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339654#issuecomment-2332325169
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339696#issuecomment-2332327168
+X-GitHub-Login: bphenriques
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing, there is no single commit that I can pick to cherry pick.
+> Does anyone know how to lock the kernel version? zfs is slower for the latest kernel, plus mergers, etc., and cannot be updated for a long time.
 
-Then you may need to cherry-pick multiple commits. That's fine, but creating an entirely new commit on the release-* branch isn't.
+Can you elaborate on slower ? For reference for others that pin to the latest zfs compatible kernel

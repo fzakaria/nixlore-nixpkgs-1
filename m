@@ -1,19 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] basedpyright: 1.17.1 -> 1.17.2
-Date: Thu, 05 Sep 2024 06:04:30 +0000
-Message-ID: <339542.r2281925871@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 06:05:25 +0000
+Message-ID: <339542.c2330673706@nixpkgs.nixlore.dev>
 In-Reply-To: <339542@nixpkgs.nixlore.dev>
 References: <339542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339542#pullrequestreview-2281925871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339542#issuecomment-2330673706
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 339542` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM thank you !
+  2 packages built:
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+- basedpyright
+- emacsPackages.lsp-bridge

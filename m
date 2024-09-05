@@ -1,40 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.kaleido: Enable on Darwin
-Date: Thu, 05 Sep 2024 19:07:28 +0000
-Message-ID: <339876.patch.6dddcdb7ec7f@nixpkgs.nixlore.dev>
-In-Reply-To: <339876@nixpkgs.nixlore.dev>
-References: <339876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] qgroundcontrol: some small improvements
+Date: Thu, 05 Sep 2024 19:14:46 +0000
+Message-ID: <339867.c2332461374@nixpkgs.nixlore.dev>
+In-Reply-To: <339867@nixpkgs.nixlore.dev>
+References: <339867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339876/commits/6dddcdb7ec7f24f02c3d160979c34dd013ac410d
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339867#issuecomment-2332461374
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kaleido/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
-index 0a8e3814fa00..9e9fff6af84d 100644
---- a/pkgs/development/python-modules/kaleido/default.nix
-+++ b/pkgs/development/python-modules/kaleido/default.nix
-@@ -97,7 +97,9 @@ buildPythonPackage rec {
-     #ln -s ${lato}/share/fonts/lato/* $out/${python.sitePackages}/kaleido/executable/xdg/fonts/truetype/lato/
-   '';
- 
--  passthru.tests.kaleido = callPackage ./tests.nix { };
-+  passthru.tests = lib.optionalAttrs (!stdenv.isDarwin) {
-+    kaleido = callPackage ./tests.nix { };
-+  };
- 
-   meta = {
-     description = "Fast static image export for web-based visualization libraries with zero dependencies";
-@@ -112,6 +114,5 @@ buildPythonPackage rec {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ]; # Trust me, I'm not happy. But after literal hours of trying to reverse-engineer their build system and getting nowhere, I'll use the stupid binaries >:(
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ pandapip1 ];
--    broken = stdenv.isDarwin; # Tests fail on darwin for some reason
-   };
- }
+Resolved by making another change.

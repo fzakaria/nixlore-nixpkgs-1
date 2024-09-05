@@ -1,15 +1,20 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add support for more assemblers in pwntools
-Date: Thu, 05 Sep 2024 08:32:01 +0000
-Message-ID: <339556.c2330927240@nixpkgs.nixlore.dev>
-In-Reply-To: <339556@nixpkgs.nixlore.dev>
-References: <339556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: fix makeWrapper invocation
+Date: Thu, 05 Sep 2024 08:33:35 +0000
+Message-ID: <339734.c2330930396@nixpkgs.nixlore.dev>
+In-Reply-To: <339734@nixpkgs.nixlore.dev>
+References: <339734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#issuecomment-2330927240
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339734#issuecomment-2330930396
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added some additional architectures to `lib/systems/examples.nix` and `lib/systems/parse.nix` to support the remaining architectures understood by pwntools.
+Result of `nixpkgs-review pr 339734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- google-chrome
+- netflix

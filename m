@@ -1,19 +1,17 @@
-From: "Vasissualiyp" <Vasissualiyp@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmpi: fix cross eval, clean up
-Date: Thu, 05 Sep 2024 14:41:10 +0000
-Message-ID: <339736.r2283285657@nixpkgs.nixlore.dev>
-In-Reply-To: <339736@nixpkgs.nixlore.dev>
-References: <339736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv: misc cleanups; fix CUDA build
+Date: Thu, 05 Sep 2024 14:46:05 +0000
+Message-ID: <339619.c2331896504@nixpkgs.nixlore.dev>
+In-Reply-To: <339619@nixpkgs.nixlore.dev>
+References: <339619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339736#pullrequestreview-2283285657
-X-GitHub-Login: Vasissualiyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339619#issuecomment-2331896504
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SomeoneSerge OpenCV’s CMake configuration files require consumers to use the exact same version of CUDA packages. Is that something I should patch out, or should I make consumers use the same version?
 
-Built and tested successfully on x86_64-linux. Thank you for your contribution!
-
-Reviewed-by: Vasissualiyp <Vasissualiyp@users.noreply.github.com>
+I’m more a fan of patching it out given you could have multiple packages in a closure, each of which tries to mandate a global CUDA version. Thoughts?

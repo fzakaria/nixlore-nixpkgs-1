@@ -1,47 +1,84 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fdroidserver: 2.3a1 -> 2.3a2
-Date: Thu, 05 Sep 2024 06:25:25 +0000
-Message-ID: <339722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fdroidserver: 2.3a1 -> 2.3a2
+Date: Thu, 05 Sep 2024 06:25:26 +0000
+Message-ID: <339722.patch.9b2183cfde8f@nixpkgs.nixlore.dev>
+In-Reply-To: <339722@nixpkgs.nixlore.dev>
+References: <339722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339722/commits/9b2183cfde8f5bc97a0eae874530d75385beef6c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/fdroidserver/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339722
-base-commit: fafef5049e2a7bcc36802e1ce72cd2f51d386388
+diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
+index dd3f45769a50..9fce77574484 100644
+--- a/pkgs/development/tools/fdroidserver/default.nix
++++ b/pkgs/development/tools/fdroidserver/default.nix
+@@ -3,7 +3,6 @@
+   fetchFromGitLab,
+   fetchPypi,
+   apksigner,
+-  appdirs,
+   buildPythonApplication,
+   python3,
+   installShellFiles,
+@@ -17,8 +16,10 @@
+   oscrypto,
+   paramiko,
+   pillow,
++  platformdirs,
+   pyasn1,
+   pyasn1-modules,
++  pycountry,
+   python-vagrant,
+   pyyaml,
+   qrcode,
+@@ -29,7 +30,7 @@
+ }:
+ 
+ let
+-  version = "2.3a1";
++  version = "2.3a2";
+ in
+ buildPythonApplication {
+   pname = "fdroidserver";
+@@ -40,8 +41,8 @@ buildPythonApplication {
+   src = fetchFromGitLab {
+     owner = "fdroid";
+     repo = "fdroidserver";
+-    rev = "2.3a1";
+-    hash = "sha256-K6P5yGx2ZXHJZ/VyHTbQAObsvcfnOatrpwiW+ixLTuA=";
++    rev = version;
++    hash = "sha256-nsAFBZqxo4XVWU6nBjo2T6VhU8U4I8h/FRXd1L240rk=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -68,11 +69,11 @@ buildPythonApplication {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = [ babel ];
++  build-system = [ babel ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     androguard
+-    appdirs
++    platformdirs
+     clint
+     defusedxml
+     gitpython
+@@ -83,6 +84,7 @@ buildPythonApplication {
+     pillow
+     pyasn1
+     pyasn1-modules
++    pycountry
+     python-vagrant
+     pyyaml
+     qrcode

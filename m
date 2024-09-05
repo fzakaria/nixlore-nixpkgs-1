@@ -1,53 +1,15 @@
-From: "Victor Nilsson" <victor.nilsson@etraveligroup.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desed: init at master
-Date: Thu, 05 Sep 2024 09:53:30 +0000
-Message-ID: <339759.patch.a52dac7c2ffe@nixpkgs.nixlore.dev>
-In-Reply-To: <339759@nixpkgs.nixlore.dev>
-References: <339759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: fix advanced-git-search-nvim override
+Date: Thu, 05 Sep 2024 09:55:11 +0000
+Message-ID: <339742.c2331101768@nixpkgs.nixlore.dev>
+In-Reply-To: <339742@nixpkgs.nixlore.dev>
+References: <339742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339759/commits/a52dac7c2ffe3b4e4d329991cf5c4e83ba026ea3
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339742#issuecomment-2331101768
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/desed/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/de/desed/package.nix
-
-diff --git a/pkgs/by-name/de/desed/package.nix b/pkgs/by-name/de/desed/package.nix
-new file mode 100644
-index 000000000000..a6909bbde844
---- /dev/null
-+++ b/pkgs/by-name/de/desed/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "desed";
-+  version = "1.2.1-unstable-2024-09-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "SoptikHa2";
-+    repo = "desed";
-+    rev = "master";
-+    hash = "sha256-iCpEfefXXognk4YI1LLb3mwgaqMw4m3haq/gdS1JbQU=";
-+  };
-+
-+  cargoHash = "sha256-z2qv394C0GhQC21HuLyvlNjrM65KFEZh1XLj+Y/B9ZM=";
-+
-+  meta = {
-+    changelog = "https://github.com/SoptikHa2/desed/releases/tag/v1.2.1";
-+    description = "Debugger for Sed: demystify and debug your sed scripts, from comfort of your terminal. ";
-+    homepage = "https://github.com/SoptikHa2/desed";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ vinylen ];
-+    mainProgram = "desed";
-+  };
-+}
+thanks for adding the check. `nixpkgs-review pr 339742` fails though. Probably because the plugin needs to call those freaking `setup` function or because it cant find a dependency. Depending on your motivation let's fix (maybe nvimRequireCheck is easier to run) or get rid of the check.

@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "icefirex" <icefirex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.array-api-compat: refactor
-Date: Thu, 05 Sep 2024 15:49:55 +0000
-Message-ID: <336659.merged.1725551395@nixpkgs.nixlore.dev>
-In-Reply-To: <336659@nixpkgs.nixlore.dev>
-References: <336659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: add webkitgkt and glib-networking for webbrowser support
+Date: Thu, 05 Sep 2024 16:35:15 +0000
+Message-ID: <336742.c2332182397@nixpkgs.nixlore.dev>
+In-Reply-To: <336742@nixpkgs.nixlore.dev>
+References: <336742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336659
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336742#issuecomment-2332182397
+X-GitHub-Login: icefirex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c833b10276c64febb0bf5f279b6b4e3f18dbaec.
+![image](https://github.com/user-attachments/assets/e00d6dd5-69a5-42b8-8997-1e3ff1ba2710)
+:heavy_check_mark: I tested this PR, and verified it is working!

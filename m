@@ -1,12 +1,12 @@
 From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-folder-size-exporter: init at 0.5.1
-Date: Thu, 05 Sep 2024 17:24:36 +0000
-Message-ID: <318540.rc1745914955@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 17:35:13 +0000
+Message-ID: <318540.rc1745927200@nixpkgs.nixlore.dev>
 In-Reply-To: <318540.rc1742414754@nixpkgs.nixlore.dev>
 References: <318540@nixpkgs.nixlore.dev> <318540.rc1742414754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318540#discussion_r1745914955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318540#discussion_r1745927200
 X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ${lib.optionalString (cfg.background > 0) "-b ${toString cfg.background}"} ${lib.optionalString cfg.verbose "-v"}
 > +      ''}";
 
-Ill prob stick with it as is for now, but look into that for the future
+Figured it out, works fantastic as far as I can tell

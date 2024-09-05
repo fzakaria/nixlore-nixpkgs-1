@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-network: 25.4.0 -> 26.0.0
-Date: Thu, 05 Sep 2024 14:12:26 +0000
-Message-ID: <339800.c2331793243@nixpkgs.nixlore.dev>
-In-Reply-To: <339800@nixpkgs.nixlore.dev>
-References: <339800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
+Date: Thu, 05 Sep 2024 14:12:27 +0000
+Message-ID: <339805.c2331793301@nixpkgs.nixlore.dev>
+In-Reply-To: <339805@nixpkgs.nixlore.dev>
+References: <339805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339800#issuecomment-2331793243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805#issuecomment-2331793301
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339800` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Do you think it might make sense to set `OPENSSL_NO_VENDOR` (and other ubiquitous vendoring variables) by default in the Rust hooks to help prevent this kind of thing before we actually fix Rust packaging?
 
-  6 packages built:
-
-- prowler
-- prowler.dist
-- python311Packages.azure-mgmt-network
-- python311Packages.azure-mgmt-network.dist
-- python312Packages.azure-mgmt-network
-- python312Packages.azure-mgmt-network.dist
+Yes, I think it should be in cargoSetupHook.

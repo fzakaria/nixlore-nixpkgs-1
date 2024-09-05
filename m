@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idris2Packages.idris2Lsp: fix cross eval
-Date: Thu, 05 Sep 2024 08:21:10 +0000
-Message-ID: <339737.patch.96cc7aa0ba98@nixpkgs.nixlore.dev>
-In-Reply-To: <339737@nixpkgs.nixlore.dev>
-References: <339737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: switch to `switch-to-configuration-ng` by default
+Date: Thu, 05 Sep 2024 08:24:56 +0000
+Message-ID: <339727.c2330912905@nixpkgs.nixlore.dev>
+In-Reply-To: <339727@nixpkgs.nixlore.dev>
+References: <339727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339737/commits/96cc7aa0ba980740e026cd6ebcb514a7c8cad3e0
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727#issuecomment-2330912905
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/idris2/idris2-lsp.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The main concern that was raised about replacing the Perl script in the PR that added `switch-to-configuration-ng` was that it is currently possible to run NixOS on systems that cannot natively host a Rust compiler. This does not apply to any platforms that have official support from NixOS, and as far as I know we do not know of any such systems with users that are not cross‐compiling anyway.
 
-diff --git a/pkgs/development/compilers/idris2/idris2-lsp.nix b/pkgs/development/compilers/idris2/idris2-lsp.nix
-index 59a718c045ce..a01cd1667938 100644
---- a/pkgs/development/compilers/idris2/idris2-lsp.nix
-+++ b/pkgs/development/compilers/idris2/idris2-lsp.nix
-@@ -35,7 +35,7 @@ let
-     };
-     idrisLibraries = [idris2Api lspLib];
- 
--    buildInputs = [makeWrapper];
-+    nativeBuildInputs = [ makeWrapper ];
-     postInstall = ''
-       wrapProgram $out/bin/idris2-lsp \
-         --suffix IDRIS2_PACKAGE_PATH ':' "${globalLibrariesPath}"
+Yep, I was worried about this, but I posted the previous PR in places I thought those users were likely to be and didn't get any response, so I think it's fine.

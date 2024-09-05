@@ -1,47 +1,73 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtest: 1.14.0 -> 1.15.2
-Date: Thu, 05 Sep 2024 09:39:11 +0000
-Message-ID: <339754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtest: 1.14.0 -> 1.15.2
+Date: Thu, 05 Sep 2024 09:39:12 +0000
+Message-ID: <339754.patch.a80f828454cb@nixpkgs.nixlore.dev>
+In-Reply-To: <339754@nixpkgs.nixlore.dev>
+References: <339754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339754/commits/a80f828454cb1dcd018b98441033d5ad362c9e21
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gtest/default.nix              | 4 ++--
+ .../libraries/gtest/fix-cmake-config-includedir.patch     | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339754
-base-commit: 2968039179b07caa2550c7889347f6ee30c5dba4
+diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
+index 7e44794620c0..f9465c4e356e 100644
+--- a/pkgs/development/libraries/gtest/default.nix
++++ b/pkgs/development/libraries/gtest/default.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtest";
+-  version = "1.14.0";
++  version = "1.15.2";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     owner = "google";
+     repo = "googletest";
+     rev = "v${version}";
+-    hash = "sha256-t0RchAHTJbuI5YW4uyBPykTvcjy90JW9AOPNjIhwh6U=";
++    hash = "sha256-1OJ2SeSscRBNr7zZ/a8bJGIqAnhkg45re0j3DtPfcXM=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/libraries/gtest/fix-cmake-config-includedir.patch b/pkgs/development/libraries/gtest/fix-cmake-config-includedir.patch
+index 6d29e04b2568..269e437cbcff 100644
+--- a/pkgs/development/libraries/gtest/fix-cmake-config-includedir.patch
++++ b/pkgs/development/libraries/gtest/fix-cmake-config-includedir.patch
+@@ -1,8 +1,8 @@
+ diff --git a/googlemock/CMakeLists.txt b/googlemock/CMakeLists.txt
+-index 428bd9f8..04b84539 100644
++index 99b2411f..33ec9636 100644
+ --- a/googlemock/CMakeLists.txt
+ +++ b/googlemock/CMakeLists.txt
+-@@ -104,10 +104,10 @@ endif()
++@@ -105,10 +105,10 @@ endif()
+  string(REPLACE ";" "$<SEMICOLON>" dirs "${gmock_build_include_dirs}")
+  target_include_directories(gmock SYSTEM INTERFACE
+    "$<BUILD_INTERFACE:${dirs}>"
+@@ -16,7 +16,7 @@ index 428bd9f8..04b84539 100644
+  ########################################################################
+  #
+ diff --git a/googletest/CMakeLists.txt b/googletest/CMakeLists.txt
+-index 51a67c91..fb09e978 100644
++index dce6a7c9..f1da42ff 100644
+ --- a/googletest/CMakeLists.txt
+ +++ b/googletest/CMakeLists.txt
+ @@ -143,10 +143,10 @@ set_target_properties(gtest_main PROPERTIES VERSION ${GOOGLETEST_VERSION})
+@@ -29,6 +29,6 @@ index 51a67c91..fb09e978 100644
+    "$<BUILD_INTERFACE:${dirs}>"
+ -  "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}>")
+ +  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+- if(CMAKE_SYSTEM_NAME MATCHES "QNX")
++ if(CMAKE_SYSTEM_NAME MATCHES "QNX" AND CMAKE_SYSTEM_VERSION VERSION_GREATER_EQUAL 7.1)
+    target_link_libraries(gtest PUBLIC regex)
+  endif()

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filesender: 2.48 -> 2.49
-Date: Thu, 05 Sep 2024 08:56:00 +0000
-Message-ID: <339504.c2330975535@nixpkgs.nixlore.dev>
-In-Reply-To: <339504@nixpkgs.nixlore.dev>
-References: <339504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/orca: init, enable by default on Plasma
+Date: Thu, 05 Sep 2024 08:58:04 +0000
+Message-ID: <339069.c2330979944@nixpkgs.nixlore.dev>
+In-Reply-To: <339069@nixpkgs.nixlore.dev>
+References: <339069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339504#issuecomment-2330975535
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339069#issuecomment-2330979944
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Pantheon and Cinnamon should also use `notExcluded` to match their previous behaviour.

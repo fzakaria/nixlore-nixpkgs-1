@@ -1,103 +1,51 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: google-chrome
-Date: Thu, 05 Sep 2024 07:45:42 +0000
-Message-ID: <339729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: Fix graphical tty output
+Date: Thu, 05 Sep 2024 07:46:25 +0000
+Message-ID: <339730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339729
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339730
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Prior to this contribution, the Kernel's frame buffer output boot log wasn't visible on the graphical console.
 
-Steps to reproduce the behavior:
-1. build (add) google-chrome from nixpkgs/master (the exact commit with problem from this issue #338703)
+Now, we can also test applications with graphical output that run during the boot process.
 
-### Build log
+## Description of changes
 
-```
-error: builder for '/nix/store/9vvzl5mzdws2brrk33scr88vmc45yb7b-google-chrome-128.0.6613.113.drv' failed with exit code 1;
-       last 18 log lines:
-       > Running phase: unpackPhase
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: glibPreInstallPhase
-       > Running phase: installPhase
-       >
-       > Builder called die: makeWrapper doesn't understand the arg --simulate-outdated-no-au=Tue, 31 Dec 2099 23:59:59 GMT
-       > Backtrace:
-       > 185 makeShellWrapper /nix/store/y2hsygxffx6rswk0l7ycppigqcpdl0lp-make-shell-wrapper-hook/nix-support/setup-hook
-       > 37 makeWrapper /nix/store/y2hsygxffx6rswk0l7ycppigqcpdl0lp-make-shell-wrapper-hook/nix-support/setup-hook
-       > 1743 runPhase /nix/store/ffr5qkpiyl0bdz15w1b8hmqnclw6938h-stdenv-linux/setup
-       > 1749 genericBuild /nix/store/ffr5qkpiyl0bdz15w1b8hmqnclw6938h-stdenv-linux/setup
-       > 4 main /nix/store/v6x3cs394jgqfbi0a42pam708flxaphh-default-builder.sh
-       >
-       For full logs, run 'nix log /nix/store/9vvzl5mzdws2brrk33scr88vmc45yb7b-google-chrome-128.0.6613.113.drv'.
-```
-```
-❯ nix log /nix/store/9vvzl5mzdws2brrk33scr88vmc45yb7b-google-chrome-128.0.6613.113.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/9vvzl5mzdws2brrk33scr88vmc45yb7b-google-chrome-128.0.6613.113.drv^*'
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-no Makefile or custom buildPhase, doing nothing
-Running phase: glibPreInstallPhase
-@nix { "action": "setPhase", "phase": "glibPreInstallPhase" }
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
+## Things done
 
-Builder called die: makeWrapper doesn't understand the arg --simulate-outdated-no-au=Tue, 31 Dec 2099 23:59:59 GMT
-Backtrace:
-185 makeShellWrapper /nix/store/y2hsygxffx6rswk0l7ycppigqcpdl0lp-make-shell-wrapper-hook/nix-support/setup-hook
-37 makeWrapper /nix/store/y2hsygxffx6rswk0l7ycppigqcpdl0lp-make-shell-wrapper-hook/nix-support/setup-hook
-1743 runPhase /nix/store/ffr5qkpiyl0bdz15w1b8hmqnclw6938h-stdenv-linux/setup
-1749 genericBuild /nix/store/ffr5qkpiyl0bdz15w1b8hmqnclw6938h-stdenv-linux/setup
-4 main /nix/store/v6x3cs394jgqfbi0a42pam708flxaphh-default-builder.sh
-```
-
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@jnsgruk @johnrtitor @fzakaria
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.7, NixOS, 24.11 (Vicuna), 24.11.20240905.4a6b938`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.4`
- - channels(root): `""`
- - nixpkgs: `/nix/store/5s3fwih59zg3sirmx6xz37zdha9m0r60-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/339729
+GitHub: https://github.com/NixOS/nixpkgs/pull/339730
+base-commit: 27e688054ebb810679309eb82f0b9f7198d81607

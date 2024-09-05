@@ -1,15 +1,24 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "FalseDev" <FalseDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmake create has bug
-Date: Wed, 04 Sep 2024 07:49:38 +0000
-Message-ID: <314313.closed.1725436178@nixpkgs.nixlore.dev>
-In-Reply-To: <314313@nixpkgs.nixlore.dev>
-References: <314313@nixpkgs.nixlore.dev>
+Subject: Re: keras package no longer imports in python environment
+Date: Thu, 05 Sep 2024 08:22:29 +0000
+Message-ID: <314235.c2330908172@nixpkgs.nixlore.dev>
+In-Reply-To: <314235@nixpkgs.nixlore.dev>
+References: <314235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314313
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314235#issuecomment-2330908172
+X-GitHub-Login: FalseDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I got `tf.keras` to work as expected using
+
+```nix
+my-python-packages = ps: with ps; [
+  tensorflow-bin
+  (keras.override {
+       tensorflow = tensorflow-bin;
+  })
+];
+```

@@ -1,23 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fiona: 1.9.6 -> 1.10.0
-Date: Thu, 05 Sep 2024 08:29:32 +0000
-Message-ID: <339443.c2330921868@nixpkgs.nixlore.dev>
-In-Reply-To: <339443@nixpkgs.nixlore.dev>
-References: <339443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/orca: init, enable by default on Plasma
+Date: Thu, 05 Sep 2024 08:30:50 +0000
+Message-ID: <339069.rc1745040398@nixpkgs.nixlore.dev>
+In-Reply-To: <339069.patch.69d2dc4d43a6@nixpkgs.nixlore.dev>
+References: <339069@nixpkgs.nixlore.dev> <339069.patch.69d2dc4d43a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339443#issuecomment-2330921868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339069#discussion_r1745040398
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please change package name in commit message to `python3Packages.fiona`.
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+> @@ -357,6 +357,8 @@ in
+>          isSystem = true;
+>        };
+>  
+> +      services.orca.enable = mkDefault true;
 
-Are you sure that commits for python packages shouldn't be prefixed by the current set (`python312Packages`) ?
-
-
-
-> Other than small comments above, this PR looks good and I am happy to merge it . Thank you very much.
-
-Thank you for the review :)
+You can use `notExcluded pkgs.orca` to preserve the behaviour.

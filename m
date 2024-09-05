@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.garmin_connect: init at unstable-2024-08-31
-Date: Thu, 05 Sep 2024 12:01:30 +0000
-Message-ID: <338572.merged.1725537690@nixpkgs.nixlore.dev>
-In-Reply-To: <338572@nixpkgs.nixlore.dev>
-References: <338572@nixpkgs.nixlore.dev>
+Subject: Re: xanmod_stable fails to build with ZFS support.
+Date: Thu, 05 Sep 2024 12:08:55 +0000
+Message-ID: <338764.c2331355698@nixpkgs.nixlore.dev>
+In-Reply-To: <338764@nixpkgs.nixlore.dev>
+References: <338764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338572
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338764#issuecomment-2331355698
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c4ea7a3e0cf72ef7b67bddc05fdfc66d5cdfafc.
+Just saw #339696 was merged. I think I'll stick with LTS Xanmod for now.
+
+I'll draft a feature request for a parameterised ` config.boot.zfs.package.latestCompatibleLinuxPackages` at some point, though.
+
+Seeing as LTS Xanmod works on my system, I will close this issue as completed.

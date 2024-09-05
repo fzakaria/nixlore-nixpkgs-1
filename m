@@ -1,15 +1,19 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
-Date: Thu, 05 Sep 2024 19:32:14 +0000
-Message-ID: <339616.c2332488752@nixpkgs.nixlore.dev>
-In-Reply-To: <339616@nixpkgs.nixlore.dev>
-References: <339616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nomadnet: 0.4.9 -> 0.5.0
+Date: Thu, 05 Sep 2024 19:42:55 +0000
+Message-ID: <339752.r2283943595@nixpkgs.nixlore.dev>
+In-Reply-To: <339752@nixpkgs.nixlore.dev>
+References: <339752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#issuecomment-2332488752
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339752#pullrequestreview-2283943595
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost done. The commit `maintainers: add ltrump` currently comes after `easytier: init at 1.2.3`, but it should be before it.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

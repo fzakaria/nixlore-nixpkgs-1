@@ -1,17 +1,24 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: 5.7.1 -> 5.7.2
-Date: Thu, 05 Sep 2024 17:22:36 +0000
-Message-ID: <339772.r2283673904@nixpkgs.nixlore.dev>
-In-Reply-To: <339772@nixpkgs.nixlore.dev>
-References: <339772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.80.1 -> 1.81.0
+Date: Thu, 05 Sep 2024 17:24:16 +0000
+Message-ID: <339854.rc1745914615@nixpkgs.nixlore.dev>
+In-Reply-To: <339854.rc1745907079@nixpkgs.nixlore.dev>
+References: <339854@nixpkgs.nixlore.dev> <339854.rc1745907079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339772#pullrequestreview-2283673904
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#discussion_r1745914615
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -109,6 +109,9 @@ in stdenv.mkDerivation (finalAttrs: {
+>      "--tools=rustc,rustdoc,rust-analyzer-proc-macro-srv"
+>      "--enable-rpath"
+>      "--enable-vendor"
+> +    # For Nixpkgs it makes more sense to use stdenv's linker than
+> +    # letting rustc build its own.
+> +    "--disable-lld"
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+It started complaining if I didn't set it.

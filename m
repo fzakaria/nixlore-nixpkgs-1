@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.80.1 -> 1.81.0
-Date: Thu, 05 Sep 2024 17:24:16 +0000
-Message-ID: <339854.rc1745914615@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 17:25:30 +0000
+Message-ID: <339854.rc1745916030@nixpkgs.nixlore.dev>
 In-Reply-To: <339854.rc1745907079@nixpkgs.nixlore.dev>
 References: <339854@nixpkgs.nixlore.dev> <339854.rc1745907079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#discussion_r1745914615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#discussion_r1745916030
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # letting rustc build its own.
 > +    "--disable-lld"
 
-It started complaining if I didn't set it.
+So it's not a change, it's preserving the previous behaviour.

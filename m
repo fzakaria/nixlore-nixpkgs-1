@@ -1,15 +1,15 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastapi: fix name clash with fastapi-cli
-Date: Thu, 05 Sep 2024 11:32:50 +0000
-Message-ID: <338952.closed.1725535970@nixpkgs.nixlore.dev>
-In-Reply-To: <338952@nixpkgs.nixlore.dev>
-References: <338952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-lang: use nixpkgs openssl
+Date: Thu, 05 Sep 2024 11:40:17 +0000
+Message-ID: <339032.c2331300933@nixpkgs.nixlore.dev>
+In-Reply-To: <339032@nixpkgs.nixlore.dev>
+References: <339032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338952
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339032#issuecomment-2331300933
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+>        >   = note: ld: framework not found SystemConfiguration

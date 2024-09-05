@@ -1,50 +1,76 @@
-From: "nebunebu" <nebunebu@users.noreply.github.com>
+From: "nebunebu" <nebu.nebuchadnezzar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotube: 3.7.1 -> 3.8.0
-Date: Thu, 05 Sep 2024 03:42:34 +0000
-Message-ID: <339705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotube: 3.7.1 -> 3.8.0
+Date: Thu, 05 Sep 2024 03:42:35 +0000
+Message-ID: <339705.patch.657bb5c4244c@nixpkgs.nixlore.dev>
+In-Reply-To: <339705@nixpkgs.nixlore.dev>
+References: <339705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339705/commits/657bb5c4244c153ebcdf8f06eca575e1efce93c8
 X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR bumps the spotube package version.
-https://github.com/KRTirtho/spotube/releases/tag/v3.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spotube/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339705
-base-commit: 3da382ed8b4e4c99307297fd8eb22dd3045b7d5b
+diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
+index f2f9cbc23d27..0ddb42d15805 100644
+--- a/pkgs/by-name/sp/spotube/package.nix
++++ b/pkgs/by-name/sp/spotube/package.nix
+@@ -9,17 +9,19 @@
+   makeWrapper,
+   undmg,
+   wrapGAppsHook3,
++  gtk3,
++  libsoup_3,
++  webkitgtk_4_1,
+ 
+   libappindicator,
+   libnotify,
+-  libsecret,
+   mpv-unwrapped,
+   xdg-user-dirs,
+ }:
+ 
+ let
+   pname = "spotube";
+-  version = "3.7.1";
++  version = "3.8.0";
+ 
+   meta = {
+     description = "Open source, cross-platform Spotify client compatible across multiple platforms";
+@@ -53,7 +55,7 @@ let
+ 
+     src = fetchArtifact {
+       filename = "Spotube-macos-universal.dmg";
+-      hash = "sha256-EYgjVXO/ztIsVYzEHe14YgXbQTclQIht9Qqr8ewHU8w=";
++      hash = "sha256-qQDbGRnia8JAclm2AgT2FCxhYS6WoNuDWIMbG76pDB0=";
+     };
+ 
+     sourceRoot = ".";
+@@ -77,7 +79,7 @@ let
+ 
+     src = fetchArtifact {
+       filename = "Spotube-linux-x86_64.deb";
+-      hash = "sha256-JKp2RMYNfdBzywqlBpTaHL1iD+E71EL8xY+nzkdA3us=";
++      hash = "sha256-xgwHRaFeQ182kRhUzCEvMx56WyPnHu8aCDyQ5wzVKRw=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -88,10 +90,12 @@ let
+     ];
+ 
+     buildInputs = [
++      gtk3
+       libappindicator
+       libnotify
+-      libsecret
++      libsoup_3
+       mpv-unwrapped
++      webkitgtk_4_1
+     ];
+ 
+     dontWrapGApps = true;

@@ -1,64 +1,61 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mpv: use overrideSDK instead of darwin.apple_sdk_11_0.callPackage
-Date: Thu, 05 Sep 2024 23:20:56 +0000
-Message-ID: <339927.patch.bb9827644bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mpv: hide stdenv setting inside expression
+Date: Thu, 05 Sep 2024 23:20:57 +0000
+Message-ID: <339927.patch.ee5ab981fd0f@nixpkgs.nixlore.dev>
 In-Reply-To: <339927@nixpkgs.nixlore.dev>
 References: <339927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339927/commits/bb9827644bf3a5dda22918e5aa320dee80ac7486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339927/commits/ee5ab981fd0f92b6d377c641f33ddbdcdbb903b5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 12 +++---------
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 4 insertions(+), 10 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 11 +++++++----
+ pkgs/top-level/all-packages.nix         |  1 -
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 5b255be9a1a5..f5b7ed866dab 100644
+index f5b7ed866dab..fd345b5456cd 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -71,6 +71,8 @@
-   xcbuild,
+@@ -72,6 +72,7 @@
    zimg,
  
-+  overrideSDK,
-+
+   overrideSDK,
++  swiftPackages, # TODO: set swift to match swiftPackages
+ 
    # Boolean
    alsaSupport ? stdenv.isLinux,
-   archiveSupport ? true,
-@@ -119,17 +121,9 @@ let
+@@ -121,11 +122,13 @@ let
      ;
    luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
  
--  overrideSDK =
--    platform: version:
--    platform // lib.optionalAttrs (platform ? darwinMinVersion) { darwinMinVersion = version; };
--
-   stdenv' =
-     if swiftSupport && stdenv.isDarwin && stdenv.isx86_64 then
--      stdenv.override (old: {
--        buildPlatform = overrideSDK old.buildPlatform "11.0";
--        hostPlatform = overrideSDK old.hostPlatform "11.0";
--        targetPlatform = overrideSDK old.targetPlatform "11.0";
--      })
-+      overrideSDK stdenv "11.0" stdenv
+-  stdenv' =
+-    if swiftSupport && stdenv.isDarwin && stdenv.isx86_64 then
+-      overrideSDK stdenv "11.0" stdenv
++  stdenv' = let
++    stdenv'' = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
++  in
++    if swiftSupport && stdenv''.isDarwin && stdenv''.isx86_64 then
++      overrideSDK stdenv'' "11.0"
      else
-       stdenv;
+-      stdenv;
++      stdenv'';
  in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "mpv";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc9a79c6c780..b97c304de605 100644
+index b97c304de605..3e99c32d3581 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31932,7 +31932,7 @@ with pkgs;
-     libdvdnav = libdvdnav_4_2_1;
+@@ -31933,7 +31933,6 @@ with pkgs;
    } // (config.mplayer or {}));
  
--  mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
-+  mpv-unwrapped = callPackage ../applications/video/mpv {
-     stdenv = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
+   mpv-unwrapped = callPackage ../applications/video/mpv {
+-    stdenv = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
      inherit lua;
    };
+ 

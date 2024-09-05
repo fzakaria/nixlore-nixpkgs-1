@@ -1,39 +1,57 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] waydroid: set updateScript
-Date: Thu, 05 Sep 2024 19:47:01 +0000
-Message-ID: <339882.patch.c3ff808266ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] waydroid: 1.4.2 -> 1.4.3
+Date: Thu, 05 Sep 2024 19:47:02 +0000
+Message-ID: <339882.patch.1e7b2f2c28c7@nixpkgs.nixlore.dev>
 In-Reply-To: <339882@nixpkgs.nixlore.dev>
 References: <339882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339882/commits/c3ff808266eaa9deb764d28b586b9d45cd2e82ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339882/commits/1e7b2f2c28c7d4d8d68fa0ef85aa0285c453f320
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waydroid/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/wa/waydroid/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
-index 2de20c481850..5a7b528ef25b 100644
+index 5a7b528ef25b..8ea14e4b7c37 100644
 --- a/pkgs/by-name/wa/waydroid/package.nix
 +++ b/pkgs/by-name/wa/waydroid/package.nix
-@@ -16,6 +16,7 @@
-   wrapGAppsHook3,
-   wl-clipboard,
-   runtimeShell,
-+  nix-update-script,
- }:
+@@ -21,24 +21,16 @@
  
  python3Packages.buildPythonApplication rec {
-@@ -99,6 +100,8 @@ python3Packages.buildPythonApplication rec {
-       --replace '"sh"' '"${runtimeShell}"'
-   '';
+   pname = "waydroid";
+-  version = "1.4.2";
++  version = "1.4.3";
+   format = "other";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Container-based approach to boot a full Android system on a regular GNU/Linux system";
-     mainProgram = "waydroid";
+   src = fetchFromGitHub {
+     owner = "waydroid";
+     repo = "waydroid";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-/dFvhiK3nCOOmAtrYkQEB8Ge8Rf1ea5cDO7puTwS5bI=";
++    hash = "sha256-LejyuGYgW46++95XROuWc13Q+w0l+AzGAl9ekfmAIEk=";
+   };
+ 
+-  patches = [
+-    # https://github.com/waydroid/waydroid/pull/1218
+-    (fetchpatch {
+-      url = "https://github.com/waydroid/waydroid/commit/595e0e5b309a79fedaa07d90b9073ddcb156314c.patch";
+-      hash = "sha256-A+rUmJbFFhMZ5WpT+QBCTEcn82wJuvmi8Wbcsio41Nk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     gobject-introspection
+     wrapGAppsHook3
+@@ -64,6 +56,7 @@ python3Packages.buildPythonApplication rec {
+   installFlags = [
+     "PREFIX=$(out)"
+     "USE_SYSTEMD=0"
++    "SYSCONFDIR=$(out)/etc"
+   ];
+ 
+   preFixup = ''

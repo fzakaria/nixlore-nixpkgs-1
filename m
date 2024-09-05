@@ -1,24 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.islpy: 2024.1 -> 2024.2
-Date: Thu, 05 Sep 2024 06:29:30 +0000
-Message-ID: <339720.c2330705196@nixpkgs.nixlore.dev>
-In-Reply-To: <339720@nixpkgs.nixlore.dev>
-References: <339720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.3 -> 1.3.4
+Date: Thu, 05 Sep 2024 06:31:58 +0000
+Message-ID: <339718.c2330708657@nixpkgs.nixlore.dev>
+In-Reply-To: <339718@nixpkgs.nixlore.dev>
+References: <339718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339720#issuecomment-2330705196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339718#issuecomment-2330708657
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am away from home this week so I cannot manually test this, but diffs seem good to me.
+Result of `nixpkgs-review pr 339718` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No worry, I will double-check before merging.
+  2 packages built:
 
-
-
-> Is there a reason for removing the disabled attribute? Was it because it's an unsupported python version, so it was a noop?
-
-Actually, this attribute is not that useful when the mentioned version is older than the pair we currently support in nixpkgs (3.11 and 3.12 currently).
-It is a bit annoying to keep synced with upstream, so I tend to remove them now.
+- apptainer
+- apptainer-overriden-nixos

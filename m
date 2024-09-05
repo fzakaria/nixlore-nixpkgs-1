@@ -1,34 +1,37 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests/switch-test: simplify `enableNg` setting
-Date: Thu, 05 Sep 2024 07:07:09 +0000
-Message-ID: <339727.patch.73f34448ca92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/perlless: remove redundant `system.switch.enableNg`
+Date: Thu, 05 Sep 2024 07:07:10 +0000
+Message-ID: <339727.patch.866a8e220c20@nixpkgs.nixlore.dev>
 In-Reply-To: <339727@nixpkgs.nixlore.dev>
 References: <339727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727/commits/73f34448ca92e639620fa2ec9b9b0e092f4de443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727/commits/866a8e220c20d46cfd25417dd2645de44464d5d2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is now on by default.
 ---
- nixos/tests/switch-test.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ nixos/modules/profiles/perlless.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index d90e5bb088ce..462f4247789e 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -48,10 +48,7 @@ in {
+diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+index cb98895743d5..c331a9088267 100644
+--- a/nixos/modules/profiles/perlless.nix
++++ b/nixos/modules/profiles/perlless.nix
+@@ -2,13 +2,6 @@
  
-   nodes = {
-     machine = { pkgs, lib, ... }: {
--      system.switch = {
--        enable = !ng;
--        enableNg = ng;
--      };
-+      system.switch.enableNg = ng;
+ {
  
-       environment.systemPackages = [ pkgs.socat ]; # for the socket activation stuff
-       users.mutableUsers = false;
+-  # switch-to-configuration-ng reimplements switch-to-configuration, but
+-  # without perl.
+-  system.switch = lib.mkDefault {
+-    enable = false;
+-    enableNg = true;
+-  };
+-
+   # Remove perl from activation
+   boot.initrd.systemd.enable = lib.mkDefault true;
+   system.etc.overlay.enable = lib.mkDefault true;

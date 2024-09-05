@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlyoffice-documentserver: 8.1.1 -> 8.1.3
-Date: Thu, 05 Sep 2024 02:07:09 +0000
-Message-ID: <339687.patch.05e1a4189f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <339687@nixpkgs.nixlore.dev>
-References: <339687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.33.0 -> 15.34.0
+Date: Thu, 05 Sep 2024 02:08:59 +0000
+Message-ID: <339664.r2281720863@nixpkgs.nixlore.dev>
+In-Reply-To: <339664@nixpkgs.nixlore.dev>
+References: <339664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339687/commits/05e1a4189f3c14c8f6a2e69eebe2f6694151b00a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339664#pullrequestreview-2281720863
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/onlyoffice-documentserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-index 278259459a54..8cc68f6e502d 100644
---- a/pkgs/servers/onlyoffice-documentserver/default.nix
-+++ b/pkgs/servers/onlyoffice-documentserver/default.nix
-@@ -15,11 +15,11 @@ let
-   # var/www/onlyoffice/documentserver/server/DocService/docservice
-   onlyoffice-documentserver = stdenv.mkDerivation rec {
-     pname = "onlyoffice-documentserver";
--    version = "8.1.1";
-+    version = "8.1.3";
- 
-     src = fetchurl {
-       url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
--      sha256 = "sha256-YzGImBG/CkJqKrZwQQ/mgptasxqYgmmE2ivzbYzbz9M=";
-+      sha256 = "sha256-jCwcXb97Z9/ZofKLYneJxKAnaZE/Hwvm34GLQu/BoUM=";
-     };
- 
-     preferLocalBuild = true;
+WFM
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

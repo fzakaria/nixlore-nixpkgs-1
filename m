@@ -1,31 +1,46 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] gpu-screen-recorder-gtk: add changelog
-Date: Thu, 05 Sep 2024 19:00:03 +0000
-Message-ID: <339874.patch.c46ef1266599@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nixos/gpu-screen-recorder: format with nixfmt-rfc-style
+Date: Thu, 05 Sep 2024 19:00:04 +0000
+Message-ID: <339874.patch.8d564190a941@nixpkgs.nixlore.dev>
 In-Reply-To: <339874@nixpkgs.nixlore.dev>
 References: <339874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874/commits/c46ef12665992330f3857a7ec5f17e624b86abce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874/commits/8d564190a9413ab372dfb7201e6dcb899677e2f3
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: dec05eba <dec05eba@protonmail.com>
 ---
- .../video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix        | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/programs/gpu-screen-recorder.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
-index 62c845d3a290..c0641515cf30 100644
---- a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
-+++ b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
-@@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
+diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+index 39d0e2545241..156123de7a38 100644
+--- a/nixos/modules/programs/gpu-screen-recorder.nix
++++ b/nixos/modules/programs/gpu-screen-recorder.nix
+@@ -1,14 +1,20 @@
+-{ config, lib, pkgs, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
  
-   meta = {
-+    changelog = "https://git.dec05eba.com/gpu-screen-recorder-gtk/tree/com.dec05eba.gpu_screen_recorder.appdata.xml#n82";
-     description = "GTK frontend for gpu-screen-recorder.";
-     homepage = "https://git.dec05eba.com/gpu-screen-recorder-gtk/about/";
-     license = lib.licenses.gpl3Only;
+ let
+   cfg = config.programs.gpu-screen-recorder;
+   package = cfg.package.override {
+     inherit (config.security) wrapperDir;
+   };
+-in {
++in
++{
+   options = {
+     programs.gpu-screen-recorder = {
+-      package = lib.mkPackageOption pkgs "gpu-screen-recorder" {};
++      package = lib.mkPackageOption pkgs "gpu-screen-recorder" { };
+ 
+       enable = lib.mkOption {
+         type = lib.types.bool;

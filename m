@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pythran: 0.15.0 -> 0.16.1
-Date: Thu, 05 Sep 2024 08:30:49 +0000
-Message-ID: <339623.c2330924673@nixpkgs.nixlore.dev>
-In-Reply-To: <339623@nixpkgs.nixlore.dev>
-References: <339623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add support for more assemblers in pwntools
+Date: Thu, 05 Sep 2024 08:32:01 +0000
+Message-ID: <339556.c2330927240@nixpkgs.nixlore.dev>
+In-Reply-To: <339556@nixpkgs.nixlore.dev>
+References: <339556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339623#issuecomment-2330924673
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#issuecomment-2330927240
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you do the pythran update in a separate PR (I checked that numpy_2 builds without it) this can go to master.
-
-Good idea. Kept this PR to update pythran, and opened https://github.com/NixOS/nixpkgs/pull/339739 .
+I've added some additional architectures to `lib/systems/examples.nix` and `lib/systems/parse.nix` to support the remaining architectures understood by pwntools.

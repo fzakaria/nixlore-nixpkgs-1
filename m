@@ -1,15 +1,52 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "chmanie" <chmanie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.3.2 -> 4.4.0
-Date: Thu, 05 Sep 2024 08:24:39 +0000
-Message-ID: <337764.merged.1725524679@nixpkgs.nixlore.dev>
-In-Reply-To: <337764@nixpkgs.nixlore.dev>
-References: <337764@nixpkgs.nixlore.dev>
+Subject: Re: nvidia container toolkit does not work on Docker but works in Podman
+Date: Thu, 05 Sep 2024 11:31:21 +0000
+Message-ID: <337873.c2331285440@nixpkgs.nixlore.dev>
+In-Reply-To: <337873@nixpkgs.nixlore.dev>
+References: <337873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337764
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337873#issuecomment-2331285440
+X-GitHub-Login: chmanie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93674b2dab2fee1e0bab029810cf19c5d345a748.
+Hi, sorry for hijacking this, but it might be related.
+
+For me the command line outlined above **does work with podman** but **not** with docker. There I am getting
+
+```
+docker: Error response from daemon: could not select device driver "cdi" with capabilities: [].
+```
+
+My config is as follows:
+
+```nix
+  hardware = {
+    nvidia = {
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+      modesetting.enable = true;
+
+      powerManagement.enable = true;
+      powerManagement.finegrained = true;
+
+      open = false;
+
+      nvidiaSettings = true;
+
+      prime = {
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+        amdgpuBusId = "PCI:10:00:0";
+        nvidiaBusId = "PCI:1:00:0";
+      };
+    };
+    nvidia-container-toolkit = {
+      enable = true;
+    };
+  };
+```

@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauon: 7.8.2 -> 7.8.3
-Date: Thu, 05 Sep 2024 21:25:49 +0000
-Message-ID: <339914.patch.34f011399e91@nixpkgs.nixlore.dev>
-In-Reply-To: <339914@nixpkgs.nixlore.dev>
-References: <339914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: move to by-name
+Date: Thu, 05 Sep 2024 21:30:23 +0000
+Message-ID: <339851.rc1746178673@nixpkgs.nixlore.dev>
+In-Reply-To: <339851.patch.8ce0231474a8@nixpkgs.nixlore.dev>
+References: <339851@nixpkgs.nixlore.dev> <339851.patch.8ce0231474a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339914/commits/34f011399e9110a9660f0d312766e88d714776f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339851#discussion_r1746178673
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tauon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/zo/zoom-us/update.sh b/pkgs/by-name/zo/zoom-us/update.sh
+> @@ -4,7 +4,7 @@
+>  set -eu -o pipefail
+>  
+>  scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
+> -nixpkgs=$(realpath "$scriptDir"/../../../../..)
+> +nixpkgs=$(realpath "$scriptDir"/../../../..)
 
-diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index b7e954abc4df..12a62f1afc18 100644
---- a/pkgs/applications/audio/tauon/default.nix
-+++ b/pkgs/applications/audio/tauon/default.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tauon";
--  version = "7.8.2";
-+  version = "7.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fVp3RWRNIBSeALbYNRIYjyWNH9An+YnS7neQt0x33yI=";
-+    hash = "sha256-A7JRJ0Eh0ynuwPYZFLEeqWLf6OKdN59jM2vozdpSZC8=";
-   };
- 
-   postUnpack = ''
+Well, the CI can't see this (since it is not a Nix file), but it violates the "hermetic principle" from RFC 140, in which paths outside the directory should not be accessible.

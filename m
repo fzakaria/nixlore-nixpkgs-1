@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 0-unstable-2024-08-17 -> 0-unstable-2024-09-05
-Date: Thu, 05 Sep 2024 14:09:28 +0000
-Message-ID: <339806.patch.b13b8bf3cdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <339806@nixpkgs.nixlore.dev>
-References: <339806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
+Date: Thu, 05 Sep 2024 14:11:04 +0000
+Message-ID: <339805.r2283194289@nixpkgs.nixlore.dev>
+In-Reply-To: <339805@nixpkgs.nixlore.dev>
+References: <339805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339806/commits/b13b8bf3cdb1b47311e080db619879865b5ef9fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805#pullrequestreview-2283194289
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/lsp-bridge/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index 67becac274f5..adca228ca3e2 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -29,13 +29,13 @@ let
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "0-unstable-2024-08-17";
-+  version = "0-unstable-2024-09-05";
- 
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
--    rev = "fe7a0729f9f46a0713b7049d20b25bb78d93f68f";
--    hash = "sha256-lbtg1n72xNePs1DNpjy6Hvg4OhACk9vSfVwFffkeb0I=";
-+    rev = "bd0cea9639bb902d22ec05189681eef1f1df7e17";
-+    hash = "sha256-QBtYSZAmdRhZqaR0/y0A1Q8fx62+owfdRiIVZOgWxkQ=";
-   };
- 
-   patches = [
+Looks basically good! Rust rework please save us… 
+
+Do you think it might make sense to set `OPENSSL_NO_VENDOR` (and other ubiquitous vendoring variables) by default in the Rust hooks to help prevent this kind of thing before we actually fix Rust packaging?
+
+One significant nit: packages that depend on `Security` on Darwin should almost certainly not depend on `openssl` on Darwin; I would conditionalize those on `!stdenv.isDarwin`.

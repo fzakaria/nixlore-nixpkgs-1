@@ -1,19 +1,21 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenGL errors on xorg/swrast with mesa 24.2.1
-Date: Thu, 05 Sep 2024 08:07:14 +0000
-Message-ID: <339703.c2330878015@nixpkgs.nixlore.dev>
-In-Reply-To: <339703@nixpkgs.nixlore.dev>
-References: <339703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: switch to `switch-to-configuration-ng` by default
+Date: Thu, 05 Sep 2024 08:08:05 +0000
+Message-ID: <339727.r2282169161@nixpkgs.nixlore.dev>
+In-Reply-To: <339727@nixpkgs.nixlore.dev>
+References: <339727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339703#issuecomment-2330878015
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727#pullrequestreview-2282169161
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is specifically on setups that would normally need to fall back to software rendering, right?
+Approved.
 
-Yes, seems like it.
-Sorry, I tested on my machine by switching to xorg/intel, but probably did something wrong before (due to it being on laptop with nvidia).
-At least `kitty`, `wayst`, `darktile` seem to open properly.
+Awesome! I think we're ready for the switch by default.
+
+To make sure that all the tests still pass, we could (ab)use the python-test-refactoring hydra jobset.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

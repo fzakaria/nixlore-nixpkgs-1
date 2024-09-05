@@ -1,15 +1,18 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.python-{watcherclient,zaqarclient,zunclient}: init
-Date: Wed, 04 Sep 2024 19:52:49 +0000
-Message-ID: <331610.c2329854855@nixpkgs.nixlore.dev>
-In-Reply-To: <331610@nixpkgs.nixlore.dev>
-References: <331610@nixpkgs.nixlore.dev>
+Subject: Re: Recent changes break emacs-macport build
+Date: Thu, 05 Sep 2024 04:34:48 +0000
+Message-ID: <331583.c2330577763@nixpkgs.nixlore.dev>
+In-Reply-To: <331583@nixpkgs.nixlore.dev>
+References: <331583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331610#issuecomment-2329854855
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331583#issuecomment-2330577763
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against master branch and solved conflicts
+In case anyone else is trying to build Emacs macport for macOS, this gets it building again:
+```
+configureFlags = [ "CFLAGS=-DMAC_OS_X_VERSION_MAX_ALLOWED=101201" ];
+```

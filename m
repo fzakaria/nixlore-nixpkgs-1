@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.quantities: prevent arbitrary code eval
-Date: Thu, 05 Sep 2024 21:56:22 +0000
-Message-ID: <339916.r2284144559@nixpkgs.nixlore.dev>
-In-Reply-To: <339916@nixpkgs.nixlore.dev>
-References: <339916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weblate: 5.7.1 -> 5.7.2
+Date: Thu, 05 Sep 2024 21:56:34 +0000
+Message-ID: <339772.merged.1725573394@nixpkgs.nixlore.dev>
+In-Reply-To: <339772@nixpkgs.nixlore.dev>
+References: <339772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339916#pullrequestreview-2284144559
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339772
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Merged into master as 6c7f7dc8eed321000e026c3135c793e10ac6fd9d.

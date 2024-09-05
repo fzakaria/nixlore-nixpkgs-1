@@ -1,27 +1,17 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
-Date: Thu, 05 Sep 2024 08:10:29 +0000
-Message-ID: <337542.rc1745010260@nixpkgs.nixlore.dev>
-In-Reply-To: <337542.rc1743602559@nixpkgs.nixlore.dev>
-References: <337542@nixpkgs.nixlore.dev> <337542.rc1743602559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura: 0.5.6 -> 0.5.8, all plugins updated
+Date: Thu, 05 Sep 2024 12:41:11 +0000
+Message-ID: <337383.r2282876774@nixpkgs.nixlore.dev>
+In-Reply-To: <337383@nixpkgs.nixlore.dev>
+References: <337383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#discussion_r1745010260
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337383#pullrequestreview-2282876774
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyunormalize/default.nix b/pkgs/development/python-modules/pyunormalize/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pyunormalize" ];
-> +
+Approved.
 
-Got it. Done.
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

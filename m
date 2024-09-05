@@ -1,62 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localproxy: 3.1.1 -> 3.1.2
-Date: Thu, 05 Sep 2024 11:55:19 +0000
-Message-ID: <339779.patch.fddcefede277@nixpkgs.nixlore.dev>
-In-Reply-To: <339779@nixpkgs.nixlore.dev>
-References: <339779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Add missing debian12 attribute names
+Date: Thu, 05 Sep 2024 12:06:27 +0000
+Message-ID: <339780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339779/commits/fddcefede277f892da2f61bd5821821025d137c0
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339780
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/localproxy/default.nix           | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+Fixes 7ec994050c91e, which added the debian12* attributes, but did not update the documentation
 
-diff --git a/pkgs/applications/networking/localproxy/default.nix b/pkgs/applications/networking/localproxy/default.nix
-index 3de21a4c7112..f693bcb12c04 100644
---- a/pkgs/applications/networking/localproxy/default.nix
-+++ b/pkgs/applications/networking/localproxy/default.nix
-@@ -15,25 +15,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "localproxy";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "aws-samples";
-     repo = "aws-iot-securetunneling-localproxy";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-voUKfXa43mOltePQEXgmJ2EBaN06E6R/2Zz6O09ogyY=";
-+    hash = "sha256-bIJLGJhSzBVqJaTWJj4Pmw/shA4Y0CzX4HhHtQZjfj0=";
-   };
- 
-   patches = [
--    # gcc-13 compatibility fix:
--    #   https://github.com/aws-samples/aws-iot-securetunneling-localproxy/pull/136
-     (fetchpatch {
--      name = "gcc-13-part-1.patch";
--      url = "https://github.com/aws-samples/aws-iot-securetunneling-localproxy/commit/f6ba73eaede61841534623cdb01b69d793124f4b.patch";
--      hash = "sha256-sB9GuEuHLyj6DXNPuYAMibUJXdkThKbS/fxvnJU3rS4=";
--    })
--    (fetchpatch {
--      name = "gcc-13-part-2.patch";
-+      name = "gcc-13.patch";
-       url = "https://github.com/aws-samples/aws-iot-securetunneling-localproxy/commit/de8779630d14e4f4969c9b171d826acfa847822b.patch";
-       hash = "sha256-11k6mRvCx72+5G/5LZZx2qnx10yfKpcAZofn8t8BD3E=";
-     })
-@@ -43,6 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ openssl protobuf catch2 boost icu ];
- 
-+  postPatch = ''
-+    sed -i '/set(OPENSSL_USE_STATIC_LIBS TRUE)/d' CMakeLists.txt
-+  '';
-+
-   # causes redefinition of _FORTIFY_SOURCE
-   hardeningDisable = [ "fortify3" ];
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339780
+base-commit: 3d8541df4d285e6eeeac956e56c6b43789d18902

@@ -1,27 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auditd: fix service ordering
-Date: Thu, 05 Sep 2024 08:10:40 +0000
-Message-ID: <339465.rc1745010516@nixpkgs.nixlore.dev>
-In-Reply-To: <339465.rc1743425006@nixpkgs.nixlore.dev>
-References: <339465@nixpkgs.nixlore.dev> <339465.rc1743425006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fiona: 1.9.6 -> 1.10.0
+Date: Thu, 05 Sep 2024 08:13:41 +0000
+Message-ID: <339443.c2330890748@nixpkgs.nixlore.dev>
+In-Reply-To: <339443@nixpkgs.nixlore.dev>
+References: <339443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339465#discussion_r1745010516
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339443#issuecomment-2330890748
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -1,18 +1,27 @@
-> [...]
->      boot.kernelParams = [ "audit=1" ];
->  
->      environment.systemPackages = [ pkgs.audit ];
->  
->      systemd.services.auditd = {
->        description = "Linux Audit daemon";
->        wantedBy = [ "basic.target" ];
-> +      wants = [
+Please change package name in commit message to `python3Packages.fiona`.
 
-Done. There's a couple of other things that we might want to take from the upstream unit then, but I'll do that as a separate PR.
+Other than small comments above, this PR looks good and I am happy to merge it . Thank you very much.

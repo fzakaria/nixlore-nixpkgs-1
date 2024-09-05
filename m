@@ -1,17 +1,38 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desed: init at 1.2.1
-Date: Thu, 05 Sep 2024 12:58:35 +0000
-Message-ID: <339759.r2282979172@nixpkgs.nixlore.dev>
-In-Reply-To: <339759@nixpkgs.nixlore.dev>
-References: <339759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glamoroustoolkit: 1.0.11 -> 1.0.42
+Date: Thu, 05 Sep 2024 13:09:15 +0000
+Message-ID: <339709.c2331641418@nixpkgs.nixlore.dev>
+In-Reply-To: <339709@nixpkgs.nixlore.dev>
+References: <339709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339759#pullrequestreview-2282979172
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339709#issuecomment-2331641418
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A little suggestion:
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+```diff
+diff --git a/pkgs/development/tools/glamoroustoolkit/default.nix b/pkgs/development/tools/glamoroustoolkit/default.nix
+index dc057c7dc700..7410fdc7617b 100644
+--- a/pkgs/development/tools/glamoroustoolkit/default.nix
++++ b/pkgs/development/tools/glamoroustoolkit/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, pkgs
++, zenity
+ , stdenv
+ , fetchzip
+ , fetchurl
+@@ -87,7 +87,7 @@ preFixup = let
+       stdenv.cc.cc.lib
+     ];
+     binPath = lib.makeBinPath [
+-      pkgs.gnome.zenity   # File selection dialog
++      zenity   # File selection dialog
+     ];
+   in ''
+     chmod +x $out/lib/*.so
+```

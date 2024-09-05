@@ -1,37 +1,52 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] python312Packages.kaleido: init at 0.2.1
-Date: Thu, 05 Sep 2024 16:30:56 +0000
-Message-ID: <339839.c2332174744@nixpkgs.nixlore.dev>
-In-Reply-To: <339839@nixpkgs.nixlore.dev>
-References: <339839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alot: v0.10 -> v0.11
+Date: Thu, 05 Sep 2024 16:31:05 +0000
+Message-ID: <339844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339839#issuecomment-2332174744
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339844
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to resolve a merge conflict (in master, the `with maintainers; [ ]` was changed to remove the `with maintainers;`, leaving just `[ ]`), hence the `cherry-picks / check` fail:
+notable changes:
+- the project moved from `setup.py` to `pyproject`
+- `setuptools-scm` was introduced as a build dependency
+- `notmuch` is now used in the unittests
 
-```
-Warning: Difference between 40918382dd994b2ece2ad042570031868221d155 and original 6c9867637668f00d0e7f8dac0f3312c525500c9d may warrant inspection:
-1:  6c9867637668 ! 1:  40918382dd99 python312Packages.plotly: adopt
-    @@ Metadata
-      ## Commit message ##
-         python312Packages.plotly: adopt
-     
-    +    (cherry picked from commit 6c9867637668f00d0e7f8dac0f3312c525500c9d)
-    +
-      ## pkgs/development/python-modules/plotly/default.nix ##
-     @@ pkgs/development/python-modules/plotly/default.nix: buildPythonPackage rec {
-          downloadPage = "https://github.com/plotly/plotly.py";
-          homepage = "https://plot.ly/python/";
-          license = with licenses; [ mit ];
-    --    maintainers = [ ];
-    +-    maintainers = with maintainers; [ ];
-     +    maintainers = with maintainers; [ pandapip1 ];
-        };
-      }
-Note this should not necessarily be treated as a hard fail, but a reviewer's attention should be drawn to it and github actions have no way of doing that but to raise a 'failure'
-```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339844
+base-commit: 41120cbe97a9c617c79f321f022a0aec654b6c55

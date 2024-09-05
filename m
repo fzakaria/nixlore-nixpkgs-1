@@ -1,67 +1,62 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "0xCCF4" <0xCCF4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: fix makeWrapper invocation
-Date: Thu, 05 Sep 2024 09:43:14 +0000
-Message-ID: <339756.patch.8a35d43459e5@nixpkgs.nixlore.dev>
-In-Reply-To: <339756@nixpkgs.nixlore.dev>
-References: <339756@nixpkgs.nixlore.dev>
+Subject: Build failure: aegan, aegyptus, akkadian, assyrian, eemusic, maya, symbola, unidings
+Date: Thu, 05 Sep 2024 09:44:45 +0000
+Message-ID: <339757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339756/commits/8a35d43459e5dce81404494d041ecc0c23d0cdc7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339757
+X-GitHub-Login: 0xCCF4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 827cc913f1d883d8dbc0f98827cb2d5192de3bfd)
----
- pkgs/by-name/go/google-chrome/package.nix | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 5165345abb08..5e3eda6c00b1 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -236,6 +236,7 @@ let
-         mv "$icon_file" "$logo_output_path/google-$appname.png"
-       done
- 
-+      # "--simulate-outdated-no-au" disables auto updates and browser outdated popup
-       makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
-         --prefix LD_LIBRARY_PATH : "$rpath" \
-         --prefix PATH            : "$binpath" \
-@@ -243,13 +244,8 @@ let
-         --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
-         --set CHROME_WRAPPER  "google-chrome-$dist" \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
--        --add-flags ${
--          lib.concatStringsSep " " [
--            (lib.escapeShellArg commandLineArgs)
--            # Disables auto updates and browser outdated popup
--            "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'"
--          ]
--        }
-+        --add-flags "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'" \
-+        --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-       for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
-         patchelf --set-rpath $rpath $elf
-@@ -288,15 +284,11 @@ let
-       cp -r *.app $out/Applications
- 
-       mkdir -p $out/bin
--      makeWrapper $out/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome $out/bin/google-chrome-stable \
--        --add-flags ${
--          lib.concatStringsSep " " [
--            (lib.escapeShellArg commandLineArgs)
--            # Disables auto updates and browser outdated popup
--            "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'"
--          ]
--        }
- 
-+      # "--simulate-outdated-no-au" disables auto updates and browser outdated popup
-+      makeWrapper $out/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome $out/bin/google-chrome-stable \
-+        --add-flags "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'" \
-+        --add-flags ${lib.escapeShellArg commandLineArgs}
-       runHook postInstall
-     '';
-   });
+Steps to reproduce the behavior:
+1. build one of the packages [aegan, aegyptus, akkadian, assyrian, eemusic, maya, symbola, unidings]
+
+### Build log
+```
+trying https://dn-works.com/wp-content/uploads/2020/UFAS-Fonts/Textfonts.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download source from any mirror
+error: builder for ... failed with exit code 1;
+       last 7 log lines:
+       >
+       > trying https://dn-works.com/wp-content/uploads/2020/UFAS-Fonts/Textfonts.zip
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download source from any mirror
+```
+### Additional context
+
+https://dn-works.com/ seems to have stopped serving the font files.
+I checked for each packages in [aegan, aegyptus, akkadian, assyrian, eemusic, maya, symbola, unidings] and observed the same behavior.
+
+### Notify maintainers
+
+No maintainer is listed for the packages.
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240828.71e91c4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/887hpp8a2i99n9jjwcvz6qkhhhqsvzkg-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339757

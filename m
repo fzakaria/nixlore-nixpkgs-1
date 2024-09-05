@@ -1,58 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2024a -> 2024b
-Date: Thu, 05 Sep 2024 21:19:11 +0000
-Message-ID: <339913.patch.d71d9e86b1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <339913@nixpkgs.nixlore.dev>
-References: <339913@nixpkgs.nixlore.dev>
+Subject: Re: Sunshine module does not autostart
+Date: Thu, 05 Sep 2024 21:21:49 +0000
+Message-ID: <339865.c2332650203@nixpkgs.nixlore.dev>
+In-Reply-To: <339865@nixpkgs.nixlore.dev>
+References: <339865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339913/commits/d71d9e86b1f9ff0e979276f0a9afa3774db48d39
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339865#issuecomment-2332650203
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/eggert/tz/blob/2024b/NEWS
----
- pkgs/data/misc/tzdata/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+> Can confirm it does start automatically after I restart my DM. Is this default NixOS behavior? not to start a service or at least warn that it may need to be started automatically? (I believe HM adds some warnings when units need to be started which is nice.)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 522b2da68ca5..939b75218f4f 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2024a";
-+  version = "2024b";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-DQQ0RZrL0gWaeo2h8zBKhKhlkfbtacYkj/+lArbt/+M=";
-+      hash = "sha256-cOdU2xJqjQ2z0W1rTLX37B4E1fJhJV5FWKZ/6S055VA=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-gAcolK3/WkWPHRQ+FuTKHYsqEiycU5naSCy2jLpqH/g=";
-+      hash = "sha256-XkOPxEliSQavFqGP9Fc3OfDNqYYuXsKNO8sZy67Q9nI=";
-     })
-   ];
- 
-@@ -45,11 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "CFLAGS+=-DRESERVE_STD_EXT_IDS"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   doCheck = true;
--  # everything except for:
--  # - check_web, because that needs curl and wants to talk to https://validator.w3.org
--  # - check_now, because that depends on the current time
--  checkTarget = "check_back check_character_set check_white_space check_links check_name_lengths check_slashed_abbrs check_sorted check_tables check_ziguard check_zishrink check_tzs";
-+  checkTarget = "check";
- 
-   installFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-     "zic=${buildPackages.tzdata.bin}/bin/zic"
+It should automatically restart if a config option change requires a restart. Because if you don't you end of up "ghost" like settings that aren't in your config

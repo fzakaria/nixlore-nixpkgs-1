@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2tv-lite: 1.16.1 -> 1.17.0
-Date: Thu, 05 Sep 2024 14:16:05 +0000
-Message-ID: <339809.patch.970fc31152cb@nixpkgs.nixlore.dev>
-In-Reply-To: <339809@nixpkgs.nixlore.dev>
-References: <339809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-appcontainers: 3.0.0 -> 3.1.0
+Date: Thu, 05 Sep 2024 14:17:58 +0000
+Message-ID: <339799.c2331809387@nixpkgs.nixlore.dev>
+In-Reply-To: <339799@nixpkgs.nixlore.dev>
+References: <339799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339809/commits/970fc31152cbf2254335de4a67a10b5f91f7ca67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339799#issuecomment-2331809387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/go2tv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 339799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/go2tv/default.nix b/pkgs/applications/video/go2tv/default.nix
-index 6837572cd9f0..e48b884e93d3 100644
---- a/pkgs/applications/video/go2tv/default.nix
-+++ b/pkgs/applications/video/go2tv/default.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule rec {
-   pname = "go2tv" + lib.optionalString (!withGui) "-lite";
--  version = "1.16.1";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "alexballas";
-     repo = "go2tv";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7m5GikrdcrJyl+KYuSk1JWLW2SsHOcBJNJuq2BahxHc=";
-+    hash = "sha256-h0q2VhnU7CPCD0Co9rLPmGh4BK4eP5QUMep7AaJ3weY=";
-   };
- 
--  vendorHash = "sha256-na79rF/9o+s6E4i08Ocs6u98IABc19sTGFvjI6yeJFo=";
-+  vendorHash = "sha256-+sASY+HosTMMVHHPwVw8nO+/72s2A1EpuTMHJXhHtnc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python311Packages.azure-mgmt-appcontainers
+- python311Packages.azure-mgmt-appcontainers.dist
+- python312Packages.azure-mgmt-appcontainers
+- python312Packages.azure-mgmt-appcontainers.dist

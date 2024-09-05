@@ -1,36 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.msoffcrypto-tool: 5.4.1 -> 5.4.2
-Date: Thu, 05 Sep 2024 10:27:40 +0000
-Message-ID: <339764.c2331169705@nixpkgs.nixlore.dev>
-In-Reply-To: <339764@nixpkgs.nixlore.dev>
-References: <339764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.19.1 -> 0.19.2
+Date: Thu, 05 Sep 2024 10:28:59 +0000
+Message-ID: <339694.r2282516811@nixpkgs.nixlore.dev>
+In-Reply-To: <339694@nixpkgs.nixlore.dev>
+References: <339694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339764#issuecomment-2331169705
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339694#pullrequestreview-2282516811
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  18 packages built:
+Result of `nixpkgs-review pr 339694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- msoffcrypto-tool (python312Packages.msoffcrypto-tool)
-- msoffcrypto-tool.dist (python312Packages.msoffcrypto-tool.dist)
-- oletools (python312Packages.oletools)
-- oletools.dist (python312Packages.oletools.dist)
-- open-webui
-- open-webui.dist
-- python311Packages.extract-msg
-- python311Packages.extract-msg.dist
-- python311Packages.msoffcrypto-tool
-- python311Packages.msoffcrypto-tool.dist
-- python311Packages.oletools
-- python311Packages.oletools.dist
-- python311Packages.rtfde
-- python311Packages.rtfde.dist
-- python312Packages.extract-msg
-- python312Packages.extract-msg.dist
-- python312Packages.rtfde
-- python312Packages.rtfde.dist
+  2 packages built:
+
+- eza
+- eza.man
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

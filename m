@@ -1,27 +1,15 @@
-From: "nakato" <nakato@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/firewall: fix reverse path check failures with IPsec
-Date: Wed, 04 Sep 2024 02:12:53 +0000
-Message-ID: <310857.rc1742895378@nixpkgs.nixlore.dev>
-In-Reply-To: <310857.rc1628284585@nixpkgs.nixlore.dev>
-References: <310857@nixpkgs.nixlore.dev> <310857.rc1628284585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: unstable-2022-04-11 -> 1.4.rc2-unstable-2024-05-12
+Date: Thu, 05 Sep 2024 08:14:11 +0000
+Message-ID: <310821.merged.1725524051@nixpkgs.nixlore.dev>
+In-Reply-To: <310821@nixpkgs.nixlore.dev>
+References: <310821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310857#discussion_r1742895378
-X-GitHub-Login: nakato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310821
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
-> @@ -82,13 +82,19 @@ in
->        }
->      ];
->  
-> +    networking.nftables.preCheckRuleset = ''
-> +      # can't validate IPsec rules
-> +      sed '/meta ipsec/d' -i ruleset.conf
-
-> Anyway, I don't maintain either NixOS firewall or kernels and I don't mean to impose myself.
-> So, feel free to revert this commit if you still disagree.
-
-If we can't work towards a solution that doesn't break non autoModules using systems, okay, PR #339393
+Merged into master as 2495ff4bfa35bd99a3096f766d06cfc9f591708b.

@@ -1,25 +1,23 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: switching not working with run0
-Date: Thu, 05 Sep 2024 13:02:48 +0000
-Message-ID: <331484.c2331627015@nixpkgs.nixlore.dev>
-In-Reply-To: <331484@nixpkgs.nixlore.dev>
-References: <331484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [v2] rust: Write to .cargo/config.toml instead of .cargo/config
+Date: Thu, 05 Sep 2024 15:28:20 +0000
+Message-ID: <331167.rc1745764552@nixpkgs.nixlore.dev>
+In-Reply-To: <331167.rc1742351914@nixpkgs.nixlore.dev>
+References: <331167@nixpkgs.nixlore.dev> <331167.rc1742351914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331484#issuecomment-2331627015
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331167#discussion_r1745764552
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried this and `run0 nixos-rebuild switch` seems to work now for me by and large. The only extra error I get is:
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -22,17 +22,17 @@ cargoSetupPostUnpackHook() {
+>          mkdir .cargo
+>      fi
+>  
+> -    config="$cargoDepsCopy/.cargo/config";
+> +    config="$cargoDepsCopy/.cargo/config.toml";
 
-    perl: warning: Setting locale failed.
-    perl: warning: Please check that your locale settings:
-            LANGUAGE = (unset),
-            LC_ALL = (unset),
-            LANG = "en_GB.UTF-8"
-        are supported and installed on your system.
-    perl: warning: Falling back to the standard locale ("C").
-
-Other than that it seems to work as expected.
+can do

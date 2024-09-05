@@ -1,17 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sunshine module does not autostart
-Date: Thu, 05 Sep 2024 19:49:02 +0000
-Message-ID: <339865.c2332514032@nixpkgs.nixlore.dev>
-In-Reply-To: <339865@nixpkgs.nixlore.dev>
-References: <339865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix: migrated links to new element-hq org
+Date: Thu, 05 Sep 2024 19:50:14 +0000
+Message-ID: <339817.r2283955345@nixpkgs.nixlore.dev>
+In-Reply-To: <339817@nixpkgs.nixlore.dev>
+References: <339817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339865#issuecomment-2332514032
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339817#pullrequestreview-2283955345
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does your `graphical-session.target` get started? If you are not using a traditional WM, you might need to use a wrapper to start the target for you
+Approved.
 
-It should have been, I use kde.
+Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>

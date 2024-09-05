@@ -1,63 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.commoncode: 31.2.1 -> 32.0.0
-Date: Thu, 05 Sep 2024 20:36:14 +0000
-Message-ID: <339904.patch.c427110f0a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <339904@nixpkgs.nixlore.dev>
-References: <339904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unrar-free: fix meta.mainProgram
+Date: Thu, 05 Sep 2024 20:36:35 +0000
+Message-ID: <339905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339904/commits/c427110f0a4cbe953887a6ba534dd8b341365c86
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339905
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nexB/commoncode/compare/refs/tags/v31.2.1...v32.0.0
+## Description of changes
 
-Changelog: https://github.com/nexB/commoncode/blob/v32.0.0/CHANGELOG.rst
+Set `meta.mainProgram` to `unrar-free` instead of previous `unrar`. It's minor but without it `nix run nixpkgs#unrar-free` doesn't work as `unrar` binary does not exist
+```
+$ nix-build -A unrar-free && ls ./result/bin
+/nix/store/pzfap29ivv4mxnpqmhf6dyl48yqk5hz0-unrar-free-0.3.0
+unrar-free
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/commoncode/default.nix         | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
-index 7cc96f4d856f..359f1935f2fc 100644
---- a/pkgs/development/python-modules/commoncode/default.nix
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -6,7 +6,6 @@
-   buildPythonPackage,
-   click,
-   fetchFromGitHub,
--  fetchpatch2,
-   pytest-xdist,
-   pytestCheckHook,
-   pythonOlder,
-@@ -18,26 +17,18 @@
- 
- buildPythonPackage rec {
-   pname = "commoncode";
--  version = "31.2.1";
-+  version = "32.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "nexB";
-     repo = "commoncode";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4ZgyNlMj1i1fRru4wgDOyP3qzbne8D2eH/tFI60kgrE=";
-+    hash = "sha256-yqvsBJHrxVkSqp3QnYmHDJr3sef/g4pkSlkSioYuOc4=";
-   };
- 
--  patches = [
--    # https://github.com/nexB/commoncode/pull/66
--    (fetchpatch2 {
--      url = "https://github.com/nexB/commoncode/commit/4f87b3c9272dcf209b9c4b997e98b58e0edaf570.patch";
--      hash = "sha256-loUtAww+SK7kMt5uqZmLQ8Wg/OqB7LWVA4BiztnwHsA=";
--    })
--  ];
--
-   dontConfigure = true;
- 
-   build-system = [ setuptools-scm ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339905
+base-commit: 8230eec62a9fffa45c37080ef76cc35ed07e3360

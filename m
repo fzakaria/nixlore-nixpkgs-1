@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-nextest: 0.9.72 -> 0.9.77
-Date: Thu, 05 Sep 2024 06:57:35 +0000
-Message-ID: <339621.merged.1725519455@nixpkgs.nixlore.dev>
-In-Reply-To: <339621@nixpkgs.nixlore.dev>
-References: <339621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrutiny-collector: fix cross
+Date: Thu, 05 Sep 2024 07:02:05 +0000
+Message-ID: <339632.r2282021958@nixpkgs.nixlore.dev>
+In-Reply-To: <339632@nixpkgs.nixlore.dev>
+References: <339632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339621
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339632#pullrequestreview-2282021958
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d42da2c64a89098e9adc3df3dc37f77a29dd749.
+Approved.
+
+Nice, thank you!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

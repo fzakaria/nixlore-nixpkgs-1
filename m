@@ -1,19 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alioth: init at 0.5.0
-Date: Thu, 05 Sep 2024 15:50:53 +0000
-Message-ID: <339782.rc1745796893@nixpkgs.nixlore.dev>
-In-Reply-To: <339782.patch.9a37f1e2a327@nixpkgs.nixlore.dev>
-References: <339782@nixpkgs.nixlore.dev> <339782.patch.9a37f1e2a327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiomultiprocess: Fix for python 3.12
+Date: Thu, 05 Sep 2024 15:54:30 +0000
+Message-ID: <339823.c2332099513@nixpkgs.nixlore.dev>
+In-Reply-To: <339823@nixpkgs.nixlore.dev>
+References: <339823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339782#discussion_r1745796893
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339823#issuecomment-2332099513
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alioth/package.nix b/pkgs/by-name/al/alioth/package.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, dtc, openssl }:
+Result of `nixpkgs-review pr 339823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Some of these don't seem to be used.
+  8 packages built:
+
+- checkov
+- checkov.dist
+- python311Packages.aiomultiprocess
+- python311Packages.aiomultiprocess.dist
+- python312Packages.aiomultiprocess
+- python312Packages.aiomultiprocess.dist
+- theharvester
+- theharvester.dist

@@ -1,29 +1,30 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: support dm-verity
-Date: Wed, 04 Sep 2024 23:00:28 +0000
-Message-ID: <336983.rc1744601810@nixpkgs.nixlore.dev>
-In-Reply-To: <336983.rc1741856366@nixpkgs.nixlore.dev>
-References: <336983@nixpkgs.nixlore.dev> <336983.rc1741856366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imapsync: 2.229 -> 2.290
+Date: Thu, 05 Sep 2024 01:34:38 +0000
+Message-ID: <337052.rc1744691047@nixpkgs.nixlore.dev>
+In-Reply-To: <337052.patch.30034ed5a09c@nixpkgs.nixlore.dev>
+References: <337052@nixpkgs.nixlore.dev> <337052.patch.30034ed5a09c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336983#discussion_r1744601810
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337052#discussion_r1744691047
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/dm-verity.nix b/nixos/tests/dm-verity.nix
-> @@ -0,0 +1,239 @@
+> diff --git a/pkgs/tools/networking/imapsync/default.nix b/pkgs/tools/networking/imapsync/default.nix
+> @@ -1,20 +1,19 @@
 > [...]
-> +      # We override the build of the image by extending it with code to replace the placeholder with the real root hash.
-> +      # This way, we can build the image first and then set the root hash afterwards in a single derivation.
-> +      buildOverride = oldAttrs: {
-> +        nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.jq ];
-> +        postInstall = ''
-> +          # Replace the placeholder with the real root hash.
-> +          realRoothash=$(${pkgs.jq}/bin/jq -r "[.[] | select(.roothash != null)] | .[0].roothash" $out/repart-output.json)
-> +          sed -i "0,/${roothashPlaceholder}/ s/${roothashPlaceholder}/$realRoothash/" $out/${oldAttrs.pname}_${oldAttrs.version}.raw
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "imapsync";
+> -    repo = "imapsync";
+> -    rev = "imapsync-${version}";
+> -    sha256 = "sha256-nlNePOV3Y0atEPSRByRo3dHj/WjIaefEDeWdMKTo4gc=";
+> +  src = fetchurl {
+> +    url = "https://imapsync.lamiral.info/dist/old_releases/2.290/imapsync-${version}.tgz";
 
-> we'd have to extend the repart module for that first
-
-This work has already been done by @WilliButz, you can already override the derivation, calling it once with ``--defer-partition` and once without.
+```suggestion
+    url = "https://imapsync.lamiral.info/dist/old_releases/${version}/imapsync-${version}.tgz";
+```
+Also would benefit from using `finalAttrs` so people can write `src.overrideAttrs (prev: { hash = "<new hash>" })` without specifying url again

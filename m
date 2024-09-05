@@ -1,31 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.metaphlan: init at 4.1.0
-Date: Thu, 05 Sep 2024 02:46:59 +0000
-Message-ID: <311463.c2330491255@nixpkgs.nixlore.dev>
-In-Reply-To: <311463@nixpkgs.nixlore.dev>
-References: <311463@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnat11
+Date: Thu, 05 Sep 2024 09:43:06 +0000
+Message-ID: <311555.c2331073168@nixpkgs.nixlore.dev>
+In-Reply-To: <311555@nixpkgs.nixlore.dev>
+References: <311555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463#issuecomment-2330491255
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311555#issuecomment-2331073168
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built:
-
-- metaphlan-db
-- python311Packages.hclust2
-- python311Packages.hclust2.dist
-- python311Packages.metaphlan
-- python311Packages.metaphlan.dist
-- python311Packages.phylophlan
-- python311Packages.phylophlan.dist
-- python312Packages.hclust2
-- python312Packages.hclust2.dist
-- python312Packages.metaphlan
-- python312Packages.metaphlan.dist
-- python312Packages.phylophlan
-- python312Packages.phylophlan.dist
+For https://nixos.wiki/wiki/Coreboot it is possible to just use `pkgs.gnat14` and it is working, this `gnat` dependency is also optional.

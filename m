@@ -1,69 +1,27 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exificient: init at 1.0.7
-Date: Thu, 05 Sep 2024 22:12:24 +0000
-Message-ID: <339922.patch.07b25b3c67e2@nixpkgs.nixlore.dev>
-In-Reply-To: <339922@nixpkgs.nixlore.dev>
-References: <339922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
+Date: Thu, 05 Sep 2024 22:24:48 +0000
+Message-ID: <339874.rc1746225701@nixpkgs.nixlore.dev>
+In-Reply-To: <339874.rc1746191070@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev> <339874.rc1746191070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339922/commits/07b25b3c67e2d3c6fbd7688d98ff5ec602ad7338
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#discussion_r1746225701
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exificient/package.nix | 44 ++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ex/exificient/package.nix
+> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+> @@ -34,6 +40,66 @@ in {
+> [...]
+> +            -v no \
+> +            -w "$WINDOW" \
+> +            -c "$CONTAINER" \
+> +            -q "$QUALITY" \
+> +            -k "$CODEC" \
+> +            -ac "$AUDIO_CODEC" \
+> +            -a "$AUDIO" \
+> +            -a "''${AUDIO_DEVICE:-$(${lib.getExe' pkgs.pulseaudio "pactl"} get-default-sink).monitor}" \
 
-diff --git a/pkgs/by-name/ex/exificient/package.nix b/pkgs/by-name/ex/exificient/package.nix
-new file mode 100644
-index 000000000000..f64ee15654ad
---- /dev/null
-+++ b/pkgs/by-name/ex/exificient/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  maven,
-+  fetchFromGitHub,
-+  lib,
-+  makeWrapper,
-+  jre,
-+}:
-+
-+maven.buildMavenPackage rec {
-+  pname = "exificient";
-+  version = "1.0.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "EXIficient";
-+    repo = "exificient";
-+    rev = "exificient-${version}";
-+    hash = "sha256-XrlZQf2BamYw8u1S2qQ6jV9mgyCEjBxKqPZCXMJzXmc=";
-+  };
-+
-+  mvnHash = "sha256-/72Pi8WbKhPXu7Zb9r30znY1FHJc7FM42f7uQJqJnWo=";
-+
-+  mvnParameters = "package assembly:single -Dmaven.test.skip=true";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ls -al target/classes/com/siemens/
-+    mkdir -p $out/bin $out/share/exificient
-+    install -Dm644 target/exificient-jar-with-dependencies.jar $out/share/exificient
-+
-+    makeWrapper ${jre}/bin/java $out/bin/exificient \
-+    --add-flags "-classpath $out/share/exificient/exificient-jar-with-dependencies.jar com.siemens.ct.exi.main.cmd.EXIficientCMD"
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Java implementation of the W3C Efficient Extensible Interchange (EXI) format specification";
-+    homepage = "http://exificient.github.io/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ samw ];
-+    mainProgram = "exificient";
-+  };
-+}
+Thanks for the review!

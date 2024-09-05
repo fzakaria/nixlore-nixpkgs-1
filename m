@@ -1,41 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rasterio: 1.3.10 -> 1.3.11
-Date: Thu, 05 Sep 2024 22:00:59 +0000
-Message-ID: <339740.c2332697820@nixpkgs.nixlore.dev>
-In-Reply-To: <339740@nixpkgs.nixlore.dev>
-References: <339740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2407 -> 2409
+Date: Thu, 05 Sep 2024 23:00:38 +0000
+Message-ID: <339762.r2284269065@nixpkgs.nixlore.dev>
+In-Reply-To: <339762@nixpkgs.nixlore.dev>
+References: <339762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339740#issuecomment-2332697820
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339762#pullrequestreview-2284269065
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339740` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
+Result of `nixpkgs-review pr 339762` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
+  1 package built:
 
-  16 packages built:
+- dolphin-emu
 
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
+Result of `nixpkgs-review pr 339762` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dolphin-emu
+
+LGTM
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

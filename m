@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: switch to `switch-to-configuration-ng` by default
-Date: Thu, 05 Sep 2024 08:24:56 +0000
-Message-ID: <339727.c2330912905@nixpkgs.nixlore.dev>
-In-Reply-To: <339727@nixpkgs.nixlore.dev>
-References: <339727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add support for more assemblers in pwntools
+Date: Thu, 05 Sep 2024 08:26:15 +0000
+Message-ID: <339556.rc1745033418@nixpkgs.nixlore.dev>
+In-Reply-To: <339556.rc1744694595@nixpkgs.nixlore.dev>
+References: <339556@nixpkgs.nixlore.dev> <339556.rc1744694595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727#issuecomment-2330912905
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339556#discussion_r1745033418
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The main concern that was raised about replacing the Perl script in the PR that added `switch-to-configuration-ng` was that it is currently possible to run NixOS on systems that cannot natively host a Rust compiler. This does not apply to any platforms that have official support from NixOS, and as far as I know we do not know of any such systems with users that are not cross‐compiling anyway.
+> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+> @@ -26,10 +26,35 @@
+> [...]
+> +  withArm ? false,
+> +  withI386 ? false,
+> +  withM68k ? false,
+> +  withMsp430 ? false,
+> +  withPowerpc ? false,
+> +  withRiscv32 ? false,
+> +  withRiscv64 ? false,
+> +  withS390 ? false,
 
-Yep, I was worried about this, but I posted the previous PR in places I thought those users were likely to be and didn't get any response, so I think it's fine.
+Done

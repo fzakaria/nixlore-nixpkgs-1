@@ -1,40 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3PackagesWithNumpy2: init
-Date: Thu, 05 Sep 2024 00:16:09 +0000
-Message-ID: <339657.patch.40a5e572b930@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.moderngl-window: support NumPy 2
+Date: Thu, 05 Sep 2024 00:16:10 +0000
+Message-ID: <339657.patch.186aa12f7032@nixpkgs.nixlore.dev>
 In-Reply-To: <339657@nixpkgs.nixlore.dev>
 References: <339657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339657/commits/40a5e572b930bf96fdcb2f7512288415abdb196d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339657/commits/186aa12f703233b2908c23d4e05235ff8ea6f0a0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We want a version of the Python package set using numpy_2 to be
-available in the cache. Recursing into the attribute set makes Hydra
-build it.
 ---
- pkgs/top-level/all-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../python-modules/moderngl-window/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e44930b5a1f..d38c868af993 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16771,6 +16771,14 @@ with pkgs;
-   python2Packages = dontRecurseIntoAttrs python27Packages;
-   python3Packages = dontRecurseIntoAttrs python312Packages;
+diff --git a/pkgs/development/python-modules/moderngl-window/default.nix b/pkgs/development/python-modules/moderngl-window/default.nix
+index 27fd4ef9663d..b1fcaa1761aa 100644
+--- a/pkgs/development/python-modules/moderngl-window/default.nix
++++ b/pkgs/development/python-modules/moderngl-window/default.nix
+@@ -34,13 +34,15 @@ buildPythonPackage rec {
+     hash = "sha256-zTygSXU/vQZaFCuHbRBpO9/BYYA2UOid+wvhyc2bWMI=";
+   };
  
-+  # make Hydra build a version of the Python package set with numpy_2
-+  python3WithNumpy2 = python3.override {
-+    packageOverrides = self: super: {
-+      numpy = self.numpy_2;
-+    };
-+  };
-+  python3PackagesWithNumpy2 = recurseIntoAttrs python3WithNumpy2.pkgs;
-+
-   pypy = pypy2;
-   pypy2 = pypy27;
-   pypy3 = pypy39;
+-  pythonRelaxDeps = [ "pillow" ];
++  pythonRelaxDeps = [
++    "numpy" # https://github.com/moderngl/moderngl-window/issues/193
++  ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     numpy
+     moderngl
+     pyglet
+@@ -48,7 +50,7 @@ buildPythonPackage rec {
+     pyrr
+   ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     trimesh = [
+       trimesh
+       scipy

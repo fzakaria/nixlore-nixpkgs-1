@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.catppuccin: 2.3.0 -> 2.3.1
-Date: Thu, 05 Sep 2024 19:22:28 +0000
-Message-ID: <339688.merged.1725564148@nixpkgs.nixlore.dev>
-In-Reply-To: <339688@nixpkgs.nixlore.dev>
-References: <339688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.12.1 -> 0.12.2
+Date: Thu, 05 Sep 2024 19:25:34 +0000
+Message-ID: <339721.c2332478309@nixpkgs.nixlore.dev>
+In-Reply-To: <339721@nixpkgs.nixlore.dev>
+References: <339721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339688
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339721#issuecomment-2332478309
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7bff2d6e4df22f280312a02a1b363d4f8fdd0cf.
+done in https://github.com/NixOS/nixpkgs/pull/339699

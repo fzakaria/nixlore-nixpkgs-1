@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-webui: 0.3.16 -> 0.3.18
-Date: Thu, 05 Sep 2024 16:23:25 +0000
-Message-ID: <339588.r2283556077@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 16:24:40 +0000
+Message-ID: <339588.c2332162864@nixpkgs.nixlore.dev>
 In-Reply-To: <339588@nixpkgs.nixlore.dev>
 References: <339588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339588#pullrequestreview-2283556077
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339588#issuecomment-2332162864
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+We are all eager to see this merged, let's wait for the tests to be done first.

@@ -1,23 +1,74 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: fix cross-compiling to armv7
-Date: Thu, 05 Sep 2024 20:48:25 +0000
-Message-ID: <339822.r2284050407@nixpkgs.nixlore.dev>
-In-Reply-To: <339822@nixpkgs.nixlore.dev>
-References: <339822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-requests: 2.32.0.20240712 -> 2.32.0.20240905
+Date: Thu, 05 Sep 2024 20:53:25 +0000
+Message-ID: <339900.c2332611608@nixpkgs.nixlore.dev>
+In-Reply-To: <339900@nixpkgs.nixlore.dev>
+References: <339900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339822#pullrequestreview-2284050407
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339900#issuecomment-2332611608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 339900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you amend the commit message with an explanationi why this fixes cross?
+  4 packages marked as broken and skipped:
 
-From my naive stand-point, this should practically be a no-op, no?
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python312Packages.tabcmd
+- python312Packages.tabcmd.dist
 
-Certainly is cleaner like this but I'd still like to have it on record why this fixes cross as it's not immediately obvious.
+  49 packages built:
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+- cwltool
+- cwltool.dist
+- gphotos-sync
+- gphotos-sync.dist
+- home-assistant-component-tests.vicare
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.jsonargparse
+- python311Packages.jsonargparse.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.pyarr
+- python311Packages.pyarr.dist
+- python311Packages.pyvicare-neo
+- python311Packages.pyvicare-neo.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python311Packages.types-requests
+- python311Packages.types-requests.dist
+- python311Packages.unstructured-api-tools
+- python311Packages.unstructured-api-tools.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.pyarr
+- python312Packages.pyarr.dist
+- python312Packages.pyvicare-neo
+- python312Packages.pyvicare-neo.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+- python312Packages.types-requests
+- python312Packages.types-requests.dist
+- python312Packages.unstructured-api-tools
+- python312Packages.unstructured-api-tools.dist

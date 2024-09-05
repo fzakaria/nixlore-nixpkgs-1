@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not start systemd-vconsole-setup.service during boot
-Date: Sat, 31 Aug 2024 18:38:41 +0000
-Message-ID: <312452.c2323010615@nixpkgs.nixlore.dev>
-In-Reply-To: <312452@nixpkgs.nixlore.dev>
-References: <312452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
+Date: Thu, 05 Sep 2024 21:36:27 +0000
+Message-ID: <312381.c2332668912@nixpkgs.nixlore.dev>
+In-Reply-To: <312381@nixpkgs.nixlore.dev>
+References: <312381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312452#issuecomment-2323010615
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#issuecomment-2332668912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Masking the service would prevent it from starting yes, so no error would occur. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Though I can confirm that boot time has been reduced significantly by this change. Thanks
+https://discourse.nixos.org/t/fixing-ifcopenshell-libxml2-not-found-by-linker-at-runtime/45764/5

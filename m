@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgcat: 1.1.1 -> 1.2.0
-Date: Thu, 05 Sep 2024 14:45:08 +0000
-Message-ID: <338411.merged.1725547508@nixpkgs.nixlore.dev>
-In-Reply-To: <338411@nixpkgs.nixlore.dev>
-References: <338411@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 14:47:14 +0000
+Message-ID: <338411.rc1745690318@nixpkgs.nixlore.dev>
+In-Reply-To: <338411.rc1739934370@nixpkgs.nixlore.dev>
+References: <338411@nixpkgs.nixlore.dev> <338411.rc1739934370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338411
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338411#discussion_r1745690318
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27711621d5ceeba4d1f0f73d0ace14b585d75459.
+> diff --git a/pkgs/servers/sql/pgcat/default.nix b/pkgs/servers/sql/pgcat/default.nix
+> @@ -3,46 +3,42 @@
+> [...]
+>    pname = "pgcat";
+> -  version = "1.1.1";
+> +  version = "1.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "postgresml";
+>      repo = "pgcat";
+>      rev = "v${version}";
+
+Whoops, didn't see the `v`. Sorry!

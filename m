@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nomadnet: 0.4.9 -> 0.5.0
-Date: Thu, 05 Sep 2024 19:43:13 +0000
-Message-ID: <339752.merged.1725565393@nixpkgs.nixlore.dev>
-In-Reply-To: <339752@nixpkgs.nixlore.dev>
-References: <339752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
+Date: Thu, 05 Sep 2024 19:51:33 +0000
+Message-ID: <339616.c2332517807@nixpkgs.nixlore.dev>
+In-Reply-To: <339616@nixpkgs.nixlore.dev>
+References: <339616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#issuecomment-2332517807
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37441ae7a435616a6b936f17ff6b70d632d81ae4.
+@yunfachi Done. Sorry for my misunderstanding

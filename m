@@ -1,30 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-08-27 -> 2024-09-02
-Date: Thu, 05 Sep 2024 18:20:35 +0000
-Message-ID: <339725.r2283787374@nixpkgs.nixlore.dev>
-In-Reply-To: <339725@nixpkgs.nixlore.dev>
-References: <339725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glamoroustoolkit: 1.0.11 -> 1.0.42
+Date: Thu, 05 Sep 2024 18:35:29 +0000
+Message-ID: <339709.c2332396937@nixpkgs.nixlore.dev>
+In-Reply-To: <339709@nixpkgs.nixlore.dev>
+References: <339709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339725#pullrequestreview-2283787374
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339709#issuecomment-2332396937
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 339709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. Tested on neovim/coc.nvim.
+  1 package built:
 
----
-
-Result of `nixpkgs-review pr 339725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+- glamoroustoolkit

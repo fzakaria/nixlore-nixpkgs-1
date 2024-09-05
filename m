@@ -1,47 +1,58 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osmscout-server: 3.0.0 -> 3.1.0
-Date: Thu, 05 Sep 2024 09:49:11 +0000
-Message-ID: <339758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osmscout-server: 3.0.0 -> 3.1.0
+Date: Thu, 05 Sep 2024 09:49:12 +0000
+Message-ID: <339758.patch.4147f4a424d9@nixpkgs.nixlore.dev>
+In-Reply-To: <339758@nixpkgs.nixlore.dev>
+References: <339758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339758/commits/4147f4a424d92d0d350e80eca4669ffa0755e26d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/osmscout-server/default.nix            | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339758
-base-commit: 93e48559d68328417119729c1228b662010d2dd0
+diff --git a/pkgs/applications/misc/osmscout-server/default.nix b/pkgs/applications/misc/osmscout-server/default.nix
+index 05688d22bd18..4772ac454fc6 100644
+--- a/pkgs/applications/misc/osmscout-server/default.nix
++++ b/pkgs/applications/misc/osmscout-server/default.nix
+@@ -30,13 +30,13 @@ let
+ in
+ mkDerivation rec {
+   pname = "osmscout-server";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rinigus";
+     repo = "osmscout-server";
+     rev = version;
+-    hash = "sha256-jcg/0SKeLviEC+vszh5DployKDAI7N+a8lzvImzFTvY=";
++    hash = "sha256-GqUXHn3ZK8gdDlm3TitEp/jhBpQoVeQZUCfAyiyrDEg=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -47,19 +47,6 @@ mkDerivation rec {
+     libpostal sqlite marisa kyotocabinet boost protobuf date
+   ];
+ 
+-  patches = [
+-    # Valhalla 3.2.1 support. Only required for next patch to apply cleanly
+-    (fetchpatch {
+-      url = "https://github.com/rinigus/osmscout-server/commit/1df9d383e61dd14cbe9e5b52412a2e951cee2ee4.patch";
+-      hash = "sha256-h+YTyHr4RYgwH5bfVgyujSekbL2LfV8vJgVkjXT0I10=";
+-    })
+-    # Valhalla 3.4.0 support
+-    (fetchpatch {
+-      url = "https://github.com/rinigus/osmscout-server/commit/fe6562a4c3ba5da2735232ea8fdc7f71d7e7e714.patch";
+-      hash = "sha256-wibLTFk3cFS5mcC71TgMA9ZAAHS3mbjboFHqax6nCxs=";
+-    })
+-  ];
+-
+   qmakeFlags = [
+     "SCOUT_FLAVOR=kirigami" # Choose to build the kirigami UI variant
+     "CONFIG+=disable_mapnik" # Disable the optional mapnik backend

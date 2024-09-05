@@ -1,29 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] jujutsu: refactor, add emily to maintainers
-Date: Thu, 05 Sep 2024 07:10:57 +0000
-Message-ID: <339702.rc1744924089@nixpkgs.nixlore.dev>
-In-Reply-To: <339702.rc1744887784@nixpkgs.nixlore.dev>
-References: <339702@nixpkgs.nixlore.dev> <339702.rc1744887784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: unpin protobuf_21 where possible
+Date: Thu, 05 Sep 2024 07:11:30 +0000
+Message-ID: <339631.c2330773872@nixpkgs.nixlore.dev>
+In-Reply-To: <339631@nixpkgs.nixlore.dev>
+References: <339631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339702#discussion_r1744924089
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339631#issuecomment-2330773872
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [
-> +      zstd
-> +      libgit2
-> +      libssh2
-> +    ]
-> +    ++ lib.optional (!stdenv.hostPlatform.isDarwin) [ openssl ]
+> Python needs some care to ensure there's no random protobuf version conflicts when you use any two ML packages
 
-Thanks, typo 🫠 Fixed!
-
-We need to lint for this…
+Even though we're still using the same version of the Python protobuf library, and just changing the C++ one?

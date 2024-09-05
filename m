@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: switch to `switch-to-configuration-ng` by default
-Date: Thu, 05 Sep 2024 15:33:28 +0000
-Message-ID: <339727.r2283435036@nixpkgs.nixlore.dev>
-In-Reply-To: <339727@nixpkgs.nixlore.dev>
-References: <339727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: Fix graphical tty output
+Date: Thu, 05 Sep 2024 15:40:04 +0000
+Message-ID: <339730.c2332065035@nixpkgs.nixlore.dev>
+In-Reply-To: <339730@nixpkgs.nixlore.dev>
+References: <339730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339727#pullrequestreview-2283435036
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339730#issuecomment-2332065035
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+cc @tfc

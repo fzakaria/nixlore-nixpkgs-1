@@ -1,23 +1,28 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gex: refactor
-Date: Thu, 05 Sep 2024 22:50:19 +0000
-Message-ID: <339540.rc1746281325@nixpkgs.nixlore.dev>
-In-Reply-To: <339540.rc1746069116@nixpkgs.nixlore.dev>
-References: <339540@nixpkgs.nixlore.dev> <339540.rc1746069116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rising: patch for python 3.12
+Date: Thu, 05 Sep 2024 23:22:16 +0000
+Message-ID: <339178.rc1746299676@nixpkgs.nixlore.dev>
+In-Reply-To: <339178.rc1746109499@nixpkgs.nixlore.dev>
+References: <339178@nixpkgs.nixlore.dev> <339178.rc1746109499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339540#discussion_r1746281325
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339178#discussion_r1746299676
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gex/package.nix b/pkgs/by-name/ge/gex/package.nix
-> @@ -29,9 +32,6 @@ rustPlatform.buildRustPackage rec {
->        darwin.apple_sdk.frameworks.Security
->      ];
+> diff --git a/pkgs/development/python-modules/rising/default.nix b/pkgs/development/python-modules/rising/default.nix
+> @@ -31,6 +31,13 @@ buildPythonPackage rec {
+> [...]
 >  
-> -  # force the libgit2-sys crate to use the system libgit2 library
-> -  LIBGIT2_NO_VENDOR = 1;
+> +  # Patch Python 3.12 incompatibilities in versioneer.py.
+> +  postPatch = ''
+> +    substituteInPlace versioneer.py \
+> +      --replace-fail SafeConfigParser ConfigParser \
+> +      --replace-fail readfp read_file
+> +  '';
+> +
 
-@evanrichter the libgit2 in nixpkgs is too new for this package.
+Indeed, thanks.
+I changed it.

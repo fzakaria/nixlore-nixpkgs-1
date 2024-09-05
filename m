@@ -1,19 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia container toolkit does not work on Docker but works in Podman
-Date: Thu, 05 Sep 2024 12:06:48 +0000
-Message-ID: <337873.c2331351350@nixpkgs.nixlore.dev>
-In-Reply-To: <337873@nixpkgs.nixlore.dev>
-References: <337873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] hyperv-daemons: fix fcopy build and nixfmt-rfc-style
+Date: Thu, 05 Sep 2024 13:11:29 +0000
+Message-ID: <337600.r2283014316@nixpkgs.nixlore.dev>
+In-Reply-To: <337600@nixpkgs.nixlore.dev>
+References: <337600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337873#issuecomment-2331351350
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337600#pullrequestreview-2283014316
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chmanie, @benxiao: as the comment https://github.com/NixOS/nixpkgs/issues/337873#issuecomment-2320357105 states, did you **also** do:
+Approved.
 
-> Also, please note that you'll need to use Docker 25 at least, that is the version that implements CDI:
->
-> `virtualisation.docker.package = pkgs.docker_25`
+Reviewed-by: 6543 <6543@users.noreply.github.com>

@@ -1,51 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmpi: fix cross eval, clean up
-Date: Thu, 05 Sep 2024 08:17:45 +0000
-Message-ID: <339736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmpi: fix cross eval
+Date: Thu, 05 Sep 2024 08:17:46 +0000
+Message-ID: <339736.patch.f8525d8a8e3e@nixpkgs.nixlore.dev>
+In-Reply-To: <339736@nixpkgs.nixlore.dev>
+References: <339736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339736/commits/f8525d8a8e3e63fc98f7fa9532de713a488f1c14
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix `error: makeWrapper/makeShellWrapper must be in nativeBuildInputs.` during cross eval. Some dependencies won't build so this doesn't fix the actual build completely but it's a small improvement nonetheless.
-
-And I don't see why we need `autoconf` here? There are no autoconf scripts, it's not in the dependency list in the README and the script itself doesn't call out to it / check for it?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tm/tmpi/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339736
-base-commit: 2495ff4bfa35bd99a3096f766d06cfc9f591708b
+diff --git a/pkgs/by-name/tm/tmpi/package.nix b/pkgs/by-name/tm/tmpi/package.nix
+index f61af72dc0f2..3282d9114de2 100644
+--- a/pkgs/by-name/tm/tmpi/package.nix
++++ b/pkgs/by-name/tm/tmpi/package.nix
+@@ -22,7 +22,8 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ mpi mpich reptyr tmux ];
+ 
+-  buildInputs = [ autoconf makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ autoconf ];
+ 
+   installPhase = ''
+     runHook preInstall

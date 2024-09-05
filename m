@@ -1,47 +1,57 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
-Date: Thu, 05 Sep 2024 14:00:22 +0000
-Message-ID: <339805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lighthouse: use OpenSSL from Nixpkgs
+Date: Thu, 05 Sep 2024 14:00:23 +0000
+Message-ID: <339805.patch.bacecfa3b617@nixpkgs.nixlore.dev>
+In-Reply-To: <339805@nixpkgs.nixlore.dev>
+References: <339805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805/commits/bacecfa3b617eefe9e1391b935c98c0bc78efaaa
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/blockchains/lighthouse/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339805
-base-commit: 818089ba7383b6a8950a8b74d12744850cd46652
+diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
+index 4d1a81d5da1a..2afce895da6e 100644
+--- a/pkgs/applications/blockchains/lighthouse/default.nix
++++ b/pkgs/applications/blockchains/lighthouse/default.nix
+@@ -6,7 +6,7 @@
+ , lighthouse
+ , nix-update-script
+ , nodePackages
+-, perl
++, openssl
+ , pkg-config
+ , postgresql
+ , protobuf
+@@ -57,7 +57,6 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+     cmake
+-    perl
+     pkg-config
+     protobuf
+   ];
+@@ -65,6 +64,8 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     rust-jemalloc-sys
+     sqlite
++  ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    openssl
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     CoreFoundation
+     Security
+@@ -84,6 +85,8 @@ rustPlatform.buildRustPackage rec {
+   LIGHTHOUSE_DEPOSIT_CONTRACT_SPEC_URL = "file://${depositContractSpec}";
+   LIGHTHOUSE_DEPOSIT_CONTRACT_TESTNET_URL = "file://${testnetDepositContractSpec}";
+ 
++  OPENSSL_NO_VENDOR = true;
++
+   cargoBuildFlags = [
+     "--package lighthouse"
+   ];

@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
-Date: Thu, 05 Sep 2024 01:29:38 +0000
-Message-ID: <339643.rc1744688488@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 01:30:01 +0000
+Message-ID: <339643.rc1744688648@nixpkgs.nixlore.dev>
 In-Reply-To: <339643.rc1744626459@nixpkgs.nixlore.dev>
 References: <339643@nixpkgs.nixlore.dev> <339643.rc1744626459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643#discussion_r1744688488
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339643#discussion_r1744688648
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  For example `python311Packages.numpy: 1.11 -> 1.12` should be used rather
 > +  than `python3Packages.numpy: 1.11 -> 1.12`.
 
-https://github.com/NixOS/ofborg/issues/577
+I think `python3{11,12}Packages.…` should work, right? Maybe we should prefer that to check both supported versions. (I don’t suppose we can get away with `python3*Packages`?)

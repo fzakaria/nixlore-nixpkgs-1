@@ -1,24 +1,30 @@
-From: "FalseDev" <FalseDev@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keras package no longer imports in python environment
-Date: Thu, 05 Sep 2024 08:22:29 +0000
-Message-ID: <314235.c2330908172@nixpkgs.nixlore.dev>
-In-Reply-To: <314235@nixpkgs.nixlore.dev>
-References: <314235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine-discord-ipc-bridge: init at unstable-2023-08-09
+Date: Thu, 05 Sep 2024 17:49:25 +0000
+Message-ID: <314298.rc1745944025@nixpkgs.nixlore.dev>
+In-Reply-To: <314298.patch.22beb958eff3@nixpkgs.nixlore.dev>
+References: <314298@nixpkgs.nixlore.dev> <314298.patch.22beb958eff3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314235#issuecomment-2330908172
-X-GitHub-Login: FalseDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314298#discussion_r1745944025
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got `tf.keras` to work as expected using
+> diff --git a/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix b/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  postPatch = ''
+> +    patchShebangs winediscordipcbridge-steam.sh
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
 
-```nix
-my-python-packages = ps: with ps; [
-  tensorflow-bin
-  (keras.override {
-       tensorflow = tensorflow-bin;
-  })
-];
+```suggestion
+    runHook preInstall
+    mkdir -p $out/bin
 ```

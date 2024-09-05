@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should virtualisation.disksize be nullable?
-Date: Mon, 02 Sep 2024 11:22:51 +0000
-Message-ID: <292901.closed.1725276171@nixpkgs.nixlore.dev>
-In-Reply-To: <292901@nixpkgs.nixlore.dev>
-References: <292901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
+Date: Thu, 05 Sep 2024 08:16:27 +0000
+Message-ID: <292995.c2330896284@nixpkgs.nixlore.dev>
+In-Reply-To: <292995@nixpkgs.nixlore.dev>
+References: <292995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292901
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-2330896284
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi! Are you going to continue this? Or can I create my own PR based on your?

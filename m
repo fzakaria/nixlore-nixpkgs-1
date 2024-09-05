@@ -1,24 +1,58 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.80.1 -> 1.81.0
-Date: Thu, 05 Sep 2024 17:25:30 +0000
-Message-ID: <339854.rc1745916030@nixpkgs.nixlore.dev>
-In-Reply-To: <339854.rc1745907079@nixpkgs.nixlore.dev>
-References: <339854@nixpkgs.nixlore.dev> <339854.rc1745907079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] akku: 1.1.0 -> 1.1.0-unstable-2024-03-03
+Date: Thu, 05 Sep 2024 17:27:17 +0000
+Message-ID: <339857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#discussion_r1745916030
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339857
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -109,6 +109,9 @@ in stdenv.mkDerivation (finalAttrs: {
->      "--tools=rustc,rustdoc,rust-analyzer-proc-macro-srv"
->      "--enable-rpath"
->      "--enable-vendor"
-> +    # For Nixpkgs it makes more sense to use stdenv's linker than
-> +    # letting rustc build its own.
-> +    "--disable-lld"
+## Description of changes
+closes #339501
 
-So it's not a change, it's preserving the previous behaviour.
+cc @nagy @rc-zb
+
+Running akku prints guile warnings in this format:
+`WARNING: (guile-user): imported module (rnrs) overrides core binding `<something>'`
+
+There was a PR to address this in the main repo: https://gitlab.com/akkuscm/akku/-/merge_requests/7, merged Feb 8, 2021, which was after the version we're currently using (v1.1.0, released on Feb 6). I bumped akku to 1.1.0-unstable-2024-03-03, and that removed the guile-user warnings.
+
+However, one thing to consider: akkuPackages.akku is still on v1.1.0. Should I override the akkuDerivation's src to bump it as well?
+
+## Things done
+I built all the akkuPackages on x86_64-linux.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/339857
+base-commit: 458c073712070ab3287fe2aa3fdee0aed93d0847

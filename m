@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civo: 1.0.89 -> 1.0.90
-Date: Thu, 05 Sep 2024 19:35:59 +0000
-Message-ID: <339788.merged.1725564959@nixpkgs.nixlore.dev>
-In-Reply-To: <339788@nixpkgs.nixlore.dev>
-References: <339788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
+Date: Thu, 05 Sep 2024 19:38:09 +0000
+Message-ID: <339805.c2332497529@nixpkgs.nixlore.dev>
+In-Reply-To: <339805@nixpkgs.nixlore.dev>
+References: <339805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339788
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805#issuecomment-2332497529
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3818cedf89cec8ca09b99cf7e8db593b6806e58.
+`rover` actually wants OpenSSL on Darwin. Other stuff still building.

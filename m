@@ -1,15 +1,15 @@
-From: "xakep8" <xakep8@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Odinlang project fails to build, reason: ld cannot find <static libraries> no such file or directory.
-Date: Thu, 05 Sep 2024 04:40:17 +0000
-Message-ID: <338972.c2330582573@nixpkgs.nixlore.dev>
-In-Reply-To: <338972@nixpkgs.nixlore.dev>
-References: <338972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-meta: adds maintainer, adds automatic updating
+Date: Thu, 05 Sep 2024 06:01:37 +0000
+Message-ID: <338768.c2330668720@nixpkgs.nixlore.dev>
+In-Reply-To: <338768@nixpkgs.nixlore.dev>
+References: <338768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338972#issuecomment-2330582573
-X-GitHub-Login: xakep8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338768#issuecomment-2330668720
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to work on this issue could you please help me with the file structure?
+Thanks for the changes. I noticed we already have passthru assigned, so maybe it would be worth while putting the update script there rather than having separate passthru entry? Or is there a reason why you went this way?

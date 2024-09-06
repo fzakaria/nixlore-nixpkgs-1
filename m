@@ -1,33 +1,17 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valgrind-light: set meta.description to clarify difference to valgrind
-Date: Fri, 06 Sep 2024 17:18:28 +0000
-Message-ID: <340144.patch.95e172d7c0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <340144@nixpkgs.nixlore.dev>
-References: <340144@nixpkgs.nixlore.dev>
+Subject: Re: Recent revision broken sway while WLR_RENDER=vulkan
+Date: Fri, 06 Sep 2024 17:18:31 +0000
+Message-ID: <340114.c2334500421@nixpkgs.nixlore.dev>
+In-Reply-To: <340114@nixpkgs.nixlore.dev>
+References: <340114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340144/commits/95e172d7c0f4fbdcc117760fe973507e61a6d550
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340114#issuecomment-2334500421
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+I think there's some issue with vulkan the recent version. I set chrome experimental [features](https://github.com/oluceps/nixos-config/blob/92ad50e03dde2c9faed0e0e922e1616fa052350a/hosts/graphBase.nix#L24) `Vulkan,VulkanFromANGLE,DefaultANGLEVulkan` and it also appeared blank screen after I set full-screen playing video.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 283595a80944..f9dfd2adb316 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19123,7 +19123,9 @@ with pkgs;
-   valgrind = callPackage ../development/tools/analysis/valgrind {
-     inherit (buildPackages.darwin) xnu bootstrap_cmds;
-   };
--  valgrind-light = res.valgrind.override { gdb = null; };
-+  valgrind-light = (res.valgrind.override { gdb = null; }).overrideAttrs (oldAttrs: {
-+    meta.description = "${oldAttrs.meta.description} (without GDB)";
-+  });
- 
-   qcachegrind = libsForQt5.callPackage ../development/tools/analysis/qcachegrind { };
- 
+edit: Please ignore the above. This still exists even though I disabled these features. maybe they are not related.

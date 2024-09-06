@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] music-player: fix build
-Date: Fri, 06 Sep 2024 04:54:38 +0000
-Message-ID: <339972.c2333231602@nixpkgs.nixlore.dev>
-In-Reply-To: <339972@nixpkgs.nixlore.dev>
-References: <339972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.playwright: fix cli path
+Date: Fri, 06 Sep 2024 04:55:23 +0000
+Message-ID: <339866.merged.1725598523@nixpkgs.nixlore.dev>
+In-Reply-To: <339866@nixpkgs.nixlore.dev>
+References: <339866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339972#issuecomment-2333231602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339866
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split moving and formatting into separate commits. Git will not be able to track moved files in this manner.
+Merged into master as dad644b5a0061d1731c7fdce7dcc190ba1ec0b17.

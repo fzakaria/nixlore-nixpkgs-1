@@ -1,46 +1,40 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "Alex" <kiwi-uncurled-salt@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: accept nativeBuildInputs
-Date: Fri, 06 Sep 2024 05:46:37 +0000
-Message-ID: <339989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: now accepts nativeBuildInputs, similar to e.g. fetchzip, fetchpatch
+Date: Fri, 06 Sep 2024 05:46:38 +0000
+Message-ID: <339989.patch.1f05c38ab8b2@nixpkgs.nixlore.dev>
+In-Reply-To: <339989@nixpkgs.nixlore.dev>
+References: <339989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339989/commits/1f05c38ab8b237f98bd2efba3fd3a0c90b5b4e28
 X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit history, I added a functionality that expanded the fetchGit functionality so that it respects nativeBuildInputs
-
-## Things done
-
-- Built on platform(s)
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - Using Debian, sandboxing is not enabled
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchgit/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339989
-base-commit: 68fdbf5fd89e9235e5baa1938158689260e210e2
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index fd267fe34de8..58db9549047b 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -23,6 +23,7 @@ lib.makeOverridable (lib.fetchers.withNormalizedHash { } (
+ , sparseCheckout ? []
+ , nonConeMode ? false
+ , name ? null
++, nativeBuildInputs ? []
+ , # Shell code executed after the file has been fetched
+   # successfully. This can do things like check or transform the file.
+   postFetch ? ""
+@@ -90,7 +91,8 @@ stdenvNoCC.mkDerivation {
+   fetcher = ./nix-prefetch-git;
+ 
+   nativeBuildInputs = [ git cacert ]
+-    ++ lib.optionals fetchLFS [ git-lfs ];
++    ++ lib.optionals fetchLFS [ git-lfs ]
++    ++ nativeBuildInputs;
+ 
+   inherit outputHash outputHashAlgo;
+   outputHashMode = "recursive";

@@ -1,44 +1,171 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] dotnet-sdk-setup-hook: use temporary symlink dir for NUGET_FALLBACK_PACKAGES
-Date: Fri, 06 Sep 2024 02:13:08 +0000
-Message-ID: <339953.patch.6c5a9e5a438c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] buildDotnetModule: use individual dependencies for nugetDeps
+Date: Fri, 06 Sep 2024 02:13:09 +0000
+Message-ID: <339953.patch.cc9c59c4780a@nixpkgs.nixlore.dev>
 In-Reply-To: <339953@nixpkgs.nixlore.dev>
 References: <339953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953/commits/6c5a9e5a438cd5f50d41cf21cd05fc50cd427a7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953/commits/cc9c59c4780a097ef7b988daeb118269e73d4730
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restore operations get extremely slow when there are a lot of paths in
-NUGET_FALLBACK_PACKAGES.
 ---
- pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/dotnet.section.md    |  2 +-
+ .../build-dotnet-global-tool/default.nix      | 18 ++++++------
+ .../dotnet/build-dotnet-module/default.nix    | 28 ++++++++-----------
+ .../python-modules/clr-loader/default.nix     |  3 +-
+ .../python-modules/pythonnet/default.nix      |  2 +-
+ 5 files changed, 24 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-index 4af67889b28b..fccf6b02aaeb 100644
---- a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-+++ b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-@@ -28,8 +28,9 @@ _linkPackages() {
- createNugetDirs() {
-     nugetTemp=$PWD/.nuget-temp
-     export NUGET_PACKAGES=$nugetTemp/packages
-+    export NUGET_FALLBACK_PACKAGES=$nugetTemp/fallback
-     nugetSource=$nugetTemp/source
--    mkdir -p "$NUGET_PACKAGES" "$nugetSource"
-+    mkdir -p "$NUGET_PACKAGES" "$NUGET_FALLBACK_PACKAGES" "$nugetSource"
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index cdacec1c3a5e..2cbb7ea45d98 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -93,7 +93,7 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
+ To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
  
-     dotnet new nugetconfig
-     if [[ -z ${keepNugetConfig-} ]]; then
-@@ -44,7 +45,7 @@ configureNuget() {
+ * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
+-* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
++* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. For compatibility, if the argument is a list of derivations, they will be added to `buildInputs`.
+ ::: {.note}
+ For more detail about managing the `deps.nix` file, see [Generating and updating NuGet dependencies](#generating-and-updating-nuget-dependencies)
+ :::
+diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+index 466c1972899c..2177000c3627 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+@@ -1,4 +1,4 @@
+-{ buildDotnetModule, emptyDirectory, mkNugetDeps, dotnet-sdk }:
++{ buildDotnetModule, emptyDirectory, fetchNupkg, dotnet-sdk }:
  
-     for x in "${!_nugetInputs[@]}"; do
-         if [[ -d $x/share/nuget/packages ]]; then
--            addToSearchPathWithCustomDelimiter ";" NUGET_FALLBACK_PACKAGES "$x/share/nuget/packages"
-+            _linkPackages "$x/share/nuget/packages" "$NUGET_FALLBACK_PACKAGES"
-         fi
+ { pname
+ , version
+@@ -23,13 +23,15 @@ buildDotnetModule (args // {
  
-         if [[ -d $x/share/nuget/source ]]; then
+   src = emptyDirectory;
+ 
+-  nugetDeps = mkNugetDeps {
+-    name = pname;
+-    nugetDeps = { fetchNuGet }: [
+-      (fetchNuGet { pname = nugetName; inherit version; sha256 = nugetSha256; hash = nugetHash; })
+-    ] ++ (nugetDeps fetchNuGet);
+-    installable = true;
+-  };
++  buildInputs = [
++    (fetchNupkg {
++      pname = nugetName;
++      inherit version;
++      sha256 = nugetSha256;
++      hash = nugetHash;
++      installable = true;
++    })
++  ];
+ 
+   dotnetGlobalTool = true;
+ 
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 82e900360ebc..412747733bd6 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -7,7 +7,7 @@
+   writeShellScript,
+   makeWrapper,
+   dotnetCorePackages,
+-  mkNugetDeps,
++  fetchNupkg,
+   nuget-to-nix,
+   cacert,
+   unzip,
+@@ -112,16 +112,16 @@ let
+       _nugetDeps =
+         if (nugetDeps != null) then
+           if lib.isDerivation nugetDeps then
++            [ nugetDeps ]
++          else if lib.isList nugetDeps then
+             nugetDeps
+           else
+-            mkNugetDeps {
+-              inherit (finalAttrs.finalPackage) name;
+-              sourceFile = nugetDeps;
+-            }
++            assert (lib.isPath nugetDeps);
++            callPackage nugetDeps { fetchNuGet = fetchNupkg; }
+         else
+-          throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
++          [ ];
+ 
+-      nugetDepsFile = _nugetDeps.sourceFile;
++      nugetDepsFile = if lib.isPath nugetDeps then nugetDeps else null;
+ 
+       inherit (dotnetCorePackages) systemToDotnetRid;
+     in
+@@ -183,13 +183,7 @@ let
+         yq
+       ];
+ 
+-      buildInputs =
+-        args.buildInputs or [ ]
+-        ++ [
+-          dotnet-sdk.packages
+-          _nugetDeps
+-        ]
+-        ++ projectReferences;
++      buildInputs = args.buildInputs or [ ] ++ [ dotnet-sdk.packages ] ++ _nugetDeps ++ projectReferences;
+ 
+       # Parse the version attr into a format acceptable for the Version msbuild property
+       # The actual version attr is saved in InformationalVersion, which accepts an arbitrary string
+@@ -233,13 +227,13 @@ let
+         {
+           nugetDeps = _nugetDeps;
+         }
+-        // lib.optionalAttrs (!lib.isDerivation nugetDeps) {
++        // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) {
+           fetch-deps =
+             let
+               pkg = finalAttrs.finalPackage.overrideAttrs (
+                 old:
+                 {
+-                  buildInputs = lib.remove _nugetDeps old.buildInputs;
++                  buildInputs = lib.subtractLists _nugetDeps old.buildInputs;
+                   keepNugetConfig = true;
+                 }
+                 // lib.optionalAttrs (runtimeId == null) {
+@@ -258,7 +252,7 @@ let
+                   # Note that toString is necessary here as it results in the path at
+                   # eval time (i.e. to the file in your local Nixpkgs checkout) rather
+                   # than the Nix store path of the path after it's been imported.
+-                  if lib.isPath nugetDepsFile && !lib.hasPrefix "${builtins.storeDir}/" (toString nugetDepsFile) then
++                  if lib.isPath nugetDeps && !lib.isStorePath nugetDepsFile then
+                     toString nugetDepsFile
+                   else
+                     ''$(mktemp -t "${finalAttrs.pname ? finalAttrs.finalPackage.name}-deps-XXXXXX.nix")'';
+diff --git a/pkgs/development/python-modules/clr-loader/default.nix b/pkgs/development/python-modules/clr-loader/default.nix
+index 6b3d2c3faa39..583cf34320e4 100644
+--- a/pkgs/development/python-modules/clr-loader/default.nix
++++ b/pkgs/development/python-modules/clr-loader/default.nix
+@@ -38,8 +38,7 @@ buildPythonPackage {
+ 
+   buildInputs = [
+     dotnetCorePackages.sdk_6_0.packages
+-    dotnet-build.nugetDeps
+-  ];
++  ] ++ dotnet-build.nugetDeps;
+ 
+   nativeBuildInputs = [
+     setuptools
+diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
+index 969534e80cef..9119f1a27268 100644
+--- a/pkgs/development/python-modules/pythonnet/default.nix
++++ b/pkgs/development/python-modules/pythonnet/default.nix
+@@ -37,7 +37,7 @@ buildPythonPackage {
+       --replace 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
+-  buildInputs = [ dotnet-build.nugetDeps ];
++  buildInputs = dotnet-build.nugetDeps;
+ 
+   nativeBuildInputs = [
+     setuptools

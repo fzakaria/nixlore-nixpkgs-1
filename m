@@ -1,42 +1,43 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telegram-desktop: 5.5.0 -> 5.5.1
-Date: Fri, 06 Sep 2024 20:33:53 +0000
-Message-ID: <340189.patch.f8cc3b23852d@nixpkgs.nixlore.dev>
-In-Reply-To: <340189@nixpkgs.nixlore.dev>
-References: <340189@nixpkgs.nixlore.dev>
+Subject: Re: Multiple `python2Packages` fail the evaluation due to `dependencies` in the environment.
+Date: Fri, 06 Sep 2024 20:35:25 +0000
+Message-ID: <340183.c2334772115@nixpkgs.nixlore.dev>
+In-Reply-To: <340183@nixpkgs.nixlore.dev>
+References: <340183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340189/commits/f8cc3b23852d3f09ccadfe45ead4d3834a401db7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340183#issuecomment-2334772115
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.5.0...v5.5.1
+FWIW I think `pythonPackages` is in roughly the same boat:
+```
+$ NIXPKGS_ALLOW_INSECURE=1 nix-instantiate -A pythonPackages.incremental
+error:
+       … while evaluating the attribute 'drvPath'
+         at /home/slyfox/dev/git/nixpkgs-master/lib/customisation.nix:365:7:
+          364|     in commonAttrs // {
+          365|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          366|       outPath = assert condition; drv.outPath;
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.5.1
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+       … while evaluating the attribute 'drvPath'
+         at /home/slyfox/dev/git/nixpkgs-master/lib/customisation.nix:365:7:
+          364|     in commonAttrs // {
+          365|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          366|       outPath = assert condition; drv.outPath;
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index ee99f8ade3c3..5cf73100ab56 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop";
--  version = "5.5.0";
-+  version = "5.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-0AsdbrW9Kq/Pjd1LBih6GDulFSuF3dWFBfOQ0aAjHtg=";
-+    hash = "sha256-PTa79SbSsOyWlZJ0ad4w6YIiChLzqaSZGRmzyq5qVK0=";
-   };
- 
-   patches = [
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: cannot coerce a set to a string: { scripts = «thunk»; }
+```

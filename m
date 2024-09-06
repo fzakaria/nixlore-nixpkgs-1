@@ -1,36 +1,39 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] bash: Fix OpenBSD build
-Date: Fri, 06 Sep 2024 20:50:17 +0000
-Message-ID: <340193.patch.cee79b773a18@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] openssl: Fix build on OpenBSD
+Date: Fri, 06 Sep 2024 20:50:18 +0000
+Message-ID: <340193.patch.add428eea7e2@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/cee79b773a187664f03a8fa76ee33bc51457ac19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/add428eea7e2c278ddd4b2dc2e1eb5b93f604c33
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See added code comment for details
-
-(cherry picked from commit 97550cd031187e597ec28c9ffd1adce4f7b4afc1)
+(cherry picked from commit d41da41ee4f74fc39ba40ad50205f3400e026167)
 ---
- pkgs/shells/bash/5.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/openssl/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-index de0426fbcdcd..dee221de7c12 100644
---- a/pkgs/shells/bash/5.nix
-+++ b/pkgs/shells/bash/5.nix
-@@ -79,6 +79,10 @@ stdenv.mkDerivation rec {
-     "bash_cv_job_control_missing=nomissing"
-     "bash_cv_sys_named_pipes=nomissing"
-     "bash_cv_getcwd_malloc=yes"
-+    # This check cannot be performed when cross compiling. The "yes"
-+    # default is fine for static linking on Linux (weak symbols?) but
-+    # not with OpenBSD, when it does clash with the regular `getenv`.
-+    "bash_cv_getenv_redef=${if !(with stdenv.hostPlatform; isStatic && isOpenBSD) then "yes" else "no"}"
-   ] ++ lib.optionals stdenv.hostPlatform.isCygwin [
-     "--without-libintl-prefix"
-     "--without-libiconv-prefix"
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 0b17eaf800b7..ccda7a120299 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -143,6 +143,15 @@ let
+       # trying to build binaries statically.
+       ++ lib.optional static "no-ct"
+       ++ lib.optional withZlib "zlib"
++      # /dev/crypto support has been dropped in OpenBSD 5.7.
++      #
++      # OpenBSD's ports does this too,
++      # https://github.com/openbsd/ports/blob/a1147500c76970fea22947648fb92a093a529d7c/security/openssl/3.3/Makefile#L25.
++      #
++      # https://github.com/openssl/openssl/pull/10565 indicated the
++      # intent was that this would be configured properly automatically,
++      # but that doesn't appear to be the case.
++      ++ lib.optional stdenv.hostPlatform.isOpenBSD "no-devcryptoeng"
+       ++ lib.optionals (stdenv.hostPlatform.isMips && stdenv.hostPlatform ? gcc.arch) [
+       # This is necessary in order to avoid openssl adding -march
+       # flags which ultimately conflict with those added by

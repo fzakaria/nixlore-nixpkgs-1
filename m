@@ -1,16 +1,15 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq won't install anymore with electron 28
-Date: Fri, 06 Sep 2024 16:22:59 +0000
-Message-ID: <321540.c2334408555@nixpkgs.nixlore.dev>
-In-Reply-To: <321540@nixpkgs.nixlore.dev>
-References: <321540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clean up cross bootstrapping, take 2
+Date: Fri, 06 Sep 2024 18:56:54 +0000
+Message-ID: <321525.merged.1725649014@nixpkgs.nixlore.dev>
+In-Reply-To: <321525@nixpkgs.nixlore.dev>
+References: <321525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321540#issuecomment-2334408555
-X-GitHub-Login: relief-melone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321525
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem disappeared in one of the latest releases. Can't pin point which one because I had been building with the env var for some time.
-Now it works as expected again. Thanks 👍
+Merged into master as f43cc758686f7dce50d83a7e299a5008e7160932.

@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "debainz" <debainz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.25.0 -> 1.28.0
-Date: Fri, 06 Sep 2024 15:38:21 +0000
-Message-ID: <339769.c2334331831@nixpkgs.nixlore.dev>
-In-Reply-To: <339769@nixpkgs.nixlore.dev>
-References: <339769@nixpkgs.nixlore.dev>
+Subject: Re: systemd or grub refuses to install in dual-boot efi partition, unable to get into NixOS after installation
+Date: Fri, 06 Sep 2024 15:57:40 +0000
+Message-ID: <339956.c2334365247@nixpkgs.nixlore.dev>
+In-Reply-To: <339956@nixpkgs.nixlore.dev>
+References: <339956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339769#issuecomment-2334331831
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339956#issuecomment-2334365247
+X-GitHub-Login: debainz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Launches for me with nix run on x86_64-linux
-
-![2024-09-06_17-38](https://github.com/user-attachments/assets/70dbe9dc-2149-4541-8461-27dbf38b597a)
+A small note on this, auto partitioning seemed to work, but I still have no idea what part of the manual partitioning was causing it to not work.

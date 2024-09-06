@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gancio: init at 1.19.0
-Date: Fri, 06 Sep 2024 16:33:50 +0000
-Message-ID: <279011.rc1747412615@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2024 16:36:05 +0000
+Message-ID: <279011.rc1747416121@nixpkgs.nixlore.dev>
 In-Reply-To: <279011.rc1747375017@nixpkgs.nixlore.dev>
 References: <279011@nixpkgs.nixlore.dev> <279011.rc1747375017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#discussion_r1747412615
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#discussion_r1747416121
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              type = types.port;
 > +              default = 13120;
 
-It might be on their docs section, but it is not the reserved port: https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers
+> Debugging conflicting port numbers is hard
 
-Debugging conflicting port numbers is hard, please let's not do this (and just use unix domain sockets, I'm working on a solution).
+Then set it explicitly locally. And normally you should know what port it's running on if you're going to add some service to your config.

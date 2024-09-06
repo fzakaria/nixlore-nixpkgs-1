@@ -1,19 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.151.1 -> 0.151.2
-Date: Fri, 06 Sep 2024 17:25:26 +0000
-Message-ID: <340135.c2334509984@nixpkgs.nixlore.dev>
-In-Reply-To: <340135@nixpkgs.nixlore.dev>
-References: <340135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] watchmate: 0.4.5 -> 0.5.2-unstable-2024-08-13
+Date: Fri, 06 Sep 2024 17:26:22 +0000
+Message-ID: <340066.rc1747480703@nixpkgs.nixlore.dev>
+In-Reply-To: <340066.patch.09882242d16e@nixpkgs.nixlore.dev>
+References: <340066@nixpkgs.nixlore.dev> <340066.patch.09882242d16e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340135#issuecomment-2334509984
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340066#discussion_r1747480703
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/watchmate/default.nix b/pkgs/applications/misc/watchmate/default.nix
+> @@ -10,22 +10,24 @@
+>  , wrapGAppsHook4
+>  , glib
+>  }:
+> -
+> +let 
+> +    _version = "0.5.2";
 
-  1 package built:
-
-- zed-editor
+Indentation is off here.  `version'` might be a more idiomatic name.

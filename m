@@ -1,84 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.paragraphs: init at 1.0.1
-Date: Fri, 06 Sep 2024 13:33:47 +0000
-Message-ID: <340092.patch.8df6327267a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.docx2python: 2.11.0 -> 3.0.0
+Date: Fri, 06 Sep 2024 13:33:48 +0000
+Message-ID: <340092.patch.8a0179625c81@nixpkgs.nixlore.dev>
 In-Reply-To: <340092@nixpkgs.nixlore.dev>
 References: <340092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340092/commits/8df6327267a379035bee5483535a2eeff7162de5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340092/commits/8a0179625c8131845582e85c5ef98d3c5da199a4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to incorporate long strings
+Diff: https://github.com/ShayHill/docx2python/compare/refs/tags/2.11.0...3.0.0
 
-https://github.com/ShayHill/paragraphs
+Changelog: https://github.com/ShayHill/docx2python/blob/refs/tags/3.0.0/CHANGELOG.md
 ---
- .../python-modules/paragraphs/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/paragraphs/default.nix
+ .../python-modules/docx2python/default.nix    | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paragraphs/default.nix b/pkgs/development/python-modules/paragraphs/default.nix
-new file mode 100644
-index 000000000000..d9f79769cdee
---- /dev/null
-+++ b/pkgs/development/python-modules/paragraphs/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools-scm,
+diff --git a/pkgs/development/python-modules/docx2python/default.nix b/pkgs/development/python-modules/docx2python/default.nix
+index 5ee6990ff93b..374a840050e1 100644
+--- a/pkgs/development/python-modules/docx2python/default.nix
++++ b/pkgs/development/python-modules/docx2python/default.nix
+@@ -2,15 +2,18 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+-  poetry-core,
+   lxml,
++  paragraphs,
 +  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "paragraphs";
-+  version = "1.0.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "ShayHill";
-+    repo = "paragraphs";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-u5/oNOCLdvfQVEIEpraeNLjTUoh3eJQ6qSExnkzTmNw=";
-+  };
-+
++  setuptools-scm,
+   pytestCheckHook,
++  pythonOlder,
++  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "docx2python";
+-  version = "2.11.0";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -19,22 +22,29 @@ buildPythonPackage rec {
+     owner = "ShayHill";
+     repo = "docx2python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-SavRYnNbESRQh9Elk8qCt/qdI2x+sYZJFMYy+Gojg2k=";
++    hash = "sha256-ucLDdfmLAWcGunOKvh8tBQknXTPI1qOqyXgVGjQOGoQ=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
 +  build-system = [
 +    setuptools
 +    setuptools-scm
 +  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [
-+    "paragraphs"
+ 
+-  propagatedBuildInputs = [ lxml ];
++  dependencies = [
++    lxml
++    paragraphs
++    typing-extensions
 +  ];
-+
-+  meta = {
-+    description = "Module to incorporate long strings";
-+    homepage = "https://github.com/ShayHill/paragraphs";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49045d27c5b8..195d2e1d9b86 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9526,6 +9526,8 @@ self: super: with self; {
  
-   para = callPackage ../development/python-modules/para { };
+   nativeCheckInputs = [ pytestCheckHook ];
  
-+  paragraphs = callPackage ../development/python-modules/paragraphs { };
-+
-   param = callPackage ../development/python-modules/param { };
+   pythonImportsCheck = [ "docx2python" ];
  
-   parameter-expansion-patched = callPackage ../development/python-modules/parameter-expansion-patched { };
+   meta = with lib; {
+-    homepage = "https://github.com/ShayHill/docx2python";
+     description = "Extract docx headers, footers, (formatted) text, footnotes, endnotes, properties, and images";
++    homepage = "https://github.com/ShayHill/docx2python";
+     changelog = "https://github.com/ShayHill/docx2python/blob/${src.rev}/CHANGELOG.md";
+-    maintainers = [ ];
+     license = licenses.mit;
++    maintainers = [ ];
+   };
+ }

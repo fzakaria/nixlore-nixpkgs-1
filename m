@@ -1,51 +1,51 @@
-From: =?utf-8?q?Yann_B=C3=BCchau?= <nobodyinperson@posteo.de>
+From: "theSuess" <theSuess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] forgejo: Rename srcOverride to source and add add comments
-Date: Fri, 06 Sep 2024 11:28:24 +0000
-Message-ID: <340059.patch.56fc3d749cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <340059@nixpkgs.nixlore.dev>
-References: <340059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tanka: 0.27.1 -> 0.28.0
+Date: Fri, 06 Sep 2024 11:31:53 +0000
+Message-ID: <340060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340059/commits/56fc3d749cb4748e96790ea93630f5e55824d960
-X-GitHub-Login: nobodyinperson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340060
+X-GitHub-Login: theSuess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo/generic.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-index bd8dfea65041..e0c5edb47eee 100644
---- a/pkgs/by-name/fo/forgejo/generic.nix
-+++ b/pkgs/by-name/fo/forgejo/generic.nix
-@@ -1,12 +1,12 @@
- {
-   lts ? false,
--  version,
--  rev ? null,
--  srcOverride ? null,
--  hash,
-+  version, # used as revision if 'rev' is not given
-+  rev ? null, # specify this to use a different revision than the version directly. Included later in version string.
-+  source ? null, # to override the entire forgejo source. Don't use overrideAttrs for this!
-+  hash ? "", # specify if you don't specify source
-   npmDepsHash,
-   vendorHash,
--  extraRuntimeInputs ? [ ],
-+  extraRuntimeInputs ? [ ], # list of packages the forgejo executable should have access to
-   nixUpdateExtraArgs ? [ ],
- }:
- 
-@@ -33,8 +33,8 @@
- let
-   versionString = if builtins.isString rev then "${version}-${rev}" else version;
-   src =
--    if !builtins.isNull srcOverride then
--      srcOverride
-+    if !builtins.isNull source then
-+      source
-     else
-       fetchFromGitea {
-         domain = "codeberg.org";
+With the addition of a `go.work` file in https://github.com/grafana/tanka/pull/1040, newer versions were no longer able to be built. The `go.work` file is only needed for acceptance tests, so `GOWORK=off` can safely be set during builds.
+
+Previous changes of a similar nature: https://github.com/NixOS/nixpkgs/pull/301928
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340060
+base-commit: d46fb640fa59fdcaabfb07ed33e91f78ee3562bb

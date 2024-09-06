@@ -1,62 +1,51 @@
-From: "haruki7049" <tontonkirikiri@gmail.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lisp-format: init at 0-unstable-2022-02-17
-Date: Fri, 06 Sep 2024 05:13:36 +0000
-Message-ID: <339984.patch.36218ed06c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <339984@nixpkgs.nixlore.dev>
-References: <339984@nixpkgs.nixlore.dev>
+Subject: Build failure: darling
+Date: Fri, 06 Sep 2024 05:15:06 +0000
+Message-ID: <339985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339984/commits/36218ed06c6e06ba273743dca51cab390c290be1
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339985
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lisp-format/package.nix | 37 +++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/li/lisp-format/package.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/li/lisp-format/package.nix b/pkgs/by-name/li/lisp-format/package.nix
-new file mode 100644
-index 000000000000..3dd6cc7220c7
---- /dev/null
-+++ b/pkgs/by-name/li/lisp-format/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  stdenv,
-+  lib,
-+  emacs,
-+  fetchFromGitHub,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "lisp-format";
-+  version = "0-unstable-2022-02-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "eschulte";
-+    repo = "lisp-format";
-+    rev = "088c8f78ca41204b44f2636275517ac09a2de6a9";
-+    hash = "sha256-L2Wl+UWQSiJYvzctyXrMQNViZiZ6Q5vgek1PWkIaTn4=";
-+  };
-+
-+  buildInputs = [
-+    emacs
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    install -Dm744 lisp-format $out/bin/lisp-format
-+  '';
-+
-+  meta = {
-+    platforms = [ "x86_64-linux" ];
-+    description = "A tool to format lisp code";
-+    homepage = "https://github.com/eschulte/lisp-format";
-+    maintainers = with lib.maintainers; [ haruki7049 ];
-+    license = lib.licenses.unfree;
-+  };
-+}
+Steps to reproduce the behavior:
+1. build darling
+
+### Build log
+https://gist.github.com/b521f771d8991e6f1d8e65ae05a8d783/2f70702e6878aca9ad28d0360d4b8f84
+
+
+### Notify maintainers
+@zhaofengli 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/2i8ml3prk338gmf6zfzy6z1pazifdy57-nix-info
+copying path '/nix/store/2i8ml3prk338gmf6zfzy6z1pazifdy57-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.133.1-microsoft-standard-WSL2, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/339985

@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Librenms sql socket
-Date: Wed, 07 Aug 2024 09:32:05 +0000
-Message-ID: <315390.merged.1723023125@nixpkgs.nixlore.dev>
-In-Reply-To: <315390@nixpkgs.nixlore.dev>
-References: <315390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy535: init at 535.154.05
+Date: Fri, 06 Sep 2024 21:28:25 +0000
+Message-ID: <315548.c2334834940@nixpkgs.nixlore.dev>
+In-Reply-To: <315548@nixpkgs.nixlore.dev>
+References: <315548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315390
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315548#issuecomment-2334834940
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5d6de74ede77137fc6e57f2c48faf5e875ae462.
+Could we backport this to NixOS 24.05? (Isn’t there a tag to do this automatically? Otherwise I can open a PR by hand)

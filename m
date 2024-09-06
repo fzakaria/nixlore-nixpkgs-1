@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-psx: unstable-2024-08-30 -> unstable-2024-09-06
-Date: Fri, 06 Sep 2024 22:36:02 +0000
-Message-ID: <340209.patch.0e69908210bd@nixpkgs.nixlore.dev>
-In-Reply-To: <340209@nixpkgs.nixlore.dev>
-References: <340209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: fix typo in `knownVulnerabilities` message
+Date: Fri, 06 Sep 2024 22:39:05 +0000
+Message-ID: <340190.r2287243825@nixpkgs.nixlore.dev>
+In-Reply-To: <340190@nixpkgs.nixlore.dev>
+References: <340190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340209/commits/0e69908210bdd80fd4b05181b003c04893c1e71c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340190#pullrequestreview-2287243825
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 0aa52a28c6c2..7cbd151932bb 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -85,10 +85,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "beetle-psx-libretro",
--            "rev": "3b6aa830f1345a588c6217f0bf8f5da2f8e08c29",
--            "hash": "sha256-XrE9Ms6yypZWy1M0dfUD2O2zXR409or5VKLCVsiZW7U="
-+            "rev": "12a9895466fc1d895e3f4570494af7b398470975",
-+            "hash": "sha256-O0pdGapKKEcjHamEtRs88++L/HF+eppV7Z7GVQrV8ZM="
-         },
--        "version": "unstable-2024-08-30"
-+        "version": "unstable-2024-09-06"
-     },
-     "beetle-saturn": {
-         "fetcher": "fetchFromGitHub",
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

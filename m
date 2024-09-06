@@ -1,29 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Electrostasy" <Electrostasy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: add fhs passthru
-Date: Fri, 06 Sep 2024 21:18:43 +0000
-Message-ID: <339852.c2334824685@nixpkgs.nixlore.dev>
-In-Reply-To: <339852@nixpkgs.nixlore.dev>
-References: <339852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unl0kr: add settings to the unl0kr module
+Date: Fri, 06 Sep 2024 21:19:11 +0000
+Message-ID: <339787.c2334825152@nixpkgs.nixlore.dev>
+In-Reply-To: <339787@nixpkgs.nixlore.dev>
+References: <339787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339852#issuecomment-2334824685
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339787#issuecomment-2334825152
+X-GitHub-Login: Electrostasy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My solution is to have `rustup` in my user environment (and used that to install rust-analyzer) and this in zed's config, which is working beautifully:
-```json
-  "lsp": {
-    "rust-analyzer": {
-      "binary": {
-        "path": "/run/current-system/sw/bin/bash",
-        "arguments": ["-c", "if [ -e flake.nix ]; then nix develop --command rust-analyzer; else rust-analyzer; fi"]
-      }
-    }
-  }
-```
+> My concern is that there could be a complaint about bloat because maybe only one of them is needed
 
-Rust-analyzer in particular is problematic since the rustup version at least is just a shim that invokes rustup to first locate/update the binary corresponding to the right toolchain for the project. The indirection through bash is so that I can run rust-analyzer in a nix dev shell that contains system dependencies (since I usually set up a flake.nix whenever I have external deps).
+Yes, due to potentially different hardware configurations and considering that the initrd image size will increase, it would be reasonable to only require evdev to be added by the NixOS module IMO. With either of the two options, they are still added to the initrd, which increases its size and may limit the number of generations. Not sure how big they really are, though. Maybe we could consider adding the generic touch modules?
 
-I'm not sure how rust-analyzer behaves if you don't use rustup for it though.
+I haven't seen the i2c-designware modules before, so I will likely test this myself with them tomorrow.

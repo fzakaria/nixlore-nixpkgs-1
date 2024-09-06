@@ -1,48 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-directory-connector: 2024.3.2 -> 2024.9.0
-Date: Fri, 06 Sep 2024 00:54:43 +0000
-Message-ID: <339940.patch.ecc89624769f@nixpkgs.nixlore.dev>
-In-Reply-To: <339940@nixpkgs.nixlore.dev>
-References: <339940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] emilua: bump + plugin support
+Date: Fri, 06 Sep 2024 00:54:47 +0000
+Message-ID: <339898.c2332977337@nixpkgs.nixlore.dev>
+In-Reply-To: <339898@nixpkgs.nixlore.dev>
+References: <339898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339940/commits/ecc89624769f0183cf34f921cd7e8b9d8b44358d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339898#issuecomment-2332977337
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/bitwarden-directory-connector/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 339898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index 7546f4262697..65b682a0fcf8 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -13,14 +13,14 @@
- let
-   common = { name, npmBuildScript, installPhase }: buildNpmPackage rec {
-     pname = name;
--    version = "2024.3.2";
-+    version = "2024.9.0";
-     nodejs = nodejs_18;
- 
-     src = fetchFromGitHub {
-       owner = "bitwarden";
-       repo = "directory-connector";
-       rev = "v${version}";
--      hash = "sha256-CB5HrT+p63zANg1SEoynk6hPPW5DcC9Qfo2+QDy2iwc=";
-+      hash = "sha256-Vop5Y1prdjA5SOQsA1HNBr3IBhe9Ya8d8M6CsS9xohg=";
-     };
- 
-     postPatch = ''
-@@ -32,7 +32,7 @@ let
-         --replace-fail "AppImage" "dir"
-     '';
- 
--    npmDepsHash = "sha256-6WYNaF6z8OwWmi/Mv091LsuTUEUhWd8cDD11QKE8A5U=";
-+    npmDepsHash = "sha256-8rmZSl5K2l97QHaNtcfW202TtcEa3HIjEjO/AkaZkdQ=";
- 
-     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+  2 packages built:
+
+- emilua
+- emiluaPlugins.beast

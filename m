@@ -1,49 +1,56 @@
-From: "hufman" <hufman@users.noreply.github.com>
+From: "Walter Huf" <hufman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mfcuk: package tmpls_fingerprints data
-Date: Fri, 06 Sep 2024 04:47:08 +0000
-Message-ID: <339980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mfcuk: package tmpls_fingerprints data
+Date: Fri, 06 Sep 2024 04:47:09 +0000
+Message-ID: <339980.patch.a6ce07714cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <339980@nixpkgs.nixlore.dev>
+References: <339980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339980/commits/a6ce07714cb1e47b8cbc2aaf62c6cf254e426f9a
 X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Includes extra data files to resolve warnings when launching mfcuk about "cannot open template file"
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/mfcuk/default.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339980
-base-commit: 927501e2d033a79ee18bbf9d6a17444c48e1356e
+diff --git a/pkgs/tools/security/mfcuk/default.nix b/pkgs/tools/security/mfcuk/default.nix
+index 74761dd994e8..0196962cdbdc 100644
+--- a/pkgs/tools/security/mfcuk/default.nix
++++ b/pkgs/tools/security/mfcuk/default.nix
+@@ -1,17 +1,28 @@
+-{ lib, stdenv, fetchurl, pkg-config, libnfc }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libnfc }:
+ 
+ stdenv.mkDerivation {
+   pname = "mfcuk";
+   version = "0.3.8";
+ 
+-  src = fetchurl {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/mfcuk/mfcuk-0.3.8.tar.gz";
+-    sha256 = "0m9sy61rsbw63xk05jrrmnyc3xda0c3m1s8pg3sf8ijbbdv9axcp";
++  src = fetchFromGitHub {
++    owner = "nfc-tools";
++    repo = "mfcuk";
++    rev = "mfcuk-0.3.8";
++    hash = "sha256-eSJHO0Dew8JqU0u52wDqafK5EHgqXqO5IZBcjXSGwaA=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ libnfc ];
+ 
++  postConfigure = ''
++    substituteInPlace src/mfcuk_finger.c --replace ./data/ $out/share/
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp -r src/data/tmpls_fingerprints $out/share/
++  '';
++
+   meta = with lib; {
+     description = "MiFare Classic Universal toolKit";
+     mainProgram = "mfcuk";

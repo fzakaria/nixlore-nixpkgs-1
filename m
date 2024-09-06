@@ -1,17 +1,17 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-mail 5.2.2 -> 5.2.3
-Date: Fri, 06 Sep 2024 01:14:52 +0000
-Message-ID: <339935.r2284395958@nixpkgs.nixlore.dev>
-In-Reply-To: <339935@nixpkgs.nixlore.dev>
-References: <339935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_23: 1.23.0 -> 1.23.1
+Date: Fri, 06 Sep 2024 01:16:55 +0000
+Message-ID: <339878.c2332993947@nixpkgs.nixlore.dev>
+In-Reply-To: <339878@nixpkgs.nixlore.dev>
+References: <339878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339935#pullrequestreview-2284395958
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339878#issuecomment-2332993947
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> created a new PR ... for 1.22.7&1.23.1 to go to staging-next.
 
-Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>
+Only needs to be 1.22 as master is merged into staging-next automatically every few hours.

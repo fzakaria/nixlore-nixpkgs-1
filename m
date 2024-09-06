@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.playwright: fix cli path
-Date: Fri, 06 Sep 2024 04:55:23 +0000
-Message-ID: <339866.merged.1725598523@nixpkgs.nixlore.dev>
-In-Reply-To: <339866@nixpkgs.nixlore.dev>
-References: <339866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] release-cuda
+Date: Fri, 06 Sep 2024 05:06:59 +0000
+Message-ID: <339963.merged.1725599219@nixpkgs.nixlore.dev>
+In-Reply-To: <339963@nixpkgs.nixlore.dev>
+References: <339963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339866
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339963
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dad644b5a0061d1731c7fdce7dcc190ba1ec0b17.
+Merged into release-24.05 as c4d4ed756418efdbb7b002037442e7c49cc8954b.

@@ -1,19 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musescore: 4.4.0 -> 4.4.1
-Date: Fri, 06 Sep 2024 09:05:46 +0000
-Message-ID: <339895.c2333602301@nixpkgs.nixlore.dev>
-In-Reply-To: <339895@nixpkgs.nixlore.dev>
-References: <339895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: disable flaky tests
+Date: Fri, 06 Sep 2024 09:07:20 +0000
+Message-ID: <340031.c2333606876@nixpkgs.nixlore.dev>
+In-Reply-To: <340031@nixpkgs.nixlore.dev>
+References: <340031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339895#issuecomment-2333602301
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340031#issuecomment-2333606876
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #337764 breaks darwin build, `qtwayland` should be Linux only.
-> 
-> Could you please also fix it in this PR?
+Result of `nixpkgs-review pr 340031` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, thanks!
+  2 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist

@@ -1,49 +1,47 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: remove withOgg
-Date: Fri, 06 Sep 2024 23:15:17 +0000
-Message-ID: <340217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: remove withOgg
+Date: Fri, 06 Sep 2024 23:15:18 +0000
+Message-ID: <340217.patch.1ed22ba8937e@nixpkgs.nixlore.dev>
+In-Reply-To: <340217@nixpkgs.nixlore.dev>
+References: <340217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340217/commits/1ed22ba8937e29608a5bab9e76d054a753643aae
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not do anything, ogg is handled by libtheora and libvorbis.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+does not do anything
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340217
-base-commit: 7557a74c6a6ae7ef0849e32adcfc077046a34ae2
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 4e8226c1904a..5367a4439f21 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -83,7 +83,6 @@
+ , withMysofa ? withFullDeps # HRTF support via SOFAlizer
+ , withNvdec ? withHeadlessDeps && withNvcodec
+ , withNvenc ? withHeadlessDeps && withNvcodec
+-, withOgg ? withHeadlessDeps # Ogg container used by vorbis & theora
+ , withOpenal ? withFullDeps # OpenAL 1.1 capture support
+ , withOpencl ? withFullDeps
+ , withOpencoreAmrnb ? withFullDeps && withVersion3 # AMR-NB de/encoder
+@@ -263,7 +262,6 @@
+ , libjxl
+ , libmodplug
+ , libmysofa
+-, libogg
+ , libopenmpt
+ , libopus
+ , libplacebo
+@@ -764,7 +762,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withModplug [ libmodplug ]
+   ++ optionals withMp3lame [ lame ]
+   ++ optionals withMysofa [ libmysofa ]
+-  ++ optionals withOgg [ libogg ]
+   ++ optionals withOpenal [ openal ]
+   ++ optionals withOpencl [ ocl-icd opencl-headers ]
+   ++ optionals (withOpencoreAmrnb || withOpencoreAmrwb) [ opencore-amr ]

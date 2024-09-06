@@ -1,24 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
-Date: Fri, 06 Sep 2024 13:49:09 +0000
-Message-ID: <339805.rc1747159603@nixpkgs.nixlore.dev>
-In-Reply-To: <339805.patch.bacecfa3b617@nixpkgs.nixlore.dev>
-References: <339805@nixpkgs.nixlore.dev> <339805.patch.bacecfa3b617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
+Date: Fri, 06 Sep 2024 13:53:09 +0000
+Message-ID: <339953.r2286276314@nixpkgs.nixlore.dev>
+In-Reply-To: <339953@nixpkgs.nixlore.dev>
+References: <339953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805#discussion_r1747159603
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#pullrequestreview-2286276314
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
-> @@ -84,6 +85,8 @@ rustPlatform.buildRustPackage rec {
->    LIGHTHOUSE_DEPOSIT_CONTRACT_SPEC_URL = "file://${depositContractSpec}";
->    LIGHTHOUSE_DEPOSIT_CONTRACT_TESTNET_URL = "file://${testnetDepositContractSpec}";
->  
-> +  OPENSSL_NO_VENDOR = true;
+Approved.
 
-```suggestion
-  env.OPENSSL_NO_VENDOR = true;
-```
+I think someone with more dotnet knowledge should also review, but I'm impressed with the overall direction!
+
+Being able to apply overrides to the deps resolved by `fetch-deps` is a massive improvement, as is getting transitive runtime deps automagically.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

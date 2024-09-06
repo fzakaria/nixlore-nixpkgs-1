@@ -1,45 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump_syms: 2.3.3 -> 2.3.4
-Date: Fri, 06 Sep 2024 14:37:52 +0000
-Message-ID: <340110.patch.cb36b6c228e2@nixpkgs.nixlore.dev>
-In-Reply-To: <340110@nixpkgs.nixlore.dev>
-References: <340110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: mark as broken on x86_64-darwin
+Date: Fri, 06 Sep 2024 14:38:00 +0000
+Message-ID: <340088.c2334208530@nixpkgs.nixlore.dev>
+In-Reply-To: <340088@nixpkgs.nixlore.dev>
+References: <340088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340110/commits/cb36b6c228e2109677d4239e0f779cb18f1b7fc5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340088#issuecomment-2334208530
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/dump_syms/blob/v2.3.4/CHANGELOG.md
----
- pkgs/development/tools/dump_syms/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> If a package this critical is broken, we can’t just mark it broken and move on. We _have_ to fix it or else drop support for the platform entirely. If `stdenv` breaks on one of the big platforms, the answer isn’t “mark it broken”, it’s “hey we need to drop everything and fix this right now”. Reverse dependencies of Nix aren’t _quite_ that level of critical, but they’re still vital to basic platform support.
+> 
+> So, in other words, this PR basically equates to “casually drop `x86_64-darwin` support”, hence the pushback :) I don’t think you did anything wrong here but it’s not a viable path forward unless we truly exhaust every other option.
+> 
+> (I guess merging this package wouldn’t strictly make anything worse. The channel won’t progress if Nix won’t build, anyway. But we’d need to fix it and revert it ASAP.)
 
-diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-index 631051ee3a2d..61d323d83274 100644
---- a/pkgs/development/tools/dump_syms/default.nix
-+++ b/pkgs/development/tools/dump_syms/default.nix
-@@ -17,7 +17,7 @@
- 
- let
-   pname = "dump_syms";
--  version = "2.3.3";
-+  version = "2.3.4";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage {
-     owner = "mozilla";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-pZlWA7LZeMb+ZhnfQh9MzvDDlre1kkPc6aSVNZcVi/w=";
-+    hash = "sha256-6VDuZ5rw2N4z6wOVbaOKO6TNaq8QA5RstsIzmuE3QrI=";
-   };
- 
--  cargoHash = "sha256-srphb7jFSJB08hSShk3f5QYPoYu8UwbUzkzn0zpMqyg=";
-+  cargoHash = "sha256-ndRw5z4CfuX0KNqNgpA4yohG8p/cUR/Op2fIunuO6GM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Thank you for the detailed clarification.
+
+- For this package: I didn't know at first that it was somehow linked to `nix` itself. As it only appeared to fail when `nixpkgs-review`-ing some PRs but not others, I thought that it was not as critical. I now perfectly understand that fixing it should be a priority.
+- My question was more general and I was thinking of non-critical packages. Basically, from my understanding, "failing but not marked as broken" is an _undesired_/_temporary_ state. A package that does not build should "quickly" either be fixed or marked as broken (along with the relevant `Build failure` issue). There is no advantage in keeping failing packages around, wasting CPU time at trying to build them.
+  Is this analysis correct or should failing non-critical packages be left as is in some specific situations ?

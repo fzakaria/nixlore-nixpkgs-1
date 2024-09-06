@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/all-tests: skip hibernate test for now"
-Date: Fri, 06 Sep 2024 10:57:35 +0000
-Message-ID: <340047.merged.1725620255@nixpkgs.nixlore.dev>
-In-Reply-To: <340047@nixpkgs.nixlore.dev>
-References: <340047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: add fhs passthru
+Date: Fri, 06 Sep 2024 10:57:41 +0000
+Message-ID: <339852.c2333803820@nixpkgs.nixlore.dev>
+In-Reply-To: <339852@nixpkgs.nixlore.dev>
+References: <339852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340047
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339852#issuecomment-2333803820
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03188ca926567ee60d9f26a3917faa4049cf718b.
+> Just to be sure, has anyone actually tested the feature locally ?
+
+I've tested it with the Zed Python extension, which doesn't work without the FHS but works with it. I'd be happy the hear about other extensions to know if we have to add more packages than glibc.

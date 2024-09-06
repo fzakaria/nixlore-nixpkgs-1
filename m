@@ -1,17 +1,20 @@
-From: "k3d3" <k3d3@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update leptosfmt v0.1.18 -> v0.1.30
-Date: Fri, 06 Sep 2024 04:30:33 +0000
-Message-ID: <333046.c2333212760@nixpkgs.nixlore.dev>
-In-Reply-To: <333046@nixpkgs.nixlore.dev>
-References: <333046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.27
+Date: Fri, 06 Sep 2024 07:03:03 +0000
+Message-ID: <332639.c2333384884@nixpkgs.nixlore.dev>
+In-Reply-To: <332639@nixpkgs.nixlore.dev>
+References: <332639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333046#issuecomment-2333212760
-X-GitHub-Login: k3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332639#issuecomment-2333384884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gotcha, that makes sense. Yeah, I originally tried just using the 0.1.30 tag from the leptosfmt repo, but it was broken, so this PR using the specific commit rev is definitely the right way forward, at least for now.
+Result of `nixpkgs-review pr 332639` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for merging!
+  2 packages built:
+
+- bun
+- helix-gpt

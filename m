@@ -1,23 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] langchain{-community,core,text-splitters}: update
-Date: Fri, 06 Sep 2024 18:42:42 +0000
-Message-ID: <340049.c2334624533@nixpkgs.nixlore.dev>
-In-Reply-To: <340049@nixpkgs.nixlore.dev>
-References: <340049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_16: 16.1.4 -> 16.2.0
+Date: Fri, 06 Sep 2024 18:43:43 +0000
+Message-ID: <339830.r2286950215@nixpkgs.nixlore.dev>
+In-Reply-To: <339830@nixpkgs.nixlore.dev>
+References: <339830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340049#issuecomment-2334624533
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339830#pullrequestreview-2286950215
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have test failures:
-```sh
-       > FAILED tests/test_pregel.py::test_repeat_condition - AssertionError: assert [+ received] == [- snapshot]
-       > FAILED tests/test_pregel.py::test_nested_graph_xray - AssertionError: assert [+ received] == [- snapshot]
-```
+Approved.
 
-These look like ~~implementation tests instead of true unit tests, so I would suggest disabling them~~ potential race conditions, fixed in langgraph 0.2.19. ~~Possibly also file a bug on the source repos.~~ Consider updating, please.
-
-I also suggest merging #340036 into this and adding `langchain-core` to the update script. I'll go look at the langchain and langsmith release logs and see if we should add additional packages to the update script. (Done. Just adding langchain-core should be enough.)
+Reviewed-by: starsep <starsep@users.noreply.github.com>

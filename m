@@ -1,20 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "szaffarano" <szaffarano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ranger-nvim: fix wrong patching
-Date: Fri, 06 Sep 2024 14:33:58 +0000
-Message-ID: <340102.c2334196722@nixpkgs.nixlore.dev>
-In-Reply-To: <340102@nixpkgs.nixlore.dev>
-References: <340102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats.libraries.bats-detik: fix 1.3.2 hash
+Date: Fri, 06 Sep 2024 14:37:06 +0000
+Message-ID: <340095.r2286444736@nixpkgs.nixlore.dev>
+In-Reply-To: <340095@nixpkgs.nixlore.dev>
+References: <340095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340102#issuecomment-2334196722
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340095#pullrequestreview-2286444736
+X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- vimPlugins.ranger-nvim
-- vimPluginsUpdater
+Reviewed-by: szaffarano <szaffarano@users.noreply.github.com>

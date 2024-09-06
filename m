@@ -1,21 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-multi-rtmp: 0.2.8.1-OBS28 -> 0.6.0.1
-Date: Fri, 06 Sep 2024 12:21:20 +0000
-Message-ID: <339925.r2286138132@nixpkgs.nixlore.dev>
-In-Reply-To: <339925@nixpkgs.nixlore.dev>
-References: <339925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-auth-oauthlib: 1.2.0 -> 1.2.1
+Date: Fri, 06 Sep 2024 12:24:20 +0000
+Message-ID: <339908.c2333939547@nixpkgs.nixlore.dev>
+In-Reply-To: <339908@nixpkgs.nixlore.dev>
+References: <339908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339925#pullrequestreview-2286138132
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339908#issuecomment-2333939547
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes for failures:
 
-Built fine
-
-Thanks for catching this hadn't been updated for a while
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/340065

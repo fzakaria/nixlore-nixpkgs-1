@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: devendor OpenSSL from Rust packages
-Date: Fri, 06 Sep 2024 17:10:47 +0000
-Message-ID: <339805.rc1747461304@nixpkgs.nixlore.dev>
-In-Reply-To: <339805.rc1747159603@nixpkgs.nixlore.dev>
-References: <339805@nixpkgs.nixlore.dev> <339805.rc1747159603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.17.0 -> 0.17.1
+Date: Fri, 06 Sep 2024 17:12:26 +0000
+Message-ID: <339915.c2334489639@nixpkgs.nixlore.dev>
+In-Reply-To: <339915@nixpkgs.nixlore.dev>
+References: <339915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339805#discussion_r1747461304
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339915#issuecomment-2334489639
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
-> @@ -84,6 +85,8 @@ rustPlatform.buildRustPackage rec {
->    LIGHTHOUSE_DEPOSIT_CONTRACT_SPEC_URL = "file://${depositContractSpec}";
->    LIGHTHOUSE_DEPOSIT_CONTRACT_TESTNET_URL = "file://${testnetDepositContractSpec}";
->  
-> +  OPENSSL_NO_VENDOR = true;
-
-Inconsistently with the rest of the package?
+Thanks!

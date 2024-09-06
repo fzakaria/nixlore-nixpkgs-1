@@ -1,49 +1,66 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] man-db: 2.12.1 -> 2.13.0
-Date: Fri, 06 Sep 2024 08:22:20 +0000
-Message-ID: <340022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] man-db: 2.12.1 -> 2.13.0
+Date: Fri, 06 Sep 2024 08:22:21 +0000
+Message-ID: <340022.patch.c9a67838b375@nixpkgs.nixlore.dev>
+In-Reply-To: <340022@nixpkgs.nixlore.dev>
+References: <340022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340022/commits/c9a67838b375d438dfba83b7194a785c8560e49e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://mail.gnu.org/archive/html/man-db-announce/2024-08/msg00001.html
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/man-db/default.nix                  | 7 +++----
+ pkgs/tools/misc/man-db/systemwide-man-db-conf.patch | 4 ++--
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340022
-base-commit: 3c14360ff09d55b4f1229aaf5bc11f55af3e6639
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index e88a189854f6..68a394044be7 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -12,23 +12,22 @@
+ , pkg-config
+ , stdenv
+ , zstd
+-, autoreconfHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "man-db";
+-  version = "2.12.1";
++  version = "2.13.0";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/man-db/man-db-${version}.tar.xz";
+-    hash = "sha256-3e4kna63jPkrq3lMzQacyLV1mSJl6iDiOeiHFW6IAmU=";
++    hash = "sha256-gvBzn09hqrXrk30jTeOwFOd3tVOKKMvTFDPEWuCa77k=";
+   };
+ 
+   outputs = [ "out" "doc" ];
+   outputMan = "out"; # users will want `man man` to work
+ 
+   strictDeps = true;
+-  nativeBuildInputs = [ autoreconfHook groff makeWrapper pkg-config zstd ];
++  nativeBuildInputs = [ groff makeWrapper pkg-config zstd ];
+   buildInputs = [ libpipeline db groff ] # (Yes, 'groff' is both native and build input)
+     ++ lib.optional stdenv.isFreeBSD libiconvReal;
+   nativeCheckInputs = [ (if stdenv.isFreeBSD then libiconvReal else libiconv) ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
+diff --git a/pkgs/tools/misc/man-db/systemwide-man-db-conf.patch b/pkgs/tools/misc/man-db/systemwide-man-db-conf.patch
+index 2d4477776bb1..5a842470c598 100644
+--- a/pkgs/tools/misc/man-db/systemwide-man-db-conf.patch
++++ b/pkgs/tools/misc/man-db/systemwide-man-db-conf.patch
+@@ -27,8 +27,8 @@ index 5441339..0bbf566 100644
+ +				       config_filepath);
+  			else
+  				error (FAIL, 0,
+- 				       _("can't open the manpath "
+- 					 "configuration file %s"),
++ 				       _ ("can't open the manpath "
++ 				          "configuration file %s"),
+ -				       CONFIG_FILE);
+ +				       config_filepath);
+  		} else {

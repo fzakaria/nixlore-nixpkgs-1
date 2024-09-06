@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Sun, 01 Sep 2024 15:54:17 +0000
-Message-ID: <316975.c2323405342@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/networkmanager: split modemmanager into a separate module
+Date: Fri, 06 Sep 2024 03:43:10 +0000
+Message-ID: <316824.r2284577918@nixpkgs.nixlore.dev>
+In-Reply-To: <316824@nixpkgs.nixlore.dev>
+References: <316824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2323405342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316824#pullrequestreview-2284577918
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be easily solved by running eg. `nix-build -K wivrn.src` / `nix-build --rebuild wivrn.src`
+Approved.
+
+LGTM
+
+Reviewed-by: Enzime <Enzime@users.noreply.github.com>

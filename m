@@ -1,64 +1,67 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] k3s_1_28: 1.28.12+k3s1 -> 1.28.13+k3s1
-Date: Fri, 06 Sep 2024 09:46:09 +0000
-Message-ID: <340037.patch.86cf2f8f5644@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] k3s_1_29: 1.29.7+k3s2 -> 1.29.8+k3s1
+Date: Fri, 06 Sep 2024 09:46:10 +0000
+Message-ID: <340037.patch.16b41ff637f5@nixpkgs.nixlore.dev>
 In-Reply-To: <340037@nixpkgs.nixlore.dev>
 References: <340037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340037/commits/86cf2f8f5644ec2bddc8f292cc13deb740fe7812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340037/commits/16b41ff637f5edc7116dbf54814965e08fabc1ae
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/k3s-io/k3s/releases/tag/v1.28.13%2Bk3s1
-(cherry picked from commit 941e3ccbc418133f031a157e4a28c1870a685173)
+https://github.com/k3s-io/k3s/releases/tag/v1.29.8%2Bk3s1
+(cherry picked from commit 864f4c22766313c860b3d3f2cf2c1762d1459793)
 ---
- .../networking/cluster/k3s/1_28/versions.nix         | 12 ++++++------
- pkgs/top-level/all-packages.nix                      |  3 ++-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ .../networking/cluster/k3s/1_29/versions.nix         | 12 ++++++------
+ pkgs/top-level/all-packages.nix                      |  6 +-----
+ 2 files changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-index cd699dd50858..4da2bb4fcec7 100644
---- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+index e5b95f433547..e348845ac246 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
 @@ -1,14 +1,14 @@
  {
--  k3sVersion = "1.28.12+k3s1";
--  k3sCommit = "4717e2a58e04f0ba3d9f43d574a7eff01dea9146";
--  k3sRepoSha256 = "02wywlqqna0dj9cam6q3ykb3p5mi96f6lclrg5yhjky7jdvkffds";
--  k3sVendorHash = "sha256-RyUlaGQnfrCm4cB5FRs9IAeF+zn4LzAXmIViU3o30Z4=";
-+  k3sVersion = "1.28.13+k3s1";
-+  k3sCommit = "47737e1c4c941325574e8aa14e4a3af2e596f696";
-+  k3sRepoSha256 = "1x66n36lxcvi5d9bdz0f1w2p24493rh3vbk1pskqd1f3v3fbv7kn";
-+  k3sVendorHash = "sha256-/knBr0l7dZ6lX9QpohyPNrFEi4WQpNM01zOE5bCIB2E=";
+-  k3sVersion = "1.29.7+k3s1";
+-  k3sCommit = "f246bbc390a05f45431e49617b58013fe06a460d";
+-  k3sRepoSha256 = "0fv628rxxavqmb2gv0ncsx4m8ghn3v6ddn2n06x8q4ar27d9gijg";
+-  k3sVendorHash = "sha256-pAOyGgEaO6ewNv+6yhDt83NZl95rmLseFUs4vlXNH6Q=";
++  k3sVersion = "1.29.8+k3s1";
++  k3sCommit = "33fdc35dd67cf6c07989327e992fd26ed89b2449";
++  k3sRepoSha256 = "0ky5f039nkhdj6y5v9yr6lk875l29c67j6kqc2dzdb3iqbwskcbr";
++  k3sVendorHash = "sha256-VxVGBvpeKf/nuw09Llf85d4P8oCD2GvD1f0Mxt6fMj8=";
    chartVersions = import ./chart-versions.nix;
    k3sRootVersion = "0.14.0";
    k3sRootSha256 = "15cs9faw3jishsb5nhgmb5ldjc47hkwf7hz2126fp8ahf80m0fcl";
    k3sCNIVersion = "1.4.0-k3s2";
    k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
--  containerdVersion = "1.7.17-k3s1.28";
--  containerdSha256 = "0nhhx932j551ran3kkvyp4nmsg5c71mq0g6jrcbs2j4nn7yqdkhm";
-+  containerdVersion = "1.7.20-k3s2.28";
-+  containerdSha256 = "0jqqa9202d94qd7g8d5zy161snlsc42cdjpmp50w4j3pnp2i1cki";
-   criCtlVersion = "1.26.0-rc.0-k3s1";
+-  containerdVersion = "1.7.17-k3s1";
+-  containerdSha256 = "1j61mbgx346ydvnjd8b07wf7nmvvplx28wi5jjdzi1k688r2hxpf";
++  containerdVersion = "1.7.20-k3s1";
++  containerdSha256 = "12ihr3z8vcglv5b0v9ris29zkkkdvjbcp3bf7ym71a0xdbg83s8i";
+   criCtlVersion = "1.29.0-k3s1";
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f281b930848a..21c186601c2d 100644
+index 21c186601c2d..b9194de2c998 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32028,11 +32028,12 @@ with pkgs;
-   inherit (callPackage ../applications/networking/cluster/k3s {
-     buildGoModule = buildGo121Module;
-     go = go_1_21;
--  }) k3s_1_28 k3s_1_29;
-+  }) k3s_1_29;
+@@ -32025,15 +32025,11 @@ with pkgs;
+ 
+   jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
+ 
+-  inherit (callPackage ../applications/networking/cluster/k3s {
+-    buildGoModule = buildGo121Module;
+-    go = go_1_21;
+-  }) k3s_1_29;
    inherit (callPackage ../applications/networking/cluster/k3s {
      buildGoModule = buildGo122Module;
      go = go_1_22;
    }) k3s_1_30;
-+  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_28;
+-  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_28;
++  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_28 k3s_1_29;
    k3s = k3s_1_30;
  
    k3sup = callPackage ../applications/networking/cluster/k3sup { };

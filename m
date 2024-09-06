@@ -1,49 +1,54 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-annex-remote-googledrive: add missing dependency and refactor
-Date: Fri, 06 Sep 2024 14:32:36 +0000
-Message-ID: <340108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-annex-remote-googledrive: modernise
+Date: Fri, 06 Sep 2024 14:32:37 +0000
+Message-ID: <340108.patch.989ec1afaaf8@nixpkgs.nixlore.dev>
+In-Reply-To: <340108@nixpkgs.nixlore.dev>
+References: <340108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340108/commits/989ec1afaaf8604493e4b651dc0c02c229e2c1a6
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-~~Depends on https://github.com/NixOS/nixpkgs/pull/340065.~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../git-annex-remote-googledrive/default.nix               | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340108
-base-commit: b6cf41ad8dfcc5a1e62a9b8bae3ef8e556f560bb
+diff --git a/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix b/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix
+index 72c0e48275ca..51ca2dbba4a9 100644
+--- a/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix
++++ b/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix
+@@ -6,18 +6,21 @@
+ , gitpython
+ , humanfriendly
+ , tenacity
++, setuptools
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "git-annex-remote-googledrive";
+   version = "1.3.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "0rwjcdvfgzdlfgrn1rrqwwwiqqzyh114qddrbfwd46ld5spry6r1";
+   };
+ 
++  build-system = [ setuptools ];
++
+   propagatedBuildInputs = [
+     annexremote
+     drivelib
+@@ -36,7 +39,7 @@ buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "Git-annex special remote for Google Drive";
+-    homepage = "https://pypi.org/project/git-annex-remote-googledrive/";
++    homepage = "https://github.com/Lykos153/git-annex-remote-googledrive";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ gravndal ];
+     mainProgram = "git-annex-remote-googledrive";

@@ -1,26 +1,73 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "levigross" <levigross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dwl` fails to build in custom flake
-Date: Fri, 06 Sep 2024 17:37:08 +0000
-Message-ID: <339520.c2334526074@nixpkgs.nixlore.dev>
-In-Reply-To: <339520@nixpkgs.nixlore.dev>
-References: <339520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Update mblock-mlink sha256 hash
+Date: Fri, 06 Sep 2024 17:43:54 +0000
+Message-ID: <339131.c2334542223@nixpkgs.nixlore.dev>
+In-Reply-To: <339131@nixpkgs.nixlore.dev>
+References: <339131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339520#issuecomment-2334526074
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339131#issuecomment-2334542223
+X-GitHub-Login: levigross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just an update: I tried the below command to use `dwl` 0.7 from Nixpkgs unstable.
+```$ nix-shell -p mblock-mlink
+these 2 derivations will be built:
+  /nix/store/wxxymjr2xad5py8j3ijf0ck4kzpvird4-mLink-1.2.0-amd64.deb.drv
+  /nix/store/4vg70myznsp33aqx8ljfcflnl1np4d80-mblock-mlink-1.2.0.drv
+these 21 paths will be fetched (5.54 MiB download, 24.92 MiB unpacked):
+  /nix/store/jxf3a0wbn5xf1fn191j6ij6ya92z6jaw-auto-patchelf-hook
+  /nix/store/4wzbq7sbi9pvadlv0gkx73rya3snajq4-binutils-wrapper-2.41
+  /nix/store/wpm6r5zrzy550adld2k0saji3f7a4r3a-curl-8.7.1
+  /nix/store/xim3bgyqa53janqhb4fyvrfjlp6gqfqc-curl-8.7.1-bin
+  /nix/store/pm49xg09dwhj6kfsahfdmz0w05il7fq7-curl-8.7.1-dev
+  /nix/store/0hqh71yvg6w2n926fyn014jc7k6y4ks3-curl-8.7.1-man
+  /nix/store/mgzpz6ga6y2i9c26w1v63l5xnzbavbyd-dpkg-1.22.5
+  /nix/store/8k0wzaz4n1g0jalm2grxxmm3cx5qnr69-libkrb5-1.21.3
+  /nix/store/7apqaj019kf1ikqx4sbcmaniiv7c9wx2-libkrb5-1.21.3-dev
+  /nix/store/shvfy2h0s9ibfnfxglykzhc10cwlnjs7-libssh2-1.11.0
+  /nix/store/75whk8wxyyfvvbzaxmss60zya17q5g7w-libssh2-1.11.0-dev
+  /nix/store/bvwhr8x5bh0hcbirr3vwb7yq5vn2kb98-mirrors-list
+  /nix/store/w4viw5mzdkz1p4cqdsj2p4d860q2i6b8-nghttp2-1.61.0
+  /nix/store/fm945illxnl15i679gsaa8q9h7xlpi4x-nghttp2-1.61.0-dev
+  /nix/store/zarjmh0hj3lgy3fgfqcvv47lhf1g315p-nghttp2-1.61.0-lib
+  /nix/store/i4s93chycf44s3824m83fw4ssj07fv5h-openssl-3.0.14
+  /nix/store/1kvd545c3qa1sq68qrrnbwazghd5wxxr-openssl-3.0.14-bin
+  /nix/store/qpqcaxdv6a18bz5fk60rpkvpbsba12jz-openssl-3.0.14-dev
+  /nix/store/xrfa7pgb5qv42xslnc07ah3zh4g9wc8h-python3-3.11.9-env
+  /nix/store/b0m9x816h8mzr4bnhkbqw2knbn18ilyq-python3.11-pyelftools-0.31
+  /nix/store/yywfkjbmf0czk408qrqm691kclffvmg0-stdenv-linux
+copying path '/nix/store/mgzpz6ga6y2i9c26w1v63l5xnzbavbyd-dpkg-1.22.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/4wzbq7sbi9pvadlv0gkx73rya3snajq4-binutils-wrapper-2.41' from 'https://cache.nixos.org'...
+copying path '/nix/store/bvwhr8x5bh0hcbirr3vwb7yq5vn2kb98-mirrors-list' from 'https://cache.nixos.org'...
+copying path '/nix/store/0hqh71yvg6w2n926fyn014jc7k6y4ks3-curl-8.7.1-man' from 'https://cache.nixos.org'...
+copying path '/nix/store/b0m9x816h8mzr4bnhkbqw2knbn18ilyq-python3.11-pyelftools-0.31' from 'https://cache.nixos.org'...
+copying path '/nix/store/w4viw5mzdkz1p4cqdsj2p4d860q2i6b8-nghttp2-1.61.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/yywfkjbmf0czk408qrqm691kclffvmg0-stdenv-linux' from 'https://cache.nixos.org'...
+copying path '/nix/store/8k0wzaz4n1g0jalm2grxxmm3cx5qnr69-libkrb5-1.21.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/zarjmh0hj3lgy3fgfqcvv47lhf1g315p-nghttp2-1.61.0-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/i4s93chycf44s3824m83fw4ssj07fv5h-openssl-3.0.14' from 'https://cache.nixos.org'...
+copying path '/nix/store/fm945illxnl15i679gsaa8q9h7xlpi4x-nghttp2-1.61.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/xrfa7pgb5qv42xslnc07ah3zh4g9wc8h-python3-3.11.9-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/7apqaj019kf1ikqx4sbcmaniiv7c9wx2-libkrb5-1.21.3-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/jxf3a0wbn5xf1fn191j6ij6ya92z6jaw-auto-patchelf-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/shvfy2h0s9ibfnfxglykzhc10cwlnjs7-libssh2-1.11.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/1kvd545c3qa1sq68qrrnbwazghd5wxxr-openssl-3.0.14-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/wpm6r5zrzy550adld2k0saji3f7a4r3a-curl-8.7.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/qpqcaxdv6a18bz5fk60rpkvpbsba12jz-openssl-3.0.14-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/xim3bgyqa53janqhb4fyvrfjlp6gqfqc-curl-8.7.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/75whk8wxyyfvvbzaxmss60zya17q5g7w-libssh2-1.11.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/pm49xg09dwhj6kfsahfdmz0w05il7fq7-curl-8.7.1-dev' from 'https://cache.nixos.org'...
+building '/nix/store/wxxymjr2xad5py8j3ijf0ck4kzpvird4-mLink-1.2.0-amd64.deb.drv'...
 
-```shell
-$ nix run -L github:nixos/nixpkgs/nixos-unstable#dwl
-ac: Unknown GPU, using 0 for raster_config
-Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)
-zsh: segmentation fault (core dumped)  nix run -L github:nixos/nixpkgs/nixos-unstable#dwl
+trying https://dl.makeblock.com/mblock5/linux/mLink-1.2.0-amd64.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   242  100   242    0     0    315      0 --:--:-- --:--:-- --:--:--   315
+100  5650    0  5650    0     0   3404      0 --:--:--  0:00:01 --:--:--  6823
+error: hash mismatch in fixed-output derivation '/nix/store/wxxymjr2xad5py8j3ijf0ck4kzpvird4-mLink-1.2.0-amd64.deb.drv':
+         specified: sha256-KLxj81ZjbEvhhaz0seNB4WXX5ybeZ7/WcT1dGfdWle0=
+            got:    sha256-vwIzotvplkE8gjQe25bEqTF/3N3WK7weqGmbK/HAyVA=
+error: 1 dependencies of derivation '/nix/store/4vg70myznsp33aqx8ljfcflnl1np4d80-mblock-mlink-1.2.0.drv' failed to build
 ```
-
-I still think it's specific to my system, but I wanted to get some input from anyone using a 780M AMD iGPU, to compare notes.
-
-I will not be re-opening this issue at this moment.

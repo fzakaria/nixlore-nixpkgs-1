@@ -1,51 +1,106 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Doc/importNpmLock: general improvements
-Date: Fri, 06 Sep 2024 08:19:35 +0000
-Message-ID: <340019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Doc/importNpmLock: general improvements
+Date: Fri, 06 Sep 2024 08:19:36 +0000
+Message-ID: <340019.patch.a827c7d0b343@nixpkgs.nixlore.dev>
+In-Reply-To: <340019@nixpkgs.nixlore.dev>
+References: <340019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340019/commits/a827c7d0b34322508abadf497559196ffa35510e
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Added an abstract summary sentence at the top.
-- Added an example for fetcherOpts. We could extend this in the future for more complex scenarios when  #338973 is merged
-- Minor improvements for styling with note and example blocks
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../javascript.section.md                     | 53 +++++++++++++++++--
+ 1 file changed, 49 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340019
-base-commit: 4d3dc2d0983eefc226feac4f00dde0a608242130
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index ef8b7a60e245..30cfe47395fe 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -258,19 +258,58 @@ It returns a derivation with all `package-lock.json` dependencies downloaded int
+ 
+ #### importNpmLock {#javascript-buildNpmPackage-importNpmLock}
+ 
+-`importNpmLock` is a Nix function that requires the following optional arguments:
++This function replaces the npm dependency references in `package.json` and `package-lock.json` with paths to the Nix store.
++How each dependency is fetched can be customized with the `fetcherOpts` argument.
+ 
+-- `npmRoot`: Path to package directory containing the source tree
++This is simpler and more convenient alternative to [`fetchNpmDeps`](#javascript-buildNpmPackage-fetchNpmDeps) for managing npm dependencies in Nix.
++There is no need to specify a `hash`; since it relies entirely on the integrity hashes already present in the `package-lock.json` file.
++
++##### Inputs {#javascript-buildNpmPackage-inputs}
++
++- `npmRoot`: Path to package directory containing the source tree.
++  If this is omitted, the `package` and `packageLock` arguments must be specified instead.
+ - `package`: Parsed contents of `package.json`
+ - `packageLock`: Parsed contents of `package-lock.json`
+ - `pname`: Package name
+ - `version`: Package version
++- `fetcherOpts`: An attribute set of arguments forwarded to the underlying fetcher.
+ 
+ It returns a derivation with a patched `package.json` & `package-lock.json` with all dependencies resolved to Nix store paths.
+ 
+-This function is analogous to using `fetchNpmDeps`, but instead of specifying `hash` it uses metadata from `package.json` & `package-lock.json`.
++:::{.note}
++`npmHooks.npmConfigHook` cannot be used with `importNpmLock`.
++Use `importNpmLock.npmConfigHook` instead.
++:::
++
++:::{.example}
++
++##### `pkgs.importNpmLock` usage example {#javascript-buildNpmPackage-example}
++```nix
++{ buildNpmPackage, importNpmLock }:
++
++buildNpmPackage {
++  pname = "hello";
++  version = "0.1.0";
++  src = ./.;
++
++  npmDeps = importNpmLock {
++    npmRoot = ./.;
++  };
+ 
+-Note that `npmHooks.npmConfigHook` cannot be used with `importNpmLock`. You will instead need to use `importNpmLock.npmConfigHook`:
++  npmConfigHook = importNpmLock.npmConfigHook;
++}
++```
++:::
++
++:::{.example}
++##### `pkgs.importNpmLock` usage example with `fetcherOpts` {#javascript-buildNpmPackage-example-fetcherOpts}
++
++`importNpmLock` uses the following fetchers:
++
++- `pkgs.fetchurl` for `http(s)` dependencies
++- `builtins.fetchGit` for `git` dependencies
++
++It is possible to provide additional arguments to individual fetchers as needed:
+ 
+ ```nix
+ { buildNpmPackage, importNpmLock }:
+@@ -278,14 +317,20 @@ Note that `npmHooks.npmConfigHook` cannot be used with `importNpmLock`. You will
+ buildNpmPackage {
+   pname = "hello";
+   version = "0.1.0";
++  src = ./.;
+ 
+   npmDeps = importNpmLock {
+     npmRoot = ./.;
++    fetcherOpts = {
++      # Pass 'curlOptsList' to 'pkgs.fetchurl' while fetching 'axios'
++      { "node_modules/axios" = { curlOptsList = [ "--verbose" ]; }; }
++    };
+   };
+ 
+   npmConfigHook = importNpmLock.npmConfigHook;
+ }
+ ```
++:::
+ 
+ #### importNpmLock.buildNodeModules {#javascript-buildNpmPackage-importNpmLock.buildNodeModules}
+ 

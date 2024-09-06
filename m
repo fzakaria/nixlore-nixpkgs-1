@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libllvm/libclang debug symbol in llvmPackages
-Date: Fri, 06 Sep 2024 09:45:23 +0000
-Message-ID: <339937.c2333682811@nixpkgs.nixlore.dev>
-In-Reply-To: <339937@nixpkgs.nixlore.dev>
-References: <339937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.craft-cli: 2.6.0 -> 2.7.0
+Date: Fri, 06 Sep 2024 09:45:45 +0000
+Message-ID: <339955.merged.1725615945@nixpkgs.nixlore.dev>
+In-Reply-To: <339955@nixpkgs.nixlore.dev>
+References: <339955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339937#issuecomment-2333682811
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339955
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we absolutely should, using separateDebugInfo.
+Merged into master as 645018b0c4515c0a49bafbad350877e9fe6ce29c.

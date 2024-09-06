@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-kde: 0-unstable-2024-07-29 -> 0-unstable-2024-09-01
-Date: Fri, 06 Sep 2024 12:28:55 +0000
-Message-ID: <339924.merged.1725625735@nixpkgs.nixlore.dev>
-In-Reply-To: <339924@nixpkgs.nixlore.dev>
-References: <339924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20240829063032 -> 20240905162746
+Date: Fri, 06 Sep 2024 12:33:47 +0000
+Message-ID: <340020.r2286161427@nixpkgs.nixlore.dev>
+In-Reply-To: <340020@nixpkgs.nixlore.dev>
+References: <340020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339924
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340020#pullrequestreview-2286161427
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d1c58857c604177363004344b4f5400ec644e62.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

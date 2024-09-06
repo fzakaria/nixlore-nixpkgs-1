@@ -1,42 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.simplesat: 0.8.2 -> 0.9.0
-Date: Fri, 06 Sep 2024 02:42:27 +0000
-Message-ID: <339957.patch.aa2031c29160@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.simplesat: modernize
+Date: Fri, 06 Sep 2024 02:42:28 +0000
+Message-ID: <339957.patch.4ff98df73fca@nixpkgs.nixlore.dev>
 In-Reply-To: <339957@nixpkgs.nixlore.dev>
 References: <339957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339957/commits/aa2031c2916073d90e8fda6d8b5e15917a89d172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339957/commits/4ff98df73fcab54c637e76d2e0149f65939bcf4c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simplesat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/simplesat/default.nix      | 32 +++++++++++++------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/simplesat/default.nix b/pkgs/development/python-modules/simplesat/default.nix
-index f0981334e217..804ba76255a6 100644
+index 804ba76255a6..3f81b311c811 100644
 --- a/pkgs/development/python-modules/simplesat/default.nix
 +++ b/pkgs/development/python-modules/simplesat/default.nix
-@@ -9,7 +9,7 @@
+@@ -4,14 +4,16 @@
+   writeText,
+   lib,
+   attrs,
+-  six,
++  mock,
+   okonomiyaki,
++  pytestCheckHook,
++  pyyaml,
++  setuptools,
++  six,
  }:
  
  let
--  version = "0.8.2";
-+  version = "0.9.0";
-   format = "setuptools";
- 
+   version = "0.9.0";
+-  format = "setuptools";
+-
    versionFile = writeText "simplesat_ver" ''
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
+     version = '${version}'
+     full_version = '${version}'
+@@ -24,12 +26,7 @@ in
+ buildPythonPackage rec {
+   pname = "simplesat";
+   inherit version;
+-
+-  propagatedBuildInputs = [
+-    attrs
+-    six
+-    okonomiyaki
+-  ];
++  pyproject = true;
+ 
    src = fetchFromGitHub {
      owner = "enthought";
-     repo = "sat-solver";
--    rev = "v${version}";
--    hash = "sha256-6BQn1W2JGrMmNqgxi+sXx06XzNMcvwqYGMkpD0SSpT8=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-8sUOV42MLM3otG3EKvVzKKGAUpSlaTj850QZxZa62bE=";
-   };
- 
+@@ -41,10 +38,25 @@ buildPythonPackage rec {
    preConfigure = ''
+     cp ${versionFile} simplesat/_version.py
+   '';
+-  dontUseSetuptoolsCheck = true;
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    attrs
++    okonomiyaki
++    six
++  ];
+ 
+   pythonImportsCheck = [ "simplesat" ];
+ 
++  nativeCheckInputs = [
++    mock
++    pytestCheckHook
++    pyyaml
++  ];
++
++  pytestFlagsArray = [ "simplesat/tests" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/enthought/sat-solver";
+     description = "Prototype for SAT-based dependency handling";

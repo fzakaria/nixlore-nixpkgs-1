@@ -1,97 +1,67 @@
 From: "Philipp Middendorf" <philipp.middendorf@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.fabio: init at 24.4.0
-Date: Fri, 06 Sep 2024 06:39:04 +0000
-Message-ID: <340000.patch.d887275508bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] silx: init at 2.1.1
+Date: Fri, 06 Sep 2024 06:39:05 +0000
+Message-ID: <340000.patch.5b88237651f4@nixpkgs.nixlore.dev>
 In-Reply-To: <340000@nixpkgs.nixlore.dev>
 References: <340000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340000/commits/d887275508bb007eae55af93fa30a64a0ef4f1f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340000/commits/5b88237651f4222ecf0d0c07865b050823c28fa8
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fabio/default.nix          | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/fabio/default.nix
+ pkgs/by-name/si/silx/package.nix | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/si/silx/package.nix
 
-diff --git a/pkgs/development/python-modules/fabio/default.nix b/pkgs/development/python-modules/fabio/default.nix
+diff --git a/pkgs/by-name/si/silx/package.nix b/pkgs/by-name/si/silx/package.nix
 new file mode 100644
-index 000000000000..8692d8a3c3da
+index 000000000000..3fa944d5ae53
 --- /dev/null
-+++ b/pkgs/development/python-modules/fabio/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/si/silx/package.nix
+@@ -0,0 +1,42 @@
 +{
-+  buildPythonPackage,
-+  ninja,
++  python3Packages,
 +  fetchPypi,
-+  meson,
 +  lib,
-+  cython,
-+  meson-python,
-+  numpy,
-+  lxml,
-+  h5py,
-+  hdf5plugin,
-+  pillow,
-+  tomli,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "fabio";
-+  version = "2024.4.0";
++python3Packages.buildPythonApplication rec {
++  pname = "silx";
++  version = "2.1.1";
++
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-NPVxu4sZ7hIvrHrh1iRakraa5fj1cUnH259tTDByRNc=";
++    hash = "sha256-LfCRWkUrqQb7zxiFTPhy/g9FWhNMXTRbhEgek4tZb5I=";
 +  };
 +
-+  pythonImportsCheck = [ "fabio" ];
-+
-+  nativeBuildInputs = [
-+    meson
++  build-system = with python3Packages; [
 +    cython
-+    meson-python
-+    ninja
++    setuptools
 +  ];
 +
-+  # While building, it tries to run version.py, which has a #!/usr/bin/env python3 shebang
-+  postPatch = ''
-+    patchShebangs --build version.py
-+  '';
-+
-+  dependencies = [
-+    numpy
-+    lxml
++  dependencies = with python3Packages; [
 +    h5py
-+    hdf5plugin
-+    pillow
-+    tomli
++    numpy
++    matplotlib
++    pyopengl
++    python-dateutil
++    pyside6
++    fabio
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/silx-kit/fabio/blob/main/doc/source/Changelog.rst";
-+    description = "I/O library for images produced by 2D X-ray detector";
-+    homepage = "https://github.com/silx-kit/fabio";
++    changelog = "https://github.com/silx-kit/silx/blob/main/CHANGELOG.rst";
++    description = "Software to support data assessment, reduction and analysis at synchrotron radiation facilities";
++    homepage = "https://github.com/silx-kit/silx";
 +    license = [ lib.licenses.mit ];
 +    maintainers = [ lib.maintainers.pmiddend ];
++    mainProgram = "silx";
 +  };
 +
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c7f57b1fc1f..38513a14cdf7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4345,6 +4345,8 @@ self: super: with self; {
- 
-   f90nml = callPackage ../development/python-modules/f90nml { };
- 
-+  fabio = callPackage ../development/python-modules/fabio { };
-+
-   fabric = callPackage ../development/python-modules/fabric { };
- 
-   faadelays = callPackage ../development/python-modules/faadelays { };

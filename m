@@ -1,56 +1,79 @@
-From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
+From: "ozwaldorf" <self@ossian.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lutgen: 0.10.1 -> 0.11.0
-Date: Fri, 06 Sep 2024 17:12:19 +0000
-Message-ID: <340142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutgen: 0.10.1 -> 0.11.0
+Date: Fri, 06 Sep 2024 17:12:20 +0000
+Message-ID: <340142.patch.9d726f0356fb@nixpkgs.nixlore.dev>
+In-Reply-To: <340142@nixpkgs.nixlore.dev>
+References: <340142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340142/commits/9d726f0356fb8a5b602775a912f40e2ba34a24b7
 X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Long awaited lutgen 0.11.0 release:
-https://github.com/ozwaldorf/lutgen-rs/releases/tag/v0.11.0
-
-Also formats package.nix with nixfmt-rfc-style
-
-### Preview
-
-![image](https://github.com/user-attachments/assets/bd18aaf8-03ad-4d13-bc5b-2ee7b7f78288)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lutgen/package.nix | 33 ++++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340142
-base-commit: 88dbefd1f2b93561ac398b0b6c38971ca0378a51
+diff --git a/pkgs/by-name/lu/lutgen/package.nix b/pkgs/by-name/lu/lutgen/package.nix
+index e415d0c8a14c..5c1cd965ef22 100644
+--- a/pkgs/by-name/lu/lutgen/package.nix
++++ b/pkgs/by-name/lu/lutgen/package.nix
+@@ -1,38 +1,41 @@
+-{ lib
+-, fetchFromGitHub
+-, rustPlatform
+-, stdenv
+-, installShellFiles
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  stdenv,
++  installShellFiles,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lutgen";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ozwaldorf";
+     repo = "lutgen-rs";
+     rev = "v${version}";
+-    hash = "sha256-Rj6y8ZiNWQsGn8B+iNMZvuE/U2703oYbJW+ZSdV3fl4=";
++    hash = "sha256-ybaapL9OUUQ+sO8P0JH1MuxCFmTihKp9gXJpM7KLY7U=";
+   };
+ 
+-  cargoHash = "sha256-7yNr6Zc5A7rj6sUnplo2gB2xNUgZ3TLwUuBEfVKZfIQ=";
++  cargoHash = "sha256-Fxecnq7QKcDe6aAsKj9uye3sFdfkgFEKYmdqnvQDiAQ=";
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd lutgen \
+-      --bash <($out/bin/lutgen completions bash) \
+-      --fish <($out/bin/lutgen completions fish) \
+-      --zsh <($out/bin/lutgen completions zsh)
++      --bash <($out/bin/lutgen --bpaf-complete-style-bash) \
++      --fish <($out/bin/lutgen --bpaf-complete-style-fish) \
++      --zsh <($out/bin/lutgen --bpaf-complete-style-zsh)
+   '';
+ 
+   meta = with lib; {
+     description = "Blazingly fast interpolated LUT generator and applicator for arbitrary and popular color palettes";
+     homepage = "https://github.com/ozwaldorf/lutgen-rs";
+-    maintainers = with maintainers; [ ozwaldorf zzzsy donovanglover ];
++    maintainers = with maintainers; [
++      ozwaldorf
++      zzzsy
++      donovanglover
++    ];
+     mainProgram = "lutgen";
+     license = licenses.mit;
+   };

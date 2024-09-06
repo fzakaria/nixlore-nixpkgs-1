@@ -1,76 +1,47 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blender: build with strict options to prevent unexpected missing libs
-Date: Fri, 06 Sep 2024 14:07:17 +0000
-Message-ID: <340100.patch.6faf3cb673a9@nixpkgs.nixlore.dev>
-In-Reply-To: <340100@nixpkgs.nixlore.dev>
-References: <340100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dogedns: 0.2.6 -> 0.2.8
+Date: Fri, 06 Sep 2024 14:07:34 +0000
+Message-ID: <340101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340100/commits/6faf3cb673a94547992441a3dde9a8f5ab3547c0
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340101
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blender build will, by default, warn for most missing libs and silently
-disable the feature. This can cause unexpected behavior, so instead flip
-its option to turn those warnings into errors. This, for example, would
-have caught at build time (rather than runtime) the previously-missing
-wayland-scanner dependency that caused crashes.
+## Description of changes
 
-As a result, adjust existing build config to reflect reality and fix the
-“new” errors.
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/blender/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 7a5a2eefc96a..09762d8eddac 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -158,20 +158,28 @@ stdenv.mkDerivation (finalAttrs: {
-       "-DPYTHON_NUMPY_PATH=${python3Packages.numpy}/${python3.sitePackages}"
-       "-DPYTHON_VERSION=${python3.pythonVersion}"
-       "-DWITH_ALEMBIC=ON"
-+      "-DWITH_BUILDINFO=OFF"
-       "-DWITH_CODEC_FFMPEG=ON"
-       "-DWITH_CODEC_SNDFILE=ON"
-+      "-DWITH_CPU_CHECK=OFF"
-+      "-DWITH_CYCLES_DEVICE_OPTIX=${if cudaSupport then "ON" else "OFF"}"
-+      "-DWITH_CYCLES_OSL=OFF"
-       "-DWITH_FFTW3=ON"
-       "-DWITH_IMAGE_OPENJPEG=ON"
-       "-DWITH_INSTALL_PORTABLE=OFF"
-+      "-DWITH_JACK=${if jackaudioSupport then "ON" else "OFF"}"
-+      "-DWITH_LIBS_PRECOMPILED=OFF"
-       "-DWITH_MOD_OCEANSIM=ON"
-       "-DWITH_OPENCOLLADA=${if colladaSupport then "ON" else "OFF"}"
-       "-DWITH_OPENCOLORIO=ON"
-       "-DWITH_OPENSUBDIV=ON"
-       "-DWITH_OPENVDB=ON"
-+      "-DWITH_PULSEAUDIO=OFF"
-       "-DWITH_PYTHON_INSTALL=OFF"
-       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
-       "-DWITH_PYTHON_INSTALL_REQUESTS=OFF"
-       "-DWITH_SDL=OFF"
-+      "-DWITH_STRICT_BUILD_OPTIONS=ON"
-       "-DWITH_TBB=ON"
-       "-DWITH_USD=ON"
- 
-@@ -190,16 +198,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-     ++ lib.optionals stdenv.isDarwin [
-       "-DLIBDIR=/does-not-exist"
--      "-DWITH_CYCLES_OSL=OFF" # causes segfault on aarch64-darwin
-       "-DSSE2NEON_INCLUDE_DIR=${sse2neon}/lib"
-       "-DWITH_USD=OFF" # currently fails on darwin
-     ]
-     ++ lib.optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS=" # Clang doesn't support "-export-dynamic"
--    ++ lib.optional jackaudioSupport "-DWITH_JACK=ON"
-     ++ lib.optionals cudaSupport [
-       "-DOPTIX_ROOT_DIR=${optix}"
-       "-DWITH_CYCLES_CUDA_BINARIES=ON"
--      "-DWITH_CYCLES_DEVICE_OPTIX=ON"
-     ];
- 
-   preConfigure = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340101
+base-commit: 6f44e1219f5a1faf8c34333c5fd691f73f84c0cc

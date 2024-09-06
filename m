@@ -1,31 +1,62 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Doc/importNpmLock: general improvements
-Date: Fri, 06 Sep 2024 08:56:37 +0000
-Message-ID: <340019.rc1746746907@nixpkgs.nixlore.dev>
-In-Reply-To: <340019.patch.19c2107c4576@nixpkgs.nixlore.dev>
-References: <340019@nixpkgs.nixlore.dev> <340019.patch.19c2107c4576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dmarc-metrics-exporter: disable flaky tests
+Date: Fri, 06 Sep 2024 08:57:06 +0000
+Message-ID: <340031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340019#discussion_r1746746907
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340031
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -258,26 +258,38 @@ It returns a derivation with all `package-lock.json` dependencies downloaded int
-> [...]
-> +
-> +Here's what `importNpmLock` does:
-> +
-> +- It processes the `package.json` and `package-lock.json` files from your NPM project.
-> +- It replaces the dependency references in these files with paths to the Nix store.
-> +- It allows you to customize how each dependency is fetched. See argument: `fetcherOpts`.
-> +
->  `importNpmLock` is a Nix function that requires the following optional arguments:
+## Description of changes
 
-```suggestion
-## Inputs
+This package is currently not broken on `master`. However, as soon as I try to build them on the darwin builders, they fail:
 ```
+=========================== short test summary info ============================
+FAILED dmarc_metrics_exporter/tests/test_prometheus_exporter.py::test_prometheus_exporter - SystemExit: 1
+FAILED dmarc_metrics_exporter/tests/test_prometheus_exporter.py::test_build_info - ValueError: Duplicated timeseries in CollectorRegistry: {'dmarc_compliant_c...
+========================= 2 failed, 78 passed in 1.78s =========================
+```
+I have then disabled those tests on darwin.
 
-I guess this is the new pattern now. And then maybe mark them all optional to make that explicit?
+- **dmarc-metrics-exporter: format with nixfmt**
+- **dmarc-metrics-exporter: clean**
+- **dmarc-metrics-exporter: disable flaky tests on darwin**
+
+cc @Ma27
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340031
+base-commit: c43e1423fffeaf49d09166d98ad9d831c3080ce5

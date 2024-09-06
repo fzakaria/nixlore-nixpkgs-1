@@ -1,25 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfs: Fix samba freeform settings and 2.1 build
-Date: Fri, 06 Sep 2024 20:06:10 +0000
-Message-ID: <340165.rc1747658336@nixpkgs.nixlore.dev>
-In-Reply-To: <340165.rc1747639535@nixpkgs.nixlore.dev>
-References: <340165@nixpkgs.nixlore.dev> <340165.rc1747639535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyoverkiz: 1.13.14 -> 1.14.1
+Date: Fri, 06 Sep 2024 20:08:15 +0000
+Message-ID: <340175.c2334738156@nixpkgs.nixlore.dev>
+In-Reply-To: <340175@nixpkgs.nixlore.dev>
+References: <340175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340165#discussion_r1747658336
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340175#issuecomment-2334738156
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-> @@ -213,8 +213,8 @@ in {
->      enableSystemdStage1 = true;
->    };
->  
-> -  installerBoot = (import ./installer.nix { }).separateBootZfs;
-> -  installer = (import ./installer.nix { }).zfsroot;
-> +  installerBoot = (import ./installer.nix { inherit system; }).separateBootZfs;
-> +  installer = (import ./installer.nix { inherit system; }).zfsroot;
+Result of `nixpkgs-review pr 340175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It has always been needed when building with nixpkgs as a flake. It just failed to eval :P I should separate this into another commit. Will do.
+  5 packages built:
+
+- home-assistant-component-tests.overkiz
+- python311Packages.pyoverkiz
+- python311Packages.pyoverkiz.dist
+- python312Packages.pyoverkiz
+- python312Packages.pyoverkiz.dist

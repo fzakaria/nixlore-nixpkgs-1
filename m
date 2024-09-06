@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: add additional nvidia options
-Date: Thu, 05 Sep 2024 23:09:56 +0000
-Message-ID: <338687.r2284277958@nixpkgs.nixlore.dev>
-In-Reply-To: <338687@nixpkgs.nixlore.dev>
-References: <338687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colloid-icon-theme: 2024-02-28 -> 2024-08-31
+Date: Fri, 06 Sep 2024 01:24:26 +0000
+Message-ID: <338677.c2332999726@nixpkgs.nixlore.dev>
+In-Reply-To: <338677@nixpkgs.nixlore.dev>
+References: <338677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338687#pullrequestreview-2284277958
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338677#issuecomment-2332999726
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can't test this but diff LGTM.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+For anyone wondering - this is a breaking change (https://github.com/vinceliuice/Colloid-icon-theme/commit/49cd09c6801b4fddc41103dce9953ede6ca6cdb7) that changes the capitalisation of the theme name; for example `Colloid-purple-dark` is now `Colloid-Purple-Dark`

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.7.0 -> 22.8.0
-Date: Fri, 06 Sep 2024 08:53:48 +0000
-Message-ID: <339252.merged.1725612828@nixpkgs.nixlore.dev>
-In-Reply-To: <339252@nixpkgs.nixlore.dev>
-References: <339252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] changelog-d: 1.0 -> 1.0.1
+Date: Fri, 06 Sep 2024 09:12:54 +0000
+Message-ID: <339196.merged.1725613974@nixpkgs.nixlore.dev>
+In-Reply-To: <339196@nixpkgs.nixlore.dev>
+References: <339196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339252
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339196
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 7f3e4cc34082635b3b7831db7598b7062961dae3.
+Merged into release-24.05 as b5947443fa9f743908c09a2c4bb1edda71353127.

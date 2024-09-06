@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafkactl: 5.0.6 -> 5.3.0
-Date: Fri, 06 Sep 2024 19:28:19 +0000
-Message-ID: <339203.merged.1725650899@nixpkgs.nixlore.dev>
-In-Reply-To: <339203@nixpkgs.nixlore.dev>
-References: <339203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripdrag: 0.4.9 -> 0.4.10
+Date: Fri, 06 Sep 2024 19:29:23 +0000
+Message-ID: <339159.r2287026388@nixpkgs.nixlore.dev>
+In-Reply-To: <339159@nixpkgs.nixlore.dev>
+References: <339159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339159#pullrequestreview-2287026388
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ee538d38f3dafc2fbee85279919b30ac0480037.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,38 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.msldap: 0.5.10 -> 0.5.12
-Date: Fri, 06 Sep 2024 14:03:02 +0000
-Message-ID: <339958.c2334130336@nixpkgs.nixlore.dev>
-In-Reply-To: <339958@nixpkgs.nixlore.dev>
-References: <339958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-editor: init at 0.3.0
+Date: Fri, 06 Sep 2024 14:04:09 +0000
+Message-ID: <340033.rc1747181566@nixpkgs.nixlore.dev>
+In-Reply-To: <340033.patch.b89805566dde@nixpkgs.nixlore.dev>
+References: <340033@nixpkgs.nixlore.dev> <340033.patch.b89805566dde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339958#issuecomment-2334130336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340033#discussion_r1747181566
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ni/nix-editor/package.nix b/pkgs/by-name/ni/nix-editor/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "CLI programm to modify NixOS configuration files";
+> +    mainProgram = "nix-editor";
+> +    homepage    = "https://github.com/snowfallorg/nix-editor";
+> +    license     = [ licenses.mit ];
+> +    maintainers = with maintainers; [
+> +      hsjobeki
+> +    ];
 
-  20 packages built:
-
-- autobloody
-- autobloody.dist
-- netexec
-- netexec.dist
-- python311Packages.bloodyad
-- python311Packages.bloodyad.dist
-- python311Packages.lsassy
-- python311Packages.lsassy.dist
-- python311Packages.msldap
-- python311Packages.msldap.dist
-- python311Packages.pypykatz
-- python311Packages.pypykatz.dist
-- python312Packages.bloodyad
-- python312Packages.bloodyad.dist
-- python312Packages.lsassy
-- python312Packages.lsassy.dist
-- python312Packages.msldap
-- python312Packages.msldap.dist
-- python312Packages.pypykatz
-- python312Packages.pypykatz.dist
+```suggestion
+    license     = [ lib.licenses.mit ];
+    maintainers = with lib.maintainers; [
+      hsjobeki
+    ];
+```

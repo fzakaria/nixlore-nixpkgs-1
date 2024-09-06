@@ -1,38 +1,43 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] libsForQt5.qtsystems: Fetch patch to fix crash on XOpenDisplay failure
-Date: Fri, 06 Sep 2024 20:49:57 +0000
-Message-ID: <340193.patch.13458513c33b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] tests/lomiri: Don't need to keep Morph in the background anymore, content-hub can launch it now
+Date: Fri, 06 Sep 2024 20:49:58 +0000
+Message-ID: <340193.patch.b05cbc841f35@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/13458513c33b16ec9490c54e10419516389a12eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/b05cbc841f350c2a09b1e775e1adf7d82cfbace1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes some apps crashing in an X11-less context (morph-browser when launched via content-hub, lomiri-clock-app via lomiri-url-dispatcher).
-
-(cherry picked from commit cd6462bae2ddcdda956634f434c7ea38fbcae707)
+(cherry picked from commit af779007e7dfa9cc80bbd5b0806dd85d17db5064)
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/tests/lomiri.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 5b3f0006e0f1..44aef6853fe1 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -166,6 +166,12 @@ let
-     qtscript = [ ./qtscript.patch ];
-     qtserialport = [ ./qtserialport.patch ];
-     qtsystems = [
-+      # Fix crash if no X11 display available
-+      (fetchpatch {
-+        url = "https://salsa.debian.org/qt-kde-team/qt/qtsystems/-/raw/1a4df40671d6f1bb0657a9dfdae4cd9bd48fcf21/debian/patches/1005_check_XOpenDisplay.patch";
-+        hash = "sha256-/onla2nlUSySEgz2IYOYajx/LZkJzAKDyxwAZzy0Ivs=";
-+      })
-+
-       # Enable building with udisks support
-       (fetchpatch {
-         url = "https://salsa.debian.org/qt-kde-team/qt/qtsystems/-/raw/a23fd92222c33479d7f3b59e48116def6b46894c/debian/patches/2001_build_with_udisk.patch";
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+index e9134a202cd1..d1fbab7aba08 100644
+--- a/nixos/tests/lomiri.nix
++++ b/nixos/tests/lomiri.nix
+@@ -230,7 +230,7 @@ in {
+ 
+         # morph-browser has a separate VM test, there isn't anything new we could test here
+ 
+-        # Keep it running, we're using it to check content-hub communication from LSS
++        machine.send_key("alt-f4")
+ 
+     # LSS provides DE settings
+     with subtest("system settings open"):
+@@ -282,9 +282,7 @@ in {
+         # Testing any more would require more applications & setup, the fact that it's already being attempted is a good sign
+         machine.send_key("esc")
+ 
+-        machine.send_key("alt-f4") # LSS
+-        machine.sleep(2) # focus is slow to switch to second window, closing it *really* helps with OCR afterwards
+-        machine.send_key("alt-f4") # Morph
++        machine.send_key("alt-f4")
+ 
+     # The ayatana indicators are an important part of the experience, and they hold the only graphical way of exiting the session.
+     # There's a test app we could use that also displays their contents, but it's abit inconsistent.

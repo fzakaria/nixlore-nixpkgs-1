@@ -2,14 +2,14 @@ From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm_9: 9.7.0 -> 9.9.0
 Date: Fri, 06 Sep 2024 10:21:57 +0000
-Message-ID: <334716.c2333747748@nixpkgs.nixlore.dev>
+Message-ID: <334716.closed.1725618117@nixpkgs.nixlore.dev>
 In-Reply-To: <334716@nixpkgs.nixlore.dev>
 References: <334716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334716#issuecomment-2333747748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334716
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, thanks for letting me know.
+Closed without merging.

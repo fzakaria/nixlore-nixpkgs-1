@@ -1,62 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meson.setupHook: support setOutputFlags
-Date: Fri, 06 Sep 2024 13:13:39 +0000
-Message-ID: <340089.patch.4758940687f5@nixpkgs.nixlore.dev>
-In-Reply-To: <340089@nixpkgs.nixlore.dev>
-References: <340089@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_installer_&_nixos-generate-config_don=E2=80=99t_work_?= =?utf-8?q?with_QEMU_vIOMMU?=
+Date: Fri, 06 Sep 2024 13:14:00 +0000
+Message-ID: <340086.c2334030079@nixpkgs.nixlore.dev>
+In-Reply-To: <340086@nixpkgs.nixlore.dev>
+References: <340086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340089/commits/4758940687f53d23c94d662927955e826e0428b5
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340086#issuecomment-2334030079
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This matches the behaviour of the default configurePhase.  I have
-deliberately not copied that having only a single output means these
-flags are not set by default, because that's something we should be
-moving away from in stdenv, but an explicit opt out is still useful,
-for example when building in a nix-shell.
----
- pkgs/by-name/me/meson/setup-hook.sh | 28 +++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
-index 55ea8b5c1d97..7305d9c1c03e 100644
---- a/pkgs/by-name/me/meson/setup-hook.sh
-+++ b/pkgs/by-name/me/meson/setup-hook.sh
-@@ -10,19 +10,21 @@ mesonConfigurePhase() {
-     fi
- 
-     # See multiple-outputs.sh and meson’s coredata.py
--    flagsArray+=(
--        "--libdir=${!outputLib}/lib"
--        "--libexecdir=${!outputLib}/libexec"
--        "--bindir=${!outputBin}/bin"
--        "--sbindir=${!outputBin}/sbin"
--        "--includedir=${!outputInclude}/include"
--        "--mandir=${!outputMan}/share/man"
--        "--infodir=${!outputInfo}/share/info"
--        "--localedir=${!outputLib}/share/locale"
--        "-Dauto_features=${mesonAutoFeatures:-enabled}"
--        "-Dwrap_mode=${mesonWrapMode:-nodownload}"
--        "--buildtype=${mesonBuildType:-plain}"
--    )
-+    if [ -n "${setOutputFlags-1}" ]; then
-+        flagsArray+=(
-+            "--libdir=${!outputLib}/lib"
-+            "--libexecdir=${!outputLib}/libexec"
-+            "--bindir=${!outputBin}/bin"
-+            "--sbindir=${!outputBin}/sbin"
-+            "--includedir=${!outputInclude}/include"
-+            "--mandir=${!outputMan}/share/man"
-+            "--infodir=${!outputInfo}/share/info"
-+            "--localedir=${!outputLib}/share/locale"
-+            "-Dauto_features=${mesonAutoFeatures:-enabled}"
-+            "-Dwrap_mode=${mesonWrapMode:-nodownload}"
-+            "--buildtype=${mesonBuildType:-plain}"
-+        )
-+    fi
- 
-     concatTo flagsArray mesonFlags mesonFlagsArray
- 
+Oh, I just discovered that nixos-generate-config also refers to https://github.com/NixOS/nixpkgs/blob/671844dcef9cdb5a77574bf9289b58f01d238b4d/nixos/modules/profiles/qemu-guest.nix when detecting QEMU, meaning that should be sufficient to add the module there as well. However, I’m unsure if this is sensible given this profile is used in a lot of places.

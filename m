@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unl0kr: add settings to the unl0kr module
-Date: Fri, 06 Sep 2024 14:55:14 +0000
-Message-ID: <339787.c2334241810@nixpkgs.nixlore.dev>
-In-Reply-To: <339787@nixpkgs.nixlore.dev>
-References: <339787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.25.0 -> 1.28.0
+Date: Fri, 06 Sep 2024 15:04:40 +0000
+Message-ID: <339769.c2334260267@nixpkgs.nixlore.dev>
+In-Reply-To: <339769@nixpkgs.nixlore.dev>
+References: <339769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339787#issuecomment-2334241810
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339769#issuecomment-2334260267
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hustlerone Do not include merge commit in PR. Rebase instead.
+Looks like `buildNpmPackage` only patches shebangs in `node_modules`, but not in `packages/*/node_modules`. `packages/bruno-common/node_modules/.bin/rollup` had `#!/usr/bin/env node` shebang which worked on some machines but not on others.
+
+Manually patching shebangs does the job, the rollup issue is fixed :tada:

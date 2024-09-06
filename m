@@ -1,31 +1,27 @@
-From: "Valentin Gagarin" <valentin@gagarin.work>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grammar
-Date: Fri, 06 Sep 2024 08:19:38 +0000
-Message-ID: <340019.patch.19c2107c4576@nixpkgs.nixlore.dev>
-In-Reply-To: <340019@nixpkgs.nixlore.dev>
-References: <340019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] silx: init at 2.1.1, fabio: init at 24.4.0
+Date: Fri, 06 Sep 2024 08:20:06 +0000
+Message-ID: <340000.rc1746698929@nixpkgs.nixlore.dev>
+In-Reply-To: <340000.rc1746670550@nixpkgs.nixlore.dev>
+References: <340000@nixpkgs.nixlore.dev> <340000.rc1746670550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340019/commits/19c2107c4576aa1fa44ede7fec50f9c373e47c9a
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340000#discussion_r1746698929
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/javascript.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/si/silx/package.nix b/pkgs/by-name/si/silx/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    matplotlib
+> +    pyopengl
+> +    python-dateutil
+> +    pyside6
+> +    fabio
+> +  ];
+> +
+> +  meta = with lib; {
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 3ad0651a2e87..2996686cde40 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -262,7 +262,7 @@ This function replaces the npm dependency references in `package.json` and `pack
- How each dependency is fetched can be customized with the `fetcherOpts` argument.
- 
- This is a simpler and more convenient alternative to [`fetchNpmDeps`](#javascript-buildNpmPackage-fetchNpmDeps) for managing npm dependencies in Nixpkgs.
--There is no need to specify a `hash`; since it relies entirely on the integrity hashes already present in the `package-lock.json` file.
-+There is no need to specify a `hash`, since it relies entirely on the integrity hashes already present in the `package-lock.json` file.
- 
- ##### Inputs {#javascript-buildNpmPackage-inputs}
- 
+Fixed this (twice) by making `lib.maintainers` and `lib.licenses` explicit. Hope that was the original issue.

@@ -1,58 +1,47 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Recent revision broken sway while WLR_RENDER=vulkan
-Date: Fri, 06 Sep 2024 14:56:16 +0000
-Message-ID: <340114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-unwrapped: 129.0.2-1 -> 130.0-1
+Date: Fri, 06 Sep 2024 14:56:59 +0000
+Message-ID: <340115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340114
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340115
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I'm on `nixos-unstable-small` and upgraded today and found that sway start with `WLR_RENDERER=vulkan` only has blank and a cursor left on the screen, which is not in previous nixpkgs revision. [here](https://github.com/oluceps/nixos-config/commit/f3f2f189b452adefd2751ef8ab93ff13371f33bf) is my upgrade commit.
+## Things done
 
-This happened in both `stable kernel` (default) and `latest kernel` (pkgs.linuxPackages_latest), in both sway `1.9` (version in nixpkgs) and `1.10-dev` (from `nixpkgs-wayland` overlay)， permutations and combinations all produced that.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-There's sway debug log while blank screen (set WLR_RENDERER): https://pb.nyaw.xyz/one-tarpon.txt
-Sway debug log while normally work (unset WLR_RENDERER): https://pb.nyaw.xyz/prompt-raccoon.txt (expr 30d)
-
-### Expected behavior
-Normally work while set `WLR_RENDERER=vulkan` as before.
-
-### Additional
-
-FWIW my nixos config https://github.com/oluceps/nixos-config/tree/trival/hosts/kaambl
-
-### Notify maintainers
-@primeos  @Synthetica9 @colemickens
-
-### Metadata
-```console
-> nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.8, NixOS, 24.11 (Vicuna), 24.11.20240905.8b16862`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.92.0-dev-pre20240903-72589e7
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/elen/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/elen/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/elen/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/elen/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/elen/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/71l4pnxiirnn91pgwj49rsq05kdw1bzj-lix-2.92.0-dev-pre20240903-72589e7/share`
- - nixpkgs: `/nix/store/r1gzri19ghj6c4xvzz0bqs6r5hy3jklv-3fbs2i8q8954fggv6fv86n043w41s86a-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/340114
+GitHub: https://github.com/NixOS/nixpkgs/pull/340115
+base-commit: 0bc3d6f447b27187a91e6f0cee7d506165e20caa

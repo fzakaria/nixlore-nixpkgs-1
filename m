@@ -1,51 +1,33 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] poppler: apply patch for CVE-2024-6239
-Date: Fri, 06 Sep 2024 20:51:02 +0000
-Message-ID: <340193.patch.63bbb4508bb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] signal-desktop-beta: 7.14.0-beta.1 -> 7.15.0-beta.1
+Date: Fri, 06 Sep 2024 20:51:03 +0000
+Message-ID: <340193.patch.c133b51c7c02@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/63bbb4508bb0e0e54afda943f14f8618aaab40f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/c133b51c7c02588586614de883ce2fe149404663
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I preferred to pull the patch instead of bumping to the latest version.
-It seems to requires multiple compatibility patches (not released yet) to make
-`inkscape` happy.
-
-(cherry picked from commit e89babc6c260405e53c7b66543fcccecb91cea14)
+(cherry picked from commit 6a4da10b0b7d6924fd7a5bc973c7af628a8a5a7d)
 ---
- pkgs/development/libraries/poppler/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 6e22ec349d5f..fee3f14b6567 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchurl
- , fetchFromGitLab
-+, fetchpatch
- , cairo
- , cmake
- , boost
-@@ -55,6 +56,15 @@ stdenv.mkDerivation (finalAttrs: rec {
-     hash = "sha256-GRh6P90F8z59YExHmcGD3lygEYZAyIs3DdzzE2NDIi4=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # https://access.redhat.com/security/cve/CVE-2024-6239
-+      name = "CVE-2024-6239.patch";
-+      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/0554731052d1a97745cb179ab0d45620589dd9c4.patch";
-+      hash = "sha256-I78wJ4l1DSh+x/e00ZL8uvrGdBH+ufp+EDm0A1XWyCU=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
+index 8621aaf1b3ea..d6a543b77adb 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop-beta";
+   dir = "Signal Beta";
+-  version = "7.14.0-beta.1";
++  version = "7.15.0-beta.1";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
+-  hash = "sha256-SC7CCqylPkc/qmlSYlXJcVWGi1+hvRQ9qBGR6wqo6sk=";
++  hash = "sha256-RnaYRd7hKTazh0dEX3wv0fFsdbYv0aqNJtswv8/f+YU=";
+ }

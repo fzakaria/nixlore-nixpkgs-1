@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wine-discord-ipc-bridge: init at unstable-2023-08-09
-Date: Thu, 05 Sep 2024 19:43:56 +0000
-Message-ID: <314298.merged.1725565436@nixpkgs.nixlore.dev>
-In-Reply-To: <314298@nixpkgs.nixlore.dev>
-References: <314298@nixpkgs.nixlore.dev>
+Subject: Re: keras package no longer imports in python environment
+Date: Fri, 06 Sep 2024 11:03:03 +0000
+Message-ID: <314235.c2333812327@nixpkgs.nixlore.dev>
+In-Reply-To: <314235@nixpkgs.nixlore.dev>
+References: <314235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314298
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314235#issuecomment-2333812327
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f6841e61678387514f90ca5f5395b6dfc2a04df.
+May I know if it works with `python312.withPackages`, I get error that tensorflow 2.13 is not supported for 3.12

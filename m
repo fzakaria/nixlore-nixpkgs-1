@@ -1,29 +1,25 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autogluon: init at version 1.1.1
-Date: Fri, 06 Sep 2024 11:47:38 +0000
-Message-ID: <340011.rc1746989367@nixpkgs.nixlore.dev>
-In-Reply-To: <340011.r2286075855@nixpkgs.nixlore.dev>
-References: <340011@nixpkgs.nixlore.dev> <340011.r2286075855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
+Date: Fri, 06 Sep 2024 11:49:07 +0000
+Message-ID: <339874.c2333883058@nixpkgs.nixlore.dev>
+In-Reply-To: <339874@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340011#discussion_r1746989367
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#issuecomment-2333883058
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autogluon/package.nix b/pkgs/by-name/au/autogluon/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +  # Specify which Python imports to check to verify the installation
-> +  pythonImportsCheck = [ "autogluon" ];
-> +
-> +  # Package metadata
-> +  meta = with lib; {
-> +    description = "AutoGluon: AutoML Toolkit for Deep Learning";
-> +    homepage = "https://github.com/autogluon/autogluon";
-> +
+@JohnRTitor Could you take a look?
 
-Add `mainProgram`
+~~I'm not really sure if this is the proper way to do it...~~
 
-Also read https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
+https://github.com/NixOS/nixpkgs/blob/5b1d68c9d72e3c757bd8636e80a597a4fd4e7b0a/nixos/modules/programs/gpu-screen-recorder.nix#L49-L53
+
+Edit: I would imagine this would be a better approach
+
+https://github.com/NixOS/nixpkgs/blob/e8124145144f8db8b3f0a625a4849eac09463be3/nixos/modules/programs/gpu-screen-recorder.nix#L28-L38
+
+https://github.com/NixOS/nixpkgs/blob/e8124145144f8db8b3f0a625a4849eac09463be3/nixos/modules/programs/gpu-screen-recorder.nix#L54-L56

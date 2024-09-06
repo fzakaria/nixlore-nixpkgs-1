@@ -1,15 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.devpi-common: refactor
-Date: Fri, 06 Sep 2024 18:26:34 +0000
-Message-ID: <340099.merged.1725647194@nixpkgs.nixlore.dev>
-In-Reply-To: <340099@nixpkgs.nixlore.dev>
-References: <340099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240905 -> 1.0.2.20240906
+Date: Fri, 06 Sep 2024 18:28:34 +0000
+Message-ID: <340156.c2334604929@nixpkgs.nixlore.dev>
+In-Reply-To: <340156@nixpkgs.nixlore.dev>
+References: <340156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340156#issuecomment-2334604929
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da8cdf3d100a67359b6834139cea23d40deb5e9.
+Result of `nixpkgs-review pr 340156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

@@ -1,17 +1,19 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
-Date: Fri, 06 Sep 2024 11:40:47 +0000
-Message-ID: <339616.r2286067314@nixpkgs.nixlore.dev>
-In-Reply-To: <339616@nixpkgs.nixlore.dev>
-References: <339616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marimo: 0.8.7 -> 0.8.11
+Date: Fri, 06 Sep 2024 12:06:12 +0000
+Message-ID: <339656.r2286110836@nixpkgs.nixlore.dev>
+In-Reply-To: <339656@nixpkgs.nixlore.dev>
+References: <339656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#pullrequestreview-2286067314
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339656#pullrequestreview-2286110836
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yunfachi <yunfachi@users.noreply.github.com>
+lgtm
+
+Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>

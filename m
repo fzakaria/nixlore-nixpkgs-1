@@ -1,27 +1,15 @@
-From: "rrrodzilla" <rrrodzilla@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autogluon: init at version 1.1.1
-Date: Fri, 06 Sep 2024 20:12:28 +0000
-Message-ID: <340011.rc1747664248@nixpkgs.nixlore.dev>
-In-Reply-To: <340011.rc1746987089@nixpkgs.nixlore.dev>
-References: <340011@nixpkgs.nixlore.dev> <340011.rc1746987089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kaleido Re-enable on Darwin
+Date: Fri, 06 Sep 2024 20:15:04 +0000
+Message-ID: <339876.c2334746967@nixpkgs.nixlore.dev>
+In-Reply-To: <339876@nixpkgs.nixlore.dev>
+References: <339876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340011#discussion_r1747664248
-X-GitHub-Login: rrrodzilla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339876#issuecomment-2334746967
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autogluon/package.nix b/pkgs/by-name/au/autogluon/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  # Specify which Python imports to check to verify the installation
-> +  pythonImportsCheck = [ "autogluon" ];
-> +
-> +  # Package metadata
-> +  meta = with lib; {
-
-Cool. Thanks!
+Yep, and: like that.

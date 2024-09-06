@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kaleido Re-enable on Darwin
-Date: Fri, 06 Sep 2024 07:40:26 +0000
-Message-ID: <339876.r2285230567@nixpkgs.nixlore.dev>
-In-Reply-To: <339876@nixpkgs.nixlore.dev>
-References: <339876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 3.2.12-2024.8.19 -> 3.2.12-2024.9.2
+Date: Fri, 06 Sep 2024 07:41:04 +0000
+Message-ID: <339996.c2333443671@nixpkgs.nixlore.dev>
+In-Reply-To: <339996@nixpkgs.nixlore.dev>
+References: <339996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339876#pullrequestreview-2285230567
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339996#issuecomment-2333443671
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is broken (the formatting was actually a clue here).
+@NixOS/nixpkgs-merge-bot merge

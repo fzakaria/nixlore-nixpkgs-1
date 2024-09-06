@@ -1,49 +1,53 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] zfs{2_2,unstable}: 2.2.4 -> 2.2.5
-Date: Fri, 06 Sep 2024 12:32:35 +0000
-Message-ID: <340074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zfs: move maintainer adamcstephens to 2.2 only
+Date: Fri, 06 Sep 2024 12:32:36 +0000
+Message-ID: <340074.patch.6161f0ce0707@nixpkgs.nixlore.dev>
+In-Reply-To: <340074@nixpkgs.nixlore.dev>
+References: <340074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340074/commits/6161f0ce070789785dd46dd56de4acee72cb8c8f
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Manual backport due to merge conflicts. Only backporting 2.2.5 rather than 2.2.6 for now to give 2.2.6 some more time on unstable.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a65001e9994e9c54ecd4c3e54f01b39c27834e2c)
 ---
+ pkgs/os-specific/linux/zfs/2_2.nix     | 3 +++
+ pkgs/os-specific/linux/zfs/generic.nix | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340074
-base-commit: a4d58a3c63b8a736c1783cbc356b5fd59ae84633
+diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
+index 6504294a597f..5873a73bf9db 100644
+--- a/pkgs/os-specific/linux/zfs/2_2.nix
++++ b/pkgs/os-specific/linux/zfs/2_2.nix
+@@ -1,6 +1,7 @@
+ { callPackage
+ , kernel ? null
+ , stdenv
++, lib
+ , linuxKernel
+ , nixosTests
+ , ...
+@@ -26,5 +27,7 @@ callPackage ./generic.nix args {
+     nixosTests.zfs.series_2_2
+   ];
+ 
++  maintainers = with lib.maintainers; [ adamcstephens amarshall ];
++
+   hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
+ }
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index c0ff834cb34a..a7264a3ded59 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -30,7 +30,7 @@ let
+   , isUnstable ? false
+   , latestCompatibleLinuxPackages
+   , kernelCompatible ? null
+-  , maintainers ? (with lib.maintainers; [ amarshall adamcstephens ])
++  , maintainers ? (with lib.maintainers; [ amarshall ])
+   , tests
+   }@innerArgs:
+ 

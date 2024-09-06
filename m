@@ -1,36 +1,66 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/all-tests: skip hibernate test for now"
-Date: Fri, 06 Sep 2024 10:56:42 +0000
-Message-ID: <340047.patch.d4838fd5efae@nixpkgs.nixlore.dev>
-In-Reply-To: <340047@nixpkgs.nixlore.dev>
-References: <340047@nixpkgs.nixlore.dev>
+Subject: hdfview: exit on startup
+Date: Fri, 06 Sep 2024 10:57:06 +0000
+Message-ID: <340048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340047/commits/d4838fd5efae125120270a6ff126dfe6338d9ab9
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340048
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a1de57d6fc1c292db47c2b0debf404d46dd6dc49.
+### Describe the bug
 
-We're now on QEMU 9.1.0, which contains the fix.
+hdfview could not start on last nixos-unstable
+
+### Steps To Reproduce
+open hdfview with command `HDFView`, it will crash with following output:
+```
+pure virtual method called
+terminate called without an active exception
+SLF4J: Class path contains multiple SLF4J providers.
+SLF4J: Found provider [org.slf4j.simple.SimpleServiceProvider@51081592]
+SLF4J: Found provider [org.slf4j.nop.NOPServiceProvider@7f9a81e8]
+SLF4J: See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual provider is of type [org.slf4j.simple.SimpleServiceProvider@51081592]
+SWT OS.java Error: Failed to load swt-pi3, loading swt-pi4 as fallback.
+Exception in thread "main" java.lang.UnsatisfiedLinkError: Could not load SWT library. Reasons:
+no swt-pi4-gtk-4956r13 in java.library.path: /nix/store/lw2y1rjpcg9hhsh1c22bzc1xfyasd3ni-hdfview-3.3.1/lib/app
+no swt-pi4-gtk in java.library.path: /nix/store/lw2y1rjpcg9hhsh1c22bzc1xfyasd3ni-hdfview-3.3.1/lib/app
+no swt-pi4 in java.library.path: /nix/store/lw2y1rjpcg9hhsh1c22bzc1xfyasd3ni-hdfview-3.3.1/lib/app
+Can't load library: /home/chn/.swt/lib/linux/x86_64/libswt-pi4-gtk-4956r13.so
+Can't load library: /home/chn/.swt/lib/linux/x86_64/libswt-pi4-gtk.so
+Can't load library: /home/chn/.swt/lib/linux/x86_64/libswt-pi4.so
+
+at swt/org.eclipse.swt.internal.Library.loadLibrary(Library.java:346)
+at swt/org.eclipse.swt.internal.Library.loadLibrary(Library.java:255)
+at swt/org.eclipse.swt.internal.gtk.OS.<clinit>(OS.java:97)
+at swt/org.eclipse.swt.internal.Converter.wcsToMbcs(Converter.java:209)
+at swt/org.eclipse.swt.internal.Converter.wcsToMbcs(Converter.java:155)
+at swt/org.eclipse.swt.widgets.Display.<clinit>(Display.java:169)
+at hdf.view.HDFView.main(HDFView.java:2596)
+```
+### Notify maintainers
+
+@jiegec
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+- system: `"x86_64-linux"`
+- host os: `Linux 6.10.6-xanmod1, NixOS, 24.11 (Vicuna), 24.11`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.18.5`
+- nixpkgs: `/nix/store/qh6hydm7iai2chzwwswapp9mda3whx33-source`
+```
 ---
- nixos/release-combined.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 00ab7efb03b4..864f8afd5f4c 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -82,9 +82,7 @@ in rec {
-         (onFullSupported "nixos.tests.gitlab")
-         (onFullSupported "nixos.tests.gnome")
-         (onFullSupported "nixos.tests.gnome-xorg")
--        # FIXME: broken by QEMU 8.2.3 upgrade, reenable when fixed
--        # Upstream issue: https://gitlab.com/qemu-project/qemu/-/issues/2321
--        # (onSystems ["x86_64-linux"] "nixos.tests.hibernate")
-+        (onSystems ["x86_64-linux"] "nixos.tests.hibernate")
-         (onFullSupported "nixos.tests.i3wm")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSimple")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSubvolDefault")
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340048

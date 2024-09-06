@@ -1,53 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] openssh_{hpn,gssapi}: add backported security fix patches
-Date: Fri, 06 Sep 2024 20:50:40 +0000
-Message-ID: <340193.patch.578c374256c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #323784 from NixOS/backport-322912-to-release-24.05
+Date: Fri, 06 Sep 2024 20:50:41 +0000
+Message-ID: <340193.patch.d032c1a6dfad@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/578c374256c27abc32a782b17146e11dc26939a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/d032c1a6dfad4eedec7e35e91986becc699d7d69
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a critical security bug allowing remote code execution as root:
-<https://www.openssh.com/txt/release-9.8>
-
-This may be CVE-2024-6387 (currently embargoed):
-<https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-6387>
-
-Thanks to upstream and Sam James <sam@gentoo.org> for the backport:
-<https://github.com/gentoo/gentoo/commit/1633ef45475afb9eea04e9cf27021c9d994af338>
-
-Please don’t use these packages on the open internet if you care
-a lot about security.
-
-(cherry picked from commit e21559153b81b0de896f735893796bb9042a54d4)
----
- pkgs/tools/networking/openssh/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 33949b38cd70..1c87576af913 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -33,6 +33,8 @@ in
-     extraPatches = let url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/b3f86656fc67aa397f60747c85f7f7b967c3279d/security/openssh-portable/files/extra-patch-hpn"; in
-     [
-       ./ssh-keysign-8.5.patch
-+      ./openssh-9.6_p1-CVE-2024-6387.patch
-+      ./openssh-9.6_p1-chaff-logic.patch
- 
-       # HPN Patch from FreeBSD ports
-       (fetchpatch {
-@@ -72,6 +74,8 @@ in
- 
-     extraPatches = [
-       ./ssh-keysign-8.5.patch
-+      ./openssh-9.6_p1-CVE-2024-6387.patch
-+      ./openssh-9.6_p1-chaff-logic.patch
- 
-       (fetchpatch {
-         name = "openssh-gssapi.patch";
+[nixlore: commit d032c1a6dfad4eedec7e35e91986becc699d7d69 is a merge and has no patch of its own.]

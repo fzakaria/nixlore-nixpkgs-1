@@ -1,47 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] dbeaver-bin: 24.1.3 -> 24.1.4
-Date: Fri, 06 Sep 2024 01:21:58 +0000
-Message-ID: <339947.patch.a0aa3de362a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] dbeaver-bin: fix crash at startup
+Date: Fri, 06 Sep 2024 01:21:59 +0000
+Message-ID: <339947.patch.be93dd4d6d21@nixpkgs.nixlore.dev>
 In-Reply-To: <339947@nixpkgs.nixlore.dev>
 References: <339947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339947/commits/a0aa3de362a90e82667867c56a05b15d8128c941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339947/commits/be93dd4d6d21d822f9905f21da4ee95e91f2dcc4
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cbe511af766109cfedf2aa2d5076dba3b269336c)
+Fixes #330889
+
+(cherry picked from commit da69826d745bdad0f2d9fc00830403387c6f3eb7)
 ---
- pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/db/dbeaver-bin/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index 291916b24311..2ce474f5969f 100644
+index 2ce474f5969f..dc1fe369c50d 100644
 --- a/pkgs/by-name/db/dbeaver-bin/package.nix
 +++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -12,7 +12,7 @@
+@@ -8,6 +8,9 @@
+   gnused,
+   autoPatchelfHook,
+   wrapGAppsHook3,
++  gtk3,
++  swt,
++  glib,
+ }:
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbeaver-bin";
--  version = "24.1.3";
-+  version = "24.1.4";
+@@ -59,7 +62,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         cp -r * $out/opt/dbeaver
+         makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
+           --prefix PATH : "${openjdk17}/bin" \
+-          --set JAVA_HOME "${openjdk17.home}"
++          --set JAVA_HOME "${openjdk17.home}" \
++          --prefix CLASSPATH : "$out/dbeaver/plugins/*:${swt}/jars/swt.jar" \
++          --prefix LD_LIBRARY_PATH : "$out/lib:${
++            lib.makeLibraryPath [
++              swt
++              gtk3
++              glib
++            ]
++          }"
  
-   src =
-     let
-@@ -25,10 +25,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-aarch64.dmg";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-kPpcFkmMzTVo8GYptpp1pyNYsNEFuq6iuEtyewvRA0M=";
--        aarch64-linux = "sha256-hr3TwXIxspgF5my/j7yqPwpcTOTbCcxfd3nVBrEMkJY=";
--        x86_64-darwin = "sha256-pP6BeoSeOzWlsvXLIhMzty4pJ5J1iyokRV191lGM/5w=";
--        aarch64-darwin = "sha256-VjYrq/FyNgLcgMF/eWUmbC9y908qGkMUJ58/rWGXjvs=";
-+        x86_64-linux = "sha256-xO9hQxiEtZJyoO3PQrNPuLPBj8iGF9tvpHkj9Z8oMMc=";
-+        aarch64-linux = "sha256-4dkR0DR/e+gkMytFGNS5gJ/Eo6ih2pacYMR3LdLMv/E=";
-+        x86_64-darwin = "sha256-LUlw7PMP1NpqIJ3qwY3ft+8gsQP8Cu6YqkaiH5Z5qZw=";
-+        aarch64-darwin = "sha256-+7SkO6gv8kn4z9ccY5HIfLjnpsv89MBYil3H2zpQSZs=";
-       };
-     in
-     fetchurl {
+         mkdir -p $out/share/icons/hicolor/256x256/apps
+         ln -s $out/opt/dbeaver/dbeaver.png $out/share/icons/hicolor/256x256/apps/dbeaver.png

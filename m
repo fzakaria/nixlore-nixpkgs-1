@@ -1,31 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] ladybird: mark as broken on darwin
-Date: Fri, 06 Sep 2024 20:51:14 +0000
-Message-ID: <340193.patch.3ab293c515b7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_Merge_pull_request_#320906_from_Assistant/twitc?= =?utf-8?q?h-chat-downloader-back=E2=80=A6?=
+Date: Fri, 06 Sep 2024 20:51:15 +0000
+Message-ID: <340193.patch.e96cecde1a12@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/3ab293c515b77814373ddb3c6fea0f192a1ed3da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/e96cecde1a12ee925c7551e7b066989d5038ec25
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 012fe108153ab1e06bc5a4b0c7b46b2f3dc10d48)
----
- pkgs/applications/networking/browsers/ladybird/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index f91eeb8c0843..50b10de71981 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -163,5 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with maintainers; [ fgaz ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-     mainProgram = "Ladybird";
-+    # use of undeclared identifier 'NSBezelStyleAccessoryBarAction'
-+    broken = stdenv.isDarwin;
-   };
- })
+[nixlore: commit e96cecde1a12ee925c7551e7b066989d5038ec25 is a merge and has no patch of its own.]

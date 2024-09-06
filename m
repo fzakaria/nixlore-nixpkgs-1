@@ -1,15 +1,33 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-unwrapped: 11.17.7 -> 11.17.8
-Date: Fri, 06 Sep 2024 06:33:11 +0000
-Message-ID: <339011.merged.1725604391@nixpkgs.nixlore.dev>
-In-Reply-To: <339011@nixpkgs.nixlore.dev>
-References: <339011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs/importNpmLock: init source overrides option
+Date: Fri, 06 Sep 2024 07:29:58 +0000
+Message-ID: <338973.c2333425632@nixpkgs.nixlore.dev>
+In-Reply-To: <338973@nixpkgs.nixlore.dev>
+References: <338973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339011
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338973#issuecomment-2333425632
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0441b7da244f7cbb46a32efa343cde5ac184ce39.
+@adisbladis What do you think ?
+
+I didn't see the introduction of `buildNodeModules` early enough. Maybe we should factor this afterwards such that both can use the same node_modules source?
+
+EDIT: 
+
+Something like spltting the argument list, such that that all arguments are transparently forwarded and we dont need to maintain seperate interfaces
+```
+
+ buildNodeModules =
+    importLockArgs: {
+    # ...
+    , derivationArgs ? { }
+    , nodejs ? pkgs.nodejs_latest
+    }:
+...
+npmDeps = self.importNpmLock importLockArgs
+
+```

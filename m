@@ -1,15 +1,37 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Merge pull request #323508 from NixOS/backport-323400-to-release-24.05
-Date: Fri, 06 Sep 2024 20:50:07 +0000
-Message-ID: <340193.patch.9b3393c9157c@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] google-chrome: 126.0.6478.114 -> 126.0.6478.126
+Date: Fri, 06 Sep 2024 20:50:08 +0000
+Message-ID: <340193.patch.a3aedcce8268@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/9b3393c9157cf19069f114a757637a808e11541e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/a3aedcce8268bbbb9503ca1804c363b278eb7a97
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9b3393c9157cf19069f114a757637a808e11541e is a merge and has no patch of its own.]
+(cherry picked from commit 7dfa379b930f604e6c5da312124f6ec12e3a943c)
+---
+ pkgs/by-name/go/google-chrome/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 1a7cfc71075f..a5a1ad6e2411 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -64,11 +64,11 @@ let
+ 
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "google-chrome";
+-  version = "126.0.6478.114";
++  version = "126.0.6478.126";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-CGqo6XnUwndOjODOxy+TCGxDXbAz4EwkZMOl7ZLFsAc=";
++    hash = "sha256-PsHK27Vc9mzFHwQh6s4ySoiDbuLZgrlFuPZ6PxMbCSQ=";
+   };
+ 
+   nativeBuildInputs = [ patchelf makeWrapper ];

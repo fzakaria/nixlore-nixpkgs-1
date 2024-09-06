@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python311Packages.yt-dlp-light: 2024.5.27 -> 2024.7.1
-Date: Fri, 06 Sep 2024 20:50:59 +0000
-Message-ID: <340193.patch.1123f4e8d4b4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_Merge_pull_request_#323971_from_NixOS/revert-32?= =?utf-8?q?2217-backport-snapper-=E2=80=A6?=
+Date: Fri, 06 Sep 2024 20:51:00 +0000
+Message-ID: <340193.patch.26cd93c3d8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/1123f4e8d4b438a18353b2a1c18ea2055efb0793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/26cd93c3d8d4a52208875c62e72ce9f9ed25ff44
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ca0dc4cd12e927cc4b079fba98643bb0076f611)
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index d4e1f6df6dc4..151e9c575185 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.5.27";
-+  version = "2024.7.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-NWbA3iQNDNPRwihc5lX3LKON/GGNY01GgYsA2J1SiL4=";
-+    hash = "sha256-6wAZR0/95peTeMB1VfoBFzz1W96QsXKgGBtXFnk6rvI=";
-   };
- 
-   build-system = [
+[nixlore: commit 26cd93c3d8d4a52208875c62e72ce9f9ed25ff44 is a merge and has no patch of its own.]

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 24.2.1 -> 24.2.2
-Date: Fri, 06 Sep 2024 05:26:48 +0000
-Message-ID: <339987.merged.1725600408@nixpkgs.nixlore.dev>
-In-Reply-To: <339987@nixpkgs.nixlore.dev>
-References: <339987@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.simpleaudio crash
+Date: Fri, 06 Sep 2024 05:34:52 +0000
+Message-ID: <339907.c2333266548@nixpkgs.nixlore.dev>
+In-Reply-To: <339907@nixpkgs.nixlore.dev>
+References: <339907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339987
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339907#issuecomment-2333266548
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 95b0a4cc8df714e07f16a24eb811b5e942a306ac.
+I think it's coming from upstream: https://github.com/hamiltron/py-simple-audio/issues/72
+
+Possibly fixed here: https://github.com/wasertech/py-simple-audio/pull/1

@@ -1,44 +1,33 @@
 From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] monolith: 2.8.1 -> 2.8.3
-Date: Fri, 06 Sep 2024 19:50:12 +0000
-Message-ID: <340178.patch.cc4a29d84b22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] monolith: mark darwin as broken and fix license
+Date: Fri, 06 Sep 2024 19:50:13 +0000
+Message-ID: <340178.patch.90abf6e0dbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <340178@nixpkgs.nixlore.dev>
 References: <340178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340178/commits/cc4a29d84b22889a27d875df42eb35fb8d0123eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340178/commits/90abf6e0dbe4f59eca9cfc2c7b539ca643d68ccc
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/monolith/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/backup/monolith/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/backup/monolith/default.nix b/pkgs/tools/backup/monolith/default.nix
-index 307ca6251ca4..df6bbe839475 100644
+index df6bbe839475..c1c9842fbf19 100644
 --- a/pkgs/tools/backup/monolith/default.nix
 +++ b/pkgs/tools/backup/monolith/default.nix
-@@ -10,16 +10,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "monolith";
--  version = "2.8.1";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "Y2Z";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qMB4Tok0tYAqj8r9LEkjhBV5ko+hwagFS7MsL8AYJnc=";
-+    hash = "sha256-t4FdTFXbKs7Xfw8dKoME7WDn+Fpe/uHPXyr5Wj+AXSA=";
+@@ -33,7 +33,9 @@ rustPlatform.buildRustPackage rec {
+     description = "Bundle any web page into a single HTML file";
+     mainProgram = "monolith";
+     homepage = "https://github.com/Y2Z/monolith";
+-    license = licenses.unlicense;
++    license = licenses.cc0;
++    platforms = lib.platforms.unix;
++    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ Br1ght0ne ];
    };
- 
--  cargoHash = "sha256-FeD0+s79orFDUVsb205W0pdXgDI+p1UrH3GIfKwUqDQ=";
-+  cargoHash = "sha256-lBGcS1+CBYeVIG546aHSBVJ9y96rB3IDDVJPqCFUDZQ=";
-+
-+  OPENSSL_NO_VENDOR = true;
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
+ }

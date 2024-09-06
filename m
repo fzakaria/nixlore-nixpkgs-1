@@ -1,17 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: handle `*Phases` variables `__structuredAttrs`-agnostically
-Date: Fri, 06 Sep 2024 20:20:00 +0000
-Message-ID: <339117.c2334753095@nixpkgs.nixlore.dev>
-In-Reply-To: <339117@nixpkgs.nixlore.dev>
-References: <339117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rising: patch for python 3.12
+Date: Fri, 06 Sep 2024 20:32:05 +0000
+Message-ID: <339178.rc1747684298@nixpkgs.nixlore.dev>
+In-Reply-To: <339178.rc1747630912@nixpkgs.nixlore.dev>
+References: <339178@nixpkgs.nixlore.dev> <339178.rc1747630912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117#issuecomment-2334753095
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339178#discussion_r1747684298
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Test the setup hook of pytest for Python 2 (PyPy is still supporting Python2, and will continue to support it): @ofborg build pypy2Packages.six
+> diff --git a/pkgs/development/python-modules/rising/default.nix b/pkgs/development/python-modules/rising/default.nix
+> @@ -33,6 +34,14 @@ buildPythonPackage rec {
+>  
+>    pythonRelaxDeps = [ "lightning-utilities" ];
+>  
+> +  # Remove vendorized versioneer (incompatible with python 3.12)
+> +  postPatch = ''
+> +    substituteInPlace versioneer.py \
+> +      rm versioneer.py
 
-(FWIW although PyPy2 will of course continue to be packaged, I’m quite sure `python2-modules` will go away as soon as the new GIMP comes out and I figure out how to get resholve onto the C++ OSH. resholve would be a more relevant test here.)
+Oops. Fixed.

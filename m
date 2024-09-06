@@ -1,61 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.devpi-common: refactor
-Date: Fri, 06 Sep 2024 14:01:16 +0000
-Message-ID: <340099.patch.522317f121a1@nixpkgs.nixlore.dev>
-In-Reply-To: <340099@nixpkgs.nixlore.dev>
-References: <340099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: mark as broken on x86_64-darwin
+Date: Fri, 06 Sep 2024 14:01:49 +0000
+Message-ID: <340088.c2334127932@nixpkgs.nixlore.dev>
+In-Reply-To: <340088@nixpkgs.nixlore.dev>
+References: <340088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340099/commits/522317f121a1cb10317939dbae1507880f8e26f7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340088#issuecomment-2334127932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add missing packaging-legacy
----
- .../python-modules/devpi-common/default.nix      | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+> FWIW Hydra just uses Rosetta 2 for `x86_64-darwin` so if you have `aarch64-darwin` like the community builder that’s just as good.
 
-diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
-index e83e9d88d724..218db0fe558d 100644
---- a/pkgs/development/python-modules/devpi-common/default.nix
-+++ b/pkgs/development/python-modules/devpi-common/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  lazy,
-+  packaging-legacy,
-+  pytestCheckHook,
-   pythonOlder,
--  setuptools,
--  setuptools-changelog-shortener,
-   requests,
-+  setuptools-changelog-shortener,
-+  setuptools,
-   tomli,
--  pytestCheckHook,
--  lazy,
- }:
- 
- buildPythonPackage rec {
-@@ -24,14 +25,15 @@ buildPythonPackage rec {
-     hash = "sha256-I1oKmkXJblTGC6a6L3fYVs+Q8aacG+6UmIfp7cA6Qcw=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-changelog-shortener
-   ];
- 
--  propagatedBuildInputs = [
--    requests
-+  dependencies = [
-     lazy
-+    packaging-legacy
-+    requests
-     tomli
-   ];
- 
+Yes, I know and maybe this failure is simply caused by the _emulation_...
+
+
+
+> We can’t really mark this broken but I’ll try to reproduce on my local native `x86_64-darwin`.
+
+Ok thank you. We should definitely double-check.
+On a more general note, if some package is actually and verifiably not building, is there some reason to not explicitly mark it as `broken` ?
+I ask this, because the time spent at sorting the failures reported by `nixpkgs-review` between actual regressions and false positives seems very unnecessary to me.
+Are there some additional conditions that a package needs to meet before being marked as `broken`... despite not building ?

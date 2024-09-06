@@ -1,102 +1,165 @@
 From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] halide: 16.0.0 -> 18.0.0
-Date: Fri, 06 Sep 2024 14:27:21 +0000
-Message-ID: <340106.patch.05244fd528a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] halide: format using nixfmt
+Date: Fri, 06 Sep 2024 14:27:22 +0000
+Message-ID: <340106.patch.fe1ec4e24fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <340106@nixpkgs.nixlore.dev>
 References: <340106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340106/commits/05244fd528a75f9ef0c7b945f580bc25889cfabf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340106/commits/fe1ec4e24fa9181c8d8b44cdecbf644109b5eabe
 X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/halide/default.nix | 29 ++++++++++++++-----
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 22 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/halide/default.nix | 119 ++++++++++--------
+ 1 file changed, 65 insertions(+), 54 deletions(-)
 
 diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index 738ecc81a156..78b8d894f80b 100644
+index 78b8d894f80b..58e446245ee1 100644
 --- a/pkgs/development/compilers/halide/default.nix
 +++ b/pkgs/development/compilers/halide/default.nix
-@@ -3,6 +3,7 @@
- , lib
- , fetchFromGitHub
- , cmake
-+, flatbuffers
- , libffi
- , libpng
- , libjpeg
-@@ -18,13 +19,13 @@ assert blas.implementation == "openblas" && lapack.implementation == "openblas";
+@@ -1,18 +1,19 @@
+-{ stdenv
+-, llvmPackages
+-, lib
+-, fetchFromGitHub
+-, cmake
+-, flatbuffers
+-, libffi
+-, libpng
+-, libjpeg
+-, mesa
+-, libGL
+-, eigen
+-, openblas
+-, blas
+-, lapack
++{
++  stdenv,
++  llvmPackages,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  flatbuffers,
++  libffi,
++  libpng,
++  libjpeg,
++  mesa,
++  libGL,
++  eigen,
++  openblas,
++  blas,
++  lapack,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "halide";
--  version = "16.0.0";
-+  version = "18.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "halide";
-     repo = "Halide";
-     rev = "v${version}";
--    sha256 = "sha256-lJQrXkJgBmGb/QMSxwuPkkHOSgEDowLWzIolp1km2Y8=";
-+    hash = "sha256-BPalUh9EgdCqVaWC1HoreyyRcPQc4QMIYnLrRoNDDCI=";
+ assert blas.implementation == "openblas" && lapack.implementation == "openblas";
+@@ -28,29 +29,30 @@ stdenv.mkDerivation rec {
+     hash = "sha256-BPalUh9EgdCqVaWC1HoreyyRcPQc4QMIYnLrRoNDDCI=";
    };
  
-   postPatch = ''
-@@ -61,15 +62,27 @@ stdenv.mkDerivation rec {
-     # v16 release (See https://github.com/halide/Halide/commit/09c5d1d19ec8e6280ccbc01a8a12decfb27226ba)
-     # These tests also fail to compile on Darwin because of some missing command line options...
-     "-DWITH_TEST_FUZZ=OFF"
-+    # Disable FetchContent for flatbuffers and use the version from nixpkgs instead
-+    "-DFLATBUFFERS_USE_FETCHCONTENT=OFF"
-   ];
- 
-   doCheck = true;
- 
--  # Note: disable mullapudi2016_fibonacci because it requires too much
--  # parallelism for remote builders
--  preCheck = ''
--    checkFlagsArray+=("ARGS=-E 'mullapudi2016_fibonacci'")
+-  postPatch = ''
+-    # See https://github.com/halide/Halide/issues/7785
+-    substituteInPlace 'src/runtime/HalideRuntime.h' \
+-      --replace '#if defined(__x86_64__) || defined(__i386__) || defined(__arm__) || defined(__aarch64__)
+-    #define HALIDE_CPP_COMPILER_HAS_FLOAT16' \
+-                '#if defined(__x86_64__) || defined(__i386__)
+-    #define HALIDE_CPP_COMPILER_HAS_FLOAT16'
+-  ''
+-  # Note: on x86_64-darwin, clang fails to find AvailabilityVersions.h, so we remove it.
+-  # Halide uses AvailabilityVersions.h and TargetConditionals.h to determine whether
+-  # ::aligned_alloc is available. For us, it isn't.
+-  + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
+-    substituteInPlace 'src/runtime/HalideBuffer.h' \
+-      --replace '#ifdef __APPLE__
+-    #include <AvailabilityVersions.h>
+-    #include <TargetConditionals.h>
+-    #endif' \
+-                ' ' \
+-      --replace 'TARGET_OS_OSX && (__MAC_OS_X_VERSION_MIN_REQUIRED < __MAC_10_15)' \
+-                '1' \
+-      --replace 'TARGET_OS_IPHONE && (__IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_14_0)' \
+-                '0'
 -  '';
-+  preCheck =
-+    let
-+      disabledTests = lib.strings.concatStringsSep "|" [
-+        # Requires too much parallelism for remote builders.
-+        "mullapudi2016_fibonacci"
-+        # Take too long---we don't want to run these in CI.
-+        "adams2019_test_apps_autoscheduler"
-+        "anderson2021_test_apps_autoscheduler"
-+        "correctness_cross_compilation"
-+        "correctness_simd_op_check_hvx"
-+      ];
-+    in
++  postPatch =
 +    ''
-+      checkFlagsArray+=("ARGS=-E '${disabledTests}'")
++      # See https://github.com/halide/Halide/issues/7785
++      substituteInPlace 'src/runtime/HalideRuntime.h' \
++        --replace '#if defined(__x86_64__) || defined(__i386__) || defined(__arm__) || defined(__aarch64__)
++      #define HALIDE_CPP_COMPILER_HAS_FLOAT16' \
++                  '#if defined(__x86_64__) || defined(__i386__)
++      #define HALIDE_CPP_COMPILER_HAS_FLOAT16'
++    ''
++    # Note: on x86_64-darwin, clang fails to find AvailabilityVersions.h, so we remove it.
++    # Halide uses AvailabilityVersions.h and TargetConditionals.h to determine whether
++    # ::aligned_alloc is available. For us, it isn't.
++    + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
++      substituteInPlace 'src/runtime/HalideBuffer.h' \
++        --replace '#ifdef __APPLE__
++      #include <AvailabilityVersions.h>
++      #include <TargetConditionals.h>
++      #endif' \
++                  ' ' \
++        --replace 'TARGET_OS_OSX && (__MAC_OS_X_VERSION_MIN_REQUIRED < __MAC_10_15)' \
++                  '1' \
++        --replace 'TARGET_OS_IPHONE && (__IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_14_0)' \
++                  '0'
 +    '';
  
+   cmakeFlags = [
+     "-DWARNINGS_AS_ERRORS=OFF"
+@@ -87,28 +89,37 @@ stdenv.mkDerivation rec {
    # Note: only openblas and not atlas part of this Nix expression
    # see pkgs/development/libraries/science/math/liblapack/3.5.0.nix
-@@ -89,7 +102,7 @@ stdenv.mkDerivation rec {
-     libGL
-   ];
+   # to get a hint howto setup atlas instead of openblas
+-  buildInputs = [
+-    llvmPackages.llvm
+-    llvmPackages.lld
+-    llvmPackages.openmp
+-    llvmPackages.libclang
+-    libffi
+-    libpng
+-    libjpeg
+-    eigen
+-    openblas
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
+-    mesa
+-    libGL
+-  ];
++  buildInputs =
++    [
++      llvmPackages.llvm
++      llvmPackages.lld
++      llvmPackages.openmp
++      llvmPackages.libclang
++      libffi
++      libpng
++      libjpeg
++      eigen
++      openblas
++    ]
++    ++ lib.optionals (!stdenv.isDarwin) [
++      mesa
++      libGL
++    ];
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake flatbuffers ];
+-  nativeBuildInputs = [ cmake flatbuffers ];
++  nativeBuildInputs = [
++    cmake
++    flatbuffers
++  ];
  
    meta = with lib; {
      description = "C++ based language for image processing and computational photography";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fadf45056b6a..aa30ac331bc0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8594,7 +8594,7 @@ with pkgs;
-   halibut = callPackage ../tools/typesetting/halibut { };
- 
-   halide = callPackage ../development/compilers/halide {
--    llvmPackages = llvmPackages_16;
-+    llvmPackages = llvmPackages_18;
+     homepage = "https://halide-lang.org";
+     license = licenses.mit;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ ck3d atila twesterhout ];
++    maintainers = with maintainers; [
++      ck3d
++      atila
++      twesterhout
++    ];
    };
- 
-   hareThirdParty = recurseIntoAttrs (callPackage ./hare-third-party.nix { });
+ }

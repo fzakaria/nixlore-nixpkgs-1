@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gancio: init at 1.19.0
-Date: Fri, 06 Sep 2024 16:26:00 +0000
-Message-ID: <279011.rc1747401189@nixpkgs.nixlore.dev>
-In-Reply-To: <279011.rc1747359246@nixpkgs.nixlore.dev>
-References: <279011@nixpkgs.nixlore.dev> <279011.rc1747359246@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2024 16:31:22 +0000
+Message-ID: <279011.rc1747408121@nixpkgs.nixlore.dev>
+In-Reply-To: <279011.rc1747364581@nixpkgs.nixlore.dev>
+References: <279011@nixpkgs.nixlore.dev> <279011.rc1747364581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#discussion_r1747401189
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#discussion_r1747408121
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/gancio.nix b/nixos/modules/services/web-apps/gancio.nix
 > @@ -0,0 +1,280 @@
 > [...]
-> +      '';
-> +    };
+> +            mapAttrsToList (
+> +              l: c: "ln -sf ${settingsFormat.generate "gancio-${l}-locale.json" c} user_locale/${l}.json"
+> +            ) cfg.userLocale
+> +          )}
 > +
-> +    user = mkOption {
-> +      type = types.str;
-> +      description = "The user (and PostgreSQL database name) used to run the gancio server";
-> +      default = "gancio";
-> +    };
+> +          rm -f plugins/*
+> +          ${concatMapStringsSep "\n" (p: "ln -sf ${p} plugins/") cfg.plugins}
+> +        '';
 
-It's standard to expose such an option; if it's broken then that should be fixed.
+Why not .rules?

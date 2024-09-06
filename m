@@ -1,123 +1,115 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] SDL2: reorder input set
-Date: Fri, 06 Sep 2024 12:40:06 +0000
-Message-ID: <340077.patch.71d9a1d2c4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] SDL2: hammering
+Date: Fri, 06 Sep 2024 12:40:07 +0000
+Message-ID: <340077.patch.5024d996a3ab@nixpkgs.nixlore.dev>
 In-Reply-To: <340077@nixpkgs.nixlore.dev>
 References: <340077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077/commits/71d9a1d2c4dd4e96677306fb18822cc17fd45921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077/commits/5024d996a3abd4ac57c92afd4b85f1cb0e4baba3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL2/package.nix | 76 ++++++++++++++++----------------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+ pkgs/by-name/sd/SDL2/package.nix | 41 +++++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
-index 48743ee2f4d0..db1c02c2bc72 100644
+index db1c02c2bc72..4b764bcf5d0a 100644
 --- a/pkgs/by-name/sd/SDL2/package.nix
 +++ b/pkgs/by-name/sd/SDL2/package.nix
-@@ -1,62 +1,62 @@
- {
-   lib,
--  stdenv,
-+  alsa-lib,
-+  audiofile,
-   config,
-   darwin,
-+  dbus,
-   fetchFromGitHub,
--  nix-update-script,
--  pkg-config,
--  libGLSupported ? lib.elem stdenv.hostPlatform.system mesa.meta.platforms,
--  openglSupport ? libGLSupported,
-+  ibus,
-   libGL,
--  alsaSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  alsa-lib,
--  x11Support ? !stdenv.hostPlatform.isWindows && !stdenv.hostPlatform.isAndroid,
--  libX11,
--  xorgproto,
-   libICE,
--  libXi,
-+  libX11,
-   libXScrnSaver,
-   libXcursor,
--  libXinerama,
-   libXext,
--  libXxf86vm,
-+  libXi,
-+  libXinerama,
-   libXrandr,
--  waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-+  libXxf86vm,
-+  libdecor,
-+  libdrm,
-+  libiconv,
-+  libpulseaudio,
-+  libxkbcommon,
-+  mesa,
-+  nix-update-script,
-+  pipewire, # NOTE: must be built with SDL2 without pipewire support
-+  pkg-config,
-+  stdenv,
-+  udev,
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
-+  xorgproto,
-+  # Boolean flags
-+  alsaSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-+  dbusSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-   drmSupport ? false,
--  libdrm,
--  mesa,
--  libxkbcommon,
--  dbusSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  dbus,
--  udevSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  udev,
-   ibusSupport ? false,
--  ibus,
--  libdecorSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  libdecor,
--  pipewireSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  pipewire, # NOTE: must be built with SDL2 without pipewire support
--  pulseaudioSupport ?
--    config.pulseaudio or stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
--  libpulseaudio,
--  audiofile,
--  libiconv,
-+  libGLSupported ? lib.elem stdenv.hostPlatform.system mesa.meta.platforms,
-+  libdecorSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-+  openglSupport ? libGLSupported,
-+  pipewireSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-+  pulseaudioSupport ? config.pulseaudio or stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-+  udevSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-+  waylandSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid,
-   withStatic ? stdenv.hostPlatform.isMinGW,
-+  x11Support ? !stdenv.hostPlatform.isWindows && !stdenv.hostPlatform.isAndroid,
-   # passthru.tests
--  testers,
--  guile-sdl2,
--  jazz2,
--  SDL2_ttf,
--  SDL2_net,
-   SDL2_gfx,
--  SDL2_sound,
--  SDL2_mixer,
-   SDL2_image,
-+  SDL2_mixer,
-+  SDL2_net,
-+  SDL2_sound,
-+  SDL2_ttf,
-+  guile-sdl2,
-+  jazz2,
-   python3Packages,
-+  testers,
- }:
+@@ -74,17 +74,18 @@ stdenv.mkDerivation (finalAttrs: {
+     rev = "release-${finalAttrs.version}";
+     hash = "sha256-ij9/VhSacUaPbMGX1hx2nz0n8b1tDb1PnC7IO9TlNhE=";
+   };
+-  dontDisableStatic = if withStatic then 1 else 0;
++
+   outputs = [
+     "out"
+     "dev"
+   ];
++
+   outputBin = "dev"; # sdl-config
  
- # NOTE: When editing this expression see if the same change applies to
+   patches = [
+-    # `sdl2-config --cflags` from Nixpkgs returns include path to just SDL2.
+-    # On a normal distro this is enough for includes from all SDL2* packages to work,
+-    # but on NixOS they're spread across different paths.
++    # `sdl2-config --cflags` from Nixpkgs returns include path to just SDL2. On
++    # a normal distro this is enough for includes from all SDL2* packages to
++    # work, but on NixOS they're spread across different paths.
+     # This patch + the setup-hook will ensure that `sdl2-config --cflags` works correctly.
+     ./0000-find-headers.patch
+   ];
+@@ -96,8 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace '$(WAYLAND_SCANNER)' 'wayland-scanner'
+   '';
+ 
+-  strictDeps = true;
+-
+   depsBuildBuild = [ pkg-config ];
+ 
+   nativeBuildInputs =
+@@ -160,8 +159,6 @@ stdenv.mkDerivation (finalAttrs: {
+       OpenGL
+     ];
+ 
+-  enableParallelBuilding = true;
+-
+   configureFlags =
+     [ "--disable-oss" ]
+     ++ lib.optional (!x11Support) "--without-x"
+@@ -169,6 +166,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional stdenv.hostPlatform.isWindows "--disable-video-opengles"
+     ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
+ 
++  dontDisableStatic = if withStatic then 1 else 0;
++
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
+   # We remove libtool .la files when static libs are requested,
+   # because they make the builds of downstream libs like `SDL_tff`
+   # fail with `cannot find -lXext, `-lXcursor` etc. linker errors
+@@ -227,27 +230,27 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+       inherit
+-        guile-sdl2
+-        jazz2
+-        SDL2_ttf
+-        SDL2_net
+         SDL2_gfx
+-        SDL2_sound
+-        SDL2_mixer
+         SDL2_image
++        SDL2_mixer
++        SDL2_net
++        SDL2_sound
++        SDL2_ttf
++        guile-sdl2
++        jazz2
+         ;
+       inherit (python3Packages) pygame pygame-ce pygame-sdl2;
+     };
+   };
+ 
+-  meta = with lib; {
+-    description = "Cross-platform multimedia library";
+-    mainProgram = "sdl2-config";
++  meta = {
+     homepage = "http://www.libsdl.org/";
+     changelog = "https://github.com/libsdl-org/SDL/releases/tag/release-${finalAttrs.version}";
+-    license = licenses.zlib;
+-    platforms = platforms.all;
++    description = "Cross-platform multimedia library";
++    license = lib.licenses.zlib;
++    mainProgram = "sdl2-config";
+     maintainers = lib.teams.sdl.members;
+     pkgConfigModules = [ "sdl2" ];
++    platforms = lib.platforms.all;
+   };
+ })

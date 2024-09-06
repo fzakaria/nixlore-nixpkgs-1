@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quisk: 4.2.37 -> 4.2.38
-Date: Fri, 06 Sep 2024 07:07:35 +0000
-Message-ID: <339926.r2285122073@nixpkgs.nixlore.dev>
-In-Reply-To: <339926@nixpkgs.nixlore.dev>
-References: <339926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: 3.5.21 -> 3.5.25
+Date: Fri, 06 Sep 2024 07:08:59 +0000
+Message-ID: <339990.merged.1725606539@nixpkgs.nixlore.dev>
+In-Reply-To: <339990@nixpkgs.nixlore.dev>
+References: <339990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339926#pullrequestreview-2285122073
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339990
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-WFM
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Merged into master as c361db37a73b8fd7ac8a6fda057106b6addc8794.

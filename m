@@ -1,34 +1,19 @@
-From: "aleksana" <me@aleksana.moe>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] amp: add aleksana to maintainers
-Date: Fri, 06 Sep 2024 01:57:59 +0000
-Message-ID: <339951.patch.e0dc3fd4285c@nixpkgs.nixlore.dev>
-In-Reply-To: <339951@nixpkgs.nixlore.dev>
-References: <339951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.22.1 -> 0.23.0
+Date: Fri, 06 Sep 2024 02:02:05 +0000
+Message-ID: <339948.c2333043694@nixpkgs.nixlore.dev>
+In-Reply-To: <339948@nixpkgs.nixlore.dev>
+References: <339948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339951/commits/e0dc3fd4285cc2cc570e7ea2bb7a9b94380d9528
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339948#issuecomment-2333043694
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amp/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 339948` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/am/amp/package.nix b/pkgs/by-name/am/amp/package.nix
-index 36cc922420ce..ebb662ee11c8 100644
---- a/pkgs/by-name/am/amp/package.nix
-+++ b/pkgs/by-name/am/amp/package.nix
-@@ -55,7 +55,10 @@ rustPlatform.buildRustPackage rec {
-     description = "Modern text editor inspired by Vim";
-     homepage = "https://amp.rs";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sb0 ];
-+    maintainers = with lib.maintainers; [
-+      sb0
-+      aleksana
-+    ];
-     mainProgram = "amp";
-   };
- }
+  1 package built:
+
+- orchard

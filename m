@@ -1,94 +1,46 @@
-From: "Emily" <vcs@emily.moe>
+From: "Yomi Ikuru" <captyomjnr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] openssh: add backported security fix patches
-Date: Fri, 06 Sep 2024 20:50:36 +0000
-Message-ID: <340193.patch.10c832d0548e@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] spotify: 1.2.17.834.g26ee1129 -> 1.2.38.720.ga4a70a0e
+Date: Fri, 06 Sep 2024 20:50:37 +0000
+Message-ID: <340193.patch.8000afcfb389@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/10c832d0548e9e3a6df7eb51e68c2783212a303e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/8000afcfb389ede3e4712cdf8a5dd4470e56b46d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a critical security bug allowing remote code execution as root:
-<https://www.openssh.com/txt/release-9.8>
-
-This may be CVE-2024-6387 (currently embargoed):
-<https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-6387>
-
-Thanks to upstream and Sam James <sam@gentoo.org> for the backport:
-<https://github.com/gentoo/gentoo/commit/1633ef45475afb9eea04e9cf27021c9d994af338>
+(cherry picked from commit 22427857b82e39f0793e1c51cbfb5ee7b125532a)
 ---
- pkgs/tools/networking/openssh/default.nix     |  6 +++++-
- .../openssh-9.6_p1-CVE-2024-6387.patch        | 19 +++++++++++++++++++
- .../openssh/openssh-9.6_p1-chaff-logic.patch  | 16 ++++++++++++++++
- 3 files changed, 40 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
- create mode 100644 pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
+ pkgs/applications/audio/spotify/darwin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 855ce3de34cb..33949b38cd70 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -12,7 +12,11 @@ in
-       hash = "sha256-SQQm92bYKidj/KzY2D6j1weYdQx70q/y5X3FZg93P/0=";
-     };
+diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
+index 25899ad16783..70bcce6db83e 100644
+--- a/pkgs/applications/audio/spotify/darwin.nix
++++ b/pkgs/applications/audio/spotify/darwin.nix
+@@ -9,17 +9,17 @@
+ stdenv.mkDerivation {
+   inherit pname;
  
--    extraPatches = [ ./ssh-keysign-8.5.patch ];
-+    extraPatches = [
-+      ./ssh-keysign-8.5.patch
-+      ./openssh-9.6_p1-CVE-2024-6387.patch
-+      ./openssh-9.6_p1-chaff-logic.patch
-+    ];
-     extraMeta.maintainers = lib.teams.helsinki-systems.members;
-   };
+-  version = "1.2.17.834.g26ee1129";
++  version = "1.2.38.720.ga4a70a0e";
  
-diff --git a/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch b/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
-new file mode 100644
-index 000000000000..7b7fb70380d9
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/openssh-9.6_p1-CVE-2024-6387.patch
-@@ -0,0 +1,19 @@
-+https://bugs.gentoo.org/935271
-+Backport proposed by upstream at https://marc.info/?l=oss-security&m=171982317624594&w=2.
-+--- a/log.c
-++++ b/log.c
-+@@ -451,12 +451,14 @@ void
-+ sshsigdie(const char *file, const char *func, int line, int showfunc,
-+     LogLevel level, const char *suffix, const char *fmt, ...)
-+ {
-++#ifdef SYSLOG_R_SAFE_IN_SIGHAND
-+ 	va_list args;
-+ 
-+ 	va_start(args, fmt);
-+ 	sshlogv(file, func, line, showfunc, SYSLOG_LEVEL_FATAL,
-+ 	    suffix, fmt, args);
-+ 	va_end(args);
-++#endif
-+ 	_exit(1);
-+ }
-+ 
-diff --git a/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch b/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
-new file mode 100644
-index 000000000000..90544d1a457e
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/openssh-9.6_p1-chaff-logic.patch
-@@ -0,0 +1,16 @@
-+"Minor logic error in ObscureKeystrokeTiming"
-+https://marc.info/?l=oss-security&m=171982317624594&w=2
-+--- a/clientloop.c
-++++ b/clientloop.c
-+@@ -608,8 +608,9 @@ obfuscate_keystroke_timing(struct ssh *ssh, struct timespec *timeout,
-+ 		if (timespeccmp(&now, &chaff_until, >=)) {
-+ 			/* Stop if there have been no keystrokes for a while */
-+ 			stop_reason = "chaff time expired";
-+-		} else if (timespeccmp(&now, &next_interval, >=)) {
-+-			/* Otherwise if we were due to send, then send chaff */
-++		} else if (timespeccmp(&now, &next_interval, >=) &&
-++		    !ssh_packet_have_data_to_write(ssh)) {
-++			/* If due to send but have no data, then send chaff */
-+ 			if (send_chaff(ssh))
-+ 				nchaff++;
-+ 		}
+   src = if stdenv.isAarch64 then (
+     fetchurl {
+-      url = "https://web.archive.org/web/20230808124344/https://download.scdn.co/SpotifyARM64.dmg";
+-      sha256 = "sha256-u22hIffuCT6DwN668TdZXYedY9PSE7ZnL+ITK78H7FI=";
++      url = "https://web.archive.org/web/20240601115919/https://download.scdn.co/SpotifyARM64.dmg";
++      sha256 = "sha256-jQt5lmquxHU6jw1vtEoTsbwryv/6XBZQ2IT7KobKYvk=";
+     })
+   else (
+     fetchurl {
+-      url = "https://web.archive.org/web/20230808124637/https://download.scdn.co/Spotify.dmg";
+-      sha256 = "sha256-aaYMbZpa2LvyBeXmEAjrRYfYqbudhJHR/hvCNTsNQmw=";
++      url = "https://web.archive.org/web/20240601115919/https://download.scdn.co/Spotify.dmg";
++      sha256 = "sha256-1IVIZpwlwlIjl/UeSyYOQOrQk7sMxrHCQsCkcVMqcfo=";
+     });
+ 
+   nativeBuildInputs = [ undmg ];

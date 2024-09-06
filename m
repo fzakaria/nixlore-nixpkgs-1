@@ -1,47 +1,62 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "haruki7049" <tontonkirikiri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lisp-format: init at 0-unstable-2022-02-17
-Date: Fri, 06 Sep 2024 05:13:35 +0000
-Message-ID: <339984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lisp-format: init at 0-unstable-2022-02-17
+Date: Fri, 06 Sep 2024 05:13:36 +0000
+Message-ID: <339984.patch.36218ed06c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <339984@nixpkgs.nixlore.dev>
+References: <339984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339984/commits/36218ed06c6e06ba273743dca51cab390c290be1
 X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/lisp-format/package.nix | 37 +++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/li/lisp-format/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/339984
-base-commit: dad644b5a0061d1731c7fdce7dcc190ba1ec0b17
+diff --git a/pkgs/by-name/li/lisp-format/package.nix b/pkgs/by-name/li/lisp-format/package.nix
+new file mode 100644
+index 000000000000..3dd6cc7220c7
+--- /dev/null
++++ b/pkgs/by-name/li/lisp-format/package.nix
+@@ -0,0 +1,37 @@
++{
++  stdenv,
++  lib,
++  emacs,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lisp-format";
++  version = "0-unstable-2022-02-17";
++
++  src = fetchFromGitHub {
++    owner = "eschulte";
++    repo = "lisp-format";
++    rev = "088c8f78ca41204b44f2636275517ac09a2de6a9";
++    hash = "sha256-L2Wl+UWQSiJYvzctyXrMQNViZiZ6Q5vgek1PWkIaTn4=";
++  };
++
++  buildInputs = [
++    emacs
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    install -Dm744 lisp-format $out/bin/lisp-format
++  '';
++
++  meta = {
++    platforms = [ "x86_64-linux" ];
++    description = "A tool to format lisp code";
++    homepage = "https://github.com/eschulte/lisp-format";
++    maintainers = with lib.maintainers; [ haruki7049 ];
++    license = lib.licenses.unfree;
++  };
++}

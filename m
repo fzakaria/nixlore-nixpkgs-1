@@ -1,37 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_fsautocomplete_0.73.2_=E2=86=92_0.75.0?=
-Date: Fri, 06 Sep 2024 20:49:50 +0000
-Message-ID: <340194@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge pull request #323459 from NixOS/backport-322595-to-release-24.05
+Date: Fri, 06 Sep 2024 20:49:51 +0000
+Message-ID: <340193.patch.909189bbe6bd@nixpkgs.nixlore.dev>
+In-Reply-To: <340193@nixpkgs.nixlore.dev>
+References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340194
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/909189bbe6bd7028dc642f31bda733ebccc5cae5
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: fsautocomplete
-- Latest released version: [v0.75.0](https://github.com/ionide/FsAutoComplete/releases/tag/v0.75.0)
-
-- Current version on the unstable channel: v0.73.2
-- Current version on the stable/release channel: v0.72.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@mdarocha, @gbtb
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340194
+[nixlore: commit 909189bbe6bd7028dc642f31bda733ebccc5cae5 is a merge and has no patch of its own.]

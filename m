@@ -1,112 +1,134 @@
-From: "JenChieh" <jcs090218@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eask: Rename eask -> eask-cli
-Date: Fri, 06 Sep 2024 00:04:40 +0000
-Message-ID: <339932.patch.e81edcaded0a@nixpkgs.nixlore.dev>
-In-Reply-To: <339932@nixpkgs.nixlore.dev>
-References: <339932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.6.3 -> 0.6.4
+Date: Fri, 06 Sep 2024 00:05:11 +0000
+Message-ID: <339848.c2332924258@nixpkgs.nixlore.dev>
+In-Reply-To: <339848@nixpkgs.nixlore.dev>
+References: <339848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339932/commits/e81edcaded0ab770db700456c13e69feeeadc706
-X-GitHub-Login: jcs090218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339848#issuecomment-2332924258
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/eask-cli/package.nix | 33 ++++++++++++++++++++++++++++
- pkgs/by-name/ea/eask/package.nix     | 33 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 3 files changed, 34 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/ea/eask-cli/package.nix
- delete mode 100644 pkgs/by-name/ea/eask/package.nix
+Result of `nixpkgs-review pr 339848` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
-new file mode 100644
-index 000000000000..745830c0d5a9
---- /dev/null
-+++ b/pkgs/by-name/ea/eask-cli/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "eask-cli";
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "emacs-eask";
-+    repo = "cli";
-+    rev = version;
-+    hash = "sha256-bTig1g9G/2NYlvlo6TBMIQjmCqaC8AOwvTiPDbLv//Q=";
-+  };
-+
-+  npmDepsHash = "sha256-JEk+dbLndXn8Bfz9HZWzY9Blk2ZyEf5AH6M4+X1uwaM=";
-+
-+  dontBuild = true;
-+
-+  meta = {
-+    changelog = "https://github.com/emacs-eask/cli/blob/${src.rev}/CHANGELOG.md";
-+    description = "CLI for building, runing, testing, and managing your Emacs Lisp dependencies";
-+    homepage = "https://emacs-eask.github.io/";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "eask";
-+    maintainers = with lib.maintainers; [
-+      jcs090218
-+      piotrkwiecinski
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ea/eask/package.nix b/pkgs/by-name/ea/eask/package.nix
-deleted file mode 100644
-index 3f7fb419795b..000000000000
---- a/pkgs/by-name/ea/eask/package.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  lib,
--  buildNpmPackage,
--  fetchFromGitHub,
--}:
--
--buildNpmPackage rec {
--  pname = "eask";
--  version = "0.10.0";
--
--  src = fetchFromGitHub {
--    owner = "emacs-eask";
--    repo = "cli";
--    rev = version;
--    hash = "sha256-bTig1g9G/2NYlvlo6TBMIQjmCqaC8AOwvTiPDbLv//Q=";
--  };
--
--  npmDepsHash = "sha256-JEk+dbLndXn8Bfz9HZWzY9Blk2ZyEf5AH6M4+X1uwaM=";
--
--  dontBuild = true;
--
--  meta = {
--    changelog = "https://github.com/emacs-eask/cli/blob/${src.rev}/CHANGELOG.md";
--    description = "CLI for building, runing, testing, and managing your Emacs Lisp dependencies";
--    homepage = "https://emacs-eask.github.io/";
--    license = lib.licenses.gpl3Plus;
--    mainProgram = "eask";
--    maintainers = with lib.maintainers; [
--      jcs090218
--      piotrkwiecinski
--    ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8bc72301739f..c322fd984509 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -359,6 +359,7 @@ mapAliases ({
-   ### E ###
- 
-   EBTKS = ebtks; # Added 2024-01-21
-+  eask = eask-cli; # Added 2024-09-05
-   ec2_ami_tools = ec2-ami-tools; # Added 2021-10-08
-   ec2_api_tools = ec2-api-tools; # Added 2021-10-08
-   ec2-utils = amazon-ec2-utils; # Added 2022-02-01
+  4 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- nbqa
+- nbqa.dist
+
+  89 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- shell-gpt
+- shell-gpt.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  17 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist

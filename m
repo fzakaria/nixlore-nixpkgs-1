@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.awscrt: 0.21.2 -> 0.21.4
-Date: Fri, 06 Sep 2024 18:24:04 +0000
-Message-ID: <339962.merged.1725647044@nixpkgs.nixlore.dev>
-In-Reply-To: <339962@nixpkgs.nixlore.dev>
-References: <339962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langgraph: 0.2.4 -> 0.2.18, python3Packages.langgraph-sdk: 0.1.26 -> 0.1.30
+Date: Fri, 06 Sep 2024 18:24:34 +0000
+Message-ID: <340036.c2334599651@nixpkgs.nixlore.dev>
+In-Reply-To: <340036@nixpkgs.nixlore.dev>
+References: <340036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340036#issuecomment-2334599651
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f85d192a2e6cc6910910b68a301101786853d29.
+Would you be willing to roll this update in with #340049? That way we avoid a gap in coverage.

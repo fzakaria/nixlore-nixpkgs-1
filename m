@@ -1,21 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: 1.1.0 -> 1.1.0-unstable-2024-03-03
-Date: Fri, 06 Sep 2024 20:05:05 +0000
-Message-ID: <339857.r2287076343@nixpkgs.nixlore.dev>
-In-Reply-To: <339857@nixpkgs.nixlore.dev>
-References: <339857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
+Date: Fri, 06 Sep 2024 20:06:49 +0000
+Message-ID: <339953.c2334736272@nixpkgs.nixlore.dev>
+In-Reply-To: <339953@nixpkgs.nixlore.dev>
+References: <339953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339857#pullrequestreview-2287076343
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#issuecomment-2334736272
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> Should I override the akkuDerivation's src to bump it as well?
-
-Sure, why not.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+https://github.com/user-attachments/assets/4881f885-4ecd-4a64-8c8c-e85fbeaad2d6

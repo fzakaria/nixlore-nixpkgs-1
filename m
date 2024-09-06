@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.9.0 -> 4.9.1
-Date: Fri, 06 Sep 2024 02:15:27 +0000
-Message-ID: <331445.c2333056123@nixpkgs.nixlore.dev>
-In-Reply-To: <331445@nixpkgs.nixlore.dev>
-References: <331445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
+Date: Fri, 06 Sep 2024 08:17:54 +0000
+Message-ID: <331325.c2333506285@nixpkgs.nixlore.dev>
+In-Reply-To: <331325@nixpkgs.nixlore.dev>
+References: <331325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331445#issuecomment-2333056123
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#issuecomment-2333506285
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, please see ofborg log below. The version test is broken.
+Seeing the most recent commits, `v3` seems to me the most appropriate version to implement. Do you agree?

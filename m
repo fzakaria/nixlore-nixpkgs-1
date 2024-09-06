@@ -1,75 +1,49 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peering-manager: fix runtime with pyixapi 0.2.3
-Date: Fri, 06 Sep 2024 18:51:00 +0000
-Message-ID: <340164.patch.8eb293fec4b9@nixpkgs.nixlore.dev>
-In-Reply-To: <340164@nixpkgs.nixlore.dev>
-References: <340164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zfs: Fix samba freeform settings and 2.1 build
+Date: Fri, 06 Sep 2024 18:55:07 +0000
+Message-ID: <340165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340164/commits/8eb293fec4b9b4abee5bb26df80d08895a90dbf1
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340165
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch from merged upstream commit fixing pyixapi 0.2.3 compatibility:
-https://github.com/peering-manager/peering-manager/commit/ee558ff66e467412942559a8a92252e3fc009920
----
- .../web-apps/peering-manager/default.nix      |  6 ++++
- .../fix-pyixapi-0.2.3-compatibility.patch     | 30 +++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/web-apps/peering-manager/fix-pyixapi-0.2.3-compatibility.patch
+## Description of changes
 
-diff --git a/pkgs/servers/web-apps/peering-manager/default.nix b/pkgs/servers/web-apps/peering-manager/default.nix
-index a5dfa6884694..eb941b85853e 100644
---- a/pkgs/servers/web-apps/peering-manager/default.nix
-+++ b/pkgs/servers/web-apps/peering-manager/default.nix
-@@ -19,6 +19,12 @@ python3.pkgs.buildPythonApplication rec {
- 
-   format = "other";
- 
-+  patches = [
-+    # Fix compatibility with pyixapi 0.2.3
-+    # https://github.com/peering-manager/peering-manager/commit/ee558ff66e467412942559a8a92252e3fc009920
-+    ./fix-pyixapi-0.2.3-compatibility.patch
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     django
-     djangorestframework
-diff --git a/pkgs/servers/web-apps/peering-manager/fix-pyixapi-0.2.3-compatibility.patch b/pkgs/servers/web-apps/peering-manager/fix-pyixapi-0.2.3-compatibility.patch
-new file mode 100644
-index 000000000000..c7df2eb46759
---- /dev/null
-+++ b/pkgs/servers/web-apps/peering-manager/fix-pyixapi-0.2.3-compatibility.patch
-@@ -0,0 +1,30 @@
-+From ee558ff66e467412942559a8a92252e3fc009920 Mon Sep 17 00:00:00 2001
-+From: Guillaume Mazoyer <guillaume@mazoyer.eu>
-+Date: Wed, 21 Feb 2024 23:32:32 +0100
-+Subject: [PATCH] Use pyixapi 0.2.3
-+
-+---
-+diff --git a/extras/models/ixapi.py b/extras/models/ixapi.py
-+index 65572c971e065e3deed69465a71a54b4e1372851..637a004043e0a044c65a5e37fbb2b3bf82965436 100644
-+--- a/extras/models/ixapi.py
-++++ b/extras/models/ixapi.py
-+@@ -7,7 +7,6 @@
-+ from django.db import models
-+ from django.db.models import Q
-+ from django.urls import reverse
-+-from django.utils.timezone import make_aware
-+ 
-+ from peering_manager.models import ChangeLoggedModel
-+ 
-+@@ -117,9 +116,9 @@ def dial(self):
-+         if auth:
-+             # Save tokens if they've changed
-+             self.access_token = api.access_token.encoded
-+-            self.access_token_expiration = make_aware(api.access_token.expires_at)
-++            self.access_token_expiration = api.access_token.expires_at
-+             self.refresh_token = api.refresh_token.encoded
-+-            self.refresh_token_expiration = make_aware(api.refresh_token.expires_at)
-++            self.refresh_token_expiration = api.refresh_token.expires_at
-+             self.save()
-+ 
-+         return api
+Fix zfs tests after #302681, and 2.1 after #339696
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340165
+base-commit: c43e1423fffeaf49d09166d98ad9d831c3080ce5

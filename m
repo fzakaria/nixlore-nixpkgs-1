@@ -1,31 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [perl-updates] pkgsStatic.perl: fix build
-Date: Fri, 06 Sep 2024 16:40:53 +0000
-Message-ID: <338838.c2334437975@nixpkgs.nixlore.dev>
-In-Reply-To: <338838@nixpkgs.nixlore.dev>
-References: <338838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcp: 0.21.2 -> 0.21.3
+Date: Fri, 06 Sep 2024 19:31:08 +0000
+Message-ID: <339052.r2287028721@nixpkgs.nixlore.dev>
+In-Reply-To: <339052@nixpkgs.nixlore.dev>
+References: <339052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338838#issuecomment-2334437975
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339052#pullrequestreview-2287028721
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately while it fixed static builds, it looks like this pr broke cross-building of perl.  firstly it gets an error with endianness, but even if I fix that with
+Approved.
 
-```
-diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-index 0275423cb08e..ecdcae7f32d9 100644
---- a/pkgs/development/interpreters/perl/interpreter.nix
-+++ b/pkgs/development/interpreters/perl/interpreter.nix
-@@ -103,6 +103,7 @@ stdenv.mkDerivation (rec {
-       "-Dlibpth=\"\""
-       "-Dglibpth=\"\""
-       "-Ddefault_inc_excludes_dot"
-+      "${if stdenv.targetPlatform.isBigEndian then ''-Dbyteorder=4321'' else ''-Dbyteorder=1234''}"
-     ]
-     else [
-       "-de"
-```
-It ends up building a x86 binary and not a arm binary for `nix build .#pkgsCross.raspberryPi.perl` :-/
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

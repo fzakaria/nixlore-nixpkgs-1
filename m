@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/firewall: fix reverse path check failures with IPsec"
-Date: Fri, 06 Sep 2024 10:10:58 +0000
-Message-ID: <339393.c2333729358@nixpkgs.nixlore.dev>
-In-Reply-To: <339393@nixpkgs.nixlore.dev>
-References: <339393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.05] {zfs,zfsUnstable}: 2.2.4 -> 2.2.5
+Date: Fri, 06 Sep 2024 12:33:43 +0000
+Message-ID: <339180.c2333954894@nixpkgs.nixlore.dev>
+In-Reply-To: <339180@nixpkgs.nixlore.dev>
+References: <339180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339393#issuecomment-2333729358
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339180#issuecomment-2333954894
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is not a kernel module to load that will tell you if there is support for that rule or not in nftables.
-
-Yes? `NETFILTER_XT_MATCH_POLICY` for iptables and `NFT_XFRM` for nftables.
+Opened alternative PR https://github.com/NixOS/nixpkgs/pull/340074 that addresses my comment above while also pulling in another change to make future backports have fewer merge conflicts.

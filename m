@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nobodyinperson" <nobodyinperson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplex-chat-desktop: 6.0.3 -> 6.0.4
-Date: Fri, 06 Sep 2024 12:17:48 +0000
-Message-ID: <340069.patch.d3609033f393@nixpkgs.nixlore.dev>
-In-Reply-To: <340069@nixpkgs.nixlore.dev>
-References: <340069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] forgejo: refactor to ease overriding
+Date: Fri, 06 Sep 2024 12:17:57 +0000
+Message-ID: <340059.rc1747029311@nixpkgs.nixlore.dev>
+In-Reply-To: <340059.rc1746986833@nixpkgs.nixlore.dev>
+References: <340059@nixpkgs.nixlore.dev> <340059.rc1746986833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340069/commits/d3609033f3933e2faccd543cce4ab995fef286da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340059#discussion_r1747029311
+X-GitHub-Login: nobodyinperson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+> @@ -1,9 +1,12 @@
+>  {
+>    lts ? false,
+>    version,
+> +  rev ? null,
+> +  srcOverride ? null,
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index fb667a0ea99d..f022aa0142c1 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -6,11 +6,11 @@
- 
- let
-   pname = "simplex-chat-desktop";
--  version = "6.0.3";
-+  version = "6.0.4";
- 
-   src = fetchurl {
-     url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--    hash = "sha256-No3nS1AUOxhaxvaPvc8tLW+fj59P4AT/bt0dZobdGAw=";
-+    hash = "sha256-yDymJ44NIqDg5++WV5rcbOAR4gEWZpwNDClJkFMe9Ns=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Ah, problem is that `fetchFromGitea` is not available up there, your `fetchgit` ~~is a builtin.~~ is pulled in by callPackage because it is listed later as an argument? In this forgejo case, the top level is not a callPackage function, just a regular one.

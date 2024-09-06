@@ -1,90 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] langchain{-community,core,text-splitters}: update
-Date: Fri, 06 Sep 2024 13:04:32 +0000
-Message-ID: <340049.c2334006923@nixpkgs.nixlore.dev>
-In-Reply-To: <340049@nixpkgs.nixlore.dev>
-References: <340049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.9.0 -> 5.9.1
+Date: Fri, 06 Sep 2024 13:04:43 +0000
+Message-ID: <339986.c2334007255@nixpkgs.nixlore.dev>
+In-Reply-To: <339986@nixpkgs.nixlore.dev>
+References: <339986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340049#issuecomment-2334006923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339986#issuecomment-2334007255
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340049` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 339986` at ce6176e9 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  4 packages built successfully:
 
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-
-  4 packages failed to build:
-
-- python311Packages.langgraph
-- python311Packages.langgraph.dist
-- python312Packages.langgraph
-- python312Packages.langgraph.dist
-
-  54 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.langchain
-- python311Packages.langchain-aws
-- python311Packages.langchain-aws.dist
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-standard-tests
-- python311Packages.langchain-standard-tests.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-standard-tests
-- python312Packages.langchain-standard-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
+- python311Packages.cohere
+- python311Packages.llmx
+- python312Packages.cohere
+- python312Packages.llmx

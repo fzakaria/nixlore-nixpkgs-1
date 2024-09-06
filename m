@@ -1,34 +1,15 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] signal-desktop: 7.13.0 -> 7.14.0
-Date: Fri, 06 Sep 2024 20:50:09 +0000
-Message-ID: <340193.patch.2412edabe307@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] Merge pull request #323564 from NixOS/backport-323467-to-release-24.05
+Date: Fri, 06 Sep 2024 20:50:10 +0000
+Message-ID: <340193.patch.ed07793ec7cc@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/2412edabe3079145fd3018e1547625dfcd53ee4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/ed07793ec7ccd30ddca571ea795fb06eb99b9d04
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/signalapp/Signal-Desktop/releases/tag/v7.14.0
-(cherry picked from commit 17165c0eca2e5e0843f5a9b15af217fd9adabb40)
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index c4f59cd3dd55..fcd1e22cf40c 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.13.0";
-+  version = "7.14.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-lwo5O8UAjjMuaeM8J804oN+y72uYZBL+eP/NwpnD4H0=";
-+  hash = "sha256-nRvGpAKRIPgXStrVu4qSMoW01SACV/wW/c05lLncCW8=";
- }
+[nixlore: commit ed07793ec7ccd30ddca571ea795fb06eb99b9d04 is a merge and has no patch of its own.]

@@ -1,41 +1,27 @@
-From: "qoh" <qoh@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hass-client
-Date: Fri, 06 Sep 2024 11:43:10 +0000
-Message-ID: <340063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] forgejo: refactor to ease overriding
+Date: Fri, 06 Sep 2024 11:45:39 +0000
+Message-ID: <340059.rc1746986833@nixpkgs.nixlore.dev>
+In-Reply-To: <340059.patch.56fc3d749cb4@nixpkgs.nixlore.dev>
+References: <340059@nixpkgs.nixlore.dev> <340059.patch.56fc3d749cb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340063
-X-GitHub-Login: qoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340059#discussion_r1746986833
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+> @@ -1,9 +1,12 @@
+>  {
+>    lts ? false,
+>    version,
+> +  rev ? null,
+> +  srcOverride ? null,
 
-*hass-client* is a Python library for connecting to Home Assistant over WebSockets and REST. It's maintained as part of the Music Assistant project.
+To achieve something similar with different intentions, I used this pattern in ffmpeg:
 
-[It is a missing dependency for the Music Assistant module's *hass* provider](https://github.com/NixOS/nixpkgs/blob/6b80565dadd10c9e90ebbab16cc7ec700f6960f6/pkgs/by-name/mu/music-assistant/providers.nix#L31).
-```nix
-# music-assistant/providers.nix
-hass = [
-]; # missing hass-client
-```
+https://github.com/NixOS/nixpkgs/blob/5a24308c384447887fe59453dd23b5cb09079593/pkgs/development/libraries/ffmpeg/generic.nix#L3-L11
 
-It is an indirect missing dependency for the *hass_players* provider, because that provider depends on a set up *hass* provider.
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/hass-client/
-* source URL: https://github.com/music-assistant/python-hass-client
-* license: asl20
-* platforms: all / linux(?)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340063
+I find it quite a bit more idiomatic and simple.

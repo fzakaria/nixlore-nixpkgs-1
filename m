@@ -1,40 +1,40 @@
 From: "Fang-Pen Lin" <hello@fangpenlin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] beanhub-import: 0.3.4 -> 1.0.1
-Date: Fri, 06 Sep 2024 17:25:00 +0000
-Message-ID: <340145.patch.2a02e10c7136@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] beanhub-cli: 1.2.3 -> 1.4.0
+Date: Fri, 06 Sep 2024 17:25:01 +0000
+Message-ID: <340145.patch.11c2306f33a6@nixpkgs.nixlore.dev>
 In-Reply-To: <340145@nixpkgs.nixlore.dev>
 References: <340145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340145/commits/2a02e10c71361752ccd7ae3ea43e3f7d124063b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340145/commits/11c2306f33a692be47299f660fffc13d89cbf57a
 X-GitHub-Login: fangpenlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/beanhub-import/default.nix | 4 ++--
+ pkgs/development/python-modules/beanhub-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beanhub-import/default.nix b/pkgs/development/python-modules/beanhub-import/default.nix
-index bfb3480bac99..420a7e020ea6 100644
---- a/pkgs/development/python-modules/beanhub-import/default.nix
-+++ b/pkgs/development/python-modules/beanhub-import/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/beanhub-cli/default.nix b/pkgs/development/python-modules/beanhub-cli/default.nix
+index 98b5c8faed11..c798ada3ff0b 100644
+--- a/pkgs/development/python-modules/beanhub-cli/default.nix
++++ b/pkgs/development/python-modules/beanhub-cli/default.nix
+@@ -25,7 +25,7 @@
  
  buildPythonPackage rec {
-   pname = "beanhub-import";
--  version = "0.3.4";
-+  version = "1.0.1";
+   pname = "beanhub-cli";
+-  version = "1.2.3";
++  version = "1.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.10";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
      owner = "LaunchPlatform";
-     repo = "beanhub-import";
+     repo = "beanhub-cli";
      rev = "refs/tags/${version}";
--    hash = "sha256-igaW8vFUYagBfVQXL1Ulo7uhGilbOxxuyZV9Eda/Gto=";
-+    hash = "sha256-jNwM+5On0BoCiqPfaWhHupXTQhinfobEkLbchP7OIHQ=";
+-    hash = "sha256-oHlI3hloquD86fHr3AgwW5SqKxUw2gphP76wi6mCy44=";
++    hash = "sha256-P6XypAiMHaxOzGn+R7G6o/1c+lIOV/LqUmeRaMOVLNg=";
    };
  
    build-system = [ poetry-core ];

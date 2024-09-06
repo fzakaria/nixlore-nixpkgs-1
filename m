@@ -1,34 +1,59 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "RAVENz46" <ono-so-200046@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] incus-lts: 6.0.0 -> 6.0.1
-Date: Fri, 06 Sep 2024 20:51:10 +0000
-Message-ID: <340193.patch.04df0e0c2f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] {mullvad,tor}-browser: Add mimeTypes
+Date: Fri, 06 Sep 2024 20:51:11 +0000
+Message-ID: <340193.patch.f9c6ebd8f59e@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/04df0e0c2f6ccab51673f7a9c36f09896fb4efdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/f9c6ebd8f59e1da7adef8a2cb089cf042a989139
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54d110f18e58f31278d8624e14c4f85359a6d827)
+mullvad-browser: tor-browser: Add mimeTypes
+(cherry picked from commit d712b00d96e3ce637a59383c787c1bf18df53598)
 ---
- pkgs/by-name/in/incus/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/mullvad-browser/default.nix       | 8 ++++++++
+ .../networking/browsers/tor-browser/default.nix           | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-index b39b6b8fdbf1..3e266bd1e446 100644
---- a/pkgs/by-name/in/incus/lts.nix
-+++ b/pkgs/by-name/in/incus/lts.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-+q5qP7w2RdtuwvxPThCryYYEJ7s5WDnWHRvjo4TuajA=";
--  version = "6.0.0";
--  vendorHash = "sha256-wcauzIbBcYpSWttZCVVE9m49AEQGolGYSsv9eEkhb7Y=";
-+  hash = "sha256-8GgzMiXn/78HkMuJ49cQA9BEQVAzPbG7jOxTScByR6Q=";
-+  version = "6.0.1";
-+  vendorHash = "sha256-dFg3LSG/ao73ODWcPDq5s9xUjuHabCMOB2AtngNCrlA=";
-   patches = [ ];
-   lts = true;
-   updateScriptArgs = "--lts=true --regex '6.0.*'";
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+index b9a0b49bab2b..edb62c692abe 100644
+--- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
++++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+@@ -144,6 +144,14 @@ stdenv.mkDerivation rec {
+     genericName = "Web Browser";
+     comment = meta.description;
+     categories = [ "Network" "WebBrowser" "Security" ];
++    mimeTypes = [
++      "text/html"
++      "text/xml"
++      "application/xhtml+xml"
++      "application/vnd.mozilla.xul+xml"
++      "x-scheme-handler/http"
++      "x-scheme-handler/https"
++    ];
+   })];
+ 
+   buildPhase = ''
+diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
+index f19da4505789..12b0c63b6afe 100644
+--- a/pkgs/applications/networking/browsers/tor-browser/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser/default.nix
+@@ -163,6 +163,14 @@ stdenv.mkDerivation rec {
+     genericName = "Web Browser";
+     comment = meta.description;
+     categories = [ "Network" "WebBrowser" "Security" ];
++    mimeTypes = [
++      "text/html"
++      "text/xml"
++      "application/xhtml+xml"
++      "application/vnd.mozilla.xul+xml"
++      "x-scheme-handler/http"
++      "x-scheme-handler/https"
++    ];
+   })];
+ 
+   buildPhase = ''

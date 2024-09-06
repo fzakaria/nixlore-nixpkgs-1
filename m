@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: fix advanced-git-search-nvim override
-Date: Fri, 06 Sep 2024 08:41:48 +0000
-Message-ID: <339742.r2285442164@nixpkgs.nixlore.dev>
-In-Reply-To: <339742@nixpkgs.nixlore.dev>
-References: <339742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.78.0 -> 0.79.0
+Date: Fri, 06 Sep 2024 08:44:27 +0000
+Message-ID: <339708.c2333553221@nixpkgs.nixlore.dev>
+In-Reply-To: <339708@nixpkgs.nixlore.dev>
+References: <339708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339742#pullrequestreview-2285442164
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339708#issuecomment-2333553221
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am ok merging this as is.
-@teto, you make the final call.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

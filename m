@@ -1,49 +1,58 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] switch-to-configuration-ng: small fixes
-Date: Fri, 06 Sep 2024 16:54:04 +0000
-Message-ID: <340139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] switch-to-configuration-ng: get runtime directory from logind instead of hardcoding
+Date: Fri, 06 Sep 2024 16:54:05 +0000
+Message-ID: <340139.patch.a06868fb0deb@nixpkgs.nixlore.dev>
+In-Reply-To: <340139@nixpkgs.nixlore.dev>
+References: <340139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340139/commits/a06868fb0deb4d23ebca065f886e2beca9e36f0d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Yay dbus.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Correctness fix, shouldn't actually matter ~ever.
 ---
+ .../switch-to-configuration-ng/src/src/main.rs | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340139
-base-commit: 88dbefd1f2b93561ac398b0b6c38971ca0378a51
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+index 057604b03178..4d929918227d 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+@@ -1657,15 +1657,19 @@ won't take effect until you reboot the system.
+         }
+         Ok(users) => {
+             for (uid, name, user_dbus_path) in users {
+-                let gid: u32 = dbus_conn
+-                    .with_proxy(
+-                        "org.freedesktop.login1",
+-                        &user_dbus_path,
+-                        Duration::from_millis(5000),
+-                    )
++                let proxy = dbus_conn.with_proxy(
++                    "org.freedesktop.login1",
++                    &user_dbus_path,
++                    Duration::from_millis(5000),
++                );
++                let gid: u32 = proxy
+                     .get("org.freedesktop.login1.User", "GID")
+                     .with_context(|| format!("Failed to get GID for {name}"))?;
+ 
++                let runtime_path: String = proxy
++                    .get("org.freedesktop.login1.User", "RuntimePath")
++                    .with_context(|| format!("Failed to get runtime directory for {name}"))?;
++
+                 eprintln!("reloading user units for {}...", name);
+                 let myself = Path::new("/proc/self/exe")
+                     .canonicalize()
+@@ -1674,7 +1678,7 @@ won't take effect until you reboot the system.
+                 std::process::Command::new(&myself)
+                     .uid(uid)
+                     .gid(gid)
+-                    .env("XDG_RUNTIME_DIR", format!("/run/user/{}", uid))
++                    .env("XDG_RUNTIME_DIR", runtime_path)
+                     .env("__NIXOS_SWITCH_TO_CONFIGURATION_PARENT_EXE", &myself)
+                     .spawn()
+                     .with_context(|| format!("Failed to spawn user activation for {name}"))?

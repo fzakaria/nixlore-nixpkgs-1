@@ -1,22 +1,52 @@
-From: "DeeKahy" <DeeKahy@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copycat: init at 001
-Date: Fri, 06 Sep 2024 18:38:22 +0000
-Message-ID: <340103.c2334618847@nixpkgs.nixlore.dev>
-In-Reply-To: <340103@nixpkgs.nixlore.dev>
-References: <340103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-utils: remove mimi
+Date: Fri, 06 Sep 2024 18:41:00 +0000
+Message-ID: <340161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340103#issuecomment-2334618847
-X-GitHub-Login: DeeKahy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340161
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also it seems to be copying the files in .git, is that expected?
+reasons for this change:
+- mimi is old and unmaintained
+- enabling mimiSupport currently does not build
+- if we really want this, we should probably add mimi in nixpkgs first and then use it as an input
 
-If it prints `Found .gitignore file, adding its contents to the blacklist` and the gitignore contains `/.git` then it should not copy the contents of the .git folder. Otherwise yes it would add them to the clipboard.
+## Description of changes
 
-> when I run it in a small-ish git repo I do seem to get a lot of broken pipe errors: https://gist.github.com/eclairevoyant/cc9771406a86c71b78eddbeb241350d5
+## Things done
 
-This happens sometimes. I'm assuming it has something to do with a file currently being open in another application, but I haven't been able to find a fix for it yet.
-Does it still happen in a different smallish project that isn't currently running or open in any editor?
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340161
+base-commit: 5775c2583f1801df7b790bf7f7d710a19bac66f4

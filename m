@@ -1,34 +1,21 @@
-From: "Felix Stupp" <felix.stupp@banananet.work>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/qemu-guest: add virtio_iommu as available module
-Date: Fri, 06 Sep 2024 13:20:17 +0000
-Message-ID: <340091.patch.4eb1cc860fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <340091@nixpkgs.nixlore.dev>
-References: <340091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: mark as broken on x86_64-darwin
+Date: Fri, 06 Sep 2024 13:22:08 +0000
+Message-ID: <340088.r2286260893@nixpkgs.nixlore.dev>
+In-Reply-To: <340088@nixpkgs.nixlore.dev>
+References: <340088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340091/commits/4eb1cc860fd5d55f9f6f0660cb1a2150bff2429d
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340088#pullrequestreview-2286260893
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-necessary to be available when vIOMMU is enabled on qemu, see #340086
+Changes requested.
 
-reasoning for adding here: usabilty & improvement for downstream users
-of qemu-guest profile
----
- nixos/modules/profiles/qemu-guest.nix | 1 +
- 1 file changed, 1 insertion(+)
+??? This would literally break nix
 
-diff --git a/nixos/modules/profiles/qemu-guest.nix b/nixos/modules/profiles/qemu-guest.nix
-index d1ebfd10bc99..e5b4f5bed3ed 100644
---- a/nixos/modules/profiles/qemu-guest.nix
-+++ b/nixos/modules/profiles/qemu-guest.nix
-@@ -10,6 +10,7 @@
-     "virtio_mmio"
-     "virtio_blk"
-     "virtio_scsi"
-+    "virtio_iommu"
-     "9p"
-     "9pnet_virtio"
-     "virtiofs"
+https://github.com/NixOS/nixpkgs/blob/31247792c61e44f71eb67ce0584a49bab177f869/pkgs/tools/package-management/nix/common.nix#L79
+
+https://github.com/NixOS/nixpkgs/blob/31247792c61e44f71eb67ce0584a49bab177f869/pkgs/tools/package-management/nix/common.nix#L156-L158

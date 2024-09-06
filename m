@@ -1,17 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ranger-nvim: fix wrong patching
-Date: Fri, 06 Sep 2024 16:56:01 +0000
-Message-ID: <340102.c2334460717@nixpkgs.nixlore.dev>
-In-Reply-To: <340102@nixpkgs.nixlore.dev>
-References: <340102@nixpkgs.nixlore.dev>
+Subject: Package request: prometheus opnsense exporter
+Date: Fri, 06 Sep 2024 16:59:51 +0000
+Message-ID: <340140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340102#issuecomment-2334460717
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340140
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't know how I missed this
+**Project description**
 
-No test :p actually I am not sure it would be easy to test something that actually launches ranger
+A prometheus exporter that exports metrices about OPNSense that the node exporter doesn't provide
+
+**Metadata**
+
+* homepage URL: https://github.com/AthennaMind/opnsense-exporter
+* source URL: https://github.com/AthennaMind/opnsense-exporter
+* license: Apache 2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340140

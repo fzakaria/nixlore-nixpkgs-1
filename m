@@ -1,12 +1,12 @@
 From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nextflow: 22.10.6 -> 24.08.0-edge + remove buildFHSEnv + compile from source + add tests
-Date: Fri, 06 Sep 2024 21:41:30 +0000
-Message-ID: <339197.rc1747747337@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2024 21:44:06 +0000
+Message-ID: <339197.rc1747749061@nixpkgs.nixlore.dev>
 In-Reply-To: <339197.patch.f481bad1e7ca@nixpkgs.nixlore.dev>
 References: <339197@nixpkgs.nixlore.dev> <339197.patch.f481bad1e7ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#discussion_r1747747337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#discussion_r1747749061
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,21 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
 > @@ -1,54 +1,102 @@
 > [...]
-> -  nextflow =
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: rec {
->    pname = "nextflow";
-> -  version = "22.10.6";
-> +  version = "24.08.0-edge";
->  
->    src = fetchurl {
+> -  dontUnpack = true;
+> +  mitmCache = gradle.fetchDeps {
+> +    inherit (finalAttrs) pname;
+> +    data = ./deps.json;
+> +  };
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  patches = [ ./add-build-dependencies.patch ];
+
+The default update task simply downloads every dependency, but additional dependencies may be added during the build process (it's called detached configurations). You can either work around the issue by getting rid of the Gradle code that uses detached configurations, make the update script run use these configurations by running a full build.
+
+For the former approach, you'd have to locate the code that uses detached configurations. For example, for an app using Launch4j you'd have to build a jar instead of a bash wrapper and wrap it manually. 
+
+For the latter approach, you can just do
 
 ```suggestion
-  src = fetchFromGitHub {
-    rev = "6e866ae81ff3bf8a9729e9dbaa9dd89afcb81a4b";
-    owner = "nextflow-io";
-    repo = "nextflow";
+  gradleUpdateTask = "pack";
 ```
-
-Make sure to regenerate the hash, just in case

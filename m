@@ -1,25 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rising: patch for python 3.12
-Date: Fri, 06 Sep 2024 20:32:05 +0000
-Message-ID: <339178.rc1747684298@nixpkgs.nixlore.dev>
-In-Reply-To: <339178.rc1747630912@nixpkgs.nixlore.dev>
-References: <339178@nixpkgs.nixlore.dev> <339178.rc1747630912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Flarum: fix installation and client interface issues
+Date: Fri, 06 Sep 2024 20:32:55 +0000
+Message-ID: <339202.merged.1725654775@nixpkgs.nixlore.dev>
+In-Reply-To: <339202@nixpkgs.nixlore.dev>
+References: <339202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339178#discussion_r1747684298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339202
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rising/default.nix b/pkgs/development/python-modules/rising/default.nix
-> @@ -33,6 +34,14 @@ buildPythonPackage rec {
->  
->    pythonRelaxDeps = [ "lightning-utilities" ];
->  
-> +  # Remove vendorized versioneer (incompatible with python 3.12)
-> +  postPatch = ''
-> +    substituteInPlace versioneer.py \
-> +      rm versioneer.py
-
-Oops. Fixed.
+Merged into master as 5f4c0543d2e76a091465335bad84d8702a593124.

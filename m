@@ -1,12 +1,12 @@
 From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.21.3 -> 1.21.5
-Date: Fri, 06 Sep 2024 07:07:05 +0000
-Message-ID: <339971.r2285120411@nixpkgs.nixlore.dev>
-In-Reply-To: <339971@nixpkgs.nixlore.dev>
-References: <339971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quisk: 4.2.37 -> 4.2.38
+Date: Fri, 06 Sep 2024 07:07:35 +0000
+Message-ID: <339926.r2285122073@nixpkgs.nixlore.dev>
+In-Reply-To: <339926@nixpkgs.nixlore.dev>
+References: <339926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339971#pullrequestreview-2285120411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339926#pullrequestreview-2285122073
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

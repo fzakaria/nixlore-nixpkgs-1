@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] langchain{-community,core,text-splitters}: update
-Date: Fri, 06 Sep 2024 20:32:43 +0000
-Message-ID: <340049.c2334768609@nixpkgs.nixlore.dev>
-In-Reply-To: <340049@nixpkgs.nixlore.dev>
-References: <340049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.80.1 -> 1.81.0
+Date: Fri, 06 Sep 2024 20:39:13 +0000
+Message-ID: <339854.c2334777088@nixpkgs.nixlore.dev>
+In-Reply-To: <339854@nixpkgs.nixlore.dev>
+References: <339854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340049#issuecomment-2334768609
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#issuecomment-2334777088
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I merged both PRs into this one and bumped `langgraph` to 2.19.
-However, it complained about not being able to import `psycopg_pool`, so I added `psycopg.pool` to the dependencies.
-However, now many tests fail with:
-```
-psycopg.errors.InsufficientPrivilege: permission denied to create database
-```
+Bisected to https://github.com/rust-lang/rust/pull/127866.

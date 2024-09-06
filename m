@@ -1,41 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] qutebrowser: 3.2.0 -> 3.2.1
-Date: Fri, 06 Sep 2024 20:49:48 +0000
-Message-ID: <340193.patch.b8639cd5e905@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] matrix-sliding-sync: 0.99.17 -> 0.99.18
+Date: Fri, 06 Sep 2024 20:49:49 +0000
+Message-ID: <340193.patch.9e8e29d074a0@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/b8639cd5e905267d45d958dde9efe1b68c64284b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/9e8e29d074a017dc860c51a4ee79acd0787a2d46
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56317ad862433053bf405cceb7ac6acb4bae6f0b)
+(cherry picked from commit 482e9e51796546777c2e6f1982cc460a1aa2fe4e)
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index bfb40dc9bc2d..358da2082c0a 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -26,7 +26,7 @@ let
-     stripRoot = false;
+diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+index b0fc3c27f9c2..eaaa3f2292d1 100644
+--- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
++++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-sliding-sync";
+-  version = "0.99.17";
++  version = "0.99.18";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "sliding-sync";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tzhz2Jlhvn2blO5jdWNS++V28kNXmmg+a2BU7g5zTx0=";
++    hash = "sha256-zqqCgmzea25H1wcvgIb4hIV3maReL9tmNxvo9JsSlZk=";
    };
  
--  version = "3.2.0";
-+  version = "3.2.1";
- in
- 
- python3.pkgs.buildPythonApplication {
-@@ -34,7 +34,7 @@ python3.pkgs.buildPythonApplication {
-   inherit version;
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/qutebrowser-${version}.tar.gz";
--    hash = "sha256-4eGRG5VWI2rKpZ0NGYbWFHlvs2Zz0TljwhZYzWSh8DM=";
-+    hash = "sha256-AqevKmxds42HsiWwuEEsgNmDgzXzLQ6KOPbX+804iX0=";
-   };
- 
-   # Needs tox
+   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";

@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eintopf: 0.13.16 -> 0.14.1
-Date: Fri, 06 Sep 2024 00:48:07 +0000
-Message-ID: <336806.merged.1725583687@nixpkgs.nixlore.dev>
-In-Reply-To: <336806@nixpkgs.nixlore.dev>
-References: <336806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] dotnet: infrastructure improvements
+Date: Fri, 06 Sep 2024 03:01:31 +0000
+Message-ID: <336824.c2333120780@nixpkgs.nixlore.dev>
+In-Reply-To: <336824@nixpkgs.nixlore.dev>
+References: <336824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336806
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336824#issuecomment-2333120780
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aeb223337292f4b6b82818ec605e35c8a8fc9f7.
+I've split some of this stuff into: #339953.
+
+@js6pak patching sounds like an interesting idea.  The PR I referenced has the package overriding mechanism in it, and you can see how it adds the runtime deps specifically for Avalonia.X11.  If that was replaced with assembly patching, it would be more robust.

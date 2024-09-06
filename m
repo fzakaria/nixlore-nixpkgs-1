@@ -1,78 +1,34 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] nixos/smartd: add systembus-notify notifications
-Date: Fri, 06 Sep 2024 20:50:26 +0000
-Message-ID: <340193.patch.bff4a7e9d04b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] linux_xanmod: 6.6.33 -> 6.6.36
+Date: Fri, 06 Sep 2024 20:50:27 +0000
+Message-ID: <340193.patch.098926ba268d@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/bff4a7e9d04b03739f3fa26995fcfeaa4f092799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/098926ba268d5bb1eab71cfcb2d775a3781e0bf7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 20a73ab51d8652b7c5c2ea3683baf981d94e501d)
+(cherry picked from commit ff337215d6145d0e22b684dd414b31d5c359cf6a)
 ---
- nixos/modules/services/monitoring/smartd.nix | 27 ++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
-index 2c05eaad25ac..6fd3b5707ab6 100644
---- a/nixos/modules/services/monitoring/smartd.nix
-+++ b/nixos/modules/services/monitoring/smartd.nix
-@@ -10,6 +10,7 @@ let
-   opt = options.services.smartd;
- 
-   nm = cfg.notifications.mail;
-+  ns = cfg.notifications.systembus-notify;
-   nw = cfg.notifications.wall;
-   nx = cfg.notifications.x11;
- 
-@@ -28,6 +29,12 @@ let
-       ${pkgs.smartmontools}/sbin/smartctl -a -d "$SMARTD_DEVICETYPE" "$SMARTD_DEVICE"
-       } | ${nm.mailer} -i "${nm.recipient}"
-     ''}
-+    ${optionalString ns.enable ''
-+      ${pkgs.dbus}/bin/dbus-send --system \
-+        / net.nuetzlich.SystemNotifications.Notify \
-+        "string:Problem detected with disk: $SMARTD_DEVICESTRING" \
-+        "string:Warning message from smartd is: $SMARTD_MESSAGE"
-+    ''}
-     ${optionalString nw.enable ''
-       {
-       ${pkgs.coreutils}/bin/cat << EOF
-@@ -159,6 +166,24 @@ in
-           };
-         };
- 
-+        systembus-notify = {
-+          enable = mkOption {
-+            default = false;
-+            type = types.bool;
-+            description = ''
-+              Whenever to send systembus-notify notifications.
-+
-+              WARNING: enabling this option (while convenient) should *not* be done on a
-+              machine where you do not trust the other users as it allows any other
-+              local user to DoS your session by spamming notifications.
-+
-+              To actually see the notifications in your GUI session, you need to have
-+              `systembus-notify` running as your user, which this
-+              option handles by enabling {option}`services.systembus-notify`.
-+            '';
-+          };
-+        };
-+
-         wall = {
-           enable = mkOption {
-             default = true;
-@@ -247,6 +272,8 @@ in
-       serviceConfig.ExecStart = "${pkgs.smartmontools}/sbin/smartd ${lib.concatStringsSep " " cfg.extraOptions} --no-fork --configfile=${smartdConf}";
-     };
- 
-+    services.systembus-notify.enable = mkDefault ns.enable;
-+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 8a60abae111f..4babe3eba07f 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.33";
+-    hash = "sha256-3qGxIYNVm2f69rym0Ya1X497G7yRNj3lLCtVgyEZ9yw=";
++    version = "6.6.36";
++    hash = "sha256-8L8e5iP4pvIvgqHmQYhFRCbgLvuFOXr7nkBe0VnuCzw=";
+     variant = "lts";
    };
  
- }

@@ -1,183 +1,124 @@
 From: =?utf-8?q?Yann_B=C3=BCchau?= <nobodyinperson@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] forgejo: nixfmt
-Date: Fri, 06 Sep 2024 11:28:22 +0000
-Message-ID: <340059.patch.cf31f788013d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] forgejo: refactor to ease overriding
+Date: Fri, 06 Sep 2024 11:28:23 +0000
+Message-ID: <340059.patch.c5304f9e9c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <340059@nixpkgs.nixlore.dev>
 References: <340059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340059/commits/cf31f788013d9fd07acad4c5e71fc1f5cea6a3bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340059/commits/c5304f9e9c8cc9756c8618d4a8cac5d6771b67ea
 X-GitHub-Login: nobodyinperson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Introduce new optional arguments to `forgejo/generic.nix`:
+
+- `rev`: git revision to use, will also be included in the version string.
+- `srcOverride`: for overriding the entire forgejo source.
+  Note that `overrideAttrs` does not work for this as the frontend npm
+  package must use the same src as the go module but has its source
+  specified in an un-overridable let-binding.
+- `extraRuntimeInputs`: list of additional packages the forgejo
+  executable should have access to during runtime, e.g. for custom
+  renderers or other extensions (e.g. git-annex).
 ---
- pkgs/by-name/fo/forgejo/generic.nix | 117 ++++++++++++++++++----------
- 1 file changed, 74 insertions(+), 43 deletions(-)
+ pkgs/by-name/fo/forgejo/generic.nix | 46 ++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-index a2a1e51850bc..6051eb954922 100644
+index 6051eb954922..bd8dfea65041 100644
 --- a/pkgs/by-name/fo/forgejo/generic.nix
 +++ b/pkgs/by-name/fo/forgejo/generic.nix
-@@ -1,28 +1,30 @@
--{ lts ? false
--, version
--, hash
--, npmDepsHash
--, vendorHash
--, nixUpdateExtraArgs ? [ ]
-+{
-+  lts ? false,
-+  version,
-+  hash,
-+  npmDepsHash,
-+  vendorHash,
-+  nixUpdateExtraArgs ? [ ],
+@@ -1,9 +1,12 @@
+ {
+   lts ? false,
+   version,
++  rev ? null,
++  srcOverride ? null,
+   hash,
+   npmDepsHash,
+   vendorHash,
++  extraRuntimeInputs ? [ ],
+   nixUpdateExtraArgs ? [ ],
  }:
  
--{ bash
--, brotli
--, buildGoModule
--, forgejo
--, git
--, gzip
--, lib
--, makeWrapper
--, nix-update-script
--, nixosTests
--, openssh
--, sqliteSupport ? true
--, xorg
--, runCommand
--, stdenv
--, fetchFromGitea
--, buildNpmPackage
-+{
-+  bash,
-+  brotli,
-+  buildGoModule,
-+  forgejo,
-+  git,
-+  gzip,
-+  lib,
-+  makeWrapper,
-+  nix-update-script,
-+  nixosTests,
-+  openssh,
-+  sqliteSupport ? true,
-+  xorg,
-+  runCommand,
-+  stdenv,
-+  fetchFromGitea,
-+  buildNpmPackage,
+@@ -28,17 +31,23 @@
  }:
  
  let
-@@ -56,11 +58,17 @@ buildGoModule rec {
-     version
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "forgejo";
+-    repo = "forgejo";
+-    rev = "v${version}";
+-    inherit hash;
+-  };
++  versionString = if builtins.isString rev then "${version}-${rev}" else version;
++  src =
++    if !builtins.isNull srcOverride then
++      srcOverride
++    else
++      fetchFromGitea {
++        domain = "codeberg.org";
++        owner = "forgejo";
++        repo = "forgejo";
++        rev = if builtins.isString rev then rev else "v${version}";
++        inherit hash;
++      };
+ 
+   frontend = buildNpmPackage {
+     pname = "forgejo-frontend";
+-    inherit src version npmDepsHash;
++    version = versionString;
++    inherit src npmDepsHash;
+ 
+     patches = [
+       ./package-json-npm-build-frontend.patch
+@@ -54,8 +63,8 @@ in
+ buildGoModule rec {
+   pname = "forgejo" + lib.optionalString lts "-lts";
+ 
++  version = versionString;
+   inherit
+-    version
      src
      vendorHash
--  ;
-+    ;
- 
--  subPackages = [ "." "contrib/environment-to-ini" ];
-+  subPackages = [
-+    "."
-+    "contrib/environment-to-ini"
-+  ];
- 
--  outputs = [ "out" "data" ];
-+  outputs = [
-+    "out"
-+    "data"
-+  ];
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -79,7 +87,10 @@ buildGoModule rec {
-     substituteInPlace modules/setting/server.go --subst-var data
-   '';
- 
--  tags = lib.optionals sqliteSupport [ "sqlite" "sqlite_unlock_notify" ];
-+  tags = lib.optionals sqliteSupport [
-+    "sqlite"
-+    "sqlite_unlock_notify"
-+  ];
- 
+     ;
+@@ -95,12 +104,12 @@ buildGoModule rec {
    ldflags = [
      "-s"
-@@ -124,29 +135,44 @@ buildGoModule rec {
-     mkdir -p $out
-     cp -R ./options/locale $out/locale
-     wrapProgram $out/bin/gitea \
--      --prefix PATH : ${lib.makeBinPath [ bash git gzip openssh ]}
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          bash
-+          git
-+          gzip
-+          openssh
-+        ]
-+      }
+     "-w"
+-    "-X main.Version=${version}"
++    "-X main.Version=${versionString}"
+     "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
+   ];
+ 
+   preConfigure = ''
+-    export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)"
++    export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${versionString} make show-version-api)"
    '';
  
-   # $data is not available in goModules.drv
--  overrideModAttrs = (_: {
--    postPatch = null;
--  });
-+  overrideModAttrs = (
-+    _: {
-+      postPatch = null;
-+    }
-+  );
+   preCheck = ''
+@@ -136,12 +145,15 @@ buildGoModule rec {
+     cp -R ./options/locale $out/locale
+     wrapProgram $out/bin/gitea \
+       --prefix PATH : ${
+-        lib.makeBinPath [
+-          bash
+-          git
+-          gzip
+-          openssh
+-        ]
++        lib.makeBinPath (
++          [
++            bash
++            git
++            gzip
++            openssh
++          ]
++          ++ extraRuntimeInputs
++        )
+       }
+   '';
  
-   passthru = {
-     # allow nix-update to handle npmDepsHash
-     inherit (frontend) npmDeps;
- 
--    data-compressed = runCommand "forgejo-data-compressed" {
--      nativeBuildInputs = [ brotli xorg.lndir ];
--    } ''
--      mkdir $out
--      lndir ${forgejo.data}/ $out/
--
--      # Create static gzip and brotli files
--      find -L $out -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' \
--        -exec gzip --best --keep --force {} ';' \
--        -exec brotli --best --keep --no-copy-stat {} ';'
--    '';
-+    data-compressed =
-+      runCommand "forgejo-data-compressed"
-+        {
-+          nativeBuildInputs = [
-+            brotli
-+            xorg.lndir
-+          ];
-+        }
-+        ''
-+          mkdir $out
-+          lndir ${forgejo.data}/ $out/
-+
-+          # Create static gzip and brotli files
-+          find -L $out -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' \
-+            -exec gzip --best --keep --force {} ';' \
-+            -exec brotli --best --keep --no-copy-stat {} ';'
-+        '';
- 
-     tests = if lts then nixosTests.forgejo-lts else nixosTests.forgejo;
-     updateScript = nix-update-script { extraArgs = nixUpdateExtraArgs; };
-@@ -157,7 +183,12 @@ buildGoModule rec {
-     homepage = "https://forgejo.org";
-     changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/${src.rev}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ emilylange urandom bendlas adamcstephens ];
-+    maintainers = with lib.maintainers; [
-+      emilylange
-+      urandom
-+      bendlas
-+      adamcstephens
-+    ];
-     broken = stdenv.isDarwin;
-     mainProgram = "gitea";
-   };

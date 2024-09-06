@@ -1,17 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
-Date: Fri, 06 Sep 2024 17:39:26 +0000
-Message-ID: <339953.rc1747496713@nixpkgs.nixlore.dev>
-In-Reply-To: <339953.patch.cc9c59c4780a@nixpkgs.nixlore.dev>
-References: <339953@nixpkgs.nixlore.dev> <339953.patch.cc9c59c4780a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kaleido Re-enable on Darwin
+Date: Fri, 06 Sep 2024 17:39:51 +0000
+Message-ID: <339876.c2334530086@nixpkgs.nixlore.dev>
+In-Reply-To: <339876@nixpkgs.nixlore.dev>
+References: <339876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#discussion_r1747496713
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339876#issuecomment-2334530086
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+I was actually wrong – you used `lib.optional` without the `lib.optionals`, so it was either an empty list or a list of one element, containing a list with those three elements. (`lib.optional stdenv.isDarwin Cocoa` is the same as `lib.optionals stdenv.isDarwin [ Cocoa ]`; I try to always use the latter because of how easy it is to mess up with `lib.optional stdenv.isDarwin [ Cocoa ]`.)
 
-Should `fetchNupkg` be added to the docs, or would you prefer it incubate for a bit first?
+But the basic issue there was just one of parsing: `[ a b c ]` is different from `[ (a b c) ]`. `lib.optionals stdenv.isLinux [ (callPackage …) ]` would have done what you intended, although still perhaps not what you want (since using a list there is still a little odd, although it would I think have basically worked).
+
+Will merge after ofborg is happy on Linux (ping me if I lose track).

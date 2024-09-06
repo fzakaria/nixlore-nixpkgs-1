@@ -1,27 +1,15 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "shaver" <shaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autogluon: init at version 1.1.1
-Date: Fri, 06 Sep 2024 18:20:28 +0000
-Message-ID: <340011.rc1747545686@nixpkgs.nixlore.dev>
-In-Reply-To: <340011.rc1746989367@nixpkgs.nixlore.dev>
-References: <340011@nixpkgs.nixlore.dev> <340011.rc1746989367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspipe: 2.11 -> 2.14
+Date: Fri, 06 Sep 2024 18:21:37 +0000
+Message-ID: <339954.c2334595775@nixpkgs.nixlore.dev>
+In-Reply-To: <339954@nixpkgs.nixlore.dev>
+References: <339954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340011#discussion_r1747545686
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339954#issuecomment-2334595775
+X-GitHub-Login: shaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autogluon/package.nix b/pkgs/by-name/au/autogluon/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +  # Specify which Python imports to check to verify the installation
-> +  pythonImportsCheck = [ "autogluon" ];
-> +
-> +  # Package metadata
-> +  meta = with lib; {
-> +    description = "AutoGluon: AutoML Toolkit for Deep Learning";
-> +    homepage = "https://github.com/autogluon/autogluon";
-> +
-
-You are right, my bad
+There's also this PR opened 20 days ago, though it's waiting for review and it looks like yours doesn't need it: https://github.com/NixOS/nixpkgs/pull/335194

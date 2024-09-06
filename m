@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tippecanoe: 2.60.0 -> 2.62.0
-Date: Fri, 06 Sep 2024 14:39:56 +0000
-Message-ID: <339969.merged.1725633596@nixpkgs.nixlore.dev>
-In-Reply-To: <339969@nixpkgs.nixlore.dev>
-References: <339969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unl0kr: add settings to the unl0kr module
+Date: Fri, 06 Sep 2024 14:55:14 +0000
+Message-ID: <339787.c2334241810@nixpkgs.nixlore.dev>
+In-Reply-To: <339787@nixpkgs.nixlore.dev>
+References: <339787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339969
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339787#issuecomment-2334241810
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeedf03ed2e38c05ff9ee216faf60acafde51ce3.
+@hustlerone Do not include merge commit in PR. Rebase instead.

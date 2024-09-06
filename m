@@ -1,53 +1,49 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zfs: move maintainer adamcstephens to 2.2 only
-Date: Fri, 06 Sep 2024 12:32:36 +0000
-Message-ID: <340074.patch.6161f0ce0707@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zfs_2_2: 2.2.4 -> 2.2.5
+Date: Fri, 06 Sep 2024 12:32:37 +0000
+Message-ID: <340074.patch.33cd2ebbc098@nixpkgs.nixlore.dev>
 In-Reply-To: <340074@nixpkgs.nixlore.dev>
 References: <340074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340074/commits/6161f0ce070789785dd46dd56de4acee72cb8c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340074/commits/33cd2ebbc098f25b356a1f2c6007dcba6f36245f
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a65001e9994e9c54ecd4c3e54f01b39c27834e2c)
+Diff: https://github.com/openzfs/zfs/compare/zfs-2.2.4...zfs-2.2.5
+
+Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.2.5
+
+(cherry picked from commit 8d0db928289e0d3fd8fbefad0a15b3e6c734fb2e)
 ---
- pkgs/os-specific/linux/zfs/2_2.nix     | 3 +++
- pkgs/os-specific/linux/zfs/generic.nix | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/zfs/2_2.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
-index 6504294a597f..5873a73bf9db 100644
+index 5873a73bf9db..9e3fde0780f0 100644
 --- a/pkgs/os-specific/linux/zfs/2_2.nix
 +++ b/pkgs/os-specific/linux/zfs/2_2.nix
-@@ -1,6 +1,7 @@
- { callPackage
- , kernel ? null
- , stdenv
-+, lib
- , linuxKernel
- , nixosTests
- , ...
-@@ -26,5 +27,7 @@ callPackage ./generic.nix args {
-     nixosTests.zfs.series_2_2
-   ];
+@@ -15,12 +15,12 @@ callPackage ./generic.nix args {
+   # this attribute is the correct one for this package.
+   kernelModuleAttribute = "zfs_2_2";
+   # check the release notes for compatible kernels
+-  kernelCompatible = kernel.kernelOlder "6.9";
++  kernelCompatible = kernel.kernelOlder "6.10";
  
-+  maintainers = with lib.maintainers; [ adamcstephens amarshall ];
-+
-   hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
+   latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+ 
+   # this package should point to the latest release.
+-  version = "2.2.4";
++  version = "2.2.5";
+ 
+   tests = [
+     nixosTests.zfs.installer
+@@ -29,5 +29,5 @@ callPackage ./generic.nix args {
+ 
+   maintainers = with lib.maintainers; [ adamcstephens amarshall ];
+ 
+-  hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
++  hash = "sha256-BkwcNPk+jX8CXp5xEVrg4THof7o/5j8RY2SY6+IPNTg=";
  }
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index c0ff834cb34a..a7264a3ded59 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -30,7 +30,7 @@ let
-   , isUnstable ? false
-   , latestCompatibleLinuxPackages
-   , kernelCompatible ? null
--  , maintainers ? (with lib.maintainers; [ amarshall adamcstephens ])
-+  , maintainers ? (with lib.maintainers; [ amarshall ])
-   , tests
-   }@innerArgs:
- 

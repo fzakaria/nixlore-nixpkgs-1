@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: disable flaky tests
-Date: Fri, 06 Sep 2024 09:07:20 +0000
-Message-ID: <340031.c2333606876@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2024 09:07:28 +0000
+Message-ID: <340031.c2333607296@nixpkgs.nixlore.dev>
 In-Reply-To: <340031@nixpkgs.nixlore.dev>
 References: <340031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340031#issuecomment-2333606876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340031#issuecomment-2333607296
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340031` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 340031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built:
 

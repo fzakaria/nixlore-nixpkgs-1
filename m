@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
-Date: Fri, 06 Sep 2024 19:40:48 +0000
-Message-ID: <337331.c2334702686@nixpkgs.nixlore.dev>
-In-Reply-To: <337331@nixpkgs.nixlore.dev>
-References: <337331@nixpkgs.nixlore.dev>
+Subject: Re: KDE ISO Image Writer Unstable, is broken
+Date: Fri, 06 Sep 2024 19:52:21 +0000
+Message-ID: <337352.c2334717409@nixpkgs.nixlore.dev>
+In-Reply-To: <337352@nixpkgs.nixlore.dev>
+References: <337352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#issuecomment-2334702686
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337352#issuecomment-2334717409
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Kindly add this to your merge queue.
+Seems to be an upstream issue: https://bugs.kde.org/show_bug.cgi?id=445036

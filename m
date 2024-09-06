@@ -1,33 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2024.2.1.4 -> 2024.2.1.5
+Subject: [PATCH 1/2] mbedtls: 3.6.0 -> 3.6.1
 Date: Fri, 06 Sep 2024 06:57:45 +0000
-Message-ID: <340002.patch.63c1a4d62c30@nixpkgs.nixlore.dev>
-In-Reply-To: <340002@nixpkgs.nixlore.dev>
-References: <340002@nixpkgs.nixlore.dev>
+Message-ID: <340003.patch.e15a8972864d@nixpkgs.nixlore.dev>
+In-Reply-To: <340003@nixpkgs.nixlore.dev>
+References: <340003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340002/commits/63c1a4d62c3073a127f176d68508d3572527bb30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340003/commits/e15a8972864d48442ae298646f74da3a2e019c68
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.1
+Fixes CVE-2024-45157, CVE-2024-45158, CVE-2024-45159
 ---
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mbedtls/3.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 68c5b6799f6d..a394baced75d 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -17,8 +17,8 @@ let
-     sha256Hash = "sha256-Qn5NNW2Rt6f9QiEUamIumme45uUVeTiMJ/9niAC6ilM=";
-   };
-   latestVersion = {
--    version = "2024.2.1.4"; # "Android Studio Ladybug | 2024.2.1 Canary 8"
--    sha256Hash = "sha256-H2NN6/ywQCMunX1mk0gbgEoY75gHV+fpru+mZNe9fpk=";
-+    version = "2024.2.1.5"; # "Android Studio Ladybug | 2024.2.1 Canary 9"
-+    sha256Hash = "sha256-0F07jcsutarm464ahgo9hDh1jHo2aDEpIz5r9bxmNZw=";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
+index d672e218f577..f8f53522db13 100644
+--- a/pkgs/development/libraries/mbedtls/3.nix
++++ b/pkgs/development/libraries/mbedtls/3.nix
+@@ -1,18 +1,6 @@
+-{ callPackage
+-, fetchpatch
+-}:
++{ callPackage }:
+ 
+ callPackage ./generic.nix {
+-  version = "3.6.0";
+-  hash = "sha256-tCwAKoTvY8VCjcTPNwS3DeitflhpKHLr6ygHZDbR6wQ=";
+-
+-  patches = [
+-    # https://github.com/Mbed-TLS/mbedtls/pull/9000
+-    # Remove at next version update
+-    (fetchpatch {
+-      name = "fix-darwin-memcpy-error.patch";
+-      url = "https://github.com/Mbed-TLS/mbedtls/commit/b32d7ae0fee2f906be59780b42a0cd4468a39bd1.patch";
+-      hash = "sha256-BTkJs9NEkCl+/Q8EwB/LW9uwF95jQOKWmoCK4B/7/sU=";
+-    })
+-  ];
++  version = "3.6.1";
++  hash = "sha256-SVWz2uOvGIplnBr4g6nwfxKMWVpzdZjusseAhw6GOJ8=";
+ }

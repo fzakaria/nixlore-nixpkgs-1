@@ -1,49 +1,122 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.simple-parsing: init at 0.1.6
-Date: Fri, 06 Sep 2024 15:35:12 +0000
-Message-ID: <340127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.simple-parsing: init at 0.1.6
+Date: Fri, 06 Sep 2024 15:35:13 +0000
+Message-ID: <340127.patch.6b95f3074328@nixpkgs.nixlore.dev>
+In-Reply-To: <340127@nixpkgs.nixlore.dev>
+References: <340127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340127/commits/6b95f3074328ca1d6c2a513898f10ad71c1badae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [simple-parsing](https://github.com/lebrice/SimpleParsing) an argument parsing library.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/simple-parsing/default.nix | 83 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simple-parsing/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340127
-base-commit: 4343294491a2eb698f0807e7016578372ba21ee5
+diff --git a/pkgs/development/python-modules/simple-parsing/default.nix b/pkgs/development/python-modules/simple-parsing/default.nix
+new file mode 100644
+index 000000000000..b263f24ba1d6
+--- /dev/null
++++ b/pkgs/development/python-modules/simple-parsing/default.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++  poetry-dynamic-versioning,
++
++  # dependencies
++  docstring-parser,
++  typing-extensions,
++
++  # optional-dependencies
++  tomli,
++  tomli-w,
++  pyyaml,
++
++  # tests
++  matplotlib,
++  numpy,
++  orion,
++  pytest-benchmark,
++  pytest-regressions,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "simple-parsing";
++  version = "0.1.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "lebrice";
++    repo = "SimpleParsing";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-RDS1sWzaQqXp/0a7dXlUHnd6z+GTIpUN1MnUCTI9LGw=";
++  };
++
++  build-system = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
++  dependencies = [
++    docstring-parser
++    typing-extensions
++  ];
++
++  optional-dependencies = {
++    toml = [
++      tomli
++      tomli-w
++    ];
++    yaml = [ pyyaml ];
++  };
++
++  pythonImportsCheck = [ "simple_parsing" ];
++
++  nativeCheckInputs = [
++    matplotlib
++    numpy
++    orion
++    pytest-benchmark
++    pytest-regressions
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Expected: OrderedDict([('a', 1), ('b', 2), ('c', 5), ('d', 6), ('e', 7)])
++    # Got: OrderedDict({'a': 1, 'b': 2, 'c': 5, 'd': 6, 'e': 7})
++    # https://github.com/lebrice/SimpleParsing/issues/326
++    "simple_parsing.utils.dict_union"
++  ];
++
++  meta = {
++    description = "Simple, Elegant, Typed Argument Parsing with argparse";
++    changelog = "https://github.com/lebrice/SimpleParsing/releases/tag/v${version}";
++    homepage = "https://github.com/lebrice/SimpleParsing";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 49045d27c5b8..bd1254196d4c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14166,6 +14166,8 @@ self: super: with self; {
+ 
+   simber = callPackage ../development/python-modules/simber { };
+ 
++  simple-parsing = callPackage ../development/python-modules/simple-parsing { };
++
+   simple-term-menu = callPackage ../development/python-modules/simple-term-menu { };
+ 
+   simpleaudio = callPackage ../development/python-modules/simpleaudio { };

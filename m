@@ -1,21 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "szaffarano" <szaffarano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve-editor-gui: init at 0.6.1
-Date: Fri, 06 Sep 2024 08:10:57 +0000
-Message-ID: <337931.c2333494335@nixpkgs.nixlore.dev>
-In-Reply-To: <337931@nixpkgs.nixlore.dev>
-References: <337931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bats.libraries.bats-detik: 1.3.0 -> 1.3.2
+Date: Fri, 06 Sep 2024 09:21:25 +0000
+Message-ID: <338040.c2333635196@nixpkgs.nixlore.dev>
+In-Reply-To: <338040@nixpkgs.nixlore.dev>
+References: <338040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337931#issuecomment-2333494335
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338040#issuecomment-2333635196
+X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed to build due to hash mismatch. See https://logs.ofborg.org/?key=nixos/nixpkgs.337931&attempt_id=fe49bc7b-36b7-47de-b3e7-9ad995dd8138
+Hi @brokenpip3 
+I got the following error
 
+```bash
+error: hash mismatch in fixed-output derivation '/nix/store/78c6q771mchdn1p8rdwis10p15jp2y58-source.drv':
+         specified: sha256-Lz5BPKHtgdakKRALPZFFgz91d07Ubk5rUgA+Ep2aoG8=
+            got:    sha256-f8PN+VsUdUXrR9JiQgVuYDy2QgOtaxE8tkkxOUF0uC4=
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/gr7zxkr15372lcvblaraqwyq8szzc5rp-source.drv':
-         specified: sha256-wl6dwKoGan+DrpXk2p1fD/QN/C2qT4h/g3N73gF8sOI=
-            got:    sha256-XWvRiGhfw2NeN1wg7AD9pAzEDSj3a7khoIjEa5Fp42Q=
-```
+
+Is it possible that the hash is wrong or its something related to my environment?
+Thanks

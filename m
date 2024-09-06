@@ -1,15 +1,20 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heliocron: init at 0.8.1
-Date: Fri, 06 Sep 2024 02:18:35 +0000
-Message-ID: <338936.c2333058933@nixpkgs.nixlore.dev>
-In-Reply-To: <338936@nixpkgs.nixlore.dev>
-References: <338936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-unwrapped: 11.17.7 -> 11.17.8
+Date: Fri, 06 Sep 2024 06:33:05 +0000
+Message-ID: <339011.c2333343695@nixpkgs.nixlore.dev>
+In-Reply-To: <339011@nixpkgs.nixlore.dev>
+References: <339011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338936#issuecomment-2333058933
-X-GitHub-Login: TheColorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339011#issuecomment-2333343695
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess I can call myself a nixpkgs maintainer now 😅
+Result of `nixpkgs-review pr 339011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- floorp-unwrapped
+- floorp-unwrapped.debug

@@ -1,17 +1,15 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_duplicati:_2.0.7.1_=E2=86=92_2.0.8.1?=
-Date: Fri, 06 Sep 2024 18:42:24 +0000
-Message-ID: <340085.r2286948335@nixpkgs.nixlore.dev>
-In-Reply-To: <340085@nixpkgs.nixlore.dev>
-References: <340085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: expose script as top level package
+Date: Fri, 06 Sep 2024 18:43:46 +0000
+Message-ID: <340162.c2334625889@nixpkgs.nixlore.dev>
+In-Reply-To: <340162@nixpkgs.nixlore.dev>
+References: <340162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340085#pullrequestreview-2286948335
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340162#issuecomment-2334625889
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: starsep <starsep@users.noreply.github.com>
+CC @aszlig, who initially wrote autoPatchelfHook and `@layus` (who is already pinged) because of the Python port

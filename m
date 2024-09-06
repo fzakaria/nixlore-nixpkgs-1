@@ -1,45 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.pdoc: 14.5.0 -> 14.5.1
-Date: Fri, 06 Sep 2024 20:50:22 +0000
-Message-ID: <340193.patch.f033f9e64e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Merge pull request #323592 from NixOS/backport-323521-to-release-24.05
+Date: Fri, 06 Sep 2024 20:50:23 +0000
+Message-ID: <340193.patch.059faf39bbab@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/f033f9e64e8fc37751313bdd0935ba4ddaa13ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/059faf39bbabb8dbecd71ffc03ede5b703304226
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-38256.
-
-Changelog:
-https://github.com/mitmproxy/pdoc/blob/v14.5.1/CHANGELOG.md
-(cherry picked from commit 0c72e18a0c6a4abeb0fcd1abdbfbc8a757d47ad8)
----
- pkgs/development/python-modules/pdoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
-index 43ef11bebd58..c1657025e0a6 100644
---- a/pkgs/development/python-modules/pdoc/default.nix
-+++ b/pkgs/development/python-modules/pdoc/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pdoc";
--  version = "14.5.0";
-+  version = "14.5.1";
-   disabled = pythonOlder "3.8";
- 
-   pyproject = true;
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "mitmproxy";
-     repo = "pdoc";
-     rev = "v${version}";
--    hash = "sha256-lie+lPUVWVgbSGC09gMmy4Z2BdC2CHFYQ60isExvhSk=";
-+    hash = "sha256-YtoY/Sp9r6yIviXFKPYc+N8PjfKX+cZxtCZmR6fr1Tc=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+[nixlore: commit 059faf39bbabb8dbecd71ffc03ede5b703304226 is a merge and has no patch of its own.]

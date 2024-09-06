@@ -1,17 +1,15 @@
-From: "krostar" <krostar@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gci: 0.13.4 -> 0.13.5
-Date: Fri, 06 Sep 2024 14:34:41 +0000
-Message-ID: <339548.r2286439453@nixpkgs.nixlore.dev>
-In-Reply-To: <339548@nixpkgs.nixlore.dev>
-References: <339548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: 2.5.0 -> 2.6.0
+Date: Fri, 06 Sep 2024 14:39:35 +0000
+Message-ID: <339213.c2334211502@nixpkgs.nixlore.dev>
+In-Reply-To: <339213@nixpkgs.nixlore.dev>
+References: <339213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339548#pullrequestreview-2286439453
-X-GitHub-Login: krostar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339213#issuecomment-2334211502
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: krostar <krostar@users.noreply.github.com>
+Thank you for reviewing and merging :)

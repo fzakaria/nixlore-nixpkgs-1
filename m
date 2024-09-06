@@ -1,15 +1,38 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] Merge pull request #323592 from NixOS/backport-323521-to-release-24.05
-Date: Fri, 06 Sep 2024 20:50:23 +0000
-Message-ID: <340193.patch.059faf39bbab@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] arc-browser: 1.48.2-51225 -> 1.49.0-51346
+Date: Fri, 06 Sep 2024 20:50:24 +0000
+Message-ID: <340193.patch.590d9474b68d@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/059faf39bbabb8dbecd71ffc03ede5b703304226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/590d9474b68d90bcd9a46a661ea76529ca18bd3f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 059faf39bbabb8dbecd71ffc03ede5b703304226 is a merge and has no patch of its own.]
+Changelog:https://arc.net/e/6FEF79EA-4445-4691-9B04-FAAB1CA1C9D4
+(cherry picked from commit 6e7be5e680cfc4e8dca76b268f80cf8f593fa34f)
+---
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index 84683435f4ee..afcd89b3669e 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.48.2-51225";
++  version = "1.49.0-51346";
+ 
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-8VukOTt94nstaGRuTQg32HNPEaGBQtJGqRYgKLSD/TY=";
++    hash = "sha256-XrFDYzRUGCSyM8E+zHK/OZMKWYI9kCxUQ2TI98htPWk=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];

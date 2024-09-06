@@ -1,49 +1,75 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghc910 05/09 fixes of some packages
-Date: Fri, 06 Sep 2024 14:57:41 +0000
-Message-ID: <340116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghc910: fixed some packages
+Date: Fri, 06 Sep 2024 14:57:42 +0000
+Message-ID: <340116.patch.a46668992ced@nixpkgs.nixlore.dev>
+In-Reply-To: <340116@nixpkgs.nixlore.dev>
+References: <340116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340116/commits/a46668992ced17930e731494019155fb5e380ec2
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-this is me upstreaming the fixes i used on my flake, the changes are all in one commit but if neccessary i can split either per type of fix or per package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixed auto-update, http2, network-control, network-run and time-manager
+by choosing different version.
+fixed dejafu and tasty-coverage by jailbreaking.
+fixed bsb-http-chunked, hinotify and warp by disabling test suite.
 ---
+ .../haskell-modules/configuration-ghc-9.10.x.nix       | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340116
-base-commit: 968501d81d6f226ec4e04d0523a561de2ae3deae
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index 0dd47690b4dc..665cfecb26aa 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -67,14 +67,18 @@ self: super: {
+   aeson = doDistribute self.aeson_2_2_3_0;
+   apply-refact = doDistribute self.apply-refact_0_14_0_0;
+   attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_2_0;
++  auto-update = super.auto-update_0_2_1;
+   extensions = doDistribute self.extensions_0_1_0_2;
+   fourmolu = doDistribute self.fourmolu_0_16_2_0;
+   hashable = doDistribute self.hashable_1_4_7_0;
+   integer-conversion = doDistribute self.integer-conversion_0_1_1;
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_1_20240511;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
++  http2 = super.http2_5_3_4;
+   lens = doDistribute self.lens_5_3_2;
+   lukko = doDistribute self.lukko_0_1_2;
++  network-control = super.network-control_0_1_3;
++  network-run = super.network-run_0_4_0;
+   ormolu = doDistribute self.ormolu_0_7_7_0;
+   primitive = doDistribute (dontCheck self.primitive_0_9_0_0); # tests introduce a recursive dependency via hspec
+   quickcheck-instances = doDistribute self.quickcheck-instances_0_3_31;
+@@ -82,6 +86,7 @@ self: super: {
+   rerebase = doDistribute self.rerebase_1_21_1;
+   scientific = doDistribute self.scientific_0_3_8_0;
+   semirings = doDistribute self.semirings_0_7;
++  time-manager = super.time-manager_0_1_0;
+   th-abstraction = doDistribute self.th-abstraction_0_7_0_0;
+   uuid-types = doDistribute self.uuid-types_1_0_6;
+ 
+@@ -101,9 +106,11 @@ self: super: {
+   #
+   base64 = doJailbreak super.base64; # base <4.20
+   commutative-semigroups = doJailbreak super.commutative-semigroups; # base <4.20
++  dejafu = doJailbreak super.dejafu; # containers <0.7
+   floskell = doJailbreak super.floskell; # base <4.20
+   lucid = doJailbreak super.lucid; # base <4.20
+   tar = doJailbreak super.tar; # base <4.20
++  tasty-coverage = doJailbreak super.tasty-coverage; # base <4.20, filepath <1.5
+   tree-diff = doJailbreak super.tree-diff; # base <4.20
+   time-compat = doJailbreak super.time-compat; # base <4.20
+ 
+@@ -123,6 +130,9 @@ self: super: {
+   lukko_0_1_2 = dontCheck super.lukko_0_1_2; # doesn't compile with tasty ==1.4.*
+   resolv = dontCheck super.resolv; # doesn't compile with filepath ==1.5.*
+   primitive-unlifted = dontCheck super.primitive-unlifted; # doesn't compile with primitive ==0.9.*
++  bsb-http-chunked = pkgs.haskell.lib.dontCheck super.bsb-http-chunked; # https://github.com/sjakobi/bsb-http-chunked/issues/45
++  hinotify = pkgs.haskell.lib.dontCheck super.hinotify; # https://github.com/kolmodin/hinotify/issues/38
++  warp = pkgs.haskell.lib.dontCheck super.warp_3_4_1; # test suite assumes it can freely call curl
+ 
+   haskell-language-server = disableCabalFlag "retrie" (disableCabalFlag "hlint" (disableCabalFlag "stylishhaskel" (super.haskell-language-server.override {stylish-haskell = null;retrie = null;apply-refact=null;hlint = null;})));
+ 

@@ -1,171 +1,453 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] buildDotnetModule: use individual dependencies for nugetDeps
-Date: Fri, 06 Sep 2024 02:13:09 +0000
-Message-ID: <339953.patch.cc9c59c4780a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] dotnetCorePackages.fetchNupkg: override avalonia.x11 to find native libs
+Date: Fri, 06 Sep 2024 02:13:10 +0000
+Message-ID: <339953.patch.e6c700ed11f9@nixpkgs.nixlore.dev>
 In-Reply-To: <339953@nixpkgs.nixlore.dev>
 References: <339953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953/commits/cc9c59c4780a097ef7b988daeb118269e73d4730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953/commits/e6c700ed11f9a398930b757449f01753b01d810f
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/dotnet.section.md    |  2 +-
- .../build-dotnet-global-tool/default.nix      | 18 ++++++------
- .../dotnet/build-dotnet-module/default.nix    | 28 ++++++++-----------
- .../python-modules/clr-loader/default.nix     |  3 +-
- .../python-modules/pythonnet/default.nix      |  2 +-
- 5 files changed, 24 insertions(+), 29 deletions(-)
+ pkgs/applications/audio/openutau/default.nix  |  6 ---
+ .../git-credential-manager/default.nix        |  8 +--
+ .../dotnet/fetch-nupkg/overrides.nix          | 49 +++++++++++++------
+ .../be/beatsabermodmanager/package.nix        |  9 ----
+ pkgs/by-name/bl/blendfarm/package.nix         |  6 ---
+ pkgs/by-name/kn/knossosnet/package.nix        |  3 +-
+ pkgs/by-name/li/libation/package.nix          | 14 ------
+ pkgs/by-name/lu/lumafly/package.nix           |  6 ---
+ pkgs/by-name/ne/nexusmods-app/package.nix     |  9 ----
+ pkgs/by-name/re/retrospy/package.nix          | 11 -----
+ pkgs/by-name/ry/ryujinx/package.nix           | 12 -----
+ .../space-station-14-launcher.nix             | 14 ------
+ pkgs/tools/games/scarab/default.nix           |  6 ---
+ .../networking/mqttmultimeter/default.nix     |  4 --
+ 14 files changed, 37 insertions(+), 120 deletions(-)
 
-diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-index cdacec1c3a5e..2cbb7ea45d98 100644
---- a/doc/languages-frameworks/dotnet.section.md
-+++ b/doc/languages-frameworks/dotnet.section.md
-@@ -93,7 +93,7 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
- To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
+diff --git a/pkgs/applications/audio/openutau/default.nix b/pkgs/applications/audio/openutau/default.nix
+index bb5c43f29fb7..f797215b607b 100644
+--- a/pkgs/applications/audio/openutau/default.nix
++++ b/pkgs/applications/audio/openutau/default.nix
+@@ -5,9 +5,6 @@
+ , dotnetCorePackages
+ , dbus
+ , fontconfig
+-, libICE
+-, libSM
+-, libX11
+ , portaudio
+ }:
  
- * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
--* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
-+* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. For compatibility, if the argument is a list of derivations, they will be added to `buildInputs`.
- ::: {.note}
- For more detail about managing the `deps.nix` file, see [Generating and updating NuGet dependencies](#generating-and-updating-nuget-dependencies)
- :::
-diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-index 466c1972899c..2177000c3627 100644
---- a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-@@ -1,4 +1,4 @@
--{ buildDotnetModule, emptyDirectory, mkNugetDeps, dotnet-sdk }:
-+{ buildDotnetModule, emptyDirectory, fetchNupkg, dotnet-sdk }:
+@@ -32,9 +29,6 @@ buildDotnetModule rec {
  
- { pname
- , version
-@@ -23,13 +23,15 @@ buildDotnetModule (args // {
+   runtimeDeps = [
+     dbus
+-    libICE
+-    libSM
+-    libX11
+     portaudio
+   ];
  
-   src = emptyDirectory;
+diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
+index fb70c4b71888..c9df6aff549a 100644
+--- a/pkgs/applications/version-management/git-credential-manager/default.nix
++++ b/pkgs/applications/version-management/git-credential-manager/default.nix
+@@ -2,21 +2,16 @@
+ , fetchFromGitHub
+ , buildDotnetModule
+ , dotnetCorePackages
+-, libX11
+-, libICE
+-, libSM
+ , libsecret
+ , git
+ , git-credential-manager
+ , gnupg
+ , pass
+ , testers
+-, withGuiSupport ? true
+ , withLibsecretSupport ? true
+ , withGpgSupport ? true
+ }:
  
--  nugetDeps = mkNugetDeps {
--    name = pname;
--    nugetDeps = { fetchNuGet }: [
--      (fetchNuGet { pname = nugetName; inherit version; sha256 = nugetSha256; hash = nugetHash; })
--    ] ++ (nugetDeps fetchNuGet);
--    installable = true;
--  };
-+  buildInputs = [
-+    (fetchNupkg {
-+      pname = nugetName;
-+      inherit version;
-+      sha256 = nugetSha256;
-+      hash = nugetHash;
-+      installable = true;
-+    })
-+  ];
+-assert withLibsecretSupport -> withGuiSupport;
+ buildDotnetModule rec {
+   pname = "git-credential-manager";
+   version = "2.5.1";
+@@ -36,8 +31,7 @@ buildDotnetModule rec {
+   executables = [ "git-credential-manager" ];
  
-   dotnetGlobalTool = true;
- 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index 82e900360ebc..412747733bd6 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -7,7 +7,7 @@
-   writeShellScript,
-   makeWrapper,
+   runtimeDeps =
+-    lib.optionals withGuiSupport [ libX11 libICE libSM ]
+-    ++ lib.optional withLibsecretSupport libsecret;
++    lib.optional withLibsecretSupport libsecret;
+   makeWrapperArgs = [
+     "--prefix PATH : ${lib.makeBinPath ([ git ] ++ lib.optionals withGpgSupport [ gnupg pass ])}"
+   ];
+diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+index 384505a65cd2..f4bc1976e0eb 100644
+--- a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
++++ b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+@@ -3,7 +3,11 @@
    dotnetCorePackages,
--  mkNugetDeps,
-+  fetchNupkg,
-   nuget-to-nix,
-   cacert,
-   unzip,
-@@ -112,16 +112,16 @@ let
-       _nugetDeps =
-         if (nugetDeps != null) then
-           if lib.isDerivation nugetDeps then
-+            [ nugetDeps ]
-+          else if lib.isList nugetDeps then
-             nugetDeps
-           else
--            mkNugetDeps {
--              inherit (finalAttrs.finalPackage) name;
--              sourceFile = nugetDeps;
--            }
-+            assert (lib.isPath nugetDeps);
-+            callPackage nugetDeps { fetchNuGet = fetchNupkg; }
-         else
--          throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
-+          [ ];
+   fontconfig,
+   lib,
++  libICE,
++  libSM,
++  libX11,
+   stdenv,
++  writeText,
+ }:
+ {
+   # e.g.
+@@ -13,22 +17,39 @@
+   #     buildInputs = old.buildInputs or [ ] ++ [ hello ];
+   #   });
  
--      nugetDepsFile = _nugetDeps.sourceFile;
-+      nugetDepsFile = if lib.isPath nugetDeps then nugetDeps else null;
++  "Avalonia.X11" =
++    package:
++    package.overrideAttrs (
++      old:
++      lib.optionalAttrs (!stdenv.isDarwin) {
++        setupHook = writeText "setupHook.sh" ''
++          prependToVar dotnetRuntimeDeps \
++            "${lib.getLib libICE}" \
++            "${lib.getLib libSM}" \
++            "${lib.getLib libX11}"
++        '';
++      }
++    );
++
+   "SkiaSharp.NativeAssets.Linux" =
+     package:
+-    package.overrideAttrs (old: {
+-      nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ autoPatchelfHook ];
++    package.overrideAttrs (
++      old:
++      lib.optionalAttrs stdenv.isLinux {
++        nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ autoPatchelfHook ];
  
-       inherit (dotnetCorePackages) systemToDotnetRid;
-     in
-@@ -183,13 +183,7 @@ let
-         yq
-       ];
+-      buildInputs = old.buildInputs or [ ] ++ [ fontconfig ];
++        buildInputs = old.buildInputs or [ ] ++ [ fontconfig ];
  
--      buildInputs =
--        args.buildInputs or [ ]
--        ++ [
--          dotnet-sdk.packages
--          _nugetDeps
--        ]
--        ++ projectReferences;
-+      buildInputs = args.buildInputs or [ ] ++ [ dotnet-sdk.packages ] ++ _nugetDeps ++ projectReferences;
+-      preInstall =
+-        old.preInstall or ""
+-        + ''
+-          cd runtimes
+-          for platform in *; do
+-            [[ $platform == "${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}" ]] ||
+-              rm -r "$platform"
+-          done
+-          cd - >/dev/null
+-        '';
+-    });
++        preInstall =
++          old.preInstall or ""
++          + ''
++            cd runtimes
++            for platform in *; do
++              [[ $platform == "${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}" ]] ||
++                rm -r "$platform"
++            done
++            cd - >/dev/null
++          '';
++      }
++    );
+ }
+diff --git a/pkgs/by-name/be/beatsabermodmanager/package.nix b/pkgs/by-name/be/beatsabermodmanager/package.nix
+index a44d30f7fa70..e11f60c39508 100644
+--- a/pkgs/by-name/be/beatsabermodmanager/package.nix
++++ b/pkgs/by-name/be/beatsabermodmanager/package.nix
+@@ -5,10 +5,6 @@
  
-       # Parse the version attr into a format acceptable for the Version msbuild property
-       # The actual version attr is saved in InformationalVersion, which accepts an arbitrary string
-@@ -233,13 +227,13 @@ let
-         {
-           nugetDeps = _nugetDeps;
-         }
--        // lib.optionalAttrs (!lib.isDerivation nugetDeps) {
-+        // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) {
-           fetch-deps =
-             let
-               pkg = finalAttrs.finalPackage.overrideAttrs (
-                 old:
-                 {
--                  buildInputs = lib.remove _nugetDeps old.buildInputs;
-+                  buildInputs = lib.subtractLists _nugetDeps old.buildInputs;
-                   keepNugetConfig = true;
-                 }
-                 // lib.optionalAttrs (runtimeId == null) {
-@@ -258,7 +252,7 @@ let
-                   # Note that toString is necessary here as it results in the path at
-                   # eval time (i.e. to the file in your local Nixpkgs checkout) rather
-                   # than the Nix store path of the path after it's been imported.
--                  if lib.isPath nugetDepsFile && !lib.hasPrefix "${builtins.storeDir}/" (toString nugetDepsFile) then
-+                  if lib.isPath nugetDeps && !lib.isStorePath nugetDepsFile then
-                     toString nugetDepsFile
-                   else
-                     ''$(mktemp -t "${finalAttrs.pname ? finalAttrs.finalPackage.name}-deps-XXXXXX.nix")'';
-diff --git a/pkgs/development/python-modules/clr-loader/default.nix b/pkgs/development/python-modules/clr-loader/default.nix
-index 6b3d2c3faa39..583cf34320e4 100644
---- a/pkgs/development/python-modules/clr-loader/default.nix
-+++ b/pkgs/development/python-modules/clr-loader/default.nix
-@@ -38,8 +38,7 @@ buildPythonPackage {
+   dotnetCorePackages,
  
-   buildInputs = [
-     dotnetCorePackages.sdk_6_0.packages
--    dotnet-build.nugetDeps
+-  libX11,
+-  libICE,
+-  libSM,
+-
+   xdg-utils,
+ }:
+ 
+@@ -37,11 +33,6 @@ buildDotnetModule rec {
+ 
+   nugetDeps = ./deps.nix;
+ 
+-  runtimeDeps = [
+-    libX11
+-    libICE
+-    libSM
 -  ];
-+  ] ++ dotnet-build.nugetDeps;
+ 
+   # Required for OneClick
+   makeWrapperArgs = [
+diff --git a/pkgs/by-name/bl/blendfarm/package.nix b/pkgs/by-name/bl/blendfarm/package.nix
+index ba7bfc21af3c..4eeabc18efaf 100644
+--- a/pkgs/by-name/bl/blendfarm/package.nix
++++ b/pkgs/by-name/bl/blendfarm/package.nix
+@@ -6,9 +6,6 @@
+   dotnetCorePackages,
+   xz,
+   pcre,
+-  libX11,
+-  libICE,
+-  libSM,
+   autoPatchelfHook,
+   bintools,
+   fixDarwinDylibNames,
+@@ -77,9 +74,6 @@ buildDotnetModule rec {
+   runtimeDeps = [
+     xz
+     pcre
+-    libX11
+-    libICE
+-    libSM
+     libgdiplus
+     glib
+     libXrandr
+diff --git a/pkgs/by-name/kn/knossosnet/package.nix b/pkgs/by-name/kn/knossosnet/package.nix
+index ab767a89300d..7abcb75f3c9a 100644
+--- a/pkgs/by-name/kn/knossosnet/package.nix
++++ b/pkgs/by-name/kn/knossosnet/package.nix
+@@ -3,7 +3,6 @@
+   , fetchFromGitHub
+   , lib
+   , openal
+-  , xorg
+ }:
+ 
+ buildDotnetModule rec {
+@@ -22,7 +21,7 @@ buildDotnetModule rec {
+   nugetDeps = ./deps.nix;
+   executables = [ "Knossos.NET" ];
+ 
+-  runtimeDeps = [ openal xorg.libX11 xorg.libICE xorg.libSM ];
++  runtimeDeps = [ openal ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/KnossosNET/Knossos.NET";
+diff --git a/pkgs/by-name/li/libation/package.nix b/pkgs/by-name/li/libation/package.nix
+index ff736584a33d..b84469c716fb 100644
+--- a/pkgs/by-name/li/libation/package.nix
++++ b/pkgs/by-name/li/libation/package.nix
+@@ -6,13 +6,6 @@
+   dotnetCorePackages,
+   wrapGAppsHook3,
+ 
+-  libX11,
+-  libICE,
+-  libSM,
+-  libXi,
+-  libXcursor,
+-  libXext,
+-  libXrandr,
+   glew,
+   gtk3,
+ }:
+@@ -47,13 +40,6 @@ buildDotnetModule rec {
+ 
+   runtimeDeps = [
+     # For Avalonia UI
+-    libX11
+-    libICE
+-    libSM
+-    libXi
+-    libXcursor
+-    libXext
+-    libXrandr
+     glew
+     # For file dialogs
+     gtk3
+diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
+index 676b00cfa646..c15e290b465c 100644
+--- a/pkgs/by-name/lu/lumafly/package.nix
++++ b/pkgs/by-name/lu/lumafly/package.nix
+@@ -6,9 +6,6 @@
+   zlib,
+   icu,
+   openssl,
+-  libX11,
+-  libICE,
+-  libSM,
+   icoutils,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -36,9 +33,6 @@ buildDotnetModule rec {
+     zlib
+     icu
+     openssl
+-    libX11
+-    libICE
+-    libSM
+   ];
  
    nativeBuildInputs = [
-     setuptools
-diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-index 969534e80cef..9119f1a27268 100644
---- a/pkgs/development/python-modules/pythonnet/default.nix
-+++ b/pkgs/development/python-modules/pythonnet/default.nix
-@@ -37,7 +37,7 @@ buildPythonPackage {
-       --replace 'dynamic = ["version"]' 'version = "${version}"'
-   '';
+diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+index a55bb43e0007..6d07a5b93f9e 100644
+--- a/pkgs/by-name/ne/nexusmods-app/package.nix
++++ b/pkgs/by-name/ne/nexusmods-app/package.nix
+@@ -7,9 +7,6 @@
+   fetchFromGitHub,
+   fontconfig,
+   lib,
+-  libICE,
+-  libSM,
+-  libX11,
+   runCommand,
+   pname ? "nexusmods-app",
+ }:
+@@ -62,12 +59,6 @@ buildDotnetModule (finalAttrs: {
  
--  buildInputs = [ dotnet-build.nugetDeps ];
-+  buildInputs = dotnet-build.nugetDeps;
+   runtimeInputs = [ desktop-file-utils ];
  
-   nativeBuildInputs = [
-     setuptools
+-  runtimeDeps = [
+-    libICE
+-    libSM
+-    libX11
+-  ];
+-
+   executables = [ "NexusMods.App" ];
+ 
+   doCheck = true;
+diff --git a/pkgs/by-name/re/retrospy/package.nix b/pkgs/by-name/re/retrospy/package.nix
+index 869b6debfb1a..a207150e1e47 100644
+--- a/pkgs/by-name/re/retrospy/package.nix
++++ b/pkgs/by-name/re/retrospy/package.nix
+@@ -4,10 +4,6 @@
+ , copyDesktopItems
+ , makeDesktopItem
+ , lib
+-, libX11
+-, libXcursor
+-, libICE
+-, libSM
+ , runCommandLocal
+ }:
+ let
+@@ -42,13 +38,6 @@ buildDotnetModule {
+     copyDesktopItems
+   ];
+ 
+-  runtimeDeps = [
+-    libX11
+-    libICE
+-    libXcursor
+-    libSM
+-  ];
+-
+   projectFile = [
+     "RetroSpyX/RetroSpyX.csproj"
+     "GBPemuX/GBPemuX.csproj"
+diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
+index cbf8e5281008..5ff91a281cd4 100644
+--- a/pkgs/by-name/ry/ryujinx/package.nix
++++ b/pkgs/by-name/ry/ryujinx/package.nix
+@@ -10,12 +10,6 @@
+ , sndio
+ , pulseaudio
+ , vulkan-loader
+-, libICE
+-, libSM
+-, libXi
+-, libXcursor
+-, libXext
+-, libXrandr
+ , glew
+ , libGL
+ , udev
+@@ -54,12 +48,6 @@ buildDotnetModule rec {
+     udev
+ 
+     # Avalonia UI
+-    libICE
+-    libSM
+-    libXi
+-    libXcursor
+-    libXext
+-    libXrandr
+     glew
+ 
+     # Headless executable
+diff --git a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+index 909b57277f61..10dfea3d7dee 100644
+--- a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
++++ b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+@@ -6,13 +6,6 @@
+ , iconConvTools
+ , copyDesktopItems
+ , makeDesktopItem
+-, libX11
+-, libICE
+-, libSM
+-, libXi
+-, libXcursor
+-, libXext
+-, libXrandr
+ , glew
+ , SDL2
+ , glfw
+@@ -94,13 +87,6 @@ buildDotnetModule rec {
+     gdk-pixbuf
+ 
+     # Avalonia UI dependencies.
+-    libX11
+-    libICE
+-    libSM
+-    libXi
+-    libXcursor
+-    libXext
+-    libXrandr
+     glew
+   ];
+ 
+diff --git a/pkgs/tools/games/scarab/default.nix b/pkgs/tools/games/scarab/default.nix
+index e3bce4d7e574..02dec25949e0 100644
+--- a/pkgs/tools/games/scarab/default.nix
++++ b/pkgs/tools/games/scarab/default.nix
+@@ -3,9 +3,6 @@
+ , fetchFromGitHub
+ , glibc
+ , zlib
+-, libX11
+-, libICE
+-, libSM
+ , gtk3
+ , copyDesktopItems
+ , icoutils
+@@ -31,9 +28,6 @@ buildDotnetModule rec {
+   runtimeDeps = [
+     glibc
+     zlib
+-    libX11
+-    libICE
+-    libSM
+     gtk3
+   ];
+ 
+diff --git a/pkgs/tools/networking/mqttmultimeter/default.nix b/pkgs/tools/networking/mqttmultimeter/default.nix
+index a265f1dfa472..29990cbc83a8 100644
+--- a/pkgs/tools/networking/mqttmultimeter/default.nix
++++ b/pkgs/tools/networking/mqttmultimeter/default.nix
+@@ -4,7 +4,6 @@
+ , dotnet-runtime_8
+ , buildDotnetModule
+ , fetchFromGitHub
+-, xorg
+ , libglvnd
+ , makeDesktopItem
+ , copyDesktopItems
+@@ -41,9 +40,6 @@ buildDotnetModule rec {
+ 
+   runtimeDeps = [
+     libglvnd
+-    xorg.libSM
+-    xorg.libICE
+-    xorg.libX11
+   ];
+ 
+   desktopItems = makeDesktopItem {

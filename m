@@ -1,49 +1,93 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scmutils: init at 20230902
-Date: Fri, 06 Sep 2024 20:21:13 +0000
-Message-ID: <340184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scmutils: init at 20230902
+Date: Fri, 06 Sep 2024 20:21:14 +0000
+Message-ID: <340184.patch.f257eded3e1c@nixpkgs.nixlore.dev>
+In-Reply-To: <340184@nixpkgs.nixlore.dev>
+References: <340184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340184/commits/f257eded3e1c95bd833976b34ac1ee22e5fc6d91
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the latest  `scmutils` running on `mit-scheme`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scmutils/package.nix | 68 ++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scmutils/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340184
-base-commit: 7514add1990fd014c89be7f15c1a7fa26865c38b
+diff --git a/pkgs/by-name/sc/scmutils/package.nix b/pkgs/by-name/sc/scmutils/package.nix
+new file mode 100644
+index 000000000000..2b9c56b56027
+--- /dev/null
++++ b/pkgs/by-name/sc/scmutils/package.nix
+@@ -0,0 +1,68 @@
++{
++  stdenv,
++  fetchurl,
++  lib,
++  mitschemeX11,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "scmutils";
++  version = "20230902";
++
++  src = fetchurl {
++    url = "https://groups.csail.mit.edu/mac/users/gjs/6946/mechanics-system-installation/native-code/${finalAttrs.pname}-src-${finalAttrs.version}.tar.gz";
++    hash = "sha256-9/shOxoKwJ4uDTHmvXqhemgy3W+GUCmoqFm5e1t3W0M=";
++  };
++
++  buildInputs = [ mitschemeX11 ];
++
++  configurePhase = ''
++    runHook preConfigure
++    ln -r -s kernel/ghelper-pro.scm kernel/ghelper.scm
++    ln -r -s solve/nnsolve.scm solve/solve.scm
++    substituteInPlace load.scm \
++      --replace-fail '/usr/local/scmutils/' "$out/lib/mit-scheme/"
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    echo '(load "compile")' | mit-scheme --no-init-file --batch-mode --interactive
++    echo '(load "load") (disk-save "edwin-mechanics.com")' | mit-scheme --no-init-file --batch-mode --interactive
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/lib/mit-scheme/" "$out/share/scmutils" "$out/bin"
++    cp edwin-mechanics.com "$out/lib/mit-scheme/"
++    declare -r TARGET="$out/lib/mit-scheme/"
++    for SRC in $(find * -type f -name '*.bci'); do
++      install -d "$TARGET"scmutils/"$(dirname "$SRC")"
++      cp -a "$SRC" "$TARGET"scmutils/"$SRC"
++    done
++    # Convenience script to load the band
++    declare -r CMD="exec ${mitschemeX11}/bin/mit-scheme --band $out/lib/mit-scheme/edwin-mechanics.com"
++    echo "#!$SHELL" > $out/bin/scmutils
++    echo "$CMD" "\"\$@\"" >> $out/bin/scmutils
++    echo "#!$SHELL" > $out/bin/edwin-scmutils
++    echo "$CMD" "--edit" "\"\$@\"" >> $out/bin/edwin-scmutils
++    chmod uog+rx "$out/bin/scmutils" "$out/bin/edwin-scmutils"
++    ln -r -s "$out/bin/edwin-scmutils" "$out/bin/mechanics"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Scheme library for mathematical physics";
++
++    longDescription = ''
++      Scmutils system is an integrated library of procedures,
++      embedded in the programming language Scheme, and intended
++      to support teaching and research in mathematical physics
++      and electrical engineering.
++    '';
++
++    homepage = "https://groups.csail.mit.edu/mac/users/gjs/6.5160/installation.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.fbeffa ];
++  };
++})

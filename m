@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 0.5.25 -> 0.5.26
-Date: Fri, 06 Sep 2024 19:11:24 +0000
-Message-ID: <340043.c2334664842@nixpkgs.nixlore.dev>
-In-Reply-To: <340043@nixpkgs.nixlore.dev>
-References: <340043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 1.42.17 -> 1.42.18
+Date: Fri, 06 Sep 2024 19:11:30 +0000
+Message-ID: <340040.merged.1725649890@nixpkgs.nixlore.dev>
+In-Reply-To: <340040@nixpkgs.nixlore.dev>
+References: <340040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340043#issuecomment-2334664842
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340040
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #340171
+Merged into master as 34a0b24d43af00aae1bd677f1e7020d8cad3e3b6.

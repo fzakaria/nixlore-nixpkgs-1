@@ -1,17 +1,20 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
-Date: Fri, 06 Sep 2024 22:48:53 +0000
-Message-ID: <339953.c2334910851@nixpkgs.nixlore.dev>
-In-Reply-To: <339953@nixpkgs.nixlore.dev>
-References: <339953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go2tv: 1.16.1 -> 1.17.0
+Date: Fri, 06 Sep 2024 22:52:11 +0000
+Message-ID: <339810.c2334913114@nixpkgs.nixlore.dev>
+In-Reply-To: <339810@nixpkgs.nixlore.dev>
+References: <339810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#issuecomment-2334910851
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339810#issuecomment-2334913114
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a hunch, but IIRC nixpkgs-review merges the PR against the local checked-out nixpkgs branch (or maybe it fetches an up-to-date base-branch, I don't recall).
+Result of `nixpkgs-review pr 339810` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-For a PR, by default it fetches the target branch (master) and merges it.  So we may not have been building the exact same thing.  However, swift has been broken for quite a while on master, so I think there's some non-deterministic behaviour going on.  It might be related to sandbox settings, OS versions, or just intermittent.
+  2 packages built:
+
+- go2tv
+- go2tv-lite

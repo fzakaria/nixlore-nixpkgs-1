@@ -1,15 +1,30 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "jennydaman" <jennydaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyglot: init at version 3.5.1
-Date: Thu, 05 Sep 2024 16:18:35 +0000
-Message-ID: <316541.c2332151200@nixpkgs.nixlore.dev>
-In-Reply-To: <316541@nixpkgs.nixlore.dev>
-References: <316541@nixpkgs.nixlore.dev>
+Subject: Re: Unable to add / run packages with pixi
+Date: Fri, 06 Sep 2024 02:41:50 +0000
+Message-ID: <316443.c2333077024@nixpkgs.nixlore.dev>
+In-Reply-To: <316443@nixpkgs.nixlore.dev>
+References: <316443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316541#issuecomment-2332151200
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316443#issuecomment-2333077024
+X-GitHub-Login: jennydaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ready to merge. I will work on the darwin capability later. I have a VM working, but I also need to check aarch64-linux and aarch64-darwin as well.
+I prefer using `pkgs.buildFHSUserEnv` to wrap `pixi` installed using home-manager (so that I don't have to use `nix develop` and bash).
+
+Here's what I did:
+
+```nix
+{ lib, pkgs, ... }:
+{
+  home.packages = [
+    (pkgs.buildFHSUserEnv {
+      name = "pixi";
+      runScript = "pixi";
+      targetPkgs = pkgs: with pkgs; [ pixi ];
+    })
+  ];
+}
+```

@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] matrix-sliding-sync: 0.99.17 -> 0.99.18
-Date: Fri, 06 Sep 2024 20:49:49 +0000
-Message-ID: <340193.patch.9e8e29d074a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] Merge pull request #323234 from onny/codegpt-backport
+Date: Fri, 06 Sep 2024 20:49:50 +0000
+Message-ID: <340193.patch.7e47d3aa2af8@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/9e8e29d074a017dc860c51a4ee79acd0787a2d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/7e47d3aa2af8858e3f853def79c4540f8fee2d85
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 482e9e51796546777c2e6f1982cc460a1aa2fe4e)
----
- pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-index b0fc3c27f9c2..eaaa3f2292d1 100644
---- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-+++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "matrix-sliding-sync";
--  version = "0.99.17";
-+  version = "0.99.18";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "sliding-sync";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tzhz2Jlhvn2blO5jdWNS++V28kNXmmg+a2BU7g5zTx0=";
-+    hash = "sha256-zqqCgmzea25H1wcvgIb4hIV3maReL9tmNxvo9JsSlZk=";
-   };
- 
-   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";
+[nixlore: commit 7e47d3aa2af8858e3f853def79c4540f8fee2d85 is a merge and has no patch of its own.]

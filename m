@@ -1,17 +1,90 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tippecanoe: 2.60.0 -> 2.62.0
-Date: Fri, 06 Sep 2024 12:52:46 +0000
-Message-ID: <339969.r2286198590@nixpkgs.nixlore.dev>
-In-Reply-To: <339969@nixpkgs.nixlore.dev>
-References: <339969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] langchain{-community,core,text-splitters}: update
+Date: Fri, 06 Sep 2024 12:53:20 +0000
+Message-ID: <340049.c2333987624@nixpkgs.nixlore.dev>
+In-Reply-To: <340049@nixpkgs.nixlore.dev>
+References: <340049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339969#pullrequestreview-2286198590
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340049#issuecomment-2333987624
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 340049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  4 packages failed to build:
+
+- python311Packages.langgraph
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+
+  60 packages built:
+
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist

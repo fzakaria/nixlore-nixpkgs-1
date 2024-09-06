@@ -1,67 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-ci-ls: init at 0.21.1
-Date: Fri, 06 Sep 2024 13:02:21 +0000
-Message-ID: <340083.patch.de655cb5d568@nixpkgs.nixlore.dev>
-In-Reply-To: <340083@nixpkgs.nixlore.dev>
-References: <340083@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsCross.armv7l-hf-multiplatform.pkgsStatic.perl
+Date: Fri, 06 Sep 2024 13:02:47 +0000
+Message-ID: <340084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340083/commits/de655cb5d5686824ea0a11886b16b5b405e81c56
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340084
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Language Server that works together with yamlls[1] to provide
-autocompletion for GitLab CI configurations.
+### Build log
 
-[1] https://github.com/redhat-developer/yaml-language-server
+https://gist.github.com/schuelermine/a8f9a8797d7e4b2bee7c8fc7a765fdeb
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.6, NixOS, 24.11 (Vicuna), 24.11.20240828.71e91c4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/887hpp8a2i99n9jjwcvz6qkhhhqsvzkg-source`
+
 ---
- pkgs/by-name/gi/gitlab-ci-ls/package.nix | 38 ++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitlab-ci-ls/package.nix
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-ls/package.nix b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-new file mode 100644
-index 000000000000..98c7c3949924
---- /dev/null
-+++ b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  rustPlatform,
-+  lib,
-+  fetchFromGitHub,
-+  darwin,
-+  openssl,
-+  pkg-config,
-+  stdenv,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gitlab-ci-ls";
-+  version = "0.21.1";
-+  src = fetchFromGitHub {
-+    owner = "alesbrelih";
-+    repo = "gitlab-ci-ls";
-+    rev = "${version}";
-+    hash = "sha256-0aVwI+E/UmYDSQDArQZsaNc0jDXXOG/zDr/5o0I1aLw=";
-+  };
-+
-+  cargoHash = "sha256-rZXIc9O+pIdR/M8kV7judiHTCwnKcX+7P1LWEqZLeD8=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.SystemConfiguration
-+    ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/alesbrelih/gitlab-ci-ls";
-+    description = "GitLab CI Language Server (gitlab-ci-ls)";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ma27 ];
-+    platforms = platforms.unix;
-+    mainProgram = "gitlab-ci-ls";
-+  };
-+}
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340084

@@ -1,17 +1,30 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: mark as broken on x86_64-darwin
-Date: Fri, 06 Sep 2024 14:07:48 +0000
-Message-ID: <340088.c2334140106@nixpkgs.nixlore.dev>
-In-Reply-To: <340088@nixpkgs.nixlore.dev>
-References: <340088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.devpi-common: refactor
+Date: Fri, 06 Sep 2024 14:08:51 +0000
+Message-ID: <340099.c2334142096@nixpkgs.nixlore.dev>
+In-Reply-To: <340099@nixpkgs.nixlore.dev>
+References: <340099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340088#issuecomment-2334140106
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340099#issuecomment-2334142096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aws-sdk-cpp is a dependency of Nix. Marking it brokens means that Nix won’t be available on x86_64-darwin.
+Result of `nixpkgs-review pr 340099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Marking packages broke should be a last resort. It’s better to fix them if possible.
+  12 packages built:
+
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- python311Packages.devpi-common
+- python311Packages.devpi-common.dist
+- python311Packages.packaging-legacy
+- python311Packages.packaging-legacy.dist
+- python312Packages.devpi-common
+- python312Packages.devpi-common.dist
+- python312Packages.packaging-legacy
+- python312Packages.packaging-legacy.dist

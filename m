@@ -1,49 +1,40 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matterbridge: add services.matterbridge.package option
-Date: Fri, 06 Sep 2024 20:10:24 +0000
-Message-ID: <340180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matterbridge: add services.matterbridge.package option
+Date: Fri, 06 Sep 2024 20:10:25 +0000
+Message-ID: <340180.patch.13f6e6da3561@nixpkgs.nixlore.dev>
+In-Reply-To: <340180@nixpkgs.nixlore.dev>
+References: <340180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340180/commits/13f6e6da35612830da7d4918545102520370bfd3
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a `service.matterbridge.package` option to easily change the service's package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/matterbridge.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340180
-base-commit: edc8703f2ace2a1622c778194b8f460f18757771
+diff --git a/nixos/modules/services/networking/matterbridge.nix b/nixos/modules/services/networking/matterbridge.nix
+index cdcb69070dfb..6ba15ba950fb 100644
+--- a/nixos/modules/services/networking/matterbridge.nix
++++ b/nixos/modules/services/networking/matterbridge.nix
+@@ -19,6 +19,8 @@ in
+     services.matterbridge = {
+       enable = mkEnableOption "Matterbridge chat platform bridge";
+ 
++      package = mkPackageOption pkgs "matterbridge" { };
++
+       configPath = mkOption {
+         type = with types; nullOr str;
+         default = null;
+@@ -111,7 +113,7 @@ in
+       serviceConfig = {
+         User = cfg.user;
+         Group = cfg.group;
+-        ExecStart = "${pkgs.matterbridge}/bin/matterbridge -conf ${matterbridgeConfToml}";
++        ExecStart = "${cfg.package}/bin/matterbridge -conf ${matterbridgeConfToml}";
+         Restart = "always";
+         RestartSec = "10";
+       };

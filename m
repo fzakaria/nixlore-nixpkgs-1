@@ -1,15 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.msgraph-sdk: 1.5.4 -> 1.6.0
-Date: Fri, 06 Sep 2024 07:19:29 +0000
-Message-ID: <339838.merged.1725607169@nixpkgs.nixlore.dev>
-In-Reply-To: <339838@nixpkgs.nixlore.dev>
-References: <339838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiomultiprocess: Fix for python 3.12
+Date: Fri, 06 Sep 2024 07:21:02 +0000
+Message-ID: <339823.c2333412086@nixpkgs.nixlore.dev>
+In-Reply-To: <339823@nixpkgs.nixlore.dev>
+References: <339823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339823#issuecomment-2333412086
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 345790122de03ae244d624b96fc48d3c83e5dcc7.
+Result of `nixpkgs-review pr 339823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- checkov
+- checkov.dist
+- python311Packages.aiomultiprocess
+- python311Packages.aiomultiprocess.dist
+- python312Packages.aiomultiprocess
+- python312Packages.aiomultiprocess.dist
+- theharvester
+- theharvester.dist

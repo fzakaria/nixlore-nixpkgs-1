@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.galois: 0.4.1 -> 0.4.2
-Date: Fri, 06 Sep 2024 02:59:37 +0000
-Message-ID: <339960.patch.92b1b371c4d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.galois: refactor
+Date: Fri, 06 Sep 2024 02:59:38 +0000
+Message-ID: <339960.patch.a5049ccf8a07@nixpkgs.nixlore.dev>
 In-Reply-To: <339960@nixpkgs.nixlore.dev>
 References: <339960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339960/commits/92b1b371c4d6a133c47efe35ca565c6a710e1226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339960/commits/a5049ccf8a0745d9d43df8b160fd919dbd47b778
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/galois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/galois/default.nix            | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-index 139e103d40a1..a1688f1054f6 100644
+index a1688f1054f6..50999a139bf0 100644
 --- a/pkgs/development/python-modules/galois/default.nix
 +++ b/pkgs/development/python-modules/galois/default.nix
-@@ -13,7 +13,7 @@
- 
+@@ -14,7 +14,7 @@
  buildPythonPackage rec {
    pname = "galois";
--  version = "0.4.1";
-+  version = "0.4.2";
-   format = "pyproject";
+   version = "0.4.2";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mhostetter";
-     repo = "galois";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZNVBP/c1Q7635PbySk5Yxz7riYNLnBnJLG6AMxy/ZeA=";
-+    hash = "sha256-DbmrrNw7XwTL4i6pJIfkBOUs+KGEmdV2FmQa1xfOHYU=";
+ 
+@@ -25,11 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-DbmrrNw7XwTL4i6pJIfkBOUs+KGEmdV2FmQa1xfOHYU=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
+-    setuptools-scm
++  pythonRelaxDeps = [
++    "numpy"
++    "numba"
+   ];
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools-scm ];
++
++  dependencies = [
+     numpy
+     numba
+     typing-extensions
+@@ -40,11 +43,6 @@ buildPythonPackage rec {
+     pytest-xdist
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "numpy"
+-    "numba"
+-  ];
+-
+   pythonImportsCheck = [ "galois" ];
+ 
+   meta = with lib; {

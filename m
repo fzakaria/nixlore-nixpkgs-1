@@ -1,60 +1,49 @@
-From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-annex-remote-googledrive: add missing distutils dependency
-Date: Fri, 06 Sep 2024 14:32:38 +0000
-Message-ID: <340108.patch.8ce786ec86be@nixpkgs.nixlore.dev>
-In-Reply-To: <340108@nixpkgs.nixlore.dev>
-References: <340108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-appservice-irc: 3.0.0 -> 3.0.1
+Date: Fri, 06 Sep 2024 14:33:16 +0000
+Message-ID: <340109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340108/commits/8ce786ec86be946643567fbfeff9fb44251d77b3
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340109
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-annex-remote-googledrive/default.nix           |  2 ++
- pkgs/top-level/all-packages.nix                        | 10 +---------
- 2 files changed, 3 insertions(+), 9 deletions(-)
+https://github.com/matrix-org/matrix-appservice-irc/releases/tag/3.0.1
 
-diff --git a/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix b/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix
-index 51ca2dbba4a9..03bd655adcdc 100644
---- a/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix
-+++ b/pkgs/applications/version-management/git-annex-remote-googledrive/default.nix
-@@ -7,6 +7,7 @@
- , humanfriendly
- , tenacity
- , setuptools
-+, distutils
- }:
- 
- buildPythonApplication rec {
-@@ -27,6 +28,7 @@ buildPythonApplication rec {
-     gitpython
-     tenacity
-     humanfriendly
-+    distutils
-   ];
- 
-   # while git-annex does come with a testremote command that *could* be used,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 283595a80944..aace7cf18ea9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2211,15 +2211,7 @@ with pkgs;
-     humanfriendly;
-   };
- 
--  git-annex-remote-googledrive = callPackage ../applications/version-management/git-annex-remote-googledrive {
--    inherit (python3Packages)
--    buildPythonApplication
--    annexremote
--    drivelib
--    gitpython
--    tenacity
--    humanfriendly;
--  };
-+  git-annex-remote-googledrive = python3Packages.callPackage ../applications/version-management/git-annex-remote-googledrive { };
- 
-   git-annex-remote-rclone = callPackage ../applications/version-management/git-annex-remote-rclone { };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340109
+base-commit: f6330df71841e65bdb2e0afd196b6fd88f0a1c6b

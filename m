@@ -1,84 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ldeep: 1.0.60 -> 1.0.61
-Date: Fri, 06 Sep 2024 18:57:42 +0000
-Message-ID: <340166.patch.916f5e849b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pywerview: 0.6.1 -> 0.7.0
+Date: Fri, 06 Sep 2024 18:57:43 +0000
+Message-ID: <340166.patch.27f243e37dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <340166@nixpkgs.nixlore.dev>
 References: <340166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340166/commits/916f5e849b1439bafe2aad34970e5d599965ffaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340166/commits/27f243e37dc51723334979ee2e92aded0872b1b6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/franc-pentest/ldeep/compare/refs/tags/1.0.60...1.0.61
+Diff: https://github.com/the-useless-one/pywerview/compare/refs/tags/v0.6.1...v0.7.0
 
-Changelog: https://github.com/franc-pentest/ldeep/releases/tag/1.0.61
+Changelog: https://github.com/the-useless-one/pywerview/releases/tag/v0.7.0
 ---
- pkgs/tools/security/ldeep/default.nix | 25 ++++++++++---------------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+ .../python-modules/pywerview/default.nix           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
-index 84af60fb89b3..76b7de1d91d1 100644
---- a/pkgs/tools/security/ldeep/default.nix
-+++ b/pkgs/tools/security/ldeep/default.nix
-@@ -1,38 +1,35 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
+diff --git a/pkgs/development/python-modules/pywerview/default.nix b/pkgs/development/python-modules/pywerview/default.nix
+index edd1534e6f66..61ba21dc7586 100644
+--- a/pkgs/development/python-modules/pywerview/default.nix
++++ b/pkgs/development/python-modules/pywerview/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   gssapi,
+   impacket,
+-  ldap3,
++  ldap3-bleeding-edge,
+   lxml,
+   pyasn1,
+   pycryptodome,
+@@ -15,7 +15,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "ldeep";
--  version = "1.0.60";
-+  version = "1.0.61";
+ buildPythonPackage rec {
+   pname = "pywerview";
+-  version = "0.6.1";
++  version = "0.7.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "franc-pentest";
-     repo = "ldeep";
-     rev = "refs/tags/${version}";
--    hash = "sha256-voj6I93+CTifhuUxmSZxYorbrQqnUUUJbO8WG8oJYEA=";
-+    hash = "sha256-2962O/7EqX1lR8rNrtg9hku6O3+2gPtGhT5jDojxBDY=";
+   disabled = pythonOlder "3.7";
+@@ -24,16 +24,16 @@ buildPythonPackage rec {
+     owner = "the-useless-one";
+     repo = "pywerview";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hsilBqk73txYIlgRtbn/l/kWORMGft7ne5BffchDLPc=";
++    hash = "sha256-G4kcKlb6bq9Vx52MVZ+DCN5k1QcvkoMXm9P959nA1fI=";
    };
  
-   pythonRelaxDeps = [
-     "cryptography"
-   ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
--  build-system = with python3.pkgs; [
--    pdm-backend
--  ];
-+  build-system = with python3.pkgs; [ pdm-backend ];
- 
--  nativeBuildInputs = with python3.pkgs; [
--    cython
--  ];
-+  nativeBuildInputs = with python3.pkgs; [ cython ];
- 
-   dependencies = with python3.pkgs; [
-     commandparse
-     cryptography
-     dnspython
+-  propagatedBuildInputs = [
++  dependencies = [
+     beautifulsoup4
      gssapi
+     impacket
 -    ldap3
 +    ldap3-bleeding-edge
-     oscrypto
+     lxml
      pycryptodome
-     pycryptodomex
-@@ -44,9 +41,7 @@ python3.pkgs.buildPythonApplication rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "ldeep"
--  ];
-+  pythonImportsCheck = [ "ldeep" ];
+     pyasn1
+@@ -46,10 +46,10 @@ buildPythonPackage rec {
  
    meta = with lib; {
-     description = "In-depth LDAP enumeration utility";
+     description = "Module for PowerSploit's PowerView support";
+-    mainProgram = "pywerview";
+     homepage = "https://github.com/the-useless-one/pywerview";
+     changelog = "https://github.com/the-useless-one/pywerview/releases/tag/v${version}";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "pywerview";
+   };
+ }

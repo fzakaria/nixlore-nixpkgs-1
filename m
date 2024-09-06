@@ -1,19 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unl0kr: add settings to the unl0kr module
-Date: Fri, 06 Sep 2024 16:31:20 +0000
-Message-ID: <339787.c2334422106@nixpkgs.nixlore.dev>
-In-Reply-To: <339787@nixpkgs.nixlore.dev>
-References: <339787@nixpkgs.nixlore.dev>
+Subject: Re: Sway display scaling is broken when using flakes
+Date: Fri, 06 Sep 2024 16:37:20 +0000
+Message-ID: <339933.c2334433104@nixpkgs.nixlore.dev>
+In-Reply-To: <339933@nixpkgs.nixlore.dev>
+References: <339933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339787#issuecomment-2334422106
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339933#issuecomment-2334433104
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #333616 #319126
-> 
-> Notifying since this PR seems to try and handle these other two as well. Can we get discussion from the respective PR openers, including potential closure of the older PRs if this one suffices?
-
-This PR only handles the service side of things and version bumps can be done separately, although https://github.com/NixOS/nixpkgs/pull/319126 may encounter a merge conflict
+Hey @sburris0, not to pile on but @eclairevoyant is right. Done correctly, a conversion to flake should result in effectively no change to evaluated derivations and their outputs. Something else must be afoot here, and I also agree that it will be hard to track down without being able to glance through your pre-post conversion Nix config. Best of luck, there's lots of helpful people in Matrix if you want something more real-time.

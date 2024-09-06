@@ -1,21 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple `python2Packages` fail the evaluation due to `dependencies` in the environment.
-Date: Fri, 06 Sep 2024 21:30:39 +0000
-Message-ID: <340183.c2334837201@nixpkgs.nixlore.dev>
-In-Reply-To: <340183@nixpkgs.nixlore.dev>
-References: <340183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.25 -> 0.5.26
+Date: Fri, 06 Sep 2024 21:37:46 +0000
+Message-ID: <340171.c2334844235@nixpkgs.nixlore.dev>
+In-Reply-To: <340171@nixpkgs.nixlore.dev>
+References: <340171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340183#issuecomment-2334837201
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340171#issuecomment-2334844235
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting the solution from https://github.com/NixOS/nixpkgs/pull/338559#issuecomment-2323064175:
+Result of `nixpkgs-review pr 340171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> > You can fix `buildPythonPackage` instead.
-> 
-> You'd have to replicate [b9138b7c072f5](https://github.com/NixOS/nixpkgs/commit/b9138b7c072f5) in `pkgs/development/interpreters/python/python2/mk-python-derivation.nix`.
+  1 package built:
 
-Oops, didn't see that this was included in the OP.
+- unison-ucm

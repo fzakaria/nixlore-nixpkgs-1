@@ -1,50 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Eneswunbeaten" <Eneswunbeaten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-headers: build using ninja to fix `gcc-14` compatibility
-Date: Fri, 06 Sep 2024 07:53:32 +0000
-Message-ID: <340013.patch.9e0e1cf56ce4@nixpkgs.nixlore.dev>
-In-Reply-To: <340013@nixpkgs.nixlore.dev>
-References: <340013@nixpkgs.nixlore.dev>
+Subject: Package request: python311Packages.g4f
+Date: Fri, 06 Sep 2024 07:55:03 +0000
+Message-ID: <340014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340013/commits/9e0e1cf56ce4f8874f147b5c125129383513482a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340014
+X-GitHub-Login: Eneswunbeaten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `vulkan-headers` detects `gcc-14` or above it enables c++ modules
-support. But make-mased backend does not support it and fails as:
+**Gpt4 Free**
 
-    $ nix build --impure --expr 'with import ./. {}; vulkan-headers.override {stdenv = gcc14Stdenv; }' -L
+This repository serves as a proof of concept for developing an API package with multi-provider requests, including features like timeouts, load balancing, and flow control.
+The repository provides instructions for setting up a Docker container and installing the application on Windows.
+The web interface can be run on various platforms, including smartphones, and can be accessed through a Python script.
+The application requires cookies for certain providers, and instructions are provided for setting up and using cookie files.
+The repository includes a list of open-source language models that are better than GPT-3.5-turbo, some even better than GPT-4.
+The repository is licensed under the GNU GPL v3 and welcomes contributions from the community.
 
-    CMake Error in CMakeLists.txt:
-      The target named "Vulkan-Module" has C++ sources that may use modules, but
-      modules are not supported by this generator:
-        Unix Makefiles
-      Modules are supported only by Ninja, Ninja Multi-Config, and Visual Studio
-      generators for VS 17.4 and newer.  See the cmake-cxxmodules(7) manual for
-      details.  Use the CMAKE_CXX_SCAN_FOR_MODULES variable to enable or disable
-      scanning.
+**Metadata**
+
+* homepage URL: [g4f.ai](https://g4f.ai/)
+* source URL: https://github.com/xtekky/gpt4free
+* license: gpl3
+* platforms: all
+
 ---
- pkgs/development/libraries/vulkan-headers/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
-index c9126e954140..0c11daea63e9 100644
---- a/pkgs/development/libraries/vulkan-headers/default.nix
-+++ b/pkgs/development/libraries/vulkan-headers/default.nix
-@@ -1,9 +1,12 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib, stdenv, fetchFromGitHub, cmake, ninja }:
- stdenv.mkDerivation rec {
-   pname = "vulkan-headers";
-   version = "1.3.290.0";
- 
--  nativeBuildInputs = [ cmake ];
-+  # Adding `ninja` here to enable Ninja backend. Otherwise on gcc-14 or
-+  # later the build fails as:
-+  #   modules are not supported by this generator: Unix Makefiles
-+  nativeBuildInputs = [ cmake ninja ];
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340014

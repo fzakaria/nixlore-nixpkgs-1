@@ -1,39 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] java-language-server: use headless jdk to reduce dependencies
-Date: Fri, 06 Sep 2024 20:51:05 +0000
-Message-ID: <340193.patch.946c85318012@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] yt-dlp: relax requests constraint
+Date: Fri, 06 Sep 2024 20:51:06 +0000
+Message-ID: <340193.patch.982b4a1a2a95@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/946c85318012b41f74d8091a4c97124a2de7c04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/982b4a1a2a957b8eb6ff0b8a4119fab9e0fec17d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca6f2a62ca3aee114caef9e63fab593412c86620)
 ---
- pkgs/development/tools/java/java-language-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/yt-dlp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/java/java-language-server/default.nix b/pkgs/development/tools/java/java-language-server/default.nix
-index 0cca4d4ca56e..96382df7908a 100644
---- a/pkgs/development/tools/java/java-language-server/default.nix
-+++ b/pkgs/development/tools/java/java-language-server/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub
--, jdk, maven
-+, jdk_headless, maven
- , makeWrapper
- }:
+diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+index 151e9c575185..3ac98bdc2838 100644
+--- a/pkgs/tools/misc/yt-dlp/default.nix
++++ b/pkgs/tools/misc/yt-dlp/default.nix
+@@ -10,6 +10,7 @@
+ , pycryptodomex
+ , websockets
+ , mutagen
++, pythonRelaxDepsHook
+ , requests
+ , secretstorage
+ , urllib3
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
  
-@@ -26,7 +26,7 @@ maven.buildMavenPackage rec {
-   mvnParameters = "-DskipTests";
-   mvnHash = "sha256-2uthmSjFQ43N5lgV11DsxuGce+ZptZsmRLTgjDo0M2w=";
+   build-system = [
+     hatchling
++    pythonRelaxDepsHook
+   ];
  
--  nativeBuildInputs = [ jdk makeWrapper ];
-+  nativeBuildInputs = [ jdk_headless makeWrapper ];
+   dependencies = [
+@@ -49,6 +51,8 @@ buildPythonPackage rec {
+     websockets
+   ];
  
-   dontConfigure = true;
-   preBuild = ''
++  pythonRelaxDeps = [ "requests" ];
++
+   # Ensure these utilities are available in $PATH:
+   # - ffmpeg: post-processing & transcoding support
+   # - rtmpdump: download files over RTMP

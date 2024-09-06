@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alikindsys" <alikindsys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x16: 47 -> 48
-Date: Fri, 06 Sep 2024 17:01:34 +0000
-Message-ID: <340141.patch.c8d5161a9f11@nixpkgs.nixlore.dev>
-In-Reply-To: <340141@nixpkgs.nixlore.dev>
-References: <340141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
+Date: Fri, 06 Sep 2024 17:02:32 +0000
+Message-ID: <340125.c2334473630@nixpkgs.nixlore.dev>
+In-Reply-To: <340125@nixpkgs.nixlore.dev>
+References: <340125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340141/commits/c8d5161a9f11552f415f47143da96493701395fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#issuecomment-2334473630
+X-GitHub-Login: alikindsys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x1/x16/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I assumed that the change from Squirrel to Velopack would lead to at least one hotfix being pushed to fix bugs caused by it, and so far I was able to track:
 
-diff --git a/pkgs/by-name/x1/x16/package.nix b/pkgs/by-name/x1/x16/package.nix
-index aa731c436cd2..b6f8926a4d1c 100644
---- a/pkgs/by-name/x1/x16/package.nix
-+++ b/pkgs/by-name/x1/x16/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "x16-emulator";
--  version = "47";
-+  version = "48";
- 
-   src = fetchFromGitHub {
-     owner = "X16Community";
-     repo = "x16-emulator";
-     rev = "r${finalAttrs.version}";
--    hash = "sha256-v7INa0Xpq7WlrSqc6VNBwLQPUoloqsGbv5rd/VTQtUg=";
-+    hash = "sha256-E4TosRoORCWLotOIXROP9oqwqo1IRSa6X13GnmuxE9A=";
-   };
- 
-   postPatch = ''
+- https://github.com/ppy/osu/issues/29730
+- https://github.com/ppy/osu/issues/29722
+- https://github.com/ppy/osu/issues/29719
+
+So we're pretty much guaranteed a `906.2` or a `90X.1` version to test if the new autoupdater breaks NixOS. We should wait that out and test it, since it *could* break if it tried to modify `/nix` and that would be a worse experience then having a slightly outdated version.

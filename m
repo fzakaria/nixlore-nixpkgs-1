@@ -1,38 +1,56 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] arc-browser: 1.48.2-51225 -> 1.49.0-51346
-Date: Fri, 06 Sep 2024 20:50:24 +0000
-Message-ID: <340193.patch.590d9474b68d@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] mysql80: 8.0.36 -> 8.0.37
+Date: Fri, 06 Sep 2024 20:50:25 +0000
+Message-ID: <340193.patch.e41d35a14452@nixpkgs.nixlore.dev>
 In-Reply-To: <340193@nixpkgs.nixlore.dev>
 References: <340193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/590d9474b68d90bcd9a46a661ea76529ca18bd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340193/commits/e41d35a14452939ebc1dddec28726e8ef5b27477
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:https://arc.net/e/6FEF79EA-4445-4691-9B04-FAAB1CA1C9D4
-(cherry picked from commit 6e7be5e680cfc4e8dca76b268f80cf8f593fa34f)
+Changes:
+https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-37.html
+
+Fixes:
+* CVE-2024-21047
+* CVE-2024-21069
+* CVE-2024-21060
+* CVE-2024-21087
+* CVE-2024-20998
+* CVE-2024-21009
+* CVE-2024-21054
+* CVE-2024-21062
+* CVE-2024-21102
+* CVE-2024-21096
+* CVE-2024-21008
+* CVE-2024-21013
+* CVE-2024-21000
+
+https://www.oracle.com/security-alerts/cpuapr2024.html#AppendixMSQL
+(cherry picked from commit 9b648599eaff67fd4d7045e22fa85f7656777eff)
 ---
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 84683435f4ee..afcd89b3669e 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+index 521e748198a3..2d784ce7450a 100644
+--- a/pkgs/servers/sql/mysql/8.0.x.nix
++++ b/pkgs/servers/sql/mysql/8.0.x.nix
+@@ -5,11 +5,11 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.48.2-51225";
-+  version = "1.49.0-51346";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql";
+-  version = "8.0.36";
++  version = "8.0.37";
  
    src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-8VukOTt94nstaGRuTQg32HNPEaGBQtJGqRYgKLSD/TY=";
-+    hash = "sha256-XrFDYzRUGCSyM8E+zHK/OZMKWYI9kCxUQ2TI98htPWk=";
+     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-9PJwa5WKinOA72yVjdlyMHvb7qRR76/DQuTEbim36d0=";
++    hash = "sha256-4GOgkazZ7EC7BfLATfZPiZan5OJuiDu2UChJ1fa0pho=";
    };
  
-   nativeBuildInputs = [ undmg ];
+   nativeBuildInputs = [ bison cmake pkg-config ]

@@ -1,37 +1,19 @@
-From: "BachErik" <BachErik@users.noreply.github.com>
+From: "vpetersson" <vpetersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`osu-lazer`_2024.817.0_=E2=86=92_2024.906.1?=
-Date: Fri, 06 Sep 2024 12:52:18 +0000
-Message-ID: <340082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenly-cli: 0.2.8 -> 1.0.0
+Date: Fri, 06 Sep 2024 13:00:59 +0000
+Message-ID: <340075.r2286215771@nixpkgs.nixlore.dev>
+In-Reply-To: <340075@nixpkgs.nixlore.dev>
+References: <340075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340082
-X-GitHub-Login: BachErik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340075#pullrequestreview-2286215771
+X-GitHub-Login: vpetersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `osu-lazer`
-- Latest released version: `2024.906.1`
+Approved.
 
-- Current version on the unstable channel: `2024.817.0`
-- Current version on the stable/release channel: `2024.521.2`
+LGTM
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@gepbird @thiagokokada
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340082
+Reviewed-by: vpetersson <vpetersson@users.noreply.github.com>

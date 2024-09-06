@@ -1,37 +1,41 @@
-From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
+From: "qoh" <qoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] primme: fix makeFlags
-Date: Fri, 06 Sep 2024 11:37:51 +0000
-Message-ID: <340062.patch.02a00439b005@nixpkgs.nixlore.dev>
-In-Reply-To: <340062@nixpkgs.nixlore.dev>
-References: <340062@nixpkgs.nixlore.dev>
+Subject: Package request: hass-client
+Date: Fri, 06 Sep 2024 11:43:10 +0000
+Message-ID: <340063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340062/commits/02a00439b005ce3b04d52738872911fe1f51c501
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340063
+X-GitHub-Login: qoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/primme/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/by-name/pr/primme/package.nix b/pkgs/by-name/pr/primme/package.nix
-index da7d0833eefb..ee2d1bc75d69 100644
---- a/pkgs/by-name/pr/primme/package.nix
-+++ b/pkgs/by-name/pr/primme/package.nix
-@@ -21,7 +21,13 @@ stdenv.mkDerivation {
- 
-   strictDeps = true;
- 
--  makeFlags = lib.optionals blas.isILP64 [ "CFLAGS='$CFLAGS -DPRIMME_BLASINT_SIZE=64'" ];
-+  preConfigure =
-+    ''
-+      export PREFIX=$out
-+    ''
-+    + lib.optionalString blas.isILP64 ''
-+      export CFLAGS="$CFLAGS -DPRIMME_BLASINT_SIZE=64"
-+    '';
- 
-   nativeBuildInputs = [
-     gnumake
+*hass-client* is a Python library for connecting to Home Assistant over WebSockets and REST. It's maintained as part of the Music Assistant project.
+
+[It is a missing dependency for the Music Assistant module's *hass* provider](https://github.com/NixOS/nixpkgs/blob/6b80565dadd10c9e90ebbab16cc7ec700f6960f6/pkgs/by-name/mu/music-assistant/providers.nix#L31).
+```nix
+# music-assistant/providers.nix
+hass = [
+]; # missing hass-client
+```
+
+It is an indirect missing dependency for the *hass_players* provider, because that provider depends on a set up *hass* provider.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/hass-client/
+* source URL: https://github.com/music-assistant/python-hass-client
+* license: asl20
+* platforms: all / linux(?)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340063

@@ -1,24 +1,50 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: add webkitgkt and glib-networking for webbrowser support
-Date: Thu, 05 Sep 2024 17:11:18 +0000
-Message-ID: <336742.c2332245739@nixpkgs.nixlore.dev>
-In-Reply-To: <336742@nixpkgs.nixlore.dev>
-References: <336742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
+Date: Fri, 06 Sep 2024 03:41:29 +0000
+Message-ID: <336638.rc1746472455@nixpkgs.nixlore.dev>
+In-Reply-To: <336638.patch.b556d675aae1@nixpkgs.nixlore.dev>
+References: <336638@nixpkgs.nixlore.dev> <336638.patch.b556d675aae1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336742#issuecomment-2332245739
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336638#discussion_r1746472455
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Wemeet - Tencent Video Conferencing";
+> +    homepage = "https://wemeet.qq.com";
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ zincentimeter ];
+> +    mainProgram = "wemeetapp";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-336742-to-release-24.05 origin/release-24.05
-cd .worktree/backport-336742-to-release-24.05
-git switch --create backport-336742-to-release-24.05
-git cherry-pick -x 9c9405d81a6aa7c927b540c26fd8b69c3ebcd5ec
+`meta.mainProgram = "wemeetapp"` is set but `$out/bin/wemeetapp` is missing.
+
+```console
+$ NIXPKGS_ALLOW_UNFREE=1 nix build github:nixos/nixpkgs/pull/336638/head#wemeet --impure
+$ tree -L 3 ./result
+./result
+├── opt
+│   └── wemeet
+│       ├── bin
+│       ├── icons
+│       ├── lib
+│       ├── plugins
+│       ├── resources
+│       ├── translations
+│       ├── wemeetapp.sh
+│       └── wemeet.svg
+└── share
+    └── applications
+        └── wemeetapp.desktop
+
+11 directories, 3 files
+$ NIXPKGS_ALLOW_UNFREE=1 nix run github:nixos/nixpkgs/pull/336638/head#wemeet --impure
+error: unable to execute '/nix/store/0c9gfvbhapxz0ll2n78pvdhsgvjv4dca-wemeet-3.19.2.400/bin/wemeetapp': No such file or directory
 ```

@@ -1,26 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.aiomultiprocess: Fix for python 3.12
-Date: Fri, 06 Sep 2024 07:21:02 +0000
-Message-ID: <339823.c2333412086@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2024 07:22:38 +0000
+Message-ID: <339823.r2285171198@nixpkgs.nixlore.dev>
 In-Reply-To: <339823@nixpkgs.nixlore.dev>
 References: <339823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339823#issuecomment-2333412086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339823#pullrequestreview-2285171198
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Change looks good to me.
 
-- checkov
-- checkov.dist
-- python311Packages.aiomultiprocess
-- python311Packages.aiomultiprocess.dist
-- python312Packages.aiomultiprocess
-- python312Packages.aiomultiprocess.dist
-- theharvester
-- theharvester.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,69 +1,227 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mullvadvpn-gui: build from source
-Date: Fri, 06 Sep 2024 15:08:02 +0000
-Message-ID: <340123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mullvadvpn-gui: build from source
+Date: Fri, 06 Sep 2024 15:08:03 +0000
+Message-ID: <340123.patch.612e9dd6d374@nixpkgs.nixlore.dev>
+In-Reply-To: <340123@nixpkgs.nixlore.dev>
+References: <340123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340123/commits/612e9dd6d3748256248bf2deea1abadc60914194
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is an attempt at building mullvadvpn from source,
-
-I have tried a lot of things but I just couldn't make it work, so any help is appreciated.
-
-The error that I keep hitting :
-```
-> mullvad-vpn@0.0.0 build
-> gulp build
-
-Error: Electron failed to install correctly, please delete node_modules/electron and try installing again
-    at getElectronPath (/build/source/gui/node_modules/electron/index.js:17:11)
-    at Object.<anonymous> (/build/source/gui/node_modules/electron/index.js:21:18)
-    at Module._compile (node:internal/modules/cjs/loader:1358:14)
-    at Module._extensions..js (node:internal/modules/cjs/loader:1416:10)
-    at Module.load (node:internal/modules/cjs/loader:1208:32)
-    at Module._load (node:internal/modules/cjs/loader:1024:12)
-    at Module.require (node:internal/modules/cjs/loader:1233:19)
-    at require (node:internal/modules/helpers:179:18)
-    at Object.<anonymous> (/build/source/gui/tasks/electron.js:2:18)
-    at Module._compile (node:internal/modules/cjs/loader:1358:14)
-
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/mullvad-vpn/default.nix        | 172 ++++++------------
+ 1 file changed, 59 insertions(+), 113 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340123
-base-commit: 88dbefd1f2b93561ac398b0b6c38971ca0378a51
+diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+index 249960029771..37042e621a02 100644
+--- a/pkgs/applications/networking/mullvad-vpn/default.nix
++++ b/pkgs/applications/networking/mullvad-vpn/default.nix
+@@ -1,145 +1,91 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, dpkg
+-, alsa-lib
+-, atk
+-, cairo
+-, cups
+-, dbus
+-, expat
+-, fontconfig
+-, freetype
+-, gdk-pixbuf
+-, glib
+-, pango
+-, nspr
+-, nss
+-, gtk3
+-, mesa
+-, libGL
+-, wayland
+-, xorg
+-, autoPatchelfHook
+-, systemd
+-, libnotify
+-, libappindicator
+-, makeWrapper
+-, coreutils
+-, gnugrep
++{
++  lib,
++  fetchFromGitHub,
++  dbus,
++  glib,
++  nss,
++  gtk3,
++  autoPatchelfHook,
++  makeWrapper,
++  buildNpmPackage,
++  electron,
++  nodejs_20,
++  protobuf,
+ }:
+-
+-let
+-  deps = [
+-    alsa-lib
+-    atk
+-    cairo
+-    cups
+-    dbus
+-    expat
+-    fontconfig
+-    freetype
+-    gdk-pixbuf
+-    glib
+-    pango
+-    gtk3
+-    libappindicator
+-    libnotify
+-    mesa
+-    xorg.libX11
+-    xorg.libXScrnSaver
+-    xorg.libXcomposite
+-    xorg.libXcursor
+-    xorg.libXdamage
+-    xorg.libXext
+-    xorg.libXfixes
+-    xorg.libXi
+-    xorg.libXrandr
+-    xorg.libXrender
+-    xorg.libXtst
+-    xorg.libxcb
+-    xorg.libxshmfence
+-    nspr
+-    nss
+-    systemd
+-  ];
+-
++buildNpmPackage rec {
++  pname = "mullvad-vpn";
+   version = "2024.4";
+ 
+-  selectSystem = attrs: attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-
+-  platform = selectSystem {
+-    x86_64-linux = "amd64";
+-    aarch64-linux = "arm64";
++  src = fetchFromGitHub {
++    owner = "mullvad";
++    repo = "mullvadvpn-app";
++    rev = version;
++    fetchSubmodules = true;
++    hash = "sha256-d7poR1NnvqaPutXLFizpQnyipl+38N1Qe2zVXeV7v1Q=";
+   };
+ 
+-  hash = selectSystem {
+-    x86_64-linux = "sha256-bsXlOzqGr37AZhEij68Fy2/3Lk50J7A3jHV0re5U6j0=";
+-    aarch64-linux = "sha256-6OBCqOnSkXBntFGxXicPU7GSb9+a5WN4rYExgDa08/I=";
+-  };
+-in
++  sourceRoot = "source/gui";
++  makeCacheWritable = true;
+ 
+-stdenv.mkDerivation {
+-  pname = "mullvad-vpn";
+-  inherit version;
++  npmFlags = [
++    "--ignore-scripts"
++  ];
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_${platform}.deb";
+-    inherit hash;
+-  };
++  npmDepsHash = "sha256-Cs4rTfLDtVJL5sK3poBVt7RRedsxkQguQ3wfIvwUeUA=";
++
++  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  buildInputs = [
++    dbus
++    glib
++    gtk3
++    nss
++    electron
++  ];
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
+-    dpkg
+     makeWrapper
++    electron
++    nodejs_20
++    protobuf
+   ];
+ 
+-  buildInputs = deps;
++  buildPhase = ''
++    runHook preBuild
++
++    npm --ignore-scripts --ignore-optional install
+ 
+-  dontBuild = true;
+-  dontConfigure = true;
++    npm --ignore-scripts --ignore-optional run build
+ 
+-  unpackPhase = "dpkg-deb -x $src .";
++    npm exec electron-builder  -- \
++      --dir \
++      -c.electronDist=${electron}/libexec/electron \
++      -c.electronVersion=${electron.version}
+ 
+-  runtimeDependencies = [ (lib.getLib systemd) libGL libnotify libappindicator wayland ];
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/mullvad $out/bin
++    mkdir -p $out/share/mullvadvpn-gui/
++    cp -r dist/*-unpacked/{locales,resources{,.pak}} $out/share/mullvadvpn-gui/
+ 
+-    mv usr/share/* $out/share
+-    mv usr/bin/* $out/bin
+-    mv opt/Mullvad\ VPN/* $out/share/mullvad
+-
+-    ln -s $out/share/mullvad/mullvad-{gui,vpn} $out/bin/
+-    ln -sf $out/share/mullvad/resources/mullvad-problem-report $out/bin/mullvad-problem-report
+-
+-    wrapProgram $out/bin/mullvad-vpn \
+-      --set MULLVAD_DISABLE_UPDATE_NOTIFICATION 1 \
+-      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
+-
+-    wrapProgram $out/bin/mullvad-daemon \
+-        --set-default MULLVAD_RESOURCE_DIR "$out/share/mullvad/resources"
+-
+-    wrapProgram $out/bin/mullvad-gui \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
+-
+-    sed -i "s|Exec.*$|Exec=$out/bin/mullvad-vpn $U|" $out/share/applications/mullvad-vpn.desktop
++    makeWrapper ${lib.getExe electron} $out/bin/mullvadvpn-gui \
++        --add-flags $out/share/mullvadvpn-gui/resources/app.asar \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAU:+--ozone-platform-hinti=auto --enable-features=WaylandWindowDecorations}}" \
++        --inherit-argv0
+ 
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = ./update.sh;
+-
+   meta = with lib; {
+     homepage = "https://github.com/mullvad/mullvadvpn-app";
+     description = "Client for Mullvad VPN";
+     changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${version}/CHANGELOG.md";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.gpl3Only;
+-    platforms = [ "x86_64-linux" "aarch64-linux" ];
+-    maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
++    platforms = ["x86_64-linux" "aarch64-linux"];
++    maintainers = with maintainers; [Br1ght0ne ymarkus ataraxiasjel];
+   };
+-
+ }

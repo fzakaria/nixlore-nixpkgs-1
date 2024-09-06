@@ -1,21 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] langchain{-community,core,text-splitters}: update
-Date: Fri, 06 Sep 2024 21:38:53 +0000
-Message-ID: <340049.c2334845452@nixpkgs.nixlore.dev>
-In-Reply-To: <340049@nixpkgs.nixlore.dev>
-References: <340049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.neo: 0.13.2 -> 0.13.3
+Date: Fri, 06 Sep 2024 21:39:03 +0000
+Message-ID: <339975.merged.1725658743@nixpkgs.nixlore.dev>
+In-Reply-To: <339975@nixpkgs.nixlore.dev>
+References: <339975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340049#issuecomment-2334845452
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339975
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, I merged both PRs into this one and bumped `langgraph` to 2.19. However, it complained about not being able to import `psycopg_pool`, so I added `psycopg.pool` to the dependencies. However, now many tests fail with:
-> 
-> ```
-> psycopg.errors.InsufficientPrivilege: permission denied to create database
-> ```
-
-As far as I can tell, that would have to be reworked into a passthrough test. Personally, I'd disable those tests for now.
+Merged into master as 4dbf50c93835ed4f881ad3a1e4c381db72bf326d.

@@ -1,57 +1,67 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: add plainRedirectExtraConfig
-Date: Fri, 06 Sep 2024 19:08:30 +0000
-Message-ID: <340170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: add plainRedirectExtraConfig
+Date: Fri, 06 Sep 2024 19:08:31 +0000
+Message-ID: <340170.patch.7e58bfdf3819@nixpkgs.nixlore.dev>
+In-Reply-To: <340170@nixpkgs.nixlore.dev>
+References: <340170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340170/commits/7e58bfdf3819241915fc57f653f4d648e744823a
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a plainRedirectExtraConfig option to add lines verbatim to the server block that is added when forceSSL is enabled.
-
-## Description of changes
-
-Hello.
-
-I use the `nginx` module with NixOS and I would like to be able to inject extra configuration lines in the server block that is added when `forceSSL` is enabled: it would be to add a `error_page` directive to modify the default body that is returned for the redirection.
-
-Unfortunately, there is no way to do this currently (https://github.com/NixOS/nixpkgs/blob/5d3899f61c03d789ec4687be9feaeef7bd5fd420/nixos/modules/services/web-servers/nginx/default.nix#L381-L392).
-
-Would you be interested in this change?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a plainRedirectExtraConfig option to add lines verbatim to the
+server block that is added when forceSSL is enabled.
 ---
+ .../services/web-servers/nginx/default.nix    |  2 ++
+ .../web-servers/nginx/vhost-options.nix       | 22 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340170
-base-commit: bcc20cad1608fbbe08641e5106c0755cfd0154ad
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 553f1f1148a5..5a0cd0dec440 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -458,6 +458,8 @@ let
+               return ${toString vhost.redirectCode} https://$host$request_uri;
+             }
+             ${acmeLocation}
++
++            ${vhost.plainRedirectExtraConfig}
+           }
+         ''}
+ 
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index ac30a88c860f..6e5bbf3bbeae 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -320,6 +320,28 @@ with lib;
+       '';
+     };
+ 
++    plainRedirectExtraConfig = mkOption {
++      type = types.lines;
++      default = "";
++      description = ''
++        These lines go to the end of the vhost that added when `forceSSL`
++        is enabled verbatim. This is the vhost that redirects all plain HTTP
++        traffic to HTTPS. For example, this option can be used to configure
++        configure logging for individual sites like so:
++        ```nix
++        forceSSL = true;
++        extraConfig = '''
++          error_log /var/log/nginx/example.com_error.log;
++          access_log /var/log/nginx/example.com_access.log;
++        ''';
++        plainRedirectExtraConfig = '''
++          error_log /var/log/nginx/example.com_error.log;
++          access_log /var/log/nginx/example.com_access.log;
++        ''';
++        ```
++      '';
++    };
++
+     globalRedirect = mkOption {
+       type = types.nullOr types.str;
+       default = null;

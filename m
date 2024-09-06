@@ -1,52 +1,59 @@
 From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] gallery-dl: 1.26.9 -> 1.27.0
-Date: Fri, 06 Sep 2024 20:42:23 +0000
-Message-ID: <340191.patch.348dd2b57053@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] gallery-dl: format with nixfmt
+Date: Fri, 06 Sep 2024 20:42:24 +0000
+Message-ID: <340191.patch.4b8520740a88@nixpkgs.nixlore.dev>
 In-Reply-To: <340191@nixpkgs.nixlore.dev>
 References: <340191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340191/commits/348dd2b57053adf6b1eec9f196ec62b2e8327df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340191/commits/4b8520740a883100f542def623ed0784166424a3
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
-(cherry picked from commit 04ce310ddc698dd4747a335edba17a71148c4d1f)
+(cherry picked from commit 7c64f88d0410d11f9010a3aa24e9f97f7896eedf)
 ---
- pkgs/applications/misc/gallery-dl/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/applications/misc/gallery-dl/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index f89fdbe71a04..4a0837bdbdd8 100644
+index 4a0837bdbdd8..43e16c241374 100644
 --- a/pkgs/applications/misc/gallery-dl/default.nix
 +++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -1,24 +1,16 @@
--{ lib, buildPythonApplication, fetchPypi, fetchpatch, requests, yt-dlp, pytestCheckHook }:
-+{ lib, buildPythonApplication, fetchPypi, requests, yt-dlp, pytestCheckHook }:
+@@ -1,4 +1,11 @@
+-{ lib, buildPythonApplication, fetchPypi, requests, yt-dlp, pytestCheckHook }:
++{
++  lib,
++  buildPythonApplication,
++  fetchPypi,
++  requests,
++  yt-dlp,
++  pytestCheckHook,
++}:
  
  buildPythonApplication rec {
    pname = "gallery-dl";
--  version = "1.26.9";
-+  version = "1.27.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "gallery_dl";
--    sha256 = "sha256-PgbfppyJCpgFupBQng8MUPihbDmit4C+xWnSzCJyu5k=";
-+    hash = "sha256-zMimHjaXgwOSt8HbSec4o0y3e9Xf6tFFiI4KzsrP850=";
-   };
- 
--  patches = [
--    # catch general Exceptions. Remove with the next release.
--    (fetchpatch {
--      url = "https://github.com/mikf/gallery-dl/commit/5227bb6b1d62ecef5b281592b0d001e7f9c101e3.patch";
--      hash = "sha256-rVsd764siP/07XBPVDnpxMm/4kLiH3fp9+NtpHHH23U=";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     requests
+@@ -16,9 +23,7 @@ buildPythonApplication rec {
      yt-dlp
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pytestFlagsArray = [
+     # requires network access
+@@ -29,9 +34,7 @@ buildPythonApplication rec {
+     "--ignore=test/test_ytdl.py"
+   ];
+ 
+-  pythonImportsCheck = [
+-    "gallery_dl"
+-  ];
++  pythonImportsCheck = [ "gallery_dl" ];
+ 
+   meta = with lib; {
+     description = "Command-line program to download image-galleries and -collections from several image hosting sites";

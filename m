@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flet-client-flutter: 0.22.1 -> 0.24.1
-Date: Fri, 06 Sep 2024 13:42:16 +0000
-Message-ID: <339837.merged.1725630136@nixpkgs.nixlore.dev>
-In-Reply-To: <339837@nixpkgs.nixlore.dev>
-References: <339837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
+Date: Fri, 06 Sep 2024 13:43:13 +0000
+Message-ID: <339953.rc1747151647@nixpkgs.nixlore.dev>
+In-Reply-To: <339953.patch.e6c700ed11f9@nixpkgs.nixlore.dev>
+References: <339953@nixpkgs.nixlore.dev> <339953.patch.e6c700ed11f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339837
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#discussion_r1747151647
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57088c1b9d4dc10bfb1005a4b10151eff75cedab.
+> diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+
+Awesome addition. Fits perfectly with the "overrides" file pattern used elsewhere, e.g. in neovim plugins.

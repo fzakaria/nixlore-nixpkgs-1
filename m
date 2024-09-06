@@ -1,63 +1,45 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.fastavro: switch to pypa build
-Date: Fri, 06 Sep 2024 02:52:03 +0000
-Message-ID: <339959.patch.55a02840427e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.fastavro: replace python-snappy with cramjam
+Date: Fri, 06 Sep 2024 02:52:04 +0000
+Message-ID: <339959.patch.cb1b6ee0051b@nixpkgs.nixlore.dev>
 In-Reply-To: <339959@nixpkgs.nixlore.dev>
 References: <339959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339959/commits/55a02840427ee93694ff501ef1005e26b7970c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339959/commits/cb1b6ee0051b1d27136b41620937a6e10306c672
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastavro/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/fastavro/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fastavro/default.nix b/pkgs/development/python-modules/fastavro/default.nix
-index f50bff2dc983..95e39762a11a 100644
+index 95e39762a11a..16ede5ab211e 100644
 --- a/pkgs/development/python-modules/fastavro/default.nix
 +++ b/pkgs/development/python-modules/fastavro/default.nix
-@@ -11,6 +11,7 @@
+@@ -9,7 +9,7 @@
+   pandas,
+   pytestCheckHook,
    python-dateutil,
-   python-snappy,
+-  python-snappy,
++  cramjam,
    pythonOlder,
-+  setuptools,
+   setuptools,
    zlib-ng,
-   zstandard,
- }:
-@@ -18,7 +19,7 @@
- buildPythonPackage rec {
-   pname = "fastavro";
-   version = "1.9.7";
--  format = "setuptools";
-+  pyproject = true;
+@@ -41,11 +41,11 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.6";
- 
-@@ -33,9 +34,12 @@ buildPythonPackage rec {
-     export FASTAVRO_USE_CYTHON=1
-   '';
- 
--  nativeBuildInputs = [ cython ];
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
+   optional-dependencies = {
      codecs = [
++      cramjam
        lz4
-       python-snappy
-@@ -52,7 +56,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     python-dateutil
-     zlib-ng
--  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   # Fails with "AttributeError: module 'fastavro._read_py' has no attribute
-   # 'CYTHON_MODULE'." Doesn't appear to be serious. See https://github.com/fastavro/fastavro/issues/112#issuecomment-387638676.
+-      python-snappy
+       zstandard
+     ];
+-    snappy = [ python-snappy ];
++    snappy = [ cramjam ];
+     zstandard = [ zstandard ];
+     lz4 = [ lz4 ];
+   };

@@ -1,27 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
-Date: Fri, 06 Sep 2024 19:45:28 +0000
-Message-ID: <339953.rc1747637482@nixpkgs.nixlore.dev>
-In-Reply-To: <339953.rc1747228705@nixpkgs.nixlore.dev>
-References: <339953@nixpkgs.nixlore.dev> <339953.rc1747228705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: disable flaky tests
+Date: Fri, 06 Sep 2024 19:55:18 +0000
+Message-ID: <340031.rc1747647723@nixpkgs.nixlore.dev>
+In-Reply-To: <340031.patch.f13dd1c43a10@nixpkgs.nixlore.dev>
+References: <340031@nixpkgs.nixlore.dev> <340031.patch.f13dd1c43a10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#discussion_r1747637482
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340031#discussion_r1747647723
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +        nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ autoPatchelfHook ];
-> +
-> +        buildInputs = old.buildInputs or [ ] ++ [ fontconfig ];
-> +
-> +        preInstall =
-> +          old.preInstall or ""
-> +          + ''
-> +            rm -r runtimes/linux-{arm,arm64,musl-x64}
+> diff --git a/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix b/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
+> @@ -41,6 +43,12 @@ python3.pkgs.buildPythonApplication rec {
+>      requests
+>    ];
+>  
+> +  disabledTests = lib.optionals stdenv.isDarwin [
 
-I've fixed this and tested `lumafly` on aarch64-linux via emulation.
+```suggestion
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+```

@@ -1,17 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] qq: add update-date to version
-Date: Fri, 06 Sep 2024 06:50:19 +0000
-Message-ID: <339343.r2285067439@nixpkgs.nixlore.dev>
-In-Reply-To: <339343@nixpkgs.nixlore.dev>
-References: <339343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: Fix rust-overlay usage
+Date: Fri, 06 Sep 2024 07:48:07 +0000
+Message-ID: <339298.c2333455079@nixpkgs.nixlore.dev>
+In-Reply-To: <339298@nixpkgs.nixlore.dev>
+References: <339298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339343#pullrequestreview-2285067439
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339298#issuecomment-2333455079
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+This appears to [for us](https://github.com/NixOS/nixpkgs/issues/326112#issuecomment-2325422496).

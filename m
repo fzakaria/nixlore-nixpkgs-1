@@ -1,50 +1,94 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkmanager: set up /etc/ipsec.secrets as required by the L2TP plugin
-Date: Sat, 07 Sep 2024 15:34:20 +0000
-Message-ID: <340325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkmanager: set up /etc/ipsec.secrets as required by the L2TP plugin
+Date: Sat, 07 Sep 2024 15:34:21 +0000
+Message-ID: <340325.patch.6840ba251c49@nixpkgs.nixlore.dev>
+In-Reply-To: <340325@nixpkgs.nixlore.dev>
+References: <340325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340325/commits/6840ba251c4943c5e41a317232d71eb1ae58dbbc
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The networkmanager-l2tp plugin (which is always enabled) expects /etc/ipsec.secrets to include /etc/ipsec.d/ipsec.nm-l2tp.secrets; see https://github.com/NixOS/nixpkgs/issues/64965
+The networkmanager-l2tp plugin expects /etc/ipsec.secrets to include /etc/ipsec.d/ipsec.nm-l2tp.secrets;
+see https://github.com/NixOS/nixpkgs/issues/64965
 
-In order for this to continue working if the strongswan module is enabled, we use `"ipsec.secrets".text` instead of `.source` so that the configurations of both modules are concatenated.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/64965, fixes https://github.com/NixOS/nixpkgs/issues/217628
-
-:warning: **This change will wipe `/etc/ipsec.secrets`, so if you've made manual changes to that file be sure to back them up.**
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests): `strongswan-swanctl`, `networking.networkmanager`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In order for this to continue working if the strongswan module is
+enabled, we use `"ipsec.secrets".text` instead of `.source` so that the
+configurations of both modules are concatenated.
 ---
+ .../services/networking/networkmanager.nix    |  6 ++++++
+ .../services/networking/strongswan.nix        | 19 ++++++++-----------
+ 2 files changed, 14 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340325
-base-commit: 3aca239152b5a58e901cd47ca58e6a22e08ad8fb
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index fda8245ba97d..dedd53e345fe 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -514,6 +514,12 @@ in
+ 
+     environment.etc = {
+       "NetworkManager/NetworkManager.conf".source = configFile;
++
++      # The networkmanager-l2tp plugin expects /etc/ipsec.secrets to include /etc/ipsec.d/ipsec.nm-l2tp.secrets;
++      # see https://github.com/NixOS/nixpkgs/issues/64965
++      "ipsec.secrets".text = ''
++        include ipsec.d/ipsec.nm-l2tp.secrets
++      '';
+     }
+     // builtins.listToAttrs (map
+       (pkg: nameValuePair "NetworkManager/${pkg.networkManagerPlugin}" {
+diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
+index 0c04a9c85396..1cb9f4e1fc5a 100644
+--- a/nixos/modules/services/networking/strongswan.nix
++++ b/nixos/modules/services/networking/strongswan.nix
+@@ -3,14 +3,12 @@
+ let
+ 
+   inherit (builtins) toFile;
+-  inherit (lib) concatMapStringsSep concatStringsSep mapAttrsToList
++  inherit (lib) concatMapStrings concatStringsSep mapAttrsToList
+                 mkIf mkEnableOption mkOption types literalExpression optionalString;
+ 
+   cfg = config.services.strongswan;
+ 
+-  ipsecSecrets = secrets: toFile "ipsec.secrets" (
+-    concatMapStringsSep "\n" (f: "include ${f}") secrets
+-  );
++  ipsecSecrets = secrets: concatMapStrings (f: "include ${f}\n") secrets;
+ 
+   ipsecConf = {setup, connections, ca}:
+     let
+@@ -138,16 +136,12 @@ in
+   };
+ 
+ 
+-  config = with cfg;
+-  let
+-    secretsFile = ipsecSecrets cfg.secrets;
+-  in
+-  mkIf enable
++  config = with cfg; mkIf enable
+     {
+ 
+     # here we should use the default strongswan ipsec.secrets and
+     # append to it (default one is empty so not a pb for now)
+-    environment.etc."ipsec.secrets".source = secretsFile;
++    environment.etc."ipsec.secrets".text = ipsecSecrets cfg.secrets;
+ 
+     systemd.services.strongswan = {
+       description = "strongSwan IPSec Service";
+@@ -156,7 +150,10 @@ in
+       wants = [ "network-online.target" ];
+       after = [ "network-online.target" ];
+       environment = {
+-        STRONGSWAN_CONF = strongswanConf { inherit setup connections ca secretsFile managePlugins enabledPlugins; };
++        STRONGSWAN_CONF = strongswanConf {
++          inherit setup connections ca managePlugins enabledPlugins;
++          secretsFile = "/etc/ipsec.secrets";
++        };
+       };
+       serviceConfig = {
+         ExecStart  = "${pkgs.strongswan}/sbin/ipsec start --nofork";

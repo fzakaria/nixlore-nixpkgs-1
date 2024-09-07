@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eslint: fix darwin; eslint: 9.9.1 -> 9.10.0
-Date: Sat, 07 Sep 2024 22:38:52 +0000
-Message-ID: <340396.c2336471083@nixpkgs.nixlore.dev>
-In-Reply-To: <340396@nixpkgs.nixlore.dev>
-References: <340396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_osu-lazer_2024.906.1_=E2=86=92_2024.906.2?=
+Date: Sat, 07 Sep 2024 22:49:59 +0000
+Message-ID: <340393.c2336472928@nixpkgs.nixlore.dev>
+In-Reply-To: <340393@nixpkgs.nixlore.dev>
+References: <340393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340396#issuecomment-2336471083
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340393#issuecomment-2336472928
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340396` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- eslint
+Seems like the package was updated to `2024.906.2` but the PR title wasn't updated, so the [merge commit](https://github.com/NixOS/nixpkgs/commit/7f9021100c3cfb006b0745a478ad6e00a02ad1b3) has the incorrect version.

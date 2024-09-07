@@ -1,15 +1,17 @@
-From: "venkyr77" <venkyr77@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix remote development server
-Date: Tue, 27 Aug 2024 17:29:10 +0000
-Message-ID: <284857.c2313139744@nixpkgs.nixlore.dev>
-In-Reply-To: <284857@nixpkgs.nixlore.dev>
-References: <284857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lighthouse: add `package` option to service
+Date: Sat, 07 Sep 2024 12:00:50 +0000
+Message-ID: <285005.r2287480543@nixpkgs.nixlore.dev>
+In-Reply-To: <285005@nixpkgs.nixlore.dev>
+References: <285005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857#issuecomment-2313139744
-X-GitHub-Login: venkyr77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285005#pullrequestreview-2287480543
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on getting this merged? @panda2134 @edwtjo
+Approved.
+
+Reviewed-by: gileri <gileri@users.noreply.github.com>

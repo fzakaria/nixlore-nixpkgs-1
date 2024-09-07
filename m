@@ -1,51 +1,48 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_nixos/dokuwiki:_don=E2=80=99t_use_`lib.escapeShellA?= =?utf-8?q?rg`?=
-Date: Sat, 07 Sep 2024 13:48:01 +0000
-Message-ID: <340309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_nixos/dokuwiki:_don=E2=80=99t_use_`lib.escapeShellA?= =?utf-8?q?rg`?=
+Date: Sat, 07 Sep 2024 13:48:02 +0000
+Message-ID: <340309.patch.345c8a7310f9@nixpkgs.nixlore.dev>
+In-Reply-To: <340309@nixpkgs.nixlore.dev>
+References: <340309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340309/commits/345c8a7310f91296f5a9ffdf6ff94cd1c1b3b4ad
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-PHP strings don't obey shell quoting rules. Fixes (as far as I can tell) a regression introduced by #333744.
-
-maintainers: @1000101 @onny @dali99 @e1mo
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+PHP strings don't obey shell quoting rules. See #333744.
 ---
+ nixos/modules/services/web-apps/dokuwiki.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340309
-base-commit: 20730f81a0aedf6177c3eddbf08d292d99e04915
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index c5ea809c8d59..328a9a74a921 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -43,12 +43,12 @@ let
+   mkPhpValue = v: let
+     isHasAttr = s: isAttrs v && hasAttr s v;
+   in
+-    if isString v then escapeShellArg v
++    if isString v then "'${escape [ "'" "\\" ] v}'"
+     # NOTE: If any value contains a , (comma) this will not get escaped
+-    else if isList v && any lib.strings.isCoercibleToString v then escapeShellArg (concatMapStringsSep "," toString v)
++    else if isList v && any lib.strings.isCoercibleToString v then "'${escape [ "'" "\\" ] (concatMapStringsSep "," toString v)}'"
+     else if isInt v then toString v
+     else if isBool v then toString (if v then 1 else 0)
+-    else if isHasAttr "_file" then "trim(file_get_contents(${lib.escapeShellArg v._file}))"
++    else if isHasAttr "_file" then "trim(file_get_contents('${escape [ "'" "\\" ] v._file}'))"
+     else if isHasAttr "_raw" then v._raw
+     else abort "The dokuwiki localConf value ${lib.generators.toPretty {} v} can not be encoded."
+   ;
+@@ -59,7 +59,7 @@ let
+       [" = ${mkPhpValue v};"]
+     else
+       mkPhpAttrVals v;
+-  in map (e: "[${escapeShellArg k}]${e}") (flatten values);
++  in map (e: "['${escape [ "'" "\\" ] k}']${e}") (flatten values);
+ 
+   dokuwikiLocalConfig = hostName: cfg: let
+     conf_gen = c: map (v: "$conf${v}") (mkPhpAttrVals c);

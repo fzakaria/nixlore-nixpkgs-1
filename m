@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libjaylink: Move package definition into by-name directory
-Date: Sat, 07 Sep 2024 01:32:06 +0000
-Message-ID: <338675.c2334989097@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 01:44:04 +0000
+Message-ID: <338675.c2334993321@nixpkgs.nixlore.dev>
 In-Reply-To: <338675@nixpkgs.nixlore.dev>
 References: <338675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338675#issuecomment-2334989097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338675#issuecomment-2334993321
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stop rule lawyering. We wouldn't have a hint in the bots PRs if it was not supposed to be used. It is fucking exhausting.
+I wanted to finish that work, but Things™ happened, and now I'm involved in something completely different and don't have time to finish the automated migration just yet :upside_down_face:, sorry for the unexpected delay!
 
-Telling us to make progress on the treewide, which is blocked on @infinisil et al is a cop out.
+So I think it's totally fair to move packages manually by now, especially since there's the merge bot now that depends on it. I'll submit a PR to update the contributor guidelines, they weren't originally written with all of this in mind.
+
+And if somebody would like to help out with the automated migration, check out https://github.com/NixOS/nixpkgs-vet/issues/56. It's totally doable, but it needs a bit of elbow grease. I'll get to it eventually if nobody else does, though it might still take some time.

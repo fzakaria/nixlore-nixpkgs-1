@@ -1,27 +1,15 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
-Date: Sat, 07 Sep 2024 03:48:01 +0000
-Message-ID: <340236.rc1747893809@nixpkgs.nixlore.dev>
-In-Reply-To: <340236.patch.767e6c51bf43@nixpkgs.nixlore.dev>
-References: <340236@nixpkgs.nixlore.dev> <340236.patch.767e6c51bf43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs: Fix samba freeform settings and 2.1 build
+Date: Sat, 07 Sep 2024 03:48:36 +0000
+Message-ID: <340165.merged.1725680916@nixpkgs.nixlore.dev>
+In-Reply-To: <340165@nixpkgs.nixlore.dev>
+References: <340165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1747893809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340165
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
-> [...]
-> +                    "unix:path={}",
-> +                    dbus_socket_path.to_str().with_context(|| format!(
-> +                        "Invalid UTF-8 in DBus socket path {}",
-> +                        dbus_socket_path.display()
-> +                    ))?
-> +                );
-> +
-> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
-
-Is this atomic? i.e. If it fails, are we certain to be back in the original euid? Or could we accidentally be continuing with the wrong euid? What are the consequences if so?
+Merged into master as 6ca18cee348cb50ba7ec1d77e7cac67ec9787cb8.

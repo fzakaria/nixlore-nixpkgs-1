@@ -1,27 +1,28 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
-Date: Sat, 07 Sep 2024 17:06:28 +0000
-Message-ID: <340236.rc1748704763@nixpkgs.nixlore.dev>
-In-Reply-To: <340236.rc1747893809@nixpkgs.nixlore.dev>
-References: <340236@nixpkgs.nixlore.dev> <340236.rc1747893809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
+Date: Sat, 07 Sep 2024 17:07:20 +0000
+Message-ID: <340125.rc1748705753@nixpkgs.nixlore.dev>
+In-Reply-To: <340125.patch.51dc189cf999@nixpkgs.nixlore.dev>
+References: <340125@nixpkgs.nixlore.dev> <340125.patch.51dc189cf999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1748704763
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#discussion_r1748705753
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
+> diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+> @@ -64,10 +65,13 @@ else appimageTools.wrapType2 {
 > [...]
-> +                    "unix:path={}",
-> +                    dbus_socket_path.to_str().with_context(|| format!(
-> +                        "Invalid UTF-8 in DBus socket path {}",
-> +                        dbus_socket_path.display()
-> +                    ))?
-> +                );
-> +
-> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
+>      in
+>      ''
+> -      mv -v $out/bin/${pname} $out/bin/osu\!
+> -      install -m 444 -D ${contents}/osu\!.desktop -t $out/share/applications
+> +      . ${makeWrapper}/nix-support/setup-hook
+> +      mv -v $out/bin/${pname} $out/bin/osu!
+> +      wrapProgram $out/bin/osu! \
+> +        --set OSU_EXTERNAL_UPDATE_PROVIDER 1
 
-Regardless of implementation, I think the child process would want to have some way of making it less likely of being discovered by users, whether it be a runtime check or hiding it in libexec. I don't think it's in our best interest to support running it when not called from stc.
+Seems to be working:
+![2024-09-07-180646_hyprshot](https://github.com/user-attachments/assets/eab824f4-3ce8-47b2-b4c4-73dfd16f3c5e)

@@ -1,32 +1,15 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nawk: uses installBin to install the binary
-Date: Sat, 07 Sep 2024 11:50:04 +0000
-Message-ID: <340294.patch.618cffa8e16a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python312Packages.flake8: 7.1.0 -> 7.1.1 (#332433)
+Date: Sat, 07 Sep 2024 11:50:05 +0000
+Message-ID: <340294.patch.f15f397bdf06@nixpkgs.nixlore.dev>
 In-Reply-To: <340294@nixpkgs.nixlore.dev>
 References: <340294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/618cffa8e16a5c3182602841d848e7fcbc3c14ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/f15f397bdf06f20f148127a29d8719f6404bbccf
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nawk/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
-index cb8766c8c6b0..d2132c25f277 100644
---- a/pkgs/by-name/na/nawk/package.nix
-+++ b/pkgs/by-name/na/nawk/package.nix
-@@ -34,7 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm755 a.out "$out/bin/nawk"
-+    mv a.out nawk
-+    installBin nawk
-     mv awk.1 nawk.1
-     installManPage nawk.1
-     runHook postInstall
+[nixlore: commit f15f397bdf06f20f148127a29d8719f6404bbccf is a merge and has no patch of its own.]

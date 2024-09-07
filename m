@@ -1,17 +1,17 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] universal-pidff: init at 0.0.8
-Date: Sat, 07 Sep 2024 08:41:03 +0000
-Message-ID: <334445.r2287451854@nixpkgs.nixlore.dev>
-In-Reply-To: <334445@nixpkgs.nixlore.dev>
-References: <334445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capstone: 5.0.1 -> 5.0.3
+Date: Sat, 07 Sep 2024 21:18:19 +0000
+Message-ID: <334145.c2336454939@nixpkgs.nixlore.dev>
+In-Reply-To: <334145@nixpkgs.nixlore.dev>
+References: <334145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334445#pullrequestreview-2287451854
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334145#issuecomment-2336454939
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+5.0.3 has been released in the meantime
 
-Reviewed-by: DaRacci <DaRacci@users.noreply.github.com>
+https://github.com/capstone-engine/capstone/releases/tag/5.0.3

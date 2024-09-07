@@ -1,17 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: photos-v0.9.30 -> photos-v0.9.35
-Date: Sat, 07 Sep 2024 13:10:22 +0000
-Message-ID: <340195.r2287489465@nixpkgs.nixlore.dev>
-In-Reply-To: <340195@nixpkgs.nixlore.dev>
-References: <340195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pastel: 0.9.0 -> 0.10.0
+Date: Sat, 07 Sep 2024 13:11:31 +0000
+Message-ID: <340242.r2287489583@nixpkgs.nixlore.dev>
+In-Reply-To: <340242@nixpkgs.nixlore.dev>
+References: <340242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340195#pullrequestreview-2287489465
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340242#pullrequestreview-2287489583
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

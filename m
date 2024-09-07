@@ -1,37 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: python312 3.12.5 -> 3.12.6
-Date: Sat, 07 Sep 2024 03:30:19 +0000
-Message-ID: <340246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen: 0.10.1 -> 0.11.0
+Date: Sat, 07 Sep 2024 03:39:11 +0000
+Message-ID: <340142.r2287407463@nixpkgs.nixlore.dev>
+In-Reply-To: <340142@nixpkgs.nixlore.dev>
+References: <340142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340246
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340142#pullrequestreview-2287407463
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: python312
-- Latest released version: 3.12.6
+Approved.
 
-- Current version on the unstable channel: 3.12.5
-- Current version on the stable/release channel: 3.12.4
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-@mweinelt @natsukium
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340246
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

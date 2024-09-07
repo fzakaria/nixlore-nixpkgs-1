@@ -1,15 +1,17 @@
-From: "ribru17" <ribru17@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.22.6 -> 0.23.0
-Date: Sat, 07 Sep 2024 22:56:09 +0000
-Message-ID: <337867.c2336473934@nixpkgs.nixlore.dev>
-In-Reply-To: <337867@nixpkgs.nixlore.dev>
-References: <337867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ffmpeg: ffmpeg_6 -> ffmpeg_7
+Date: Sat, 07 Sep 2024 23:40:21 +0000
+Message-ID: <337855.c2336482496@nixpkgs.nixlore.dev>
+In-Reply-To: <337855@nixpkgs.nixlore.dev>
+References: <337855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337867#issuecomment-2336473934
-X-GitHub-Login: ribru17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337855#issuecomment-2336482496
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch friendly ping :) Does this look alright to you?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/58

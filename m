@@ -1,27 +1,20 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
-Date: Sat, 07 Sep 2024 11:59:30 +0000
-Message-ID: <340236.rc1748063089@nixpkgs.nixlore.dev>
-In-Reply-To: <340236.rc1747893809@nixpkgs.nixlore.dev>
-References: <340236@nixpkgs.nixlore.dev> <340236.rc1747893809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] tzdata: 2024a -> 2024b
+Date: Sat, 07 Sep 2024 12:00:26 +0000
+Message-ID: <340296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1748063089
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340296
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
-> [...]
-> +                    "unix:path={}",
-> +                    dbus_socket_path.to_str().with_context(|| format!(
-> +                        "Invalid UTF-8 in DBus socket path {}",
-> +                        dbus_socket_path.display()
-> +                    ))?
-> +                );
-> +
-> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
+Bot-based backport to `staging-24.05`, triggered by a label in #339913.
 
-Given that we want to have error handling around setting the euid back to 0, I don't think we should perform the seteuid(0) in a Drop impl.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340296
+base-commit: cac1d4288030e3add0f6e374214bed64aab03ce0

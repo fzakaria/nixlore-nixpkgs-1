@@ -1,15 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "twesterhout" <twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.wcwidth: fix build
-Date: Wed, 04 Sep 2024 11:59:59 +0000
-Message-ID: <292007.c2328775118@nixpkgs.nixlore.dev>
-In-Reply-To: <292007@nixpkgs.nixlore.dev>
-References: <292007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halide: 16.0.0 -> 17.0.1
+Date: Sat, 07 Sep 2024 10:50:34 +0000
+Message-ID: <291572.closed.1725706234@nixpkgs.nixlore.dev>
+In-Reply-To: <291572@nixpkgs.nixlore.dev>
+References: <291572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292007#issuecomment-2328775118
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291572
+X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh nice thank you very much for merging this!
+Closed without merging.

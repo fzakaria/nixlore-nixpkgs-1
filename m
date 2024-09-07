@@ -1,49 +1,124 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: 0.4.4 -> 0.4.6
-Date: Sat, 07 Sep 2024 01:00:27 +0000
-Message-ID: <340229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: 0.4.4 -> 0.4.6
+Date: Sat, 07 Sep 2024 01:00:28 +0000
+Message-ID: <340229.patch.b61031ecd71f@nixpkgs.nixlore.dev>
+In-Reply-To: <340229@nixpkgs.nixlore.dev>
+References: <340229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340229/commits/b61031ecd71fb618ec4806db53fb318a3fe4f606
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/astral-sh/uv/releases/tag/0.4.5
-https://github.com/astral-sh/uv/releases/tag/0.4.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uv/uv/Cargo.lock  | 16 ++++++----------
+ pkgs/by-name/uv/uv/package.nix |  4 ++--
+ 2 files changed, 8 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340229
-base-commit: 75053748a1be7886cf86fb290e15b31152d00cbc
+diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
+index 3ec23b39a890..852f234bd09a 100644
+--- a/pkgs/by-name/uv/uv/Cargo.lock
++++ b/pkgs/by-name/uv/uv/Cargo.lock
+@@ -4452,7 +4452,7 @@ checksum = "81dfa00651efa65069b0b6b651f4aaa31ba9e3c3ce0137aaad053604ee7e0314"
+ 
+ [[package]]
+ name = "uv"
+-version = "0.4.4"
++version = "0.4.6"
+ dependencies = [
+  "anstream",
+  "anyhow",
+@@ -4463,6 +4463,8 @@ dependencies = [
+  "byteorder",
+  "cache-key",
+  "clap",
++ "ctrlc",
++ "distribution-filename",
+  "distribution-types",
+  "etcetera",
+  "filetime",
+@@ -4511,6 +4513,7 @@ dependencies = [
+  "uv-configuration",
+  "uv-dispatch",
+  "uv-distribution",
++ "uv-extract",
+  "uv-fs",
+  "uv-git",
+  "uv-installer",
+@@ -4558,6 +4561,7 @@ dependencies = [
+ name = "uv-build"
+ version = "0.0.1"
+ dependencies = [
++ "anstream",
+  "anyhow",
+  "distribution-types",
+  "fs-err",
+@@ -4715,7 +4719,6 @@ dependencies = [
+  "distribution-filename",
+  "distribution-types",
+  "fs-err",
+- "install-wheel-rs",
+  "itertools 0.13.0",
+  "markdown",
+  "mimalloc",
+@@ -4725,7 +4728,6 @@ dependencies = [
+  "pretty_assertions",
+  "pypi-types",
+  "resvg",
+- "rustc-hash",
+  "schemars",
+  "serde",
+  "serde_json",
+@@ -4736,20 +4738,14 @@ dependencies = [
+  "tracing",
+  "tracing-durations-export",
+  "tracing-subscriber",
+- "uv-build",
+  "uv-cache",
+  "uv-cli",
+  "uv-client",
+- "uv-configuration",
+- "uv-dispatch",
+- "uv-git",
+  "uv-installer",
+  "uv-macros",
+  "uv-options-metadata",
+  "uv-python",
+- "uv-resolver",
+  "uv-settings",
+- "uv-types",
+  "uv-workspace",
+  "walkdir",
+ ]
+@@ -5209,7 +5205,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "uv-version"
+-version = "0.4.4"
++version = "0.4.6"
+ 
+ [[package]]
+ name = "uv-virtualenv"
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 7509d5145027..02c6e8ff0385 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -16,14 +16,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "uv";
+-  version = "0.4.4";
++  version = "0.4.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-PhLatO4XeYFrv0DqPc0NlSGXJvLkem0pqxEcoVZddZw=";
++    hash = "sha256-TBAnKVlv6SpPy6DUdq9AQE9qrCNuRiixuy4fMzDi9Yg=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

@@ -1,34 +1,39 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/zfs: Fix flake build
-Date: Sat, 07 Sep 2024 21:16:13 +0000
-Message-ID: <340382.patch.04c2feca6c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] zfs: Fix bash completions with 2.1
+Date: Sat, 07 Sep 2024 21:16:14 +0000
+Message-ID: <340382.patch.ba6104664022@nixpkgs.nixlore.dev>
 In-Reply-To: <340382@nixpkgs.nixlore.dev>
 References: <340382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340382/commits/04c2feca6c17610164a62117986078e3198bd9de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340382/commits/ba6104664022f914662df92a4efdc6057a8ed3b7
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9bd0b5ac05203d6efc2655532c75ede921b1d797)
+(cherry picked from commit cf572e0f31924d72264e85365c318758b81f7b73)
 ---
- nixos/tests/zfs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/zfs/generic.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-index 851fced2c5e1..26a045f3e698 100644
---- a/nixos/tests/zfs.nix
-+++ b/nixos/tests/zfs.nix
-@@ -213,8 +213,8 @@ in {
-     enableSystemdStage1 = true;
-   };
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 28c24c65188f..0973cd2a95c4 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -182,10 +182,11 @@ let
+       # Remove tests because they add a runtime dependency on gcc
+       rm -rf $out/share/zfs/zfs-tests
  
--  installerBoot = (import ./installer.nix { }).separateBootZfs;
--  installer = (import ./installer.nix { }).zfsroot;
-+  installerBoot = (import ./installer.nix { inherit system; }).separateBootZfs;
-+  installer = (import ./installer.nix { inherit system; }).zfsroot;
+-      # Add Bash completions.
+-      install -v -m444 -D -t $out/share/bash-completion/completions contrib/bash_completion.d/zfs
+-    '' + optionalString (lib.versionOlder version "2.2.6") ''
+-      (cd $out/share/bash-completion/completions; ln -s zfs zpool)
++      ${optionalString (lib.versionOlder version "2.2") ''
++        # Add Bash completions.
++        install -v -m444 -D -t $out/share/bash-completion/completions contrib/bash_completion.d/zfs
++        (cd $out/share/bash-completion/completions; ln -s zfs zpool)
++      ''}
+     '';
  
-   expand-partitions = makeTest {
-     name = "multi-disk-zfs";
+     postFixup = let

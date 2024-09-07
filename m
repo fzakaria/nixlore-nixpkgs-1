@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] universal-pidff: init at 0.0.8
-Date: Sat, 07 Sep 2024 06:44:09 +0000
-Message-ID: <334445.rc1747977912@nixpkgs.nixlore.dev>
-In-Reply-To: <334445.patch.246c4d4fd95d@nixpkgs.nixlore.dev>
-References: <334445@nixpkgs.nixlore.dev> <334445.patch.246c4d4fd95d@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 07:22:48 +0000
+Message-ID: <334445.r2287442359@nixpkgs.nixlore.dev>
+In-Reply-To: <334445@nixpkgs.nixlore.dev>
+References: <334445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334445#discussion_r1747977912
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334445#pullrequestreview-2287442359
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/universal-pidff/default.nix b/pkgs/os-specific/linux/universal-pidff/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitHub,
-> +  kernel,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "universal-pidff-${version}-${kernel.version}";
+@Aleksanaa I've applied the suggestions.
 
-```suggestion
-  pname = "universal-pidff";
-```
+With removing with lib; is prefixing all the items with "lib." the way that is accepted for packages?

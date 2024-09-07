@@ -1,15 +1,15 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxgw-wenkai-screen: init at version 1.330
-Date: Fri, 06 Sep 2024 23:08:48 +0000
-Message-ID: <309468.c2334923800@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 13:21:26 +0000
+Message-ID: <309468.merged.1725715286@nixpkgs.nixlore.dev>
 In-Reply-To: <309468@nixpkgs.nixlore.dev>
 References: <309468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309468#issuecomment-2334923800
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309468
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Could you do a squash merge on GitHub interface? I have some trouble trying to do it correctly.
+Merged into master as 170824a9f65a0143ca15f2b30ce915f4141f0943.

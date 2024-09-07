@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forecast: init at 0-unstable-2024-09-23
-Date: Sat, 07 Sep 2024 12:08:03 +0000
-Message-ID: <340297.c2335167203@nixpkgs.nixlore.dev>
-In-Reply-To: <340297@nixpkgs.nixlore.dev>
-References: <340297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.43.1 -> 0.44.0
+Date: Sat, 07 Sep 2024 12:17:36 +0000
+Message-ID: <340276.merged.1725711456@nixpkgs.nixlore.dev>
+In-Reply-To: <340276@nixpkgs.nixlore.dev>
+References: <340276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340297#issuecomment-2335167203
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340276
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- forecast
+Merged into master as 924e66339a7040b39dd12ff325d10689a9413a54.

@@ -1,15 +1,19 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Sat, 07 Sep 2024 20:20:11 +0000
-Message-ID: <332957.reopened.1725740411@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.sourcehut: regenerate expired PGP key
+Date: Sat, 07 Sep 2024 21:43:55 +0000
+Message-ID: <332573.r2288414291@nixpkgs.nixlore.dev>
+In-Reply-To: <332573@nixpkgs.nixlore.dev>
+References: <332573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332573#pullrequestreview-2288414291
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Test succeeds!
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

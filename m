@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: init at 0.3.0-unstable-2024-10-13
-Date: Sat, 07 Sep 2024 18:41:36 +0000
-Message-ID: <340215.r2288329481@nixpkgs.nixlore.dev>
-In-Reply-To: <340215@nixpkgs.nixlore.dev>
-References: <340215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
+Date: Sat, 07 Sep 2024 18:57:37 +0000
+Message-ID: <340125.r2288332322@nixpkgs.nixlore.dev>
+In-Reply-To: <340125@nixpkgs.nixlore.dev>
+References: <340125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340215#pullrequestreview-2288329481
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#pullrequestreview-2288332322
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

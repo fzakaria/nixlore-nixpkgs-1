@@ -1,54 +1,66 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencomposite-helper: drop
-Date: Sat, 07 Sep 2024 16:14:00 +0000
-Message-ID: <340334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencomposite-helper: drop
+Date: Sat, 07 Sep 2024 16:14:01 +0000
+Message-ID: <340334.patch.768baf95263f@nixpkgs.nixlore.dev>
+In-Reply-To: <340334@nixpkgs.nixlore.dev>
+References: <340334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340334/commits/768baf95263fe66aab518d26191b628d5d355d21
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This helper script made use of `VR_OVERRIDE` which causes issues with some applications/games. As detailed in 3rd-party documentation[[0]] the recommended way to setup OpenComposite is to configure `$XDG_CONFIG_HOME/openvr/openvrpaths.vrpath` instead.
-
-This is also documented on the NixOS Wiki[[1]].
+This helper script made use of `VR_OVERRIDE` which causes issues with
+some applications/games. As detailed in 3rd-party documentation[0] the
+recommended way to setup OpenComposite is to configure
+`$XDG_CONFIG_HOME/openvr/openvrpaths.vrpath` instead. This is also
+documented on the NixOS Wiki[1].
 
 [0]: https://monado.freedesktop.org/valve-index-setup.html#5-setting-up-opencomposite
 [1]: https://wiki.nixos.org/wiki/VR#OpenComposite
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../op/opencomposite-helper/package.nix        | 18 ------------------
+ pkgs/top-level/aliases.nix                     |  1 +
+ 2 files changed, 1 insertion(+), 18 deletions(-)
+ delete mode 100644 pkgs/by-name/op/opencomposite-helper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340334
-base-commit: 458c073712070ab3287fe2aa3fdee0aed93d0847
+diff --git a/pkgs/by-name/op/opencomposite-helper/package.nix b/pkgs/by-name/op/opencomposite-helper/package.nix
+deleted file mode 100644
+index f19f5e868139..000000000000
+--- a/pkgs/by-name/op/opencomposite-helper/package.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ writeShellApplication
+-
+-, monado
+-, opencomposite
+-}:
+-writeShellApplication {
+-  name = "opencomposite-helper";
+-  text = ''
+-    # Tell Proton to use OpenComposite instead of OpenVR
+-    export VR_OVERRIDE=${opencomposite}/lib/opencomposite
+-    # Help OpenComposite find the OpenXR runtime
+-    export XR_RUNTIME_JSON=${monado}/share/openxr/1/openxr_monado.json
+-    # Tell Steam Pressure Vessel to allow access to Monado
+-    export PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/monado_comp_ipc
+-    exec "$@"
+-  '';
+-}
+-
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b191fa244fef..1927b00b37c1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1117,6 +1117,7 @@ mapAliases ({
+   openbangla-keyboard = throw "openbangla-keyboard has been replaced by ibus-engines.openbangla-keyboard and fcitx5-openbangla-keyboard"; # added 2023-10-10
+   opencascade = throw "'opencascade' has been removed as it is unmaintained; consider opencascade-occt instead'"; # Added 2023-09-18
+   opencl-info = throw "opencl-info has been removed, as the upstream is unmaintained; consider using 'clinfo' instead"; # Added 2024-06-12
++  opencomposite-helper = throw "opencomposite-helper has been removed from nixpkgs as it causes issues with some applications. See https://wiki.nixos.org/wiki/VR#OpenComposite for the recommended setup"; # Added 2024-09-07
+   openconnect_head = openconnect_unstable; # Added 2022-03-29
+   openconnect_gnutls = openconnect; # Added 2022-03-29
+   openconnect_unstable = throw "openconnect_unstable was removed from nixpkgs as it was not being updated"; # Added 2023-06-01

@@ -1,28 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.*: build with the macOS 12.3 SDK
-Date: Sat, 07 Sep 2024 11:14:42 +0000
-Message-ID: <340212.rc1748051723@nixpkgs.nixlore.dev>
-In-Reply-To: <340212.rc1747981897@nixpkgs.nixlore.dev>
-References: <340212@nixpkgs.nixlore.dev> <340212.rc1747981897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
+Date: Sat, 07 Sep 2024 11:16:49 +0000
+Message-ID: <340125.rc1748052132@nixpkgs.nixlore.dev>
+In-Reply-To: <340125.rc1748051667@nixpkgs.nixlore.dev>
+References: <340125@nixpkgs.nixlore.dev> <340125.rc1748051667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340212#discussion_r1748051723
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#discussion_r1748052132
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-> @@ -129,11 +129,6 @@ stdenv.mkDerivation rec {
->        src = ./fix-paths.patch;
->        inherit (addDriverRunpath) driverLink;
->      })
-> -
-> -    # vtdec: Use kVTVideoDecoderReferenceMissingErr only when defined
-> -    # <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/7157>
-> -    # TODO: Remove this when the build with the newer SDK works.
-> -    ./darwin-old-sdk-fix.patch
+> diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+> @@ -59,6 +63,9 @@ buildDotnetModule rec {
+>    fixupPhase = ''
+>      runHook preFixup
+>  
+> +    wrapProgram $out/bin/osu\! \
 
-Whoops, fixed!
-
-(Thankfully Jujutsu prevents me from forgetting to `git add`, but I messed it up wrangling commits I think.)
+Yep, that works too. Do you think we should use this everywhere? There are a lot of `\!`s.
+Edit: `wrapProgram $out/bin/osu!` also works

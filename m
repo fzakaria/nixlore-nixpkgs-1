@@ -1,17 +1,20 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc910 05/09 fixes of some packages
-Date: Sat, 07 Sep 2024 20:40:13 +0000
-Message-ID: <340116.c2336433773@nixpkgs.nixlore.dev>
-In-Reply-To: <340116@nixpkgs.nixlore.dev>
-References: <340116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-24.05] vencord: 1.9.5 -> 1.10.1
+Date: Sat, 07 Sep 2024 20:41:11 +0000
+Message-ID: <340374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340116#issuecomment-2336433773
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340374
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These fixes in specific are mainly hoogle dependencies + dependencies of my own latest project. I thought to contribute them as it could save someone some time.
-I understand your concerns and yes unless we evaluate a subsection of the package set, eventually some fixes will become stale but i don't see how that is any worse than not accepting the fixes.
-if that is not enough maybe we could build packages with alternative GHC versions only if the package has a maintainer on nixpkgs for that package.
+Bot-based backport to `release-24.05`, triggered by a label in #332423.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340374
+base-commit: 1244958e7748c89cfb97614fd4aadecb7fc378d0

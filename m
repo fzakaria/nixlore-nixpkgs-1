@@ -1,15 +1,15 @@
-From: "oknyshuk" <oknyshuk@users.noreply.github.com>
+From: "Codeleiche" <Codeleiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: vulkan is not an allowed implementation
-Date: Fri, 30 Aug 2024 10:17:34 +0000
-Message-ID: <320030.c2320760738@nixpkgs.nixlore.dev>
-In-Reply-To: <320030@nixpkgs.nixlore.dev>
-References: <320030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update odoo to odoo 17 (20240603) and change default.nix to odoo-16
+Date: Sat, 07 Sep 2024 18:35:12 +0000
+Message-ID: <319968.closed.1725734112@nixpkgs.nixlore.dev>
+In-Reply-To: <319968@nixpkgs.nixlore.dev>
+References: <319968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320030#issuecomment-2320760738
-X-GitHub-Login: oknyshuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319968
+X-GitHub-Login: Codeleiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waiting on 129: https://chromium-review.googlesource.com/c/chromium/src/+/5740783
+Closed without merging.

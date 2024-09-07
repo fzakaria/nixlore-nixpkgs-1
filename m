@@ -1,39 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTests.gnome-flashback, nixosTests.mate-wayland: Unbreak
-Date: Sat, 07 Sep 2024 08:42:32 +0000
-Message-ID: <340274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnome-flashback: Fix mkSystemdTargetForWm eval
+Date: Sat, 07 Sep 2024 08:42:33 +0000
+Message-ID: <340274.patch.bb75c6449c14@nixpkgs.nixlore.dev>
+In-Reply-To: <340274@nixpkgs.nixlore.dev>
+References: <340274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340274/commits/bb75c6449c14df916e0506e0f02c86f55f8327b2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes "attribute 'gnome-flashback' missing".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/340274
-base-commit: 8544965af51011a12c95db03e4c598fc6c26a1d7
+ pkgs/by-name/gn/gnome-flashback/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gn/gnome-flashback/package.nix b/pkgs/by-name/gn/gnome-flashback/package.nix
+index cfd2913d356b..d8dae346f057 100644
+--- a/pkgs/by-name/gn/gnome-flashback/package.nix
++++ b/pkgs/by-name/gn/gnome-flashback/package.nix
+@@ -202,7 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
+       }:
+       runCommand "gnome-flashback-${wmName}.target" { } ''
+         mkdir -p $out/lib/systemd/user
+-        cp -r "${finalAttrs.gnome-flashback}/lib/systemd/user/gnome-session@gnome-flashback-metacity.target.d" \
++        cp -r "${finalAttrs.finalPackage}/lib/systemd/user/gnome-session@gnome-flashback-metacity.target.d" \
+           "$out/lib/systemd/user/gnome-session@gnome-flashback-${wmName}.target.d"
+       '';
+ 

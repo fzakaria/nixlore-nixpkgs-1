@@ -1,33 +1,35 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gromacs: 2024.2 -> 2024.3
-Date: Sat, 07 Sep 2024 18:28:17 +0000
-Message-ID: <340350.patch.bb8d54a0f074@nixpkgs.nixlore.dev>
-In-Reply-To: <340350@nixpkgs.nixlore.dev>
-References: <340350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: init at 0.3.0-unstable-2024-10-13
+Date: Sat, 07 Sep 2024 18:31:23 +0000
+Message-ID: <340215.rc1748900634@nixpkgs.nixlore.dev>
+In-Reply-To: <340215.patch.7a30e57ad207@nixpkgs.nixlore.dev>
+References: <340215@nixpkgs.nixlore.dev> <340215.patch.7a30e57ad207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340350/commits/bb8d54a0f07494b91dd79fcc674a48db3e270a57
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340215#discussion_r1748900634
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/gromacs/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    substituteInPlace src/common/path_util.cpp \
+> +      --replace-fail 'const auto user_dir = std::filesystem::current_path() / PORTABLE_DIR;' \
+> +      'const auto user_dir = std::filesystem::path(getenv("HOME")) / ".config" / "shadPS4";'
+> +  '';
+> +
+> +  configurePhase = ''
+> +    cmake -B build -DCMAKE_BUILD_TYPE=DEBUG -DENABLE_QT_GUI=ON
+> +  '';
 
-diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-index 6531002ceb31..c82aec00a703 100644
---- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-@@ -45,8 +45,8 @@ let
-       }
-     else
-       {
--        version = "2024.2";
--        hash = "sha256-gCp+M18uiVdw9XsVnk7DaOuw/yzm2sz3BsboAlw2hSs=";
-+        version = "2024.3";
-+        hash = "sha256-u9oFbuWTkL59WNhME6nsDU42NWF63y63RwNJIsuh8Ck=";
-       };
- 
- in stdenv.mkDerivation rec {
+```suggestion
+  cmakeFlags = [
+    (lib.cmakeBool "ENABLE_QT_GUI" true)
+  ];
+
+  # Still in development, help with debugging
+  cmakeBuildType = "Debug";
+  dontStrip = true;
+```

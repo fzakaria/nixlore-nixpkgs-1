@@ -1,37 +1,15 @@
-From: "computerscience-person" <computerscience-person@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_polars_0.20.15_=E2=86=92_1.6.0?=
-Date: Sat, 07 Sep 2024 01:31:36 +0000
-Message-ID: <340233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.packages.composer: 2.7.7 -> 2.7.9
+Date: Sat, 07 Sep 2024 01:46:41 +0000
+Message-ID: <340072.merged.1725673601@nixpkgs.nixlore.dev>
+In-Reply-To: <340072@nixpkgs.nixlore.dev>
+References: <340072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340233
-X-GitHub-Login: computerscience-person
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340072
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: python3Packages.polars
-- Latest released version: 1.6.0
-
-- Current version on the unstable channel: 0.20.15
-- Current version on the stable/release channel: 0.20.15
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-- @happysalada
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340233
+Merged into master as 84e62699e1887132d95aa50a531cb4861f5a1818.

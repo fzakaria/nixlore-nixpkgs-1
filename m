@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.3.19 -> 0.3.20
-Date: Sat, 07 Sep 2024 10:32:38 +0000
-Message-ID: <340278.merged.1725705158@nixpkgs.nixlore.dev>
-In-Reply-To: <340278@nixpkgs.nixlore.dev>
-References: <340278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_polars_0.20.15_=E2=86=92_1.6.0?=
+Date: Sat, 07 Sep 2024 10:32:51 +0000
+Message-ID: <340233.c2335146186@nixpkgs.nixlore.dev>
+In-Reply-To: <340233@nixpkgs.nixlore.dev>
+References: <340233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340278
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340233#issuecomment-2335146186
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c6d5e03da3fd5244275bd5aed1349e2cc6576a2.
+There is a PR pending and one of the polars maintainers is helping actually. You can follow the PR or have a look as well if you want to help.

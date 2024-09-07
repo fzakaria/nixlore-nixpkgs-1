@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`osu-lazer`_2024.817.0_=E2=86=92_2024.906.1?=
-Date: Sat, 07 Sep 2024 20:17:15 +0000
-Message-ID: <340082.closed.1725740235@nixpkgs.nixlore.dev>
-In-Reply-To: <340082@nixpkgs.nixlore.dev>
-References: <340082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.16.107 -> 1.16.111
+Date: Sat, 07 Sep 2024 20:26:26 +0000
+Message-ID: <340359.c2336430902@nixpkgs.nixlore.dev>
+In-Reply-To: <340359@nixpkgs.nixlore.dev>
+References: <340359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340082
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340359#issuecomment-2336430902
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

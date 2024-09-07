@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchYarnDeps: fix by deduplicating requests
-Date: Sat, 07 Sep 2024 21:41:04 +0000
-Message-ID: <336784.rc1748975196@nixpkgs.nixlore.dev>
-In-Reply-To: <336784.patch.207072fca31e@nixpkgs.nixlore.dev>
-References: <336784@nixpkgs.nixlore.dev> <336784.patch.207072fca31e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] docs: fix Nvidia casing to be consistent across different places
+Date: Sat, 07 Sep 2024 22:12:00 +0000
+Message-ID: <336574.merged.1725747120@nixpkgs.nixlore.dev>
+In-Reply-To: <336574@nixpkgs.nixlore.dev>
+References: <336574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336784#discussion_r1748975196
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336574
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-> @@ -143,8 +143,17 @@ const performParallel = tasks => {
-> [...]
-> +	// but that method is only supported starting with Node 21
-> +	const uniqueBy = (arr, callback) => {
-> +		const map = new Map()
-> +		for (const elem of arr) {
-> +			map.set(callback(elem), elem)
-> +		}
-> +		return [...map.values()]
-> +	}
-
-Could you please define this function outside the `const prefetchYarnDeps` function - it should improve performance.
+Merged into release-24.05 as bdb9b5d94acb5874d96016cf0dfae15a8dd03e25.

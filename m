@@ -1,15 +1,29 @@
-From: "brokenpip3" <brokenpip3@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuir: use the maintained fork and update 1.29.0 -> 1.31.0
-Date: Sat, 07 Sep 2024 12:39:58 +0000
-Message-ID: <338353.c2335175135@nixpkgs.nixlore.dev>
-In-Reply-To: <338353@nixpkgs.nixlore.dev>
-References: <338353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-twisted: 1.14.2 -> 1.14.2-unstable-2024-08-22
+Date: Sat, 07 Sep 2024 13:15:24 +0000
+Message-ID: <338393.c2335183910@nixpkgs.nixlore.dev>
+In-Reply-To: <338393@nixpkgs.nixlore.dev>
+References: <338393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338353#issuecomment-2335175135
-X-GitHub-Login: brokenpip3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338393#issuecomment-2335183910
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems that the ofborg tests on aarch64 are stuck since 6 days, not sure what I can do to unlock it
+Result of `nixpkgs-review pr 338393` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python312Packages.qt5reactor
+- python312Packages.qt5reactor.dist
+
+  6 packages built:
+
+- python311Packages.pytest-twisted
+- python311Packages.pytest-twisted.dist
+- python311Packages.qt5reactor
+- python311Packages.qt5reactor.dist
+- python312Packages.pytest-twisted
+- python312Packages.pytest-twisted.dist

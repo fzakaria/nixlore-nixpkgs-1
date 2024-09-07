@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantalaimon: fix startup
-Date: Sat, 07 Sep 2024 11:33:40 +0000
-Message-ID: <339611.c2335159451@nixpkgs.nixlore.dev>
-In-Reply-To: <339611@nixpkgs.nixlore.dev>
-References: <339611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] OpenSSL maintenance 2024/09
+Date: Sat, 07 Sep 2024 11:55:04 +0000
+Message-ID: <339614.rc1748062099@nixpkgs.nixlore.dev>
+In-Reply-To: <339614.rc1748047764@nixpkgs.nixlore.dev>
+References: <339614@nixpkgs.nixlore.dev> <339614.rc1748047764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339611#issuecomment-2335159451
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614#discussion_r1748062099
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #340291
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -24,7 +24,13 @@ let
+> [...]
+> +        let
+> +          versionFixed = builtins.replaceStrings ["."] ["_"] version;
+> +        in
+> +          "https://github.com/openssl/openssl/releases/download/OpenSSL_${versionFixed}/openssl-${version}.tar.gz"
+> +      else
+> +        "https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz";
+>        inherit hash;
+>      };
+
+I tried fetchFromGithub and ran into a dependency loop regarding curl and fetchurl.

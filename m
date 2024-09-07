@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gpt4all_2.8.0_=E2=86=92_3.2.1?=
-Date: Thu, 05 Sep 2024 16:02:33 +0000
-Message-ID: <335993.closed.1725552153@nixpkgs.nixlore.dev>
-In-Reply-To: <335993@nixpkgs.nixlore.dev>
-References: <335993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: restart caddy on config change when "enableReload" is turned off
+Date: Sat, 07 Sep 2024 15:22:24 +0000
+Message-ID: <335983.merged.1725722544@nixpkgs.nixlore.dev>
+In-Reply-To: <335983@nixpkgs.nixlore.dev>
+References: <335983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335993
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335983
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3aca239152b5a58e901cd47ca58e6a22e08ad8fb.

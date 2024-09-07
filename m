@@ -1,50 +1,85 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] installShellFiles: add new function installBin
-Date: Sat, 07 Sep 2024 11:49:58 +0000
-Message-ID: <340294.patch.1c9d4799c297@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] installShellFiles: add new tests install-bin and install-bin-output
+Date: Sat, 07 Sep 2024 11:49:59 +0000
+Message-ID: <340294.patch.507416c3115e@nixpkgs.nixlore.dev>
 In-Reply-To: <340294@nixpkgs.nixlore.dev>
 References: <340294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/1c9d4799c297aa0a2c8292d8d4b97992aa7bdd7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/507416c3115ee4b2c26b49ad4c1f2b2f014ef7ae
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../in/installShellFiles/setup-hook.sh        | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../tests/install-bin-output.nix              | 31 +++++++++++++++++++
+ .../installShellFiles/tests/install-bin.nix   | 21 +++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/in/installShellFiles/tests/install-bin-output.nix
+ create mode 100644 pkgs/by-name/in/installShellFiles/tests/install-bin.nix
 
-diff --git a/pkgs/by-name/in/installShellFiles/setup-hook.sh b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-index 4f4e215da4df..f51733e5f11f 100644
---- a/pkgs/by-name/in/installShellFiles/setup-hook.sh
-+++ b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-@@ -233,3 +233,27 @@ installShellCompletion() {
-     fi
-     return $retval
- }
+diff --git a/pkgs/by-name/in/installShellFiles/tests/install-bin-output.nix b/pkgs/by-name/in/installShellFiles/tests/install-bin-output.nix
+new file mode 100644
+index 000000000000..900f1eaa7e71
+--- /dev/null
++++ b/pkgs/by-name/in/installShellFiles/tests/install-bin-output.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  installShellFiles,
++  runCommandLocal,
++}:
 +
-+# installBin <path> [...<path>]
-+#
-+# Install each argument to $outputBin
-+installBin() {
-+    local path
-+    for path in "$@"; do
-+        if (( "${NIX_DEBUG:-0}" >= 1 )); then
-+            echo "installBin: installing $path"
-+        fi
-+        if test -z "$path"; then
-+            echo "installBin: error: path cannot be empty" >&2
-+            return 1
-+        fi
-+        local basename
-+        # use stripHash in case it's a nix store path
-+        basename=$(stripHash "$path")
++runCommandLocal "install-shell-files--install-bin-output"
++  {
++    outputs = [
++      "out"
++      "bin"
++    ];
++    nativeBuildInputs = [ installShellFiles ];
++    meta.platforms = lib.platforms.all;
++  }
++  ''
++    mkdir -p bin
++    echo "echo hello za warudo" > bin/hello
++    echo "echo amigo me gusta mucho" > bin/amigo
 +
-+        local outRoot
-+        outRoot=${!outputBin:?}
++    installBin bin/*
 +
-+        install -D --mode=755 --no-target-directory "$path" "${outRoot}/bin/$basename" || return
-+    done
-+}
++    # assert it didn't go into $out
++    [[ ! -f $out/bin/amigo ]]
++    [[ ! -f $out/bin/hello ]]
++
++    cmp bin/amigo ''${!outputBin}/bin/amigo
++    cmp bin/hello ''${!outputBin}/bin/hello
++
++    touch $out
++  ''
+diff --git a/pkgs/by-name/in/installShellFiles/tests/install-bin.nix b/pkgs/by-name/in/installShellFiles/tests/install-bin.nix
+new file mode 100644
+index 000000000000..ba00c59b21be
+--- /dev/null
++++ b/pkgs/by-name/in/installShellFiles/tests/install-bin.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  installShellFiles,
++  runCommandLocal,
++}:
++
++runCommandLocal "install-shell-files--install-bin"
++  {
++    nativeBuildInputs = [ installShellFiles ];
++    meta.platforms = lib.platforms.all;
++  }
++  ''
++    mkdir -p bin
++    echo "echo hello za warudo" > bin/hello
++    echo "echo amigo me gusta mucho" > bin/amigo
++
++    installBin bin/*
++
++    cmp bin/amigo $out/bin/amigo
++    cmp bin/hello $out/bin/hello
++  ''

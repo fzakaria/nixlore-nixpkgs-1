@@ -1,23 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.4.3 -> 0.5.1
-Date: Sat, 07 Sep 2024 20:50:36 +0000
-Message-ID: <340311.c2336435781@nixpkgs.nixlore.dev>
-In-Reply-To: <340311@nixpkgs.nixlore.dev>
-References: <340311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Discord updates
+Date: Sat, 07 Sep 2024 20:51:31 +0000
+Message-ID: <340351.r2288369650@nixpkgs.nixlore.dev>
+In-Reply-To: <340351@nixpkgs.nixlore.dev>
+References: <340351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340311#issuecomment-2336435781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340351#pullrequestreview-2288369650
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to link my device but I got the following error:
+Approved.
 
-```
-Error: failed to provision device: Service error: Unexpected response: HTTP 409
-
-Caused by:
-    0: Service error: Unexpected response: HTTP 409
-    1: Unexpected response: HTTP 409
-```
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

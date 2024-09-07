@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Florian Agbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] Flarum: fix installation and client interface issues
-Date: Sat, 07 Sep 2024 15:43:54 +0000
-Message-ID: <340329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flarum: fix flarum directory permissions
+Date: Sat, 07 Sep 2024 15:43:55 +0000
+Message-ID: <340329.patch.0e5920346973@nixpkgs.nixlore.dev>
+In-Reply-To: <340329@nixpkgs.nixlore.dev>
+References: <340329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340329/commits/0e5920346973ed7ecb0bdd479aeafa0aca593d9c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #339202.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 249dacfaa8e422e60247cc5fa35e292f7f39bbda)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/340329
-base-commit: 7d773b7e3791b2a54414ecc1de3da1c21d9e9e2f
+ nixos/modules/services/web-apps/flarum.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
+index a967c3b121bd..d13037aa8472 100644
+--- a/nixos/modules/services/web-apps/flarum.nix
++++ b/nixos/modules/services/web-apps/flarum.nix
+@@ -116,6 +116,7 @@ in {
+       isSystemUser = true;
+       home = cfg.stateDir;
+       createHome = true;
++      homeMode = "755";
+       group = cfg.group;
+     };
+     users.groups.${cfg.group} = {};
+@@ -194,8 +195,6 @@ in {
+         cp -f ${cfg.package}/share/php/flarum/{extend.php,site.php,flarum} .
+         ln -sf ${cfg.package}/share/php/flarum/vendor .
+         ln -sf ${cfg.package}/share/php/flarum/public/index.php public/
+-        chmod a+x . public
+-        chmod +x site.php extend.php flarum
+       '' + optionalString (cfg.createDatabaseLocally && cfg.database.driver == "mysql") ''
+         if [ ! -f config.php ]; then
+             php flarum install --file=${flarumInstallConfig}

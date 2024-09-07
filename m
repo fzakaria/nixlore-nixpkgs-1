@@ -1,40 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] cryptsetup: 2.7.3 -> 2.7.4
-Date: Sat, 07 Sep 2024 11:49:12 +0000
-Message-ID: <340294.patch.76289d6e29b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] Merge pull request #337282 from trofi/nixos/postgresql-fix-doc
+Date: Sat, 07 Sep 2024 11:49:13 +0000
+Message-ID: <340294.patch.7cef6cddcdae@nixpkgs.nixlore.dev>
 In-Reply-To: <340294@nixpkgs.nixlore.dev>
 References: <340294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/76289d6e29b1b3f0da47e4256aebd52f235ee920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/7cef6cddcdae63fed6b5f93c03edca7e8cce5823
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.com/cryptsetup/cryptsetup/-/compare/v2.7.3...v2.7.4?from_project_id=195655&straight=false
----
- pkgs/os-specific/linux/cryptsetup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index 044daf848467..c6e75de9bea7 100644
---- a/pkgs/os-specific/linux/cryptsetup/default.nix
-+++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cryptsetup";
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   outputs = [ "bin" "out" "dev" "man" ];
-   separateDebugInfo = true;
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/cryptsetup/v${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-t3KuT23wzucgCyjOqWDk2q/yogPS/VAr6rPBMXsHpFY=";
-+    hash = "sha256-3OKZA6WPe3dP5hGR5+belV3g9A2eJ7ACj/zzQ4wOlIA=";
-   };
- 
-   patches = [
+[nixlore: commit 7cef6cddcdae63fed6b5f93c03edca7e8cce5823 is a merge and has no patch of its own.]

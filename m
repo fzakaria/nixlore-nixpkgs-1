@@ -1,27 +1,16 @@
 From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vep: init at 110
-Date: Sat, 07 Sep 2024 09:39:08 +0000
-Message-ID: <283317.rc1748026681@nixpkgs.nixlore.dev>
-In-Reply-To: <283317.rc1660412333@nixpkgs.nixlore.dev>
-References: <283317@nixpkgs.nixlore.dev> <283317.rc1660412333@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 09:41:00 +0000
+Message-ID: <283317.c2335134040@nixpkgs.nixlore.dev>
+In-Reply-To: <283317@nixpkgs.nixlore.dev>
+References: <283317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283317#discussion_r1748026681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283317#issuecomment-2335134040
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vep/package.nix b/pkgs/by-name/ve/vep/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +}:
-> +
-> +let
-> +  version = "110";
-> +  customInstallPhase = ''
-> +    mkdir -p $out/${perl.libPrefix}/${perl.version}/
-> +    tests=$(find modules/ -mindepth 1 -maxdepth 1 -type d | grep -v t)
-> +    cp -r $tests $out/${perl.libPrefix}/${perl.version}/
-
-Thanks for catching that up. I've added the hooks.
+@rhendric When testing the package, the binaries are not installed. Not sure how it worked before (we used it in production) but this has been fixed. If you have any comment about the wrapping, please tell me.
+Edit: tested with vep -i homo_sapiens_GRCh38.vcf --cache . --merged

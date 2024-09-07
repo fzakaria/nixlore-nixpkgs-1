@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] amp: fix build due to rust 1.80 update; refactor
-Date: Sat, 07 Sep 2024 13:58:20 +0000
-Message-ID: <339951.merged.1725717500@nixpkgs.nixlore.dev>
-In-Reply-To: <339951@nixpkgs.nixlore.dev>
-References: <339951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-cli: 2.34.1 -> 2.35.0
+Date: Sat, 07 Sep 2024 13:58:29 +0000
+Message-ID: <339890.r2287501630@nixpkgs.nixlore.dev>
+In-Reply-To: <339890@nixpkgs.nixlore.dev>
+References: <339890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339951
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339890#pullrequestreview-2287501630
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71419b8dcf66093c370a5d3ab024c4ad093c003f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

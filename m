@@ -1,27 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
-Date: Sat, 07 Sep 2024 01:21:40 +0000
-Message-ID: <338267.rc1747853562@nixpkgs.nixlore.dev>
-In-Reply-To: <338267.patch.1af96feded78@nixpkgs.nixlore.dev>
-References: <338267@nixpkgs.nixlore.dev> <338267.patch.1af96feded78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asm-lsp: 0.7.4 -> 0.9.0
+Date: Sat, 07 Sep 2024 02:37:34 +0000
+Message-ID: <338398.merged.1725676654@nixpkgs.nixlore.dev>
+In-Reply-To: <338398@nixpkgs.nixlore.dev>
+References: <338398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r1747853562
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338398
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -372,7 +444,56 @@ let
-> [...]
-> +        ))
-> +        (lib.remove null)
-> +      ]
-> +
-> +      # Check that some problem kinds are unqiue
-> +      ++ lib.pipe meta.problems [
-> +        (lib.mapAttrs (name: problem: { kind = name; } // problem))
-> +        # Count the number of instances of each problem kind,
-
-I think the manual counting & checking is better implemented by combining `groupBy` & `concatMap` over `problemKindsUnique'`.
+Merged into master as ec0edd1a4e1b9bbb05bf9741b93e0985566e2f9d.

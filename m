@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envision-unwrapped: 0-unstable-2024-07-03 -> 0-unstable-2024-09-06
-Date: Sat, 07 Sep 2024 17:20:02 +0000
-Message-ID: <340267.c2336090499@nixpkgs.nixlore.dev>
-In-Reply-To: <340267@nixpkgs.nixlore.dev>
-References: <340267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: expose script as top level package
+Date: Sat, 07 Sep 2024 17:21:28 +0000
+Message-ID: <340162.c2336096483@nixpkgs.nixlore.dev>
+In-Reply-To: <340162@nixpkgs.nixlore.dev>
+References: <340162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340267#issuecomment-2336090499
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340162#issuecomment-2336096483
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know r-ryantm kept logs. Thanks!
+I'd want someone with a darwin machine to review this and make sure this doesn't break anything on their end
+
+@NixOS/darwin-maintainers

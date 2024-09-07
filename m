@@ -1,17 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Several issues with `cinny` and `cinny-desktop`
-Date: Sat, 07 Sep 2024 05:53:47 +0000
-Message-ID: <283756.c2335055241@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 19:30:26 +0000
+Message-ID: <283756.c2336414393@nixpkgs.nixlore.dev>
 In-Reply-To: <283756@nixpkgs.nixlore.dev>
 References: <283756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-2335055241
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-2336414393
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cinny 4.1.0 is out (at least on unstable), but it fails to load for me as well with a similar blank screen after showing something about connecting to the server for a bit.
-
-@mastermach50 curious if this is still an issue for you with the newer Cinny.
+I don't use `cinny-desktop`, but `cinny` is a web application that is supposed to be served by a web-server.

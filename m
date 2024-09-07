@@ -1,29 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
-Date: Sat, 07 Sep 2024 12:53:14 +0000
-Message-ID: <340236.rc1748077242@nixpkgs.nixlore.dev>
-In-Reply-To: <340236.rc1747893809@nixpkgs.nixlore.dev>
-References: <340236@nixpkgs.nixlore.dev> <340236.rc1747893809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpulsar: 3.5.1 -> 3.6.0
+Date: Sat, 07 Sep 2024 12:56:41 +0000
+Message-ID: <340149.r2287488031@nixpkgs.nixlore.dev>
+In-Reply-To: <340149@nixpkgs.nixlore.dev>
+References: <340149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1748077242
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340149#pullrequestreview-2287488031
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
-> [...]
-> +                    "unix:path={}",
-> +                    dbus_socket_path.to_str().with_context(|| format!(
-> +                        "Invalid UTF-8 in DBus socket path {}",
-> +                        dbus_socket_path.display()
-> +                    ))?
-> +                );
-> +
-> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
+Approved.
 
-> The program is strictly less dangerous when it lowers its effective UID
-
-I don't think that's true when it restores root perms later
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

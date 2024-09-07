@@ -1,15 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: Add Felix Singer as maintainer
-Date: Fri, 06 Sep 2024 23:33:14 +0000
-Message-ID: <337899.c2334938446@nixpkgs.nixlore.dev>
-In-Reply-To: <337899@nixpkgs.nixlore.dev>
-References: <337899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ffmpeg: ffmpeg_6 -> ffmpeg_7
+Date: Sat, 07 Sep 2024 00:39:43 +0000
+Message-ID: <337855.r2287296257@nixpkgs.nixlore.dev>
+In-Reply-To: <337855@nixpkgs.nixlore.dev>
+References: <337855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337899#issuecomment-2334938446
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337855#pullrequestreview-2287296257
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. I figured it's because of the missing reference to `maintainers`. My bad.
+Approved.
+
+I think it is time to get this merged.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

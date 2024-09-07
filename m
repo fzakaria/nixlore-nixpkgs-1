@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.81.2 -> 1.82.0
-Date: Sat, 07 Sep 2024 13:22:13 +0000
-Message-ID: <339579.merged.1725715333@nixpkgs.nixlore.dev>
-In-Reply-To: <339579@nixpkgs.nixlore.dev>
-References: <339579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputstream-adaptive: add symlink to libcdm_aarch64_loader, remove symlink for libssd_wv
+Date: Sat, 07 Sep 2024 13:27:21 +0000
+Message-ID: <339580.c2335187850@nixpkgs.nixlore.dev>
+In-Reply-To: <339580@nixpkgs.nixlore.dev>
+References: <339580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339579
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339580#issuecomment-2335187850
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 7d773b7e3791b2a54414ecc1de3da1c21d9e9e2f.
+Is it possible to only create this symlink when the host platform is arm64? I guess, we need an optional input or the like.
+
+Did you test if widevine works on non-arm64 with this change?

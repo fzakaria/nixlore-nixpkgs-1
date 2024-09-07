@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spl: init at 0.3.2
-Date: Sat, 07 Sep 2024 14:52:47 +0000
-Message-ID: <340203.c2335336995@nixpkgs.nixlore.dev>
-In-Reply-To: <340203@nixpkgs.nixlore.dev>
-References: <340203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: init at 0-unstable-2024-09-23
+Date: Sat, 07 Sep 2024 14:57:42 +0000
+Message-ID: <340297.c2335353657@nixpkgs.nixlore.dev>
+In-Reply-To: <340297@nixpkgs.nixlore.dev>
+References: <340297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340203#issuecomment-2335336995
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340297#issuecomment-2335353657
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for darwin build
+Result of `nixpkgs-review pr 340297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- forecast

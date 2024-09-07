@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `luarocks-packages-updater` script is flaky
-Date: Sat, 07 Sep 2024 15:41:18 +0000
-Message-ID: <339236.c2335589466@nixpkgs.nixlore.dev>
-In-Reply-To: <339236@nixpkgs.nixlore.dev>
-References: <339236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Flarum: fix installation and client interface issues
+Date: Sat, 07 Sep 2024 15:43:55 +0000
+Message-ID: <339202.c2335604211@nixpkgs.nixlore.dev>
+In-Reply-To: <339202@nixpkgs.nixlore.dev>
+References: <339202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2335589466
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339202#issuecomment-2335604211
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try running it with --debug=DEBUG and you might see the real error. It runs updates in parallel, which might explain why you dont see the same output everytime
+Successfully created backport PR for `release-24.05`:
+- #340329

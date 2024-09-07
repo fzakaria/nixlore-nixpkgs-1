@@ -1,39 +1,37 @@
-From: "Alessandro Barenghi" <alessandro.barenghi@tuta.io>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] passky-desktop: bump electron version 29 -> 31
-Date: Sat, 07 Sep 2024 19:11:00 +0000
-Message-ID: <340353.patch.5f4bd175341c@nixpkgs.nixlore.dev>
-In-Reply-To: <340353@nixpkgs.nixlore.dev>
-References: <340353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
+Date: Sat, 07 Sep 2024 19:16:08 +0000
+Message-ID: <340125.c2336410833@nixpkgs.nixlore.dev>
+In-Reply-To: <340125@nixpkgs.nixlore.dev>
+References: <340125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340353/commits/5f4bd175341c8fc1e9eeb88d2fd1157a7f196239
-X-GitHub-Login: akkesm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#issuecomment-2336410833
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/passky-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Do we need to set the environment variable for Darwin systems as well?
 
-diff --git a/pkgs/applications/misc/passky-desktop/default.nix b/pkgs/applications/misc/passky-desktop/default.nix
-index b668ba94bfaf..be9610cf993d 100644
---- a/pkgs/applications/misc/passky-desktop/default.nix
-+++ b/pkgs/applications/misc/passky-desktop/default.nix
-@@ -1,14 +1,14 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, electron_29
-+, electron_31
- , makeWrapper
- , makeDesktopItem
- , copyDesktopItems
- }:
- 
- let
--  electron = electron_29;
-+  electron = electron_31;
- in
- stdenv.mkDerivation rec {
-   pname = "passky-desktop";
+I did some digging and this is what I have (not tested):
+
+```
+patchPhase = ''
+  runHook prePatch
+  ${xcbuild}/bin/plutil -replace LSEnvironment -json '{"OSU_EXTERNAL_UPDATE_PROVIDER":"1"}' 'osu!.app/Contents/Info.plist'
+  runHook postPatch
+'';
+```
+
+Ref: https://superuser.com/questions/476752/setting-environment-variables-in-os-x-for-gui-applications
+
+Update:
+
+The patch can be applied to Info.plist no problem but osu can't launch after the modification with the following error:
+
+```
+The application cannot be opened for an unexpected reason, error=Error Domain=RBSRequestErrorDomain Code=5 "Launch failed." UserInfo={NSLocalizedFailureReason=Launch failed., NSUnderlyingError=0x600001dee040 {Error Domain=NSPOSIXErrorDomain Code=153 "Unknown error: 153" UserInfo={NSLocalizedDescription=Launchd job spawn failed}}}
+```
+
+I don't know how to approach this

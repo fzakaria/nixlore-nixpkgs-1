@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] Discord updates
-Date: Sat, 07 Sep 2024 20:53:07 +0000
-Message-ID: <340377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Discord updates
+Date: Sat, 07 Sep 2024 20:53:08 +0000
+Message-ID: <340351.c2336436991@nixpkgs.nixlore.dev>
+In-Reply-To: <340351@nixpkgs.nixlore.dev>
+References: <340351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340351#issuecomment-2336436991
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #340351.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340377
-base-commit: 1244958e7748c89cfb97614fd4aadecb7fc378d0
+Successfully created backport PR for `release-24.05`:
+- #340377

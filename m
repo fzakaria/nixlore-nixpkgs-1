@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.7.0 -> 0.7.5
-Date: Sat, 07 Sep 2024 22:18:31 +0000
-Message-ID: <338473.c2336467310@nixpkgs.nixlore.dev>
-In-Reply-To: <338473@nixpkgs.nixlore.dev>
-References: <338473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: 5.12.1 -> 5.13.2
+Date: Sat, 07 Sep 2024 22:20:00 +0000
+Message-ID: <338265.c2336467605@nixpkgs.nixlore.dev>
+In-Reply-To: <338265@nixpkgs.nixlore.dev>
+References: <338265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338473#issuecomment-2336467310
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338265#issuecomment-2336467605
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you and welcome to nixpkgs!
+Result of `nixpkgs-review pr 338265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- brainflow
+- python311Packages.brainflow
+- python311Packages.brainflow.dist
+- python312Packages.brainflow
+- python312Packages.brainflow.dist

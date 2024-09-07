@@ -1,104 +1,19 @@
-From: "Jack Foltz" <jack@foltz.io>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: 1.1.109 -> 1.1.110
-Date: Sat, 07 Sep 2024 07:43:35 +0000
-Message-ID: <340269.patch.558e682820a8@nixpkgs.nixlore.dev>
-In-Reply-To: <340269@nixpkgs.nixlore.dev>
-References: <340269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/freebsd: update x86_64-unknown-freebsd bootstrap-files
+Date: Sat, 07 Sep 2024 07:48:50 +0000
+Message-ID: <340265.r2287445535@nixpkgs.nixlore.dev>
+In-Reply-To: <340265@nixpkgs.nixlore.dev>
+References: <340265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340269/commits/558e682820a8a2439efe3cb2d61f389fec9d2482
-X-GitHub-Login: foltik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340265#pullrequestreview-2287445535
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wiki.factorio.com/Version_history/1.1.0#1.1.110
----
- pkgs/games/factorio/versions.json | 48 +++++++++++++++----------------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 0e436ed4a741..60e88c026f9d 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,56 +2,56 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.109.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.110.tar.xz",
-         "needsAuth": true,
--        "sha256": "1fmgh5b4sq9lcbjz0asvq5zcwf25cqdn5jc2ickind2lnkhd557h",
-+        "sha256": "0ndhb94lh47n09a7wshm2inv52fd6rjfa7fk7nk9b7zzh84i7f4x",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.109/alpha/linux64",
--        "version": "1.1.109"
-+        "url": "https://factorio.com/get-download/1.1.110/alpha/linux64",
-+        "version": "1.1.110"
-       },
-       "stable": {
--        "name": "factorio_alpha_x64-1.1.109.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.110.tar.xz",
-         "needsAuth": true,
--        "sha256": "1fmgh5b4sq9lcbjz0asvq5zcwf25cqdn5jc2ickind2lnkhd557h",
-+        "sha256": "0ndhb94lh47n09a7wshm2inv52fd6rjfa7fk7nk9b7zzh84i7f4x",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.109/alpha/linux64",
--        "version": "1.1.109"
-+        "url": "https://factorio.com/get-download/1.1.110/alpha/linux64",
-+        "version": "1.1.110"
-       }
-     },
-     "demo": {
-       "experimental": {
--        "name": "factorio_demo_x64-1.1.109.tar.xz",
-+        "name": "factorio_demo_x64-1.1.110.tar.xz",
-         "needsAuth": false,
--        "sha256": "1222jg22dmj4pby9y5axybqv0dmwxh8r9h2507f87za3jsv15fsx",
-+        "sha256": "0dasxgrybl00vrabgrlarsvg0hdg5rvn3y4hsljhqc4zpbf93nxx",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.109/demo/linux64",
--        "version": "1.1.109"
-+        "url": "https://factorio.com/get-download/1.1.110/demo/linux64",
-+        "version": "1.1.110"
-       },
-       "stable": {
--        "name": "factorio_demo_x64-1.1.109.tar.xz",
-+        "name": "factorio_demo_x64-1.1.110.tar.xz",
-         "needsAuth": false,
--        "sha256": "1222jg22dmj4pby9y5axybqv0dmwxh8r9h2507f87za3jsv15fsx",
-+        "sha256": "0dasxgrybl00vrabgrlarsvg0hdg5rvn3y4hsljhqc4zpbf93nxx",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.109/demo/linux64",
--        "version": "1.1.109"
-+        "url": "https://factorio.com/get-download/1.1.110/demo/linux64",
-+        "version": "1.1.110"
-       }
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.109.tar.xz",
-+        "name": "factorio_headless_x64-1.1.110.tar.xz",
-         "needsAuth": false,
--        "sha256": "0gxzfz074833fjm4s3528y05c5n1jf7zxfdj5xpfcvwi7i9khnhh",
-+        "sha256": "0sk4g9y051xjhiwdhj1yz808308zwsbpq3nps1ywvpp56vdycps8",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.109/headless/linux64",
--        "version": "1.1.109"
-+        "url": "https://factorio.com/get-download/1.1.110/headless/linux64",
-+        "version": "1.1.110"
-       },
-       "stable": {
--        "name": "factorio_headless_x64-1.1.109.tar.xz",
-+        "name": "factorio_headless_x64-1.1.110.tar.xz",
-         "needsAuth": false,
--        "sha256": "0gxzfz074833fjm4s3528y05c5n1jf7zxfdj5xpfcvwi7i9khnhh",
-+        "sha256": "0sk4g9y051xjhiwdhj1yz808308zwsbpq3nps1ywvpp56vdycps8",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.109/headless/linux64",
--        "version": "1.1.109"
-+        "url": "https://factorio.com/get-download/1.1.110/headless/linux64",
-+        "version": "1.1.110"
-       }
-     }
-   }
+I got the same hashes from hydra. LGTM.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

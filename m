@@ -1,34 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: handle `*Phases` variables `__structuredAttrs`-agnostically
-Date: Sat, 07 Sep 2024 00:19:24 +0000
-Message-ID: <339117.c2334961783@nixpkgs.nixlore.dev>
-In-Reply-To: <339117@nixpkgs.nixlore.dev>
-References: <339117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-lovelace-components.horizon-card: init at 1.1.0
+Date: Sat, 07 Sep 2024 01:22:23 +0000
+Message-ID: <339265.c2334986130@nixpkgs.nixlore.dev>
+In-Reply-To: <339265@nixpkgs.nixlore.dev>
+References: <339265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339117#issuecomment-2334961783
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339265#issuecomment-2334986130
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One two things in here look scary at all to me.
->
-> I did a "quick" staging build on those two and everything came up roses. 🌹🌹🦌🌹🌹
->
-> Result of `nixpkgs-review pr 339117 -p python3Packages.pytest-forked -p python3Packages.pytest-xdist` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
->
->   4 packages built:
->
->
-- python3Packages.pytest-forked
->
-- python3Packages.pytest-forked.dist (python3Packages.pytest-forked.dist.dist)
->
-- python3Packages.pytest-xdist
->
-- python3Packages.pytest-xdist.dist (python3Packages.pytest-xdist.dist.dist)
->
->
+I managed to build it by patching `fetch-yarn-deps` to ignore `@link:` just like it ignored `@file:`
 
-It would be great if they could be handled more gracefully (e.g. without string substitutions or if-blocks). Still, I wonder if it worths it to craft a generic global Bash helper function (like `appendToVar`) for such a specific use case.
+See https://github.com/mrene/nixpkgs/commit/f7a3a25bab9c9e95820678af49befa5513cc52a7 and https://github.com/mrene/nixpkgs/commit/73687dfbcbe8bbf58a87f8a0cb0370f352f28c2a

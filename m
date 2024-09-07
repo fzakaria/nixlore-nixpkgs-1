@@ -1,37 +1,49 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lavalauncher: mark as broken for Darwin
-Date: Sat, 07 Sep 2024 02:44:32 +0000
-Message-ID: <340239.patch.edfe07384d68@nixpkgs.nixlore.dev>
-In-Reply-To: <340239@nixpkgs.nixlore.dev>
-References: <340239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [24.05] python312Packages.notebook: 7.2.0 -> 7.2.2
+Date: Sat, 07 Sep 2024 02:56:58 +0000
+Message-ID: <340240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340239/commits/edfe07384d687f33e8caf05c7c070331d4d2ac1a
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340240
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly to fulfill the formalities, since (IIRC) it is not expected to
-run in Darwin.
+## Description of changes
 
-```meson.build:52:23: ERROR: C shared or static library 'rt' not found```
+fixes https://nvd.nist.gov/vuln/detail/CVE-2024-43805
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.340239&attempt_id=1f05cada-67d2-4cfe-b6a8-4bf4571b9375
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/la/lavalauncher/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/la/lavalauncher/package.nix b/pkgs/by-name/la/lavalauncher/package.nix
-index e3c745f55740..a990d58eb4df 100644
---- a/pkgs/by-name/la/lavalauncher/package.nix
-+++ b/pkgs/by-name/la/lavalauncher/package.nix
-@@ -71,5 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "lavalauncher";
-     maintainers = with lib.maintainers; [ AndersonTorres ];
-     inherit (wayland.meta) platforms;
-+    # meson.build:52:23: ERROR: C shared or static library 'rt' not found
-+    # https://logs.ofborg.org/?key=nixos/nixpkgs.340239&attempt_id=1f05cada-67d2-4cfe-b6a8-4bf4571b9375
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340240
+base-commit: dc454045f5b5d814e5862a6d057e7bb5c29edc05

@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.34 -> 1.35
-Date: Fri, 06 Sep 2024 02:14:29 +0000
-Message-ID: <329781.merged.1725588869@nixpkgs.nixlore.dev>
-In-Reply-To: <329781@nixpkgs.nixlore.dev>
-References: <329781@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cinny_3.2.0_=E2=86=92_4.0.3?=
+Date: Sat, 07 Sep 2024 05:19:58 +0000
+Message-ID: <329859.c2335048445@nixpkgs.nixlore.dev>
+In-Reply-To: <329859@nixpkgs.nixlore.dev>
+References: <329859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329781
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329859#issuecomment-2335048445
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae73301ada408106e0aea761252afc19f1825c24.
+Since https://github.com/NixOS/nixpkgs/pull/334805 is merged, seems this can be closed.

@@ -1,17 +1,37 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "computerscience-person" <computerscience-person@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add serviceDefaults
-Date: Sat, 07 Sep 2024 01:27:42 +0000
-Message-ID: <340197.c2334987694@nixpkgs.nixlore.dev>
-In-Reply-To: <340197@nixpkgs.nixlore.dev>
-References: <340197@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_polars_0.20.15_=E2=86=92_1.6.0?=
+Date: Sat, 07 Sep 2024 01:31:36 +0000
+Message-ID: <340233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340197#issuecomment-2334987694
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340233
+X-GitHub-Login: computerscience-person
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron What do think about this change, does it fit the pam module? 
+- Package name: python3Packages.polars
+- Latest released version: 1.6.0
 
-I can see there being an argument against it as it is adds some complexity to the module configuration (only if opted into, but still), and there are some definitely some questions about how to best document the behavior (what is the best default text for the service modules?)
+- Current version on the unstable channel: 0.20.15
+- Current version on the stable/release channel: 0.20.15
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+- @happysalada
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340233

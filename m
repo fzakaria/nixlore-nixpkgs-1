@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.happy-eyeballs: 1.1.0 -> 1.2.2
-Date: Sun, 25 Aug 2024 12:23:32 +0000
-Message-ID: <291072.c2308811145@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 16:05:52 +0000
+Message-ID: <291072.c2335717415@nixpkgs.nixlore.dev>
 In-Reply-To: <291072@nixpkgs.nixlore.dev>
 References: <291072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291072#issuecomment-2308811145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291072#issuecomment-2335717415
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for ocamlPackages.happy-eyeballs is: https://github.com/roburio/ha
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/robur-coop/happy-eyeballs/releases/tag/v1.2.0)
+- [Release on GitHub](https://github.com/robur-coop/happy-eyeballs/releases/tag/v1.2.1)
 
-- [Compare changes on GitHub](https://github.com/roburio/happy-eyeballs/compare/v1.1.0...v1.2.0)
+- [Compare changes on GitHub](https://github.com/roburio/happy-eyeballs/compare/v1.1.0...v1.2.1)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for ocamlPackages.happy-eyeballs is: https://github.com/roburio/ha
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.2.0 with grep in /nix/store/ni6z9sq20fhcd326sfspvbhv9ggmwvmn-ocaml5.1.1-happy-eyeballs-1.2.0
-- found 1.2.0 in filename of file in /nix/store/ni6z9sq20fhcd326sfspvbhv9ggmwvmn-ocaml5.1.1-happy-eyeballs-1.2.0
+- found 1.2.1 with grep in /nix/store/vdmx661l1a00xsdi4k719bwjniipnbcd-ocaml5.1.1-happy-eyeballs-1.2.1
+- found 1.2.1 in filename of file in /nix/store/vdmx661l1a00xsdi4k719bwjniipnbcd-ocaml5.1.1-happy-eyeballs-1.2.1
 
 ---
 
@@ -55,7 +55,7 @@ jackline
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/ni6z9sq20fhcd326sfspvbhv9ggmwvmn-ocaml5.1.1-happy-eyeballs-1.2.0 \
+nix-store -r /nix/store/vdmx661l1a00xsdi4k719bwjniipnbcd-ocaml5.1.1-happy-eyeballs-1.2.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,16 +67,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A ocamlPackages.happy-eyeballs https://github.com/r-ryantm/nixpkgs/archive/3c75dca41135859258463ef5772b4abf0682ca13.tar.gz
+nix-build -A ocamlPackages.happy-eyeballs https://github.com/r-ryantm/nixpkgs/archive/393ba2f2740c61e837c95e24b96653d228beb894.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/3c75dca41135859258463ef5772b4abf0682ca13#ocamlPackages.happy-eyeballs
+nix build github:r-ryantm/nixpkgs/393ba2f2740c61e837c95e24b96653d228beb894#ocamlPackages.happy-eyeballs
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/ni6z9sq20fhcd326sfspvbhv9ggmwvmn-ocaml5.1.1-happy-eyeballs-1.2.0
-ls -la /nix/store/ni6z9sq20fhcd326sfspvbhv9ggmwvmn-ocaml5.1.1-happy-eyeballs-1.2.0/bin
+ls -la /nix/store/vdmx661l1a00xsdi4k719bwjniipnbcd-ocaml5.1.1-happy-eyeballs-1.2.1
+ls -la /nix/store/vdmx661l1a00xsdi4k719bwjniipnbcd-ocaml5.1.1-happy-eyeballs-1.2.1/bin
 ```
 ---
 

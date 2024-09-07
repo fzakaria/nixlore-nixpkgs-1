@@ -1,21 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gup: 0.9.1 -> 0.9.2
-Date: Fri, 06 Sep 2024 04:20:04 +0000
-Message-ID: <336413.r2284667412@nixpkgs.nixlore.dev>
-In-Reply-To: <336413@nixpkgs.nixlore.dev>
-References: <336413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.gemfileparser2: 0.9.3 -> 0.9.4
+Date: Sat, 07 Sep 2024 02:29:01 +0000
+Message-ID: <336349.c2335007381@nixpkgs.nixlore.dev>
+In-Reply-To: <336349@nixpkgs.nixlore.dev>
+References: <336349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336413#pullrequestreview-2284667412
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336349#issuecomment-2335007381
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-And you are the owner of `nix-update-source` so I'll take it you know what it's needed there.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+@ofborg eval

@@ -1,35 +1,23 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unifi8: 8.3.32 -> 8.4.59
-Date: Sat, 07 Sep 2024 20:54:43 +0000
-Message-ID: <340380.patch.14d0dfcf8d89@nixpkgs.nixlore.dev>
-In-Reply-To: <340380@nixpkgs.nixlore.dev>
-References: <340380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.vllm: 0.5.3.post1 -> 0.6.0
+Date: Sat, 07 Sep 2024 20:54:57 +0000
+Message-ID: <340321.rc1748949204@nixpkgs.nixlore.dev>
+In-Reply-To: <340321.rc1748711227@nixpkgs.nixlore.dev>
+References: <340321@nixpkgs.nixlore.dev> <340321.rc1748711227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340380/commits/14d0dfcf8d89ceb63f514dcc09e365bc47bc16b2
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340321#discussion_r1748949204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 422699c0eb13b986d681e0f5fd406117f1c47de2)
----
- pkgs/servers/unifi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -150,23 +183,36 @@ buildPythonPackage rec {
+>      ++ lib.optionals cudaSupport [
+>        cupy
+>        pynvml
+> +      torchWithCuda
 
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 1caad13bc76c..2927945caa1c 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -52,8 +52,8 @@ in rec {
-   };
- 
-   unifi8 = generic {
--    version = "8.3.32";
--    suffix = "-896f48ed11";
--    sha256 = "sha256-pqylClAEQtkEExIPOY1pRiymmYFvWxOOcqy+iCkWx5w=";
-+    version = "8.4.59";
-+    suffix = "-y2b2oj1o96";
-+    sha256 = "sha256-VwRvU+IHJs6uThdWF0uOqxz4cegBykYzB/fD0/AGPaM=";
-   };
- }
+Indeed, you are right.
+My motivation was that the package was defaulting to build with rocm, but the `torch` that it would use would not be the rocm-enabled one.

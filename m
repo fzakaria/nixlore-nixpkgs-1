@@ -1,15 +1,26 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] brave: 1.69.153 -> 1.69.162
-Date: Sat, 07 Sep 2024 21:38:51 +0000
-Message-ID: <340279.c2336459224@nixpkgs.nixlore.dev>
-In-Reply-To: <340279@nixpkgs.nixlore.dev>
-References: <340279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk22: add version test
+Date: Sat, 07 Sep 2024 21:43:09 +0000
+Message-ID: <340117.rc1748975672@nixpkgs.nixlore.dev>
+In-Reply-To: <340117.patch.b839e6963fa9@nixpkgs.nixlore.dev>
+References: <340117@nixpkgs.nixlore.dev> <340117.patch.b839e6963fa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340279#issuecomment-2336459224
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340117#discussion_r1748975672
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Tested web browsing with it.
+> diff --git a/pkgs/development/compilers/openjdk/22.nix b/pkgs/development/compilers/openjdk/22.nix
+> @@ -254,6 +255,14 @@ stdenv.mkDerivation (finalAttrs: {
+>    pos = __curPos;
+>    meta = import ./meta.nix lib featureVersion;
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/java";
+> +  versionCheckProgramArg = "${./JavaGetVersionTest.java}";
+
+Why isn't `java --version` not good?

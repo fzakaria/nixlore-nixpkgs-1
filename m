@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.gnome-flashback, nixosTests.mate-wayland: Unbreak
-Date: Sat, 07 Sep 2024 08:42:59 +0000
-Message-ID: <340274.c2335120635@nixpkgs.nixlore.dev>
-In-Reply-To: <340274@nixpkgs.nixlore.dev>
-References: <340274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gum: 0.14.4 -> 0.14.5
+Date: Sat, 07 Sep 2024 08:50:38 +0000
+Message-ID: <340268.c2335122255@nixpkgs.nixlore.dev>
+In-Reply-To: <340268@nixpkgs.nixlore.dev>
+References: <340268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340274#issuecomment-2335120635
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340268#issuecomment-2335122255
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test gnome-flashback mate-wayland
+Result of `nixpkgs-review pr 340268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gum

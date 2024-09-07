@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.slack-sdk: 3.31.0 -> 3.32.0
-Date: Sat, 07 Sep 2024 04:27:54 +0000
-Message-ID: <340255.patch.57b28b372fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <340255@nixpkgs.nixlore.dev>
-References: <340255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
+Date: Sat, 07 Sep 2024 04:47:24 +0000
+Message-ID: <340236.rc1747924769@nixpkgs.nixlore.dev>
+In-Reply-To: <340236.rc1747893809@nixpkgs.nixlore.dev>
+References: <340236@nixpkgs.nixlore.dev> <340236.rc1747893809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340255/commits/57b28b372fc3327d19be4763330e1d214be97e65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1747924769
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
+> [...]
+> +                    "unix:path={}",
+> +                    dbus_socket_path.to_str().with_context(|| format!(
+> +                        "Invalid UTF-8 in DBus socket path {}",
+> +                        dbus_socket_path.display()
+> +                    ))?
+> +                );
+> +
+> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 9f6e1cba8a5b..3a5573a50bb4 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.31.0";
-+  version = "3.32.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6fuC2yIGtjIxnEiI2/1sQ5RZB18WlteozyS8/XDTwkg=";
-+    hash = "sha256-lAFisE1So1h7xWzqZHbv1iJrVckzxT4vEU7mA2Vc7oA=";
-   };
- 
-   postPatch = ''
+`nix`'s seteuid appears to do the right thing: https://docs.rs/nix/latest/src/nix/unistd.rs.html#1487-1491, any non-zero syscall return value should return a `Result::Err`. I've changed our code to be more consistent with the perl script. Any failure to do any operation relating to user switching doesn't fail the entire stc program, it will just continue to the next user.

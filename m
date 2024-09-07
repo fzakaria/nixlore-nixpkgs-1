@@ -1,41 +1,41 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.pyatv: 0.15.0 -> 0.15.1 (#340167)
-Date: Sat, 07 Sep 2024 02:02:35 +0000
-Message-ID: <340234.patch.15b7698cf7d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.pypck: 0.7.21 -> 0.7.22 (#340181)
+Date: Sat, 07 Sep 2024 02:02:36 +0000
+Message-ID: <340234.patch.68b67cf3c6ad@nixpkgs.nixlore.dev>
 In-Reply-To: <340234@nixpkgs.nixlore.dev>
 References: <340234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340234/commits/15b7698cf7d5b4ee7b614f49370cf7f42ca3ad87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340234/commits/68b67cf3c6ad832a5b8a7ceefa8464e943558eab
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/postlund/pyatv/blob/v0.15.1/CHANGES.md
+https://github.com/alengwenus/pypck/releases/tag/0.7.22
 ---
- pkgs/development/python-modules/pyatv/default.nix | 4 ++--
+ pkgs/development/python-modules/pypck/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index eea3e1c69702..bf3fe63b474b 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
+index 1dea0e3ee957..1dd639d8721b 100644
+--- a/pkgs/development/python-modules/pypck/default.nix
++++ b/pkgs/development/python-modules/pypck/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.15.0";
-+  version = "0.15.1";
+   pname = "pypck";
+-  version = "0.7.21";
++  version = "0.7.22";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "postlund";
-     repo = "pyatv";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-59XDh+TA4UYzfLJtbTiMC6Wz7EvUW22ONM4JQw5t/5o=";
-+    hash = "sha256-8ODhDuc4jaLtrLZYd1yJlpYygO6KaguyR/yLWb/rMR4=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "alengwenus";
+     repo = "pypck";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-6Ng+Jw5ZDtkKOftFVhy1uOjzcmeKI5VqWzPn3EkKfGI=";
++    hash = "sha256-rtlcsmjvhC232yjt258ne51tL//eKsCKYYc/yHG7HUU=";
    };
  
    postPatch = ''

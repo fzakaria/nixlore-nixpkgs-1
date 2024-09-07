@@ -1,15 +1,15 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_16: 16.1.4 -> 16.2.0
-Date: Sat, 07 Sep 2024 00:38:10 +0000
-Message-ID: <339830.merged.1725669490@nixpkgs.nixlore.dev>
-In-Reply-To: <339830@nixpkgs.nixlore.dev>
-References: <339830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbedtls: 3.6.0 -> 3.6.1, mbedtls_2: 2.28.8 -> 2.29.9
+Date: Sat, 07 Sep 2024 00:40:24 +0000
+Message-ID: <340003.merged.1725669624@nixpkgs.nixlore.dev>
+In-Reply-To: <340003@nixpkgs.nixlore.dev>
+References: <340003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340003
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78fb0d9ba3ce72e3b35c104f23d8940a627c8710.
+Merged into master as 8bec7ac2a23de8bd36ee8ff6d18150e8f589463c.

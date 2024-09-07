@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiolifx: 1.0.9 -> 1.1.1
-Date: Sat, 07 Sep 2024 15:37:30 +0000
-Message-ID: <340326.patch.028c7fb30c44@nixpkgs.nixlore.dev>
-In-Reply-To: <340326@nixpkgs.nixlore.dev>
-References: <340326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxbuddy: 2.2.10 -> 2.2.11
+Date: Sat, 07 Sep 2024 15:37:34 +0000
+Message-ID: <340302.merged.1725723454@nixpkgs.nixlore.dev>
+In-Reply-To: <340302@nixpkgs.nixlore.dev>
+References: <340302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340326/commits/028c7fb30c4492e189cb9c9b1a91333fd959774a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340302
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
-index b593fb67c567..8aec71d126e9 100644
---- a/pkgs/development/python-modules/aiolifx/default.nix
-+++ b/pkgs/development/python-modules/aiolifx/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiolifx";
--  version = "1.0.9";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-x2wzFXehwLZWkRsBv54kYa7aon02saZpBIIA1J+9Fdc=";
-+    hash = "sha256-oZpq2qUAtqDaRhgW9SbbQY9z81VqrqXhRLmpaPto9+A=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 8c7336076ccc35520a85d5d3ea502c13eace0fc5.

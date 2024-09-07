@@ -1,93 +1,50 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lavalauncher: nixfmt-rfc-style
-Date: Sat, 07 Sep 2024 02:44:28 +0000
-Message-ID: <340239.patch.92d355610cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lavalauncher: finalAttrs
+Date: Sat, 07 Sep 2024 02:44:29 +0000
+Message-ID: <340239.patch.9ddee15c101d@nixpkgs.nixlore.dev>
 In-Reply-To: <340239@nixpkgs.nixlore.dev>
 References: <340239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340239/commits/92d355610cf8121962a70a57cf7aa5eec90866d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340239/commits/9ddee15c101db98ed581a10bc192a02f18e5ffa4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- get rid of `with lib`
 ---
- pkgs/by-name/la/lavalauncher/package.nix | 45 ++++++++++++++----------
- 1 file changed, 27 insertions(+), 18 deletions(-)
+ pkgs/by-name/la/lavalauncher/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/la/lavalauncher/package.nix b/pkgs/by-name/la/lavalauncher/package.nix
-index 77ad5e5901a9..4c9ea7336ac9 100644
+index 4c9ea7336ac9..bb9ea7d70bf6 100644
 --- a/pkgs/by-name/la/lavalauncher/package.nix
 +++ b/pkgs/by-name/la/lavalauncher/package.nix
-@@ -1,16 +1,17 @@
--{ lib
--, stdenv
--, fetchgit
--, meson
--, ninja
--, pkg-config
--, scdoc
--, wayland-scanner
--, cairo
--, librsvg
--, libxkbcommon
--, wayland
--, wayland-protocols
-+{
-+  lib,
-+  cairo,
-+  fetchgit,
-+  librsvg,
-+  libxkbcommon,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  scdoc,
-+  stdenv,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
+@@ -14,13 +14,13 @@
+   wayland-scanner,
  }:
  
- stdenv.mkDerivation rec {
-@@ -24,7 +25,15 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "lavalauncher";
+   version = "2.1.1";
+ 
+   src = fetchgit {
+     url = "https://git.sr.ht/~leon_plickat/lavalauncher";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "hobhZ6s9m2xCdAurdj0EF1BeS88j96133zu+2jb1FMM=";
    };
  
-   depsBuildBuild = [ pkg-config ];
--  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    scdoc
-+    wayland-scanner
-+  ];
-+
-   buildInputs = [
-     cairo
-     librsvg
-@@ -33,7 +42,7 @@ stdenv.mkDerivation rec {
-     wayland-protocols
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://git.sr.ht/~leon_plickat/lavalauncher";
-     description = "Simple launcher panel for Wayland desktops";
-     longDescription = ''
-@@ -52,9 +61,9 @@ stdenv.mkDerivation rec {
+@@ -61,9 +61,10 @@ stdenv.mkDerivation rec {
        The Wayland compositor must implement the Layer-Shell and XDG-Output for
        LavaLauncher to work.
      '';
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = with platforms; unix;
-+    license = lib.licenses.gpl3Plus;
++    changelog = "https://git.sr.ht/~leon_plickat/lavalauncher/refs/${finalAttrs.src.rev}";
+     license = lib.licenses.gpl3Plus;
      mainProgram = "lavalauncher";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    inherit (wayland.meta) platforms;
+     maintainers = with lib.maintainers; [ AndersonTorres ];
+     inherit (wayland.meta) platforms;
    };
- }
+-}
++})

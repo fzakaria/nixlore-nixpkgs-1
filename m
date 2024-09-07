@@ -1,15 +1,41 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vector:_0.40.0_=E2=86=92_0.40.1?=
-Date: Sat, 07 Sep 2024 08:35:13 +0000
-Message-ID: <337564.c2335118913@nixpkgs.nixlore.dev>
-In-Reply-To: <337564@nixpkgs.nixlore.dev>
-References: <337564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] granian: init at 1.5.2
+Date: Sat, 07 Sep 2024 08:57:21 +0000
+Message-ID: <337746.c2335123556@nixpkgs.nixlore.dev>
+In-Reply-To: <337746@nixpkgs.nixlore.dev>
+References: <337746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337564#issuecomment-2335118913
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337746#issuecomment-2335123556
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vectordotdev/vector/pull/20949 wasn't merged, not included in `0.40.1`, thus compilation errors of https://github.com/vectordotdev/vector/issues/21127 returned.
+I just confirmed that adding `libiconv` to `buildInputs` fixes the issue on Darwin:
+
+``` patch
+--- package.nix
++++ package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   rustPlatform,
++  libiconv,
+   python3Packages,
+ }:
+ 
+@@ -29,6 +31,10 @@ python3Packages.buildPythonApplication rec {
+     maturinBuildHook
+   ];
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++  ];
++
+   dependencies = [
+     python3Packages.uvloop
+     python3Packages.click
+```

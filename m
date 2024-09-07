@@ -1,26 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.*: build with the macOS 12.3 SDK
-Date: Sat, 07 Sep 2024 06:57:30 +0000
-Message-ID: <340212.rc1747981897@nixpkgs.nixlore.dev>
-In-Reply-To: <340212.patch.06b2f3b3374f@nixpkgs.nixlore.dev>
-References: <340212@nixpkgs.nixlore.dev> <340212.patch.06b2f3b3374f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_fsautocomplete_0.73.2_=E2=86=92_0.75.0?=
+Date: Sat, 07 Sep 2024 07:00:50 +0000
+Message-ID: <340194.c2335096563@nixpkgs.nixlore.dev>
+In-Reply-To: <340194@nixpkgs.nixlore.dev>
+References: <340194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340212#discussion_r1747981897
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340194#issuecomment-2335096563
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-> @@ -129,11 +129,6 @@ stdenv.mkDerivation rec {
->        src = ./fix-paths.patch;
->        inherit (addDriverRunpath) driverLink;
->      })
-> -
-> -    # vtdec: Use kVTVideoDecoderReferenceMissingErr only when defined
-> -    # <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/7157>
-> -    # TODO: Remove this when the build with the newer SDK works.
-> -    ./darwin-old-sdk-fix.patch
-
-Forget to commit the deletion?
+I'll update the package once it releases next version, cause new release will contain the changes I'm waiting for. It should be released soon.

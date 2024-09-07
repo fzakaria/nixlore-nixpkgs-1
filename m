@@ -1,19 +1,23 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscavmgr: init at 0.4.1
-Date: Sat, 07 Sep 2024 08:30:46 +0000
-Message-ID: <339627.r2287450592@nixpkgs.nixlore.dev>
-In-Reply-To: <339627@nixpkgs.nixlore.dev>
-References: <339627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] OpenSSL maintenance 2024/09
+Date: Sat, 07 Sep 2024 08:46:07 +0000
+Message-ID: <339614.rc1748011702@nixpkgs.nixlore.dev>
+In-Reply-To: <339614.rc1744628612@nixpkgs.nixlore.dev>
+References: <339614@nixpkgs.nixlore.dev> <339614.rc1744628612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339627#pullrequestreview-2287450592
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339614#discussion_r1748011702
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/ibm-sw-tpm2/default.nix b/pkgs/tools/security/ibm-sw-tpm2/default.nix
+> @@ -12,28 +11,18 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "ibm-sw-tpm2";
+> -  version = "1682";
+> +  version = "rev183-2024-08-02";
 
-LGTM
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Thanks for the suggestion. Applied.

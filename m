@@ -1,47 +1,69 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphlan: init at 0-unstable-2024-08-07
-Date: Sat, 07 Sep 2024 05:14:27 +0000
-Message-ID: <340256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphlan: init at 0-unstable-2024-08-07
+Date: Sat, 07 Sep 2024 05:14:28 +0000
+Message-ID: <340256.patch.9dc9790f0485@nixpkgs.nixlore.dev>
+In-Reply-To: <340256@nixpkgs.nixlore.dev>
+References: <340256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340256/commits/9dc9790f04858007a9fceea76349e3aa31b27c33
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/graphlan/package.nix | 44 ++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/gr/graphlan/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340256
-base-commit: 80bddfece67ae18139f2754b62b7d8bb591b53ee
+diff --git a/pkgs/by-name/gr/graphlan/package.nix b/pkgs/by-name/gr/graphlan/package.nix
+new file mode 100644
+index 000000000000..1a09c13a91ce
+--- /dev/null
++++ b/pkgs/by-name/gr/graphlan/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication {
++  pname = "graphlan";
++  version = "0-unstable-2024-08-07";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "biobakery";
++    repo = "graphlan";
++    rev = "dc97f4feb0bb0bf3fa210e2699a86c5e476a647e";
++    hash = "sha256-sBVlBu6RSs7dXQbxJrIQHWaDNliurY9UguzNeKj40gY=";
++  };
++
++  patchPhase = ''
++    sed -i 's|biopython==|biopython>=|' setup.py
++  '';
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  build-system = with python3Packages; [ setuptools ];
++  dependencies = with python3Packages; [
++    biopython
++    matplotlib
++    scipy
++  ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "Quality control tool for metagenomic and metatranscriptomic sequencing data";
++    homepage = "https://github.com/biobakery/graphlan";
++    changelog = "https://github.com/biobakery/graphlan/releases";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ pandapip1 ];
++    mainProgram = "graphlan.py";
++  };
++}

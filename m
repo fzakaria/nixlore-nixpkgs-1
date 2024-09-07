@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcadvert: init at 1.0.0
-Date: Sat, 07 Sep 2024 15:42:35 +0000
-Message-ID: <339630.merged.1725723755@nixpkgs.nixlore.dev>
-In-Reply-To: <339630@nixpkgs.nixlore.dev>
-References: <339630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_2: 2.2.5 -> 2.2.6
+Date: Sat, 07 Sep 2024 16:38:22 +0000
+Message-ID: <339696.c2335880992@nixpkgs.nixlore.dev>
+In-Reply-To: <339696@nixpkgs.nixlore.dev>
+References: <339696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339630
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339696#issuecomment-2335880992
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2806e8a07cb9bdfc794042932476b6d5a4f1b70e.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-339696-to-release-24.05 origin/release-24.05
+cd .worktree/backport-339696-to-release-24.05
+git switch --create backport-339696-to-release-24.05
+git cherry-pick -x 636134b8ed2112412c1da441b4cc4d47a24e3bd3
+```

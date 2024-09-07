@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.16.107 -> 1.16.111
-Date: Sat, 07 Sep 2024 20:29:00 +0000
-Message-ID: <340359.c2336431410@nixpkgs.nixlore.dev>
-In-Reply-To: <340359@nixpkgs.nixlore.dev>
-References: <340359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.1.10 -> 0.1.13
+Date: Sat, 07 Sep 2024 20:29:47 +0000
+Message-ID: <340344.r2288367905@nixpkgs.nixlore.dev>
+In-Reply-To: <340344@nixpkgs.nixlore.dev>
+References: <340344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340359#issuecomment-2336431410
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340344#pullrequestreview-2288367905
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>

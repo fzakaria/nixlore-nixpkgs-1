@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matterbridge: add services.matterbridge.package option
-Date: Sat, 07 Sep 2024 08:27:52 +0000
-Message-ID: <340180.merged.1725697672@nixpkgs.nixlore.dev>
-In-Reply-To: <340180@nixpkgs.nixlore.dev>
-References: <340180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scmutils: init at 20230902
+Date: Sat, 07 Sep 2024 08:32:40 +0000
+Message-ID: <340184.rc1748008087@nixpkgs.nixlore.dev>
+In-Reply-To: <340184.rc1747736615@nixpkgs.nixlore.dev>
+References: <340184@nixpkgs.nixlore.dev> <340184.rc1747736615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340180
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340184#discussion_r1748008087
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4b441a85232bc4bb9230c95ec3e01795108a01e.
+> diff --git a/pkgs/by-name/sc/scmutils/package.nix b/pkgs/by-name/sc/scmutils/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "scmutils";
+> +  version = "20230902";
+> +
+> +  src = fetchurl {
+> +    url = "https://groups.csail.mit.edu/mac/users/gjs/6946/mechanics-system-installation/native-code/${pname}-src-${version}.tar.gz";
+> +    sha256 = "sha256-9/shOxoKwJ4uDTHmvXqhemgy3W+GUCmoqFm5e1t3W0M=";
+
+I'll change as suggested.

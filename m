@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcCross: set to `null` rather than using `assert` in nonsense scenarios
-Date: Sat, 07 Sep 2024 23:41:58 +0000
-Message-ID: <340331.r2288424364@nixpkgs.nixlore.dev>
-In-Reply-To: <340331@nixpkgs.nixlore.dev>
-References: <340331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: 2.7.0 -> 2.7.1
+Date: Sat, 07 Sep 2024 23:46:52 +0000
+Message-ID: <340395.r2288424666@nixpkgs.nixlore.dev>
+In-Reply-To: <340395@nixpkgs.nixlore.dev>
+References: <340395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340331#pullrequestreview-2288424364
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340395#pullrequestreview-2288424666
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Sounds good to me.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Reviewed-by: 6543 <6543@users.noreply.github.com>

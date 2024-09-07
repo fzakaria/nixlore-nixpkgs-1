@@ -1,49 +1,52 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cuetsy: init at 0.1.11
-Date: Sat, 07 Sep 2024 00:04:11 +0000
-Message-ID: <340223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cuetsy: init at 0.1.11
+Date: Sat, 07 Sep 2024 00:04:12 +0000
+Message-ID: <340223.patch.5b30d122e923@nixpkgs.nixlore.dev>
+In-Reply-To: <340223@nixpkgs.nixlore.dev>
+References: <340223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340223/commits/5b30d122e923da98d5d131e2ec9d9a3b20b034e8
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package [cuetsy](https://github.com/grafana/cuetsy) at `v0.1.11`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cu/cuetsy/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cuetsy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340223
-base-commit: a830b796d981b255620fd0424499bbc90e115266
+diff --git a/pkgs/by-name/cu/cuetsy/package.nix b/pkgs/by-name/cu/cuetsy/package.nix
+new file mode 100644
+index 000000000000..76af9e48e1e0
+--- /dev/null
++++ b/pkgs/by-name/cu/cuetsy/package.nix
+@@ -0,0 +1,27 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++}:
++
++buildGoModule rec {
++  pname = "cuetsy";
++  version = "0.1.11";
++
++  src = fetchFromGitHub {
++    owner = "grafana";
++    repo = "cuetsy";
++    rev = "v${version}";
++    hash = "sha256-dirzVR4j5K1+EHbeRi4rHwRxkyveySoM7qJzvOlGp+0=";
++  };
++
++  vendorHash = "sha256-CDa7ZfbVQOIt24VZTy4j0Dn24nolmYa0h9zgrJ3QTeY=";
++
++  meta = with lib; {
++    description = "Experimental CUE->TypeScript exporter";
++    homepage = "https://github.com/grafana/cuetsy";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bryanhonof ];
++    mainProgram = "cuetsy";
++  };
++}

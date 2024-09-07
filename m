@@ -1,38 +1,37 @@
-From: "nebunebu" <nebu.nebuchadnezzar@gmail.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 8.0.10 -> 10.0.1
-Date: Sat, 07 Sep 2024 22:07:09 +0000
-Message-ID: <340392.patch.064ae3098adf@nixpkgs.nixlore.dev>
-In-Reply-To: <340392@nixpkgs.nixlore.dev>
-References: <340392@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_osu-lazer_2024.906.1_=E2=86=92_2024.906.2?=
+Date: Sat, 07 Sep 2024 22:09:18 +0000
+Message-ID: <340393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340392/commits/064ae3098adf31b7dbc23b8e8357ac31ed7f0156
-X-GitHub-Login: nebunebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340393
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/super-productivity/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: osu-lazer-bin
+- Latest released version: 2024.906.2
 
-diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
-index 54773afe7604..e4c50e0ae09c 100644
---- a/pkgs/applications/office/super-productivity/default.nix
-+++ b/pkgs/applications/office/super-productivity/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron }:
-+{ stdenv, lib, fetchurl, appimageTools, makeWrapper, electron }:
- 
- stdenv.mkDerivation rec {
-   pname = "super-productivity";
--  version = "8.0.10";
-+  version = "10.0.1";
- 
-   src = fetchurl {
-     url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity-${version}.AppImage";
--    sha256 = "sha256-YJx5ygHx0ZYPmw3xFGjPRx8nR20D+XR9SMxE2ymuWes=";
-+    sha256 = "sha256-1E10l8ww5YX3m1hQGa5rszK8QShg3XCqRLHjzLPymwU=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+- Current version on the unstable channel: 2024.817.0(will be 2024.906.1 soon)
+- Current version on the stable/release channel: 2024.512.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@gepbird
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340393

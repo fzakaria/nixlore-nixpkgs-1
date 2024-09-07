@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jcleng" <jcleng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.4.3 -> 0.5.1
-Date: Sat, 07 Sep 2024 15:35:05 +0000
-Message-ID: <340311.rc1748433053@nixpkgs.nixlore.dev>
-In-Reply-To: <340311.patch.9727552c1059@nixpkgs.nixlore.dev>
-References: <340311@nixpkgs.nixlore.dev> <340311.patch.9727552c1059@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.05 X11 not support?
+Date: Sat, 07 Sep 2024 15:35:51 +0000
+Message-ID: <340305.c2335556232@nixpkgs.nixlore.dev>
+In-Reply-To: <340305@nixpkgs.nixlore.dev>
+References: <340305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340311#discussion_r1748433053
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340305#issuecomment-2335556232
+X-GitHub-Login: jcleng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix b/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
-> @@ -25,22 +28,27 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      "curve25519-dalek-4.1.3" = "sha256-bPh7eEgcZnq9C3wmSnnYv0C4aAP+7pnwk9Io29GrI4A=";
-> +      "presage-0.6.2" = "sha256-t9t8ecPtefI/jYlk+Ul8WdgH26VJIkfMptbKxprekS0=";
->        "qr2term-0.3.1" = "sha256-U8YLouVZTtDwsvzZiO6YB4Pe75RXGkZXOxHCQcCOyT8=";
->      };
->    };
->  
-> -  nativeBuildInputs = [ protobuf ];
-> +  nativeBuildInputs = [ protobuf perl pkg-config ];
-
-Still needing perl?
+@K900 Selecting x11 will not take you to the desktop, loop the sddm login screen. i see `/nix/store/59pdyvwz627v9qg559c9hfvxkrlmnrac-Xsetup` file is empty

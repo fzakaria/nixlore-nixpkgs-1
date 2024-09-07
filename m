@@ -1,36 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311: 3.11.9 -> 3.11.10
-Date: Sat, 07 Sep 2024 04:04:19 +0000
-Message-ID: <340252.patch.a161af2daadf@nixpkgs.nixlore.dev>
-In-Reply-To: <340252@nixpkgs.nixlore.dev>
-References: <340252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
+Date: Sat, 07 Sep 2024 04:13:13 +0000
+Message-ID: <340236.rc1747906747@nixpkgs.nixlore.dev>
+In-Reply-To: <340236.rc1747893809@nixpkgs.nixlore.dev>
+References: <340236@nixpkgs.nixlore.dev> <340236.rc1747893809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340252/commits/a161af2daadfd38583ee45ed4b200ca21617fb74
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1747906747
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.11.10/whatsnew/changelog.html
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
+> [...]
+> +                    "unix:path={}",
+> +                    dbus_socket_path.to_str().with_context(|| format!(
+> +                        "Invalid UTF-8 in DBus socket path {}",
+> +                        dbus_socket_path.display()
+> +                    ))?
+> +                );
+> +
+> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index e87cd1cfcd3e..1e2d08d419f6 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -73,10 +73,10 @@ in {
-     sourceVersion = {
-       major = "3";
-       minor = "11";
--      patch = "9";
-+      patch = "10";
-       suffix = "";
-     };
--    hash = "sha256-mx6JZSP8UQaREmyGRAbZNgo9Hphqy9pZzaV7Wr2kW4c=";
-+    hash = "sha256-B6Q1bpEpAOYaFcsJSaBsSgUBLiE+zWtOhND2equ+43I=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+To reiterate what we discussed on matrix, the `?` operator is much more lenient than just exiting the program. We need to ensure that this is safe in terms of *how this function can fail*, as well as *what happens when it does*.

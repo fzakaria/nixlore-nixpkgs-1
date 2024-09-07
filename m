@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: 2024.06.05-2712 -> 2024.07.30-2712
-Date: Sat, 07 Sep 2024 13:59:37 +0000
-Message-ID: <339833.merged.1725717577@nixpkgs.nixlore.dev>
-In-Reply-To: <339833@nixpkgs.nixlore.dev>
-References: <339833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-prelude: not broken
+Date: Sat, 07 Sep 2024 14:20:15 +0000
+Message-ID: <339976.c2335213680@nixpkgs.nixlore.dev>
+In-Reply-To: <339976@nixpkgs.nixlore.dev>
+References: <339976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339833
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339976#issuecomment-2335213680
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a7b2739e3394500f91b463104d0d387499f97b9.
+Thank you. The change is so minimal that I made and tested it myself and pushed it to haskell-updates.

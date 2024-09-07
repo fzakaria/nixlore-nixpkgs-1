@@ -1,47 +1,52 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rio: 0.1.10 -> 0.1.13
-Date: Sat, 07 Sep 2024 17:51:56 +0000
-Message-ID: <340344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rio: 0.1.10 -> 0.1.13
+Date: Sat, 07 Sep 2024 17:51:57 +0000
+Message-ID: <340344.patch.49b369e78ac9@nixpkgs.nixlore.dev>
+In-Reply-To: <340344@nixpkgs.nixlore.dev>
+References: <340344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340344/commits/49b369e78ac9913ca68c833981e584cd37e7e33f
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
+ pkgs/applications/terminal-emulators/rio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340344
-base-commit: 3fbbeae6f93e5f2574a84f1eebeaf3a65daf3486
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index b232bec2c5b2..5c867120aa94 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -55,16 +55,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.1.10";
++  version = "0.1.13";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-S42is3wqjBvYgysQ6yDUAn7ZEy9xJBmQD/emYAQfCkw=";
++    hash = "sha256-JrmjQjKpL9di66z4IYTcWhNBL0CgalqOhQgVDpkh6b0=";
+   };
+ 
+-  cargoHash = "sha256-ILX3xrcz3tMnl7mUrwUAXv9ffaZKjSoSf8cZVQB10zk=";
++  cargoHash = "sha256-KWdkpQY1F0RU3JViFrXEp+JW6xdaofEmp2SlAkzPMPU=";
+ 
+   nativeBuildInputs = [
+     ncurses
+@@ -123,7 +123,7 @@ rustPlatform.buildRustPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tornax otavio oluceps ];
+     platforms = lib.platforms.unix;
+-    changelog = "https://github.com/raphamorim/rio/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/raphamorim/rio/blob/v${version}/docs/docs/releases.md";
+     mainProgram = "rio";
+     # ---- corcovado/src/sys/unix/eventedfd.rs - sys::unix::eventedfd::EventedFd (line 31) stdout ----
+     # Test executable failed (exit status: 101).

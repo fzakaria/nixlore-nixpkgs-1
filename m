@@ -1,34 +1,24 @@
-From: "Kimb" <mccartykim@zoho.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.llm: add mccartykim to meta.maintainers
-Date: Sat, 07 Sep 2024 00:32:30 +0000
-Message-ID: <340225.patch.688184a5fcb5@nixpkgs.nixlore.dev>
-In-Reply-To: <340225@nixpkgs.nixlore.dev>
-References: <340225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added mccartykim to maintainers for llm
+Date: Sat, 07 Sep 2024 00:35:16 +0000
+Message-ID: <340225.rc1747838784@nixpkgs.nixlore.dev>
+In-Reply-To: <340225.patch.1753f8f317fe@nixpkgs.nixlore.dev>
+References: <340225@nixpkgs.nixlore.dev> <340225.patch.1753f8f317fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340225/commits/688184a5fcb56035854c01c46eb31bca29f4237b
-X-GitHub-Login: mccartykim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340225#discussion_r1747838784
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13144,6 +13144,12 @@
+>      githubId = 10420834;
+>      name = "Mihai-Drosi Caju";
+>    };
+> +  mccartykim = {
 
-diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 7680577f6316..985e1d284cf8 100644
---- a/pkgs/development/python-modules/llm/default.nix
-+++ b/pkgs/development/python-modules/llm/default.nix
-@@ -81,7 +81,10 @@ let
-       changelog = "https://github.com/simonw/llm/releases/tag/${version}";
-       license = licenses.asl20;
-       mainProgram = "llm";
--      maintainers = with maintainers; [ aldoborrero ];
-+      maintainers = with maintainers; [
-+        aldoborrero
-+        mccartykim
-+      ];
-     };
-   };
- 
+Split this in a separate commit (no need for opening another PR):
+
+`maintainers: add mccartykim`

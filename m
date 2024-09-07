@@ -1,52 +1,139 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] vid-stab: unstable-2022-05-30 -> 1.1.1-unstable-2024-06-15, and other enhancements
-Date: Sat, 07 Sep 2024 11:48:51 +0000
-Message-ID: <340294@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] qt: support structuredAttrs in qmake hook
+Date: Sat, 07 Sep 2024 11:48:52 +0000
+Message-ID: <340294.patch.1bcca7d66b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <340294@nixpkgs.nixlore.dev>
+References: <340294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340294/commits/1bcca7d66b0a052b703d029c4593434b84136455
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Move to pkgs/by-name
-- Format using nixfmt-rfc-style
-- Add passthru.updateScript
-- unstable-2022-05-30 -> 1.1.1-unstable-2024-06-15
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested qbs with and without __structuredAttrs.
 ---
+ .../libraries/qt-5/hooks/qmake-hook.sh        | 36 +++++++++----------
+ .../qt-5/hooks/qttools-setup-hook.sh          |  2 +-
+ .../libraries/qt-6/hooks/qmake-hook.sh        | 28 +++++++--------
+ 3 files changed, 29 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340294
-base-commit: 3764d70f8fa2dd5df4ae5713a2cfbb140f9f6c0a
+diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
+index 56607df6b4b9..f52de4e51df2 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
+@@ -1,40 +1,36 @@
+ . @fix_qmake_libtool@
+ 
+-qmakeFlags=( ${qmakeFlags-} )
+-
+ qmakePrePhase() {
+-    qmakeFlags_orig=( "${qmakeFlags[@]}" )
+-
+     # These flags must be added _before_ the flags specified in the derivation.
+-    qmakeFlags=( \
+-        "PREFIX=$out" \
+-        "NIX_OUTPUT_OUT=$out" \
+-        "NIX_OUTPUT_DEV=${!outputDev}" \
+-        "NIX_OUTPUT_BIN=${!outputBin}" \
+-        "NIX_OUTPUT_DOC=${!outputDev}/${qtDocPrefix:?}" \
+-        "NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?}" \
+-        "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}" \
+-    )
++    prependToVar qmakeFlags \
++      "PREFIX=$out" \
++      "NIX_OUTPUT_OUT=$out" \
++      "NIX_OUTPUT_DEV=${!outputDev}" \
++      "NIX_OUTPUT_BIN=${!outputBin}" \
++      "NIX_OUTPUT_DOC=${!outputDev}/${qtDocPrefix:?}" \
++      "NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?}" \
++      "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}"
+ 
+     if [ -n "@debug@" ]; then
+-        qmakeFlags+=( "CONFIG+=debug" )
++        prependToVar qmakeFlags "CONFIG+=debug"
+     else
+-        qmakeFlags+=( "CONFIG+=release" )
++        prependToVar qmakeFlags "CONFIG+=release"
+     fi
+ 
+     # do the stripping ourselves (needed for separateDebugInfo)
+-    qmakeFlags+=( "CONFIG+=nostrip" )
+-
+-    qmakeFlags+=( "${qmakeFlags_orig[@]}" )
++    prependToVar qmakeFlags "CONFIG+=nostrip"
+ }
+ prePhases+=" qmakePrePhase"
+ 
+ qmakeConfigurePhase() {
+     runHook preConfigure
+ 
++    local flagsArray=()
++    concatTo flagsArray qmakeFlags
++
+     echo "QMAKEPATH=$QMAKEPATH"
+-    echo qmake "${qmakeFlags[@]}"
+-    qmake "${qmakeFlags[@]}"
++    echo qmake "${flagsArray[@]}"
++    qmake "${flagsArray[@]}"
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
+         enableParallelBuilding=1
+diff --git a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+index c320a7974471..099c0879ed39 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+@@ -1 +1 @@
+-qmakeFlags+=( "QMAKE_LRELEASE=@dev@/bin/lrelease" )
++appendToVar qmakeFlags "QMAKE_LRELEASE=@dev@/bin/lrelease"
+diff --git a/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh
+index 130e8290a3fe..84b2fb153d9f 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh
+@@ -1,33 +1,29 @@
+ . @fix_qmake_libtool@
+ 
+-qmakeFlags=(${qmakeFlags-})
+-
+ qmakePrePhase() {
+-    qmakeFlags_orig=("${qmakeFlags[@]}")
+-
+     # These flags must be added _before_ the flags specified in the derivation.
+     # TODO: these flags also need a patch which isn't applied
+     # can we either remove these flags or update the qt5 patch?
+     # "NIX_OUTPUT_DOC=${!outputDev}/${qtDocPrefix:?}" \
+-    qmakeFlags=(
+-        "PREFIX=$out"
+-        "NIX_OUTPUT_OUT=$out"
+-        "NIX_OUTPUT_DEV=${!outputDev}"
+-        "NIX_OUTPUT_BIN=${!outputBin}"
+-        "NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?}"
+-        "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}"
+-    )
+-
+-    qmakeFlags+=("${qmakeFlags_orig[@]}")
++    prependToVar qmakeFlags \
++      "PREFIX=$out" \
++      "NIX_OUTPUT_OUT=$out" \
++      "NIX_OUTPUT_DEV=${!outputDev}" \
++      "NIX_OUTPUT_BIN=${!outputBin}" \
++      "NIX_OUTPUT_QML=${!outputBin}/${qtQmlPrefix:?}" \
++      "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}"
+ }
+ prePhases+=" qmakePrePhase"
+ 
+ qmakeConfigurePhase() {
+     runHook preConfigure
+ 
++    local flagsArray=()
++    concatTo flagsArray qmakeFlags
++
+     echo "QMAKEPATH=$QMAKEPATH"
+-    echo qmake "${qmakeFlags[@]}"
+-    qmake "${qmakeFlags[@]}"
++    echo qmake "${flagsArray[@]}"
++    qmake "${flagsArray[@]}"
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
+         enableParallelBuilding=1

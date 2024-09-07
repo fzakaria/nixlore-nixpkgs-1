@@ -1,19 +1,25 @@
-From: "emeinhardt" <emeinhardt@users.noreply.github.com>
+From: "secufoe" <secufoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caqe: init at 4.0.2
-Date: Thu, 29 Aug 2024 20:28:08 +0000
-Message-ID: <274885.c2318908199@nixpkgs.nixlore.dev>
-In-Reply-To: <274885@nixpkgs.nixlore.dev>
-References: <274885@nixpkgs.nixlore.dev>
+Subject: Re: linux/jitterentropy_rng: module doesn't load in stage 1(?)
+Date: Sat, 07 Sep 2024 13:54:00 +0000
+Message-ID: <274709.c2335194534@nixpkgs.nixlore.dev>
+In-Reply-To: <274709@nixpkgs.nixlore.dev>
+References: <274709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274885#issuecomment-2318908199
-X-GitHub-Login: emeinhardt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274709#issuecomment-2335194534
+X-GitHub-Login: secufoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The old structure is going away #258650
-> 
-> I'm still fighting with the linux build for this, but should be ready at some point... It's already usable on darwin.
+Did you look what `dmesg` had to say? I have a similar problem but with built-in `jitterentropy_rng`:
+```
+jitterentropy: Initialization failed with host not compliant with requirements: 9
+```
 
-How about just merging it for darwin?
+While researching my problem (probably related to self tests), i also found reports of it being dependent on the clocksource being initialized: https://patchwork.kernel.org/project/linux-renesas-soc/patch/20190521184622.37202-1-ebiggers@kernel.org/. This patch seems to be present in 6.6.48 which is currently included in `nixos-unstable`.
+
+if the clocksource was responsible in your case, `dmesg` should say:
+```
+jitterentropy: Initialization failed with host not compliant with requirements: 2
+```

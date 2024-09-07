@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poethepoet: 0.27.0 -> 0.28.0
-Date: Sat, 07 Sep 2024 11:11:06 +0000
-Message-ID: <340289.patch.e931c242b654@nixpkgs.nixlore.dev>
-In-Reply-To: <340289@nixpkgs.nixlore.dev>
-References: <340289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
+Date: Sat, 07 Sep 2024 11:14:23 +0000
+Message-ID: <340125.rc1748051663@nixpkgs.nixlore.dev>
+In-Reply-To: <340125.patch.51dc189cf999@nixpkgs.nixlore.dev>
+References: <340125@nixpkgs.nixlore.dev> <340125.patch.51dc189cf999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340289/commits/e931c242b654db6c601199808fa88ade9dd757dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#discussion_r1748051663
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poethepoet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+> @@ -63,8 +64,11 @@ else appimageTools.wrapType2 {
+>      let
+>        contents = appimageTools.extract { inherit pname version src; };
+>      in
+> +    builtins.readFile "${makeWrapper}/nix-support/setup-hook" +
 
-diff --git a/pkgs/by-name/po/poethepoet/package.nix b/pkgs/by-name/po/poethepoet/package.nix
-index 75e0224742ff..7760d53e9312 100644
---- a/pkgs/by-name/po/poethepoet/package.nix
-+++ b/pkgs/by-name/po/poethepoet/package.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "poethepoet";
--  version = "0.27.0";
-+  version = "0.28.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nat-n";
-     repo = "poethepoet";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2AxNu4/tTTH5aW02ec83jxhLJoDKSogY/fm8PUm1cSg=";
-+    hash = "sha256-um17UHFLX7zLQXLWbYnEnaLUwMgFSxdGt85fjMBEhjQ=";
-   };
- 
-   nativeBuildInputs = [
+I wonder if there's a better way to include setup hooks with `appimageTools`

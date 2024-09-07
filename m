@@ -1,17 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] haskell.compiler.ghc*: cross-compiled ghc [iteration on alex's PR]
-Date: Sat, 07 Sep 2024 13:18:31 +0000
-Message-ID: <305392.c2335185033@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 13:19:04 +0000
+Message-ID: <305392.c2335185654@nixpkgs.nixlore.dev>
 In-Reply-To: <305392@nixpkgs.nixlore.dev>
 References: <305392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392#issuecomment-2335185033
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392#issuecomment-2335185654
+X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Successfully (natively) compiled test programs with GHC 8.10.7, 9.4.8 cross compiled from x86_64-linux on aarch64-linux.
-- [x] “Ordinary” Cross compilation from x86_64 to aarch64-linux with 9.6.6 still works.
-- [x] Native 9.8.2 compiler still works.
+> Does enableDocs imply enableHaddock? Is that why you made the condition for the former more strict?
+
+It's been a while since I wrote that change, so I can't remember.
+One would have to try `enableDocs = true; enableHaddock = false` and see, because I can't find anything in the GHC documentation that suggests that one implies the other.

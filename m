@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.17.4 -> 1.17.5
-Date: Sat, 07 Sep 2024 13:59:53 +0000
-Message-ID: <339755.merged.1725717593@nixpkgs.nixlore.dev>
-In-Reply-To: <339755@nixpkgs.nixlore.dev>
-References: <339755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.1.73 -> 0.1.74
+Date: Sat, 07 Sep 2024 14:00:03 +0000
+Message-ID: <339714.r2287501779@nixpkgs.nixlore.dev>
+In-Reply-To: <339714@nixpkgs.nixlore.dev>
+References: <339714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339714#pullrequestreview-2287501779
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feae338ab390d1e3ea6464e92e6eac6472b3745e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

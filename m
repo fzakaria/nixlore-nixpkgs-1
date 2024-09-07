@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: disable flaky tests
-Date: Sat, 07 Sep 2024 06:53:56 +0000
-Message-ID: <340031.merged.1725692036@nixpkgs.nixlore.dev>
-In-Reply-To: <340031@nixpkgs.nixlore.dev>
-References: <340031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] dotnet: add override mechanism for nuget packages
+Date: Sat, 07 Sep 2024 06:54:29 +0000
+Message-ID: <339953.r2287439165@nixpkgs.nixlore.dev>
+In-Reply-To: <339953@nixpkgs.nixlore.dev>
+References: <339953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340031
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339953#pullrequestreview-2287439165
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e9221a7afaecac78fc4d59a26a05e323d6495e.
+Approved.
+
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>

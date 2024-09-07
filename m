@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: allow running shellcheck on generated systemd scripts
-Date: Sat, 07 Sep 2024 15:53:48 +0000
-Message-ID: <311394.r2287895019@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 16:12:41 +0000
+Message-ID: <311394.c2335750567@nixpkgs.nixlore.dev>
 In-Reply-To: <311394@nixpkgs.nixlore.dev>
 References: <311394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#pullrequestreview-2287895019
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#issuecomment-2335750567
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-***Whoa***. Upon review, there are *a ton of changes* that have nothing to do with the logic of this PR. I will not review that. Please remove those changes and open a separate PR for them.
+One PR per service or group of services is probably reasonable since they can be reviewed separately by the people responsible for them.

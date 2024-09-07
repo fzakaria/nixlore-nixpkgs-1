@@ -1,15 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.80.1 -> 1.81.0
-Date: Sat, 07 Sep 2024 05:23:20 +0000
-Message-ID: <339854.c2335049137@nixpkgs.nixlore.dev>
-In-Reply-To: <339854@nixpkgs.nixlore.dev>
-References: <339854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autogluon: init at version 1.1.1
+Date: Sat, 07 Sep 2024 05:51:11 +0000
+Message-ID: <340011.rc1747962472@nixpkgs.nixlore.dev>
+In-Reply-To: <340011@nixpkgs.nixlore.dev>
+References: <340011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339854#issuecomment-2335049137
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340011#discussion_r1747962472
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the latter, so I guess once https://github.com/rust-lang/rust/pull/130034 is merged I'll apply it and we can re-enable fastCross.
+> diff --git a/pkgs/by-name/au/autogluon/package.nix b/pkgs/by-name/au/autogluon/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "autogluon" ];
+> +
+> +  meta = with lib.maintainers; {
+> +    description = "AutoML toolkit for deep learning";
+> +    homepage = "https://github.com/autogluon/autogluon";
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ maintainers.rrrodzilla ];
+
+```suggestion
+  meta = {
+    description = "AutoML toolkit for deep learning";
+    homepage = "https://github.com/autogluon/autogluon";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ rrrodzilla ];
+```

@@ -1,15 +1,15 @@
-From: "caesay" <caesay@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] osu-lazer{,-bin}: 2024.817.0 -> 2024.906.1
-Date: Sat, 07 Sep 2024 16:05:16 +0000
-Message-ID: <340125.c2335713181@nixpkgs.nixlore.dev>
-In-Reply-To: <340125@nixpkgs.nixlore.dev>
-References: <340125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: disable test_circular_imports test
+Date: Sat, 07 Sep 2024 16:08:58 +0000
+Message-ID: <340324.c2335732308@nixpkgs.nixlore.dev>
+In-Reply-To: <340324@nixpkgs.nixlore.dev>
+References: <340324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340125#issuecomment-2335713181
-X-GitHub-Login: caesay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340324#issuecomment-2335732308
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@smoogipoo to answer your question, to disable velopack you should NOT call VelopackApp builder functions, which assume updates are handled by velopack. I assume you can check for the existance of your custom flag and then conditionally call it. Velopack also does not support updating extracted AppImage applications on Linux.
+Oh wait, this won't affect sentry. I'll update the comment again.

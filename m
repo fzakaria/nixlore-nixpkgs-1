@@ -1,13 +1,13 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] package overrides using a mini module system
-Date: Sat, 07 Sep 2024 07:18:14 +0000
-Message-ID: <312432.rc1747987023@nixpkgs.nixlore.dev>
-In-Reply-To: <312432.patch.2ba00979cc5b@nixpkgs.nixlore.dev>
-References: <312432@nixpkgs.nixlore.dev> <312432.patch.2ba00979cc5b@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 23:48:39 +0000
+Message-ID: <312432.rc1749005307@nixpkgs.nixlore.dev>
+In-Reply-To: <312432.rc1747987023@nixpkgs.nixlore.dev>
+References: <312432@nixpkgs.nixlore.dev> <312432.rc1747987023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#discussion_r1747987023
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#discussion_r1749005307
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        small = variant == variants.small || checks.full;
 > +        headless = variant == variants.headless || checks.small;
 
-(random question, unrelated to the main change of the pr) 
-Shouldn't the checks be:
-- headless: check only headless
-- small: check both headless & small
-- full: check all
-?
+The function works the other way around: checking whether the feature should be enabled in a certain variant. Any feature that is enabled in headless should also be enabled in full but not vice versa.
+
+This is analogous to how `with*Deps` worked before.

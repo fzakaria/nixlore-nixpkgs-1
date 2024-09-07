@@ -1,17 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] incus: 6.4.0 -> 6.5.0
-Date: Sat, 07 Sep 2024 17:30:40 +0000
-Message-ID: <340150.c2336143129@nixpkgs.nixlore.dev>
-In-Reply-To: <340150@nixpkgs.nixlore.dev>
-References: <340150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: remove nested exec
+Date: Sat, 07 Sep 2024 17:32:45 +0000
+Message-ID: <340236.rc1748760866@nixpkgs.nixlore.dev>
+In-Reply-To: <340236.rc1747893809@nixpkgs.nixlore.dev>
+References: <340236@nixpkgs.nixlore.dev> <340236.rc1747893809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340150#issuecomment-2336143129
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340236#discussion_r1748760866
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! 
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -1662,30 +1651,45 @@ won't take effect until you reboot the system.
+> [...]
+> +                    "unix:path={}",
+> +                    dbus_socket_path.to_str().with_context(|| format!(
+> +                        "Invalid UTF-8 in DBus socket path {}",
+> +                        dbus_socket_path.display()
+> +                    ))?
+> +                );
+> +
+> +                seteuid(uid.into()).with_context(|| format!("Failed to seteuid to {}", uid))?;
 
-Nice catch. How did you know about the problem with qemu?
+The behavior of it today is harmless to run on its own, but who knows in the future. Just don't want to open up any new interfaces that start getting used. It's probably bike shedding at that point though, so likely not a big deal :)

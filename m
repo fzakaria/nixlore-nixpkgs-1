@@ -1,47 +1,93 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lavalauncher: rework
-Date: Sat, 07 Sep 2024 02:44:27 +0000
-Message-ID: <340239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lavalauncher: nixfmt-rfc-style
+Date: Sat, 07 Sep 2024 02:44:28 +0000
+Message-ID: <340239.patch.92d355610cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <340239@nixpkgs.nixlore.dev>
+References: <340239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340239/commits/92d355610cf8121962a70a57cf7aa5eec90866d9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- get rid of `with lib`
 ---
+ pkgs/by-name/la/lavalauncher/package.nix | 45 ++++++++++++++----------
+ 1 file changed, 27 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340239
-base-commit: bd22e978f12cced6956318a7e013d9b7f9538788
+diff --git a/pkgs/by-name/la/lavalauncher/package.nix b/pkgs/by-name/la/lavalauncher/package.nix
+index 77ad5e5901a9..4c9ea7336ac9 100644
+--- a/pkgs/by-name/la/lavalauncher/package.nix
++++ b/pkgs/by-name/la/lavalauncher/package.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, stdenv
+-, fetchgit
+-, meson
+-, ninja
+-, pkg-config
+-, scdoc
+-, wayland-scanner
+-, cairo
+-, librsvg
+-, libxkbcommon
+-, wayland
+-, wayland-protocols
++{
++  lib,
++  cairo,
++  fetchgit,
++  librsvg,
++  libxkbcommon,
++  meson,
++  ninja,
++  pkg-config,
++  scdoc,
++  stdenv,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -24,7 +25,15 @@ stdenv.mkDerivation rec {
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
+-  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    scdoc
++    wayland-scanner
++  ];
++
+   buildInputs = [
+     cairo
+     librsvg
+@@ -33,7 +42,7 @@ stdenv.mkDerivation rec {
+     wayland-protocols
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://git.sr.ht/~leon_plickat/lavalauncher";
+     description = "Simple launcher panel for Wayland desktops";
+     longDescription = ''
+@@ -52,9 +61,9 @@ stdenv.mkDerivation rec {
+       The Wayland compositor must implement the Layer-Shell and XDG-Output for
+       LavaLauncher to work.
+     '';
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; unix;
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "lavalauncher";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    inherit (wayland.meta) platforms;
+   };
+ }

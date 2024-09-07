@@ -1,17 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envision-unwrapped: 0-unstable-2024-07-03 -> 0-unstable-2024-09-06
-Date: Sat, 07 Sep 2024 12:19:44 +0000
-Message-ID: <340267.rc1748068298@nixpkgs.nixlore.dev>
-In-Reply-To: <340267@nixpkgs.nixlore.dev>
-References: <340267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update-source: 0.6.3 -> 0.7.0
+Date: Sat, 07 Sep 2024 12:20:46 +0000
+Message-ID: <340228.merged.1725711646@nixpkgs.nixlore.dev>
+In-Reply-To: <340228@nixpkgs.nixlore.dev>
+References: <340228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340267#discussion_r1748068298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340228
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/envision-unwrapped.log b/envision-unwrapped.log
-
-This log is a mistake?
+Merged into master as 3764d70f8fa2dd5df4ae5713a2cfbb140f9f6c0a.

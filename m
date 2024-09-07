@@ -1,37 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.simplesat: 0.8.2 -> 0.9.0
-Date: Sat, 07 Sep 2024 00:45:55 +0000
-Message-ID: <339957.c2334973718@nixpkgs.nixlore.dev>
-In-Reply-To: <339957@nixpkgs.nixlore.dev>
-References: <339957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.amaranth: 0.5.1 -> 0.5.2
+Date: Sat, 07 Sep 2024 00:52:40 +0000
+Message-ID: <339768.c2334976308@nixpkgs.nixlore.dev>
+In-Reply-To: <339768@nixpkgs.nixlore.dev>
+References: <339768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339957#issuecomment-2334973718
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339768#issuecomment-2334976308
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 339957` at 4ff98df7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- fusesoc
-- python312Packages.simplesat
-
-  1 package built successfully:
-
-- python311Packages.simplesat
-
---------
-
-Result of `nixpkgs-review pr 339957` at 4ff98df7 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- fusesoc
-- python312Packages.simplesat
-
-  1 package built successfully:
-
-- python311Packages.simplesat
+darwin failure is due to https://hydra.nixos.org/build/271036222

@@ -1,52 +1,99 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vid-stab: unstable-2022-05-30 -> 1.1.1-unstable-2024-06-15, and other enhancements
-Date: Sat, 07 Sep 2024 12:34:35 +0000
-Message-ID: <340300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vid-stab: Move to pkgs/by-name
+Date: Sat, 07 Sep 2024 12:34:36 +0000
+Message-ID: <340300.patch.0f74b6497d8d@nixpkgs.nixlore.dev>
+In-Reply-To: <340300@nixpkgs.nixlore.dev>
+References: <340300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340300/commits/0f74b6497d8df61b86cb629953af65d200ee3e2d
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Move to pkgs/by-name
-- Format using nixfmt-rfc-style
-- Add passthru.updateScript
-- unstable-2022-05-30 -> 1.1.1-unstable-2024-06-15
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vi/vid-stab/package.nix          | 25 +++++++++++++++++++
+ .../libraries/vid-stab/default.nix            | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  4 ---
+ 3 files changed, 25 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/by-name/vi/vid-stab/package.nix
+ delete mode 100644 pkgs/development/libraries/vid-stab/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340300
-base-commit: 4ebf78a90db77837e809da04865f65c7deba02f8
+diff --git a/pkgs/by-name/vi/vid-stab/package.nix b/pkgs/by-name/vi/vid-stab/package.nix
+new file mode 100644
+index 000000000000..24e81bc05a41
+--- /dev/null
++++ b/pkgs/by-name/vi/vid-stab/package.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchFromGitHub, cmake, llvmPackages }:
++
++stdenv.mkDerivation rec {
++  pname = "vid.stab";
++  version = "unstable-2022-05-30";
++
++  src = fetchFromGitHub {
++    owner = "georgmartius";
++    repo = pname;
++    rev = "90c76aca2cb06c3ff6f7476a7cd6851b39436656";
++    sha256 = "sha256-p1VRnkBeUpET3O2FmaJMyN5/EoSOQLdmRIVbzZcQaKY=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  propagatedBuildInputs = lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
++
++  meta = with lib; {
++    description = "Video stabilization library";
++    homepage = "http://public.hronopik.de/vid.stab/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ codyopel ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/libraries/vid-stab/default.nix b/pkgs/development/libraries/vid-stab/default.nix
+deleted file mode 100644
+index a1eb5cf53e5d..000000000000
+--- a/pkgs/development/libraries/vid-stab/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openmp }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "vid.stab";
+-  version = "unstable-2022-05-30";
+-
+-  src = fetchFromGitHub {
+-    owner = "georgmartius";
+-    repo = pname;
+-    rev = "90c76aca2cb06c3ff6f7476a7cd6851b39436656";
+-    sha256 = "sha256-p1VRnkBeUpET3O2FmaJMyN5/EoSOQLdmRIVbzZcQaKY=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  propagatedBuildInputs = lib.optionals stdenv.cc.isClang [ openmp ];
+-
+-  meta = with lib; {
+-    description = "Video stabilization library";
+-    homepage = "http://public.hronopik.de/vid.stab/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ codyopel ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96b015cc65dd..0d2bad84d63e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23977,10 +23977,6 @@ with pkgs;
+ 
+   vencord-web-extension = callPackage ../by-name/ve/vencord/package.nix { buildWebExtension = true; };
+ 
+-  vid-stab = callPackage ../development/libraries/vid-stab {
+-    inherit (llvmPackages) openmp;
+-  };
+-
+   vigra = callPackage ../development/libraries/vigra {
+     hdf5 = hdf5.override { usev110Api = true; };
+   };

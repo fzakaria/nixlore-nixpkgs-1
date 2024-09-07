@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: 1.1.0 -> 1.1.0-unstable-2024-03-03
-Date: Sat, 07 Sep 2024 19:44:51 +0000
-Message-ID: <339857.r2288363929@nixpkgs.nixlore.dev>
-In-Reply-To: <339857@nixpkgs.nixlore.dev>
-References: <339857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: Fix cross build for FreeBSD
+Date: Sat, 07 Sep 2024 20:12:07 +0000
+Message-ID: <339909.c2336428141@nixpkgs.nixlore.dev>
+In-Reply-To: <339909@nixpkgs.nixlore.dev>
+References: <339909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339857#pullrequestreview-2288363929
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339909#issuecomment-2336428141
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+I haven't tried it native yet

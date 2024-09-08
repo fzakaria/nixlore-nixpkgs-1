@@ -1,24 +1,57 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312: 3.12.5 -> 3.12.6; python311: 3.11.9 -> 3.11.10
-Date: Sun, 08 Sep 2024 00:22:57 +0000
-Message-ID: <340252.c2336492445@nixpkgs.nixlore.dev>
-In-Reply-To: <340252@nixpkgs.nixlore.dev>
-References: <340252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.etils: 1.9.3 -> 1.9.4
+Date: Sun, 08 Sep 2024 00:26:22 +0000
+Message-ID: <340308.c2336493389@nixpkgs.nixlore.dev>
+In-Reply-To: <340308@nixpkgs.nixlore.dev>
+References: <340308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340252#issuecomment-2336492445
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340308#issuecomment-2336493389
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 340308` at 3e798311 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-340252-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-340252-to-staging-24.05
-git switch --create backport-340252-to-staging-24.05
-git cherry-pick -x 9550eb8922a4ff28fcdc14b32bd28553d050dd8c a161af2daadfd38583ee45ed4b200ca21617fb74
-```
+  8 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.distrax
+- python311Packages.dm-sonnet
+- python311Packages.elegy
+- python311Packages.rlax
+- python311Packages.tensorflow-datasets
+- python311Packages.treex
+- python312Packages.shimmy
+
+  28 packages built successfully:
+
+- python311Packages.array-record
+- python311Packages.blackjax
+- python311Packages.dalle-mini
+- python311Packages.dm-control
+- python311Packages.dm-haiku
+- python311Packages.equinox
+- python311Packages.etils
+- python311Packages.evosax
+- python311Packages.flax
+- python311Packages.flowmc
+- python311Packages.jaxopt
+- python311Packages.mujoco
+- python311Packages.optax
+- python311Packages.optax.testsout
+- python311Packages.orbax-checkpoint
+- python311Packages.shimmy
+- python311Packages.torchrl
+- python311Packages.vqgan-jax
+- python312Packages.blackjax
+- python312Packages.dm-control
+- python312Packages.equinox
+- python312Packages.etils
+- python312Packages.jaxopt
+- python312Packages.mujoco
+- python312Packages.optax
+- python312Packages.optax.testsout
+- python312Packages.orbax-checkpoint
+- python312Packages.torchrl

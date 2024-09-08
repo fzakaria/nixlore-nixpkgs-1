@@ -1,52 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ray: 2.34.0 -> 2.35.0
-Date: Sun, 08 Sep 2024 21:42:52 +0000
-Message-ID: <340603.patch.a2d9d641d9f1@nixpkgs.nixlore.dev>
-In-Reply-To: <340603@nixpkgs.nixlore.dev>
-References: <340603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reaper: remove broken link to reamote-server
+Date: Sun, 08 Sep 2024 21:42:56 +0000
+Message-ID: <340604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340603/commits/a2d9d641d9f15a12d83b1cf100f669b97fb669f1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340604
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.35.0
----
- pkgs/development/python-modules/ray/binary-hashes.nix | 6 +++---
- pkgs/development/python-modules/ray/default.nix       | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/ray/binary-hashes.nix b/pkgs/development/python-modules/ray/binary-hashes.nix
-index ca32a86cf85b..f8f7bfdcc258 100644
---- a/pkgs/development/python-modules/ray/binary-hashes.nix
-+++ b/pkgs/development/python-modules/ray/binary-hashes.nix
-@@ -1,11 +1,11 @@
- {
-   cp310 = {
--    hash = "sha256-dnFaktwQ1/CQvftJD25tSXzI0hLaeBdNDeUWunAhzuQ=";
-+    hash = "sha256-GZSq+Zlv/EUBmFZUXoF9UnrVcnYvGvdq1mmuTnhvz9Y=";
-   };
-   cp311 = {
--    hash = "sha256-tgjWhlYAy9NRaIKhm7O3E7bxYbFQzh7jHZIITQlAi5o=";
-+    hash = "sha256-WHr1cMvl9s7cqFTxUQd0DmPGcge+6QBxPLLuOPbr8g8=";
-   };
-   cp312 = {
--    hash = "sha256-rqrFzgZXKxWUfJlbbWWmyHBqGyM27r7VuY6Qc/6Uq+A=";
-+    hash = "sha256-LKGg3kHURi/XZFmKWYHPVfyVVZnzj5oa4Qho6Uxt2A0=";
-   };
- }
-diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
-index ba2d8afe9be9..4c97f1d8ae34 100644
---- a/pkgs/development/python-modules/ray/default.nix
-+++ b/pkgs/development/python-modules/ray/default.nix
-@@ -56,7 +56,7 @@
- 
- let
-   pname = "ray";
--  version = "2.34.0";
-+  version = "2.35.0";
- in
- buildPythonPackage rec {
-   inherit pname version;
+ReaMote no longer exists in REAPER 7: https://forum.cockos.com/showthread.php?t=285937
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340604
+base-commit: 3da382ed8b4e4c99307297fd8eb22dd3045b7d5b

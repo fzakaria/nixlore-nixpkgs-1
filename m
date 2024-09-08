@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.fetchNupkg: override avalonia to include upstream fix
-Date: Sun, 08 Sep 2024 15:54:28 +0000
-Message-ID: <340493.merged.1725810868@nixpkgs.nixlore.dev>
-In-Reply-To: <340493@nixpkgs.nixlore.dev>
-References: <340493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-ls: init at 0.21.1
+Date: Sun, 08 Sep 2024 16:00:11 +0000
+Message-ID: <340083.merged.1725811211@nixpkgs.nixlore.dev>
+In-Reply-To: <340083@nixpkgs.nixlore.dev>
+References: <340083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340493
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340083
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e03cb79136abd73ef51424db04a8ad846e2a94a.
+Merged into master as 828b7b46725ae161db7ce0f7e4cb73534aec83a0.

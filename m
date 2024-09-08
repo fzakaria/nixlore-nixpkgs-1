@@ -1,27 +1,17 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] _1fps: init at 0.1.10
-Date: Sun, 08 Sep 2024 19:07:27 +0000
-Message-ID: <333281.rc1749329222@nixpkgs.nixlore.dev>
-In-Reply-To: <333281.rc1749049716@nixpkgs.nixlore.dev>
-References: <333281@nixpkgs.nixlore.dev> <333281.rc1749049716@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 19:31:51 +0000
+Message-ID: <333281.r2288592072@nixpkgs.nixlore.dev>
+In-Reply-To: <333281@nixpkgs.nixlore.dev>
+References: <333281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333281#discussion_r1749329222
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333281#pullrequestreview-2288592072
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/1f/1fps/package.nix b/pkgs/by-name/1f/1fps/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    xorg.libXi
-> +  ];
-> +
-> +  meta = {
-> +    description = "Encrypted Screen Sharing";
-> +    homepage = "https://1fps.video";
-> +    license = lib.licenses.fsl11Asl20;
-> +    maintainers = with lib.maintainers; [ renesat ];
+Approved.
 
-Oh, yeah. I just didn't try to use `getExe`.
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

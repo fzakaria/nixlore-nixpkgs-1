@@ -1,15 +1,17 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Several issues with `cinny` and `cinny-desktop`
-Date: Sat, 07 Sep 2024 19:30:26 +0000
-Message-ID: <283756.c2336414393@nixpkgs.nixlore.dev>
-In-Reply-To: <283756@nixpkgs.nixlore.dev>
-References: <283756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autocorrect: 2.9.0 -> 2.11.1
+Date: Sun, 08 Sep 2024 13:14:47 +0000
+Message-ID: <283761.r2288533655@nixpkgs.nixlore.dev>
+In-Reply-To: <283761@nixpkgs.nixlore.dev>
+References: <283761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-2336414393
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283761#pullrequestreview-2288533655
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use `cinny-desktop`, but `cinny` is a web application that is supposed to be served by a web-server.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

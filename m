@@ -1,27 +1,26 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
-Date: Sun, 08 Sep 2024 19:56:11 +0000
-Message-ID: <338795.rc1749341887@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 20:10:29 +0000
+Message-ID: <338795.rc1749345195@nixpkgs.nixlore.dev>
 In-Reply-To: <338795.patch.5d9936f63772@nixpkgs.nixlore.dev>
 References: <338795@nixpkgs.nixlore.dev> <338795.patch.5d9936f63772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1749341887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1749345195
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/megapixels/package.nix b/pkgs/by-name/me/megapixels/package.nix
-> @@ -54,6 +54,40 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      This would allow:
-> +      - Running Megapixels from a nix shell and have access to extra postprocessing scripts instead of having to install globally
-> +      - Installing Megapixels for different users with different postprocessing scripts installed per user without requiring hacks like setting the `/org/postmarketos/megapixels/postprocessor` dconf setting manually
-> +
-> +      but I (@Luflosi) won't do that as:
-> +      - I don't know how to do it
-> +      - This is much simpler
-> +      - In the settings menu of Megapixels the user can select a different postprocessing script. The path to the script is then stored in a dconf setting. If the path changes, for example because it is in the Nix store and a dependency of Megapixels or the postprocessor changes, Megapixels will try to use this now non-existing old path. This will cause Megapixels to not save any images that were taken until the user opens the settings again and selects a postprocessor again. Using a global path allows the setting to keep working.
+> diff --git a/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
+> @@ -0,0 +1,45 @@
+> +--- a/src/process_pipeline.c
+> ++++ b/src/process_pipeline.c
+> +@@ -171,7 +171,7 @@ mp_process_find_all_processors(GtkListStore *store)
+> +                         store, &iter, 0, buffer, 1, "(system) postprocess.sh", -1);
+> +         }
+> + 
+> +-        // Check packaged /usr/share/megapixels/postprocess.sh
+> ++        // Check packaged /nix/store/hash-megapixels-version/share/megapixels/postprocess.sh
 
-This should be the most important reasoning for the patch. The other comments are unnecessary.
+Patching the comments adds a bit of noise to the diff. I think it's easier to skim and understand when the only diffs are code changes.

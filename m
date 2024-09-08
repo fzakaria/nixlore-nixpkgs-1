@@ -1,39 +1,49 @@
-From: "Petr Hodina" <petr.hodina@luxonis.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-boot: Add option for consoleMode to support SteamDeck
-Date: Sun, 08 Sep 2024 20:59:33 +0000
-Message-ID: <340597.patch.a9f77c2fb060@nixpkgs.nixlore.dev>
-In-Reply-To: <340597@nixpkgs.nixlore.dev>
-References: <340597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_merkaartor:_0.19.0_=E2=86=92_0.20.0?=
+Date: Sun, 08 Sep 2024 20:59:43 +0000
+Message-ID: <340598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340597/commits/a9f77c2fb0603aff2098f8d22e38985de07d24bc
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340598
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
+* changelog: https://github.com/openstreetmap/merkaartor/releases/tag/0.20.0
+* migrate to by-name
+* format with nixfmt-rfc-style
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 2d5c7cc9caa0..84a654916441 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -216,7 +216,7 @@ in {
-     consoleMode = mkOption {
-       default = "keep";
- 
--      type = types.enum [ "0" "1" "2" "auto" "max" "keep" ];
-+      type = types.enum [ "0" "1" "2" "5" "auto" "max" "keep" ];
- 
-       description = ''
-         The resolution of the console. The following values are valid:
-@@ -224,6 +224,7 @@ in {
-         - `"0"`: Standard UEFI 80x25 mode
-         - `"1"`: 80x50 mode, not supported by all devices
-         - `"2"`: The first non-standard mode provided by the device firmware, if any
-+        - `"5"`: Applicable for SteamDeck where this mode represent horizontal mode
-         - `"auto"`: Pick a suitable mode automatically using heuristics
-         - `"max"`: Pick the highest-numbered available mode
-         - `"keep"`: Keep the mode selected by firmware (the default)
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340598
+base-commit: 603159799cb57cad0fe854bae3601108cb75d9ab

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "noamsto" <noamsto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinit: init at 2.1.1
-Date: Sat, 07 Sep 2024 14:35:11 +0000
-Message-ID: <329113.merged.1725719711@nixpkgs.nixlore.dev>
-In-Reply-To: <329113@nixpkgs.nixlore.dev>
-References: <329113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aicommit2: init at 2.1.5
+Date: Sun, 08 Sep 2024 18:54:35 +0000
+Message-ID: <329349.c2336787865@nixpkgs.nixlore.dev>
+In-Reply-To: <329349@nixpkgs.nixlore.dev>
+References: <329349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329349#issuecomment-2336787865
+X-GitHub-Login: noamsto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b1256eb8f66b8da0322a10e792bdd7f1fd56e5b.
+@ByteSudoer 
+I tried this localy and it didn't really work, It doesn't discover git dir...
+![image](https://github.com/user-attachments/assets/59e8ab8f-9414-4d38-aa01-5bf99bd6e0b7)

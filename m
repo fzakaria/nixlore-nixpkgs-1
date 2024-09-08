@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgweb: 0.16.0 -> 0.16.1
-Date: Sun, 08 Sep 2024 01:34:51 +0000
-Message-ID: <340413.patch.c3e9fbbb52df@nixpkgs.nixlore.dev>
-In-Reply-To: <340413@nixpkgs.nixlore.dev>
-References: <340413@nixpkgs.nixlore.dev>
+Subject: services.ttyd uses overzealous (incorrect) assertion for SSL
+Date: Sun, 08 Sep 2024 01:38:35 +0000
+Message-ID: <340414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340413/commits/c3e9fbbb52df5b5f608e6b7a32eb13a6c31e0e81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340414
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/pgweb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+services.ttyd has an assertion on enableSSL that requires certFile, keyFile, and caFile, but caFile is optional with SSL and only used for client certificate validation.  ttyd is able to serve over SSL with valid certificates
 
-diff --git a/pkgs/development/tools/database/pgweb/default.nix b/pkgs/development/tools/database/pgweb/default.nix
-index 81eaef5c5ee6..b7ae5487d215 100644
---- a/pkgs/development/tools/database/pgweb/default.nix
-+++ b/pkgs/development/tools/database/pgweb/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "pgweb";
--  version = "0.16.0";
-+  version = "0.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "sosedoff";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-3iSnFzHqk3KBLvs7XixqpT4j2T/t2O2R7rMD4nlkIuw=";
-+    hash = "sha256-lQc1ELeH2i9tate47rdHxFnvjQQUdg1B0CXcr5YGC+g=";
-   };
- 
-   postPatch = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+```nix
+{
+  services.ttyd = {
+    enable = true;
+    enableSSL = true;
+    certFile = /path/to/cert.pem;
+    keyFile = /path/to/key.pem;
+}
+```
+
+### Expected behavior
+services.ttyd builds with the provided options
+
+### Notify maintainers
+@thoughtpolice 
+@pbsds 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240828.71e91c4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/etc/nixpath/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340414

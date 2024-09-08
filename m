@@ -1,17 +1,17 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.9.0 -> 4.9.1
-Date: Sun, 08 Sep 2024 03:15:35 +0000
-Message-ID: <331445.c2336528259@nixpkgs.nixlore.dev>
-In-Reply-To: <331445@nixpkgs.nixlore.dev>
-References: <331445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
+Date: Sun, 08 Sep 2024 08:38:02 +0000
+Message-ID: <331325.c2336599626@nixpkgs.nixlore.dev>
+In-Reply-To: <331325@nixpkgs.nixlore.dev>
+References: <331325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331445#issuecomment-2336528259
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#issuecomment-2336599626
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's just a time out which can be fixed like: https://github.com/NixOS/nixpkgs/commit/2d1b5aa1fe72ef401a91e2e8408a939be5c1b238
+> Seeing the most recent commits, `v3` seems to me the most appropriate version to implement. Do you agree?
 
-I'm not sure though if ofborg has the same resources as hydra does and if this will time out on hydra.
+That's perfect.

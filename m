@@ -1,27 +1,17 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "sburris0" <sburris0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
-Date: Sun, 08 Sep 2024 18:51:44 +0000
-Message-ID: <339921.rc1749325391@nixpkgs.nixlore.dev>
-In-Reply-To: <339921.rc1749322692@nixpkgs.nixlore.dev>
-References: <339921@nixpkgs.nixlore.dev> <339921.rc1749322692@nixpkgs.nixlore.dev>
+Subject: Re: Sway display scaling is broken when using flakes
+Date: Sun, 08 Sep 2024 19:24:57 +0000
+Message-ID: <339933.c2336796598@nixpkgs.nixlore.dev>
+In-Reply-To: <339933@nixpkgs.nixlore.dev>
+References: <339933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#discussion_r1749325391
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339933#issuecomment-2336796598
+X-GitHub-Login: sburris0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/avante-nvim/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +let
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "yetone";
-> +    repo = "avante.nvim";
-> +    rev = "refs/tags/v${version}";
+Yeah turns out a new non-flake build has the same problem. Some update caused an issue. Going to close this, may open a new issue later.
 
-Indeed, that will help since the latest release is broken.
+Update: seems to be caused by some i915 video driver issue caused by updating the kernel from 6.6 -> 6.10, not sure which version yet.

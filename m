@@ -1,15 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: workaround for duplicate grammars
-Date: Sat, 07 Sep 2024 22:57:38 +0000
-Message-ID: <339589.c2336474177@nixpkgs.nixlore.dev>
-In-Reply-To: <339589@nixpkgs.nixlore.dev>
-References: <339589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oras: 0.1.30 -> 0.2.2
+Date: Sun, 08 Sep 2024 00:16:10 +0000
+Message-ID: <339692.c2336490569@nixpkgs.nixlore.dev>
+In-Reply-To: <339692@nixpkgs.nixlore.dev>
+References: <339692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339589#issuecomment-2336474177
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339692#issuecomment-2336490569
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarifying. it was indeed an error with leftover files in ~/.config/share. Solved!
+dep-scan build fails with
+```
+Checking runtime dependencies for owasp_depscan-5.4.3-py3-none-any.whl
+  - oras~=0.1.26 not satisfied by version 0.2.1
+```

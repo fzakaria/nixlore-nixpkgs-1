@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`osu-lazer-bin`_2024.817.0_=E2=86=92_2024.9?= =?utf-8?q?06.2?=
-Date: Sun, 08 Sep 2024 15:07:37 +0000
-Message-ID: <340532.closed.1725808057@nixpkgs.nixlore.dev>
-In-Reply-To: <340532@nixpkgs.nixlore.dev>
-References: <340532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustmission: 0.4.3 -> 0.5.0
+Date: Sun, 08 Sep 2024 15:10:47 +0000
+Message-ID: <340535.r2288555568@nixpkgs.nixlore.dev>
+In-Reply-To: <340535@nixpkgs.nixlore.dev>
+References: <340535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340532
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340535#pullrequestreview-2288555568
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>

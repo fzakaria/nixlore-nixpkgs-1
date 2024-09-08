@@ -1,30 +1,17 @@
-From: "batonac" <batonac@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: php-vips
-Date: Sun, 08 Sep 2024 01:55:17 +0000
-Message-ID: <340415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] zfs: 2.2.5 -> 2.2.6
+Date: Sun, 08 Sep 2024 01:58:36 +0000
+Message-ID: <340382.r2288437162@nixpkgs.nixlore.dev>
+In-Reply-To: <340382@nixpkgs.nixlore.dev>
+References: <340382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340415
-X-GitHub-Login: batonac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340382#pullrequestreview-2288437162
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-php binding for libvips
+Approved.
 
-**Metadata**
-
-* homepage URL: https://www.libvips.org/
-* source URL: https://github.com/libvips/php-vips
-* license: mit
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340415
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

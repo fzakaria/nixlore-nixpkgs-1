@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pandantic: init at 0.3.1
-Date: Sun, 08 Sep 2024 08:55:13 +0000
-Message-ID: <340471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pandantic: init at 0.3.1
+Date: Sun, 08 Sep 2024 08:55:14 +0000
+Message-ID: <340471.patch.8c06d68a9a83@nixpkgs.nixlore.dev>
+In-Reply-To: <340471@nixpkgs.nixlore.dev>
+References: <340471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340471/commits/8c06d68a9a83f086e4f3a5f9411bf9ed3f8d0dcb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,76 @@ Content-Transfer-Encoding: 8bit
 Module to enriche the Pydantic BaseModel class
 
 https://github.com/wesselhuising/pandantic
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pandantic/default.nix      | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pandantic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340471
-base-commit: 17fb773308a8558abaa05b5df71cdaf3e5208e66
+diff --git a/pkgs/development/python-modules/pandantic/default.nix b/pkgs/development/python-modules/pandantic/default.nix
+new file mode 100644
+index 000000000000..a33f2ee706ce
+--- /dev/null
++++ b/pkgs/development/python-modules/pandantic/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  multiprocess,
++  pandas-stubs,
++  pandas,
++  poetry-core,
++  pydantic,
++  pytestCheckHook,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "pandantic";
++  version = "0.3.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "wesselhuising";
++    repo = "pandantic";
++    rev = "refs/tags/${version}";
++    hash = "sha256-JRhnDVRYX0OV/dZkfqNoS2qFcoHOZHm9QZphF/JhgxM=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    multiprocess
++    pandas
++    pandas-stubs
++    pydantic
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pandantic" ];
++
++  meta = {
++    description = "Module to enriche the Pydantic BaseModel class";
++    homepage = "https://github.com/wesselhuising/pandantic";
++    changelog = "https://github.com/wesselhuising/pandantic/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 49045d27c5b8..329b7575001d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9491,6 +9491,8 @@ self: super: with self; {
+ 
+   panasonic-viera = callPackage ../development/python-modules/panasonic-viera { };
+ 
++  pandantic = callPackage ../development/python-modules/pandantic { };
++
+   pandas = callPackage ../development/python-modules/pandas {
+     inherit (pkgs.darwin) adv_cmds;
+   };

@@ -1,20 +1,15 @@
-From: "codingcoffee" <codingcoffee@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gotenberg doesn't utilize extraArgs
-Date: Sun, 08 Sep 2024 05:58:41 +0000
-Message-ID: <340447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma: add qtbase by default
+Date: Sun, 08 Sep 2024 05:59:32 +0000
+Message-ID: <340381.closed.1725775172@nixpkgs.nixlore.dev>
+In-Reply-To: <340381@nixpkgs.nixlore.dev>
+References: <340381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340447
-X-GitHub-Login: codingcoffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340381
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-I'm trying to enable the gotenberg service, and I realized https://github.com/NixOS/nixpkgs/blob/574d1eac1c200690e27b8eb4e24887f8df7ac27c/nixos/modules/services/misc/gotenberg.nix#L180 is missing the usage of `extraArgs` param.
-
-The fix is to potentially add another line similar to https://github.com/NixOS/nixpkgs/blob/574d1eac1c200690e27b8eb4e24887f8df7ac27c/nixos/modules/services/misc/gotenberg.nix#L26 which utilizes the `extraArgs` param
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340447
+Closed without merging.

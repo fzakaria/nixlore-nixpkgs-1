@@ -1,48 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux-rt_6_6: 6.6.48-rt40 -> 6.6.49-rt41
-Date: Sun, 08 Sep 2024 14:36:34 +0000
-Message-ID: <340528.patch.e6b0cd568225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates 2024-09-08
+Date: Sun, 08 Sep 2024 14:36:48 +0000
+Message-ID: <340528.c2336710286@nixpkgs.nixlore.dev>
 In-Reply-To: <340528@nixpkgs.nixlore.dev>
 References: <340528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340528/commits/e6b0cd568225fa50010cccb2922b50701b8ecf74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340528#issuecomment-2336710286
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index 2978a49219f9..b8e4608bd2ff 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "6.6.48-rt40"; # updated by ./update-rt.sh
-+  version = "6.6.49-rt41"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -19,14 +19,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "0a90fx0r25nkcr5b16dn1j7vwyndnshaxn6ziyviccds59xxy5kb";
-+    sha256 = "1dyk5pr5g8s5ia7f1vnkid4jghi81pxvwlgn9rmw2n88nz1dlmic";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1i5jzz7yq13d6ia6n0lb2bxi8bzhq775z2acg0mddzy2a092g102";
-+      sha256 = "0aajxiwawk624y1r36l818m1ikgcl8szl6sapj70dcv95z9ach4i";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+@ofborg test latestKernel.login

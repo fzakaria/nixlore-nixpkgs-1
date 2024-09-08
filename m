@@ -1,72 +1,49 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nbconflux: fix broken build by modernizing code
-Date: Sun, 08 Sep 2024 22:34:01 +0000
-Message-ID: <340615.patch.67fa20c20201@nixpkgs.nixlore.dev>
-In-Reply-To: <340615@nixpkgs.nixlore.dev>
-References: <340615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprlandPlugins.hycov: mark as broken
+Date: Sun, 08 Sep 2024 22:34:56 +0000
+Message-ID: <340616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340615/commits/67fa20c202018898200d8ce78e2ccb576a8e1d26
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340616
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nbconflux/default.nix      | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/nbconflux/default.nix b/pkgs/development/python-modules/nbconflux/default.nix
-index 1de1a82ac6f1..f935b934b3cc 100644
---- a/pkgs/development/python-modules/nbconflux/default.nix
-+++ b/pkgs/development/python-modules/nbconflux/default.nix
-@@ -2,27 +2,32 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  isPy27,
-   nbconvert,
-   pytestCheckHook,
-   requests,
-   responses,
-+  setuptools,
-+  versioneer,
- }:
- 
- buildPythonPackage rec {
-   pname = "nbconflux";
-   version = "0.7.0";
--  format = "setuptools";
--  disabled = isPy27; # no longer compatible with python 2 urllib
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "Valassis-Digital-Media";
-+    owner = "vericast";
-     repo = "nbconflux";
-     rev = "refs/tags/${version}";
-     hash = "sha256-kHIuboFKLVsu5zlZ0bM1BUoQR8f1l0XWcaaVI9bECJw=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
-+
-+  dependencies = [
-     nbconvert
-     requests
-   ];
-@@ -37,6 +42,11 @@ buildPythonPackage rec {
-     ./setup-py.patch
-   ];
- 
-+  postPatch = ''
-+    # remove vendorized versioneer.py
-+    rm versioneer.py
-+  '';
-+
-   JUPYTER_PATH = "${nbconvert}/share/jupyter";
-   disabledTests = [
-     "test_post_to_confluence"
+https://gitee.com/DreamMaoMao/hycov/issues/IANYC8#note_31512295_link
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340616
+base-commit: c7110f9652916138066cfcbc593c389eb3de781b

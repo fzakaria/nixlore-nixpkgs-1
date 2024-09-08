@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blivet-gui: init at 2.5.0
-Date: Sun, 08 Sep 2024 06:09:37 +0000
-Message-ID: <276662.rc1749094621@nixpkgs.nixlore.dev>
-In-Reply-To: <276662.patch.052b26573d45@nixpkgs.nixlore.dev>
-References: <276662@nixpkgs.nixlore.dev> <276662.patch.052b26573d45@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 06:19:18 +0000
+Message-ID: <276662.rc1749097428@nixpkgs.nixlore.dev>
+In-Reply-To: <276662.rc1749094621@nixpkgs.nixlore.dev>
+References: <276662@nixpkgs.nixlore.dev> <276662.rc1749094621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1749094621
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1749097428
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl2Plus;
 > +    mainProgram = pname;
 
-```suggestion
-    mainProgram = "blivet-gui";
-```
+Thanks, why is it better to repeat the package name instead of using `pname`?

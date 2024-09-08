@@ -1,32 +1,32 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pyrasite
-Date: Sun, 08 Sep 2024 08:06:29 +0000
-Message-ID: <340458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aiosmb: 0.4.10 -> 0.4.11
+Date: Sun, 08 Sep 2024 08:18:38 +0000
+Message-ID: <340357.c2336594129@nixpkgs.nixlore.dev>
+In-Reply-To: <340357@nixpkgs.nixlore.dev>
+References: <340357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340458
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340357#issuecomment-2336594129
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 340357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tools for injecting arbitrary code into running Python processes.
+  14 packages built:
 
-**Metadata**
-
-* homepage URL: http://pyrasite.com/
-* source URL: https://github.com/lmacken/pyrasite
-* license: gpl3
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340458
+- netexec
+- netexec.dist
+- python311Packages.aiosmb
+- python311Packages.aiosmb.dist
+- python311Packages.lsassy
+- python311Packages.lsassy.dist
+- python311Packages.pypykatz
+- python311Packages.pypykatz.dist
+- python312Packages.aiosmb
+- python312Packages.aiosmb.dist
+- python312Packages.lsassy
+- python312Packages.lsassy.dist
+- python312Packages.pypykatz
+- python312Packages.pypykatz.dist

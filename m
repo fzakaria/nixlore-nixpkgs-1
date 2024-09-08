@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musescore: 4.4.0 -> 4.4.1
-Date: Sun, 08 Sep 2024 08:28:38 +0000
-Message-ID: <339895.merged.1725784118@nixpkgs.nixlore.dev>
-In-Reply-To: <339895@nixpkgs.nixlore.dev>
-References: <339895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.quantities: prevent arbitrary code eval
+Date: Sun, 08 Sep 2024 08:42:57 +0000
+Message-ID: <339916.c2336601095@nixpkgs.nixlore.dev>
+In-Reply-To: <339916@nixpkgs.nixlore.dev>
+References: <339916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339895
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339916#issuecomment-2336601095
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3166349bcd3e6b501457e18a65af41d36f061baa.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790/1

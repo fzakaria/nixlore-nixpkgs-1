@@ -1,49 +1,49 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.humann-unwrapped: rename to python312Packages.humann; python312Packages.humann: rename to humann
-Date: Sun, 08 Sep 2024 15:38:20 +0000
-Message-ID: <340539.patch.5a831c2e763a@nixpkgs.nixlore.dev>
-In-Reply-To: <340539@nixpkgs.nixlore.dev>
-References: <340539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mosh, mtdutils: add skeuchel as maintainer
+Date: Sun, 08 Sep 2024 15:39:21 +0000
+Message-ID: <340540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340539/commits/5a831c2e763ac9b5d24119848f74ed80986517b2
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340540
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix    | 4 ++++
- pkgs/top-level/python-packages.nix | 4 +---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdb9a12185f0..af000fe2e1db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27718,6 +27718,10 @@ with pkgs;
- 
-   humanity-icon-theme = callPackage ../data/icons/humanity-icon-theme { };
- 
-+  humann = python3Packages.humann.override {
-+    inherit humann-db;
-+  };
-+
-   hyperscrypt-font = callPackage ../data/fonts/hyperscrypt { };
- 
-   ia-writer-duospace = callPackage ../data/fonts/ia-writer-duospace { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cad7f1bd9d95..d0f683126c10 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5816,9 +5816,7 @@ self: super: with self; {
- 
-   humanize = callPackage ../development/python-modules/humanize { };
- 
--  humann = callPackage ../development/python-modules/humann { };
--
--  humann-unwrapped = callPackage ../development/python-modules/humann {
-+  humann = callPackage ../development/python-modules/humann {
-     humann-db = null;
-   };
- 
+Add myself as a maintainer to `mosh` and `mtdutils` which were orphaned in https://github.com/NixOS/nixpkgs/pull/330232. I use these myself on a regular basis.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340540
+base-commit: 2d562e9175b43a79ef657aa9d3f648631f8eb1c6

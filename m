@@ -1,27 +1,17 @@
 From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.docarray: init at 0.40.0
-Date: Sun, 08 Sep 2024 13:40:57 +0000
-Message-ID: <296615.rc1749237638@nixpkgs.nixlore.dev>
-In-Reply-To: <296615.rc1747821133@nixpkgs.nixlore.dev>
-References: <296615@nixpkgs.nixlore.dev> <296615.rc1747821133@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 13:56:37 +0000
+Message-ID: <296615.c2336696108@nixpkgs.nixlore.dev>
+In-Reply-To: <296615@nixpkgs.nixlore.dev>
+References: <296615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615#discussion_r1749237638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615#issuecomment-2336696108
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docarray/default.nix b/pkgs/development/python-modules/docarray/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    ];
-> +    epsilla = [
-> +      # pyepsilla
-> +    ];
-> +  };
-> +
-> +  pythonImportsCheck = [ "docarray" ];
-> +
+As mentioned above, DocArray tests fail because test (collection and run) require `pyepsilla` which is not packaged in `nixpkgs` yet.
 
-Actually, `mktestdocs` has been added by #338197.
+I added `pypesilla` as separated commit but it depends on #338831 and on the latest version of `posthog` (which should be auto-updated soon).

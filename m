@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.nbconflux: fix broken build by replacing versioned code
-Date: Sun, 08 Sep 2024 23:51:32 +0000
-Message-ID: <340615.r2288630846@nixpkgs.nixlore.dev>
-In-Reply-To: <340615@nixpkgs.nixlore.dev>
-References: <340615@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 23:54:26 +0000
+Message-ID: <340615.rc1749402508@nixpkgs.nixlore.dev>
+In-Reply-To: <340615.rc1749401523@nixpkgs.nixlore.dev>
+References: <340615@nixpkgs.nixlore.dev> <340615.rc1749401523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340615#pullrequestreview-2288630846
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340615#discussion_r1749402508
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/nbconflux/default.nix b/pkgs/development/python-modules/nbconflux/default.nix
+> @@ -2,26 +2,31 @@
+> [...]
+> +  setuptools,
+> +  versioneer,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "nbconflux";
+>    version = "0.7.0";
+>    format = "setuptools";
 
-Thanks! Sorry, one more nit that I really ought to have caught before…
+Done. Will push momentarily.

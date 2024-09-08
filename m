@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: Fix missing "vidmode" support
-Date: Wed, 04 Sep 2024 05:25:01 +0000
-Message-ID: <322352.merged.1725427501@nixpkgs.nixlore.dev>
-In-Reply-To: <322352@nixpkgs.nixlore.dev>
-References: <322352@nixpkgs.nixlore.dev>
+Subject: Re: `nvidia-container-runtime` fails to run containers with the `-it` flag
+Date: Sun, 08 Sep 2024 15:23:05 +0000
+Message-ID: <322400.c2336724982@nixpkgs.nixlore.dev>
+In-Reply-To: <322400@nixpkgs.nixlore.dev>
+References: <322400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322352
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2336724982
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 013cfc80605e9822d450e49f660f3eeb34e65b5c.
+To use cdi with docker-compose one is supposed to do:
+```yaml
+    deploy:
+      resources:
+        reservations:
+          devices:
+           - driver: cdi
+             device_ids:
+                - nvidia.com/gpu=all
+```
+From what I found after bouncing around in github.

@@ -1,33 +1,15 @@
-From: "Sam Parkinson" <sam@sam.today>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] remove unneeded change
-Date: Sun, 08 Sep 2024 07:52:26 +0000
-Message-ID: <340456.patch.6be66c0a2230@nixpkgs.nixlore.dev>
-In-Reply-To: <340456@nixpkgs.nixlore.dev>
-References: <340456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.1.0
+Date: Sun, 08 Sep 2024 07:55:44 +0000
+Message-ID: <340446.c2336586952@nixpkgs.nixlore.dev>
+In-Reply-To: <340446@nixpkgs.nixlore.dev>
+References: <340446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340456/commits/6be66c0a2230db329a98dd9d80bb07a7f98ac1bc
-X-GitHub-Login: samdroid-apps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340446#issuecomment-2336586952
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 261cffab4c6d..7deff9c7b8c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10192,10 +10192,6 @@ with pkgs;
-       };
-     };
- 
--  mecab-ko-dic = callPackage ../by-name/me/mecab-ko-dic/package.nix { };
--
--  mecab-ko = callPackage ../by-name/me/mecab-ko/package.nix { };
--
-   mediawiki = callPackage ../servers/web-apps/mediawiki { };
- 
-   mediawriter = callPackage ../tools/system/mediawriter { };
+This is a downgrade

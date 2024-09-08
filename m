@@ -1,50 +1,64 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.{pycvc,pypicohsm}: init
-Date: Sun, 08 Sep 2024 20:21:28 +0000
-Message-ID: <340589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pycvc: init at 1.5.0
+Date: Sun, 08 Sep 2024 20:21:29 +0000
+Message-ID: <340589.patch.baef9b3e7606@nixpkgs.nixlore.dev>
+In-Reply-To: <340589@nixpkgs.nixlore.dev>
+References: <340589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340589/commits/baef9b3e7606c7a427f7d92067e8a4771f76a7c1
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Init https://github.com/polhenarejos/pycvc and https://github.com/polhenarejos/pypicohsm.git .
-
-Both dependencies of `pico-hsm-tool.py`. See https://github.com/polhenarejos/pico-hsm/tree/master/tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pycvc/default.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycvc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340589
-base-commit: 7e57c74af2689f74bcbd31c001acec48ebeca80b
+diff --git a/pkgs/development/python-modules/pycvc/default.nix b/pkgs/development/python-modules/pycvc/default.nix
+new file mode 100644
+index 000000000000..d6ced91754ae
+--- /dev/null
++++ b/pkgs/development/python-modules/pycvc/default.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  python3,
++  python3Packages,
++  fetchPypi,
++}:
++python3Packages.buildPythonPackage rec {
++  pname = "pycvc";
++  version = "1.5.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-ePm9EP+VgnB7EGe6DalmxOH+r3AY4gaihzYAJEnOyvI=";
++  };
++
++  propagatedBuildInputs = (with python3.pkgs; [ cryptography ]);
++
++  meta = {
++    description = "Card Verifiable Certificates (CVC) tools for Python";
++    homepage = "https://github.com/polhenarejos/pycvc";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ oluceps ];
++    mainProgram = "pycvc";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 25386df493ff..69122334bb16 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9869,6 +9869,8 @@ self: super: with self; {
+ 
+   pypsrp = callPackage ../development/python-modules/pypsrp { };
+ 
++  pycvc = callPackage ../development/python-modules/pycvc { };
++
+   phpserialize = callPackage ../development/python-modules/phpserialize { };
+ 
+   phunspell = callPackage ../development/python-modules/phunspell { };

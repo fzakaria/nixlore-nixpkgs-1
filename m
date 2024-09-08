@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1fps: init at 0.1.10
-Date: Sun, 08 Sep 2024 02:59:23 +0000
-Message-ID: <333281.r2288441156@nixpkgs.nixlore.dev>
-In-Reply-To: <333281@nixpkgs.nixlore.dev>
-References: <333281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.blis: 0.7.11 -> 1.0.0
+Date: Sun, 08 Sep 2024 08:42:55 +0000
+Message-ID: <333221.c2336601074@nixpkgs.nixlore.dev>
+In-Reply-To: <333221@nixpkgs.nixlore.dev>
+References: <333221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333281#pullrequestreview-2288441156
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333221#issuecomment-2336601074
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package name should be `_1fps` due to a limit of nix language:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-nix-repl> 1a = 2
-error: syntax error, unexpected '=', expecting end of file
-       at «string»:1:4:
-            1| 1a = 2
-             |    ^
-
-nix-repl> _1a = 2
-```
-
-Also by-name path and commit message.
+https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790/1

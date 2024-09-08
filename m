@@ -1,15 +1,20 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: revert default values
-Date: Sun, 08 Sep 2024 21:43:11 +0000
-Message-ID: <340500.merged.1725831791@nixpkgs.nixlore.dev>
-In-Reply-To: <340500@nixpkgs.nixlore.dev>
-References: <340500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-weather: init at 0.0.3
+Date: Sun, 08 Sep 2024 22:01:53 +0000
+Message-ID: <340518.c2336838311@nixpkgs.nixlore.dev>
+In-Reply-To: <340518@nixpkgs.nixlore.dev>
+References: <340518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340500
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340518#issuecomment-2336838311
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 603159799cb57cad0fe854bae3601108cb75d9ab.
+Result of `nixpkgs-review pr 340518` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nix-weather
+- nix-weather.man

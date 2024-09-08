@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ayatana-indicator-bluetooth: init at 24.5.0
-Date: Sat, 07 Sep 2024 12:46:32 +0000
-Message-ID: <336982.merged.1725713192@nixpkgs.nixlore.dev>
-In-Reply-To: <336982@nixpkgs.nixlore.dev>
-References: <336982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 2.4.0 -> 2.5.0
+Date: Sun, 08 Sep 2024 00:52:20 +0000
+Message-ID: <337027.c2336499321@nixpkgs.nixlore.dev>
+In-Reply-To: <337027@nixpkgs.nixlore.dev>
+References: <337027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336982
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337027#issuecomment-2336499321
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bad886d556698bdeabd0ba619e9ead2982569c1a.
+Result of `nixpkgs-review pr 337027` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- git-cliff

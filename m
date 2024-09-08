@@ -1,37 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311: 3.11.9 -> 3.11.10
-Date: Sun, 08 Sep 2024 02:28:39 +0000
-Message-ID: <340423.patch.529f2051255f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.poetry-core: backport test fix for Python 3.12.6
+Date: Sun, 08 Sep 2024 02:28:40 +0000
+Message-ID: <340423.patch.b8d6d046746a@nixpkgs.nixlore.dev>
 In-Reply-To: <340423@nixpkgs.nixlore.dev>
 References: <340423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340423/commits/529f2051255fe5153f0a8308aad0eb929f892525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340423/commits/b8d6d046746a46369efb5cad0f43bcd88c9eb135
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.11.10/whatsnew/changelog.html
-(cherry picked from commit a161af2daadfd38583ee45ed4b200ca21617fb74)
+(cherry picked from commit f15ac02068f9951e906a366ac56dfe3f61234b10)
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/poetry-core/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 65b01cd19b72..9dd56d256502 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -20,10 +20,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "11";
--        patch = "9";
-+        patch = "10";
-         suffix = "";
-       };
--      hash = "sha256-mx6JZSP8UQaREmyGRAbZNgo9Hphqy9pZzaV7Wr2kW4c=";
-+      hash = "sha256-B6Q1bpEpAOYaFcsJSaBsSgUBLiE+zWtOhND2equ+43I=";
-     };
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index cf51068bc90c..90f772f74b46 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonOlder,
+   build,
+   git,
+@@ -27,6 +28,14 @@ buildPythonPackage rec {
+     hash = "sha256-vvwKbzGlvv2LTbXfJxQVM3nUXFGntgJxsku6cbRxCzw=";
    };
  
++  patches = [
++    (fetchpatch {
++      name = "python-3.12.6.patch";
++      url = "https://github.com/python-poetry/poetry-core/commit/bd1ce358dec403c66e62176b11bfad77a51aacfd.patch";
++      hash = "sha256-dl2xTsn0nNAGJKNmgNPXlaeJOs1gNfDeQMJnD7EnKB4=";
++    })
++  ];
++
+   nativeCheckInputs = [
+     build
+     git

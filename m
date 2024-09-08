@@ -1,79 +1,117 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] nixos/tests/mutable-users: use specialisations instead of multiple machines
-Date: Sun, 08 Sep 2024 05:30:20 +0000
-Message-ID: <340445.patch.cc536b4cb869@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] nixos/tests/nat: use specialisations instead of multiple machines
+Date: Sun, 08 Sep 2024 05:30:21 +0000
+Message-ID: <340445.patch.fe0a640a85fa@nixpkgs.nixlore.dev>
 In-Reply-To: <340445@nixpkgs.nixlore.dev>
 References: <340445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445/commits/cc536b4cb8692a56f617f929eb6c4dfd1ad5c4bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445/commits/fe0a640a85fa1ce6b2c3ef6ce05a8bf6bb0d3e12
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/mutable-users.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ nixos/tests/nat.nix | 59 +++++++++++++++++----------------------------
+ 1 file changed, 22 insertions(+), 37 deletions(-)
 
-diff --git a/nixos/tests/mutable-users.nix b/nixos/tests/mutable-users.nix
-index ebe32e6487ef..ef83923f3e23 100644
---- a/nixos/tests/mutable-users.nix
-+++ b/nixos/tests/mutable-users.nix
-@@ -7,19 +7,19 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-   };
- 
-   nodes = {
--    machine = { ... }: {
--      users.mutableUsers = false;
--    };
--    mutable = { ... }: {
--      users.mutableUsers = true;
--      users.users.dry-test.isNormalUser = true;
-+    machine = {
-+      specialisation.immutable.configuration = {
-+        users.mutableUsers = false;
-+      };
-+
-+      specialisation.mutable.configuration = {
-+        users.mutableUsers = true;
-+        users.users.dry-test.isNormalUser = true;
-+      };
+diff --git a/nixos/tests/nat.nix b/nixos/tests/nat.nix
+index 550c5a2d14f3..507e0fd72e2a 100644
+--- a/nixos/tests/nat.nix
++++ b/nixos/tests/nat.nix
+@@ -6,17 +6,6 @@
+ import ./make-test-python.nix ({ pkgs, lib, withFirewall, nftables ? false, ... }:
+   let
+     unit = if nftables then "nftables" else (if withFirewall then "firewall" else "nat");
+-
+-    routerBase =
+-      lib.mkMerge [
+-        { virtualisation.vlans = [ 2 1 ];
+-          networking.firewall.enable = withFirewall;
+-          networking.firewall.filterForward = nftables;
+-          networking.nftables.enable = nftables;
+-          networking.nat.internalIPs = [ "192.168.1.0/24" ];
+-          networking.nat.externalInterface = "eth1";
+-        }
+-      ];
+   in
+   {
+     name = "nat" + (lib.optionalString nftables "Nftables")
+@@ -26,27 +15,27 @@ import ./make-test-python.nix ({ pkgs, lib, withFirewall, nftables ? false, ...
      };
-   };
  
--  testScript = {nodes, ...}: let
--    immutableSystem = nodes.machine.config.system.build.toplevel;
--    mutableSystem = nodes.mutable.config.system.build.toplevel;
--  in ''
-+  testScript = ''
-     machine.start()
-     machine.wait_for_unit("default.target")
+     nodes =
+-      { client =
+-          { pkgs, nodes, ... }:
+-          lib.mkMerge [
+-            { virtualisation.vlans = [ 1 ];
+-              networking.defaultGateway =
+-                (pkgs.lib.head nodes.router.networking.interfaces.eth2.ipv4.addresses).address;
+-              networking.nftables.enable = nftables;
+-            }
+-          ];
++      {
++        client = { lib, nodes, ... }: {
++          virtualisation.vlans = [ 1 ];
++          networking.defaultGateway =
++            (lib.head nodes.router.networking.interfaces.eth2.ipv4.addresses).address;
++          networking.nftables.enable = nftables;
++        };
  
-@@ -30,7 +30,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-         machine.succeed("sudo useradd foobar")
-         assert "foobar" in machine.succeed("cat /etc/passwd")
-         machine.succeed(
--            "${immutableSystem}/bin/switch-to-configuration test"
-+            "/run/booted-system/specialisation/immutable/bin/switch-to-configuration test"
+-        router =
+-        { ... }: lib.mkMerge [
+-          routerBase
+-          { networking.nat.enable = true; }
+-        ];
++        router = { lib, ... }: {
++          virtualisation.vlans = [ 2 1 ];
++          networking.firewall.enable = withFirewall;
++          networking.firewall.filterForward = nftables;
++          networking.nftables.enable = nftables;
++          networking.nat.enable = true;
++          networking.nat.internalIPs = [ "192.168.1.0/24" ];
++          networking.nat.externalInterface = "eth1";
+ 
+-        routerDummyNoNat =
+-        { ... }: lib.mkMerge [
+-          routerBase
+-          { networking.nat.enable = false; }
+-        ];
++          specialisation.no-nat.configuration = {
++            networking.nat.enable = lib.mkForce false;
++          };
++        };
+ 
+         server =
+           { ... }:
+@@ -59,11 +48,7 @@ import ./make-test-python.nix ({ pkgs, lib, withFirewall, nftables ? false, ...
+           };
+       };
+ 
+-    testScript =
+-      { nodes, ... }: let
+-        routerDummyNoNatClosure = nodes.routerDummyNoNat.system.build.toplevel;
+-        routerClosure = nodes.router.system.build.toplevel;
+-      in ''
++    testScript = ''
+         client.start()
+         router.start()
+         server.start()
+@@ -94,14 +79,14 @@ import ./make-test-python.nix ({ pkgs, lib, withFirewall, nftables ? false, ...
+ 
+         # If we turn off NAT, the client shouldn't be able to reach the server.
+         router.succeed(
+-            "${routerDummyNoNatClosure}/bin/switch-to-configuration test 2>&1"
++            "/run/booted-system/specialisation/no-nat/bin/switch-to-configuration test 2>&1"
          )
-         assert "foobar" not in machine.succeed("cat /etc/passwd")
+         client.fail("curl -4 --fail --connect-timeout 5 http://server/ >&2")
+         client.fail("ping -4 -c 1 server >&2")
  
-@@ -39,7 +39,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     with subtest("Password is wrapped in mutable mode"):
-         assert "/run/current-system/" in machine.succeed("which passwd")
-         machine.succeed(
--            "${mutableSystem}/bin/switch-to-configuration test"
-+            "/run/booted-system/specialisation/mutable/bin/switch-to-configuration test"
+         # And make sure that reloading the NAT job works.
+         router.succeed(
+-            "${routerClosure}/bin/switch-to-configuration test 2>&1"
++            "/run/booted-system/bin/switch-to-configuration test 2>&1"
          )
-         assert "/run/wrappers/" in machine.succeed("which passwd")
- 
-@@ -63,7 +63,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-             expected_hashes[file] = machine.succeed(f"sha256sum {file}")
-             expected_stats[file] = machine.succeed(f"stat {file}")
- 
--        machine.succeed("/run/current-system/bin/switch-to-configuration dry-activate")
-+        machine.succeed("/run/booted-system/specialisation/mutable/bin/switch-to-configuration dry-activate")
- 
-         machine.fail('test -e /home/dry-test')  # home was not recreated
-         for file in files_to_check:
+         # FIXME: this should not be necessary, but nat.service is not started because
+         #        network.target is not triggered

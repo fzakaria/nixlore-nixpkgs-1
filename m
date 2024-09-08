@@ -1,20 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
-Date: Sun, 08 Sep 2024 19:47:45 +0000
-Message-ID: <334924.rc1749339558@nixpkgs.nixlore.dev>
-In-Reply-To: <334924.patch.ce2e243ad9af@nixpkgs.nixlore.dev>
-References: <334924@nixpkgs.nixlore.dev> <334924.patch.ce2e243ad9af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/renovate: set service type to simple
+Date: Sun, 08 Sep 2024 20:31:31 +0000
+Message-ID: <334557.c2336815741@nixpkgs.nixlore.dev>
+In-Reply-To: <334557@nixpkgs.nixlore.dev>
+References: <334557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#discussion_r1749339558
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334557#issuecomment-2336815741
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+for this program, `Type=oneshot` seems the correct one - since the behaviour 
 
-This doesn't actually seem like a trivial builder to me.
-I'd think it to be fine if this were in its own file in `pkgs/build-support`, referenced from `all-packages.nix` (which contains more than just packages anyway).
+> By setting Type=simple, running systemctl start renovate.service will now exit immediately, instead of waiting for the service to finish.
 
-Maybe there's a better option I'm not thinking of. Might @infinisil have a suggestion?
+you can always use `systemctl start --no-block renovate.service` if you don't care when the program finishes.
+
+> It is wrong semantically if your service runs for a long time, but is shown as activating in systemd.
+
+citation needed :)
+it's just fine

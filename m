@@ -1,36 +1,29 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_convbin_3.7_=E2=86=92_4.1.2?=
-Date: Sun, 08 Sep 2024 01:24:22 +0000
-Message-ID: <340412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: expose script as top level package
+Date: Sun, 08 Sep 2024 01:30:19 +0000
+Message-ID: <340162.rc1749029489@nixpkgs.nixlore.dev>
+In-Reply-To: <340162.patch.567bd7c6a61c@nixpkgs.nixlore.dev>
+References: <340162@nixpkgs.nixlore.dev> <340162.patch.567bd7c6a61c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340412
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340162#discussion_r1749029489
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: convbin
-- Latest released version: 4.1.2
+> diff --git a/pkgs/by-name/au/auto-patchelf/package.nix b/pkgs/by-name/au/auto-patchelf/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  lib,
+> +  python3Packages,
+> +}:
+> +
+> +python3Packages.buildPythonApplication {
+> +  pname = "auto-patchelf";
+> +  version = "0-unstable-2024-08-14";
+> +  format = "other";
 
-- Current version on the unstable channel: 3.7
-- Current version on the stable/release channel: 3.7
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@luc65r
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340412
+```suggestion
+  pyproject = false;
+```

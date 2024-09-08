@@ -1,25 +1,19 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 1.27.9 -> 1.27.10
-Date: Sun, 08 Sep 2024 12:55:05 +0000
-Message-ID: <334572.c2336676260@nixpkgs.nixlore.dev>
-In-Reply-To: <334572@nixpkgs.nixlore.dev>
-References: <334572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vfkit: init at 0.5.1
+Date: Sun, 08 Sep 2024 15:13:53 +0000
+Message-ID: <334907.r2288556096@nixpkgs.nixlore.dev>
+In-Reply-To: <334907@nixpkgs.nixlore.dev>
+References: <334907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334572#issuecomment-2336676260
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334907#pullrequestreview-2288556096
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks building `syncthing`:
+Approved.
 
-```
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-substitute(): ERROR: file 'etc/linux-systemd/system/syncthing-resume.service' does not exist
-```
+lgtm
 
-It seems that service unit was removed (https://github.com/syncthing/syncthing/pull/9611) in 1.27.10.
-
-cc @smancill
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

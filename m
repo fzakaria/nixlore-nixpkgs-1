@@ -1,34 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph-{sdk,checkpoint,checkpoint-postgres,checkpoint-sqlite} Sept. 6 2024 update
-Date: Sun, 08 Sep 2024 17:59:09 +0000
-Message-ID: <340224.c2336771236@nixpkgs.nixlore.dev>
-In-Reply-To: <340224@nixpkgs.nixlore.dev>
-References: <340224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.4.3 -> 0.5.1
+Date: Sun, 08 Sep 2024 17:59:44 +0000
+Message-ID: <340311.merged.1725818384@nixpkgs.nixlore.dev>
+In-Reply-To: <340311@nixpkgs.nixlore.dev>
+References: <340311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#issuecomment-2336771236
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340311
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint
-- python311Packages.langgraph-checkpoint-postgres
-- python311Packages.langgraph-checkpoint-postgres.dist
-- python311Packages.langgraph-checkpoint-sqlite
-- python311Packages.langgraph-checkpoint-sqlite.dist
-- python311Packages.langgraph-checkpoint.dist
-- python311Packages.langgraph.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph.dist
+Merged into master as 7341768be94a0ad9945c3811dd12949f5a71ebc6.

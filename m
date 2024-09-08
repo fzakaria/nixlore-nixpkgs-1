@@ -1,133 +1,51 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xen: drop 4.16
-Date: Sun, 08 Sep 2024 21:58:06 +0000
-Message-ID: <340609.patch.ffeb03cc5048@nixpkgs.nixlore.dev>
-In-Reply-To: <340609@nixpkgs.nixlore.dev>
-References: <340609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] syncthing: 1.27.9 -> 1.27.12
+Date: Sun, 08 Sep 2024 22:02:23 +0000
+Message-ID: <340610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340609/commits/ffeb03cc5048b1473570e98d3fb8f56e4651b44e
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340610
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While Xen 4.16 has not yet reached EOL, it isn't convenient
-for us to keep shipping it, as it'll reach EOL a couple
-of days after NixOS 24.11 releases.
+## Description of changes
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+This updates `syncthing`, `syncthing-relay` and `syncthing-discovery` since they share the same source.
+
+Fixes build on Linux broken by 1.27.10, which removed a service file.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../virtualization/xen/4.16/default.nix       | 57 -------------------
- .../virtualization/xen/generic/default.nix    |  2 +-
- .../virtualization/xen/packages.nix           |  9 ---
- pkgs/top-level/all-packages.nix               |  1 -
- 4 files changed, 1 insertion(+), 68 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/xen/4.16/default.nix
 
-diff --git a/pkgs/applications/virtualization/xen/4.16/default.nix b/pkgs/applications/virtualization/xen/4.16/default.nix
-deleted file mode 100644
-index 27139ca06e8e..000000000000
---- a/pkgs/applications/virtualization/xen/4.16/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{
--  lib,
--  fetchpatch,
--  callPackage,
--  ocaml-ng,
--  ...
--}@genericDefinition:
--
--let
--  upstreamPatches = import ../generic/patches.nix {
--    inherit lib;
--    inherit fetchpatch;
--  };
--
--  upstreamPatchList = lib.lists.flatten (
--    with upstreamPatches;
--    [
--      XSA_458
--      XSA_460
--      XSA_461
--    ]
--  );
--in
--
--callPackage (import ../generic/default.nix {
--  pname = "xen";
--  branch = "4.16";
--  version = "4.16.6";
--  latest = false;
--  pkg = {
--    xen = {
--      rev = "4b33780de790bd438dd7cbb6143b410d94f0f049";
--      hash = "sha256-2kcmfKwBo3w1U5CSxLSYSteqvzcJaB+cA7keVb3amyA=";
--      patches = [ ] ++ upstreamPatchList;
--    };
--    qemu = {
--      rev = "c02cb236b5e4a76cf74e641cc35a0e3ebd3e52f3";
--      hash = "sha256-LwlPry04az9QQowaDG2la8PYlGOUMbZaQAsCHxj+pwM=";
--      patches = [ ];
--    };
--    seaBIOS = {
--      rev = "d239552ce7220e448ae81f41515138f7b9e3c4db";
--      hash = "sha256-UKMceJhIprN4/4Xe4EG2EvKlanxVcEi5Qcrrk3Ogiik=";
--      patches = [ ];
--    };
--    ovmf = {
--      rev = "7b4a99be8a39c12d3a7fc4b8db9f0eab4ac688d5";
--      hash = "sha256-Qq2RgktCkJZBsq6Ch+6tyRHhme4lfcN7d2oQfxwhQt8=";
--      patches = [ ];
--    };
--    ipxe = {
--      rev = "3c040ad387099483102708bb1839110bc788cefb";
--      hash = "sha256-y2QdZEoGsGUQjrrvD8YRa8VoqcZSr4tjLM//I/MrsLI=";
--      patches = [ ];
--    };
--  };
--}) ({ ocamlPackages = ocaml-ng.ocamlPackages_4_14; } // genericDefinition)
-diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-index c677c56bae25..4c879e38d2a8 100644
---- a/pkgs/applications/virtualization/xen/generic/default.nix
-+++ b/pkgs/applications/virtualization/xen/generic/default.nix
-@@ -105,7 +105,7 @@ let
-   inherit (versionDefinition) pkg;
- 
-   # Mark versions older than minSupportedVersion as EOL.
--  minSupportedVersion = "4.16";
-+  minSupportedVersion = "4.17";
- 
-   ## Pre-fetched Source Handling ##
- 
-diff --git a/pkgs/applications/virtualization/xen/packages.nix b/pkgs/applications/virtualization/xen/packages.nix
-index 5f0f50ecd736..77c9cbf099a3 100644
---- a/pkgs/applications/virtualization/xen/packages.nix
-+++ b/pkgs/applications/virtualization/xen/packages.nix
-@@ -53,13 +53,4 @@ rec {
-     withInternalIPXE = false;
-     inherit (slim) meta;
-   };
--
--  xen_4_16 = callPackage ./4.16/default.nix { inherit (standard) meta; };
--  xen_4_16-slim = xen_4_16.override {
--    withInternalQEMU = false;
--    withInternalSeaBIOS = false;
--    withInternalOVMF = false;
--    withInternalIPXE = false;
--    inherit (slim) meta;
--  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57e5ee790858..3be93777c211 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26922,7 +26922,6 @@ with pkgs;
-   qemu_xen_4_19 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_19-slim; });
-   qemu_xen_4_18 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_18-slim; });
-   qemu_xen_4_17 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_17-slim; });
--  qemu_xen_4_16 = lowPrio (qemu.override { hostCpuOnly = true; xenSupport = true; xen = xenPackages.xen_4_16-slim; });
-   qemu_xen = qemu_xen_4_19;
- 
-   qemu_test = lowPrio (qemu.override { hostCpuOnly = true; nixosTestRunner = true; });
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340610
+base-commit: 603159799cb57cad0fe854bae3601108cb75d9ab

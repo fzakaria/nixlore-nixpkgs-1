@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ignite: mark broken on darwin
-Date: Sun, 08 Sep 2024 22:44:00 +0000
-Message-ID: <340521.r2288616844@nixpkgs.nixlore.dev>
-In-Reply-To: <340521@nixpkgs.nixlore.dev>
-References: <340521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2024-08-30 -> 8.2-unstable-2024-09-08
+Date: Sun, 08 Sep 2024 22:48:09 +0000
+Message-ID: <340551.c2336850289@nixpkgs.nixlore.dev>
+In-Reply-To: <340551@nixpkgs.nixlore.dev>
+References: <340551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340521#pullrequestreview-2288616844
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340551#issuecomment-2336850289
+X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

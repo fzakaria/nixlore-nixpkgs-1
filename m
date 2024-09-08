@@ -1,34 +1,36 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xen: drop 4.16
-Date: Sun, 08 Sep 2024 21:58:04 +0000
-Message-ID: <340609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xen: use lib.optional for knownVulnerabilities
+Date: Sun, 08 Sep 2024 21:58:05 +0000
+Message-ID: <340609.patch.303883a7b64b@nixpkgs.nixlore.dev>
+In-Reply-To: <340609@nixpkgs.nixlore.dev>
+References: <340609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340609/commits/303883a7b64b7cd78d8ff1228976109efe0d178f
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Tiny cosmetic change. It's a singleton list so lib.lists.optionals is
+unecessary.
 
-While Xen 4.16 has not yet reached EOL, it isn't convenient for us to keep shipping it, as it'll reach EOL a couple of days after NixOS 24.11 releases.
-
-## Things done
-
-- Built on platform(s)
-  - Invalid: package is being removed.
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  - [x] Removed spurious release note from #324911.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/applications/virtualization/xen/generic/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340609
-base-commit: 53cce2fff7af5ee6cced7899bec52ee6287e13ce
+diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+index d273f9b1f381..c677c56bae25 100644
+--- a/pkgs/applications/virtualization/xen/generic/default.nix
++++ b/pkgs/applications/virtualization/xen/generic/default.nix
+@@ -711,8 +711,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "xl";
+     # Evaluates to x86_64-linux.
+     platforms = lib.lists.intersectLists lib.platforms.linux lib.platforms.x86_64;
+-    knownVulnerabilities = lib.lists.optionals (lib.strings.versionOlder version minSupportedVersion) [
+-      "Xen ${version} is no longer supported by the Xen Security Team. See https://xenbits.xenproject.org/docs/unstable/support-matrix.html"
+-    ];
++    knownVulnerabilities = lib.lists.optional (lib.strings.versionOlder version minSupportedVersion) "Xen ${version} is no longer supported by the Xen Security Team. See https://xenbits.xenproject.org/docs/unstable/support-matrix.html";
+   };
+ })

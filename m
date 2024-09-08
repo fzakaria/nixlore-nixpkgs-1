@@ -1,22 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ornicar" <ornicar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-markdown: 3.6.0.20240316 -> 3.7.0.20240822
-Date: Sun, 08 Sep 2024 09:08:37 +0000
-Message-ID: <340462.c2336608845@nixpkgs.nixlore.dev>
-In-Reply-To: <340462@nixpkgs.nixlore.dev>
-References: <340462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stockfish: 16.1 -> 17
+Date: Sun, 08 Sep 2024 09:14:24 +0000
+Message-ID: <340473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340462#issuecomment-2336608845
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340473
+X-GitHub-Login: ornicar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages built:
+Upgrades stockfish to latest version 17.
 
-- python311Packages.types-markdown
-- python311Packages.types-markdown.dist
-- python312Packages.types-markdown
-- python312Packages.types-markdown.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340473
+base-commit: e4d23274eb9fc00f9aadb09c28b5ac2074208036

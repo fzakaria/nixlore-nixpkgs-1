@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apptainer: 1.3.3 -> 1.3.4
-Date: Sun, 08 Sep 2024 19:51:09 +0000
-Message-ID: <339718.rc1749340525@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 19:53:32 +0000
+Message-ID: <339718.rc1749341076@nixpkgs.nixlore.dev>
 In-Reply-To: <339718.rc1749307590@nixpkgs.nixlore.dev>
 References: <339718@nixpkgs.nixlore.dev> <339718.rc1749307590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339718#discussion_r1749340525
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339718#discussion_r1749341076
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >          # Update by running
 
-> What do you mean?
-
-@GaetanLepage I guess Sandro is talking about the `vendorHash`.
+Oh sure, I actually checked both hashes... but i hadn't push for all this time X)

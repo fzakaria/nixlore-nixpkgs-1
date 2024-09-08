@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.55.31 -> 2.55.41
-Date: Sun, 08 Sep 2024 22:35:33 +0000
-Message-ID: <340555.c2336847264@nixpkgs.nixlore.dev>
-In-Reply-To: <340555@nixpkgs.nixlore.dev>
-References: <340555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ignite: mark broken on darwin
+Date: Sun, 08 Sep 2024 22:44:00 +0000
+Message-ID: <340521.r2288616844@nixpkgs.nixlore.dev>
+In-Reply-To: <340521@nixpkgs.nixlore.dev>
+References: <340521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340555#issuecomment-2336847264
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340521#pullrequestreview-2288616844
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Thanks.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

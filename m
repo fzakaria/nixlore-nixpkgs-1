@@ -1,18 +1,18 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.langgraph-{sdk,checkpoint,checkpoint-postgres,checkpoint-sqlite} Sept. 6 2024 update
-Date: Sun, 08 Sep 2024 17:55:45 +0000
-Message-ID: <340224.c2336770430@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 17:59:09 +0000
+Message-ID: <340224.c2336771236@nixpkgs.nixlore.dev>
 In-Reply-To: <340224@nixpkgs.nixlore.dev>
 References: <340224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#issuecomment-2336770430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#issuecomment-2336771236
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340224` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 340224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   16 packages built:
 

@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph-{sdk,checkpoint,checkpoint-postgres,checkpoint-sqlite} Sept. 6 2024 update
-Date: Sun, 08 Sep 2024 23:05:46 +0000
-Message-ID: <340224.c2336854860@nixpkgs.nixlore.dev>
-In-Reply-To: <340224@nixpkgs.nixlore.dev>
-References: <340224@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_duplicati:_2.0.7.1_=E2=86=92_2.0.8.1?=
+Date: Sun, 08 Sep 2024 23:22:10 +0000
+Message-ID: <340085.c2336859709@nixpkgs.nixlore.dev>
+In-Reply-To: <340085@nixpkgs.nixlore.dev>
+References: <340085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#issuecomment-2336854860
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340085#issuecomment-2336859709
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last force-push was a belated answer to the request from 3 hours ago for a force-push. (I've been busy pushing out patches for Darwin build issues.)
+@sikmir @starsep Done.

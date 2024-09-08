@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyroute2: include version with package
-Date: Fri, 06 Sep 2024 10:45:58 +0000
-Message-ID: <315014.merged.1725619558@nixpkgs.nixlore.dev>
-In-Reply-To: <315014@nixpkgs.nixlore.dev>
-References: <315014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelpwnr: init at untable-2023-12-30, pixelpwner-server: init at 2024-03-13
+Date: Sun, 08 Sep 2024 17:14:09 +0000
+Message-ID: <314867.c2336758707@nixpkgs.nixlore.dev>
+In-Reply-To: <314867@nixpkgs.nixlore.dev>
+References: <314867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315014
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314867#issuecomment-2336758707
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 21e74667454eb6307efbdf1cb030a0c605b3e4b8.
+> @zebreus Thanks for the detailed feedback. Much appreciated :)
+> 
+> Gonna have a look at this when I get some time soon.
+
+@zebreus Would you be interested in fixing the nits and doing a PR for this? I'll be happy to review.

@@ -1,19 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eslint: fix darwin; eslint: 9.9.1 -> 9.10.0
-Date: Sun, 08 Sep 2024 17:40:50 +0000
-Message-ID: <340396.c2336766330@nixpkgs.nixlore.dev>
-In-Reply-To: <340396@nixpkgs.nixlore.dev>
-References: <340396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langgraph-{sdk,checkpoint,checkpoint-postgres,checkpoint-sqlite} Sept. 6 2024 update
+Date: Sun, 08 Sep 2024 17:41:06 +0000
+Message-ID: <340224.rc1749306639@nixpkgs.nixlore.dev>
+In-Reply-To: <340224.rc1749286985@nixpkgs.nixlore.dev>
+References: <340224@nixpkgs.nixlore.dev> <340224.rc1749286985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340396#issuecomment-2336766330
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#discussion_r1749306639
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340396` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+> @@ -5,18 +5,20 @@
+> [...]
+>    langgraph-sdk,
+>    poetry-core,
+>    pythonOlder,
+>    postgresql,
+>    postgresqlTestHook,
+>    pytestCheckHook,
+>    pytest-asyncio,
+> +  stdenv,
 
-  1 package built:
-
-- eslint
+Nice. That's going in my bag of tricks.

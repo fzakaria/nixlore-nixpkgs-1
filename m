@@ -1,12 +1,12 @@
 From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blivet-gui: init at 2.5.0
-Date: Sun, 08 Sep 2024 06:34:12 +0000
-Message-ID: <276662.rc1749101884@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 06:35:06 +0000
+Message-ID: <276662.rc1749102124@nixpkgs.nixlore.dev>
 In-Reply-To: <276662.rc1749093658@nixpkgs.nixlore.dev>
 References: <276662@nixpkgs.nixlore.dev> <276662.rc1749093658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1749101884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1749102124
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +  };
 
-This doesn't look right. `pythonImportChecks` is mentioned exactly once in all of nixpkgs. Maybe it has been renamed?
+Oh, it's `pythonImportsCheck`, not `pythonImportChecks`.

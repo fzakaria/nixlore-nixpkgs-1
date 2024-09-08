@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] headscale (module and package): 0.22.3 -> 0.23.0
-Date: Sun, 08 Sep 2024 13:41:09 +0000
-Message-ID: <340054.rc1749237707@nixpkgs.nixlore.dev>
-In-Reply-To: <340054.rc1749215903@nixpkgs.nixlore.dev>
-References: <340054@nixpkgs.nixlore.dev> <340054.rc1749215903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unl0kr: add settings to the unl0kr module
+Date: Sun, 08 Sep 2024 14:46:13 +0000
+Message-ID: <339787.c2336713404@nixpkgs.nixlore.dev>
+In-Reply-To: <339787@nixpkgs.nixlore.dev>
+References: <339787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340054#discussion_r1749237707
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339787#issuecomment-2336713404
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-> @@ -7,41 +7,30 @@
-> [...]
->    ldflags = ["-s" "-w" "-X github.com/juanfont/headscale/cmd/headscale/cli.Version=v${version}"];
->  
->    nativeBuildInputs = [installShellFiles];
->    checkFlags = ["-short"];
->  
-> -  tags = ["ts2019"];
-> -
->    postInstall = ''
-
-Fix cross compilation.
+(I'm saying this because wacom is also vendor-specific)

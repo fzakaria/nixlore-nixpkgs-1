@@ -1,17 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] outline: 0.78.0 -> 0.79.0
-Date: Sun, 08 Sep 2024 08:48:07 +0000
-Message-ID: <340143.r2288483163@nixpkgs.nixlore.dev>
-In-Reply-To: <340143@nixpkgs.nixlore.dev>
-References: <340143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 24.05 -> 24.08
+Date: Sun, 08 Sep 2024 08:49:03 +0000
+Message-ID: <340442.c2336602955@nixpkgs.nixlore.dev>
+In-Reply-To: <340442@nixpkgs.nixlore.dev>
+References: <340442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340143#pullrequestreview-2288483163
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340442#issuecomment-2336602955
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+@ocfox can you please drop the formatting change from the PR? I don't like it

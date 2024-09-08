@@ -1,57 +1,17 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.ttyd uses overzealous (incorrect) assertion for SSL
-Date: Sun, 08 Sep 2024 01:38:35 +0000
-Message-ID: <340414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.43.0 -> 1.44.0
+Date: Sun, 08 Sep 2024 01:46:43 +0000
+Message-ID: <340174.r2288436410@nixpkgs.nixlore.dev>
+In-Reply-To: <340174@nixpkgs.nixlore.dev>
+References: <340174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340414
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340174#pullrequestreview-2288436410
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-services.ttyd has an assertion on enableSSL that requires certFile, keyFile, and caFile, but caFile is optional with SSL and only used for client certificate validation.  ttyd is able to serve over SSL with valid certificates
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-```nix
-{
-  services.ttyd = {
-    enable = true;
-    enableSSL = true;
-    certFile = /path/to/cert.pem;
-    keyFile = /path/to/key.pem;
-}
-```
-
-### Expected behavior
-services.ttyd builds with the provided options
-
-### Notify maintainers
-@thoughtpolice 
-@pbsds 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.47, NixOS, 24.11 (Vicuna), 24.11.20240828.71e91c4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/etc/nixpath/nixpkgs`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340414
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

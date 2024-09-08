@@ -1,50 +1,85 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authentik: 2024.6.1 -> 2024.6.4
-Date: Sun, 08 Sep 2024 16:07:15 +0000
-Message-ID: <340543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authentik: 2024.6.1 -> 2024.6.4
+Date: Sun, 08 Sep 2024 16:07:16 +0000
+Message-ID: <340543.patch.4cf21a33f8d3@nixpkgs.nixlore.dev>
+In-Reply-To: <340543@nixpkgs.nixlore.dev>
+References: <340543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340543/commits/4cf21a33f8d351f9e089db45b3642927eaba4c76
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2024-42490
-
-Longer term this needs to be bumped to 2024.8.x, but my naive attempt ran into failures building the npm modules. Best left to maintainers probably.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+addresses CVE-2024-42490
 ---
+ pkgs/by-name/au/authentik/ldap.nix    | 2 +-
+ pkgs/by-name/au/authentik/package.nix | 8 ++++----
+ pkgs/by-name/au/authentik/radius.nix  | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340543
-base-commit: 828b7b46725ae161db7ce0f7e4cb73534aec83a0
+diff --git a/pkgs/by-name/au/authentik/ldap.nix b/pkgs/by-name/au/authentik/ldap.nix
+index 1e1a5abf8754..278ea195e04c 100644
+--- a/pkgs/by-name/au/authentik/ldap.nix
++++ b/pkgs/by-name/au/authentik/ldap.nix
+@@ -4,7 +4,7 @@ buildGoModule {
+   pname = "authentik-ldap-outpost";
+   inherit (authentik) version src;
+ 
+-  vendorHash = "sha256-hxtyXyCfVemsjYQeo//gd68x4QO/4Vcww8i2ocsUVW8=";
++  vendorHash = "sha256-BcL9QAc2jJqoPaQImJIFtCiu176nxmVcCLPjXjNBwqI=";
+ 
+   CGO_ENABLED = 0;
+ 
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index 2059f4a414d2..74511b866a38 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -14,13 +14,13 @@
+ , makeWrapper }:
+ 
+ let
+-  version = "2024.6.1";
++  version = "2024.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "goauthentik";
+     repo = "authentik";
+     rev = "version/${version}";
+-    hash = "sha256-SMupiJGJbkBn33JP4WLF3IsBdt3SN3JvZg/EYlz443g=";
++    hash = "sha256-QwK/auMLCJEHHtyexFnO+adCq/u0fezHQ90fXW9J4c4=";
+   };
+ 
+   meta = with lib; {
+@@ -87,7 +87,7 @@ let
+       ln -s ${src}/website $out/
+       ln -s ${clientapi} $out/web/node_modules/@goauthentik/api
+     '';
+-    npmDepsHash = "sha256-v9oD8qV5UDJeZn4GZDEPlVM/jGVSeTqdIUDJl6tYXZw=";
++    npmDepsHash = "sha256-8TzB3ylZzVLePD86of8E/lGgIQCciWMQF9m1Iqv9ZTY=";
+ 
+     postPatch = ''
+       cd web
+@@ -383,7 +383,7 @@ let
+ 
+     CGO_ENABLED = 0;
+ 
+-    vendorHash = "sha256-hxtyXyCfVemsjYQeo//gd68x4QO/4Vcww8i2ocsUVW8=";
++    vendorHash = "sha256-BcL9QAc2jJqoPaQImJIFtCiu176nxmVcCLPjXjNBwqI=";
+ 
+     postInstall = ''
+       mv $out/bin/server $out/bin/authentik
+diff --git a/pkgs/by-name/au/authentik/radius.nix b/pkgs/by-name/au/authentik/radius.nix
+index 04efa139efea..1a26c661ef07 100644
+--- a/pkgs/by-name/au/authentik/radius.nix
++++ b/pkgs/by-name/au/authentik/radius.nix
+@@ -4,7 +4,7 @@ buildGoModule {
+   pname = "authentik-radius-outpost";
+   inherit (authentik) version src;
+ 
+-  vendorHash = "sha256-hxtyXyCfVemsjYQeo//gd68x4QO/4Vcww8i2ocsUVW8=";
++  vendorHash = "sha256-BcL9QAc2jJqoPaQImJIFtCiu176nxmVcCLPjXjNBwqI=";
+ 
+   CGO_ENABLED = 0;
+ 

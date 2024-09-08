@@ -1,13 +1,13 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blivet-gui: init at 2.5.0
-Date: Sun, 08 Sep 2024 06:22:28 +0000
-Message-ID: <276662.rc1749098203@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 06:23:53 +0000
+Message-ID: <276662.rc1749098654@nixpkgs.nixlore.dev>
 In-Reply-To: <276662.rc1749092749@nixpkgs.nixlore.dev>
 References: <276662@nixpkgs.nixlore.dev> <276662.rc1749092749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1749098203
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1749098654
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-`lib` is needed for `licenses` and `maintainers`. Is your suggestion to replace those with `lib.licenses` / `lib.maintainers`?
+Yes

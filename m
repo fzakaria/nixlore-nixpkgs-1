@@ -1,29 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/README.md: classify and add rules to the naming convention
-Date: Sun, 08 Sep 2024 11:32:03 +0000
-Message-ID: <340452.rc1749197242@nixpkgs.nixlore.dev>
-In-Reply-To: <340452.patch.51aef637353f@nixpkgs.nixlore.dev>
-References: <340452@nixpkgs.nixlore.dev> <340452.patch.51aef637353f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aioairzone: 0.8.2 -> 0.9.0
+Date: Sun, 08 Sep 2024 11:33:16 +0000
+Message-ID: <340417.r2288514375@nixpkgs.nixlore.dev>
+In-Reply-To: <340417@nixpkgs.nixlore.dev>
+References: <340417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340452#discussion_r1749197242
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340417#pullrequestreview-2288514375
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -335,35 +335,45 @@ In Nixpkgs, there are generally three different names associated with a package:
-> [...]
-> -Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
-> +- For variable name of the package:
->  
-> -- If a project has no suitable preceding releases - e.g., no versions at all, or an incompatible versioning / tagging schema - then the latest upstream version in the above schema should be `0`.
-> +  - It _must_ be a valid variable name in Nix.
->  
-> -Example: Given a project that has no tags / released versions at all, or applies versionless tags like `latest` or `YYYY-MM-DD-Build`, a commit authored on March 15, 2022 would have `version = "0-unstable-2022-03-15"`.
-> +  - If the `pname` starts with a digit, the variable name _should_ be prefixed with an underline — e.g., the corresponding variable name for `0ad` should be `_0ad`. Otherwise the variable name _should not_ be prefixed with an underline.
+Approved.
 
-```suggestion
-  - If the `pname` starts with a digit, the variable name _should_ be prefixed with an underscore — e.g., the corresponding variable name for `0ad` should be `_0ad`. Otherwise the variable name _should not_ be prefixed with an underline.
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

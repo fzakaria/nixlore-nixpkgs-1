@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/tests: don't include switch-to-configuration in DUT by default
-Date: Sun, 08 Sep 2024 06:37:11 +0000
-Message-ID: <340445.c2336567621@nixpkgs.nixlore.dev>
-In-Reply-To: <340445@nixpkgs.nixlore.dev>
-References: <340445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eslint: fix darwin; eslint: 9.9.1 -> 9.10.0
+Date: Sun, 08 Sep 2024 06:40:18 +0000
+Message-ID: <340396.c2336568265@nixpkgs.nixlore.dev>
+In-Reply-To: <340396@nixpkgs.nixlore.dev>
+References: <340396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445#issuecomment-2336567621
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340396#issuecomment-2336568265
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is off with the tests, I'll need to take a look.
+How did you fix darwin support? Do we need to generate package-lock.json on darwin which would work on both platforms or can we do "npm install" in multi arch mode?
+
+A comment on that in the postPatch phase would be good

@@ -1,49 +1,228 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] albert: move to pkgs/by-name
-Date: Sun, 08 Sep 2024 17:15:07 +0000
-Message-ID: <340556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] albert: move to by-name
+Date: Sun, 08 Sep 2024 17:15:08 +0000
+Message-ID: <340556.patch.6c09f62df7f3@nixpkgs.nixlore.dev>
+In-Reply-To: <340556@nixpkgs.nixlore.dev>
+References: <340556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340556/commits/6c09f62df7f32dc00c5954649d092052a51c31b5
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move albert to `pkgs/by-name` so I can use the merge bot as a maintainer. Unfortunately, this couldn't have been done in the last PR since it was an auto-update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/albert/default.nix | 94 -----------------------
+ pkgs/by-name/al/albert/package.nix        | 87 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 87 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/applications/misc/albert/default.nix
+ create mode 100644 pkgs/by-name/al/albert/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340556
-base-commit: 61ddb09cfaa7424d7fc8e3040ccd5c8c6f875b15
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+deleted file mode 100644
+index 1e8f6c06e7c0..000000000000
+--- a/pkgs/applications/misc/albert/default.nix
++++ /dev/null
+@@ -1,94 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  libqalculate,
+-  muparser,
+-  libarchive,
+-  python3Packages,
+-  qtbase,
+-  qtscxml,
+-  qtsvg,
+-  qtdeclarative,
+-  qtwayland,
+-  qt5compat,
+-  qttools,
+-  wrapQtAppsHook,
+-  nix-update-script,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "albert";
+-  version = "0.26.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "albertlauncher";
+-    repo = "albert";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-f5dTGthT8rGPjW41BaPtQlf8C10TUBmIzkhsCTgNeg4=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs =
+-    [
+-      libqalculate
+-      libarchive
+-      muparser
+-      qtbase
+-      qtscxml
+-      qtsvg
+-      qtdeclarative
+-      qtwayland
+-      qt5compat
+-      qttools
+-    ]
+-    ++ (with python3Packages; [
+-      python
+-      pybind11
+-    ]);
+-
+-  postPatch = ''
+-    find -type f -name CMakeLists.txt -exec sed -i {} -e '/INSTALL_RPATH/d' \;
+-
+-    substituteInPlace src/app/qtpluginprovider.cpp \
+-      --replace-fail "QStringList install_paths;" "QStringList install_paths;${"\n"}install_paths << QFileInfo(\"$out/lib\").canonicalFilePath();"
+-  '';
+-
+-  postFixup = ''
+-    for i in $out/{bin/.albert-wrapped,lib/albert/plugins/*.so}; do
+-      patchelf $i --add-rpath $out/lib/albert
+-    done
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    description = "Fast and flexible keyboard launcher";
+-    longDescription = ''
+-      Albert is a desktop agnostic launcher. Its goals are usability and beauty,
+-      performance and extensibility. It is written in C++ and based on the Qt
+-      framework.
+-    '';
+-    homepage = "https://albertlauncher.github.io";
+-    changelog = "https://github.com/albertlauncher/albert/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    # See: https://github.com/NixOS/nixpkgs/issues/279226
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [
+-      ericsagnes
+-      synthetica
+-      eljamm
+-    ];
+-    mainProgram = "albert";
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/al/albert/package.nix b/pkgs/by-name/al/albert/package.nix
+new file mode 100644
+index 000000000000..cde9f01547c0
+--- /dev/null
++++ b/pkgs/by-name/al/albert/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  qt6,
++  cmake,
++  libqalculate,
++  muparser,
++  libarchive,
++  python3Packages,
++  nix-update-script,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "albert";
++  version = "0.26.3";
++
++  src = fetchFromGitHub {
++    owner = "albertlauncher";
++    repo = "albert";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-f5dTGthT8rGPjW41BaPtQlf8C10TUBmIzkhsCTgNeg4=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    [
++      libqalculate
++      libarchive
++      muparser
++      qt6.qtbase
++      qt6.qtscxml
++      qt6.qtsvg
++      qt6.qtdeclarative
++      qt6.qtwayland
++      qt6.qt5compat
++      qt6.qttools
++    ]
++    ++ (with python3Packages; [
++      python
++      pybind11
++    ]);
++
++  postPatch = ''
++    find -type f -name CMakeLists.txt -exec sed -i {} -e '/INSTALL_RPATH/d' \;
++
++    substituteInPlace src/app/qtpluginprovider.cpp \
++      --replace-fail "QStringList install_paths;" "QStringList install_paths;${"\n"}install_paths << QFileInfo(\"$out/lib\").canonicalFilePath();"
++  '';
++
++  postFixup = ''
++    for i in $out/{bin/.albert-wrapped,lib/albert/plugins/*.so}; do
++      patchelf $i --add-rpath $out/lib/albert
++    done
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Fast and flexible keyboard launcher";
++    longDescription = ''
++      Albert is a desktop agnostic launcher. Its goals are usability and beauty,
++      performance and extensibility. It is written in C++ and based on the Qt
++      framework.
++    '';
++    homepage = "https://albertlauncher.github.io";
++    changelog = "https://github.com/albertlauncher/albert/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    # See: https://github.com/NixOS/nixpkgs/issues/279226
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      ericsagnes
++      synthetica
++      eljamm
++    ];
++    mainProgram = "albert";
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2cab3581603..c82d2aba8a22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1623,8 +1623,6 @@ with pkgs;
+   inherit (recurseIntoAttrs (callPackage ../tools/package-management/akku { }))
+     akku akkuPackages;
+ 
+-  albert = qt6Packages.callPackage ../applications/misc/albert { };
+-
+   alice-lg = callPackage ../servers/alice-lg{ };
+ 
+   alice-tools = callPackage ../tools/games/alice-tools {

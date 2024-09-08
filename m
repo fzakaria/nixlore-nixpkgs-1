@@ -1,26 +1,27 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sun, 08 Sep 2024 21:58:21 +0000
-Message-ID: <324911.rc1749371630@nixpkgs.nixlore.dev>
-In-Reply-To: <324911.rc1749352970@nixpkgs.nixlore.dev>
-References: <324911@nixpkgs.nixlore.dev> <324911.rc1749352970@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 22:05:15 +0000
+Message-ID: <324911.rc1749373220@nixpkgs.nixlore.dev>
+In-Reply-To: <324911.rc1749370787@nixpkgs.nixlore.dev>
+References: <324911@nixpkgs.nixlore.dev> <324911.rc1749370787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1749371630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1749373220
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -38,6 +38,19 @@
->    If you experience any issues, please report them.
->    The original Perl script can still be used for now by setting `system.switch.enableNg` to `false`.
->  
-> +- The [Xen Hypervisor](https://xenproject.org) is once again available as a virtualisation option under [`virtualisation.xen`](#opt-virtualisation.xen.enable).
-> +  - This release includes Xen [4.16.6](https://wiki.xenproject.org/wiki/Xen_Project_4.16_Release_Notes), [4.17.4](https://wiki.xenproject.org/wiki/Xen_Project_4.17_Release_Notes), [4.18.2](https://wiki.xenproject.org/wiki/Xen_Project_4.18_Release_Notes) and [4.19.0](https://wiki.xenproject.org/wiki/Xen_Project_4.19_Release_Notes), as well as support for booting the hypervisor on EFI systems.
-> +    ::: {.warning}
-> +      Xen 4.16 is due to be **deprecated** on [2024-12-02](https://xenbits.xenproject.org/docs/unstable/support-matrix.html).
-> +    :::
+> diff --git a/nixos/modules/virtualisation/xen-boot-builder.sh b/nixos/modules/virtualisation/xen-boot-builder.sh
+> @@ -0,0 +1,165 @@
+> [...]
+> +
+> +# Get the current Xen generations and store them in an array. This will be used
+> +# for displaying the diff later, if xenBootBuilder was called with `--report`.
+> +# We also delete the current Xen entries here, as they'll be rebuilt later if
+> +# the corresponding NixOS generation still exists.
+> +mapfile -t preGenerations < <(find "$efiMountPoint"/loader/entries -type f -name 'xen-*.conf' | sort -V | sed 's/\/loader\/entries\/nixos/\/loader\/entries\/xen/g' | sed 's/^.*\/xen/xen/g' | sed 's/.conf$//g')
+> +if [ "$1" = "--debug" ]; then
+> +    if ((''${#preGenerations[@]} == 0)); then
 
-#340609
+oops. fixed.

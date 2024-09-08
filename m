@@ -1,49 +1,33 @@
 From: "cyewashish" <wawashish@cyekaivy.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] session-desktop: 1.12.5 -> 1.13.2
-Date: Sun, 08 Sep 2024 19:58:13 +0000
-Message-ID: <340584.patch.e125f461381b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update maintainer-list.nix
+Date: Sun, 08 Sep 2024 19:58:14 +0000
+Message-ID: <340584.patch.601c8ea219b1@nixpkgs.nixlore.dev>
 In-Reply-To: <340584@nixpkgs.nixlore.dev>
 References: <340584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340584/commits/e125f461381b6c1e07dedc2436ce7e260ec88717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340584/commits/601c8ea219b18acd093662a20f4401ec77c1db31
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/session-desktop/default.nix       | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
-index 11336d70eff7..7eafae046a5e 100644
---- a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
-@@ -9,12 +9,12 @@
- }:
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2aa4845b8096..fe445e99f7fd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4386,6 +4386,10 @@
  
- let
--  version = "1.12.5";
-+  version = "1.13.2";
-   pname = "session-desktop";
- 
-   src = fetchurl {
-     url = "https://github.com/oxen-io/session-desktop/releases/download/v${version}/session-desktop-linux-x86_64-${version}.AppImage";
--    hash = "sha256-5lE2jab9AK40j2rKYE8zFJr3a+drwCKnVmIZoihhJv8=";
-+    hash = "sha256-71v6CvlKa4m1LPG07eGhPqkpK60X4VrafCQyfjQR3rs=";
+     keys = [ { fingerprint = "BBED 1B08 8CED 7F95 8917 FBE8 5004 F0FA D051 576D"; } ];
    };
-   appimage = appimageTools.wrapType2 { inherit version pname src; };
-   appimage-contents = appimageTools.extractType2 { inherit version pname src; };
-@@ -58,7 +58,10 @@ stdenvNoCC.mkDerivation {
-     mainProgram = "session-desktop";
-     homepage = "https://getsession.org/";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ alexnortung ];
-+    maintainers = with maintainers; [
-+      alexnortung
-+      cyewashish
-+    ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-   };
++  cyewashish = {
++    name = "Cyewashish";
++    email = "wawashish@cyekaivy.dev";
++  };
+   cynerd = {
+     name = "Karel Kočí";
+     email = "cynerd@email.cz";

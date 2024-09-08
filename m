@@ -1,27 +1,22 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1fps: init at 0.1.10
-Date: Sun, 08 Sep 2024 10:31:25 +0000
-Message-ID: <333281.rc1749176028@nixpkgs.nixlore.dev>
-In-Reply-To: <333281.rc1749049716@nixpkgs.nixlore.dev>
-References: <333281@nixpkgs.nixlore.dev> <333281.rc1749049716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] teleport_15: 15.3.7 -> 15.4.11
+Date: Sun, 08 Sep 2024 10:39:30 +0000
+Message-ID: <333434.c2336634961@nixpkgs.nixlore.dev>
+In-Reply-To: <333434@nixpkgs.nixlore.dev>
+References: <333434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333281#discussion_r1749176028
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333434#issuecomment-2336634961
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/1f/1fps/package.nix b/pkgs/by-name/1f/1fps/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    xorg.libXi
-> +  ];
-> +
-> +  meta = {
-> +    description = "Encrypted Screen Sharing";
-> +    homepage = "https://1fps.video";
-> +    license = lib.licenses.fsl11Asl20;
-> +    maintainers = with lib.maintainers; [ renesat ];
+> skimming the release notes it strikes me as a minorly breaking change, why should this be backported @justinas?
 
-That's also in the direction of keeping the original name. That way you don't have to add this field.
+What in the release notes stands out as breaking? Generally Teleport follows semver and should not break anything in a minor release.
+
+I'm backporting per:
+> Minor versions with new functionality, but no breaking changes
+
+In the backporting criteria.

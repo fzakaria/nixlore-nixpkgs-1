@@ -1,31 +1,22 @@
-From: "phaer" <hello@phaer.org>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] security/dhparams: shellcheck fixes
-Date: Sun, 08 Sep 2024 10:31:28 +0000
-Message-ID: <340492.patch.37cf9cbb22e4@nixpkgs.nixlore.dev>
-In-Reply-To: <340492@nixpkgs.nixlore.dev>
-References: <340492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrdudess: 2.17 -> 2.18
+Date: Sun, 08 Sep 2024 10:33:12 +0000
+Message-ID: <340402.r2288500762@nixpkgs.nixlore.dev>
+In-Reply-To: <340402@nixpkgs.nixlore.dev>
+References: <340402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340492/commits/37cf9cbb22e43e3cc851c6a70033f2a6c39e544b
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340402#pullrequestreview-2288500762
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/dhparams.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
-index 738062c95c47..c501ea70d05c 100644
---- a/nixos/modules/security/dhparams.nix
-+++ b/nixos/modules/security/dhparams.nix
-@@ -157,7 +157,7 @@ in {
-                 continue
-               fi
-             '') cfg.params)}
--            rm $file
-+            rm "$file"
-           done
- 
-           # TODO: Ideally this would be removing the *former* cfg.path, though
+GUI opens fine and shows the same messages as before:
+
+1. `ERROR: avr-size is missing!`
+2. Fails to save configuration when exiting the app, due to trying to write to the Nix store.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

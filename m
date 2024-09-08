@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flat-remix-gnome: 20240526 -> 20240721
-Date: Sun, 08 Sep 2024 13:22:13 +0000
-Message-ID: <326512.merged.1725801733@nixpkgs.nixlore.dev>
-In-Reply-To: <326512@nixpkgs.nixlore.dev>
-References: <326512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sink-rotate: 1.0.4 -> 2.2.0
+Date: Sun, 08 Sep 2024 14:50:34 +0000
+Message-ID: <326469.c2336714957@nixpkgs.nixlore.dev>
+In-Reply-To: <326469@nixpkgs.nixlore.dev>
+References: <326469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326512
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326469#issuecomment-2336714957
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39feebc934357710ca7b1112ea2e0a864315d804.
+> No, we have to copy the nix expression over.
+
+Is there some discussion about this I could read up on, please?

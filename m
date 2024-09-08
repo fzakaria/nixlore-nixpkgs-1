@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Vulkan 1.3.290
-Date: Sun, 08 Sep 2024 04:53:59 +0000
-Message-ID: <338599.c2336546721@nixpkgs.nixlore.dev>
-In-Reply-To: <338599@nixpkgs.nixlore.dev>
-References: <338599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapnik: 4.0.0 -> 4.0.2
+Date: Sun, 08 Sep 2024 05:55:41 +0000
+Message-ID: <338678.merged.1725774941@nixpkgs.nixlore.dev>
+In-Reply-To: <338678@nixpkgs.nixlore.dev>
+References: <338678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338599#issuecomment-2336546721
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338678
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I'm sorry.  That should be fixed by https://github.com/NixOS/nixpkgs/pull/340013
-
-EDIT: actually that PR won't suffice to fix the build.
+Merged into master as fae6fb8e6d651bb27ed726382c279eede5428de7.

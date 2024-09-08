@@ -1,17 +1,22 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid storing secret API keys in nix store in oink module
-Date: Sun, 08 Sep 2024 14:15:41 +0000
-Message-ID: <340376.c2336703348@nixpkgs.nixlore.dev>
-In-Reply-To: <340376@nixpkgs.nixlore.dev>
-References: <340376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.tumbler, xfce.ristretto: enable JXL and WebP support
+Date: Sun, 08 Sep 2024 14:16:07 +0000
+Message-ID: <340472.c2336703486@nixpkgs.nixlore.dev>
+In-Reply-To: <340472@nixpkgs.nixlore.dev>
+References: <340472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340376#issuecomment-2336703348
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340472#issuecomment-2336703486
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using that would still require the module to expose using a config file directly, though (without restoring to overriding `ExecStart`).
+Result of `nixpkgs-review pr 340472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll see if there's any appetite for supporting environment variables upstream.
+  4 packages built:
+
+- xfce.ristretto
+- xfce.ristretto.dev
+- xfce.tumbler
+- xfce.tumbler.dev

@@ -1,56 +1,80 @@
-From: "felixscheinost" <felixscheinost@users.noreply.github.com>
+From: "Felix Scheinost" <felix.scheinost@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xlsxgrep: drop
-Date: Sun, 08 Sep 2024 19:41:11 +0000
-Message-ID: <340582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xlsxgrep: drop
+Date: Sun, 08 Sep 2024 19:41:12 +0000
+Message-ID: <340582.patch.4552cd2cfaf9@nixpkgs.nixlore.dev>
+In-Reply-To: <340582@nixpkgs.nixlore.dev>
+References: <340582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340582/commits/4552cd2cfaf9114ce1bedde44426e852d02f6d68
 X-GitHub-Login: felixscheinost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The last update from 0.0.23 to 0.0.29 (broke it as it switched from xlrd to pyexcel.
+Remove xlsxgrep The last update from 0.0.23 to 0.0.29 broke it as it switched from xlrd to pyexcel.
 
-I approved the PR but seems I messed something up during testing (https://github.com/NixOS/nixpkgs/pull/335019).
-
-I tried switching to pyexcel but pyexcel-xlsx (for .xlsx support - important) isn't packaged yet. I tried packaging it but pyexcel-xlsx doesn't seem to be actively maintained anymore and isn't compatible with the most recent openpyxl version (https://github.com/pyexcel/pyexcel-xlsx/issues/52).
+I tried switching to pyexcel but pyexcel-xlsx (for .xlsx support - important) isn't packaged yet.
+I tried packaging it but pyexcel-xlsx doesn't seem to be actively maintained anymore and
+isn't compatible with the most recent openpyxl version.
 
 I also considered downgrading to 0.0.23 but xlrd is unmaintained and recommends openpyxl.
-
-Not sure what to do about this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/search/xlsxgrep/default.nix | 21 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 23 deletions(-)
+ delete mode 100644 pkgs/applications/search/xlsxgrep/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340582
-base-commit: 4376f02de6848f47dd5210d58418b303d514dde4
+diff --git a/pkgs/applications/search/xlsxgrep/default.nix b/pkgs/applications/search/xlsxgrep/default.nix
+deleted file mode 100644
+index 5c6ea6c54d60..000000000000
+--- a/pkgs/applications/search/xlsxgrep/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, python3Packages, fetchPypi }:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "xlsxgrep";
+-  version = "0.0.29";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-vgHNu7MVDjULoBiTkk74W8ZLJ02eds60XshTX3iLJGI=";
+-  };
+-
+-  pythonPath = with python3Packages; [ xlrd ];
+-
+-  meta = with lib; {
+-    maintainers = with maintainers; [ felixscheinost ];
+-    description = "CLI tool to search text in XLSX and XLS files. It works similarly to Unix/GNU Linux grep";
+-    mainProgram = "xlsxgrep";
+-    homepage = "https://github.com/zazuum/xlsxgrep";
+-    license = licenses.mit;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 394335eaee14..0ef43da71631 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1298,6 +1298,7 @@ mapAliases {
+   xenPackages = throw "The attributes in the xenPackages set have been promoted to the top-level. (xenPackages.xen_4_19 -> xen)";
+   xineLib = throw "'xineLib' has been renamed to/replaced by 'xine-lib'"; # Converted to throw 2024-10-17
+   xineUI = throw "'xineUI' has been renamed to/replaced by 'xine-ui'"; # Converted to throw 2024-10-17
++  xlsxgrep = throw "'xlsxgrep' has been dropped due to lack of maintenance."; # Added 2024-11-01
+   xmlada = gnatPackages.xmlada; # Added 2024-02-25
+   xmr-stak = throw "xmr-stak has been removed from nixpkgs because it was broken"; # Added 2024-07-15
+   xmake-core-sv = throw "'xmake-core-sv' has been removed, use 'libsv' instead"; # Added 2024-10-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d83cf7071a0..98d5c459ee62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33507,8 +33507,6 @@ with pkgs;
+ 
+   xfractint = callPackage ../applications/graphics/xfractint { };
+ 
+-  xlsxgrep = callPackage ../applications/search/xlsxgrep { };
+-
+   xmind = callPackage ../applications/misc/xmind { };
+ 
+   xneur = callPackage ../applications/misc/xneur { };

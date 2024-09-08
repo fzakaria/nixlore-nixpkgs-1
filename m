@@ -1,15 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "batonac" <batonac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutgen: 0.10.1 -> 0.11.0
-Date: Sun, 08 Sep 2024 01:54:51 +0000
-Message-ID: <340142.merged.1725760491@nixpkgs.nixlore.dev>
-In-Reply-To: <340142@nixpkgs.nixlore.dev>
-References: <340142@nixpkgs.nixlore.dev>
+Subject: Package request: php-vips
+Date: Sun, 08 Sep 2024 01:55:17 +0000
+Message-ID: <340415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340142
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340415
+X-GitHub-Login: batonac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 802849aee160118bcad712e6c36d735e4ce7a705.
+php binding for libvips
+
+**Metadata**
+
+* homepage URL: https://www.libvips.org/
+* source URL: https://github.com/libvips/php-vips
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340415

@@ -1,42 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: 86.0 -> 87.0
-Date: Sun, 08 Sep 2024 11:46:00 +0000
-Message-ID: <340503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: 86.0 -> 87.0
+Date: Sun, 08 Sep 2024 11:46:01 +0000
+Message-ID: <340503.patch.373587877f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <340503@nixpkgs.nixlore.dev>
+References: <340503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340503/commits/373587877f9c42651a31faabfb5c0c7842f574e5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bump
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/340503
-base-commit: efcc6731f45f5e46caaf491faa705a366f105404
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 79b16f06c6f1..aff2910784ed 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -49,13 +49,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mkvtoolnix";
+-  version = "86.0";
++  version = "87.0";
+ 
+   src = fetchFromGitLab {
+     owner = "mbunkus";
+     repo = "mkvtoolnix";
+     rev = "release-${version}";
+-    hash = "sha256-h9rVs4A7JihnCj15XUus9xMvShKWyYhJN/90v/fl0PE=";
++    hash = "sha256-UU57ZgH1sxCXspwfKXScw08aJYiv+k526U8q8N1tA+4=";
+   };
+ 
+   nativeBuildInputs = [

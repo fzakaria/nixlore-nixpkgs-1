@@ -1,56 +1,118 @@
-From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
+From: "Sam Parkinson" <sam@sam.today>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mecab-ko: init @ 0.9.2
-Date: Sun, 08 Sep 2024 07:52:23 +0000
-Message-ID: <340456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mecab-ko: init
+Date: Sun, 08 Sep 2024 07:52:24 +0000
+Message-ID: <340456.patch.e4e4fe4dcf64@nixpkgs.nixlore.dev>
+In-Reply-To: <340456@nixpkgs.nixlore.dev>
+References: <340456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340456/commits/e4e4fe4dcf645ac180d84b778adbd6764a209c0b
 X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the `mecab-ko` package, a Korean language fork of the `mecab` Japanese language analysis program.
-
-Example usage:
-```
-$ echo '안녕하세요' | mecab
-안녕	NNG,행위,T,안녕,*,*,*,*
-하	XSV,*,F,하,*,*,*,*
-세요	EP+EF,*,F,세요,Inflect,EP,EF,시/EP/*+어요/EF/*
-EOS
-```
-CC @auntieNeo (maintainer of the `mecab` japanese package).  I added this as a separate package, rather than inside `mecab`, since it uses a different upstreams.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/mecab-ko-dic/default.nix | 30 ++++++++++++++++++
+ pkgs/tools/text/mecab-ko/default.nix     | 39 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 +++
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/tools/text/mecab-ko-dic/default.nix
+ create mode 100644 pkgs/tools/text/mecab-ko/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340456
-base-commit: b2e7a1ffe8de45c96e2710e721af3e4afef0ca67
+diff --git a/pkgs/tools/text/mecab-ko-dic/default.nix b/pkgs/tools/text/mecab-ko-dic/default.nix
+new file mode 100644
+index 000000000000..7974324367e8
+--- /dev/null
++++ b/pkgs/tools/text/mecab-ko-dic/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchurl
++, mecab
++, lib
++}:
++
++stdenv.mkDerivation rec {
++  name = "mecab-ko-dic";
++  version = "2.1.1-20180720";
++
++  src = fetchurl {
++    url = "https://bitbucket.org/eunjeon/mecab-ko-dic/downloads/mecab-ko-dic-${version}.tar.gz";
++    hash = "sha256-/WLT1tj6hRRVKAZfq61NfLIPayIB5xvkCBpOlwGlszA=";
++  };
++
++  buildInputs = [ mecab ];
++
++  configureFlags = [
++    "--with-charset=utf8"
++    "--with-dicdir=${placeholder "out"}"
++  ];
++
++  meta = with lib; {
++    description = "Dictionary files for Mecab-ko (a morphological analyis system)";
++    homepage = "https://bitbucket.org/eunjeon/mecab-ko-dic";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ samdroid-apps ];
++  };
++}
+diff --git a/pkgs/tools/text/mecab-ko/default.nix b/pkgs/tools/text/mecab-ko/default.nix
+new file mode 100644
+index 000000000000..464a5e769169
+--- /dev/null
++++ b/pkgs/tools/text/mecab-ko/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, fetchFromBitbucket
++, mecab-ko-dic
++, lib
++}:
++
++stdenv.mkDerivation rec {
++  name = "mecab-ko";
++  version = "0.9.2";
++
++  src = (fetchFromBitbucket {
++    owner = "eunjeon";
++    repo = "mecab-ko";
++    rev = "release-${version}";
++    hash = "sha256-vZ7qQi/k5OXlaFSasKNF+I6VrWjvmqbq+A1tDFSww0w=";
++  });
++
++  postInstall = ''
++    mkdir -p $out/lib/mecab/dic
++    ln -s ${mecab-ko-dic} $out/lib/mecab/dic/mecab-ko-dic
++  '';
++
++  configureFlags = [ "--with-charset=utf8" ];
++
++  # mecab-ko uses several features that have been removed in C++17.
++  # Force the language mode to C++14, so that it can compile.
++  makeFlags = [ "CXXFLAGS=-std=c++14" ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A Korean morphological analyzer";
++    homepage = "https://bitbucket.org/eunjeon/mecab-ko";
++    license = with licenses; [ gpl2Only lgpl21Only bsd3 ];
++    platforms = platforms.unix;
++    mainProgram = "mecab";
++    maintainers = with maintainers; [ samdroid-apps ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7deff9c7b8c4..5fe082951ec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10192,6 +10192,10 @@ with pkgs;
+       };
+     };
+ 
++  mecab-ko-dic = callPackage ../tools/text/mecab-ko-dic { };
++
++  mecab-ko = callPackage ../tools/text/mecab-ko { };
++
+   mediawiki = callPackage ../servers/web-apps/mediawiki { };
+ 
+   mediawriter = callPackage ../tools/system/mediawriter { };

@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_duplicati:_2.0.7.1_=E2=86=92_2.0.8.1?=
-Date: Sun, 08 Sep 2024 23:22:10 +0000
-Message-ID: <340085.c2336859709@nixpkgs.nixlore.dev>
-In-Reply-To: <340085@nixpkgs.nixlore.dev>
-References: <340085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.6.2 -> 2.6.3
+Date: Sun, 08 Sep 2024 23:25:16 +0000
+Message-ID: <340259.c2336860546@nixpkgs.nixlore.dev>
+In-Reply-To: <340259@nixpkgs.nixlore.dev>
+References: <340259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340085#issuecomment-2336859709
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340259#issuecomment-2336860546
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir @starsep Done.
+Cherry-picked to staging-next for testing, built `passthru.tests` on macos 12 x86_64. Built `expat` including `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform` and `pkgsi686Linux` variants, nixos x86_64.

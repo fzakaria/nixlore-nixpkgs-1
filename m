@@ -1,23 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gex: refactor
-Date: Sun, 08 Sep 2024 08:48:37 +0000
-Message-ID: <339540.rc1749143374@nixpkgs.nixlore.dev>
-In-Reply-To: <339540.rc1746069116@nixpkgs.nixlore.dev>
-References: <339540@nixpkgs.nixlore.dev> <339540.rc1746069116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: init at 4.0.2
+Date: Sun, 08 Sep 2024 08:51:48 +0000
+Message-ID: <339059.c2336603685@nixpkgs.nixlore.dev>
+In-Reply-To: <339059@nixpkgs.nixlore.dev>
+References: <339059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339540#discussion_r1749143374
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339059#issuecomment-2336603685
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gex/package.nix b/pkgs/by-name/ge/gex/package.nix
-> @@ -29,9 +32,6 @@ rustPlatform.buildRustPackage rec {
->        darwin.apple_sdk.frameworks.Security
->      ];
->  
-> -  # force the libgit2-sys crate to use the system libgit2 library
-> -  LIBGIT2_NO_VENDOR = 1;
-
-https://github.com/Piturnah/gex/commit/f88aef530ab08e5a1c4bfed42f620f70f0bb9854
+Added `updateScript` (removed the `tests.version` again as ente-auth actually does not have any way to print the version).

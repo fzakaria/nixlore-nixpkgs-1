@@ -1,55 +1,205 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] box2d: 2.4.2 -> 3.1.0
-Date: Sun, 08 Sep 2024 08:54:26 +0000
-Message-ID: <340470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] box2d: move to pkgs/by-name
+Date: Sun, 08 Sep 2024 08:54:27 +0000
+Message-ID: <340470.patch.1710aeb1840c@nixpkgs.nixlore.dev>
+In-Reply-To: <340470@nixpkgs.nixlore.dev>
+References: <340470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470/commits/1710aeb1840c1df233db81aa46e4e76070e545ce
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelogs:
-- https://box2d.org/posts/2024/08/releasing-box2d-3.0/
-- https://box2d.org/documentation/md_release__notes__v310.html
-
-Diff: https://github.com/erincatto/box2d/compare/v2.4.2...v3.1.0
-
-cc @raskin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bo/box2d/package.nix            | 70 +++++++++++++++++
+ pkgs/development/libraries/box2d/default.nix | 81 --------------------
+ pkgs/top-level/all-packages.nix              |  9 ---
+ 3 files changed, 70 insertions(+), 90 deletions(-)
+ create mode 100644 pkgs/by-name/bo/box2d/package.nix
+ delete mode 100644 pkgs/development/libraries/box2d/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340470
-base-commit: ab3142603fdf73543a2bc99f05ad0ce6dd2f1dcb
+diff --git a/pkgs/by-name/bo/box2d/package.nix b/pkgs/by-name/bo/box2d/package.nix
+new file mode 100644
+index 000000000000..deb842eb92ce
+--- /dev/null
++++ b/pkgs/by-name/bo/box2d/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  libGLU,
++  libGL,
++  libglut,
++  libX11,
++  libXcursor,
++  libXinerama,
++  libXrandr,
++  xorgproto,
++  libXi,
++  pkg-config,
++  settingsFile ? "include/box2d/b2_settings.h",
++}:
++
++let
++  inherit (lib) cmakeBool optionals;
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "box2d";
++  version = "2.4.2";
++
++  src = fetchFromGitHub {
++    owner = "erincatto";
++    repo = "box2d";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-yvhpgiZpjTPeSY7Ma1bh4LwIokUUKB10v2WHlamL9D8=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libGL
++    libGLU
++    libX11
++    libXcursor
++    libXi
++    libXinerama
++    libXrandr
++    libglut
++    xorgproto
++  ];
++
++  cmakeFlags = [
++    (cmakeBool "BOX2D_BUILD_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
++  ];
++
++  prePatch = ''
++    substituteInPlace ${settingsFile}  \
++      --replace-fail 'b2_maxPolygonVertices	8' 'b2_maxPolygonVertices	15'
++  '';
++
++  # tests are broken on 2.4.2 and 2.3.x doesn't have tests: https://github.com/erincatto/box2d/issues/677
++  doCheck = lib.versionAtLeast finalAttrs.version "2.4.2";
++
++  meta = with lib; {
++    description = "2D physics engine";
++    homepage = "https://box2d.org/";
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.unix;
++    license = licenses.zlib;
++  };
++})
+diff --git a/pkgs/development/libraries/box2d/default.nix b/pkgs/development/libraries/box2d/default.nix
+deleted file mode 100644
+index 197d9313de27..000000000000
+--- a/pkgs/development/libraries/box2d/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  libGLU,
+-  libGL,
+-  libglut,
+-  libX11,
+-  libXcursor,
+-  libXinerama,
+-  libXrandr,
+-  xorgproto,
+-  libXi,
+-  pkg-config,
+-  Carbon,
+-  Cocoa,
+-  Kernel,
+-  OpenGL,
+-  settingsFile ? "include/box2d/b2_settings.h",
+-}:
+-
+-let
+-  inherit (lib) cmakeBool optionals;
+-
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "box2d";
+-  version = "2.4.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "erincatto";
+-    repo = "box2d";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-yvhpgiZpjTPeSY7Ma1bh4LwIokUUKB10v2WHlamL9D8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs =
+-    [
+-      libGLU
+-      libGL
+-      libglut
+-      libX11
+-      libXcursor
+-      libXinerama
+-      libXrandr
+-      xorgproto
+-      libXi
+-    ]
+-    ++ optionals stdenv.hostPlatform.isDarwin [
+-      Carbon
+-      Cocoa
+-      Kernel
+-      OpenGL
+-    ];
+-
+-  cmakeFlags = [
+-    (cmakeBool "BOX2D_BUILD_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
+-  ];
+-
+-  prePatch = ''
+-    substituteInPlace ${settingsFile}  \
+-      --replace-fail 'b2_maxPolygonVertices	8' 'b2_maxPolygonVertices	15'
+-  '';
+-
+-  # tests are broken on 2.4.2 and 2.3.x doesn't have tests: https://github.com/erincatto/box2d/issues/677
+-  doCheck = lib.versionAtLeast finalAttrs.version "2.4.2";
+-
+-  meta = with lib; {
+-    description = "2D physics engine";
+-    homepage = "https://box2d.org/";
+-    maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.unix;
+-    license = licenses.zlib;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e695a90ed900..df92e6596b8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9012,15 +9012,6 @@ with pkgs;
+     botan3
+     ;
+ 
+-  box2d = callPackage ../development/libraries/box2d {
+-    inherit (darwin.apple_sdk.frameworks)
+-      Carbon
+-      Cocoa
+-      Kernel
+-      OpenGL
+-      ;
+-  };
+-
+   c-ares = callPackage ../development/libraries/c-ares { };
+ 
+   c-aresMinimal = callPackage ../development/libraries/c-ares {

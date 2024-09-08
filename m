@@ -1,49 +1,129 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoekt: unstable-2022-11-09 -> 0-unstable-2024-09-05
-Date: Sun, 08 Sep 2024 23:37:38 +0000
-Message-ID: <340626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoekt: unstable-2022-11-09 -> 0-unstable-2024-09-05
+Date: Sun, 08 Sep 2024 23:37:39 +0000
+Message-ID: <340626.patch.2058db7fda72@nixpkgs.nixlore.dev>
+In-Reply-To: <340626@nixpkgs.nixlore.dev>
+References: <340626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340626/commits/2058db7fda72a83baa1d7966f3d4f24e9081f171
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also incorporate `nix-update-script`, so the update robot can prevent future bitrotting (there are no stable release tags at all.)
+Also incorporate `nix-update-script`, so the update robot can prevent future
+bitrotting (there are no stable release tags at all.)
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
+ pkgs/by-name/zo/zoekt/package.nix | 41 +++++++++++++++++++++++++++++++
+ pkgs/tools/text/zoekt/default.nix | 35 --------------------------
+ pkgs/top-level/all-packages.nix   |  4 ---
+ 3 files changed, 41 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/zo/zoekt/package.nix
+ delete mode 100644 pkgs/tools/text/zoekt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340626
-base-commit: c4dd50a721333638cd892872b0f4ad2da7643225
+diff --git a/pkgs/by-name/zo/zoekt/package.nix b/pkgs/by-name/zo/zoekt/package.nix
+new file mode 100644
+index 000000000000..afc6e099c0ad
+--- /dev/null
++++ b/pkgs/by-name/zo/zoekt/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, git
++, nix-update-script
++}:
++
++buildGoModule {
++  pname = "zoekt";
++  version = "0-unstable-2024-09-05";
++
++  src = fetchFromGitHub {
++    owner = "sourcegraph";
++    repo = "zoekt";
++    rev = "35dda3e212b7d7fb0df43dcbd88eb7a7b49ad9d8";
++    hash = "sha256-YdInCAq7h7iC1sfMekLgxqu3plUHr5Ku6FxyPKluQzw=";
++  };
++
++  vendorHash = "sha256-GPeMRL5zWVjJVYpFPnB211Gfm/IaqisP1s6RNaLvN6M=";
++
++  nativeCheckInputs = [
++    git
++  ];
++
++  preCheck = ''
++    export HOME=`mktemp -d`
++    git config --global --replace-all protocol.file.allow always
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version" "branch" ];
++  };
++
++  meta = {
++    description = "Fast trigram based code search";
++    homepage = "https://github.com/sourcegraph/zoekt";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    mainProgram = "zoekt";
++  };
++}
+diff --git a/pkgs/tools/text/zoekt/default.nix b/pkgs/tools/text/zoekt/default.nix
+deleted file mode 100644
+index 293ad7a0954c..000000000000
+--- a/pkgs/tools/text/zoekt/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, git
+-}:
+-buildGoModule {
+-  pname = "zoekt";
+-  version = "unstable-2022-11-09";
+-
+-  src = fetchFromGitHub {
+-    owner = "sourcegraph";
+-    repo = "zoekt";
+-    rev = "c4b18d3b44da94b3e7c9c94467d68c029666bb86";
+-    hash = "sha256-QtwOiBxBeFkhRfH3R2fP72b05Hc4+zt9njqCNVcprZ4=";
+-  };
+-
+-  vendorHash = "sha256-DiAqFJ8E5V0/eHztm92WVrf1XGPXmmOaVXaWHfQMn2k=";
+-
+-  nativeCheckInputs = [
+-    git
+-  ];
+-
+-  preCheck = ''
+-    export HOME=`mktemp -d`
+-    git config --global --replace-all protocol.file.allow always
+-  '';
+-
+-  meta = {
+-    description = "Fast trigram based code search";
+-    homepage = "https://github.com/sourcegraph/zoekt";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    mainProgram = "zoekt";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbdbc2d00bcc..73840f69aaea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7440,10 +7440,6 @@ with pkgs;
+ 
+   zeekscript = callPackage ../tools/security/zeekscript { };
+ 
+-  zoekt = callPackage ../tools/text/zoekt {
+-    buildGoModule = buildGo121Module;
+-  };
+-
+   zonemaster-cli = perlPackages.ZonemasterCLI;
+ 
+   zotero-translation-server = callPackage ../tools/misc/zotero-translation-server { };

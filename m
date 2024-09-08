@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elfutils: fix building for Microblaze
-Date: Sun, 08 Sep 2024 06:31:20 +0000
-Message-ID: <339053.merged.1725777080@nixpkgs.nixlore.dev>
-In-Reply-To: <339053@nixpkgs.nixlore.dev>
-References: <339053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/logrotate: harden systemd unit
+Date: Sun, 08 Sep 2024 07:10:17 +0000
+Message-ID: <339050.rc1749112501@nixpkgs.nixlore.dev>
+In-Reply-To: <339050.patch.01d0b0b68340@nixpkgs.nixlore.dev>
+References: <339050@nixpkgs.nixlore.dev> <339050.patch.01d0b0b68340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339053
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339050#discussion_r1749112501
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ad28bfd5ec47f873b7b789b46f668a470fffa665.
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -240,12 +240,55 @@ in
+> [...]
+> +        DevicePolicy = "closed";
+> +        LockPersonality = true;
+> +        MemoryDenyWriteExecute = true;
+> +        NoNewPrivileges = true;
+> +        PrivateDevices = true;
+> +        PrivateNetwork = true;
+> +        PrivateTemp = true;
+> +        PrivateTmp = true;
+
+A quick search suggests only the latter is used.

@@ -1,15 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 1.27.9 -> 1.27.10
-Date: Sun, 08 Sep 2024 22:02:54 +0000
-Message-ID: <334572.c2336838545@nixpkgs.nixlore.dev>
-In-Reply-To: <334572@nixpkgs.nixlore.dev>
-References: <334572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 1.27.9 -> 1.27.10
+Date: Sun, 08 Sep 2024 22:03:47 +0000
+Message-ID: <334571.c2336838772@nixpkgs.nixlore.dev>
+In-Reply-To: <334571@nixpkgs.nixlore.dev>
+References: <334571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334572#issuecomment-2336838545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334571#issuecomment-2336838772
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #340610
+Superseded by #340610

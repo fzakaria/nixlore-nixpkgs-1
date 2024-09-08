@@ -1,51 +1,67 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <git@tilpner.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: set system.stateVersion from the nixpkgs release, not version
-Date: Sun, 08 Sep 2024 11:22:27 +0000
-Message-ID: <340501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: set system.stateVersion from the nixpkgs release, not version
+Date: Sun, 08 Sep 2024 11:22:28 +0000
+Message-ID: <340501.patch.db11d8de841a@nixpkgs.nixlore.dev>
+In-Reply-To: <340501@nixpkgs.nixlore.dev>
+References: <340501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340501/commits/db11d8de841a185d67d66f3f146c45825673c1f3
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The nixpkgs/nixos version includes a suffix like "pre-git" or
+"pre676716.6f16e67b4921", which does not match the conventional
+"XX.YY" format of system.stateVersion.
 
-The nixpkgs/nixos version includes a suffix like "pre-git" or "pre676716.6f16e67b4921", which does not match the conventional "XX.YY" format of system.stateVersion.
-
-Unifying the format to "XX.YY" allows for (stricter) validation (see #317858), and the introduction in 3a5ff9a68c9dbb8b707555d44988575b3e9544bf was only concerned with silencing warnings, so the addition of the "pre.*" suffix into stateVersion was probably unintentional.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unifying the format to "XX.YY" allows for (stricter) validation (see #317858),
+and the introduction in 3a5ff9a68c9dbb8b707555d44988575b3e9544bf was
+only concerned with silencing warnings, so the addition of the "pre.*"
+suffix into stateVersion was probably unintentional.
 ---
+ flake.nix                          | 2 +-
+ nixos/release.nix                  | 2 +-
+ nixos/tests/systemd-machinectl.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340501
-base-commit: ca35a74bfb832f19bcd92f1912e31eec22f79cc4
+diff --git a/flake.nix b/flake.nix
+index bb7d0d5d4de3..b09b6a5a4a0b 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -64,7 +64,7 @@
+               boot.loader.grub.enable = false;
+               fileSystems."/".device = "nodev";
+               # See https://search.nixos.org/options?show=system.stateVersion&query=stateversion
+-              system.stateVersion = lib.versions.majorMinor lib.version; # DON'T do this in real configs!
++              system.stateVersion = lib.trivial.release; # DON'T do this in real configs!
+             })
+           ];
+         }).config.system.build.toplevel;
+diff --git a/nixos/release.nix b/nixos/release.nix
+index eeca73ea4c55..8a8c45f8f842 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -49,7 +49,7 @@ let
+     system.nixos.revision = nixpkgs.rev or nixpkgs.shortRev;
+ 
+     # At creation time we do not have state yet, so just default to latest.
+-    system.stateVersion = config.system.nixos.version;
++    system.stateVersion = config.system.nixos.release;
+   };
+ 
+   makeModules = module: rest: [ configuration versionModule module rest ];
+diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
+index 555a8bb43b30..40ea4905ec67 100644
+--- a/nixos/tests/systemd-machinectl.nix
++++ b/nixos/tests/systemd-machinectl.nix
+@@ -16,7 +16,7 @@ let
+ 
+     imports = [ ../modules/profiles/minimal.nix ];
+ 
+-    system.stateVersion = config.system.nixos.version;
++    system.stateVersion = config.system.nixos.release;
+   };
+ 
+   containerSystem = (import ../lib/eval-config.nix {

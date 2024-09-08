@@ -1,30 +1,27 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 6.9.0 -> 6.10.0
-Date: Sun, 08 Sep 2024 16:24:16 +0000
-Message-ID: <340480.r2288567281@nixpkgs.nixlore.dev>
-In-Reply-To: <340480@nixpkgs.nixlore.dev>
-References: <340480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langgraph-{sdk,checkpoint,checkpoint-postgres,checkpoint-sqlite} Sept. 6 2024 update
+Date: Sun, 08 Sep 2024 16:26:35 +0000
+Message-ID: <340224.rc1749285894@nixpkgs.nixlore.dev>
+In-Reply-To: <340224.rc1749124283@nixpkgs.nixlore.dev>
+References: <340224@nixpkgs.nixlore.dev> <340224.rc1749124283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340480#pullrequestreview-2288567281
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#discussion_r1749285894
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+> @@ -4,15 +4,17 @@
+> [...]
+>    fetchFromGitHub,
+>    langchain-core,
+> +  langgraph-sdk,
+>    poetry-core,
+>    pytest-asyncio,
+>    pytestCheckHook,
+>    pythonOlder,
+> +  writeScript,
 
-Looks good, works.
-
----
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- streamlink
-- streamlink-twitch-gui-bin
-- streamlink.dist
-- wtwitch
-
-Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
+Just a hunch, eh? Thank you. Fixed.

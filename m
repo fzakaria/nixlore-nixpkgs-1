@@ -1,29 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fireplace: init at 0-unstable-2020-02-02
-Date: Sun, 08 Sep 2024 00:00:11 +0000
-Message-ID: <340389.rc1749007752@nixpkgs.nixlore.dev>
-In-Reply-To: <340389.patch.6bf23634b286@nixpkgs.nixlore.dev>
-References: <340389@nixpkgs.nixlore.dev> <340389.patch.6bf23634b286@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 00:00:51 +0000
+Message-ID: <340389.r2288425283@nixpkgs.nixlore.dev>
+In-Reply-To: <340389@nixpkgs.nixlore.dev>
+References: <340389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340389#discussion_r1749007752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340389#pullrequestreview-2288425283
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fireplace/package.nix b/pkgs/by-name/fi/fireplace/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  pkgs,
-> +}:
-> +stdenv.mkDerivation {
-> +  pname = "fireplace";
-> +  version = "unstable-2020-02-02";
-
-```suggestion
-  version = "0-unstable-2020-02-02";
-```
+Changes requested.

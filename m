@@ -1,25 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.42.0 -> 0.43.0
-Date: Sun, 08 Sep 2024 19:50:40 +0000
-Message-ID: <340559.rc1749340415@nixpkgs.nixlore.dev>
-In-Reply-To: <340559.rc1749337856@nixpkgs.nixlore.dev>
-References: <340559@nixpkgs.nixlore.dev> <340559.rc1749337856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 2.2.3 -> 2.2.4
+Date: Sun, 08 Sep 2024 19:56:12 +0000
+Message-ID: <340567.merged.1725825372@nixpkgs.nixlore.dev>
+In-Reply-To: <340567@nixpkgs.nixlore.dev>
+References: <340567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340559#discussion_r1749340415
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340567
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-> @@ -164,9 +134,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ++ lib.optionals enableXWayland [
->        xorg.libxcb
->        xorg.libXdmcp
-> -      xorg.xcbutil
->        xorg.xcbutilerrors
-> -      xorg.xcbutilrenderutil
-> +      # xorg.xcbutilrenderutil
-
-Oh, I forgot to remove that. I was testing which packages were still needed.
+Merged into master as d0f7accc8069c9bea2989eac09dc9bd0201a0163.

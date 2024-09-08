@@ -1,49 +1,36 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "Steven Keuchel" <steven.keuchel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mosh, mtdutils: add skeuchel as maintainer
-Date: Sun, 08 Sep 2024 15:39:21 +0000
-Message-ID: <340540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add skeuchel
+Date: Sun, 08 Sep 2024 15:39:22 +0000
+Message-ID: <340540.patch.c1ced19fa906@nixpkgs.nixlore.dev>
+In-Reply-To: <340540@nixpkgs.nixlore.dev>
+References: <340540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340540/commits/c1ced19fa906981d9c4c7d8a5ba1ac6671fa96bf
 X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add myself as a maintainer to `mosh` and `mtdutils` which were orphaned in https://github.com/NixOS/nixpkgs/pull/330232. I use these myself on a regular basis.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340540
-base-commit: 2d562e9175b43a79ef657aa9d3f648631f8eb1c6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2aa4845b8096..b59da6033850 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19374,6 +19374,13 @@
+     githubId = 158321;
+     name = "Stewart Mackenzie";
+   };
++  skeuchel = {
++    name = "Steven Keuchel";
++    email = "steven.keuchel@gmail.com";
++    github = "skeuchel";
++    githubId = 617130;
++    keys = [ { fingerprint = "C4F7 46C7 B560 38D8 210F  0288 5877 DEE9 7428 557F"; } ];
++  };
+   skovati = {
+     github = "skovati";
+     githubId = 49844593;

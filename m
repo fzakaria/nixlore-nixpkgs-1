@@ -1,20 +1,19 @@
-From: "CryoMyst" <CryoMyst@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild` does not properly support subattributes
-Date: Sun, 08 Sep 2024 01:05:11 +0000
-Message-ID: <336082.c2336501569@nixpkgs.nixlore.dev>
-In-Reply-To: <336082@nixpkgs.nixlore.dev>
-References: <336082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortcat: 0.11.0 -> 0.11.4
+Date: Sun, 08 Sep 2024 01:08:40 +0000
+Message-ID: <336075.c2336502251@nixpkgs.nixlore.dev>
+In-Reply-To: <336075@nixpkgs.nixlore.dev>
+References: <336075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336082#issuecomment-2336501569
-X-GitHub-Login: CryoMyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336075#issuecomment-2336502251
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed https://github.com/NixOS/nixpkgs/pull/320462
-> '--flake' cannot be used with '--file' or '--attr'"
+Result of `nixpkgs-review pr 336075` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Would it make sense to extend it so this only works when --flake and --attr are specified together?
+  1 package built:
 
-`nixos-rebuild --flake . --attr nixosConfigurations.group.system`
+- shortcat

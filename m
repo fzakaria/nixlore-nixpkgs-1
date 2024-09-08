@@ -1,39 +1,39 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vid-stab: Add passthru.updateScript
-Date: Sun, 08 Sep 2024 03:24:59 +0000
-Message-ID: <340433.patch.79b51efca6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vid-stab: unstable-2022-05-30 -> 1.1.1-unstable-2024-06-15
+Date: Sun, 08 Sep 2024 03:25:00 +0000
+Message-ID: <340433.patch.eae3804a5439@nixpkgs.nixlore.dev>
 In-Reply-To: <340433@nixpkgs.nixlore.dev>
 References: <340433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340433/commits/79b51efca6b3a73dc676852e809fcb7e213ba9d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340433/commits/eae3804a543947474f4b4feeabd0b5215ef40a77
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vid-stab/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/vi/vid-stab/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vid-stab/package.nix b/pkgs/by-name/vi/vid-stab/package.nix
-index 0d05d7cbdbd2..ee00a7b1d4f0 100644
+index ee00a7b1d4f0..14efd75ea890 100644
 --- a/pkgs/by-name/vi/vid-stab/package.nix
 +++ b/pkgs/by-name/vi/vid-stab/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   llvmPackages,
-+  nix-update-script,
- }:
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation rec {
-@@ -21,6 +22,8 @@ stdenv.mkDerivation rec {
+   pname = "vid.stab";
+-  version = "unstable-2022-05-30";
++  version = "1.1.1-unstable-2024-06-15";
  
-   propagatedBuildInputs = lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
+   src = fetchFromGitHub {
+     owner = "georgmartius";
+     repo = pname;
+-    rev = "90c76aca2cb06c3ff6f7476a7cd6851b39436656";
+-    sha256 = "sha256-p1VRnkBeUpET3O2FmaJMyN5/EoSOQLdmRIVbzZcQaKY=";
++    rev = "8dff7ad3c10ac663745f2263037f6e42b993519c";
++    sha256 = "sha256-WqTNDGGAxP1pPZbZM6aU+2eJh+L0JqlOoySdx9ttoI8=";
+   };
  
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-   meta = with lib; {
-     description = "Video stabilization library";
-     homepage = "http://public.hronopik.de/vid.stab/";
+   nativeBuildInputs = [ cmake ];

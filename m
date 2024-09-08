@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "link2xt" <link2xt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nhost-cli: 1.23.0 -> 1.24.0
-Date: Sun, 08 Sep 2024 06:14:29 +0000
-Message-ID: <340448.patch.1b1dd47ca7bb@nixpkgs.nixlore.dev>
-In-Reply-To: <340448@nixpkgs.nixlore.dev>
-References: <340448@nixpkgs.nixlore.dev>
+Subject: tidal-hifi should be marked as unfree
+Date: Sun, 08 Sep 2024 06:28:59 +0000
+Message-ID: <340449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340448/commits/1b1dd47ca7bb4dd695294cdf78cda1f53a865ea8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340449
+X-GitHub-Login: link2xt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nhost-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/nh/nhost-cli/package.nix b/pkgs/by-name/nh/nhost-cli/package.nix
-index 1e06f0b0fe08..6d6dbbd29528 100644
---- a/pkgs/by-name/nh/nhost-cli/package.nix
-+++ b/pkgs/by-name/nh/nhost-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "nhost-cli";
--  version = "1.23.0";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "nhost";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-Xia45kNblGmU4i/CIHg/WOK3EJP1VUHenvLA4CGOY0U=";
-+    hash = "sha256-8kul3tiwEJF6Pu1os29MteeYP+85X9hH12MojMpW9bY=";
-   };
- 
-   vendorHash = null;
+Package tidal-hifi repackages .deb file:
+https://github.com/NixOS/nixpkgs/blob/574d1eac1c200690e27b8eb4e24887f8df7ac27c/pkgs/applications/audio/tidal-hifi/default.nix#L119
+
+.deb file is built using `+wvcus` flavour of Electron that includes proprietary Widevine DRM:
+https://github.com/Mastermindzh/tidal-hifi/blob/ef13933c66b9ef822b69d12c06db5ee4dcb5d4ba/build/electron-builder.base.yml#L4
+
+However the package is currently considered to be MIT-licensed simply because the source code of tidal-hifi is MIT-licensed. Built application is however non-free.
+
+### Notify maintainers
+
+@qbit @spikespaz 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340449

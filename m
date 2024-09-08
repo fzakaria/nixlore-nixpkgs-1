@@ -1,46 +1,44 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] nixos/specialisation: add isSpecialisation option to know if we're a specialisation
-Date: Sun, 08 Sep 2024 05:30:12 +0000
-Message-ID: <340445.patch.7771e0b9438e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] nixos/tests: don't include switch-to-configuration in DUT by default
+Date: Sun, 08 Sep 2024 05:30:13 +0000
+Message-ID: <340445.patch.4cfbbb3c1ded@nixpkgs.nixlore.dev>
 In-Reply-To: <340445@nixpkgs.nixlore.dev>
 References: <340445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445/commits/7771e0b9438e78b0e47574d1d09d9ec9fd5898e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445/commits/4cfbbb3c1ded303eccb09d53319dfb1cd862bfdc
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/no-clone.nix       | 1 +
- nixos/modules/system/activation/specialisation.nix | 6 ++++++
- 2 files changed, 7 insertions(+)
+ nixos/lib/testing/nixos-test-base.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/activation/no-clone.nix b/nixos/modules/system/activation/no-clone.nix
-index 912420347dc0..32ff54688bd9 100644
---- a/nixos/modules/system/activation/no-clone.nix
-+++ b/nixos/modules/system/activation/no-clone.nix
-@@ -5,4 +5,5 @@ with lib;
- {
-   boot.loader.grub.device = mkOverride 0 "nodev";
-   specialisation = mkOverride 0 {};
-+  isSpecialisation = mkOverride 0 true;
- }
-diff --git a/nixos/modules/system/activation/specialisation.nix b/nixos/modules/system/activation/specialisation.nix
-index fdab287802fa..41491b67ff03 100644
---- a/nixos/modules/system/activation/specialisation.nix
-+++ b/nixos/modules/system/activation/specialisation.nix
-@@ -23,6 +23,12 @@ let
+diff --git a/nixos/lib/testing/nixos-test-base.nix b/nixos/lib/testing/nixos-test-base.nix
+index d76a25361f8c..65fe15c6162e 100644
+--- a/nixos/lib/testing/nixos-test-base.nix
++++ b/nixos/lib/testing/nixos-test-base.nix
+@@ -3,7 +3,7 @@
+ # even in `inheritParentConfig = false` specialisations.
+ { lib, ... }:
+ let
+-  inherit (lib) mkForce;
++  inherit (lib) mkDefault mkForce;
  in
  {
-   options = {
-+    isSpecialisation = mkOption {
-+      type = lib.types.bool;
-+      internal = true;
-+      default = false;
-+      description = "Whether this system is a specialisation of another.";
-+    };
- 
-     specialisation = mkOption {
-       default = { };
+   imports = [
+@@ -22,6 +22,11 @@ in
+         label = mkForce "test";
+       };
+     }
+-
++    ({ config, ... }: {
++      # Don't pull in switch-to-configuration by default, except when specialisations are involved.
++      # This is mostly a Hydra optimization, so we don't rebuild all the tests every time switch-to-configuration-ng changes.
++      key = "no-switch-to-configuration";
++      system.switch.enable = mkDefault (config.isSpecialisation || config.specialisation != {});
++    })
+   ];
+ }

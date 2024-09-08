@@ -1,48 +1,116 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pypiserver: refactor
-Date: Sun, 08 Sep 2024 12:14:39 +0000
-Message-ID: <340506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pypiserver: refactor
+Date: Sun, 08 Sep 2024 12:14:40 +0000
+Message-ID: <340506.patch.7f3ba3ba697a@nixpkgs.nixlore.dev>
+In-Reply-To: <340506@nixpkgs.nixlore.dev>
+References: <340506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340506/commits/7f3ba3ba697ad69b5e728ec563e1c979a63affc9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/270848604)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pypiserver/default.nix     | 36 ++++++++++---------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340506
-base-commit: adcae9711281a04fddc31d850a3c33c197e018af
+diff --git a/pkgs/development/python-modules/pypiserver/default.nix b/pkgs/development/python-modules/pypiserver/default.nix
+index e403e7394cbc..563f0311ee94 100644
+--- a/pkgs/development/python-modules/pypiserver/default.nix
++++ b/pkgs/development/python-modules/pypiserver/default.nix
+@@ -1,13 +1,14 @@
+ {
+   lib,
+   buildPythonPackage,
++  distutils,
+   fetchFromGitHub,
+   passlib,
+   pip,
+   pytestCheckHook,
+   pythonOlder,
+-  setuptools,
+   setuptools-git,
++  setuptools,
+   twine,
+   watchdog,
+   webtest,
+@@ -17,30 +18,41 @@
+ buildPythonPackage rec {
+   pname = "pypiserver";
+   version = "2.0.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "pypiserver";
++    repo = "pypiserver";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-Eh/3URt7pcJhoDDLRP8iHyjlPsE5E9M/0Hixqi5YNdg=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-git
+     wheel
+   ];
+ 
+-  propagatedBuildInputs = [ pip ];
++  dependencies = [
++    distutils
++    pip
++  ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     passlib = [ passlib ];
+     cache = [ watchdog ];
+   };
+ 
++  nativeCheckInputs = [
++    pip
++    pytestCheckHook
++    setuptools
++    twine
++    webtest
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++
+   __darwinAllowLocalNetworking = true;
+ 
+   # Tests need these permissions in order to use the FSEvents API on macOS.
+@@ -52,14 +64,6 @@ buildPythonPackage rec {
+     export HOME=$TMPDIR
+   '';
+ 
+-  nativeCheckInputs = [
+-    pip
+-    pytestCheckHook
+-    setuptools
+-    twine
+-    webtest
+-  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+-
+   disabledTests = [
+     # Fails to install the package
+     "test_hash_algos"
+@@ -76,7 +80,6 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Minimal PyPI server for use with pip/easy_install";
+-    mainProgram = "pypi-server";
+     homepage = "https://github.com/pypiserver/pypiserver";
+     changelog = "https://github.com/pypiserver/pypiserver/releases/tag/v${version}";
+     license = with licenses; [
+@@ -84,5 +87,6 @@ buildPythonPackage rec {
+       zlib
+     ];
+     maintainers = with maintainers; [ austinbutler ];
++    mainProgram = "pypi-server";
+   };
+ }

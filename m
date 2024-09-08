@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3PackagesWithNumpy2: init
-Date: Sun, 08 Sep 2024 22:12:48 +0000
-Message-ID: <339657.c2336841656@nixpkgs.nixlore.dev>
-In-Reply-To: <339657@nixpkgs.nixlore.dev>
-References: <339657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manilaclient: 4.9.1 -> 5.0.0
+Date: Sun, 08 Sep 2024 22:20:24 +0000
+Message-ID: <339574.c2336843545@nixpkgs.nixlore.dev>
+In-Reply-To: <339574@nixpkgs.nixlore.dev>
+References: <339574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339657#issuecomment-2336841656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339574#issuecomment-2336843545
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 339574` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790/7
+  4 packages built:
+
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- openstackclient-full
+- openstackclient-full.dist

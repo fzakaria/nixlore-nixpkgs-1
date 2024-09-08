@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wasm-pack_0.12.1_=E2=86=92_0.13.0?=
-Date: Sat, 07 Sep 2024 23:12:06 +0000
-Message-ID: <328228.closed.1725750726@nixpkgs.nixlore.dev>
-In-Reply-To: <328228@nixpkgs.nixlore.dev>
-References: <328228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2024.03 -> 2024.06
+Date: Sun, 08 Sep 2024 05:14:42 +0000
+Message-ID: <328215.r2288451048@nixpkgs.nixlore.dev>
+In-Reply-To: <328215@nixpkgs.nixlore.dev>
+References: <328215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328228
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328215#pullrequestreview-2288451048
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>

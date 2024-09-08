@@ -1,226 +1,87 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] box2d: 2.4.2 -> 3.1.0
-Date: Sun, 08 Sep 2024 08:54:28 +0000
-Message-ID: <340470.patch.ebd1be41800c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] qt6Packages.qmlbox2d: unstable-2022-08-25 -> 0-unstable-2024-04-15
+Date: Sun, 08 Sep 2024 08:54:29 +0000
+Message-ID: <340470.patch.3ec60797a5c9@nixpkgs.nixlore.dev>
 In-Reply-To: <340470@nixpkgs.nixlore.dev>
 References: <340470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470/commits/ebd1be41800cb26de0b2159c3ffb64a23d760bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470/commits/3ec60797a5c9eed73e274b9bd0c5fd057588b373
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/erincatto/box2d/compare/v2.4.2...v3.1.0
-
-Changelog: https://box2d.org/documentation/md_release__notes__v310.html
 ---
- .../bo/box2d/cmake_dont_fetch_enkits.patch    | 16 ++++
- .../cmake_use_system_glfw_and_imgui.patch     | 54 ++++++++++++++
- pkgs/by-name/bo/box2d/package.nix             | 73 +++++++++++++------
- 3 files changed, 122 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/by-name/bo/box2d/cmake_dont_fetch_enkits.patch
- create mode 100644 pkgs/by-name/bo/box2d/cmake_use_system_glfw_and_imgui.patch
+ .../libraries/qmlbox2d/default.nix            | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/bo/box2d/cmake_dont_fetch_enkits.patch b/pkgs/by-name/bo/box2d/cmake_dont_fetch_enkits.patch
-new file mode 100644
-index 000000000000..aa685fb71f14
---- /dev/null
-+++ b/pkgs/by-name/bo/box2d/cmake_dont_fetch_enkits.patch
-@@ -0,0 +1,16 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 8c1390e..791d3b7 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -83,10 +83,7 @@ if(PROJECT_IS_TOP_LEVEL)
-+ 		# Used in tests and samples
-+ 		FetchContent_Declare(
-+ 			enkits
-+-			GIT_REPOSITORY https://github.com/dougbinks/enkiTS.git
-+-			GIT_TAG master
-+-			GIT_SHALLOW TRUE
-+-			GIT_PROGRESS TRUE
-++			URL @enkits_src@
-+ 		)
-+ 		FetchContent_MakeAvailable(enkits)
-+ 	endif()
-diff --git a/pkgs/by-name/bo/box2d/cmake_use_system_glfw_and_imgui.patch b/pkgs/by-name/bo/box2d/cmake_use_system_glfw_and_imgui.patch
-new file mode 100644
-index 000000000000..dd76023882df
---- /dev/null
-+++ b/pkgs/by-name/bo/box2d/cmake_use_system_glfw_and_imgui.patch
-@@ -0,0 +1,54 @@
-+diff --git a/samples/CMakeLists.txt b/samples/CMakeLists.txt
-+index 5020345..97af8c6 100644
-+--- a/samples/CMakeLists.txt
-++++ b/samples/CMakeLists.txt
-+@@ -17,47 +17,12 @@ set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "GLFW Examples")
-+ set(GLFW_BUILD_TESTS OFF CACHE BOOL "GLFW Tests")
-+ set(GLFW_INSTALL OFF CACHE BOOL "GLFW Install")
-+ 
-+-FetchContent_Declare(
-+-	glfw
-+-	GIT_REPOSITORY https://github.com/glfw/glfw.git
-+-	GIT_TAG 3.4
-+-	GIT_SHALLOW TRUE
-+-	GIT_PROGRESS TRUE
-+-)
-+-FetchContent_MakeAvailable(glfw)
-++find_package(glfw)
-+ 
-+ # imgui and glfw backend for GUI
-+ # https://gist.github.com/jeffamstutz/992723dfabac4e3ffff265eb71a24cd9
-+ # Modified to pin to a specific imgui release
-+-FetchContent_Populate(imgui
-+-	URL https://github.com/ocornut/imgui/archive/refs/tags/v1.91.3.zip
-+-	SOURCE_DIR ${CMAKE_SOURCE_DIR}/build/imgui
-+-)
-+-
-+-set(IMGUI_DIR ${CMAKE_SOURCE_DIR}/build/imgui)
-+-
-+-add_library(imgui STATIC
-+-	${IMGUI_DIR}/imconfig.h
-+-	${IMGUI_DIR}/imgui.h
-+-
-+-	${IMGUI_DIR}/imgui.cpp
-+-	${IMGUI_DIR}/imgui_draw.cpp
-+-	${IMGUI_DIR}/imgui_demo.cpp
-+-	${IMGUI_DIR}/imgui_tables.cpp
-+-	${IMGUI_DIR}/imgui_widgets.cpp
-+-
-+-	${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
-+-	${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
-+-)
-+-
-+-target_link_libraries(imgui PUBLIC glfw glad)
-+-target_include_directories(imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
-+-target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_OBSOLETE_FUNCTIONS)
-+-set_target_properties(imgui PROPERTIES
-+-	CXX_STANDARD 20
-+-    CXX_STANDARD_REQUIRED YES
-+-    CXX_EXTENSIONS NO
-+-)
-++find_package(imgui)
-+ 
-+ # jsmn for json
-+ set(JSMN_DIR ${CMAKE_SOURCE_DIR}/extern/jsmn)
-diff --git a/pkgs/by-name/bo/box2d/package.nix b/pkgs/by-name/bo/box2d/package.nix
-index deb842eb92ce..8b29fa3afa45 100644
---- a/pkgs/by-name/bo/box2d/package.nix
-+++ b/pkgs/by-name/bo/box2d/package.nix
-@@ -2,42 +2,76 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+
-+  substituteAll,
-+
-+  # nativeBuildInputs
+diff --git a/pkgs/development/libraries/qmlbox2d/default.nix b/pkgs/development/libraries/qmlbox2d/default.nix
+index 5f6cf45351f2..3a1552d6596a 100644
+--- a/pkgs/development/libraries/qmlbox2d/default.nix
++++ b/pkgs/development/libraries/qmlbox2d/default.nix
+@@ -7,20 +7,23 @@
    cmake,
-+  pkg-config,
-+
-+  # buildInputs
-+  glfw3,
-+  imgui,
-   libGLU,
--  libGL,
--  libglut,
-   libX11,
-   libXcursor,
-+  libXi,
-   libXinerama,
-   libXrandr,
-+  libglut,
-   xorgproto,
--  libXi,
--  pkg-config,
--  settingsFile ? "include/box2d/b2_settings.h",
-+
-+  nix-update-script,
+   pkg-config,
+   box2d,
++  unstableGitUpdater,
  }:
  
  let
--  inherit (lib) cmakeBool optionals;
-+  inherit (lib) cmakeBool;
+   inherit (lib) cmakeBool;
  
+   # 2.3.1 is the only supported version
+-  box2d' = (box2d.override { settingsFile = "Box2D/Common/b2Settings.h"; }).overrideAttrs (old: rec {
++  box2d' = box2d.overrideAttrs (old: rec {
+     version = "2.3.1";
+     src = fetchFromGitHub {
+       owner = "erincatto";
+       repo = "box2d";
+-      rev = "v${version}";
++      tag = "v${version}";
+       hash = "sha256-Z2J17YMzQNZqABIa5eyJDT7BWfXveymzs+DWsrklPIs=";
+     };
++    patches = [ ];
++    postPatch = "";
+     sourceRoot = "${src.name}/Box2D";
+     cmakeFlags = old.cmakeFlags or [ ] ++ [
+       (cmakeBool "BOX2D_INSTALL" true)
+@@ -32,13 +35,13 @@ let
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "box2d";
--  version = "2.4.2";
-+  version = "3.1.0";
+ stdenv.mkDerivation {
+   pname = "qml-box2d";
+-  version = "unstable-2022-08-25";
++  version = "0-unstable-2024-04-15";
  
    src = fetchFromGitHub {
-     owner = "erincatto";
-     repo = "box2d";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-yvhpgiZpjTPeSY7Ma1bh4LwIokUUKB10v2WHlamL9D8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QTSU1+9x8GoUK3hlTDMh43fc4vbNfFR7syt6xVHIuPs=";
+     owner = "qml-box2d";
+     repo = "qml-box2d";
+-    rev = "0bb88a6f871eef72b3b9ded9329c15f1da1f4fd7";
+-    hash = "sha256-sfSVetpHIAIujpgjvRScAkJRlQQYjQ/yQrkWvp7Yu0s=";
++    rev = "3a85439726d1ac4d082308feba45f23859ba71e0";
++    hash = "sha256-lTgzPJWSwNfPRj5Lc63C69o4ILuyhVRLvltTo5E7yq0=";
    };
  
-+  patches = [
-+    # prevent CMake from trying to download some libraries from the internet
-+    (substituteAll {
-+      src = ./cmake_dont_fetch_enkits.patch;
-+      enkits_src = fetchFromGitHub {
-+        owner = "dougbinks";
-+        repo = "enkiTS";
-+        rev = "686d0ec31829e0d9e5edf9ceb68c40f9b9b20ea9";
-+        hash = "sha256-CerLj/WY+J3mrMvv7dGmZltjAM9v5C/IY4X+Ph78HVs=";
-+      };
-+    })
-+    ./cmake_use_system_glfw_and_imgui.patch
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optionals stdenv.cc.isGNU [
-+      # error: '*(float *)((char *)&localPointA + offsetof(b2Vec2, y))' may be used uninitialized
-+      "-Wno-error=maybe-uninitialized"
-+    ]
-+  );
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+   dontWrapQtApps = true;
+@@ -58,11 +61,17 @@ stdenv.mkDerivation {
+     (cmakeBool "USE_SYSTEM_BOX2D" true)
    ];
- 
-   buildInputs = [
--    libGL
-+    glfw3
-+    (imgui.override {
-+      # GLFW backend is disabled by default on darwin but box2d imports it unconditionally
-+      # https://github.com/erincatto/box2d/blob/v3.1.0/samples/main.cpp#L28
-+      IMGUI_BUILD_GLFW_BINDING = true;
-+    })
-     libGLU
-     libX11
-     libXcursor
-@@ -52,19 +86,16 @@ stdenv.mkDerivation (finalAttrs: {
-     (cmakeBool "BOX2D_BUILD_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
- 
--  prePatch = ''
--    substituteInPlace ${settingsFile}  \
--      --replace-fail 'b2_maxPolygonVertices	8' 'b2_maxPolygonVertices	15'
--  '';
--
--  # tests are broken on 2.4.2 and 2.3.x doesn't have tests: https://github.com/erincatto/box2d/issues/677
--  doCheck = lib.versionAtLeast finalAttrs.version "2.4.2";
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
  
 -  meta = with lib; {
++  passthru = {
++    updateScript = unstableGitUpdater {
++      hardcodeZeroVersion = true;
++    };
++  };
++
 +  meta = {
-     description = "2D physics engine";
-     homepage = "https://box2d.org/";
--    maintainers = with maintainers; [ raskin ];
--    platforms = platforms.unix;
+     description = "QML plugin for Box2D engine";
+     homepage = "https://github.com/qml-box2d/qml-box2d";
+-    maintainers = with maintainers; [ guibou ];
+-    platforms = platforms.linux;
 -    license = licenses.zlib;
-+    changelog = "https://github.com/erincatto/box2d/releases/tag/v${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ raskin ];
-+    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ guibou ];
++    platforms = lib.platforms.linux;
 +    license = lib.licenses.zlib;
    };
- })
+ }

@@ -1,17 +1,32 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2024.2 -> 2024.3
-Date: Sun, 08 Sep 2024 10:19:12 +0000
-Message-ID: <340350.r2288498377@nixpkgs.nixlore.dev>
-In-Reply-To: <340350@nixpkgs.nixlore.dev>
-References: <340350@nixpkgs.nixlore.dev>
+Subject: Package request: SuperHTML
+Date: Sun, 08 Sep 2024 10:21:05 +0000
+Message-ID: <340482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340350#pullrequestreview-2288498377
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340482
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+SuperHTML: HTML Language Server and Templating Language Library
+
+**Metadata**
+
+* homepage URL: https://github.com/kristoff-it/superhtml
+* source URL: https://github.com/kristoff-it/superhtml
+* license: mit
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340482

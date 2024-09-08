@@ -1,65 +1,33 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] cuda-modules: refactor appending cmakeFlags in setup hook
-Date: Sun, 08 Sep 2024 20:27:56 +0000
-Message-ID: <340592.patch.4153e8f02f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] netbsd: use env. to pass RENAME environment variable
+Date: Sun, 08 Sep 2024 20:27:57 +0000
+Message-ID: <340592.patch.01126ae1e702@nixpkgs.nixlore.dev>
 In-Reply-To: <340592@nixpkgs.nixlore.dev>
 References: <340592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340592/commits/4153e8f02f3f8490f209f9276e667ccbd8797397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340592/commits/01126ae1e7026b2f2690579c55fdc65fa93897b2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cudaPackages already builts with structuredAttrs, but the cmakeFlags+=
-pattern incorrectly appends the additional flags to the first array
-argument with a space - which is now part of that argument itself since
-#318614, which added support for structuredAttrs to cmake.
+This is required to test netbsd.compat with structuredAttrs turned on
+once the setup hooks support it.
 ---
- .../cuda-modules/setup-hooks/setup-cuda-hook.sh       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh
-index 6e57c7b1072e..7799d72873a0 100644
---- a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh
-+++ b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh
-@@ -54,7 +54,8 @@ setupCUDAToolkit_ROOT() {
-         fi
-     done
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix b/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix
+index 40113028bbf1..56db4901c6a8 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix
+@@ -74,7 +74,7 @@ mkDerivation (
+         # Makefiles only invoke `$OBJCOPY -x/-X`, so cctools strip works here.
+         "OBJCOPY=${cctools}/bin/strip"
+       ];
+-    RENAME = "-D";
++    env.RENAME = "-D";
  
--    export cmakeFlags+=" -DCUDAToolkit_INCLUDE_DIR=$CUDAToolkit_INCLUDE_DIR -DCUDAToolkit_ROOT=$CUDAToolkit_ROOT"
-+    appendToVar cmakeFlags "-DCUDAToolkit_INCLUDE_DIR=$CUDAToolkit_INCLUDE_DIR"
-+    appendToVar cmakeFlags "-DCUDAToolkit_ROOT=$CUDAToolkit_ROOT"
- }
- preConfigureHooks+=(setupCUDAToolkit_ROOT)
- 
-@@ -72,8 +73,8 @@ setupCUDAToolkitCompilers() {
-     # https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html
-     # https://cmake.org/cmake/help/latest/variable/CMAKE_CUDA_HOST_COMPILER.html
- 
--    export cmakeFlags+=" -DCUDA_HOST_COMPILER=@ccFullPath@"
--    export cmakeFlags+=" -DCMAKE_CUDA_HOST_COMPILER=@ccFullPath@"
-+    appendToVar cmakeFlags "-DCUDA_HOST_COMPILER=@ccFullPath@"
-+    appendToVar cmakeFlags "-DCMAKE_CUDA_HOST_COMPILER=@ccFullPath@"
- 
-     # For non-CMake projects:
-     # We prepend --compiler-bindir to nvcc flags.
-@@ -85,7 +86,7 @@ setupCUDAToolkitCompilers() {
-       export CUDAHOSTCXX="@ccFullPath@";
-     fi
- 
--    export NVCC_PREPEND_FLAGS+=" --compiler-bindir=@ccRoot@/bin"
-+    appendToVar NVCC_PREPEND_FLAGS "--compiler-bindir=@ccRoot@/bin"
- 
-     # NOTE: We set -Xfatbin=-compress-all, which reduces the size of the compiled
-     #   binaries. If binaries grow over 2GB, they will fail to link. This is a problem for us, as
-@@ -94,7 +95,7 @@ setupCUDAToolkitCompilers() {
-     #
-     # @SomeoneSerge: original comment was made by @ConnorBaker in .../cudatoolkit/common.nix
-     if [[ -z "${dontCompressFatbin-}" ]]; then
--        export NVCC_PREPEND_FLAGS+=" -Xfatbin=-compress-all"
-+        appendToVar NVCC_PREPEND_FLAGS "-Xfatbin=-compress-all"
-     fi
- }
- preConfigureHooks+=(setupCUDAToolkitCompilers)
+     passthru.tests = {
+       netbsd-install = install;

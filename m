@@ -1,29 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/localsend: add package option & allow udp port
-Date: Sun, 08 Sep 2024 02:08:35 +0000
-Message-ID: <333485.rc1749039053@nixpkgs.nixlore.dev>
-In-Reply-To: <333485.patch.0b097987fe34@nixpkgs.nixlore.dev>
-References: <333485@nixpkgs.nixlore.dev> <333485.patch.0b097987fe34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1fps: init at 0.1.10
+Date: Sun, 08 Sep 2024 02:58:17 +0000
+Message-ID: <333281.rc1749049628@nixpkgs.nixlore.dev>
+In-Reply-To: <333281.patch.68457546c32a@nixpkgs.nixlore.dev>
+References: <333281@nixpkgs.nixlore.dev> <333281.patch.68457546c32a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333485#discussion_r1749039053
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333281#discussion_r1749049628
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/localsend.nix b/nixos/modules/programs/localsend.nix
-> @@ -12,14 +12,19 @@ in
->    options.programs.localsend = {
->      enable = lib.mkEnableOption "localsend, an open source cross-platform alternative to AirDrop";
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -547,6 +547,13 @@ lib.mapAttrs mkLicense ({
+>      redistributable = true;
+>    };
 >  
-> -    openFirewall = lib.mkEnableOption "opening the firewall port ${toString firewallPort} for receiving files" // {
-> -      default = true;
-> -    };
-> +    package = lib.mkPackageOption pkgs "localsend" { };
+> +  fsl11Asl20 = {
+> +    fullName = "Functional Source License, Version 1.1, Apache 2.0 Future License";
+> +    url = "Functional Source License, Version 1.1, MIT Future License";
 
-What's the point?
-
-> **Note**: You shouldn’t necessarily make package options for all of your modules. You can always overwrite a specific package throughout nixpkgs by using [nixpkgs overlays](https://nixos.org/manual/nixpkgs/stable/#chap-overlays).
-
-https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/development/option-declarations.section.md#mkpackageoption-sec-option-declarations-util-mkpackageoption
+url??

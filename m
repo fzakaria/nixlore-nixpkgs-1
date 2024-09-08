@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.39-unstable-2024-08-22 -> 1.40
+Subject: Re: [PATCH 0/1] misconfig-mapper: 1.8.3 -> 1.8.4
 Date: Sun, 08 Sep 2024 07:56:30 +0000
-Message-ID: <340290.r2288473228@nixpkgs.nixlore.dev>
-In-Reply-To: <340290@nixpkgs.nixlore.dev>
-References: <340290@nixpkgs.nixlore.dev>
+Message-ID: <340411.merged.1725782190@nixpkgs.nixlore.dev>
+In-Reply-To: <340411@nixpkgs.nixlore.dev>
+References: <340411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340290#pullrequestreview-2288473228
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340411
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as d5b097a3308253cc0d4d44aafe145b3933455d85.

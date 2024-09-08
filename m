@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: disable libbsd when unavailable
-Date: Sun, 08 Sep 2024 06:32:07 +0000
-Message-ID: <332196.merged.1725777127@nixpkgs.nixlore.dev>
-In-Reply-To: <332196@nixpkgs.nixlore.dev>
-References: <332196@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-bandcamp / python3-urllib3: connect to bandcamp.com gets error 403
+Date: Sun, 08 Sep 2024 11:38:26 +0000
+Message-ID: <332223.c2336652300@nixpkgs.nixlore.dev>
+In-Reply-To: <332223@nixpkgs.nixlore.dev>
+References: <332223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332196
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332223#issuecomment-2336652300
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 808d4738b9846095868d850c877b865221de9c2c.
+using https://gist.github.com/woffs/083f57f6cd0f4bfe49a6e97e1eb2ed60 and
+`
+extensionPackages = with pkgs; [ (mopidy-bandcamp.overrideAttrs (o: { patches = ./bandcamp.patch; })) ];
+`

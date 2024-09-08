@@ -1,407 +1,367 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] gscan2pdf: migrate to `pkgs/by-name` overlay
-Date: Sun, 08 Sep 2024 18:11:19 +0000
-Message-ID: <340566.patch.e2c2aae222d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] libtiff: migrate to `pkgs/by-name` overlay
+Date: Sun, 08 Sep 2024 18:11:20 +0000
+Message-ID: <340566.patch.6a6a191d00ef@nixpkgs.nixlore.dev>
 In-Reply-To: <340566@nixpkgs.nixlore.dev>
 References: <340566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340566/commits/e2c2aae222d423938f0925360d65ab4f1f467c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340566/commits/6a6a191d00ef20a836be34ac5a8ce6fbe1dbb640
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/gscan2pdf/default.nix            | 140 ------------------
- .../graphics/gscan2pdf/image-utf8-fix.patch   |  32 ----
- .../by-name/gs/gscan2pdf/image-utf8-fix.patch |  32 ++++
- pkgs/by-name/gs/gscan2pdf/package.nix         | 140 ++++++++++++++++++
+ pkgs/by-name/li/libtiff/headers.patch         |  16 +++
+ pkgs/by-name/li/libtiff/package.nix           | 107 ++++++++++++++++++
+ pkgs/by-name/li/libtiff/rename-version.patch  |  21 ++++
+ .../development/libraries/libtiff/default.nix | 107 ------------------
+ .../libraries/libtiff/headers.patch           |  16 ---
+ .../libraries/libtiff/rename-version.patch    |  21 ----
  pkgs/top-level/all-packages.nix               |   2 -
- 5 files changed, 172 insertions(+), 174 deletions(-)
- delete mode 100644 pkgs/applications/graphics/gscan2pdf/default.nix
- delete mode 100644 pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch
- create mode 100644 pkgs/by-name/gs/gscan2pdf/image-utf8-fix.patch
- create mode 100644 pkgs/by-name/gs/gscan2pdf/package.nix
+ 7 files changed, 144 insertions(+), 146 deletions(-)
+ create mode 100644 pkgs/by-name/li/libtiff/headers.patch
+ create mode 100644 pkgs/by-name/li/libtiff/package.nix
+ create mode 100644 pkgs/by-name/li/libtiff/rename-version.patch
+ delete mode 100644 pkgs/development/libraries/libtiff/default.nix
+ delete mode 100644 pkgs/development/libraries/libtiff/headers.patch
+ delete mode 100644 pkgs/development/libraries/libtiff/rename-version.patch
 
-diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-deleted file mode 100644
-index 62acb1713c17..000000000000
---- a/pkgs/applications/graphics/gscan2pdf/default.nix
-+++ /dev/null
-@@ -1,140 +0,0 @@
--{ lib, fetchurl, perlPackages, wrapGAppsHook3,
--  # libs
--  librsvg, sane-backends, sane-frontends,
--  # runtime dependencies
--  imagemagick, libtiff, djvulibre, poppler_utils, ghostscript, unpaper, pdftk,
--  # test dependencies
--  xvfb-run, liberation_ttf, file, tesseract }:
--
--perlPackages.buildPerlPackage rec {
--  pname = "gscan2pdf";
--  version = "2.13.3";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
--    hash = "sha256-QAs6fsQDe9+nKM/OAVZUHB034K72jHsKoA2LY2JQa8Y=";
--  };
--
--  patches = [
--    # fixes an error with utf8 file names. See https://sourceforge.net/p/gscan2pdf/bugs/400
--    ./image-utf8-fix.patch
--  ];
--
--  nativeBuildInputs = [ wrapGAppsHook3 ];
--
--  buildInputs =
--    [ librsvg sane-backends sane-frontends ] ++
--    (with perlPackages; [
--      Gtk3
--      Gtk3ImageView
--      Gtk3SimpleList
--      Cairo
--      CairoGObject
--      Glib
--      GlibObjectIntrospection
--      GooCanvas2
--      GraphicsTIFF
--      IPCSystemSimple
--      LocaleCodes
--      LocaleGettext
--      PDFBuilder
--      ImagePNGLibpng
--      ImageSane
--      SetIntSpan
--      ImageMagick
--      ConfigGeneral
--      ListMoreUtils
--      HTMLParser
--      ProcProcessTable
--      LogLog4perl
--      TryTiny
--      DataUUID
--      DateCalc
--      IOString
--      FilesysDf
--      SubOverride
--    ]);
--
--  postPatch = let
--    fontSubstitute = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
--  in ''
--    # Required for the program to properly load its SVG assets
--    substituteInPlace bin/gscan2pdf \
--      --replace "/usr/share" "$out/share"
--
--    # Substitute the non-free Helvetica font in the tests
--    sed -i 's|-pointsize|-font ${fontSubstitute} -pointsize|g' t/*.t
--  '';
--
--  postInstall = ''
--    # Remove impurity
--    find $out -type f -name "*.pod" -delete
--
--    # Add runtime dependencies
--    wrapProgram "$out/bin/gscan2pdf" \
--      --prefix PATH : "${sane-backends}/bin" \
--      --prefix PATH : "${imagemagick}/bin" \
--      --prefix PATH : "${libtiff}/bin" \
--      --prefix PATH : "${djvulibre}/bin" \
--      --prefix PATH : "${poppler_utils}/bin" \
--      --prefix PATH : "${ghostscript}/bin" \
--      --prefix PATH : "${unpaper}/bin" \
--      --prefix PATH : "${pdftk}/bin"
--  '';
--
--  enableParallelBuilding = true;
--
--  installTargets = [ "install" ];
--
--  outputs = [ "out" "man" ];
--
--  nativeCheckInputs = [
--    imagemagick
--    libtiff
--    djvulibre
--    poppler_utils
--    ghostscript
--    unpaper
--    pdftk
--
--    xvfb-run
--    file
--    tesseract # tests are expecting tesseract 3.x precisely
--  ] ++ (with perlPackages; [
--    TestPod
--  ]);
--
--  checkPhase = ''
--    # Temporarily disable a dubiously failing test:
--    # t/169_import_scan.t ........................... 1/1
--    # #   Failed test 'variable-height scan imported with expected size'
--    # #   at t/169_import_scan.t line 50.
--    # #          got: '179'
--    # #     expected: '296'
--    # # Looks like you failed 1 test of 1.
--    # t/169_import_scan.t ........................... Dubious, test returned 1 (wstat 256, 0x100)
--    rm t/169_import_scan.t
--
--    # Disable a test failing because of a warning interfering with the pinned output
--    # t/3722_user_defined.t ......................... 1/2
--    #   Failed test 'user_defined caught error injected in queue'
--    #   at t/3722_user_defined.t line 41.
--    #          got: 'error
--    # WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"'
--    #     expected: 'error'
--    # Looks like you failed 1 test of 2.
--    rm t/3722_user_defined.t
--
--    export XDG_CACHE_HOME="$(mktemp -d)"
--    xvfb-run -s '-screen 0 800x600x24' \
--      make test
--  '';
--
--  meta = with lib; {
--    description = "GUI to produce PDFs or DjVus from scanned documents";
--    homepage = "https://gscan2pdf.sourceforge.net/";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ pacien ];
--    mainProgram = "gscan2pdf";
--  };
--}
-diff --git a/pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch b/pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch
-deleted file mode 100644
-index fa1d03e0309a..000000000000
---- a/pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--diff --git a/bin/gscan2pdf b/bin/gscan2pdf
--index e075b0f2..ff124522 100755
----- a/bin/gscan2pdf
--+++ b/bin/gscan2pdf
--@@ -3434,9 +3434,11 @@ sub save_image {
--         if ( @{$list_of_pages} > 1 ) {
--             my $w = length scalar @{$list_of_pages};
--             for ( 1 .. @{$list_of_pages} ) {
--+                _utf8_on($filename);
--                 my $current_filename =
--                   sprintf "${filename}_%0${w}d.$SETTING{'image type'}",
--                   $_;
--+                _utf8_off($filename);
--                 if ( -f $current_filename ) {
--                     my $text = sprintf __('This operation would overwrite %s'),
--                       $current_filename;
--@@ -3450,11 +3452,15 @@ sub save_image {
--                     return;
--                 }
--             }
--+            _utf8_on($filename);
--             $filename = "${filename}_%0${w}d.$SETTING{'image type'}";
--+            _utf8_off($filename);
--         }
--         else {
--             if ( $filename !~ /[.]$SETTING{'image type'}$/ixsm ) {
--+                _utf8_on($filename);
--                 $filename = "$filename.$SETTING{'image type'}";
--+                _utf8_off($filename);
--                 return if ( file_exists( $file_chooser, $filename ) );
--             }
--             return if ( file_writable( $file_chooser, $filename ) );
-diff --git a/pkgs/by-name/gs/gscan2pdf/image-utf8-fix.patch b/pkgs/by-name/gs/gscan2pdf/image-utf8-fix.patch
+diff --git a/pkgs/by-name/li/libtiff/headers.patch b/pkgs/by-name/li/libtiff/headers.patch
 new file mode 100644
-index 000000000000..fa1d03e0309a
+index 000000000000..933e06f32326
 --- /dev/null
-+++ b/pkgs/by-name/gs/gscan2pdf/image-utf8-fix.patch
-@@ -0,0 +1,32 @@
-+diff --git a/bin/gscan2pdf b/bin/gscan2pdf
-+index e075b0f2..ff124522 100755
-+--- a/bin/gscan2pdf
-++++ b/bin/gscan2pdf
-+@@ -3434,9 +3434,11 @@ sub save_image {
-+         if ( @{$list_of_pages} > 1 ) {
-+             my $w = length scalar @{$list_of_pages};
-+             for ( 1 .. @{$list_of_pages} ) {
-++                _utf8_on($filename);
-+                 my $current_filename =
-+                   sprintf "${filename}_%0${w}d.$SETTING{'image type'}",
-+                   $_;
-++                _utf8_off($filename);
-+                 if ( -f $current_filename ) {
-+                     my $text = sprintf __('This operation would overwrite %s'),
-+                       $current_filename;
-+@@ -3450,11 +3452,15 @@ sub save_image {
-+                     return;
-+                 }
-+             }
-++            _utf8_on($filename);
-+             $filename = "${filename}_%0${w}d.$SETTING{'image type'}";
-++            _utf8_off($filename);
-+         }
-+         else {
-+             if ( $filename !~ /[.]$SETTING{'image type'}$/ixsm ) {
-++                _utf8_on($filename);
-+                 $filename = "$filename.$SETTING{'image type'}";
-++                _utf8_off($filename);
-+                 return if ( file_exists( $file_chooser, $filename ) );
-+             }
-+             return if ( file_writable( $file_chooser, $filename ) );
-diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
++++ b/pkgs/by-name/li/libtiff/headers.patch
+@@ -0,0 +1,16 @@
++export private headers for freeimage
++--- i/libtiff/Makefile.am
+++++ w/libtiff/Makefile.am
++@@ -36,8 +36,12 @@ EXTRA_DIST = \
++ 	tif_win32_versioninfo.rc
++
++ libtiffinclude_HEADERS = \
+++	tif_config.h \
+++	tif_dir.h \
+++	tif_hash_set.h \
++ 	tiff.h \
++ 	tiffio.h \
+++	tiffiop.h \
++ 	tiffvers.h
++
++ if HAVE_CXX
+diff --git a/pkgs/by-name/li/libtiff/package.nix b/pkgs/by-name/li/libtiff/package.nix
 new file mode 100644
-index 000000000000..62acb1713c17
+index 000000000000..99fb5e644cfb
 --- /dev/null
-+++ b/pkgs/by-name/gs/gscan2pdf/package.nix
-@@ -0,0 +1,140 @@
-+{ lib, fetchurl, perlPackages, wrapGAppsHook3,
-+  # libs
-+  librsvg, sane-backends, sane-frontends,
-+  # runtime dependencies
-+  imagemagick, libtiff, djvulibre, poppler_utils, ghostscript, unpaper, pdftk,
-+  # test dependencies
-+  xvfb-run, liberation_ttf, file, tesseract }:
++++ b/pkgs/by-name/li/libtiff/package.nix
+@@ -0,0 +1,107 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, fetchpatch
++, nix-update-script
 +
-+perlPackages.buildPerlPackage rec {
-+  pname = "gscan2pdf";
-+  version = "2.13.3";
++, autoreconfHook
++, pkg-config
++, sphinx
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
-+    hash = "sha256-QAs6fsQDe9+nKM/OAVZUHB034K72jHsKoA2LY2JQa8Y=";
++, lerc
++, libdeflate
++, libjpeg
++, libwebp
++, xz
++, zlib
++, zstd
++
++  # for passthru.tests
++, libgeotiff
++, python3Packages
++, imagemagick
++, graphicsmagick
++, gdal
++, openimageio
++, freeimage
++, testers
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libtiff";
++  version = "4.7.0";
++
++  src = fetchFromGitLab {
++    owner = "libtiff";
++    repo = "libtiff";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-SuK9/a6OUAumEe1kz1itFJGKxJzbmHkBVLMnyXhIwmQ=";
 +  };
 +
 +  patches = [
-+    # fixes an error with utf8 file names. See https://sourceforge.net/p/gscan2pdf/bugs/400
-+    ./image-utf8-fix.patch
++    # FreeImage needs this patch
++    ./headers.patch
++    # libc++abi 11 has an `#include <version>`, this picks up files name
++    # `version` in the project's include paths
++    ./rename-version.patch
 +  ];
 +
-+  nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+  buildInputs =
-+    [ librsvg sane-backends sane-frontends ] ++
-+    (with perlPackages; [
-+      Gtk3
-+      Gtk3ImageView
-+      Gtk3SimpleList
-+      Cairo
-+      CairoGObject
-+      Glib
-+      GlibObjectIntrospection
-+      GooCanvas2
-+      GraphicsTIFF
-+      IPCSystemSimple
-+      LocaleCodes
-+      LocaleGettext
-+      PDFBuilder
-+      ImagePNGLibpng
-+      ImageSane
-+      SetIntSpan
-+      ImageMagick
-+      ConfigGeneral
-+      ListMoreUtils
-+      HTMLParser
-+      ProcProcessTable
-+      LogLog4perl
-+      TryTiny
-+      DataUUID
-+      DateCalc
-+      IOString
-+      FilesysDf
-+      SubOverride
-+    ]);
-+
-+  postPatch = let
-+    fontSubstitute = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
-+  in ''
-+    # Required for the program to properly load its SVG assets
-+    substituteInPlace bin/gscan2pdf \
-+      --replace "/usr/share" "$out/share"
-+
-+    # Substitute the non-free Helvetica font in the tests
-+    sed -i 's|-pointsize|-font ${fontSubstitute} -pointsize|g' t/*.t
++  postPatch = ''
++    mv VERSION VERSION.txt
 +  '';
 +
-+  postInstall = ''
-+    # Remove impurity
-+    find $out -type f -name "*.pod" -delete
++  outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
 +
-+    # Add runtime dependencies
-+    wrapProgram "$out/bin/gscan2pdf" \
-+      --prefix PATH : "${sane-backends}/bin" \
-+      --prefix PATH : "${imagemagick}/bin" \
-+      --prefix PATH : "${libtiff}/bin" \
-+      --prefix PATH : "${djvulibre}/bin" \
-+      --prefix PATH : "${poppler_utils}/bin" \
-+      --prefix PATH : "${ghostscript}/bin" \
-+      --prefix PATH : "${unpaper}/bin" \
-+      --prefix PATH : "${pdftk}/bin"
++  postFixup = ''
++    moveToOutput include/tif_config.h $dev_private
++    moveToOutput include/tif_dir.h $dev_private
++    moveToOutput include/tif_hash_set.h $dev_private
++    moveToOutput include/tiffiop.h $dev_private
 +  '';
++
++  # If you want to change to a different build system, please make
++  # sure cross-compilation works first!
++  nativeBuildInputs = [ autoreconfHook pkg-config sphinx ];
++
++  buildInputs = [
++    lerc
++    zstd
++  ];
++
++  # TODO: opengl support (bogus configure detection)
++  propagatedBuildInputs = [
++    libdeflate
++    libjpeg
++    # libwebp depends on us; this will cause infinite
++    # recursion otherwise
++    (libwebp.override { tiffSupport = false; })
++    xz
++    zlib
++    zstd
++  ];
 +
 +  enableParallelBuilding = true;
 +
-+  installTargets = [ "install" ];
++  doCheck = true;
 +
-+  outputs = [ "out" "man" ];
-+
-+  nativeCheckInputs = [
-+    imagemagick
-+    libtiff
-+    djvulibre
-+    poppler_utils
-+    ghostscript
-+    unpaper
-+    pdftk
-+
-+    xvfb-run
-+    file
-+    tesseract # tests are expecting tesseract 3.x precisely
-+  ] ++ (with perlPackages; [
-+    TestPod
-+  ]);
-+
-+  checkPhase = ''
-+    # Temporarily disable a dubiously failing test:
-+    # t/169_import_scan.t ........................... 1/1
-+    # #   Failed test 'variable-height scan imported with expected size'
-+    # #   at t/169_import_scan.t line 50.
-+    # #          got: '179'
-+    # #     expected: '296'
-+    # # Looks like you failed 1 test of 1.
-+    # t/169_import_scan.t ........................... Dubious, test returned 1 (wstat 256, 0x100)
-+    rm t/169_import_scan.t
-+
-+    # Disable a test failing because of a warning interfering with the pinned output
-+    # t/3722_user_defined.t ......................... 1/2
-+    #   Failed test 'user_defined caught error injected in queue'
-+    #   at t/3722_user_defined.t line 41.
-+    #          got: 'error
-+    # WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"'
-+    #     expected: 'error'
-+    # Looks like you failed 1 test of 2.
-+    rm t/3722_user_defined.t
-+
-+    export XDG_CACHE_HOME="$(mktemp -d)"
-+    xvfb-run -s '-screen 0 800x600x24' \
-+      make test
-+  '';
++  passthru = {
++    tests = {
++      inherit libgeotiff imagemagick graphicsmagick gdal openimageio freeimage;
++      inherit (python3Packages) pillow imread;
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++    };
++    updateScript = nix-update-script { };
++  };
 +
 +  meta = with lib; {
-+    description = "GUI to produce PDFs or DjVus from scanned documents";
-+    homepage = "https://gscan2pdf.sourceforge.net/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ pacien ];
-+    mainProgram = "gscan2pdf";
++    description = "Library and utilities for working with the TIFF image file format";
++    homepage = "https://libtiff.gitlab.io/libtiff";
++    changelog = "https://libtiff.gitlab.io/libtiff/releases/v${finalAttrs.version}.html";
++    license = licenses.libtiff;
++    platforms = platforms.unix ++ platforms.windows;
++    pkgConfigModules = [ "libtiff-4" ];
++    maintainers = teams.geospatial.members;
 +  };
-+}
++})
+diff --git a/pkgs/by-name/li/libtiff/rename-version.patch b/pkgs/by-name/li/libtiff/rename-version.patch
+new file mode 100644
+index 000000000000..04fa1bfc88c7
+--- /dev/null
++++ b/pkgs/by-name/li/libtiff/rename-version.patch
+@@ -0,0 +1,21 @@
++fix case-insensitive build
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -34,7 +34,7 @@ docfiles = \
++ 	README.md \
++ 	RELEASE-DATE \
++ 	TODO \
++-	VERSION
+++	VERSION.txt
++ 
++ EXTRA_DIST = \
++ 	placeholder.h \
++@@ -68,7 +68,7 @@ NEW_LIBTIFF_RELEASE_DATE=$(shell date +"%Y%m%d")
++ release:
++ 	@(echo --- Setting release date to $(NEW_LIBTIFF_RELEASE_DATE) and release version to $(LIBTIFF_VERSION) ---)
++ 	(rm -f $(top_srcdir)/RELEASE-DATE && echo $(NEW_LIBTIFF_RELEASE_DATE) > $(top_srcdir)/RELEASE-DATE)
++-	(rm -f $(top_srcdir)/VERSION && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION)
+++	(rm -f $(top_srcdir)/VERSION && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION.txt)
++ 	(rm -f $(top_builddir)/libtiff/tiffvers.h && sed 's,LIBTIFF_VERSION,$(LIBTIFF_VERSION),;s,LIBTIFF_RELEASE_DATE,$(NEW_LIBTIFF_RELEASE_DATE),;s,LIBTIFF_MAJOR_VERSION,$(LIBTIFF_MAJOR_VERSION),;s,LIBTIFF_MINOR_VERSION,$(LIBTIFF_MINOR_VERSION),;s,LIBTIFF_MICRO_VERSION,$(LIBTIFF_MICRO_VERSION),' $(top_srcdir)/libtiff/tiffvers.h.in > $(top_builddir)/libtiff/tiffvers.h && sed -i 's,@,,g' $(top_builddir)/libtiff/tiffvers.h)
++ 
++ pkgconfigdir = $(libdir)/pkgconfig
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+deleted file mode 100644
+index 99fb5e644cfb..000000000000
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ /dev/null
+@@ -1,107 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, fetchpatch
+-, nix-update-script
+-
+-, autoreconfHook
+-, pkg-config
+-, sphinx
+-
+-, lerc
+-, libdeflate
+-, libjpeg
+-, libwebp
+-, xz
+-, zlib
+-, zstd
+-
+-  # for passthru.tests
+-, libgeotiff
+-, python3Packages
+-, imagemagick
+-, graphicsmagick
+-, gdal
+-, openimageio
+-, freeimage
+-, testers
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libtiff";
+-  version = "4.7.0";
+-
+-  src = fetchFromGitLab {
+-    owner = "libtiff";
+-    repo = "libtiff";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-SuK9/a6OUAumEe1kz1itFJGKxJzbmHkBVLMnyXhIwmQ=";
+-  };
+-
+-  patches = [
+-    # FreeImage needs this patch
+-    ./headers.patch
+-    # libc++abi 11 has an `#include <version>`, this picks up files name
+-    # `version` in the project's include paths
+-    ./rename-version.patch
+-  ];
+-
+-  postPatch = ''
+-    mv VERSION VERSION.txt
+-  '';
+-
+-  outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
+-
+-  postFixup = ''
+-    moveToOutput include/tif_config.h $dev_private
+-    moveToOutput include/tif_dir.h $dev_private
+-    moveToOutput include/tif_hash_set.h $dev_private
+-    moveToOutput include/tiffiop.h $dev_private
+-  '';
+-
+-  # If you want to change to a different build system, please make
+-  # sure cross-compilation works first!
+-  nativeBuildInputs = [ autoreconfHook pkg-config sphinx ];
+-
+-  buildInputs = [
+-    lerc
+-    zstd
+-  ];
+-
+-  # TODO: opengl support (bogus configure detection)
+-  propagatedBuildInputs = [
+-    libdeflate
+-    libjpeg
+-    # libwebp depends on us; this will cause infinite
+-    # recursion otherwise
+-    (libwebp.override { tiffSupport = false; })
+-    xz
+-    zlib
+-    zstd
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  doCheck = true;
+-
+-  passthru = {
+-    tests = {
+-      inherit libgeotiff imagemagick graphicsmagick gdal openimageio freeimage;
+-      inherit (python3Packages) pillow imread;
+-      pkg-config = testers.hasPkgConfigModules {
+-        package = finalAttrs.finalPackage;
+-      };
+-    };
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Library and utilities for working with the TIFF image file format";
+-    homepage = "https://libtiff.gitlab.io/libtiff";
+-    changelog = "https://libtiff.gitlab.io/libtiff/releases/v${finalAttrs.version}.html";
+-    license = licenses.libtiff;
+-    platforms = platforms.unix ++ platforms.windows;
+-    pkgConfigModules = [ "libtiff-4" ];
+-    maintainers = teams.geospatial.members;
+-  };
+-})
+diff --git a/pkgs/development/libraries/libtiff/headers.patch b/pkgs/development/libraries/libtiff/headers.patch
+deleted file mode 100644
+index 933e06f32326..000000000000
+--- a/pkgs/development/libraries/libtiff/headers.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-export private headers for freeimage
+---- i/libtiff/Makefile.am
+-+++ w/libtiff/Makefile.am
+-@@ -36,8 +36,12 @@ EXTRA_DIST = \
+- 	tif_win32_versioninfo.rc
+-
+- libtiffinclude_HEADERS = \
+-+	tif_config.h \
+-+	tif_dir.h \
+-+	tif_hash_set.h \
+- 	tiff.h \
+- 	tiffio.h \
+-+	tiffiop.h \
+- 	tiffvers.h
+-
+- if HAVE_CXX
+diff --git a/pkgs/development/libraries/libtiff/rename-version.patch b/pkgs/development/libraries/libtiff/rename-version.patch
+deleted file mode 100644
+index 04fa1bfc88c7..000000000000
+--- a/pkgs/development/libraries/libtiff/rename-version.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-fix case-insensitive build
+---- a/Makefile.am
+-+++ b/Makefile.am
+-@@ -34,7 +34,7 @@ docfiles = \
+- 	README.md \
+- 	RELEASE-DATE \
+- 	TODO \
+--	VERSION
+-+	VERSION.txt
+- 
+- EXTRA_DIST = \
+- 	placeholder.h \
+-@@ -68,7 +68,7 @@ NEW_LIBTIFF_RELEASE_DATE=$(shell date +"%Y%m%d")
+- release:
+- 	@(echo --- Setting release date to $(NEW_LIBTIFF_RELEASE_DATE) and release version to $(LIBTIFF_VERSION) ---)
+- 	(rm -f $(top_srcdir)/RELEASE-DATE && echo $(NEW_LIBTIFF_RELEASE_DATE) > $(top_srcdir)/RELEASE-DATE)
+--	(rm -f $(top_srcdir)/VERSION && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION)
+-+	(rm -f $(top_srcdir)/VERSION && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION.txt)
+- 	(rm -f $(top_builddir)/libtiff/tiffvers.h && sed 's,LIBTIFF_VERSION,$(LIBTIFF_VERSION),;s,LIBTIFF_RELEASE_DATE,$(NEW_LIBTIFF_RELEASE_DATE),;s,LIBTIFF_MAJOR_VERSION,$(LIBTIFF_MAJOR_VERSION),;s,LIBTIFF_MINOR_VERSION,$(LIBTIFF_MINOR_VERSION),;s,LIBTIFF_MICRO_VERSION,$(LIBTIFF_MICRO_VERSION),' $(top_srcdir)/libtiff/tiffvers.h.in > $(top_builddir)/libtiff/tiffvers.h && sed -i 's,@,,g' $(top_builddir)/libtiff/tiffvers.h)
+- 
+- pkgconfigdir = $(libdir)/pkgconfig
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e04133b8757c..f954175ade23 100644
+index f954175ade23..6977276c7e18 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5281,8 +5281,6 @@ with pkgs;
+@@ -22090,8 +22090,6 @@ with pkgs;
  
-   grobi = callPackage ../tools/X11/grobi { };
+   libtifiles2 = callPackage ../development/libraries/libtifiles2 { };
  
--  gscan2pdf = callPackage ../applications/graphics/gscan2pdf { };
+-  libtiff = callPackage ../development/libraries/libtiff { };
 -
-   gsctl = callPackage ../applications/misc/gsctl { };
+   libtiger = callPackage ../development/libraries/libtiger { };
  
-   gsocket = callPackage ../tools/networking/gsocket { };
+   libtommath = callPackage ../development/libraries/libtommath { };

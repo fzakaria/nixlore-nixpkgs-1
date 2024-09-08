@@ -1,26 +1,21 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
-Date: Sun, 08 Sep 2024 20:10:29 +0000
-Message-ID: <338795.rc1749345195@nixpkgs.nixlore.dev>
-In-Reply-To: <338795.patch.5d9936f63772@nixpkgs.nixlore.dev>
-References: <338795@nixpkgs.nixlore.dev> <338795.patch.5d9936f63772@nixpkgs.nixlore.dev>
+Subject: Re: Add support for custom menus in `iso-image.nix`
+Date: Sun, 08 Sep 2024 23:49:28 +0000
+Message-ID: <338738.c2336868790@nixpkgs.nixlore.dev>
+In-Reply-To: <338738@nixpkgs.nixlore.dev>
+References: <338738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1749345195
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338738#issuecomment-2336868790
+X-GitHub-Login: andrewbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
-> @@ -0,0 +1,45 @@
-> +--- a/src/process_pipeline.c
-> ++++ b/src/process_pipeline.c
-> +@@ -171,7 +171,7 @@ mp_process_find_all_processors(GtkListStore *store)
-> +                         store, &iter, 0, buffer, 1, "(system) postprocess.sh", -1);
-> +         }
-> + 
-> +-        // Check packaged /usr/share/megapixels/postprocess.sh
-> ++        // Check packaged /nix/store/hash-megapixels-version/share/megapixels/postprocess.sh
+I'd like this a lot too, but maybe for some background on my use case.
 
-Patching the comments adds a bit of noise to the diff. I think it's easier to skim and understand when the only diffs are code changes.
+I create a lot of live usbs for various systems and while Nix already has a lot of image builders, AFAICT the only liveusb/cd functionality is the installer iso creator.  That works fine and isn't tightly coupled to actually creating an installer in any way except all the menu items/branding/etc refer to "NixOS Installer" or whatever.
+
+In my case I had forked `iso-image.nix` with modifications, but yesterday I had a system that took 15m+ to boot when using my forked version (some outdated kernel command line flags?) so switched back.
+
+That said, if I can expand the scope slightly, stuff like being able to change the default timeout (-> have no menu) and modify the image contents would be great.  Maybe a base iso/usb image builder could be created, and the installer could build upon that. (I'd also like to remove the nix store overlay from filesystems since I don't want a mutable install, however temporarily, but that's pretty minor).

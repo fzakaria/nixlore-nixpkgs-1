@@ -1,16 +1,33 @@
-From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.9.0 -> 4.9.1
-Date: Sun, 08 Sep 2024 00:45:55 +0000
-Message-ID: <331445.c2336498149@nixpkgs.nixlore.dev>
-In-Reply-To: <331445@nixpkgs.nixlore.dev>
-References: <331445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Sun, 08 Sep 2024 00:50:34 +0000
+Message-ID: <331150.c2336499030@nixpkgs.nixlore.dev>
+In-Reply-To: <331150@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331445#issuecomment-2336498149
-X-GitHub-Login: Coda-Coda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2336499030
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why `lean4.passthru.tests on x86_64-darwin` fails (see [here](https://github.com/NixOS/nixpkgs/pull/331445/checks?check_run_id=29814976337)). It passes on Linux now. I don’t have access to macOS so cannot troubleshoot much further.
-The same failure seems to occur on Darwin with 4.10.0, see https://github.com/NixOS/nixpkgs/pull/326019.
+> It looks like the one in `build/` is being patched, but not the one in `builtTransitive/`.
+
+Ah thanks for the hint, patching both files resolves the issue.
+
+> I thought the patch was meant to fix a build failure?
+
+No, it fixes some targets not being published when `dotnet publish --no-build` is used. When the target is missing, the app builds fine but crashes at runtime.
+
+> No output and no error code.
+
+Yes, the app seems to mostly be silent in stderr, but does print logs to  `~/.local/state/NexusMods.App/Logs/nexusmods.app.main.current.log`.
+
+
+
+> don't think I'd bother trying to apply a patch meant for the source repo to the contents of the nupkg. I'd probably script the translations, or at least adapt the patch. If you have to apply it in two places, it'll get even uglier.
+
+True. I'll clean it up before pushing to this branch. As a quick and dirty test locally, I literally did `cp -f {build,buildTransitive}/AvaloniaBuildTasks.targets` in `postPatch`... :see_no_evil: 
+
+~~Generating a patch against the nuget archive should be fine, right? Or maybe `substituteInPlace` is more appropriate?~~ I'll do the latter.

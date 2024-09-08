@@ -1,38 +1,51 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw8852cu: init at unstable-2024-04-28
-Date: Sun, 08 Sep 2024 11:20:06 +0000
-Message-ID: <340485.c2336647118@nixpkgs.nixlore.dev>
-In-Reply-To: <340485@nixpkgs.nixlore.dev>
-References: <340485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: set system.stateVersion from the nixpkgs release, not version
+Date: Sun, 08 Sep 2024 11:22:27 +0000
+Message-ID: <340501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340485#issuecomment-2336647118
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340501
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-8 packages failed to build:
-linuxKernel.packages.linux_4_19.rtw8852cu
-linuxKernel.packages.linux_4_19_hardened.rtw8852cu
-linuxKernel.packages.linux_5_10_hardened.rtw8852cu
-linuxKernel.packages.linux_5_15_hardened.rtw8852cu
-linuxKernel.packages.linux_5_4_hardened.rtw8852cu
-linuxKernel.packages.linux_6_1.rtw8852cu
-linuxKernel.packages.linux_6_1_hardened.rtw8852cu
-linuxKernel.packages.linux_hardened.rtw8852cu
+## Description of changes
 
-11 packages built:
-linuxKernel.packages.linux_5_10.rtw8852cu
-linuxKernel.packages.linux_5_15.rtw8852cu
-linuxKernel.packages.linux_5_4.rtw8852cu
-linuxKernel.packages.linux_6_10.rtw8852cu
-linuxKernel.packages.linux_6_6.rtw8852cu
-linuxKernel.packages.linux_latest_libre.rtw8852cu
-linuxKernel.packages.linux_libre.rtw8852cu
-linuxKernel.packages.linux_lqx.rtw8852cu
-linuxKernel.packages.linux_xanmod.rtw8852cu
-linuxKernel.packages.linux_xanmod_latest.rtw8852cu
-linuxKernel.packages.linux_zen.rtw8852cu
-```
+The nixpkgs/nixos version includes a suffix like "pre-git" or "pre676716.6f16e67b4921", which does not match the conventional "XX.YY" format of system.stateVersion.
+
+Unifying the format to "XX.YY" allows for (stricter) validation (see #317858), and the introduction in 3a5ff9a68c9dbb8b707555d44988575b3e9544bf was only concerned with silencing warnings, so the addition of the "pre.*" suffix into stateVersion was probably unintentional.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340501
+base-commit: ca35a74bfb832f19bcd92f1912e31eec22f79cc4

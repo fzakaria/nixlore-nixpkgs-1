@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "freyacodes" <freyacodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph-{sdk,checkpoint,checkpoint-postgres,checkpoint-sqlite} Sept. 6 2024 update
-Date: Sun, 08 Sep 2024 18:17:39 +0000
-Message-ID: <340224.rc1749316637@nixpkgs.nixlore.dev>
-In-Reply-To: <340224.rc1749124283@nixpkgs.nixlore.dev>
-References: <340224@nixpkgs.nixlore.dev> <340224.rc1749124283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-weather: init at 0.0.3
+Date: Sun, 08 Sep 2024 18:26:41 +0000
+Message-ID: <340518.r2288583488@nixpkgs.nixlore.dev>
+In-Reply-To: <340518@nixpkgs.nixlore.dev>
+References: <340518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340224#discussion_r1749316637
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340518#pullrequestreview-2288583488
+X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-> @@ -4,15 +4,17 @@
-> [...]
->    fetchFromGitHub,
->    langchain-core,
-> +  langgraph-sdk,
->    poetry-core,
->    pytest-asyncio,
->    pytestCheckHook,
->    pythonOlder,
-> +  writeScript,
+Approved.
 
-Looks like this one found a new way in !
+New changes look good. It builds and runs just fine :+1:
+
+Reviewed-by: freyacodes <freyacodes@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: 7.22.0 -> 7.22.2, -aarch64: 7.19.0 -> 7.20.0
-Date: Sun, 08 Sep 2024 00:51:46 +0000
-Message-ID: <338944.c2336499241@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 00:58:56 +0000
+Message-ID: <338944.c2336500410@nixpkgs.nixlore.dev>
 In-Reply-To: <338944@nixpkgs.nixlore.dev>
 References: <338944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338944#issuecomment-2336499241
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338944#issuecomment-2336500410
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure why ofborg didn’t ping me for this. The hash is wrong for AArch64 (unfortunately due to the emoji stripping you can’t just use `nix-prefetch-url`, it actually requires an AArch64 machine… we really need to build this from source already).
-> 
-> Thankfully ofborg has given the correct hash in the error.
+If you’re on NixOS, you can just set `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];`, or I think you could also do `pkgsCross.aarch64-multiplatform.signal-desktop.src` since it’s a FOD, but it might have to build a lot, not sure. (Probably not that much, actually.)
 
-Is there a way to try building it through some sort of emulation? I don't have any aarch64 machines. Side note, I just saw this and didn't notice when making a new PR, so I'll move those changes to here and close that one :sweat_smile: after we get the error again I'll fix the hash :grin:
+You could also request an account on the [AArch64 community builder](https://github.com/NixOS/aarch64-build-box) by sending a PR.

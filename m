@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/tests: don't include switch-to-configuration in DUT by default
-Date: Sun, 08 Sep 2024 05:45:19 +0000
-Message-ID: <340445.c2336556436@nixpkgs.nixlore.dev>
-In-Reply-To: <340445@nixpkgs.nixlore.dev>
-References: <340445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.43.0 -> 1.44.0
+Date: Sun, 08 Sep 2024 05:47:04 +0000
+Message-ID: <340303.merged.1725774424@nixpkgs.nixlore.dev>
+In-Reply-To: <340303@nixpkgs.nixlore.dev>
+References: <340303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445#issuecomment-2336556436
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340303
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test installer containers-imperative
+Merged into master as 7a2cf9d5281a39a13f782064b2f12e613b86dc7f.

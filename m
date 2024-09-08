@@ -1,19 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eslint: fix darwin; eslint: 9.9.1 -> 9.10.0
-Date: Sun, 08 Sep 2024 22:04:02 +0000
-Message-ID: <340396.c2336838836@nixpkgs.nixlore.dev>
-In-Reply-To: <340396@nixpkgs.nixlore.dev>
-References: <340396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-weather: init at 0.0.3
+Date: Sun, 08 Sep 2024 22:04:21 +0000
+Message-ID: <340518.c2336838935@nixpkgs.nixlore.dev>
+In-Reply-To: <340518@nixpkgs.nixlore.dev>
+References: <340518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340396#issuecomment-2336838836
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340518#issuecomment-2336838935
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340396` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 340518` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  2 packages built:
 
-- eslint
+- nix-weather
+- nix-weather.man

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] docs: fix Nvidia casing to be consistent across different places
-Date: Sat, 07 Sep 2024 22:12:00 +0000
-Message-ID: <336574.merged.1725747120@nixpkgs.nixlore.dev>
-In-Reply-To: <336574@nixpkgs.nixlore.dev>
-References: <336574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cernlib: 2006 -> 2024.06.12.0
+Date: Sun, 08 Sep 2024 17:14:43 +0000
+Message-ID: <336597.c2336758888@nixpkgs.nixlore.dev>
+In-Reply-To: <336597@nixpkgs.nixlore.dev>
+References: <336597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336574
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336597#issuecomment-2336758888
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as bdb9b5d94acb5874d96016cf0dfae15a8dd03e25.
+I've checked, the fatsrv has the same problem in the current cernlib-2006, and paw-X11 is not even present there.

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python311Packages.llama-index-core: 0.11.3 -> 0.11.6
-Date: Sun, 08 Sep 2024 11:38:25 +0000
-Message-ID: <339884.merged.1725795505@nixpkgs.nixlore.dev>
-In-Reply-To: <339884@nixpkgs.nixlore.dev>
-References: <339884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snicat: 0.0.1 -> 0.0.1-unstable-2024-09-05
+Date: Sun, 08 Sep 2024 11:42:31 +0000
+Message-ID: <339818.c2336653380@nixpkgs.nixlore.dev>
+In-Reply-To: <339818@nixpkgs.nixlore.dev>
+References: <339818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339884
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339818#issuecomment-2336653380
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efcc6731f45f5e46caaf491faa705a366f105404.
+> Looks good, except that the `rev`(actually `version`) makes it try to download https://github.com/CTFd/snicat/archive/0.0.1-unstable-2024-09-05.tar.gz and fail. 
+
+Good catch!

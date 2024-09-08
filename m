@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_gcc:_gcc=5F13_=E2=86=92_gcc=5F14?=
-Date: Sun, 08 Sep 2024 22:39:00 +0000
-Message-ID: <340612.c2336848101@nixpkgs.nixlore.dev>
-In-Reply-To: <340612@nixpkgs.nixlore.dev>
-References: <340612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] treewide: support structuredAttrs in setup hooks (part 3)
+Date: Sun, 08 Sep 2024 22:40:09 +0000
+Message-ID: <340592.c2336848367@nixpkgs.nixlore.dev>
+In-Reply-To: <340592@nixpkgs.nixlore.dev>
+References: <340592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340612#issuecomment-2336848101
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340592#issuecomment-2336848367
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked a fix by @trofi from https://github.com/NixOS/nixpkgs/pull/340013
+Nothing looks super out of place with BSD, though I haven't tested it. I think @rhelmot has dealt with the setup hook more

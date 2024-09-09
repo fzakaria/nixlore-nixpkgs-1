@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Mon, 09 Sep 2024 07:45:19 +0000
-Message-ID: <337953.rc1749740595@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 07:45:31 +0000
+Message-ID: <337953.rc1749740865@nixpkgs.nixlore.dev>
 In-Reply-To: <337953@nixpkgs.nixlore.dev>
 References: <337953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1749740595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#discussion_r1749740865
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/matrixzulipbridge/default.nix b/pkgs/development/python-modules/matrixzulipbridge/default.nix
 > @@ -0,0 +1,57 @@
 > [...]
+> +    "matrixzulipbridge"
 > +  ];
 > +
 > +  meta = {
@@ -22,6 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/GearKite/MatrixZulipBridge";
 > +    changelog = "https://github.com/GearKite/MatrixZulipBridge/releases/tag/v${version}";
 > +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-> +    license = lib.licenses.agpl3Only;
 
-Missing `mainProgram`?
+```suggestion
+```
+
+This is assumed by default

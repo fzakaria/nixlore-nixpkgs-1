@@ -1,31 +1,31 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.geoparquet: fix typo
-Date: Mon, 09 Sep 2024 16:44:28 +0000
-Message-ID: <340818.patch.b9a93e0c2b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.pyaiports: fix typo
+Date: Mon, 09 Sep 2024 16:44:29 +0000
+Message-ID: <340818.patch.d9a8ce569d12@nixpkgs.nixlore.dev>
 In-Reply-To: <340818@nixpkgs.nixlore.dev>
 References: <340818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340818/commits/b9a93e0c2b12327801e3d741ec7e19394d0f5dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340818/commits/d9a8ce569d12cac39565d57d77223473ff5fee97
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/geoparquet/default.nix | 2 +-
+ pkgs/development/python-modules/pyairports/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/geoparquet/default.nix b/pkgs/development/python-modules/geoparquet/default.nix
-index ce50e2484c2d..d4b54610c506 100644
---- a/pkgs/development/python-modules/geoparquet/default.nix
-+++ b/pkgs/development/python-modules/geoparquet/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage {
-   ];
+diff --git a/pkgs/development/python-modules/pyairports/default.nix b/pkgs/development/python-modules/pyairports/default.nix
+index b6c8b2a8a4c4..3803d9549218 100644
+--- a/pkgs/development/python-modules/pyairports/default.nix
++++ b/pkgs/development/python-modules/pyairports/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [ pytestCheckHook ];
--  pythonImportCheck = "geoparquet";
-+  pythonImportsCheck = [ "geoparquet" ];
+   doCheck = false;
  
-   doCheck = false; # no tests
+-  pythonImportChecks = [ "pyairports" ];
++  pythonImportsCheck = [ "pyairports" ];
  
+   meta = with lib; {
+     description = "pyairports is a package which enables airport lookup by 3-letter IATA code.";

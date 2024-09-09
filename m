@@ -1,88 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamdeck-ui: 4.1.2 -> 4.1.3
-Date: Mon, 09 Sep 2024 19:28:50 +0000
-Message-ID: <340849.patch.acf24f6d38b6@nixpkgs.nixlore.dev>
-In-Reply-To: <340849@nixpkgs.nixlore.dev>
-References: <340849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jwasm: fix install path
+Date: Mon, 09 Sep 2024 19:29:23 +0000
+Message-ID: <340850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340849/commits/acf24f6d38b6eb2e1fe80d3361875c582df60e44
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340850
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/streamdeck-linux-gui/streamdeck-linux-gui/compare/v4.1.2...v4.1.3
+## Description of changes
 
-Changelog: https://github.com/streamdeck-linux-gui/streamdeck-linux-gui/releases/tag/v4.1.3
+Currently, the `jwasm` binary is installed as `/nix/store/xxx-jwasm-2.18/bin`, which is wrong (i.e., the package is unusable).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/st/streamdeck-ui/package.nix | 30 +++++++++--------------
- 1 file changed, 12 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/st/streamdeck-ui/package.nix b/pkgs/by-name/st/streamdeck-ui/package.nix
-index 1549d2c6e1c9..9f68a707bfca 100644
---- a/pkgs/by-name/st/streamdeck-ui/package.nix
-+++ b/pkgs/by-name/st/streamdeck-ui/package.nix
-@@ -11,35 +11,28 @@
-   xvfb-run,
- }:
- 
--let
--  # There are breaking changes between 6 and 7
--  importlib-metadata_6 = python3Packages.importlib-metadata.overrideAttrs (_: rec {
--    version = "6.9.0";
--    src = fetchPypi {
--      pname = "importlib_metadata";
--      inherit version;
--      hash = "sha256-6Ky1I8M1qRgiZ04Um0bAOZ7E0yjE0fbknCc9pf8CAbk=";
--    };
--  });
--in
--
- python3Packages.buildPythonApplication rec {
-   pname = "streamdeck-ui";
--  version = "4.1.2";
-+  version = "4.1.3";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     repo = "streamdeck-linux-gui";
-     owner = "streamdeck-linux-gui";
-     rev = "v${version}";
--    hash = "sha256-CSsFPGnKVQUCND6YOA9kfO41KS85C57YL9LcrWlQRKo=";
-+    hash = "sha256-KpsW3EycYRYU5YOg7NNGv5eeZbS9MAikj0Ke2ybPzAU=";
-   };
- 
--  format = "pyproject";
-+  pythonRelaxDeps = [
-+    "importlib-metadata"
-+    "pillow"
-+  ];
- 
--  pythonRelaxDeps = [ "pillow" ];
-+  build-system = [
-+    python3Packages.poetry-core
-+  ];
- 
-   nativeBuildInputs = [
--    python3Packages.poetry-core
-     copyDesktopItems
-     qt6.wrapQtAppsHook
-     wrapGAppsHook3
-@@ -56,7 +49,7 @@ python3Packages.buildPythonApplication rec {
-       pyside6
-       streamdeck
-       xlib
--      importlib-metadata_6
-+      importlib-metadata
-       evdev
-     ]
-     ++ lib.optionals stdenv.isLinux [ qt6.qtwayland ];
-@@ -128,6 +121,7 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   meta = {
-+    changelog = "https://github.com/streamdeck-linux-gui/streamdeck-linux-gui/releases/tag/v${version}";
-     description = "Linux compatible UI for the Elgato Stream Deck";
-     downloadPage = "https://github.com/streamdeck-linux-gui/streamdeck-linux-gui/";
-     homepage = "https://streamdeck-linux-gui.github.io/streamdeck-linux-gui/";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340850
+base-commit: 7c4dde339ac51fbb50f17b82446fae5d19c6c4a6

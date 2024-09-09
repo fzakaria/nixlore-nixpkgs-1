@@ -1,19 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker containers can't access Nvidia GPUs without virtualisation.docker.enableNvidia even though the option is deprecated
-Date: Mon, 09 Sep 2024 07:06:34 +0000
-Message-ID: <340386.c2337295837@nixpkgs.nixlore.dev>
-In-Reply-To: <340386@nixpkgs.nixlore.dev>
-References: <340386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoofdpi: 0.11.1 -> 0.12.0
+Date: Mon, 09 Sep 2024 07:15:14 +0000
+Message-ID: <340525.r2288550770@nixpkgs.nixlore.dev>
+In-Reply-To: <340525@nixpkgs.nixlore.dev>
+References: <340525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340386#issuecomment-2337295837
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340525#pullrequestreview-2288550770
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If that sounds right we successfully communicated :)
+Approved.
 
-You described it perfectly :)
-
-Please, close the issue if everything is fine! As I said, we are working on improving the documentation on this. Thanks!
+Reviewed-by: honnip <honnip@users.noreply.github.com>

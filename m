@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pdfminer-six: fix `TypeError: 'PDFObjRef' object is not iterable`
-Date: Mon, 09 Sep 2024 16:29:29 +0000
-Message-ID: <339919.merged.1725899369@nixpkgs.nixlore.dev>
-In-Reply-To: <339919@nixpkgs.nixlore.dev>
-References: <339919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.quantities: prevent arbitrary code eval
+Date: Mon, 09 Sep 2024 16:38:16 +0000
+Message-ID: <339916.c2338581702@nixpkgs.nixlore.dev>
+In-Reply-To: <339916@nixpkgs.nixlore.dev>
+References: <339916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339919
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339916#issuecomment-2338581702
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10e5eea1652e9cd31b92610b71b990c88738ba6e.
+@bcdarwin please note that the update to quantities 0.16.0 will break `python312Packages.neo` which you maintain, see upstream issue:
+
+https://github.com/NeuralEnsemble/python-neo/issues/1534

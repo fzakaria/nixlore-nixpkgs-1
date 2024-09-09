@@ -1,49 +1,132 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xdg/mime: support glob
-Date: Mon, 09 Sep 2024 15:22:29 +0000
-Message-ID: <340800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg/mime: support glob
+Date: Mon, 09 Sep 2024 15:22:30 +0000
+Message-ID: <340800.patch.24948e536b82@nixpkgs.nixlore.dev>
+In-Reply-To: <340800@nixpkgs.nixlore.dev>
+References: <340800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340800/commits/24948e536b82979a86231eacf31d2ac512a71857
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It's too verbose to write every supported mime in config. I add a bash script to get matched mime types from shared-mime-info so that glob can be used.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/xdg/mime.nix | 61 ++++++++++++++++++++++++-------
+ 1 file changed, 47 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340800
-base-commit: 3c5604c916e764e85bac089274b27a6f1b619073
+diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
+index 2b2905bb2f0c..79955a03ef2f 100644
+--- a/nixos/modules/config/xdg/mime.nix
++++ b/nixos/modules/config/xdg/mime.nix
+@@ -32,15 +32,15 @@ in
+       default = { };
+       example = {
+         "application/pdf" = "firefox.desktop";
+-        "text/xml" = [
++        "text/*" = [
+           "nvim.desktop"
+           "codium.desktop"
+         ];
+       };
+       description = ''
+         Adds associations between mimetypes and applications. See the
+-        [
+-        specifications](https://specifications.freedesktop.org/mime-apps-spec/latest/associations) for more information.
++        [specifications](https://specifications.freedesktop.org/mime-apps-spec/latest/associations) for more information.
++        Globs in all variations are supported.
+       '';
+     };
+ 
+@@ -49,15 +49,15 @@ in
+       default = { };
+       example = {
+         "application/pdf" = "firefox.desktop";
+-        "image/png" = [
++        "image/*" = [
+           "sxiv.desktop"
+           "gimp.desktop"
+         ];
+       };
+       description = ''
+         Sets the default applications for given mimetypes. See the
+-        [
+-        specifications](https://specifications.freedesktop.org/mime-apps-spec/latest/default) for more information.
++        [specifications](https://specifications.freedesktop.org/mime-apps-spec/latest/default) for more information.
++        Globs in all variations are supported.
+       '';
+     };
+ 
+@@ -65,7 +65,7 @@ in
+       type = associationOptions;
+       default = { };
+       example = {
+-        "audio/mp3" = [
++        "audio/*" = [
+           "mpv.desktop"
+           "umpv.desktop"
+         ];
+@@ -73,22 +73,55 @@ in
+       };
+       description = ''
+         Removes associations between mimetypes and applications. See the
+-        [
+-        specifications](https://specifications.freedesktop.org/mime-apps-spec/latest/associations) for more information.
++        [specifications](https://specifications.freedesktop.org/mime-apps-spec/latest/associations) for more information.
++        Globs in all variations are supported.
+       '';
+     };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+     environment.etc."xdg/mimeapps.list" =
++      let
++        generateMimeScript =
++          title: attrs:
++          lib.optionalString (attrs != { }) ''
++            echo "[${title}]" >> $out
++          ''
++          + (lib.concatStringsSep "\n" (
++            lib.attrValues (
++              lib.mapAttrs (
++                k: v: ''generateMimeItem "${k}" "${if lib.isList v then lib.concatStringsSep ";" v else v}"''
++              ) attrs
++            )
++          ));
++      in
+       lib.mkIf
+         (cfg.addedAssociations != { } || cfg.defaultApplications != { } || cfg.removedAssociations != { })
+         {
+-          text = lib.generators.toINI { } {
+-            "Added Associations" = cfg.addedAssociations;
+-            "Default Applications" = cfg.defaultApplications;
+-            "Removed Associations" = cfg.removedAssociations;
+-          };
++          source = pkgs.runCommandLocal "mimeapps.list" { } ''
++            function generateMimeItem() {
++              mime=$1
++              app=$2
++              if [[ $mime == *"*"* ]]; then
++                while read line; do
++                  if [[ $line == $mime ]]; then
++                    echo "$line=$app" >> $out
++                  fi
++                done < ${pkgs.shared-mime-info}/share/mime/types
++              else
++                echo "$mime=$app" >> $out
++              fi
++            }
++            ${lib.concatStringsSep "\n" (
++              lib.attrValues (
++                lib.mapAttrs generateMimeScript {
++                  "Added Associations" = cfg.addedAssociations;
++                  "Default Applications" = cfg.defaultApplications;
++                  "Removed Associations" = cfg.removedAssociations;
++                }
++              )
++            )}
++          '';
+         };
+ 
+     environment.pathsToLink = [ "/share/mime" ];

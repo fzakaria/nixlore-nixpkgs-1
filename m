@@ -1,23 +1,24 @@
-From: "leoperegrino" <leoperegrino@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `nvidia-container-runtime` fails to run containers with the `-it` flag
-Date: Mon, 09 Sep 2024 16:13:51 +0000
-Message-ID: <322400.c2338532417@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 17:07:28 +0000
+Message-ID: <322400.c2338636655@nixpkgs.nixlore.dev>
 In-Reply-To: <322400@nixpkgs.nixlore.dev>
 References: <322400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2338532417
-X-GitHub-Login: leoperegrino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2338636655
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ereslibre @leiserfg 
-thank you for the hint! I was able to reproduce with `hardware.graphics` and `hardware.nvidia-container-toolkit` enabled using nixos unstable (`24.11.20240906.574d1ea (Vicuna)`).
+Hello @leoperegrino!
 
-Using `24.05` (`24.05.20240817.c42fcfb (Uakari)`) I had no success. I went through a bunch of different errors including:
+> `nvidia-container-toolkit-cdi-generator.service giving level=error msg="failed to generate CDI spec: failed to create device CDI specs: failed to initialize NVML: ERROR_LIBRARY_NOT_FOUND"`
 
-- `nvidia-container-toolkit-cdi-generator.service` giving `level=error msg="failed to generate CDI spec: failed to create device CDI specs: failed to initialize NVML: ERROR_LIBRARY_NOT_FOUND"`
-- `docker compose` giving `Error response from daemon: CDI device injection failed: unresolvable CDI devices nvidia.com/gpu=all`
+Maybe you forgot to add `nvidia` to `services.xserver.videoDrivers = ["nvidia"];`? I think we should probably do this automatically when you enable `hardware.nvidia-container-toolkit`.
 
-Didn't exactly tracked what was causing what but finally got it working in unstable and with `driver: cdi`.
+> Error response from daemon: CDI device injection failed: unresolvable CDI devices nvidia.com/gpu=all
+
+
+This was probably related to the previous error. If the `nvidia-container-toolkit cdi generate` command fails, the file `/var/run/cdi/nvidia-container-toolkit.json` will be empty, so that when you do `docker|podman run --device nvidia.com/gpu=all`, this is not found and causes this "unresolvable CDI devices" error.

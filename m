@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nncp: 8.10.0 -> 8.11.0
-Date: Mon, 09 Sep 2024 18:13:41 +0000
-Message-ID: <340751.r2290634707@nixpkgs.nixlore.dev>
-In-Reply-To: <340751@nixpkgs.nixlore.dev>
-References: <340751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gmt: 6.4.0 -> 6.5.0
+Date: Mon, 09 Sep 2024 18:14:52 +0000
+Message-ID: <340707.c2338784757@nixpkgs.nixlore.dev>
+In-Reply-To: <340707@nixpkgs.nixlore.dev>
+References: <340707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340751#pullrequestreview-2290634707
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340707#issuecomment-2338784757
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tviti please observe the link phase error:
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+```
+/nix/store/d828ccvc2148g7m49hh3mzvyzwpipy46-binutils-2.42/bin/ld: /nix/store/wmlahsm7jjkxi69p0nhil35l63964acn-libspatialite-5.1.0/lib/libspatialite.so.8: undefined reference to `xmlNanoHTTPCleanup@LIBXML2_2.4.30'
+```

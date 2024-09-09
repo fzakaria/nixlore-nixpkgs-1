@@ -1,75 +1,50 @@
-From: "Antonio Yang" <yanganto@gmail.com>
+From: "Cat" <denperidge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] leftwm-theme: init at unstable-2022-12-24
+Subject: [PATCH 1/1] nixos/syncthing: implement folder type (#308832)
 Date: Mon, 09 Sep 2024 13:08:05 +0000
-Message-ID: <340774.patch.5a055d46a489@nixpkgs.nixlore.dev>
-In-Reply-To: <340774@nixpkgs.nixlore.dev>
-References: <340774@nixpkgs.nixlore.dev>
+Message-ID: <340775.patch.f41a13fc1b8e@nixpkgs.nixlore.dev>
+In-Reply-To: <340775@nixpkgs.nixlore.dev>
+References: <340775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340774/commits/5a055d46a4896484991d32d523056c33f98d3824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340775/commits/f41a13fc1b8e46ddb5be2ab4da501509bf8fb4e9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf36cc3e54300c24de8f825b80f0a541b8856753)
----
- .../leftwm/leftwm-theme/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix
+* Syncthing: implemented folder type
 
-diff --git a/pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix b/pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix
-new file mode 100644
-index 000000000000..d3b42001f629
---- /dev/null
-+++ b/pkgs/applications/window-managers/leftwm/leftwm-theme/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, fetchFromGitHub, rustPlatform, openssl, pkg-config }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "leftwm-theme";
-+  version = "unstable-2022-12-24";
-+
-+  src = fetchFromGitHub {
-+    owner = "leftwm";
-+    repo = pname;
-+    rev = "7f2292f91f31d14a30d49372198c0e7cbe183223";
-+    sha256 = "sha256-tYT1eT7Rbs/6zZcl9eWsOA651dUGoXc7eRtVK8fn610=";
-+  };
-+
-+  cargoSha256 = "sha256-3ZwVmyLvDq2z1FEqNuBlEgJLQ9KwcWj/jRlPNCNjCE4=";
-+
-+  checkFlags = [
-+    # direct writing /tmp
-+    "--skip=models::config::test::test_config_new"
-+    # with network access when testing
-+    "--skip=operations::update::test::test_update_repos"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ];
-+
-+  meta = with lib; {
-+    broken = (stdenv.isLinux && stdenv.isAarch64);
-+    description = "A theme manager for LeftWM";
-+    homepage = "https://github.com/leftwm/leftwm-theme";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ yanganto ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c10a49a69aa1..e1c6380b4bf4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31565,6 +31565,8 @@ with pkgs;
+* Syncthing: fix syntax (via @johnhamelink )
+
+This commit should be rebased/squashed into the previous one if ofborg cleares it!
+
+Co-authored-by: John Hamelink <me@johnhame.link>
+
+---------
+
+Co-authored-by: John Hamelink <me@johnhame.link>
+(cherry picked from commit ed1b6699c0bdb15ccc62f6e57d7baca984f377c2)
+---
+ nixos/modules/services/networking/syncthing.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 45503ef89aaa..94ff838b50e0 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -368,6 +368,15 @@ in {
+                     '';
+                   };
  
-   leftwm-config = callPackage ../applications/window-managers/leftwm/leftwm-config { };
- 
-+  leftwm-theme = callPackage ../applications/window-managers/leftwm/leftwm-theme { };
++                  type = mkOption {
++                    type = types.enum [ "sendreceive" "sendonly" "receiveonly" "receiveencrypted" ];
++                    default = "sendreceive";
++                    description = ''
++                      Controls how the folder is handled by Syncthing.
++                      See <https://docs.syncthing.net/users/config.html#config-option-folder.type>.
++                    '';
++                  };
 +
-   levant = callPackage ../applications/networking/cluster/levant { };
- 
-   lwm = callPackage ../applications/window-managers/lwm { };
+                   devices = mkOption {
+                     type = types.listOf types.str;
+                     default = [];

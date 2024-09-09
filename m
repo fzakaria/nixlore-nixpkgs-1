@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/renovate: set service type to simple
-Date: Mon, 09 Sep 2024 06:53:57 +0000
-Message-ID: <334557.c2337274317@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 12:13:48 +0000
+Message-ID: <334557.c2337960181@nixpkgs.nixlore.dev>
 In-Reply-To: <334557@nixpkgs.nixlore.dev>
 References: <334557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334557#issuecomment-2337274317
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334557#issuecomment-2337960181
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so the jobs of the restic module should probably also be Type=simple?
+> Please note that Renovate can run several minutes if not tens of minutes, so if it's stuck in `activating` for all of that time, it may confuse users.
 
-I think so. I have noticed that there are a few more cases where `oneshot` is used, even though `Type=simple` works just as well. 
-
-I think there might be a misconception that `Type=simple` is for services that run indefinitely and `Type=oneshot` is for programs that will run and exit at some point. At least I know that I used to have this misconception at some point.
+but that's the correct behaviour, consider if you want to order some other service After `renovate` - the only way systemd will know to do the right thing is if `renovate` is Type=oneshot, the process ends, and then the next jobs/service is started.

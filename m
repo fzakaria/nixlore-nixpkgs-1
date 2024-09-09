@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshcentral: 1.1.27 -> 1.1.29
-Date: Mon, 09 Sep 2024 11:04:51 +0000
-Message-ID: <340740.r2289583161@nixpkgs.nixlore.dev>
-In-Reply-To: <340740@nixpkgs.nixlore.dev>
-References: <340740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: support kernels 6.8-6.11
+Date: Mon, 09 Sep 2024 11:05:06 +0000
+Message-ID: <340622.c2337813016@nixpkgs.nixlore.dev>
+In-Reply-To: <340622@nixpkgs.nixlore.dev>
+References: <340622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340740#pullrequestreview-2289583161
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340622#issuecomment-2337813016
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4551

@@ -1,55 +1,63 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
-Date: Mon, 09 Sep 2024 20:45:59 +0000
-Message-ID: <340866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.gpy: 1.13.1 -> 1.13.2
+Date: Mon, 09 Sep 2024 20:46:00 +0000
+Message-ID: <340866.patch.f4286f85a0c5@nixpkgs.nixlore.dev>
+In-Reply-To: <340866@nixpkgs.nixlore.dev>
+References: <340866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340866/commits/f4286f85a0c587095988f2e52f47f607d9fe3cce
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. Version bump to 1.13.2
-2. Re-enable on Darwin.
-3. Disable one test that fails specifically on Darwin-x86_64
-
-N.B. Previously disabled on Darwin due to a test using UI resources unavailable in the sandbox, see #107653.
-
-cc: @NixOS/darwin-maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/gpy/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340866
-base-commit: 291575d934cadf66e7464e4fb34d526e9d01f3d5
+diff --git a/pkgs/development/python-modules/gpy/default.nix b/pkgs/development/python-modules/gpy/default.nix
+index 161c364694e3..8ac7575d250d 100644
+--- a/pkgs/development/python-modules/gpy/default.nix
++++ b/pkgs/development/python-modules/gpy/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
+@@ -16,19 +15,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "gpy";
+-  version = "1.13.1";
++  version = "1.13.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+-  # 1.13.0 not on PyPI yet
+   src = fetchFromGitHub {
+     owner = "SheffieldML";
+     repo = "GPy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ykoGdXy1uagKrP9Nqn74mDESZwKVPq6wQgnHlCznevM=";
++    hash = "sha256-kggXePDKJcgw8qwLIBTxbwhiLw2H4dkx7082FguKP0Y=";
+   };
+ 
++  pythonRelaxDeps = [
++    "paramz"
++    "scipy"
++  ];
++
+   nativeBuildInputs = [ setuptools ];
+   buildInputs = [ cython ];
+   propagatedBuildInputs = [
+@@ -55,6 +58,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/SheffieldML/GPy/releases/tag/v.${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bcdarwin ];
+-    broken = stdenv.isDarwin; # See inscrutable error message here: https://github.com/NixOS/nixpkgs/pull/107653#issuecomment-751527547
+   };
+ }

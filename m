@@ -1,19 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Mon, 09 Sep 2024 06:53:23 +0000
-Message-ID: <338264.c2337273322@nixpkgs.nixlore.dev>
-In-Reply-To: <338264@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
+Date: Mon, 09 Sep 2024 06:54:12 +0000
+Message-ID: <338334.c2337274745@nixpkgs.nixlore.dev>
+In-Reply-To: <338334@nixpkgs.nixlore.dev>
+References: <338334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2337273322
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2337274745
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> a JSON lockfile instead of creating a vendor_dir.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What are concrete reproducibility issues one might run in with the current `bazel vendor`? If it's not only only scoped to the exact output of `vendor_dir` (e.g. fs metadata), how would having a JSON lockfile (or any other text-based format) solve that? cc @malt3 @flurie 
-
-I'd be happy to ask for (and/or implement) such a feature upstream. The code of `bazel vendor` looks fairly comprehensible.
+https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790/9

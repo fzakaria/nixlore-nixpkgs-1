@@ -1,50 +1,36 @@
-From: "Cat" <denperidge@gmail.com>
+From: "Denperidge" <denperidge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: implement folder type (#308832)
-Date: Mon, 09 Sep 2024 13:08:05 +0000
-Message-ID: <340775.patch.f41a13fc1b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <340775@nixpkgs.nixlore.dev>
-References: <340775@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add denperidge
+Date: Mon, 09 Sep 2024 13:08:06 +0000
+Message-ID: <340774.patch.e484e2433ace@nixpkgs.nixlore.dev>
+In-Reply-To: <340774@nixpkgs.nixlore.dev>
+References: <340774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340775/commits/f41a13fc1b8e46ddb5be2ab4da501509bf8fb4e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340774/commits/e484e2433acedd5efc9487b736a43e083df1c257
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Syncthing: implemented folder type
-
-* Syncthing: fix syntax (via @johnhamelink )
-
-This commit should be rebased/squashed into the previous one if ofborg cleares it!
-
-Co-authored-by: John Hamelink <me@johnhame.link>
-
----------
-
-Co-authored-by: John Hamelink <me@johnhame.link>
-(cherry picked from commit ed1b6699c0bdb15ccc62f6e57d7baca984f377c2)
+(cherry picked from commit f42dbd07017fa2641051cd3bc9b86f7737a45e3a)
 ---
- nixos/modules/services/networking/syncthing.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 45503ef89aaa..94ff838b50e0 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -368,6 +368,15 @@ in {
-                     '';
-                   };
- 
-+                  type = mkOption {
-+                    type = types.enum [ "sendreceive" "sendonly" "receiveonly" "receiveencrypted" ];
-+                    default = "sendreceive";
-+                    description = ''
-+                      Controls how the folder is handled by Syncthing.
-+                      See <https://docs.syncthing.net/users/config.html#config-option-folder.type>.
-+                    '';
-+                  };
-+
-                   devices = mkOption {
-                     type = types.listOf types.str;
-                     default = [];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd8d33a13965..c1b4a403431f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4721,6 +4721,12 @@
+     githubId = 62989;
+     name = "Demyan Rogozhin";
+   };
++  denperidge = {
++    email = "contact@denperidge.com";
++    github = "denperidge";
++    githubId = 27348469;
++    name = "Cat";
++  };
+   derchris = {
+     email = "derchris@me.com";
+     github = "derchrisuk";

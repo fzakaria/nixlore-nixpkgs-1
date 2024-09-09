@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sploitscan: 0.10.5 -> 0.11.0
-Date: Mon, 09 Sep 2024 22:32:59 +0000
-Message-ID: <340875.patch.276a3f2a71ca@nixpkgs.nixlore.dev>
-In-Reply-To: <340875@nixpkgs.nixlore.dev>
-References: <340875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoekt: unstable-2022-11-09 -> 0-unstable-2024-09-05
+Date: Mon, 09 Sep 2024 22:33:34 +0000
+Message-ID: <340626.rc1751015915@nixpkgs.nixlore.dev>
+In-Reply-To: <340626.patch.2058db7fda72@nixpkgs.nixlore.dev>
+References: <340626@nixpkgs.nixlore.dev> <340626.patch.2058db7fda72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340875/commits/276a3f2a71cad6f38118715c96da5729c912824b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340626#discussion_r1751015915
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sploitscan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7443,9 +7443,7 @@ with pkgs;
+>  
+>    zeekscript = callPackage ../tools/security/zeekscript { };
+>  
+> -  zoekt = callPackage ../tools/text/zoekt {
+> -    buildGoModule = buildGo121Module;
+> -  };
+> +  zoekt = callPackage ../tools/text/zoekt { };
 
-diff --git a/pkgs/by-name/sp/sploitscan/package.nix b/pkgs/by-name/sp/sploitscan/package.nix
-index dcd8695e9365..63c2859408b0 100644
---- a/pkgs/by-name/sp/sploitscan/package.nix
-+++ b/pkgs/by-name/sp/sploitscan/package.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sploitscan";
--  version = "0.10.5";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "xaitax";
-     repo = "SploitScan";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-41NR31x/pJttBxv66t5g3s2PwlSBgsk0ybiH7xFs18k=";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-d9s0j/78arKnbDCgMJMdUVF/RPfnAl59WAiJ0UvCCUU=";
-   };
- 
-   pythonRelaxDeps = [
+Migrate it to by name.

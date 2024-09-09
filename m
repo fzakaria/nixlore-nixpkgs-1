@@ -1,15 +1,15 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `curl` to retrieve a HTTPS url that requires a self-signed certificate fails on macOS
-Date: Mon, 09 Sep 2024 05:29:56 +0000
-Message-ID: <337982.reopened.1725859796@nixpkgs.nixlore.dev>
-In-Reply-To: <337982@nixpkgs.nixlore.dev>
-References: <337982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
+Date: Mon, 09 Sep 2024 07:19:08 +0000
+Message-ID: <337953.c2337320393@nixpkgs.nixlore.dev>
+In-Reply-To: <337953@nixpkgs.nixlore.dev>
+References: <337953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337982
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#issuecomment-2337320393
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thank you Sarah :D

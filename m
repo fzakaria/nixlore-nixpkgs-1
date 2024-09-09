@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages: don't propagate numpy_1 if also numpy_2 is supported
-Date: Mon, 09 Sep 2024 06:54:12 +0000
-Message-ID: <338334.c2337274745@nixpkgs.nixlore.dev>
-In-Reply-To: <338334@nixpkgs.nixlore.dev>
-References: <338334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capslock: 0.1.1 -> 0.2.4
+Date: Mon, 09 Sep 2024 06:58:28 +0000
+Message-ID: <338138.c2337281527@nixpkgs.nixlore.dev>
+In-Reply-To: <338138@nixpkgs.nixlore.dev>
+References: <338138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338334#issuecomment-2337274745
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338138#issuecomment-2337281527
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 338138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790/9
+  1 package built:
+
+- capslock

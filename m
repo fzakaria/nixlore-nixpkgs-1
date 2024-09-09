@@ -1,38 +1,43 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] coqPackages.coq-lsp: enable for Coq 8.20
-Date: Mon, 09 Sep 2024 06:40:16 +0000
-Message-ID: <340691.patch.8a7cee192eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] coqPackages_8_20.serapi: init at 8.20.0+0.20.0
+Date: Mon, 09 Sep 2024 06:40:17 +0000
+Message-ID: <340691.patch.becf3b9429ce@nixpkgs.nixlore.dev>
 In-Reply-To: <340691@nixpkgs.nixlore.dev>
 References: <340691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340691/commits/8a7cee192eb1bb3a7a878cff529b6ae1fe812c14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340691/commits/becf3b9429ce1bf1f41980f5317e547c2f7dccbb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coq-lsp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/coq-modules/serapi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
-index 2a6141c6c864..ee33c1a148b5 100644
---- a/pkgs/development/coq-modules/coq-lsp/default.nix
-+++ b/pkgs/development/coq-modules/coq-lsp/default.nix
-@@ -11,6 +11,7 @@
-   release."0.1.9+8.17".sha256 = "sha256-BCsVRKSE9txeKgDfTsu7hQ6MebC+dX2AAqDF9iL7bYE=";
-   release."0.2.0+8.18".sha256 = "sha256-OByBB1CLmj2N0AEieBXLVvP6OLGqi0HXra2jE9k3hXU=";
-   release."0.2.0+8.19".sha256 = "sha256-G/UurWHxR2VzjClZCDHYcz7wAQAaYZt+DsADSXMybdk=";
-+  release."0.2.0+8.20".sha256 = "sha256-+KRiYK+YCHC4R6/yDenRI8SqZiZ29X24xlDzegbPfrw=";
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+index d8077640d6e1..126fcbf1ae7a 100644
+--- a/pkgs/development/coq-modules/serapi/default.nix
++++ b/pkgs/development/coq-modules/serapi/default.nix
+@@ -2,6 +2,7 @@
  
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
-@@ -18,6 +19,7 @@
-     { case = isEq "8.17"; out = "0.1.9+8.17"; }
-     { case = isEq "8.18"; out = "0.2.0+8.18"; }
-     { case = isEq "8.19"; out = "0.2.0+8.19"; }
-+    { case = isEq "8.20"; out = "0.2.0+8.20"; }
-   ] null;
+ let
+   release = {
++    "8.20.0+0.20.0".sha256 = "sha256-Mll3m7CVfh52yA5zACDzMZk8lwhOONMMliqQ2l/ObKI=";
+     "8.19.0+0.19.3".sha256 = "sha256-QWRXBTcjtAGskZBeLIuX7WDE95KfH6SxV8MJSMx8B2Q=";
+     "8.18.0+0.18.3".sha256 = "sha256-3JGZCyn62LYJVpfXiwnSMxvdA2vQNTL7li2ZBPcjF0M=";
+     "8.17.0+0.17.3".sha256 = "sha256-XolzpJd8zs4LLyJO4eWvCiAJ0HJSGBJTGVSBClQRGnw=";
+@@ -17,10 +18,12 @@ in
  
-   nativeBuildInputs = [ makeWrapper ];
+ (mkCoqDerivation {
+   pname = "serapi";
++  owner = "ejgallego";
+   repo = "coq-serapi";
+   inherit version release;
+ 
+   defaultVersion = lib.switch coq.version [
++      { case = lib.versions.isEq "8.20"; out = "8.20.0+0.20.0"; }
+       { case = lib.versions.isEq "8.19"; out = "8.19.0+0.19.3"; }
+       { case = lib.versions.isEq "8.18"; out = "8.18.0+0.18.3"; }
+       { case = lib.versions.isEq "8.17"; out = "8.17.0+0.17.3"; }

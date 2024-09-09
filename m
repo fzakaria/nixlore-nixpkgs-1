@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "git-branchless: fix build"
-Date: Mon, 09 Sep 2024 19:36:40 +0000
-Message-ID: <340854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "git-branchless: fix build"
+Date: Mon, 09 Sep 2024 19:36:41 +0000
+Message-ID: <340854.patch.faeae2cd5cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <340854@nixpkgs.nixlore.dev>
+References: <340854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340854/commits/faeae2cd5cbd12d1ee514fce4dcfc57daeb9d01c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,35 @@ Content-Transfer-Encoding: 8bit
 This reverts commit c7c4a6094ffa5a4693f423e17585f7902fc4e115.
 
 Merged too soon and contains actual failures
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../git-branchless/default.nix                  | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340854
-base-commit: 5775c2583f1801df7b790bf7f7d710a19bac66f4
+diff --git a/pkgs/applications/version-management/git-branchless/default.nix b/pkgs/applications/version-management/git-branchless/default.nix
+index 241453c6651a..d3d4efd2478b 100644
+--- a/pkgs/applications/version-management/git-branchless/default.nix
++++ b/pkgs/applications/version-management/git-branchless/default.nix
+@@ -53,23 +53,6 @@ rustPlatform.buildRustPackage rec {
+     "--skip=test_switch_pty"
+     "--skip=test_next_ambiguous_interactive"
+     "--skip=test_switch_auto_switch_interactive"
+-    "--skip=test_amend_undo"
+-    "--skip=test_switch_pty"
+-    "--skip=test_next_ambiguous_interactive"
+-    "--skip=test_switch_auto_switch_interactive"
+-    "--skip=test_move_branch_on_merge_conflict_resolution"
+-    "--skip=test_move_branches_after_move"
+-    "--skip=test_move_delete_checked_out_branch"
+-    "--skip=test_move_no_reapply_squashed_commits"
+-    "--skip=test_move_orphaned_root"
+-    "--skip=test_restore_snapshot_basic"
+-    "--skip=test_restore_snapshot_delete_file_only_in_index"
+-    "--skip=test_restore_snapshot_deleted_files"
+-    "--skip=test_sync_basic"
+-    "--skip=test_sync_no_delete_main_branch"
+-    "--skip=test_undo_doesnt_make_working_dir_dirty"
+-    "--skip=test_undo_move_refs"
+-    "--skip=test_undo_noninteractive"
+   ];
+ 
+   meta = with lib; {

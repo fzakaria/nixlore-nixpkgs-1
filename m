@@ -1,42 +1,20 @@
-From: "nipr-jdoenges" <nipr-jdoenges@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vault-bin_1.16.2_=E2=86=92_1.17.5?=
-Date: Mon, 09 Sep 2024 17:14:40 +0000
-Message-ID: <340821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] meshcentral: 1.1.27 -> 1.1.29
+Date: Mon, 09 Sep 2024 17:14:56 +0000
+Message-ID: <340822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340821
-X-GitHub-Login: nipr-jdoenges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340822
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vault-bin
-- Latest released version: 1.17.5
+Bot-based backport to `release-24.05`, triggered by a label in #340740.
 
-- Current version on the unstable channel: 1.16.2
-- Current version on the stable/release channel: 1.16.2
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@balsoft
-@offlinehacker
-@PsyanticY
-@Chili-Man
-@techknowlogick
-@mkaito
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340821
+GitHub: https://github.com/NixOS/nixpkgs/pull/340822
+base-commit: 3d4c119898fcda82254d3996b5732cfd77676a4a

@@ -1,48 +1,80 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages: remove top level with
-Date: Mon, 09 Sep 2024 01:08:35 +0000
-Message-ID: <340641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python2Packages: remove top level with
+Date: Mon, 09 Sep 2024 01:08:36 +0000
+Message-ID: <340641.patch.9210e699c0c1@nixpkgs.nixlore.dev>
+In-Reply-To: <340641@nixpkgs.nixlore.dev>
+References: <340641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340641/commits/9210e699c0c1cefdbc85a6ae827acbe637366ddd
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-At first it's an experiment if I can reduce the eval time. I'm most interested in that eval report ofborg generates.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/top-level/python2-packages.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340641
-base-commit: fc04ed4c2af6147d52fca04d68b4bedb405f4c6d
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index 073ffa0be2c4..29781077d20a 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -4,14 +4,18 @@
+ 
+ self: super:
+ 
+-with self; with super; {
++let
++  inherit (self) callPackage toPythonModule disabled;
++in
++
++{
+   attrs = callPackage ../development/python2-modules/attrs { };
+ 
+   backports-functools-lru-cache = callPackage ../development/python2-modules/backports-functools-lru-cache { };
+ 
+   bootstrapped-pip = toPythonModule (callPackage ../development/python2-modules/bootstrapped-pip { });
+ 
+-  cffi = callPackage ../development/python2-modules/cffi { inherit cffi; };
++  cffi = callPackage ../development/python2-modules/cffi { inherit (super) cffi; };
+ 
+   configparser = callPackage ../development/python2-modules/configparser { };
+ 
+@@ -39,7 +43,7 @@ with self; with super; {
+ 
+   # ninja python stub was created to help simplify python builds using PyPA's
+   # build tool in Python 3, but it does not yet support Python 2
+-  ninja = pkgs.buildPackages.ninja;
++  ninja = super.pkgs.buildPackages.ninja;
+ 
+   packaging = callPackage ../development/python2-modules/packaging { };
+ 
+@@ -48,7 +52,7 @@ with self; with super; {
+   pluggy = callPackage ../development/python2-modules/pluggy { };
+ 
+   pycairo = callPackage ../development/python2-modules/pycairo {
+-    inherit (pkgs.buildPackages) meson;
++    inherit (super.pkgs.buildPackages) meson;
+   };
+ 
+   pygobject2 = callPackage ../development/python2-modules/pygobject { };
+@@ -57,7 +61,7 @@ with self; with super; {
+ 
+   pyparsing = callPackage ../development/python2-modules/pyparsing { };
+ 
+-  pytest = pytest_4;
++  pytest = self.pytest_4;
+ 
+   pytest_4 = callPackage
+     ../development/python2-modules/pytest {
+@@ -88,7 +92,7 @@ with self; with super; {
+   });
+ 
+   wcwidth = callPackage ../development/python2-modules/wcwidth {
+-    inherit wcwidth;
++    inherit (super) wcwidth;
+   };
+ 
+   wheel = callPackage ../development/python2-modules/wheel { };

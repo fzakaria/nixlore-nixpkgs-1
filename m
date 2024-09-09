@@ -1,27 +1,17 @@
-From: "toddmowen" <toddmowen@users.noreply.github.com>
+From: "obreitwi" <obreitwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenSearch: opensearch-plugin: opensearch-cli: No such file or directory
-Date: Mon, 09 Sep 2024 15:16:58 +0000
-Message-ID: <319323.c2338404773@nixpkgs.nixlore.dev>
-In-Reply-To: <319323@nixpkgs.nixlore.dev>
-References: <319323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: collate grammars
+Date: Mon, 09 Sep 2024 21:42:48 +0000
+Message-ID: <319233.c2339206588@nixpkgs.nixlore.dev>
+In-Reply-To: <319233@nixpkgs.nixlore.dev>
+References: <319233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319323#issuecomment-2338404773
-X-GitHub-Login: toddmowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319233#issuecomment-2339206588
+X-GitHub-Login: obreitwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-posted from #237057: as a workaround, here is an example of adapting the opensearch derivative to (a) fix the "opensearch-cli: No such file or directory" error, and (b) install several plugins.
+Hey @PerchunPak, unfortunately, using `<nixpkgs@master>.vimPlugins.nvim-treesitter.withAllGrammars` as part of home-manager's `programs.neovim.plugins` does not resolve the issue.
 
-```
-  opensearch-with-plugins = nixpkgs.opensearch.overrideAttrs (old: {
-    # Workaround for packaging bug (deleting opensearch-cli breaks opensearch-plugin command)
-    installPhase = builtins.replaceStrings ["rm $out/bin/opensearch-cli\n"] [""] old.installPhase;
-
-    postInstall = ''
-      # Install some plugins
-      $out/bin/opensearch-plugin install analysis-icu analysis-smartcn analysis-kuromoji analysis-stempel
-    '';
-  });
-```
+I am currently on the move with limited time, so I will probably only get around to investigate properly and open an issue next week.

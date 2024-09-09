@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] notmuch-mailmover: 0.2.0 -> 0.3.0
-Date: Mon, 09 Sep 2024 17:19:28 +0000
-Message-ID: <339658.merged.1725902368@nixpkgs.nixlore.dev>
-In-Reply-To: <339658@nixpkgs.nixlore.dev>
-References: <339658@nixpkgs.nixlore.dev>
+Subject: Re: build failure: python3Packages.pdf-plumber unit tests fail due to error in python3Packages.pdfminer-six
+Date: Mon, 09 Sep 2024 17:23:30 +0000
+Message-ID: <339639.c2338666256@nixpkgs.nixlore.dev>
+In-Reply-To: <339639@nixpkgs.nixlore.dev>
+References: <339639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339658
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339639#issuecomment-2338666256
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f20a6144c5f0e25653f3f2d19116b105e2ffaf3f.
+Verified -- the patch worked!

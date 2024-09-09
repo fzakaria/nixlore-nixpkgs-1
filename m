@@ -1,49 +1,85 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] athens: 0.14.1 -> 0.15.1
-Date: Mon, 09 Sep 2024 07:16:10 +0000
-Message-ID: <340700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] athens: 0.14.1 -> 0.15.1
+Date: Mon, 09 Sep 2024 07:16:11 +0000
+Message-ID: <340700.patch.92fe93c327f9@nixpkgs.nixlore.dev>
+In-Reply-To: <340700@nixpkgs.nixlore.dev>
+References: <340700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340700/commits/92fe93c327f94763fcb22a0ad3ac9c1405ce8d4c
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release notes: https://github.com/gomods/athens/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/at/athens/package.nix | 32 ++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340700
-base-commit: 127322dd6d90e71898894d73e2fa8dfd18986cf6
+diff --git a/pkgs/by-name/at/athens/package.nix b/pkgs/by-name/at/athens/package.nix
+index 53cba1793a3e..547e6f02329b 100644
+--- a/pkgs/by-name/at/athens/package.nix
++++ b/pkgs/by-name/at/athens/package.nix
+@@ -1,24 +1,29 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-, testers
+-, athens
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  testers,
++  athens,
+ }:
++
+ buildGoModule rec {
+   pname = "athens";
+-  version = "0.14.1";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gomods";
+     repo = "athens";
+     rev = "v${version}";
+-    hash = "sha256-vpg5EcQSxVFjDFKa4oHwF5fNHhLWtj3ZMi2wbMZNn/8=";
++    hash = "sha256-JERyECQ3/pI+ApWyWvUwZqkGBmA+6pP7Uj+RfpUGsOw=";
+   };
+ 
+-  vendorHash = "sha256-LajNPzGbWqW+9aqiquk2LvSUjKwi1gbDY4cKXmn3PWk=";
++  vendorHash = "sha256-tCpwiqJHGRo9vqUh00k+tg4X6WNPnnknV7zjPkgs6Zs=";
+ 
+   CGO_ENABLED = "0";
+-  ldflags = [ "-s" "-w" "-X github.com/gomods/athens/pkg/build.version=${version}" ];
++  ldflags = [
++    "-s"
++    "-X github.com/gomods/athens/pkg/build.version=${version}"
++  ];
+ 
+   subPackages = [ "cmd/proxy" ];
+ 
+@@ -27,9 +32,7 @@ buildGoModule rec {
+   '';
+ 
+   passthru = {
+-    tests.version = testers.testVersion {
+-      package = athens;
+-    };
++    tests.version = testers.testVersion { package = athens; };
+   };
+ 
+   meta = with lib; {
+@@ -38,7 +41,10 @@ buildGoModule rec {
+     changelog = "https://github.com/gomods/athens/releases/tag/v${version}";
+     license = licenses.mit;
+     mainProgram = "athens";
+-    maintainers = with maintainers; [ katexochen malt3 ];
++    maintainers = with maintainers; [
++      katexochen
++      malt3
++    ];
+     platforms = platforms.unix;
+   };
+ }

@@ -1,49 +1,404 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] {xine-lib,xine-ui}: reformat and update
-Date: Mon, 09 Sep 2024 16:37:17 +0000
-Message-ID: <340813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] {xine-lib,xine-ui}: migrate to by-name
+Date: Mon, 09 Sep 2024 16:37:18 +0000
+Message-ID: <340813.patch.af2f74585f9f@nixpkgs.nixlore.dev>
+In-Reply-To: <340813@nixpkgs.nixlore.dev>
+References: <340813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340813/commits/af2f74585f9fb5b517aea0592491809b1cb36a01
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Patches taken from https://github.com/NixOS/nixpkgs/pull/340640 - Many thanks to emilazy!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/xine/lib.nix | 92 ----------------------------
+ pkgs/applications/video/xine/ui.nix  | 78 -----------------------
+ pkgs/by-name/xi/xine-lib/package.nix | 92 ++++++++++++++++++++++++++++
+ pkgs/by-name/xi/xine-ui/package.nix  | 78 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  3 -
+ 5 files changed, 170 insertions(+), 173 deletions(-)
+ delete mode 100644 pkgs/applications/video/xine/lib.nix
+ delete mode 100644 pkgs/applications/video/xine/ui.nix
+ create mode 100644 pkgs/by-name/xi/xine-lib/package.nix
+ create mode 100644 pkgs/by-name/xi/xine-ui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340813
-base-commit: 4aa2d69f55ac003d12a4c92f6fa7efb296a1086e
+diff --git a/pkgs/applications/video/xine/lib.nix b/pkgs/applications/video/xine/lib.nix
+deleted file mode 100644
+index 641243ee77c6..000000000000
+--- a/pkgs/applications/video/xine/lib.nix
++++ /dev/null
+@@ -1,92 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, aalib
+-, alsa-lib
+-, autoreconfHook
+-, ffmpeg
+-, flac
+-, libGL
+-, libGLU
+-, libX11
+-, libXext
+-, libXinerama
+-, libXv
+-, libcaca
+-, libcdio
+-, libmng
+-, libmpcdec
+-, libpulseaudio
+-, libtheora
+-, libv4l
+-, libvorbis
+-, libxcb
+-, ncurses
+-, perl
+-, pkg-config
+-, speex
+-, vcdimager
+-, zlib
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xine-lib";
+-  version = "1.2.13";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/xine/xine-lib-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XxDW1xikpRwX7RsysDHU+bgLBh6CdlNbK+MeWsS3Xm8=";
+-  };
+-
+-  outputs = [ "out" "dev" "man" ];
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    perl
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    aalib
+-    alsa-lib
+-    ffmpeg
+-    flac
+-    libGL
+-    libGLU
+-    libX11
+-    libXext
+-    libXinerama
+-    libXv
+-    libcaca
+-    libcdio
+-    libmng
+-    libmpcdec
+-    libpulseaudio
+-    libtheora
+-    libv4l
+-    libvorbis
+-    libxcb
+-    ncurses
+-    perl
+-    speex
+-    vcdimager
+-    zlib
+-    libX11
+-    libXext
+-    libXinerama
+-    libXv
+-    libxcb
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  env.NIX_LDFLAGS = "-lxcb-shm";
+-
+-  meta = {
+-    homepage = "https://xine.sourceforge.net/";
+-    description = "High-performance, portable and reusable multimedia playback engine";
+-    license = with lib.licenses; [ gpl2Plus lgpl2Plus ];
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/applications/video/xine/ui.nix b/pkgs/applications/video/xine/ui.nix
+deleted file mode 100644
+index 84631a8c4579..000000000000
+--- a/pkgs/applications/video/xine/ui.nix
++++ /dev/null
+@@ -1,78 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, autoreconfHook
+-, curl
+-, libXext
+-, libXft
+-, libXi
+-, libXinerama
+-, libXtst
+-, libXv
+-, libXxf86vm
+-, libjpeg
+-, libpng
+-, lirc
+-, ncurses
+-, pkg-config
+-, readline
+-, shared-mime-info
+-, xine-lib
+-, xorgproto
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xine-ui";
+-  version = "0.99.14";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/xine/xine-ui-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-1NSQ1c7OcOK7mEnJ5ILyz4evAwLUUbYUR2/cw2Qs2cM=";
+-  };
+-
+-  outputs = [ "out" "dev" "lib" "man" ];
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    shared-mime-info
+-  ];
+-
+-  buildInputs = [
+-    curl
+-    libXext
+-    libXft
+-    libXi
+-    libXinerama
+-    libXtst
+-    libXv
+-    libXxf86vm
+-    libjpeg
+-    libpng
+-    lirc
+-    ncurses
+-    readline
+-    xine-lib
+-    xorgproto
+-  ];
+-
+-  configureFlags = [ "--with-readline=${readline.dev}" ];
+-
+-  env = {
+-    LIRC_CFLAGS="-I${lirc}/include";
+-    LIRC_LIBS="-L ${lirc}/lib -llirc_client";
+-  };
+-
+-  postInstall = ''
+-    substituteInPlace $out/share/applications/xine.desktop \
+-      --replace "MimeType=;" "MimeType="
+-  '';
+-
+-  meta = {
+-    homepage = "https://xine.sourceforge.net/";
+-    description = "Xlib-based frontend for Xine video player";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/xi/xine-lib/package.nix b/pkgs/by-name/xi/xine-lib/package.nix
+new file mode 100644
+index 000000000000..641243ee77c6
+--- /dev/null
++++ b/pkgs/by-name/xi/xine-lib/package.nix
+@@ -0,0 +1,92 @@
++{ lib
++, stdenv
++, fetchurl
++, aalib
++, alsa-lib
++, autoreconfHook
++, ffmpeg
++, flac
++, libGL
++, libGLU
++, libX11
++, libXext
++, libXinerama
++, libXv
++, libcaca
++, libcdio
++, libmng
++, libmpcdec
++, libpulseaudio
++, libtheora
++, libv4l
++, libvorbis
++, libxcb
++, ncurses
++, perl
++, pkg-config
++, speex
++, vcdimager
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xine-lib";
++  version = "1.2.13";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/xine/xine-lib-${finalAttrs.version}.tar.xz";
++    hash = "sha256-XxDW1xikpRwX7RsysDHU+bgLBh6CdlNbK+MeWsS3Xm8=";
++  };
++
++  outputs = [ "out" "dev" "man" ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    perl
++    pkg-config
++  ];
++
++  buildInputs = [
++    aalib
++    alsa-lib
++    ffmpeg
++    flac
++    libGL
++    libGLU
++    libX11
++    libXext
++    libXinerama
++    libXv
++    libcaca
++    libcdio
++    libmng
++    libmpcdec
++    libpulseaudio
++    libtheora
++    libv4l
++    libvorbis
++    libxcb
++    ncurses
++    perl
++    speex
++    vcdimager
++    zlib
++    libX11
++    libXext
++    libXinerama
++    libXv
++    libxcb
++  ];
++
++  enableParallelBuilding = true;
++
++  env.NIX_LDFLAGS = "-lxcb-shm";
++
++  meta = {
++    homepage = "https://xine.sourceforge.net/";
++    description = "High-performance, portable and reusable multimedia playback engine";
++    license = with lib.licenses; [ gpl2Plus lgpl2Plus ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/xi/xine-ui/package.nix b/pkgs/by-name/xi/xine-ui/package.nix
+new file mode 100644
+index 000000000000..84631a8c4579
+--- /dev/null
++++ b/pkgs/by-name/xi/xine-ui/package.nix
+@@ -0,0 +1,78 @@
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, curl
++, libXext
++, libXft
++, libXi
++, libXinerama
++, libXtst
++, libXv
++, libXxf86vm
++, libjpeg
++, libpng
++, lirc
++, ncurses
++, pkg-config
++, readline
++, shared-mime-info
++, xine-lib
++, xorgproto
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xine-ui";
++  version = "0.99.14";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/xine/xine-ui-${finalAttrs.version}.tar.xz";
++    hash = "sha256-1NSQ1c7OcOK7mEnJ5ILyz4evAwLUUbYUR2/cw2Qs2cM=";
++  };
++
++  outputs = [ "out" "dev" "lib" "man" ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    shared-mime-info
++  ];
++
++  buildInputs = [
++    curl
++    libXext
++    libXft
++    libXi
++    libXinerama
++    libXtst
++    libXv
++    libXxf86vm
++    libjpeg
++    libpng
++    lirc
++    ncurses
++    readline
++    xine-lib
++    xorgproto
++  ];
++
++  configureFlags = [ "--with-readline=${readline.dev}" ];
++
++  env = {
++    LIRC_CFLAGS="-I${lirc}/include";
++    LIRC_LIBS="-L ${lirc}/lib -llirc_client";
++  };
++
++  postInstall = ''
++    substituteInPlace $out/share/applications/xine.desktop \
++      --replace "MimeType=;" "MimeType="
++  '';
++
++  meta = {
++    homepage = "https://xine.sourceforge.net/";
++    description = "Xlib-based frontend for Xine video player";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdc85bebc9df..d7609bba15c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34513,9 +34513,6 @@ with pkgs;
+ 
+   xfractint = callPackage ../applications/graphics/xfractint { };
+ 
+-  xine-ui = callPackage ../applications/video/xine/ui.nix { };
+-  xine-lib = callPackage ../applications/video/xine/lib.nix { };
+-
+   xlsxgrep = callPackage ../applications/search/xlsxgrep { };
+ 
+   xmind = callPackage ../applications/misc/xmind { };

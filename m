@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhewm3: 1.5.3 -> 1.5.4
-Date: Mon, 09 Sep 2024 21:35:59 +0000
-Message-ID: <332129.merged.1725917759@nixpkgs.nixlore.dev>
-In-Reply-To: <332129@nixpkgs.nixlore.dev>
-References: <332129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtractor: 1.0.0 -> 1.1.1
+Date: Mon, 09 Sep 2024 21:37:16 +0000
+Message-ID: <332374.merged.1725917836@nixpkgs.nixlore.dev>
+In-Reply-To: <332374@nixpkgs.nixlore.dev>
+References: <332374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332374
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1cf50f57f7b3e6cf0d201a0e653b0f0886d5b55.
+Merged into master as b5d0681604d2acd74818561bd2f5585bfad7087d.

@@ -1,22 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
-Date: Mon, 09 Sep 2024 21:57:55 +0000
-Message-ID: <340866.c2339226686@nixpkgs.nixlore.dev>
-In-Reply-To: <340866@nixpkgs.nixlore.dev>
-References: <340866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: package from source
+Date: Mon, 09 Sep 2024 21:58:58 +0000
+Message-ID: <340829.c2339227942@nixpkgs.nixlore.dev>
+In-Reply-To: <340829@nixpkgs.nixlore.dev>
+References: <340829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340866#issuecomment-2339226686
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340829#issuecomment-2339227942
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340866` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Just tested, everything seems to be working fine!
 
-  4 packages built:
-
-- python311Packages.gpy
-- python311Packages.gpy.dist
-- python312Packages.gpy
-- python312Packages.gpy.dist
+I would add a test that checks that this package has the same version as the daemon to keep compatibility

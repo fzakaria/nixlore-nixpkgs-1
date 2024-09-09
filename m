@@ -1,15 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syncthing: 1.27.9 -> 1.27.12
-Date: Mon, 09 Sep 2024 08:35:08 +0000
-Message-ID: <340610.merged.1725870908@nixpkgs.nixlore.dev>
-In-Reply-To: <340610@nixpkgs.nixlore.dev>
-References: <340610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240906 -> 1.0.2.20240907
+Date: Mon, 09 Sep 2024 08:35:17 +0000
+Message-ID: <340697.c2337477687@nixpkgs.nixlore.dev>
+In-Reply-To: <340697@nixpkgs.nixlore.dev>
+References: <340697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340610
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340697#issuecomment-2337477687
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 865688327cf68002b97c228480f04b0e3b2a4453.
+Result of `nixpkgs-review pr 340697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

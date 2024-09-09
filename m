@@ -1,31 +1,38 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] default-crate-overrides: proc-macro-crate: don't break potential patches
+Subject: [PATCH 1/1] php84Extensions.mongodb: 1.19.3 -> 1.19.4
 Date: Mon, 09 Sep 2024 14:50:53 +0000
-Message-ID: <340790.patch.b72d5e334154@nixpkgs.nixlore.dev>
-In-Reply-To: <340790@nixpkgs.nixlore.dev>
-References: <340790@nixpkgs.nixlore.dev>
+Message-ID: <340791.patch.de4621a3e450@nixpkgs.nixlore.dev>
+In-Reply-To: <340791@nixpkgs.nixlore.dev>
+References: <340791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340790/commits/b72d5e3341545483dfeb7a47d793820925b14bb0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340791/commits/de4621a3e450a5a06586e693b96d7ae96ae78435
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/default-crate-overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/php-packages/mongodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index 126be2ad99eb..64a77dcbfb83 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -361,7 +361,7 @@ in
-   # Assumes it can run Command::new(env::var("CARGO")).arg("locate-project")
-   # https://github.com/bkchr/proc-macro-crate/blame/master/src/lib.rs#L244
-   proc-macro-crate = attrs: lib.optionalAttrs (lib.versionAtLeast attrs.version "2.0") {
--    prePatch = (attrs.prePatch or "") + ''
-+    postPatch = (attrs.postPatch or "") + ''
-       substituteInPlace \
-         src/lib.rs \
-         --replace-fail \
+diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
+index 95b2929abca0..03487e15dbb3 100644
+--- a/pkgs/development/php-packages/mongodb/default.nix
++++ b/pkgs/development/php-packages/mongodb/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildPecl rec {
+   pname = "mongodb";
+-  version = "1.19.3";
++  version = "1.19.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongo-php-driver";
+     rev = version;
+-    hash = "sha256-gpnL4mXOD/MDG7xWxUpLLKfRD2w6HqNokC5358OkFSg=";
++    hash = "sha256-71CS9boQzW2NMmkQeOQjGaTx2CN3bkcfgO5NwV9J9JI=";
+     fetchSubmodules = true;
+   };
+ 

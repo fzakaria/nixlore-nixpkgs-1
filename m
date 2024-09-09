@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1226 -> 3.0.1227
-Date: Mon, 09 Sep 2024 12:58:41 +0000
-Message-ID: <340689.merged.1725886721@nixpkgs.nixlore.dev>
-In-Reply-To: <340689@nixpkgs.nixlore.dev>
-References: <340689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages: remove top level with
+Date: Mon, 09 Sep 2024 12:59:19 +0000
+Message-ID: <340641.c2338060322@nixpkgs.nixlore.dev>
+In-Reply-To: <340641@nixpkgs.nixlore.dev>
+References: <340641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340689
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340641#issuecomment-2338060322
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ccb0a59d59602355ba861f995e262a1135f7db.
+Result of `nixpkgs-review pr 340641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

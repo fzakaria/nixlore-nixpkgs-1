@@ -1,22 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
-Date: Mon, 09 Sep 2024 22:20:47 +0000
-Message-ID: <340866.c2339254895@nixpkgs.nixlore.dev>
-In-Reply-To: <340866@nixpkgs.nixlore.dev>
-References: <340866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] ddev: 1.23.1 -> 1.23.2
+Date: Mon, 09 Sep 2024 22:21:43 +0000
+Message-ID: <340873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340866#issuecomment-2339254895
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340873
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340866` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #319817.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.gpy
-- python311Packages.gpy.dist
-- python312Packages.gpy
-- python312Packages.gpy.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340873
+base-commit: bb41063b61dbfbabd499bb516ac06ab61a1f9012

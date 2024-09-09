@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: 0.6.1 -> 0.7.0
-Date: Mon, 09 Sep 2024 08:31:47 +0000
-Message-ID: <333589.c2337468760@nixpkgs.nixlore.dev>
-In-Reply-To: <333589@nixpkgs.nixlore.dev>
-References: <333589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 3.32.3 -> 3.32.7
+Date: Mon, 09 Sep 2024 20:55:35 +0000
+Message-ID: <334043.merged.1725915335@nixpkgs.nixlore.dev>
+In-Reply-To: <334043@nixpkgs.nixlore.dev>
+References: <334043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333589#issuecomment-2337468760
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334043
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also it looks like the migration to curl 8.7.1 is post-curl-impersonate-0.7.0 so we may want to package a snapshot too…
+Merged into master as 20d5cc100fb6cfeb0ea58085e3b29077ff2961da.

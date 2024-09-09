@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensplatWithCuda: 1.1.3 -> 1.1.4
-Date: Sun, 08 Sep 2024 23:47:05 +0000
-Message-ID: <336575.c2336867978@nixpkgs.nixlore.dev>
-In-Reply-To: <336575@nixpkgs.nixlore.dev>
-References: <336575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: enable flag `--enable-versioned-symbols`
+Date: Mon, 09 Sep 2024 08:14:39 +0000
+Message-ID: <336712.c2337432279@nixpkgs.nixlore.dev>
+In-Reply-To: <336712@nixpkgs.nixlore.dev>
+References: <336712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336575#issuecomment-2336867978
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336712#issuecomment-2337432279
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Useful in https://github.com/NixOS/nixpkgs/pull/336712

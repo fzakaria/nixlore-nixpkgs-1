@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtalarm: init at 2.5.1
-Date: Mon, 09 Sep 2024 13:11:53 +0000
-Message-ID: <337732.c2338090021@nixpkgs.nixlore.dev>
-In-Reply-To: <337732@nixpkgs.nixlore.dev>
-References: <337732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: init bindfs
+Date: Mon, 09 Sep 2024 15:32:24 +0000
+Message-ID: <337697.c2338440668@nixpkgs.nixlore.dev>
+In-Reply-To: <337697@nixpkgs.nixlore.dev>
+References: <337697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337732#issuecomment-2338090021
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337697#issuecomment-2338440668
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa @sikmir Done.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4553

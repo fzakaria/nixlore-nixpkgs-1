@@ -1,17 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-zulip-bridge: init at 0.4.1
-Date: Mon, 09 Sep 2024 18:20:54 +0000
-Message-ID: <337953.c2338795934@nixpkgs.nixlore.dev>
-In-Reply-To: <337953@nixpkgs.nixlore.dev>
-References: <337953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlfmt: 1.3.0 -> 1.5.0
+Date: Mon, 09 Sep 2024 18:49:49 +0000
+Message-ID: <337939.c2338846625@nixpkgs.nixlore.dev>
+In-Reply-To: <337939@nixpkgs.nixlore.dev>
+References: <337939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337953#issuecomment-2338795934
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337939#issuecomment-2338846625
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you Sarah :D
+Result of `nixpkgs-review pr 337939` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-You're welcome! Please incorporate the review changes from @Aleksanaa (and ping me if you need help figuring something out)
+  1 package built:
+
+- erlfmt

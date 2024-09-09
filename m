@@ -1,33 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "2giosangmitom" <2giosangmitom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbirdPackages.thunderbird-115: 115.14.0 -> 115.15.0
-Date: Mon, 09 Sep 2024 04:17:38 +0000
-Message-ID: <340672.patch.a2a219465a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <340672@nixpkgs.nixlore.dev>
-References: <340672@nixpkgs.nixlore.dev>
+Subject: Brave doesn't start after install Nvidia driver
+Date: Mon, 09 Sep 2024 04:21:03 +0000
+Message-ID: <340673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340672/commits/a2a219465a4f0da31900fd31159c5a8427bbf35a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340673
+X-GitHub-Login: 2giosangmitom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After installing the Nvidia driver, Brave browser fails to start. (Sway and Xfce)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 020d5974c846..6b13616ee1a5 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -50,8 +50,8 @@ in rec {
-   thunderbird = thunderbird-128;
- 
-   thunderbird-115 = common {
--    version = "115.14.0";
--    sha512 = "b12e1302d6be94dd88bee6dd069d3fec944bfce95e1afc1d72c14cc188d952fd5a85f0e70575317250701ac89498d876f3384b022957689fabcef61ad7d78c29";
-+    version = "115.15.0";
-+    sha512 = "b161b99e09b6d1ba833f77264e35034ad199438b4fc88d244a6b68c84693fa2e90fbab60dafb827a2e23b37c484f9843a58751d93826ba7cdd0391114d253de2";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-115";
+### Expected behavior
+Brave should start and run without issues.
+
+### Screenshots
+
+![brave](https://github.com/user-attachments/assets/da474ba7-0a0b-43ee-b774-3f51f19f4d72)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.7-zen1, NixOS, 24.05 (Uakari), 24.05.20240907.68e7dce`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.5`
+ - nixpkgs: `/nix/store/32y945fdcfh1j5b8zv677vw7np9r7bbw-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340673

@@ -1,24 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofdpi: 0.11.1 -> 0.12.0
-Date: Mon, 09 Sep 2024 07:20:30 +0000
-Message-ID: <340525.rc1749705634@nixpkgs.nixlore.dev>
-In-Reply-To: <340525.rc1749256089@nixpkgs.nixlore.dev>
-References: <340525@nixpkgs.nixlore.dev> <340525.rc1749256089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: fail if we can't set up bootloader
+Date: Mon, 09 Sep 2024 07:22:17 +0000
+Message-ID: <340522.c2337325998@nixpkgs.nixlore.dev>
+In-Reply-To: <340522@nixpkgs.nixlore.dev>
+References: <340522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340525#discussion_r1749705634
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340522#issuecomment-2337325998
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoofdpi/package.nix b/pkgs/by-name/sp/spoofdpi/package.nix
-> @@ -1,27 +1,26 @@
->  {
->    lib,
-> -  stdenv,
->    fetchFromGitHub,
->    buildGoModule,
->    ...
-
-i've removed this, haven't i?
+It makes sense, the only problem I see is that if `switch-to-configuration` fails it will leave some left over bind mounts.

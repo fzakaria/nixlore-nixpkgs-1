@@ -1,28 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: avoid rebuilding the initrd every time the etc contents change
-Date: Mon, 09 Sep 2024 09:31:19 +0000
-Message-ID: <340722.rc1749921960@nixpkgs.nixlore.dev>
-In-Reply-To: <340722.patch.24bf6e9cb897@nixpkgs.nixlore.dev>
-References: <340722@nixpkgs.nixlore.dev> <340722.patch.24bf6e9cb897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airgorah: init at 0.7.3
+Date: Mon, 09 Sep 2024 09:31:22 +0000
+Message-ID: <340720.c2337610052@nixpkgs.nixlore.dev>
+In-Reply-To: <340720@nixpkgs.nixlore.dev>
+References: <340720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340722#discussion_r1749921960
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340720#issuecomment-2337610052
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
-> @@ -74,20 +76,64 @@
-> [...]
-> +                  echo 'No init= parameter on the kernel command line' >&2
-> +                  exit 1
-> +                fi
-> +
-> +                # Resolve symlinks in the init parameter
-> +                closure="$(chroot /sysroot ${lib.getExe' pkgs.coreutils "realpath"} "$closure")"
-> +                # Assume the directory containing the init script is the closure.
-> +                closure="$(dirname "$closure")"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is basically the same exact logic as what we have for the activation service, where we find the path to `prepare-root` in the same way.
-Maybe it would make sense to create a common service that does this once and makes the closure available in the initrd so that other units can use it?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4548

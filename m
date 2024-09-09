@@ -1,49 +1,71 @@
-From: "callumio" <callumio@users.noreply.github.com>
+From: "Callum Leslie" <git@cleslie.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.syntax-tree-surfer: init at 2023-10-06
-Date: Mon, 09 Sep 2024 11:05:06 +0000
-Message-ID: <340744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.syntax-tree-surfer: init at 2023-10-06
+Date: Mon, 09 Sep 2024 11:05:07 +0000
+Message-ID: <340744.patch.c5e664b7f23f@nixpkgs.nixlore.dev>
+In-Reply-To: <340744@nixpkgs.nixlore.dev>
+References: <340744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340744/commits/c5e664b7f23fa19bd07560b08dbc4ed45c2ad435
 X-GitHub-Login: callumio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds syntax-tree-surfer vim plugin
-Fixes #340563
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340744
-base-commit: d344cafc175b4ba0cd3b5f36fddac4a96fecd4de
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 84e554df35f8..05f3be612750 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10785,6 +10785,18 @@ final: prev:
+     meta.homepage = "https://github.com/vim-syntastic/syntastic/";
+   };
+ 
++  syntax-tree-surfer = buildVimPlugin {
++    pname = "syntax-tree-surfer";
++    version = "2023-10-06";
++    src = fetchFromGitHub {
++      owner = "ziontee113";
++      repo = "syntax-tree-surfer";
++      rev = "732ea6d0f868bcccd2f526be73afa46997d5a2fb";
++      sha256 = "0x7kpmxq3n8531ca2bz506swww92wd3x16d125wrk54rxp1lv1cd";
++    };
++    meta.homepage = "https://github.com/ziontee113/syntax-tree-surfer/";
++  };
++
+   tabby-nvim = buildVimPlugin {
+     pname = "tabby.nvim";
+     version = "2024-07-31";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 1cd10a93463a..b079d993b005 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1695,6 +1695,11 @@
+       };
+     };
+ 
++  syntax-tree-surfer = super.syntax-tree-surfer.overrideAttrs {
++    dependencies = with self; [ nvim-treesitter ];
++    meta.maintainers = with lib.maintainers; [ callumio ];
++  };
++
+   taskwarrior3 = buildVimPlugin {
+     inherit (taskwarrior3) version pname;
+     src = "${taskwarrior3.src}/scripts/vim";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index fa97d6ce8961..4f3259e82d26 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -907,6 +907,7 @@ https://github.com/keith/swift.vim/,,
+ https://github.com/AndrewRadev/switch.vim/,,
+ https://github.com/simrat39/symbols-outline.nvim/,,
+ https://github.com/vim-syntastic/syntastic/,,
++https://github.com/ziontee113/syntax-tree-surfer/,HEAD,
+ https://github.com/nanozuki/tabby.nvim/,HEAD,
+ https://github.com/kdheepak/tabline.nvim/,,
+ https://github.com/vim-scripts/tabmerge/,,

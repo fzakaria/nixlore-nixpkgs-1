@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/validate-commit-titles: Init
-Date: Mon, 09 Sep 2024 16:01:46 +0000
-Message-ID: <340753.rc1750531978@nixpkgs.nixlore.dev>
-In-Reply-To: <340753.rc1750518133@nixpkgs.nixlore.dev>
-References: <340753@nixpkgs.nixlore.dev> <340753.rc1750518133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gancio service fixes
+Date: Mon, 09 Sep 2024 16:02:58 +0000
+Message-ID: <340782.c2338508470@nixpkgs.nixlore.dev>
+In-Reply-To: <340782@nixpkgs.nixlore.dev>
+References: <340782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340753#discussion_r1750531978
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340782#issuecomment-2338508470
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/validate-commit-titles/validate.rs b/maintainers/scripts/validate-commit-titles/validate.rs
-> @@ -0,0 +1,64 @@
-> [...]
-> +use std::{fs::read_to_string, process::{Command, Stdio, ExitCode}};
-> +use regex::Regex;
-> +/*
-> +#!nix-shell -i rust-script -p rustc -p rust-script -p cargo -p gh -p jq --
-> +*/
-> +
-> +fn validate(titles: Vec<&str>) -> bool {
-> +    let re = Regex::new(r"^[^{]+:.+$").unwrap();
-
-Oh, I missed the `+` :)
+@ofborg test gancio

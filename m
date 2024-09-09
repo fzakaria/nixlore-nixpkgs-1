@@ -1,21 +1,43 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "davidsierradz" <davidsierradz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mesonEmulatorHook:_don=E2=80=99t_use_`lib.escap?= =?utf-8?q?eShellArg`?=
-Date: Mon, 09 Sep 2024 16:35:04 +0000
-Message-ID: <336890.c2338575170@nixpkgs.nixlore.dev>
-In-Reply-To: <336890@nixpkgs.nixlore.dev>
-References: <336890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-fingers: 2.1.1 -> 2.2.2
+Date: Mon, 09 Sep 2024 18:14:25 +0000
+Message-ID: <336863.rc1750719828@nixpkgs.nixlore.dev>
+In-Reply-To: <336863.rc1743165921@nixpkgs.nixlore.dev>
+References: <336863@nixpkgs.nixlore.dev> <336863.rc1743165921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336890#issuecomment-2338575170
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336863#discussion_r1750719828
+X-GitHub-Login: davidsierradz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, we already switched to the pull request title option after this discussion :) Which is better (IMO), but it does make merges a little harder to spot.
+> diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    postInstall = ''
+> +      shopt -s dotglob extglob
+> +      rm -rv !("tmux-fingers.tmux"|"bin")
+> +      shopt -u dotglob extglob
+> +    '';
+> +
+> +    doCheck = false;
+> +    doInstallCheck = false;
 
-Nice! Its not too bad imo since they are always merge commits so can be seen/filtered okish.
+Thanks, I'm getting the following error with doCheck:
 
-> PR description would not be so good because our PR description template has a lot of HTML/Markdown cruft in it and PR descriptions aren’t really reliably updated for changes as the PRs evolve.
-
-Yep that is a struggle indeed, its a balance. The template has too much info that is better off verified by CI. Having the comments not be comments and have a "DELETE ME" string in them can also serve a bit like the Van Halen brown-m&ms test, we can see at a glance who did not read the PR template body :).
+```
+@nix { "action": "setPhase", "phase": "checkPhase" }
+Unhandled exception: Missing ENV key: "TMUX" (KeyError)
+  from /nix/store/1cjf5grfqsjbjvqadsdf8l1nhinj474s-crystal-1.11.2-lib/crystal/env.cr:57:7 in 'fetch'
+  from /nix/store/1cjf5grfqsjbjvqadsdf8l1nhinj474s-crystal-1.11.2-lib/crystal/env.cr:22:5 in '[]'
+  from src/fingers/dirs.cr:5:15 in '~Fingers::Dirs::TMUX_PID:init'
+  from src/fingers/dirs.cr:6:3 in '__crystal_main'
+  from /nix/store/1cjf5grfqsjbjvqadsdf8l1nhinj474s-crystal-1.11.2-lib/crystal/crystal/main.cr:129:5 in 'main_user_code'
+  from /nix/store/1cjf5grfqsjbjvqadsdf8l1nhinj474s-crystal-1.11.2-lib/crystal/crystal/main.cr:115:7 in 'main'
+  from /nix/store/1cjf5grfqsjbjvqadsdf8l1nhinj474s-crystal-1.11.2-lib/crystal/crystal/main.cr:141:3 in 'main'
+  from /nix/store/wlffq5p6mxxgfap10sav3ij936jzqm59-glibc-2.39-52/lib/libc.so.6 in '??'
+  from /nix/store/wlffq5p6mxxgfap10sav3ij936jzqm59-glibc-2.39-52/lib/libc.so.6 in '__libc_start_main'
+  from /build/source/.crystal/crystal-run-spec.tmp in '_start'
+  from ???
+```

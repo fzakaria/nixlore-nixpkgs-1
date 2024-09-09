@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n: 1.55.3 -> 1.57.0
-Date: Mon, 09 Sep 2024 20:00:51 +0000
-Message-ID: <340856.patch.56ba562feb21@nixpkgs.nixlore.dev>
-In-Reply-To: <340856@nixpkgs.nixlore.dev>
-References: <340856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.scipy: use numpy.coreIncludeDir
+Date: Mon, 09 Sep 2024 20:01:15 +0000
+Message-ID: <340832.c2338973633@nixpkgs.nixlore.dev>
+In-Reply-To: <340832@nixpkgs.nixlore.dev>
+References: <340832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340856/commits/56ba562feb21fa93dd48b4e17864cae98fee7b59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340832#issuecomment-2338973633
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Why do we need `isNumpy2`? Isn't `lib.versionAtLeast numpy.version "2"` good enough?
 
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 11f59068bd55..87a6a64ea9d4 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -18,18 +18,18 @@
+It can become too long to condition stuff based on this. I was even thinking of demonstrating the usage of it in e.g:
+```diff
+diff --git i/pkgs/development/python-modules/h5py/default.nix w/pkgs/development/python-modules/h5py/default.nix
+index 13a464dccb4c..53b85662007d 100644
+--- i/pkgs/development/python-modules/h5py/default.nix
++++ w/pkgs/development/python-modules/h5py/default.nix
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n8n";
--  version = "1.55.3";
-+  version = "1.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "n8n-io";
-     repo = "n8n";
-     rev = "n8n@${finalAttrs.version}";
--    hash = "sha256-SgDw0je16Qf0ohzrVUjJM6FFovWxM2mvZjvfKkEESos=";
-+    hash = "sha256-0ShG/9Hj132mbNC06HzduMCosAefufbI1M/KJUYK1TQ=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-KvSsWf1EHCQ46M4Z4wqyYb4mW9y9kNwB9e090YC1ZWs=";
-+    hash = "sha256-EfK8cmfkVebc/kIYaW+Eje1oPW1EpVpa2/jMs+KE5wg=";
-   };
- 
-   nativeBuildInputs = [
+   # avoid strict pinning of numpy, can't be replaced with pythonRelaxDepsHook,
+   # see: https://github.com/NixOS/nixpkgs/issues/327941
+-  postPatch = ''
++  postPatch = lib.optionals (!numpy.isNumpy2) ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "numpy >=2.0.0rc1" "numpy"
+   '';
+diff --git i/pkgs/development/python-modules/matplotlib/default.nix w/pkgs/development/python-modules/matplotlib/default.nix
+index 2bcf4d246c45..a372aaa228dc 100644
+--- i/pkgs/development/python-modules/matplotlib/default.nix
++++ w/pkgs/development/python-modules/matplotlib/default.nix
+@@ -109,9 +109,10 @@ buildPythonPackage rec {
+   # With the following patch we just hard-code these paths into the install
+   # script.
+   postPatch =
+-    ''
++    lib.optionalString (!numpy.isNumpy2) ''
+       substituteInPlace pyproject.toml \
+         --replace-fail '"numpy>=2.0.0rc1,<2.3",' ""
++    '' + ''
+       patchShebangs tools
+     ''
+     + lib.optionalString (stdenv.isLinux && interactive) ''
+```
+But I'm not sure if you'll like this. The same can be done for `scipy`, but there it may trigger rebuilds.

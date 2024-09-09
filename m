@@ -1,20 +1,15 @@
-From: "callumio" <callumio@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.syntax-tree-surfer: init at 2023-10-06
-Date: Mon, 09 Sep 2024 11:21:31 +0000
-Message-ID: <340744.c2337844930@nixpkgs.nixlore.dev>
-In-Reply-To: <340744@nixpkgs.nixlore.dev>
-References: <340744@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: newt-0.52.24 on darwin
+Date: Mon, 09 Sep 2024 11:22:51 +0000
+Message-ID: <340728.c2337847344@nixpkgs.nixlore.dev>
+In-Reply-To: <340728@nixpkgs.nixlore.dev>
+References: <340728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340744#issuecomment-2337844930
-X-GitHub-Login: callumio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340728#issuecomment-2337847344
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340744` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
+Are you ok to make a Pull Request?

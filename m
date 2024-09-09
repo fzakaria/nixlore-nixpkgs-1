@@ -1,49 +1,77 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "git-branchless: fix build"
-Date: Mon, 09 Sep 2024 19:36:41 +0000
-Message-ID: <340854.patch.faeae2cd5cbd@nixpkgs.nixlore.dev>
-In-Reply-To: <340854@nixpkgs.nixlore.dev>
-References: <340854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {xine-lib,xine-ui}: reformat and update
+Date: Mon, 09 Sep 2024 19:37:41 +0000
+Message-ID: <340813.c2338930320@nixpkgs.nixlore.dev>
+In-Reply-To: <340813@nixpkgs.nixlore.dev>
+References: <340813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340854/commits/faeae2cd5cbd12d1ee514fce4dcfc57daeb9d01c
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340813#issuecomment-2338930320
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c7c4a6094ffa5a4693f423e17585f7902fc4e115.
+FFMPEG default
 
-Merged too soon and contains actual failures
----
- .../git-branchless/default.nix                  | 17 -----------------
- 1 file changed, 17 deletions(-)
+[nix-shell:~/.cache/nixpkgs-review/rev-d6aef0c8b0500261898aeac1b7f1f72384b1eba2]$ cat  report.md
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-branchless/default.nix b/pkgs/applications/version-management/git-branchless/default.nix
-index 241453c6651a..d3d4efd2478b 100644
---- a/pkgs/applications/version-management/git-branchless/default.nix
-+++ b/pkgs/applications/version-management/git-branchless/default.nix
-@@ -53,23 +53,6 @@ rustPlatform.buildRustPackage rec {
-     "--skip=test_switch_pty"
-     "--skip=test_next_ambiguous_interactive"
-     "--skip=test_switch_auto_switch_interactive"
--    "--skip=test_amend_undo"
--    "--skip=test_switch_pty"
--    "--skip=test_next_ambiguous_interactive"
--    "--skip=test_switch_auto_switch_interactive"
--    "--skip=test_move_branch_on_merge_conflict_resolution"
--    "--skip=test_move_branches_after_move"
--    "--skip=test_move_delete_checked_out_branch"
--    "--skip=test_move_no_reapply_squashed_commits"
--    "--skip=test_move_orphaned_root"
--    "--skip=test_restore_snapshot_basic"
--    "--skip=test_restore_snapshot_delete_file_only_in_index"
--    "--skip=test_restore_snapshot_deleted_files"
--    "--skip=test_sync_basic"
--    "--skip=test_sync_no_delete_main_branch"
--    "--skip=test_undo_doesnt_make_working_dir_dirty"
--    "--skip=test_undo_move_refs"
--    "--skip=test_undo_noninteractive"
-   ];
- 
-   meta = with lib; {
+  24 packages built:
+
+- dvdstyler
+- quodlibet
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-without-gst-plugins
+- quodlibet-without-gst-plugins.dist
+- quodlibet-without-gst-plugins.doc
+- quodlibet-xine
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- quodlibet-xine.dist
+- quodlibet-xine.doc
+- quodlibet.dist
+- quodlibet.doc
+- vdrPlugins.xineliboutput
+- xine-lib
+- xine-lib.dev
+- xine-lib.man
+- xine-ui
+- xine-ui.dev
+- xine-ui.lib
+- xine-ui.man
+
+FFMPEG 7
+
+[nix-shell:~/.cache/nixpkgs-review/rev-4d108a9bac33e30e4bebd250d1392c9e2d150667]$ cat  report.md
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- dvdstyler
+- quodlibet
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-without-gst-plugins
+- quodlibet-without-gst-plugins.dist
+- quodlibet-without-gst-plugins.doc
+- quodlibet-xine
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- quodlibet-xine.dist
+- quodlibet-xine.doc
+- quodlibet.dist
+- quodlibet.doc
+- vdrPlugins.xineliboutput
+- xine-lib
+- xine-lib.dev
+- xine-lib.man
+- xine-ui
+- xine-ui.dev
+- xine-ui.lib
+- xine-ui.man

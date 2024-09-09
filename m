@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers/scripts/validate-commit-titles: Init
-Date: Mon, 09 Sep 2024 16:01:00 +0000
-Message-ID: <340753.rc1750530971@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 16:01:46 +0000
+Message-ID: <340753.rc1750531978@nixpkgs.nixlore.dev>
 In-Reply-To: <340753.rc1750518133@nixpkgs.nixlore.dev>
 References: <340753@nixpkgs.nixlore.dev> <340753.rc1750518133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340753#discussion_r1750530971
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340753#discussion_r1750531978
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +fn validate(titles: Vec<&str>) -> bool {
 > +    let re = Regex::new(r"^[^{]+:.+$").unwrap();
 
-It's valid but this was written before ofborg supported brace expansion.
+Oh, I missed the `+` :)

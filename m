@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-ui: init at 0.6.2
-Date: Mon, 09 Sep 2024 03:22:16 +0000
-Message-ID: <340662.c2337034897@nixpkgs.nixlore.dev>
-In-Reply-To: <340662@nixpkgs.nixlore.dev>
-References: <340662@nixpkgs.nixlore.dev>
+Subject: Package request: Synology Notestation
+Date: Mon, 09 Sep 2024 03:23:36 +0000
+Message-ID: <340669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340662#issuecomment-2337034897
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340669
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Project description**
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4545
+Synology Notestation is a note-taking application designed for use with Synology NAS devices. It offers a user-friendly interface for creating, organizing, and managing notes, and integrates seamlessly with other Synology services.
+
+**Metadata**
+
+* homepage URL: https://www.synology.com/en-global/dsm/feature/note_station
+* source URL: https://synology.com
+* license: MIT
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340669

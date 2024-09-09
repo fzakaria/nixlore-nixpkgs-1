@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/83] terraform-providers.alicloud: 1.226.0 -> 1.230.0
-Date: Mon, 09 Sep 2024 13:39:34 +0000
-Message-ID: <340785.patch.e53ccfe25266@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/83] terraform-providers.cloudscale: 4.3.0 -> 4.4.0
+Date: Mon, 09 Sep 2024 13:39:35 +0000
+Message-ID: <340785.patch.5f204e3ea64a@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/e53ccfe25266fb02e1ae2f77c60d83c9d836f727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/5f204e3ea64ae50c671ee4a870b6aefb48b0703e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 38ca57ce2177..cf30dfd5038d 100644
+index cf30dfd5038d..2328b88dbba5 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,11 +45,11 @@
-     "vendorHash": "sha256-qnKpQpK/AoFOxPiGHkUMqcF5loc0hVbqOuPaDLzj1Es="
+@@ -262,11 +262,11 @@
+     "vendorHash": "sha256-Hny481ihxllpoVPL5/0rTV9oCAmyoGKxCYiN986aKTk="
    },
-   "alicloud": {
--    "hash": "sha256-WaMvv/NqyblA2rrauZ7p4pHCND6S6/kfBKS/2xIrcjI=",
-+    "hash": "sha256-lVQAkdwrnZrSZlBqNj2BBpQwzI0d5c+NGaKJxVpgQPg=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.226.0",
-+    "rev": "v1.230.0",
-     "spdx": "MPL-2.0",
+   "cloudscale": {
+-    "hash": "sha256-O4Y8p5S5C4SldryndecoaX5d8nrX10nqurAkJ0Un2NY=",
++    "hash": "sha256-4RU1CD0WwLMd3NsnJWl2Smc8XBYlP9K8Iev16uqsetE=",
+     "homepage": "https://registry.terraform.io/providers/cloudscale-ch/cloudscale",
+     "owner": "cloudscale-ch",
+     "repo": "terraform-provider-cloudscale",
+-    "rev": "v4.3.0",
++    "rev": "v4.4.0",
+     "spdx": "MIT",
      "vendorHash": null
    },

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/83] terraform-providers.sops: 1.0.0 -> 1.1.1
-Date: Mon, 09 Sep 2024 13:40:23 +0000
-Message-ID: <340785.patch.5f1601aa132f@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/83] terraform-providers.snowflake: 0.92.0 -> 0.95.0
+Date: Mon, 09 Sep 2024 13:40:24 +0000
+Message-ID: <340785.patch.945a220f9d73@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/5f1601aa132fdde6f8257d1610d289315f2844cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/945a220f9d732bb3fafbe9a48e342c6fb894df56
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 6f67c05ad146..a5d764661ce3 100644
+index a5d764661ce3..821081883e0b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1138,13 +1138,13 @@
-     "vendorHash": "sha256-pxti3wXBke16zoEPaTbXrTc/LI1QbvKfBvbUSxnAIOk="
+@@ -1129,13 +1129,13 @@
+     "vendorHash": "sha256-F1AuO/dkldEDRvkwrbq2EjByxjg3K2rohZAM4DzKPUw="
+   },
+   "snowflake": {
+-    "hash": "sha256-3vC246+XoCfmnEdNFHW8iy0fy5aN+kmaZzgJot4hKs0=",
++    "hash": "sha256-jIzLT2tQViOdNOQ462fM1SFt0E22QZbUdh33OjmUf+k=",
+     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
+     "owner": "Snowflake-Labs",
+     "repo": "terraform-provider-snowflake",
+-    "rev": "v0.92.0",
++    "rev": "v0.95.0",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-pxti3wXBke16zoEPaTbXrTc/LI1QbvKfBvbUSxnAIOk="
++    "vendorHash": "sha256-FPIqTXbGLui6QW1bFhwV4rGgo8IUw3XkmryqmjpM5Sw="
    },
    "sops": {
--    "hash": "sha256-ZastswL5AVurQY3xn6yx3M1BMvQ9RjfcZdXX0S/oZqw=",
-+    "hash": "sha256-MdsWKV98kWpZpTK5qC7x6vN6cODxeeiVVc+gtlh1s88=",
-     "homepage": "https://registry.terraform.io/providers/carlpett/sops",
-     "owner": "carlpett",
-     "repo": "terraform-provider-sops",
--    "rev": "v1.0.0",
-+    "rev": "v1.1.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-8W1PK4T98iK1N6EB6AVjvr1P9Ja51+kSOmYAEosxrh8="
-+    "vendorHash": "sha256-YFV+qXD78eajSeagJPgPu+qIktx1Vh/ZT0fUPOBuZyo="
-   },
-   "spacelift": {
-     "hash": "sha256-xDkOngj8wPsqZhyYh0oVA9YVwMY+bRnpXL2yjpkN38M=",
+     "hash": "sha256-MdsWKV98kWpZpTK5qC7x6vN6cODxeeiVVc+gtlh1s88=",

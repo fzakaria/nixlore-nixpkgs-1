@@ -1,25 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam-run: make free and create version without steam
-Date: Mon, 09 Sep 2024 22:36:23 +0000
-Message-ID: <334773.rc1751017768@nixpkgs.nixlore.dev>
-In-Reply-To: <334773.rc1746179376@nixpkgs.nixlore.dev>
-References: <334773@nixpkgs.nixlore.dev> <334773.rc1746179376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/renovate: set service type to simple
+Date: Mon, 09 Sep 2024 23:22:26 +0000
+Message-ID: <334557.c2339319626@nixpkgs.nixlore.dev>
+In-Reply-To: <334557@nixpkgs.nixlore.dev>
+References: <334557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334773#discussion_r1751017768
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334557#issuecomment-2339319626
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -344,6 +344,10 @@ in buildFHSEnv rec {
->        description = "Run commands in the same FHS environment that is used for Steam";
->        mainProgram = "steam-run";
->        name = "steam-run";
-> +      # steam-run itself is just a script that lives in nixpkgs (which is licensed under MIT).
-> +      # steam is a dependency and already unfree, so normal steam-run will not install without
-> +      # allowing unfree packages or appropriate `allowUnfreePredicate` rules.
-> +      license = lib.licenses.mit;
+> You can use ExecStopPost= or OnSuccess=, which would be the intended way to handle this for regular services, too.
 
-It just bugged me that I had to add `steam-run` to `allowUnfreePredicate` even though `steam-run` itself is not unfree.
+This is *not* how you should think of it. The `Type` you should apply is not determined by how long-running the process is. It's determined by *what does it mean to be ordered `After=` this service?* There is absolutely nothing wrong with a long-running oneshot service, as long as it doesn't run indefinitely. If someone needs some logic to be performed after `renovate.service` is done, telling them to add directives like `ExecStopPost` or `OnSuccess` to `renovate.service` doesn't seem right to me. That's making changes to another module when we could just have meaningful ordering semantics like normal. It seems generally preferable to create separate units for separate things, and to have proper dependencies and ordering between them.
+
+I vote no to this change.

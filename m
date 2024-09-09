@@ -1,20 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.diagram-nvim: init at 2024-08-30
-Date: Mon, 09 Sep 2024 21:52:27 +0000
-Message-ID: <340861.c2339219034@nixpkgs.nixlore.dev>
-In-Reply-To: <340861@nixpkgs.nixlore.dev>
-References: <340861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-desktop: optimize darwin closure size
+Date: Mon, 09 Sep 2024 21:54:13 +0000
+Message-ID: <340860.r2291024071@nixpkgs.nixlore.dev>
+In-Reply-To: <340860@nixpkgs.nixlore.dev>
+References: <340860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340861#issuecomment-2339219034
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340860#pullrequestreview-2291024071
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Changes look good, but I don't have a Darwin machine
 
-- vimPlugins.diagram-nvim
-- vimPluginsUpdater
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

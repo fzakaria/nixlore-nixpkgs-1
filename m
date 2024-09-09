@@ -1,27 +1,15 @@
-From: "vigneshpai2003" <vigneshpai2003@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update riseup-vpn: 0.21.11 -> 0.24.5-unstable-2024-07-08
-Date: Mon, 09 Sep 2024 06:24:11 +0000
-Message-ID: <327838.rc1749632202@nixpkgs.nixlore.dev>
-In-Reply-To: <327838.rc1748241109@nixpkgs.nixlore.dev>
-References: <327838@nixpkgs.nixlore.dev> <327838.rc1748241109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfaview: 9.13.0 -> 9.14.0
+Date: Mon, 09 Sep 2024 22:23:14 +0000
+Message-ID: <327839.merged.1725920594@nixpkgs.nixlore.dev>
+In-Reply-To: <327839@nixpkgs.nixlore.dev>
+References: <327839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327838#discussion_r1749632202
-X-GitHub-Login: vigneshpai2003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327839
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
-> @@ -13,32 +13,29 @@
-> [...]
-> +, qtwayland
->  , CoreFoundation
->  , Security
->  , provider ? "riseup"
->  }:
->  let
-> -  version = "0.21.11";
-> +  version = "git";
-
-I have updated with the correct naming convention, thanks
+Merged into master as 12449307c03189b8d56841ae7306c65c71a6fed1.

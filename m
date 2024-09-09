@@ -1,54 +1,105 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/etc-overlay: avoid rebuilding the initrd every time the etc contents change
-Date: Mon, 09 Sep 2024 09:27:00 +0000
-Message-ID: <340722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/systemd-initrd: pull the logic to find the nixos closure into a separate service
+Date: Mon, 09 Sep 2024 09:27:01 +0000
+Message-ID: <340722.patch.763dc50b0853@nixpkgs.nixlore.dev>
+In-Reply-To: <340722@nixpkgs.nixlore.dev>
+References: <340722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340722/commits/763dc50b085301eeaa2beeb1dbaec5f7618b19dd
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Before this change, the hash of the etc metadata image was included in the mount unit that's responsible for mounting this metadata image in the initrd.
-And because this metadata image changes with every change to the etc contents, the initrd would be rebuilt every time as well.
-This can lead to a lot of rebuilds (especially when revision info is included in /etc/os-release) and all these initrd archives use up a lot of space on the ESP.
-
-With this change, we instead include a symlink to the metadata image in the top-level directory, in the same way as we already do for things like init and prepare-root, and we deduce the store path from the init= kernel parameter, in the same way as we already do to find the path to init and prepare-root.
-
-Doing so avoids rebuilding the initrd all the time.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd/initrd.nix | 60 ++++++++++++++++----
+ 1 file changed, 50 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340722
-base-commit: 579f51227235dc4fc9c7b65a13cf392a75cb227c
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index fc2e5ddab159..0e62ff2b480c 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -507,12 +507,19 @@ in {
+                          in nameValuePair "${n}.automount" (automountToUnit v)) cfg.automounts);
+ 
+ 
+-      services.initrd-nixos-activation = {
+-        after = [ "initrd-fs.target" ];
+-        requiredBy = [ "initrd.target" ];
+-        unitConfig.AssertPathExists = "/etc/initrd-release";
+-        serviceConfig.Type = "oneshot";
+-        description = "NixOS Activation";
++      services.initrd-find-nixos-closure = {
++        description = "Find NixOS closure";
++
++        unitConfig = {
++          RequiresMountsFor = "/sysroot/nix/store";
++          DefaultDependencies = false;
++        };
++        before = [ "shutdown.target" ];
++        conflicts = [ "shutdown.target" ];
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++        };
+ 
+         script = /* bash */ ''
+           set -uo pipefail
+@@ -542,6 +549,8 @@ in {
+           # Assume the directory containing the init script is the closure.
+           closure="$(dirname "$closure")"
+ 
++          ln --symbolic "$closure" /nixos-closure
++
+           # If we are not booting a NixOS closure (e.g. init=/bin/sh),
+           # we don't know what root to prepare so we don't do anything
+           if ! [ -x "/sysroot$(readlink "/sysroot$closure/prepare-root" || echo "$closure/prepare-root")" ]; then
+@@ -550,12 +559,43 @@ in {
+             exit 0
+           fi
+           echo 'NEW_INIT=' > /etc/switch-root.conf
++        '';
++      };
+ 
++      # We need to propagate /run for things like /run/booted-system
++      # and /run/current-system.
++      mounts = [
++        {
++          where = "/sysroot/run";
++          what = "/run";
++          options = "bind";
++          unitConfig = {
++            # See the comment on the mount unit for /run/etc-metadata
++            DefaultDependencies = false;
++          };
++          requiredBy = [ "initrd-fs.target" ];
++          before = [ "initrd-fs.target" ];
++        }
++      ];
++
++      services.initrd-nixos-activation = {
++        wants = [
++          config.boot.initrd.systemd.services.initrd-find-nixos-closure.name
++        ];
++        after = [
++          "initrd-fs.target"
++          config.boot.initrd.systemd.services.initrd-find-nixos-closure.name
++        ];
++        requiredBy = [ "initrd.target" ];
++        unitConfig.AssertPathExists = "/etc/initrd-release";
++        serviceConfig.Type = "oneshot";
++        description = "NixOS Activation";
++
++        script = /* bash */ ''
++          set -uo pipefail
++          export PATH="/bin:${cfg.package.util-linux}/bin"
+ 
+-          # We need to propagate /run for things like /run/booted-system
+-          # and /run/current-system.
+-          mkdir -p /sysroot/run
+-          mount --bind /run /sysroot/run
++          closure="$(realpath /nixos-closure)"
+ 
+           # Initialize the system
+           export IN_NIXOS_SYSTEMD_STAGE1=true

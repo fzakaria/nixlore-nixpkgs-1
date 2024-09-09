@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bartender: 5.1.1 -> 5.1.2
+Subject: Re: [PATCH 0/2] python312Packages.qcodes: 0.47.0 -> 0.48.0
 Date: Mon, 09 Sep 2024 12:41:18 +0000
-Message-ID: <340681.r2289796464@nixpkgs.nixlore.dev>
-In-Reply-To: <340681@nixpkgs.nixlore.dev>
-References: <340681@nixpkgs.nixlore.dev>
+Message-ID: <340759.c2338019581@nixpkgs.nixlore.dev>
+In-Reply-To: <340759@nixpkgs.nixlore.dev>
+References: <340759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340681#pullrequestreview-2289796464
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340759#issuecomment-2338019581
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 340759` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+  8 packages built:
+
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist

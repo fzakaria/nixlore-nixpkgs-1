@@ -1,30 +1,53 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: package from source
-Date: Mon, 09 Sep 2024 19:28:17 +0000
-Message-ID: <340829.rc1750816640@nixpkgs.nixlore.dev>
-In-Reply-To: <340829.patch.c718e0209958@nixpkgs.nixlore.dev>
-References: <340829@nixpkgs.nixlore.dev> <340829.patch.c718e0209958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamdeck-ui: 4.1.2 -> 4.1.3
+Date: Mon, 09 Sep 2024 19:28:49 +0000
+Message-ID: <340849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340829#discussion_r1750816640
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-> @@ -1,145 +1,81 @@
-> [...]
-> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
-> -    maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
-> +    changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.gpl3Only;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+## Description of changes
+Diff: https://github.com/streamdeck-linux-gui/streamdeck-linux-gui/compare/v4.1.2...v4.1.3
 
-```suggestion
-    platforms = lib.platforms.unix;
-```
-Since we're now building from source, it's possible that more platforms will work.
+Changelog: https://github.com/streamdeck-linux-gui/streamdeck-linux-gui/releases/tag/v4.1.3
+
+fixes https://github.com/NixOS/nixpkgs/issues/340747
+cc @Murazaki
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340849
+base-commit: 7c4dde339ac51fbb50f17b82446fae5d19c6c4a6

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/83] terraform-providers.nomad: 2.3.0 -> 2.3.1
-Date: Mon, 09 Sep 2024 13:40:08 +0000
-Message-ID: <340785.patch.338060aa9272@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/83] terraform-providers.okta: 4.9.1 -> 4.10.0
+Date: Mon, 09 Sep 2024 13:40:09 +0000
+Message-ID: <340785.patch.1af855a8105c@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/338060aa9272962fde4cc6d2e903a94f5c9bdf24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/1af855a8105c8ede55c2212cadce3522b95249dc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d11349f03192..9a69f328c4d4 100644
+index 9a69f328c4d4..a0b3dcf68e78 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -831,13 +831,13 @@
-     "vendorHash": "sha256-C3dDWWmV7YrorPps0m0V9DQDraID57+vXWg8pBIYXIE="
+@@ -877,13 +877,13 @@
+     "vendorHash": null
    },
-   "nomad": {
--    "hash": "sha256-42QZfbbugxV6USCz0Urnhfcsf+DZKpOepC44Z37dGkw=",
-+    "hash": "sha256-OdttxZEY4fiLiK6ReoIFjN3VAvEgARQ9yBAqemVyheU=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/nomad",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-nomad",
--    "rev": "v2.3.0",
-+    "rev": "v2.3.1",
+   "okta": {
+-    "hash": "sha256-GHC2HhpyPBQ5gPg/HPmP+Bms6O5mLhdAysKW58FWhwA=",
++    "hash": "sha256-lSZWAAZWkM2+fgLpbfsHLvu1m6R8LMrtc7hUPdwiioc=",
+     "homepage": "https://registry.terraform.io/providers/okta/okta",
+     "owner": "okta",
+     "repo": "terraform-provider-okta",
+-    "rev": "v4.9.1",
++    "rev": "v4.10.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-+4JU2z56W/uT+DW4+LRf1hwK0nLK9WARTY31bqMpHNM="
-+    "vendorHash": "sha256-WTfhKSaSzXOsYH8Aso735y5fYCKEjwMtWto5oZ6lU4s="
+-    "vendorHash": "sha256-71z33jsQmNQoCVSQCiyjHnfUMtwY+KB5Mn2MHItwGa0="
++    "vendorHash": "sha256-8Wez4UkS0LsJTtgepdPpyZHhNZADxvGwOEVu6RLBI0o="
    },
-   "ns1": {
-     "hash": "sha256-3NDHEpvBlVb3IgkEjJ1g2Jpvy2MbgXSeabuCPlpKZmM=",
+   "oktaasa": {
+     "hash": "sha256-2LhxgowqKvDDDOwdznusL52p2DKP+UiXALHcs9ZQd0U=",

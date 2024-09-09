@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] exiftags: add CVE-2023-50671 & CVE-2024-42851 to `knownVulnerabilities`
-Date: Mon, 09 Sep 2024 06:54:57 +0000
-Message-ID: <340686.merged.1725864897@nixpkgs.nixlore.dev>
-In-Reply-To: <340686@nixpkgs.nixlore.dev>
-References: <340686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 31.5.0 -> 31.6.0
+Date: Mon, 09 Sep 2024 07:02:32 +0000
+Message-ID: <340629.r2288980130@nixpkgs.nixlore.dev>
+In-Reply-To: <340629@nixpkgs.nixlore.dev>
+References: <340629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340686
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340629#pullrequestreview-2288980130
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as a4fef2713bb20b0b7e485d60d4515ea63dd1128c.
+Approved.
+
+Reviewed-by: lunik1 <lunik1@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easeprobe: 2.1.1 -> 2.2.1
-Date: Mon, 09 Sep 2024 18:57:38 +0000
-Message-ID: <338257.merged.1725908258@nixpkgs.nixlore.dev>
-In-Reply-To: <338257@nixpkgs.nixlore.dev>
-References: <338257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mev-boost: 1.7.1 -> 1.8
+Date: Mon, 09 Sep 2024 19:00:56 +0000
+Message-ID: <338294.merged.1725908456@nixpkgs.nixlore.dev>
+In-Reply-To: <338294@nixpkgs.nixlore.dev>
+References: <338294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338294
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53bdfbc9a1ac5110ce97fb9f81513d939bc8c8fd.
+Merged into master as b4ceb4808c0968b1e9064741b03a65c2b07bd29d.

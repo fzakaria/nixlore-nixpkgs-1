@@ -1,8 +1,8 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtalarm: init at 2.5.1
-Date: Mon, 09 Sep 2024 13:03:02 +0000
-Message-ID: <337732.closed.1725886982@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 13:03:07 +0000
+Message-ID: <337732.reopened.1725886987@nixpkgs.nixlore.dev>
 In-Reply-To: <337732@nixpkgs.nixlore.dev>
 References: <337732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

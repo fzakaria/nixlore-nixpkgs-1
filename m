@@ -1,21 +1,29 @@
-From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for custom menus in `iso-image.nix`
-Date: Sun, 08 Sep 2024 23:49:28 +0000
-Message-ID: <338738.c2336868790@nixpkgs.nixlore.dev>
-In-Reply-To: <338738@nixpkgs.nixlore.dev>
-References: <338738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/logrotate: harden systemd unit
+Date: Mon, 09 Sep 2024 00:31:30 +0000
+Message-ID: <339050.rc1749414913@nixpkgs.nixlore.dev>
+In-Reply-To: <339050.rc1749117700@nixpkgs.nixlore.dev>
+References: <339050@nixpkgs.nixlore.dev> <339050.rc1749117700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338738#issuecomment-2336868790
-X-GitHub-Login: andrewbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339050#discussion_r1749414913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like this a lot too, but maybe for some background on my use case.
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -240,12 +240,55 @@ in
+> [...]
+> +        RestrictSUIDSGID = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +          "~@privileged @resources"
+> +          "@chown"
+> +        ];
+> +        UMask = "137";
 
-I create a lot of live usbs for various systems and while Nix already has a lot of image builders, AFAICT the only liveusb/cd functionality is the installer iso creator.  That works fine and isn't tightly coupled to actually creating an installer in any way except all the menu items/branding/etc refer to "NixOS Installer" or whatever.
+Oops, that was supposed to be `0027`, which should be fairly uncontroversial.
 
-In my case I had forked `iso-image.nix` with modifications, but yesterday I had a system that took 15m+ to boot when using my forked version (some outdated kernel command line flags?) so switched back.
-
-That said, if I can expand the scope slightly, stuff like being able to change the default timeout (-> have no menu) and modify the image contents would be great.  Maybe a base iso/usb image builder could be created, and the installer could build upon that. (I'd also like to remove the nix store overlay from filesystems since I don't want a mutable install, however temporarily, but that's pretty minor).
+Means 0640 for files and 0750 for directories, preventing logs from becoming world-readable, but allowing access to be delegated by group membership.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nextdns: 3.2.0 -> 3.3.0
-Date: Mon, 09 Sep 2024 21:08:40 +0000
-Message-ID: <340827.merged.1725916120@nixpkgs.nixlore.dev>
-In-Reply-To: <340827@nixpkgs.nixlore.dev>
-References: <340827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.icalevents: 0.1.27 -> 0.1.28
+Date: Mon, 09 Sep 2024 21:10:21 +0000
+Message-ID: <340804.r2290955680@nixpkgs.nixlore.dev>
+In-Reply-To: <340804@nixpkgs.nixlore.dev>
+References: <340804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340804#pullrequestreview-2290955680
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f46f86cbd60a976baad971d89b3bda8759c206b9.
+Changes requested.
+
+No longer depends on `datetime`

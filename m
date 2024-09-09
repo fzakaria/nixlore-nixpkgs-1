@@ -1,17 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.scipy: use numpy.coreIncludeDir
-Date: Mon, 09 Sep 2024 20:30:22 +0000
-Message-ID: <340832.c2339029747@nixpkgs.nixlore.dev>
-In-Reply-To: <340832@nixpkgs.nixlore.dev>
-References: <340832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] simplex-chat-desktop: 6.0.3 -> 6.0.4
+Date: Mon, 09 Sep 2024 20:30:51 +0000
+Message-ID: <340863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340832#issuecomment-2339029747
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340863
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That `substituteInPlace` can be applied unconditionally, which is better anyway because it makes sure it still applies when matplotlib is updated.
+Bot-based backport to `release-24.05`, triggered by a label in #340069.
 
-OK that makes sense. In #338334 it was useful to apply that substitution conditionally, in order to catch multiple conflicting numpys in the PYTHONPATH before building, but that is now less relevant.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340863
+base-commit: bb41063b61dbfbabd499bb516ac06ab61a1f9012

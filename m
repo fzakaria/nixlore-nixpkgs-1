@@ -1,29 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtalarm: init at 2.5.1
-Date: Mon, 09 Sep 2024 12:04:25 +0000
-Message-ID: <337732.rc1750133379@nixpkgs.nixlore.dev>
-In-Reply-To: <337732.patch.dc6dbca63899@nixpkgs.nixlore.dev>
-References: <337732@nixpkgs.nixlore.dev> <337732.patch.dc6dbca63899@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 12:32:11 +0000
+Message-ID: <337732.c2338000274@nixpkgs.nixlore.dev>
+In-Reply-To: <337732@nixpkgs.nixlore.dev>
+References: <337732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337732#discussion_r1750133379
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337732#issuecomment-2338000274
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qt/qtalarm/package.nix b/pkgs/by-name/qt/qtalarm/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    libsForQt5.qtbase
-> +    libsForQt5.qtmultimedia
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm755 qtalarm $out/bin/qtalarm
+Result of `nixpkgs-review pr 337732` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    install -Dm755 qtalarm -t $out/bin
-```
+  1 package failed to build:
+
+- qtalarm

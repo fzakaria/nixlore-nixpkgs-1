@@ -1,54 +1,36 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: drop gnome2.GConf dependency
-Date: Mon, 09 Sep 2024 00:11:25 +0000
-Message-ID: <340633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: drop gnome2.GConf dependency
+Date: Mon, 09 Sep 2024 00:11:26 +0000
+Message-ID: <340633.patch.e6aa2e950a90@nixpkgs.nixlore.dev>
+In-Reply-To: <340633@nixpkgs.nixlore.dev>
+References: <340633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340633/commits/e6aa2e950a90e5ce56f0943a45c3fd549292335d
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 GConf depends on ORBit2 which no longer compiles on https://github.com/NixOS/nixpkgs/pull/340612
 
-ORBit2 / GConf are EOL/Archived
+ORBit2 / GConf are EOL/Archived:
 
 - https://gitlab.gnome.org/Archive/orbit2 (last commit on main branch 8 years ago)
 - https://gitlab.gnome.org/Archive/gconf (last commit on main branch 8 years ago)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/steam/fhsenv.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340633
-base-commit: 8de460f4389fafdf3e608f5ea7accc3ec3f9ec87
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index e9bde7ded90e..5e3b7bfcbf6a 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -125,7 +125,6 @@ in buildFHSEnv rec {
+     xorg.libXi
+     xorg.libSM
+     xorg.libICE
+-    gnome2.GConf
+     curl
+     nspr
+     nss

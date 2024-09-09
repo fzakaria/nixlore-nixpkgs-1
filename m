@@ -1,15 +1,20 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidd: 1.30.1 -> 1.30.3
-Date: Mon, 09 Sep 2024 20:55:18 +0000
-Message-ID: <334741.merged.1725915318@nixpkgs.nixlore.dev>
-In-Reply-To: <334741@nixpkgs.nixlore.dev>
-References: <334741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scdl: 2.11.4 -> 2.12.1
+Date: Mon, 09 Sep 2024 20:57:55 +0000
+Message-ID: <335014.c2339076771@nixpkgs.nixlore.dev>
+In-Reply-To: <335014@nixpkgs.nixlore.dev>
+References: <335014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335014#issuecomment-2339076771
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43d83d29b4cd58f52529e27f5122f3cc32379048.
+Result of `nixpkgs-review pr 335014` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- scdl
+- scdl.dist

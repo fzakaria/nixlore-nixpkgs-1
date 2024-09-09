@@ -1,17 +1,28 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papers: Make thumbnailer file point to absolute path
-Date: Mon, 09 Sep 2024 00:54:59 +0000
-Message-ID: <340625.r2288654093@nixpkgs.nixlore.dev>
-In-Reply-To: <340625@nixpkgs.nixlore.dev>
-References: <340625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nbconflux: fix broken build by replacing versioned code
+Date: Mon, 09 Sep 2024 00:55:31 +0000
+Message-ID: <340615.r2288654304@nixpkgs.nixlore.dev>
+In-Reply-To: <340615@nixpkgs.nixlore.dev>
+References: <340615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340625#pullrequestreview-2288654093
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340615#pullrequestreview-2288654304
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please see https://github.com/NixOS/nixpkgs/pull/340624#pullrequestreview-2288653260.
+LGTM!
+
+Result of `nixpkgs-review pr 340615` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.nbconflux
+- python311Packages.nbconflux.dist
+- python312Packages.nbconflux
+- python312Packages.nbconflux.dist
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 24.3.3-1 -> 24.8.1-0
-Date: Mon, 09 Sep 2024 13:15:06 +0000
-Message-ID: <340777.c2338097561@nixpkgs.nixlore.dev>
-In-Reply-To: <340777@nixpkgs.nixlore.dev>
-References: <340777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adds interpreter to crystal
+Date: Mon, 09 Sep 2024 13:16:48 +0000
+Message-ID: <340760.c2338101536@nixpkgs.nixlore.dev>
+In-Reply-To: <340760@nixpkgs.nixlore.dev>
+References: <340760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340777#issuecomment-2338097561
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340760#issuecomment-2338101536
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4552
+Please read [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and alter your commit messages appropriately.

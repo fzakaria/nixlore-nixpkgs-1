@@ -1,18 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "PhilVoel" <PhilVoel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
-Date: Mon, 09 Sep 2024 15:25:41 +0000
-Message-ID: <340773.c2338424944@nixpkgs.nixlore.dev>
-In-Reply-To: <340773@nixpkgs.nixlore.dev>
-References: <340773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.terml: init at 0.0.1
+Date: Mon, 09 Sep 2024 15:26:19 +0000
+Message-ID: <340680.rc1750473899@nixpkgs.nixlore.dev>
+In-Reply-To: <340680.rc1749722510@nixpkgs.nixlore.dev>
+References: <340680@nixpkgs.nixlore.dev> <340680.rc1749722510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#issuecomment-2338424944
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340680#discussion_r1750473899
+X-GitHub-Login: PhilVoel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, and that's why ofborg's red.
-@ThanePatrol could you add yourself to the maintainers list? See
-- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-- https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+> diff --git a/pkgs/development/ocaml-modules/terml/default.nix b/pkgs/development/ocaml-modules/terml/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    rev = "${version}";
+> +    hash = "sha256-2ifMfUaYYsCFOACgXgJ5IuoSEicHyIqumLpun2ZqcDc=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ uutf ];
+> +
+> +  duneVersion = "3";
+> +
+
+Fine by me. I force-pushed the change to my fork.

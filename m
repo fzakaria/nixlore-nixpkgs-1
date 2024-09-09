@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karate: 1.4.1 -> 1.5.0
-Date: Mon, 09 Sep 2024 21:54:41 +0000
-Message-ID: <332600.merged.1725918881@nixpkgs.nixlore.dev>
-In-Reply-To: <332600@nixpkgs.nixlore.dev>
-References: <332600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumbpipe: 0.13.0 -> 0.16.0
+Date: Mon, 09 Sep 2024 22:00:24 +0000
+Message-ID: <332618.c2339229847@nixpkgs.nixlore.dev>
+In-Reply-To: <332618@nixpkgs.nixlore.dev>
+References: <332618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332618#issuecomment-2339229847
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60df13b87d188cb2a3c323bddb675cfcacb01cc1.
+Result of `nixpkgs-review pr 332618` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dumbpipe

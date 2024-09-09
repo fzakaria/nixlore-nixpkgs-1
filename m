@@ -1,15 +1,23 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fireplace: init at 0-unstable-2020-02-02
-Date: Mon, 09 Sep 2024 13:54:31 +0000
-Message-ID: <340389.c2338193879@nixpkgs.nixlore.dev>
-In-Reply-To: <340389@nixpkgs.nixlore.dev>
-References: <340389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.1.10 -> 0.1.13
+Date: Mon, 09 Sep 2024 14:02:03 +0000
+Message-ID: <340344.rc1750331728@nixpkgs.nixlore.dev>
+In-Reply-To: <340344.rc1748941865@nixpkgs.nixlore.dev>
+References: <340344@nixpkgs.nixlore.dev> <340344.rc1748941865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340389#issuecomment-2338193879
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340344#discussion_r1750331728
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for a great review @eclairevoyant!
+> diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+> @@ -123,7 +123,7 @@ rustPlatform.buildRustPackage rec {
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ tornax otavio oluceps ];
+>      platforms = lib.platforms.unix;
+> -    changelog = "https://github.com/raphamorim/rio/blob/v${version}/CHANGELOG.md";
+> +    changelog = "https://github.com/raphamorim/rio/blob/v${version}/docs/releases.md";
+
+I have fixed it. Please confirm.

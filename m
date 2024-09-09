@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discover-overlay: 0.7.4 -> 0.7.8
-Date: Mon, 09 Sep 2024 21:57:39 +0000
-Message-ID: <335033.merged.1725919059@nixpkgs.nixlore.dev>
-In-Reply-To: <335033@nixpkgs.nixlore.dev>
-References: <335033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam-run: make free and create version without steam
+Date: Mon, 09 Sep 2024 22:36:23 +0000
+Message-ID: <334773.rc1751017768@nixpkgs.nixlore.dev>
+In-Reply-To: <334773.rc1746179376@nixpkgs.nixlore.dev>
+References: <334773@nixpkgs.nixlore.dev> <334773.rc1746179376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335033
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334773#discussion_r1751017768
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b7f0de75e9341211b2883fd8e2f1fb8ac84f01.
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -344,6 +344,10 @@ in buildFHSEnv rec {
+>        description = "Run commands in the same FHS environment that is used for Steam";
+>        mainProgram = "steam-run";
+>        name = "steam-run";
+> +      # steam-run itself is just a script that lives in nixpkgs (which is licensed under MIT).
+> +      # steam is a dependency and already unfree, so normal steam-run will not install without
+> +      # allowing unfree packages or appropriate `allowUnfreePredicate` rules.
+> +      license = lib.licenses.mit;
+
+It just bugged me that I had to add `steam-run` to `allowUnfreePredicate` even though `steam-run` itself is not unfree.

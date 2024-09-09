@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mosh, mtdutils: add skeuchel as maintainer
-Date: Mon, 09 Sep 2024 07:22:35 +0000
-Message-ID: <340540.merged.1725866555@nixpkgs.nixlore.dev>
-In-Reply-To: <340540@nixpkgs.nixlore.dev>
-References: <340540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: fail if we can't set up bootloader
+Date: Mon, 09 Sep 2024 07:25:42 +0000
+Message-ID: <340522.c2337332690@nixpkgs.nixlore.dev>
+In-Reply-To: <340522@nixpkgs.nixlore.dev>
+References: <340522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340540
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340522#issuecomment-2337332690
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fee763dc16011022631d1c9c9ab2a455867ffb96.
+We don't really clean up after a failure at any point right now. We probably should, but it's hard.

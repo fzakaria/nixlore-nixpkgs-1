@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/83] terraform-providers.pagerduty: 3.14.5 -> 3.15.6
-Date: Mon, 09 Sep 2024 13:40:16 +0000
-Message-ID: <340785.patch.62ad6c2d02aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/83] terraform-providers.postgresql: 1.22.0 -> 1.23.0
+Date: Mon, 09 Sep 2024 13:40:17 +0000
+Message-ID: <340785.patch.b93118db635b@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/62ad6c2d02aab763d23ff74b2d04224424cf463a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/b93118db635bac8cc125e0da014b69fc7a58532f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a490a67235f7..3a51745b1995 100644
+index 3a51745b1995..d91716e68612 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -949,11 +949,11 @@
-     "vendorHash": null
+@@ -976,13 +976,13 @@
+     "vendorHash": "sha256-pbJk35O8EowCa2dgLCrPDgakR0EJVaAnEvePGnrl/YQ="
    },
-   "pagerduty": {
--    "hash": "sha256-sXFRN05mn5hMIqxhwIvYWlMgkrUGZqi+J29Sq9GRS90=",
-+    "hash": "sha256-+8Ar/PDGSSe9Xs2BoNndrBCXZpgqKHNXz7HNVvok1Eo=",
-     "homepage": "https://registry.terraform.io/providers/PagerDuty/pagerduty",
-     "owner": "PagerDuty",
-     "repo": "terraform-provider-pagerduty",
--    "rev": "v3.14.5",
-+    "rev": "v3.15.6",
+   "postgresql": {
+-    "hash": "sha256-UNnAe5alro4dEZ9x2ZDsjybOgHq2IVs8w9rMcMJBm8w=",
++    "hash": "sha256-v/88uUvILQT0uHRgfwMuLQWw0ma2ELT691kQ9GVjr/A=",
+     "homepage": "https://registry.terraform.io/providers/cyrilgdn/postgresql",
+     "owner": "cyrilgdn",
+     "repo": "terraform-provider-postgresql",
+-    "rev": "v1.22.0",
++    "rev": "v1.23.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-omJjWeCLIdHIySQW8tcDPQ1XPmfWbPDOGwPUedrb8Bw="
++    "vendorHash": "sha256-fHNXJGyOWGF7Dwfk14GWmLXSIENsshIHbxkF7iQJNuI="
    },
+   "powerdns": {
+     "hash": "sha256-NtJs2oNJbjUYNFsbrfo2RYhqOlKA15GJt9gi1HuTIw0=",

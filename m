@@ -1,38 +1,17 @@
-From: "damiankorcz" <damiankorcz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: switchres
-Date: Mon, 09 Sep 2024 03:20:56 +0000
-Message-ID: <340668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-ui: init at 0.6.2
+Date: Mon, 09 Sep 2024 03:22:16 +0000
+Message-ID: <340662.c2337034897@nixpkgs.nixlore.dev>
+In-Reply-To: <340662@nixpkgs.nixlore.dev>
+References: <340662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340668
-X-GitHub-Login: damiankorcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340662#issuecomment-2337034897
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Switchres is a modeline generation engine for emulation.
-
-Its purpose is on-the-fly creation of fully customized video modes that accurately reproduce those of the emulated systems. Based on a monitor profile, it will provide the best video mode for a given width, height, and refresh rate.
-
-Switchres features the most versatile modeline generation ever, ranging from 15-kHz low resolutions up to modern 8K, with full geometry control, smart scaling, refresh scaling, mode rotation, aspect ratio correction and much more.
-
-**Metadata**
-
-* homepage URL: https://github.com/antonioginer/switchres
-* source URL: https://github.com/antonioginer/switchres
-* license: GPL-2.0+
-* platforms: linux, windows
-
-P.S. Switchres is used in RetroArch so there might be something to reference from there.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/340668
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4545

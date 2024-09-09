@@ -1,43 +1,44 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] prometheus-pgbouncer-exporter: 0.8.0 -> 0.9.0
-Date: Mon, 09 Sep 2024 19:32:10 +0000
-Message-ID: <340852.patch.4d262e749fd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/prometheus-exporters: fix assertions declared in exporter modules
+Date: Mon, 09 Sep 2024 19:32:11 +0000
+Message-ID: <340852.patch.4980a7d93826@nixpkgs.nixlore.dev>
 In-Reply-To: <340852@nixpkgs.nixlore.dev>
 References: <340852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340852/commits/4d262e749fd045962e76efca4a3b5fc8f3a3a52e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340852/commits/4980a7d93826dc96621c6306b1e4b2cdd076f2ab
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/prometheus-community/pgbouncer_exporter/blob/v0.9.0/CHANGELOG.md#090--2024-08-01
+And it turns out, the test was using a removed option all along 🙃
 ---
- pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/monitoring/prometheus/exporters.nix | 1 +
+ nixos/tests/prometheus-exporters.nix                       | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix b/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix
-index 970d63ec0f2e..90ffdb48f0d1 100644
---- a/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/pgbouncer-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pgbouncer-exporter";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = "pgbouncer_exporter";
-     rev = "v${version}";
--    hash = "sha256-QnA9H4qedCPZKqJQ1I2OJO42mCWcWqYxLmeF3+JXzTw=";
-+    hash = "sha256-fKoyRHYLwVefsZ014eazVCD5B9eV8/CUkuHE4mbUqVo=";
-   };
- 
--  vendorHash = "sha256-NYiVW+CNrxFrEUl1nsTeNNgy7SmTYgqs1d50rCvyBcw=";
-+  vendorHash = "sha256-IxmxfF9WsF0Hbym4G0UecyW8hAvucoaCFUE1kXUljJs=";
- 
-   meta = with lib; {
-     description = "Prometheus exporter for PgBouncer";
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 1471f97f1c24..b504cc032d67 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -230,6 +230,7 @@ let
+     in
+     mkIf conf.enable {
+       warnings = conf.warnings or [];
++      assertions = conf.assertions or [];
+       users.users."${name}-exporter" = (mkIf (conf.user == "${name}-exporter" && !enableDynamicUser) {
+         description = "Prometheus ${name} exporter service user";
+         isSystemUser = true;
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 3ce296c0cacf..13a7ca3ce615 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -482,7 +482,6 @@ let
+     json = {
+       exporterConfig = {
+         enable = true;
+-        url = "http://localhost";
+         configFile = pkgs.writeText "json-exporter-conf.json" (builtins.toJSON {
+           modules = {
+             default = {

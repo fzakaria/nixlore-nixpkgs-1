@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] netbox: 3.7.8 -> 4.1.3
-Date: Mon, 09 Sep 2024 12:26:07 +0000
-Message-ID: <331750.c2337987889@nixpkgs.nixlore.dev>
-In-Reply-To: <331750@nixpkgs.nixlore.dev>
-References: <331750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photini: fix by using pyside6
+Date: Mon, 09 Sep 2024 16:38:00 +0000
+Message-ID: <332006.c2338581203@nixpkgs.nixlore.dev>
+In-Reply-To: <332006@nixpkgs.nixlore.dev>
+References: <332006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750#issuecomment-2337987889
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332006#issuecomment-2338581203
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated it to NetBox 4.0.11, which should be the latest 4.0 release. I'll do 4.1 in another PR, since I got issues with database migrations.
-
-I think this PR is pretty much good to go, then.
+@ofborg build photini photini.passthru.tests

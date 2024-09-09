@@ -1,49 +1,88 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] switchres: init at 2.2.1
-Date: Mon, 09 Sep 2024 08:04:32 +0000
-Message-ID: <340709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] switchres: init at 2.2.1
+Date: Mon, 09 Sep 2024 08:04:33 +0000
+Message-ID: <340709.patch.dbd569f69a17@nixpkgs.nixlore.dev>
+In-Reply-To: <340709@nixpkgs.nixlore.dev>
+References: <340709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340709/commits/dbd569f69a1728497810f3cb46bb766cf333db32
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix https://github.com/NixOS/nixpkgs/issues/340668
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/switchres/package.nix | 63 +++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/sw/switchres/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340709
-base-commit: 78fdf431cdf6bc4ba4af9c100aaeda65da7e4ed3
+diff --git a/pkgs/by-name/sw/switchres/package.nix b/pkgs/by-name/sw/switchres/package.nix
+new file mode 100644
+index 000000000000..1c1818bc51c5
+--- /dev/null
++++ b/pkgs/by-name/sw/switchres/package.nix
+@@ -0,0 +1,63 @@
++{
++  stdenv,
++  lib,
++  pkg-config,
++  fetchFromGitHub,
++  xorg,
++  libdrm,
++  SDL2,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "switchres";
++  version = "2.2.1";
++
++  src = fetchFromGitHub {
++    owner = "antonioginer";
++    repo = "switchres";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-/21RcpumWYNBPck7gpH6krwC3Thz/rKDPgeJblN2BDA=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    xorg.libXrandr
++    xorg.xorgproto
++    libdrm
++    SDL2
++  ];
++
++  patchPhase = ''
++    runHook preHook
++
++    substituteInPlace ./custom_video_xrandr.cpp \
++      --replace-fail libX11.so ${xorg.libX11}/lib/libX11.so \
++      --replace-fail libXrandr.so ${xorg.libXrandr}/lib/libXrandr.so
++
++    substituteInPlace ./custom_video_drmkms.cpp \
++      --replace-fail libdrm.so ${libdrm}/lib/libdrm.so \
++
++    runHook postHook
++  '';
++
++  env = {
++    PREFIX = "$(out)";
++  };
++
++  preInstall = ''
++    install -Dm755 switchres $out/bin/switchres
++  '';
++
++  meta = {
++    description = "Modeline generation engine for emulation";
++    homepage = "https://github.com/antonioginer/switchres";
++    changelog = "https://github.com/antonioginer/switchres/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Only;
++    mainProgram = "switchres";
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    platforms = lib.platforms.linux;
++  };
++})

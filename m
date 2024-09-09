@@ -1,19 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix typos of enableParallelBuilding
-Date: Mon, 09 Sep 2024 16:28:41 +0000
-Message-ID: <340652.r2290400692@nixpkgs.nixlore.dev>
-In-Reply-To: <340652@nixpkgs.nixlore.dev>
-References: <340652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-switch-ng: fix clippy
+Date: Mon, 09 Sep 2024 16:28:46 +0000
+Message-ID: <340803.r2290400843@nixpkgs.nixlore.dev>
+In-Reply-To: <340803@nixpkgs.nixlore.dev>
+References: <340803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340652#pullrequestreview-2290400692
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340803#pullrequestreview-2290400843
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Thank you for fixing those mistakes.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+Can we add something to the derivation to ensure there are no clippy warnings as well?

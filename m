@@ -1,49 +1,66 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eglexternalplatform: 1.1 -> 1.2
-Date: Mon, 09 Sep 2024 07:57:49 +0000
-Message-ID: <340708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eglexternalplatform: 1.1 -> 1.2
+Date: Mon, 09 Sep 2024 07:57:50 +0000
+Message-ID: <340708.patch.c8e45153f683@nixpkgs.nixlore.dev>
+In-Reply-To: <340708@nixpkgs.nixlore.dev>
+References: <340708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340708/commits/c8e45153f6838025b4830a9b7f63a010a02567d2
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/NVIDIA/eglexternalplatform/releases/tag/1.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/eglexternalplatform/default.nix | 28 ++++++-------------
+ 1 file changed, 8 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340708
-base-commit: 69f8e09f5734f63c6c6de3cc0ed9eca8878525bd
+diff --git a/pkgs/development/libraries/eglexternalplatform/default.nix b/pkgs/development/libraries/eglexternalplatform/default.nix
+index 50e276372274..cd545f69f048 100644
+--- a/pkgs/development/libraries/eglexternalplatform/default.nix
++++ b/pkgs/development/libraries/eglexternalplatform/default.nix
+@@ -1,34 +1,22 @@
+-{ stdenvNoCC
++{ stdenv
+ , lib
+ , fetchFromGitHub
++, meson
++, ninja
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "eglexternalplatform";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Nvidia";
+     repo = "eglexternalplatform";
+-    rev = "7c8f8e2218e46b1a4aa9538520919747f1184d86";
+-    sha256 = "0lr5s2xa1zn220ghmbsiwgmx77l156wk54c7hybia0xpr9yr2nhb";
++    rev = version;
++    hash = "sha256-t0dka5aUv5hB4G8PbSGiIY74XIFAsmo5a7dfWb2QCLM=";
+   };
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/include/
+-    cp interface/* $out/include/
+-
+-    substituteInPlace eglexternalplatform.pc \
+-      --replace "/usr/include/EGL" "$out/include"
+-    install -Dm644 {.,$out/share/pkgconfig}/eglexternalplatform.pc
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ meson ninja ];
+ 
+   meta = with lib; {
+     description = "EGL External Platform interface";

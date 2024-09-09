@@ -1,19 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofdpi: 0.11.1 -> 0.12.0
-Date: Mon, 09 Sep 2024 07:31:36 +0000
-Message-ID: <340525.c2337344101@nixpkgs.nixlore.dev>
-In-Reply-To: <340525@nixpkgs.nixlore.dev>
-References: <340525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlx-cli: 0.8.0 -> 0.8.2
+Date: Mon, 09 Sep 2024 07:31:44 +0000
+Message-ID: <340333.r2289051040@nixpkgs.nixlore.dev>
+In-Reply-To: <340333@nixpkgs.nixlore.dev>
+References: <340333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340525#issuecomment-2337344101
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340333#pullrequestreview-2289051040
+X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  :white_check_mark: 1 package built:
-
-- spoofdpi
+Reviewed-by: fd <fd@users.noreply.github.com>

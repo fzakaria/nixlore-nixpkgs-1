@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.qcodes: 0.47.0 -> 0.48.0
-Date: Mon, 09 Sep 2024 12:42:26 +0000
-Message-ID: <340759.c2338022126@nixpkgs.nixlore.dev>
-In-Reply-To: <340759@nixpkgs.nixlore.dev>
-References: <340759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-gcr: 2.1.23 -> 2.1.25
+Date: Mon, 09 Sep 2024 12:42:28 +0000
+Message-ID: <340679.r2289799459@nixpkgs.nixlore.dev>
+In-Reply-To: <340679@nixpkgs.nixlore.dev>
+References: <340679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340759#issuecomment-2338022126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340679#pullrequestreview-2289799459
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`x86_64-darwin` failures are unrelated and caused by [`aws-sdk-cpp` being broken](https://github.com/NixOS/nixpkgs/issues/340087).
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

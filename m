@@ -1,19 +1,18 @@
 From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtalarm: init at 2.5.1
-Date: Mon, 09 Sep 2024 12:32:11 +0000
-Message-ID: <337732.c2338000274@nixpkgs.nixlore.dev>
+Date: Mon, 09 Sep 2024 12:32:38 +0000
+Message-ID: <337732.c2338001219@nixpkgs.nixlore.dev>
 In-Reply-To: <337732@nixpkgs.nixlore.dev>
 References: <337732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337732#issuecomment-2338000274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337732#issuecomment-2338001219
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 337732` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- qtalarm
+```
+       > Running phase: installPhase
+       > install: cannot stat 'qtalarm': No such file or directory
+```

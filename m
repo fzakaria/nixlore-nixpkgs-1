@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grizzly: 0.4.3 -> 0.4.5
-Date: Mon, 09 Sep 2024 20:05:57 +0000
-Message-ID: <336774.merged.1725912357@nixpkgs.nixlore.dev>
-In-Reply-To: <336774@nixpkgs.nixlore.dev>
-References: <336774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httm: 0.42.0 -> 0.42.4
+Date: Mon, 09 Sep 2024 20:06:01 +0000
+Message-ID: <336788.c2338985396@nixpkgs.nixlore.dev>
+In-Reply-To: <336788@nixpkgs.nixlore.dev>
+References: <336788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336788#issuecomment-2338985396
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3c50fa51cafa938b925106dfed0f823938d4b86.
+Result of `nixpkgs-review pr 336788` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- httm

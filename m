@@ -1,85 +1,24 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] athens: 0.14.1 -> 0.15.1
-Date: Mon, 09 Sep 2024 07:16:11 +0000
-Message-ID: <340700.patch.92fe93c327f9@nixpkgs.nixlore.dev>
-In-Reply-To: <340700@nixpkgs.nixlore.dev>
-References: <340700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpegthumbnailer: Make thumbnailer file point to absolute path
+Date: Mon, 09 Sep 2024 07:16:22 +0000
+Message-ID: <340624.rc1749698786@nixpkgs.nixlore.dev>
+In-Reply-To: <340624.patch.8dcc6f23e342@nixpkgs.nixlore.dev>
+References: <340624@nixpkgs.nixlore.dev> <340624.patch.8dcc6f23e342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340700/commits/92fe93c327f94763fcb22a0ad3ac9c1405ce8d4c
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340624#discussion_r1749698786
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- pkgs/by-name/at/athens/package.nix | 32 ++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+> @@ -39,6 +39,11 @@ stdenv.mkDerivation rec {
+>        --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+>    '';
+>  
+> +  postInstall = ''
+> +    substituteInPlace $out/share/thumbnailers/ffmpegthumbnailer.thumbnailer \
+> +      --replace-fail 'ffmpegthumbnailer' "$out/bin/ffmpegthumbnailer"
 
-diff --git a/pkgs/by-name/at/athens/package.nix b/pkgs/by-name/at/athens/package.nix
-index 53cba1793a3e..547e6f02329b 100644
---- a/pkgs/by-name/at/athens/package.nix
-+++ b/pkgs/by-name/at/athens/package.nix
-@@ -1,24 +1,29 @@
--{ lib
--, fetchFromGitHub
--, buildGoModule
--, testers
--, athens
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  testers,
-+  athens,
- }:
-+
- buildGoModule rec {
-   pname = "athens";
--  version = "0.14.1";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "gomods";
-     repo = "athens";
-     rev = "v${version}";
--    hash = "sha256-vpg5EcQSxVFjDFKa4oHwF5fNHhLWtj3ZMi2wbMZNn/8=";
-+    hash = "sha256-JERyECQ3/pI+ApWyWvUwZqkGBmA+6pP7Uj+RfpUGsOw=";
-   };
- 
--  vendorHash = "sha256-LajNPzGbWqW+9aqiquk2LvSUjKwi1gbDY4cKXmn3PWk=";
-+  vendorHash = "sha256-tCpwiqJHGRo9vqUh00k+tg4X6WNPnnknV7zjPkgs6Zs=";
- 
-   CGO_ENABLED = "0";
--  ldflags = [ "-s" "-w" "-X github.com/gomods/athens/pkg/build.version=${version}" ];
-+  ldflags = [
-+    "-s"
-+    "-X github.com/gomods/athens/pkg/build.version=${version}"
-+  ];
- 
-   subPackages = [ "cmd/proxy" ];
- 
-@@ -27,9 +32,7 @@ buildGoModule rec {
-   '';
- 
-   passthru = {
--    tests.version = testers.testVersion {
--      package = athens;
--    };
-+    tests.version = testers.testVersion { package = athens; };
-   };
- 
-   meta = with lib; {
-@@ -38,7 +41,10 @@ buildGoModule rec {
-     changelog = "https://github.com/gomods/athens/releases/tag/v${version}";
-     license = licenses.mit;
-     mainProgram = "athens";
--    maintainers = with maintainers; [ katexochen malt3 ];
-+    maintainers = with maintainers; [
-+      katexochen
-+      malt3
-+    ];
-     platforms = platforms.unix;
-   };
- }
+We should probably replace `=ffmpegthumbnailer`, otherwise this will get silently broken if the project switches to absolute path.

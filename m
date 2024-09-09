@@ -1,19 +1,34 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: package from source
-Date: Mon, 09 Sep 2024 18:47:04 +0000
-Message-ID: <340829.c2338841989@nixpkgs.nixlore.dev>
-In-Reply-To: <340829@nixpkgs.nixlore.dev>
-References: <340829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modifypatch: init
+Date: Mon, 09 Sep 2024 18:51:22 +0000
+Message-ID: <340845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340829#issuecomment-2338841989
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340845
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-woah thanks! I didn't expect someone to pick it up :D 
+`modifypatch` enables manipulating patch files like `fetchpatch` does, but without fetching a patch over the network: prefixes can be removed or modified from each path in the patch, files can be filtered with include or exclude glob lists, and patches can be reverted/inverted.
 
-and to say the least I don't have much experience in nodejs and electron packaging stuff ...
+This will be a companion to `applyPatches`.
 
-This is still failing to build on my end though!
+A new helper function, `modifypatchscript`, is added to share code between the two implementations without modifying the hashes of files built by `fetchpatch`.
+
+### TODO
+
+- [ ] Design review: confirm with maintainers that the design is approved (so I don't waste time writing docs and tests that have to be rewritten)
+- [ ] Documentation
+- [ ] Tests (other than `fetchpatch` tests)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340845
+base-commit: 6af888f4c32ff8e7804d591b76bcd86fb04f4560

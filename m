@@ -1,49 +1,95 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/overlayfs: add a switch to disable prefixing with `/sysroot` for initrd mounts
-Date: Mon, 09 Sep 2024 12:16:51 +0000
-Message-ID: <340763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/overlayfs: add a switch to disable prefixing with `/sysroot` for initrd mounts
+Date: Mon, 09 Sep 2024 12:16:52 +0000
+Message-ID: <340763.patch.96a7448a4ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <340763@nixpkgs.nixlore.dev>
+References: <340763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340763/commits/96a7448a4ea5fd45d9ae1070dd5bce3e2b55113a
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This enables mounting paths from the initrd into the real root with the overlayfs abstraction, which can be useful in some cases, e.g. to create an overlay in the real root without a visible upper-/workdir in the real root.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems/overlayfs.nix | 32 ++++++++++++++++---
+ 1 file changed, 28 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340763
-base-commit: e6ec6afa2193bba36b78e903f4f78cb774047a40
+diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
+index 3f1f0bc15b63..bc1840f9a96a 100644
+--- a/nixos/modules/tasks/filesystems/overlayfs.nix
++++ b/nixos/modules/tasks/filesystems/overlayfs.nix
+@@ -4,7 +4,7 @@ let
+   # The scripted initrd contains some magic to add the prefix to the
+   # paths just in time, so we don't add it here.
+   sysrootPrefix = fs:
+-    if config.boot.initrd.systemd.enable && (utils.fsNeededForBoot fs) then
++    if config.boot.initrd.systemd.enable && fs.overlay.useStage1BaseDirectories && (utils.fsNeededForBoot fs) then
+       "/sysroot"
+     else
+       "";
+@@ -47,11 +47,11 @@ let
+         description = ''
+           The list of path(s) to the lowerdir(s).
+ 
+-          To create a writable overlay, you MUST provide an upperdir and a
+-          workdir.
++          To create a writable overlay, you MUST provide an `upperdir` and a
++          `workdir`.
+ 
+           You can create a read-only overlay when you provide multiple (at
+-          least 2!) lowerdirs and neither an upperdir nor a workdir.
++          least 2!) lowerdirs and neither an `upperdir` nor a `workdir`.
+         '';
+       };
+ 
+@@ -63,6 +63,9 @@ let
+ 
+           If this is null, a read-only overlay is created using the lowerdir.
+ 
++          If the filesystem is `neededForBoot`, this will be prefixed with `/sysroot`,
++          unless `useStage1BaseDirectories` is set to `true`.
++
+           If you set this to some value you MUST also set `workdir`.
+         '';
+       };
+@@ -73,10 +76,24 @@ let
+         description = ''
+           The path to the workdir.
+ 
++          If the filesystem is `neededForBoot`, this will be prefixed with `/sysroot`,
++          unless `useStage1BaseDirectories` is set to `true`.
++
+           This MUST be set if you set `upperdir`.
+         '';
+       };
+ 
++      useStage1BaseDirectories = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = ''
++          If enabled, `lowerdir`, `upperdir` and `workdir` will be prefixed with `/sysroot`.
++
++          Disabling this can be useful to create an overlay over directories which aren't on the real root.
++
++          Disabling this does not work with the scripted (i.e. non-systemd) initrd.
++        '';
++      };
+     };
+ 
+     config = lib.mkIf (config.overlay.lowerdir != null) {
+@@ -140,6 +157,13 @@ in
+                 -> (lib.length fs.overlay.lowerdir) >= 2;
+               message = "A read-only overlay (without an `upperdir`) requires at least 2 `lowerdir`s: ${fs.mountPoint}";
+             }
++            {
++              assertion = !fs.overlay.useStage1BaseDirectories -> config.boot.initrd.systemd.enable;
++              message = ''
++                Stage 1 overlay file system ${fs.mountPoint} has 'useStage1BaseDirectories' set to false,
++                which is not supported with scripted initrd. Please enable 'boot.initrd.systemd.enable'.
++              '';
++            }
+           ]) overlayFileSystems
+         )
+         ++ lib.mapAttrsToList (_: fs: {

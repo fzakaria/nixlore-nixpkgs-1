@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: init at 1.9.0
-Date: Mon, 09 Sep 2024 00:08:05 +0000
-Message-ID: <335447.c2336876674@nixpkgs.nixlore.dev>
-In-Reply-To: <335447@nixpkgs.nixlore.dev>
-References: <335447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
+Date: Mon, 09 Sep 2024 18:04:59 +0000
+Message-ID: <335482.c2338765844@nixpkgs.nixlore.dev>
+In-Reply-To: <335482@nixpkgs.nixlore.dev>
+References: <335482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335447#issuecomment-2336876674
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335482#issuecomment-2338765844
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Having looked at it, a lot of changes actually happened to cros_ec in 5.16. it would require some not so minor changes to make the module compatible with 5.15.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/174
+but that shouldn't block the update since the module was not compatible with  < 6.1 anw

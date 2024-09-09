@@ -1,58 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_9: 9.9.0 -> 9.10.0
-Date: Mon, 09 Sep 2024 22:27:39 +0000
-Message-ID: <340837.c2339262374@nixpkgs.nixlore.dev>
-In-Reply-To: <340837@nixpkgs.nixlore.dev>
-References: <340837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmic{,-qt}: enable OpenCV, OpenMP (Clang) and X11
+Date: Mon, 09 Sep 2024 22:32:31 +0000
+Message-ID: <340855.rc1751015176@nixpkgs.nixlore.dev>
+In-Reply-To: <340855.patch.79474fd4c31d@nixpkgs.nixlore.dev>
+References: <340855@nixpkgs.nixlore.dev> <340855.patch.79474fd4c31d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340837#issuecomment-2339262374
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340855#discussion_r1751015176
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
+> @@ -55,18 +58,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    llvmPackages.openmp
+>    ];
+>  
+>    cmakeFlags = [
+>      (lib.cmakeBool "BUILD_LIB_STATIC" false)
+>      (lib.cmakeBool "ENABLE_CURL" false)
+>      (lib.cmakeBool "ENABLE_DYNAMIC_LINKING" true)
+> +    (lib.cmakeBool "ENABLE_OPENCV" true)
 
-  40 packages built:
-
-- armcord
-- authelia
-- autoprefixer
-- cdxgen
-- clash-verge-rev
-- gitbutler
-- goofcord
-- heroic
-- heroic-unwrapped
-- homebox
-- lemmy-ui
-- metacubexd
-- misskey
-- n8n
-- pgrok
-- pgrok.server
-- pnpm
-- postcss-cli
-- pot
-- renovate
-- rsshub
-- siyuan
-- sketchybar-app-font
-- stylelint-lsp
-- surrealist
-- syncyomi
-- taler-challenger
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- vencord
-- vencord-web-extension
-- vesktop
-- vikunja
-- webcord-vencord
-- wrangler
-- youtube-music
-- zenn-cli
+Is it desirable?

@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/83] terraform-providers.google-beta: 5.36.0 -> 6.2.0
-Date: Mon, 09 Sep 2024 13:39:48 +0000
-Message-ID: <340785.patch.4a0b64a76fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/83] terraform-providers.gridscale: 1.25.0 -> 1.26.0
+Date: Mon, 09 Sep 2024 13:39:49 +0000
+Message-ID: <340785.patch.217368570aac@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/4a0b64a76fc8de897d4483c6c22ad8dabd0682cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/217368570aac97d9e3c7e57dfdb2f70d3f834cc0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index be89a948eeba..a35c566cf939 100644
+index a35c566cf939..4f748c45df7d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -480,13 +480,13 @@
-     "vendorHash": "sha256-iRN3qqJHmpLuuAbmaFCj9wFXAHTXK+farkFlkWt1hyU="
+@@ -507,11 +507,11 @@
+     "vendorHash": "sha256-ykPnplAA7s6lVQ7M0We7irIxOM2Ie4zSdQQynIjLFWA="
    },
-   "google-beta": {
--    "hash": "sha256-r9ndcNxiocRHH++zvEtuIwJ8U2fE5cgndPcYjdhLpEA=",
-+    "hash": "sha256-CxoWwoR4CVW5sVSOpOmfnn5xECKmbSuSpBWVAhW24D0=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-google-beta",
--    "rev": "v5.36.0",
-+    "rev": "v6.2.0",
+   "gridscale": {
+-    "hash": "sha256-pFBH3J61Bk3QSfYVtLx3NrAFqrAnvKjKzL8qpeH5cOw=",
++    "hash": "sha256-GVOjkena3zRaOxO3YRYf+gfM2/CRm8VajpuWGTU0F1Y=",
+     "homepage": "https://registry.terraform.io/providers/gridscale/gridscale",
+     "owner": "gridscale",
+     "repo": "terraform-provider-gridscale",
+-    "rev": "v1.25.0",
++    "rev": "v1.26.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-XkpLgFB/974WEbZe34uKrLSEWjinrkmpOFOG7uYDHhg="
-+    "vendorHash": "sha256-RgquPp7hJQcgXZndl9kojAxunGA3KxSneYACru23WUk="
+     "vendorHash": null
    },
-   "googleworkspace": {
-     "hash": "sha256-dedYnsKHizxJZibuvJOMbJoux0W6zgKaK5fxIofKqCY=",

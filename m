@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenly-cli: 0.2.8 -> 1.0.0
-Date: Mon, 09 Sep 2024 12:13:26 +0000
-Message-ID: <340075.c2337959435@nixpkgs.nixlore.dev>
-In-Reply-To: <340075@nixpkgs.nixlore.dev>
-References: <340075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srm-cuarzo: 0.7.1-1 -> 0.7.2-1
+Date: Mon, 09 Sep 2024 12:22:31 +0000
+Message-ID: <340425.c2337980245@nixpkgs.nixlore.dev>
+In-Reply-To: <340425@nixpkgs.nixlore.dev>
+References: <340425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340075#issuecomment-2337959435
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340425#issuecomment-2337980245
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests now passing after a slight tweak upstream; merging!
+@NixOS/nixpkgs-merge-bot merge

@@ -1,49 +1,106 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard-ui: init at 0.6.2
-Date: Mon, 09 Sep 2024 02:59:03 +0000
-Message-ID: <340662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard-ui: init at 0.6.2
+Date: Mon, 09 Sep 2024 02:59:04 +0000
+Message-ID: <340662.patch.061641eacf6f@nixpkgs.nixlore.dev>
+In-Reply-To: <340662@nixpkgs.nixlore.dev>
+References: <340662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340662/commits/061641eacf6f58f37b2ff3e944e436b3fa25cf0a
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix [334129](https://github.com/NixOS/nixpkgs/issues/334129)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/wireguard-ui/package.nix | 81 ++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wireguard-ui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340662
-base-commit: b2f2d2b5f16e96ef78775a55c3952edeb2c34487
+diff --git a/pkgs/by-name/wi/wireguard-ui/package.nix b/pkgs/by-name/wi/wireguard-ui/package.nix
+new file mode 100644
+index 000000000000..b046bdc5a302
+--- /dev/null
++++ b/pkgs/by-name/wi/wireguard-ui/package.nix
+@@ -0,0 +1,81 @@
++{
++  buildGoModule,
++  lib,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  yarn,
++  fixup-yarn-lock,
++  nodejs,
++  fetchpatch2,
++}:
++
++buildGoModule rec {
++  pname = "wireguard-ui";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "ngoduykhanh";
++    repo = "wireguard-ui";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-fK7l9I2s0zSxG1g1oQ1KjJZUcypwS9DxnNN7lhVI+1s=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/ngoduykhanh/wireguard-ui/commit/2fdafd34ca6c8f7f1415a3a1d89498bb575a7171.patch?full_index=1";
++      hash = "sha256-nq/TX+TKDB29NcPQ3pLWD0jcXubULuwqisn9IcEW8B8=";
++    })
++  ];
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${src}/yarn.lock";
++    hash = "sha256-ps/GtdtDKA3y5o1GZpRG+z08lSzk8d9zgxb95kjr/gc=";
++  };
++
++  vendorHash = "sha256-FTjZ6wf0ym6kFJ58Z3E3shmbq9SaMwlXWeueHQXwkX4=";
++
++  nativeBuildInputs = [
++    yarn
++    fixup-yarn-lock
++    nodejs
++  ];
++
++  ldflags = [
++    "-X main.appVersion=v${version}"
++  ];
++
++  preConfigure = ''
++    # This is what prepare_assets.sh do.
++    export HOME=$(mktemp -d)
++    yarn config --offline set yarn-offline-mirror "$offlineCache"
++    fixup-yarn-lock yarn.lock
++    yarn --offline install
++
++    mkdir -p "./assets/dist/js" "./assets/dist/css" && \
++    cp -r "./node_modules/admin-lte/dist/js/adminlte.min.js" "./assets/dist/js/adminlte.min.js" && \
++    cp -r "./node_modules/admin-lte/dist/css/adminlte.min.css" "./assets/dist/css/adminlte.min.css"
++
++    cp -r "./custom" "./assets"
++
++    mkdir -p "./assets/plugins" && \
++    cp -r "./node_modules/admin-lte/plugins/jquery" \
++    "./node_modules/admin-lte/plugins/fontawesome-free" \
++    "./node_modules/admin-lte/plugins/bootstrap" \
++    "./node_modules/admin-lte/plugins/icheck-bootstrap" \
++    "./node_modules/admin-lte/plugins/toastr" \
++    "./node_modules/admin-lte/plugins/jquery-validation" \
++    "./node_modules/admin-lte/plugins/select2" \
++    "./node_modules/jquery-tags-input" \
++    "./assets/plugins/"
++  '';
++
++  meta = {
++    description = "Web user interface to manage your WireGuard setup";
++    changelog = "https://github.com/ngoduykhanh/wireguard-ui/releases/tag/v${version}";
++    homepage = "https://github.com/ngoduykhanh/wireguard-ui";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    mainProgram = "wireguard-ui";
++  };
++}

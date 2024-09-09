@@ -1,17 +1,15 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
-Date: Mon, 09 Sep 2024 16:27:23 +0000
-Message-ID: <339921.c2338560357@nixpkgs.nixlore.dev>
-In-Reply-To: <339921@nixpkgs.nixlore.dev>
-References: <339921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipaste: 2.9-Beta2 -> 2.9.2-Beta
+Date: Mon, 09 Sep 2024 16:28:20 +0000
+Message-ID: <339855.merged.1725899300@nixpkgs.nixlore.dev>
+In-Reply-To: <339855@nixpkgs.nixlore.dev>
+References: <339855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#issuecomment-2338560357
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339855
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just tried this, seems to work!
-
-PS: I think img-clip can be removed... avante only complains about it not being there once and then just work normally
+Merged into master as cc70915bef1aef35a2b96ef1359858bdadaa50e7.

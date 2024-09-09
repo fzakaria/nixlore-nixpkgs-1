@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/83] terraform-providers.helm: 2.14.0 -> 2.15.0
-Date: Mon, 09 Sep 2024 13:39:53 +0000
-Message-ID: <340785.patch.3c439e3929c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/83] terraform-providers.http: 3.4.3 -> 3.4.4
+Date: Mon, 09 Sep 2024 13:39:54 +0000
+Message-ID: <340785.patch.e5fe562788be@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/3c439e3929c005699b1be2ce40d9247908a1b9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/e5fe562788be0d48166a9a8dd12070cf87ab6b37
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 73687dc3fb2d..1c234e3d1301 100644
+index 1c234e3d1301..1e0bee057ab5 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -534,13 +534,13 @@
-     "vendorHash": "sha256-t9nXq30jRSlx9gMR+s8irDVdSE5tg9ZvMp47HZwEm7w="
+@@ -570,13 +570,13 @@
+     "vendorHash": "sha256-zo22ng+J9ItkptdgUt6Pekkd9T7hFTYdVAWnp2k2vrs="
    },
-   "helm": {
--    "hash": "sha256-SD5lUEkbn09S/fnQNyCE9ZZ2fkXbcFZfdE95GGEqHzE=",
-+    "hash": "sha256-82jM8XZF8X7tYbebMXPYNyhNGqQ51zl3WxYWX2ObD1g=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/helm",
+   "http": {
+-    "hash": "sha256-fGJBrgobtDAOPXnAIcmuepgCRVIdSCABQlP+dycAm+E=",
++    "hash": "sha256-fYbOfsKTah+5pgJdSftZvVlYmBp75o/6ByJO+ayXDhQ=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/http",
      "owner": "hashicorp",
-     "repo": "terraform-provider-helm",
--    "rev": "v2.14.0",
-+    "rev": "v2.15.0",
+     "repo": "terraform-provider-http",
+-    "rev": "v3.4.3",
++    "rev": "v3.4.4",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-p6VUNSJKJtPrawdsi8Lgmu0uYjRmsdP4nsOl2L6h3JA="
-+    "vendorHash": "sha256-QERpwymuz45RiH9SMuAJPyl/z8r0a5Wd8NBMFKV6NjI="
+-    "vendorHash": "sha256-3yrcTs0QV2I4CX1TZgY9FimXC2G/p1s+xNsurH0n8e8="
++    "vendorHash": "sha256-+U6k+mAVdGWOKzopp0yfaMmKuhqG0Laut+jHap4hBWs="
    },
-   "heroku": {
-     "hash": "sha256-B/NaFe8KOKGJJlF3vZnpdMnbD1VxBktqodPBk+4NZEc=",
+   "huaweicloud": {
+     "hash": "sha256-p5vS7rnoBqE81Dhj35xeAs5ja/ekpeVEaNALtxw0/Tc=",

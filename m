@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Alexis-Lapierre" <Alexis-Lapierre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerUpdateScript should exclude system architecture in Gemfile.lock
-Date: Sun, 08 Sep 2024 15:16:12 +0000
-Message-ID: <328289.closed.1725808572@nixpkgs.nixlore.dev>
-In-Reply-To: <328289@nixpkgs.nixlore.dev>
-References: <328289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 581 -> 588
+Date: Mon, 09 Sep 2024 21:00:27 +0000
+Message-ID: <328501.c2339081057@nixpkgs.nixlore.dev>
+In-Reply-To: <328501@nixpkgs.nixlore.dev>
+References: <328501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328289
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328501#issuecomment-2339081057
+X-GitHub-Login: Alexis-Lapierre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Version 588 working as expected.

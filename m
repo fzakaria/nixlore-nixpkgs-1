@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prowlarr: set HOME for the service
-Date: Tue, 03 Sep 2024 10:08:39 +0000
-Message-ID: <317554.c2326127815@nixpkgs.nixlore.dev>
-In-Reply-To: <317554@nixpkgs.nixlore.dev>
-References: <317554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kafka: Added cluster/MirrorMaker testcase
+Date: Mon, 09 Sep 2024 22:37:43 +0000
+Message-ID: <317496.c2339273211@nixpkgs.nixlore.dev>
+In-Reply-To: <317496@nixpkgs.nixlore.dev>
+References: <317496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317554#issuecomment-2326127815
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317496#issuecomment-2339273211
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #339223
+@pbsds Thanks for catching that - fixed.

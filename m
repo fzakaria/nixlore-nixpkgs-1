@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Mon, 09 Sep 2024 21:05:15 +0000
-Message-ID: <335342.c2339088795@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
+Date: Mon, 09 Sep 2024 22:00:39 +0000
+Message-ID: <335482.c2339230177@nixpkgs.nixlore.dev>
+In-Reply-To: <335482@nixpkgs.nixlore.dev>
+References: <335482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2339088795
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335482#issuecomment-2339230177
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should probably be noted that the vuln was now publicly disclosed: https://puckipedia.com/7hkj-98sq/qixt
+Then `broken = lib.versionOlder kernel.version "6.1";` sounds like a good addition

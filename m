@@ -1,27 +1,19 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krohnkite: init at 0.9.7
-Date: Mon, 09 Sep 2024 09:37:48 +0000
-Message-ID: <340606.rc1749932038@nixpkgs.nixlore.dev>
-In-Reply-To: <340606.rc1749583800@nixpkgs.nixlore.dev>
-References: <340606@nixpkgs.nixlore.dev> <340606.rc1749583800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 4.3.0 -> 4.4.1
+Date: Mon, 09 Sep 2024 09:37:50 +0000
+Message-ID: <340719.r2289398284@nixpkgs.nixlore.dev>
+In-Reply-To: <340719@nixpkgs.nixlore.dev>
+References: <340719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340606#discussion_r1749932038
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340719#pullrequestreview-2289398284
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  kpackage,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "krohnkite";
-> +  version = "0.9.7";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/Ben9986/krohnkite/releases/download/${finalAttrs.version}/krohnkite-${finalAttrs.version}.kwinscript";
+Approved.
 
-yeh absolutely. Its an NPM project so i thought the script would be preferable.
+diff LGTM
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

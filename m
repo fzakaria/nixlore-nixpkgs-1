@@ -1,118 +1,78 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: compiler-rt-19.1.0-rc3
-Date: Mon, 09 Sep 2024 15:17:00 +0000
-Message-ID: <340797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: allow passing in cargoDeps
+Date: Mon, 09 Sep 2024 15:17:02 +0000
+Message-ID: <340798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340797
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `compiler-rt-19.1.0-rc3` on x86_64 linux
+Since roughly a week or so the following overlay fails and I couldn't so far figure out why because the changes done in the last ~3 months or so look rather innocent.
+```
+  # TODO: upstream into nixpkgs
+  wezterm-headless = rustPlatform.buildRustPackage {
+    pname = "${wezterm.pname}-headless";
+    inherit (wezterm) version src postPatch;
+    inherit (wezterm.passthru) cargoLock;
 
-Here's my flake.nix:
-```nix
-{
-  description = "Test";
+    nativeBuildInputs = [ pkg-config ];
 
-  # Nixpkgs / NixOS version to use.
-  inputs.nixpkgs.url = "nixpkgs/nixos-unstable";
+    buildInputs = [ openssl ];
 
-  outputs = {
-    self, nixpkgs
-  }:
-    let
-      # System types to support.
-      supportedSystems = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
+    cargoBuildFlags = [
+      "--package" "wezterm"
+      "--package" "wezterm-mux-server"
+    ];
 
-      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+    doCheck = false;
 
-      nixpkgsFor = forAllSystems (system: import nixpkgs { inherit system; });
-    in
-    {
-      devShells = forAllSystems (system:
-      let
-        pkgs = nixpkgsFor.${system};
-        llvmPackages = pkgs.llvmPackages_19;
-        stdenv = llvmPackages.libcxxStdenv;
-        mkShell = pkgs.mkShell.override { inherit stdenv; };
-      in {
-        default = mkShell {
+    postInstall = /* bash */ ''
+      install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
+      sed -e 's|hash wezterm 2>/dev/null|command type -P wezterm &>/dev/null|g' \
+        -e 's|hash base64 2>/dev/null|command type -P base64 &>/dev/null|g' \
+        -e 's|hash hostname 2>/dev/null|command type -P hostname &>/dev/null|g' \
+        -e 's|hash hostnamectl 2>/dev/null|command type -P hostnamectl &>/dev/null|g' \
+        -i $out/etc/profile.d/wezterm.sh
 
-        };
-      });
+      install -Dm644 ${wezterm.terminfo}/share/terminfo/w/wezterm -t $out/share/terminfo/w
+    '';
   };
-}
 ```
-flake.lock:
-```json
-{
-  "nodes": {
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1725634671,
-        "narHash": "sha256-v3rIhsJBOMLR8e/RNWxr828tB+WywYIoajrZKFM+0Gg=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "574d1eac1c200690e27b8eb4e24887f8df7ac27c",
-        "type": "github"
-      },
-      "original": {
-        "id": "nixpkgs",
-        "ref": "nixos-unstable",
-        "type": "indirect"
-      }
-    },
-    "root": {
-      "inputs": {
-        "nixpkgs": "nixpkgs"
-      }
-    }
-  },
-  "root": "root",
-  "version": 7
-}
-```
+## Things done
 
-### Build log
-
-https://gist.github.com/gracicot/e1a778ef067ea1749ddcffc2f7cbffd1
-
-### Additional context
-
-This only happen when using clang with libcxx on linux. This seems to be caused by the addition of a new sanitizer called rtsan: https://clang.llvm.org/docs/RealtimeSanitizer.html
-
-### Notify maintainers
-
-@NixOS/llvm 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.7-arch1-1, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/home/voidstar/.nix-defexpr/channels/nixpkgs`
-```
-
-Note: also happen on the `nixos/nix` docker image on linux x86. Does not seem to occur on linux arm64.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/340797
+GitHub: https://github.com/NixOS/nixpkgs/pull/340798
+base-commit: 24194a801194f2efecde10ffa9e5fdf842077a57

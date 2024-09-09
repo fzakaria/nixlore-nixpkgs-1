@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: 4.3.1 -> 4.4.0
-Date: Mon, 09 Sep 2024 14:58:06 +0000
-Message-ID: <340795.patch.a0f9af278af0@nixpkgs.nixlore.dev>
-In-Reply-To: <340795@nixpkgs.nixlore.dev>
-References: <340795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
+Date: Mon, 09 Sep 2024 15:01:46 +0000
+Message-ID: <340773.c2338367950@nixpkgs.nixlore.dev>
+In-Reply-To: <340773@nixpkgs.nixlore.dev>
+References: <340773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340795/commits/a0f9af278af0ad0fb2359fed4bbd16ccfd86fbba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#issuecomment-2338367950
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ctranslate2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is actually great, because [a very similar PR](https://github.com/NixOS/nixpkgs/pull/340767) was opened minutes before you did, which means that you could both maintain it, and have a reviewer.
 
-diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
-index c640d5f700e2..4668404f9794 100644
---- a/pkgs/development/libraries/ctranslate2/default.nix
-+++ b/pkgs/development/libraries/ctranslate2/default.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ctranslate2";
--  version = "4.3.1";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenNMT";
-     repo = "CTranslate2";
-     rev = "v${version}";
--    hash = "sha256-ApmGto9RzT8t49bsZVwk8aQnIau9sQyFvt9qnWKUGAE=";
-+    hash = "sha256-E/ulk+Oo1zEP+sCKMZuMVSoO0MDjQ2opTflSwLmCJMw=";
-     fetchSubmodules = true;
-   };
- 
+The only notable change is `doCheck = false;` in the other PR. I don't have much of an opinion about reusing `pname`, or SRI hashes.
+
+Haven't seen this happen before, but just to make things easy for the both of you, I propose to close this PR and add `ThanePatrol` as the first maintainer in the list (in the other PR). I hope that makes it a fair outcome, but we could switch it around (switch the order of maintainers and close the other PR).
+
+> keen to be a maintainer
+
+Does that sound alright to you @ThanePatrol and @callumio?
+
+I don't know either of you, so fill me in if there's anything I need to know.

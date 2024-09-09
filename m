@@ -1,19 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR #321550 causes bugs with nix and markdown grammars
-Date: Mon, 09 Sep 2024 17:56:37 +0000
-Message-ID: <332580.c2338736586@nixpkgs.nixlore.dev>
-In-Reply-To: <332580@nixpkgs.nixlore.dev>
-References: <332580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotrue-supabase: 2.155.6 -> 2.159.2
+Date: Mon, 09 Sep 2024 21:43:42 +0000
+Message-ID: <332711.c2339207914@nixpkgs.nixlore.dev>
+In-Reply-To: <332711@nixpkgs.nixlore.dev>
+References: <332711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332580#issuecomment-2338736586
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332711#issuecomment-2339207914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ya know... I did read the :help treesitter manual... in january when I was building the lazy.nvim wrapper in nixCats
+Result of `nixpkgs-review pr 332711` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I somehow COMPLETELY forgot about its existence.
+  1 package built:
 
-TYSM for your work and investigation, it has made a lot of how treesitter grammars work in nix much less mysterious to me.
+- gotrue-supabase

@@ -1,17 +1,16 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "kd2flz" <kd2flz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg > 6.0 should have oneVPL enabled
-Date: Thu, 05 Sep 2024 19:41:40 +0000
-Message-ID: <303074.c2332502866@nixpkgs.nixlore.dev>
-In-Reply-To: <303074@nixpkgs.nixlore.dev>
-References: <303074@nixpkgs.nixlore.dev>
+Subject: Re: Module request: realmd
+Date: Mon, 09 Sep 2024 13:13:44 +0000
+Message-ID: <303144.c2338094403@nixpkgs.nixlore.dev>
+In-Reply-To: <303144@nixpkgs.nixlore.dev>
+References: <303144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303074#issuecomment-2332502866
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303144#issuecomment-2338094403
+X-GitHub-Login: kd2flz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I said, I don't have older hardware to test.
-
-And if we were to switch, every user of ffmpeg with Intel QSV needs to add intel-media-sdk to the graphics extra packages on those older CPUs.
+@anthonyroussel  - Any progress on this? Noticing that #302645  and #302681 are both merged.
+Thanks a lot!

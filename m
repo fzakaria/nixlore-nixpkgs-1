@@ -1,42 +1,69 @@
-From: "Masrkai" <Masrkai@users.noreply.github.com>
+From: "Masrkai" <118424417+Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] super-productivity: 9.0.5 -> 10.0.2
-Date: Mon, 09 Sep 2024 04:33:33 +0000
-Message-ID: <340675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] super-productivity: 9.0.5 -> 10.0.2
+Date: Mon, 09 Sep 2024 04:33:34 +0000
+Message-ID: <340675.patch.3d308ed78782@nixpkgs.nixlore.dev>
+In-Reply-To: <340675@nixpkgs.nixlore.dev>
+References: <340675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340675/commits/3d308ed787820cdf6195aaa3a89676f8f972a529
 X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Github release is 10.0.2 as of 7:26 9/9/2024 (GMT+3)
-https://github.com/johannesjo/super-productivity/releases/tag/v10.0.2
-
-Comparison:
-https://github.com/johannesjo/super-productivity/compare/v9.0.5...v10.0.2
-
-Home Page:
-https://super-productivity.com/
-
-## Things done
-Updated the package version and hash and replaced the older sha256
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
 ---
+ .../office/super-productivity/default.nix     | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340675
-base-commit: 66210cd25aa6d1a2f8dfb6ef9ec6f952ff3c974c
+diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
+index 4883af59286a..bfe8edcd2c97 100644
+--- a/pkgs/applications/office/super-productivity/default.nix
++++ b/pkgs/applications/office/super-productivity/default.nix
+@@ -1,17 +1,24 @@
+-{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron }:
++{ stdenv
++, lib
++, fetchurl
++, appimageTools
++, makeWrapper
++, electron
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "super-productivity";
+-  version = "9.0.5";
++  version = "10.0.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity-${version}.AppImage";
+-    sha256 = "sha256-eNAoLcQWnsTDA7sG8i0Ur9BZ+pNt4AK1GOppFCD1ZGg=";
++    hash = "sha256-TPe2wijTzlro9rtESJHPL1phtraSW5kTHfctSTTumGs=";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+-    inherit pname version src;
++    name = "${pname}-${version}";
++    inherit src;
+   };
+ 
+   dontUnpack = true;
+@@ -41,11 +48,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "To Do List / Time Tracker with Jira Integration";
++    description = "To-do list & time tracker for programmers and other digital workers with Jira, Github, and Gitlab integration";
+     homepage = "https://super-productivity.com";
++    downloadPage = "https://github.com/johannesjo/super-productivity/releases";
+     license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ offline ];
+-    mainProgram = "super-productivity";
++    platforms = [ "x86_64-linux" ];
++    mainProgram = pname;
+   };
+-}
++}
+\ No newline at end of file

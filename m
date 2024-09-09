@@ -1,30 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mopidy-bandcamp / python3-urllib3: connect to bandcamp.com gets error 403
-Date: Mon, 09 Sep 2024 05:35:54 +0000
-Message-ID: <332223.c2337165817@nixpkgs.nixlore.dev>
-In-Reply-To: <332223@nixpkgs.nixlore.dev>
-References: <332223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.9.0 -> 1.3.9.1
+Date: Mon, 09 Sep 2024 14:57:39 +0000
+Message-ID: <332469.c2338356732@nixpkgs.nixlore.dev>
+In-Reply-To: <332469@nixpkgs.nixlore.dev>
+References: <332469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332223#issuecomment-2337165817
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332469#issuecomment-2338356732
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks @woffs I can finally listen to bandcamp again :heart: 
-
-I went with the overlay route, which works closely enough the same (I'm just used to it):
-```
-{...}:
-{
-  nixpkgs.overlays = [
-    # 2024-09-08
-    # https://github.com/NixOS/nixpkgs/issues/332223
-    (_: prev: {
-      mopidy-bandcamp = prev.mopidy-bandcamp.overrideAttrs (
-        _: {patches = ../../data/bandcamp.patch;}
-      );
-    })
-  ];
-```
+@ofborg build vulkan-cts vulkan-cts.passthru.tests

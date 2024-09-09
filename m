@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cimg, gmic-qt: 3.4.0 -> 3.4.2
-Date: Mon, 09 Sep 2024 22:43:35 +0000
-Message-ID: <340848.r2291073007@nixpkgs.nixlore.dev>
-In-Reply-To: <340848@nixpkgs.nixlore.dev>
-References: <340848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-08-23 -> 0-unstable-2024-09-09
+Date: Mon, 09 Sep 2024 22:44:31 +0000
+Message-ID: <340859.merged.1725921871@nixpkgs.nixlore.dev>
+In-Reply-To: <340859@nixpkgs.nixlore.dev>
+References: <340859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340848#pullrequestreview-2291073007
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340859
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into master as 3f9d23ff123970ce63c22322ce884f47fdd6d2bd.

@@ -1,15 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: build from source
-Date: Mon, 09 Sep 2024 03:33:10 +0000
-Message-ID: <324541.closed.1725852790@nixpkgs.nixlore.dev>
-In-Reply-To: <324541@nixpkgs.nixlore.dev>
-References: <324541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
+Date: Mon, 09 Sep 2024 08:09:34 +0000
+Message-ID: <324248.rc1749778219@nixpkgs.nixlore.dev>
+In-Reply-To: <324248.rc1746964301@nixpkgs.nixlore.dev>
+References: <324248@nixpkgs.nixlore.dev> <324248.rc1746964301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324541
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#discussion_r1749778219
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix b/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
+> @@ -1,18 +1,42 @@
+> [...]
+> +  version = if versions != [ ] then lib.concatStringsSep "," versions else "";
+>    # Fails in sandbox. Use `--option sandbox relaxed` or `--option sandbox false`.
+>    __noChroot = true;
+>    buildCommand = ''
+>      mkdir -p $out/bin
+>      cd $out/bin
+> +    ${if versions == [ ] then ''
+> +    ln -s "${xcodeBaseDir}/Contents/Developer/usr/bin/xcodebuild"
+
+I think he made a mistake and forgot to use `xcodebuildWrapper`.

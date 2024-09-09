@@ -1,48 +1,71 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-reader: remove unused patch
-Date: Mon, 09 Sep 2024 05:36:58 +0000
-Message-ID: <340682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-reader: remove unused patch
+Date: Mon, 09 Sep 2024 05:36:59 +0000
+Message-ID: <340682.patch.2062e5a49a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <340682@nixpkgs.nixlore.dev>
+References: <340682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340682/commits/2062e5a49a7ddfb18eb192990d73145f66c6cd85
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/NixOS/nixpkgs/commit/c53ada6cab1e5d63a04d9e3336321ef3e3cd0a80
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../apps/deepin-reader/use-pkg-config.diff    | 46 -------------------
+ 1 file changed, 46 deletions(-)
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340682
-base-commit: a50558ec92d4fbdec9ea62ca4e657db23cf060fc
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff b/pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff
+deleted file mode 100644
+index 7993cecd30ad..000000000000
+--- a/pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff
++++ /dev/null
+@@ -1,46 +0,0 @@
+-diff --git a/3rdparty/deepin-pdfium/src/3rdparty/pdfium/pdfium.pri b/3rdparty/deepin-pdfium/src/3rdparty/pdfium/pdfium.pri
+-index 3e04f340..894b0ac7 100755
+---- a/3rdparty/deepin-pdfium/src/3rdparty/pdfium/pdfium.pri
+-+++ b/3rdparty/deepin-pdfium/src/3rdparty/pdfium/pdfium.pri
+-@@ -20,13 +20,8 @@ DEFINES +=  USE_SYSTEM_LIBJPEG \
+-             USE_SYSTEM_LIBOPENJPEG2 \
+-             USE_SYSTEM_FREETYPE
+- 
+--INCLUDEPATH += /usr/include/openjpeg-2.3 \
+--               /usr/include/openjpeg-2.4 \
+--               /usr/include/freetype2 \
+--               /usr/include/freetype2/freetype \
+--               /usr/include/freetype2/freetype/config
+--
+--LIBS += -lopenjp2 -llcms2 -lfreetype
+-+CONFIG += link_pkgconfig
+-+PKGCONFIG += libopenjp2 lcms2 freetype2
+- 
+- #QMAKE_CXXFLAGS += "-Wc++11-narrowing"  #is_clang
+- #QMAKE_CXXFLAGS += "-Wno-inconsistent-missing-override"  #is_clang Suppress no override warning for overridden functions.
+-diff --git a/3rdparty/deepin-pdfium/src/src.pro b/3rdparty/deepin-pdfium/src/src.pro
+-index 196b91d3..bda71ff4 100755
+---- a/3rdparty/deepin-pdfium/src/src.pro
+-+++ b/3rdparty/deepin-pdfium/src/src.pro
+-@@ -2,7 +2,9 @@ TARGET = $$PWD/../lib/deepin-pdfium
+- 
+- TEMPLATE = lib
+- 
+--CONFIG += c++14
+-+CONFIG += c++14 link_pkgconfig
+-+
+-+PKGCONFIG += chardet
+- 
+- ###安全漏洞检测
+- #QMAKE_CXX += -g -fsanitize=undefined,address -O2
+-@@ -28,10 +30,6 @@ include($$PWD/3rdparty/pdfium/pdfium.pri)
+- 
+- INCLUDEPATH += $$PWD/../include
+- 
+--INCLUDEPATH += /usr/include/chardet
+--
+--LIBS += -lchardet
+--
+- public_headers += \
+-     $$PWD/../include/dpdfglobal.h \
+-     $$PWD/../include/dpdfdoc.h \

@@ -1,15 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nipr-jdoenges" <nipr-jdoenges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.62.0 -> 1.63.0
-Date: Mon, 09 Sep 2024 17:14:30 +0000
-Message-ID: <340736.merged.1725902070@nixpkgs.nixlore.dev>
-In-Reply-To: <340736@nixpkgs.nixlore.dev>
-References: <340736@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_vault-bin_1.16.2_=E2=86=92_1.17.5?=
+Date: Mon, 09 Sep 2024 17:14:40 +0000
+Message-ID: <340821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340736
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340821
+X-GitHub-Login: nipr-jdoenges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247b62c7625f3d610b76de78c45386d5e16c8b69.
+- Package name: vault-bin
+- Latest released version: 1.17.5
+
+- Current version on the unstable channel: 1.16.2
+- Current version on the stable/release channel: 1.16.2
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@balsoft
+@offlinehacker
+@PsyanticY
+@Chili-Man
+@techknowlogick
+@mkaito
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340821

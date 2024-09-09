@@ -1,15 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `digikam` is broken on `nixos-unstable`
-Date: Mon, 09 Sep 2024 17:58:01 +0000
-Message-ID: <339193.closed.1725904681@nixpkgs.nixlore.dev>
-In-Reply-To: <339193@nixpkgs.nixlore.dev>
-References: <339193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh: 0.23.0 -> 0.24.0
+Date: Mon, 09 Sep 2024 18:40:04 +0000
+Message-ID: <339148.c2338830242@nixpkgs.nixlore.dev>
+In-Reply-To: <339148@nixpkgs.nixlore.dev>
+References: <339148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339193
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339148#issuecomment-2338830242
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 339148` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- iroh

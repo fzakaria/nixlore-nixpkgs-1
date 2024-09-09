@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/83] terraform-providers.oci: 6.1.0 -> 6.9.0
-Date: Mon, 09 Sep 2024 13:40:11 +0000
-Message-ID: <340785.patch.1b9ec481729c@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/83] terraform-providers.openstack: 2.0.0 -> 2.1.0
+Date: Mon, 09 Sep 2024 13:40:12 +0000
+Message-ID: <340785.patch.e697aa35bf5e@nixpkgs.nixlore.dev>
 In-Reply-To: <340785@nixpkgs.nixlore.dev>
 References: <340785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/1b9ec481729c38e6fee056934b3ec5be37de860b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340785/commits/e697aa35bf5e09fcad9fb6fae119f1479e77d654
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 20f4ef455e32..43f284d41441 100644
+index 43f284d41441..ce393d9c57c6 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -868,11 +868,11 @@
-     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
+@@ -913,13 +913,13 @@
+     "vendorHash": "sha256-Hd6vh4ihuR1rRk5yIu1mPuDMb4Not4soKld10MfOuGU="
    },
-   "oci": {
--    "hash": "sha256-yiHBWcOE2QxyhzKqjSPvgqAFu0hL13idWXbwkhAhNeE=",
-+    "hash": "sha256-LlRy0i4JGjaeHMQMWUYtKgJOUqm0RFwtyDO+KtQcCRI=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v6.1.0",
-+    "rev": "v6.9.0",
+   "openstack": {
+-    "hash": "sha256-NSfKyXTuPiEYFE8guWsRcJsKiccMrHJRK4I5REzzIZQ=",
++    "hash": "sha256-Vt6cFZBfM5sP62zWeyoCuEPU6vRucGG8z7zeQywDA40=",
+     "homepage": "https://registry.terraform.io/providers/terraform-provider-openstack/openstack",
+     "owner": "terraform-provider-openstack",
+     "repo": "terraform-provider-openstack",
+-    "rev": "v2.0.0",
++    "rev": "v2.1.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-TS1Zp9IMD+Mq91QhyRuDgzbwd61bASWLPft5JdNCcy4="
++    "vendorHash": "sha256-UH4LgC4UATpglZ2lYb92LvEeAgqXyDFzujNnaYCYN3g="
    },
+   "opentelekomcloud": {
+     "hash": "sha256-UhECzYRA9AaATeYdC68ALd3aoB8G0okWQm1U9VkgL5c=",

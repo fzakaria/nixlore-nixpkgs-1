@@ -1,39 +1,29 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gmic-qt: 3.4.0 -> 3.4.2
-Date: Mon, 09 Sep 2024 19:21:20 +0000
-Message-ID: <340848.patch.cde3fb22d078@nixpkgs.nixlore.dev>
-In-Reply-To: <340848@nixpkgs.nixlore.dev>
-References: <340848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: package from source
+Date: Mon, 09 Sep 2024 19:24:57 +0000
+Message-ID: <340829.rc1750812844@nixpkgs.nixlore.dev>
+In-Reply-To: <340829.patch.c718e0209958@nixpkgs.nixlore.dev>
+References: <340829@nixpkgs.nixlore.dev> <340829.patch.c718e0209958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340848/commits/cde3fb22d0785941e7a5a55ac4fb22466b4e8940
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340829#discussion_r1750812844
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/c-koi/gmic-qt/compare/refs/tags/v.3.4.0...refs/tags/v.3.4.2
----
- pkgs/by-name/gm/gmic-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+> @@ -1,145 +1,81 @@
+> [...]
+>  
+> -  selectSystem = attrs: attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +  postPatch = ''
+> +    substituteInPlace gui/tasks/distribution.js \
+> +        --replace-fail 'function productVersion(extra_args) {' 'function productVersion(extra_args) { return "${version}";' \
+> +        --subst-var-by electron_dist ${electron.dist} \
+> +        --subst-var-by electron_version ${electron.version}
+> +  '';
 
-diff --git a/pkgs/by-name/gm/gmic-qt/package.nix b/pkgs/by-name/gm/gmic-qt/package.nix
-index 5d097f13f5c6..dec42a99a488 100644
---- a/pkgs/by-name/gm/gmic-qt/package.nix
-+++ b/pkgs/by-name/gm/gmic-qt/package.nix
-@@ -49,13 +49,13 @@ assert lib.assertMsg
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gmic-qt${lib.optionalString (variant != "standalone") "-${variant}"}";
--  version = "3.4.0";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "c-koi";
-     repo = "gmic-qt";
-     rev = "v.${finalAttrs.version}";
--    hash = "sha256-IZMvvhWQwbnyxF3CkvEjySl3o3DB6UucpjqOFR9NjQ0=";
-+    hash = "sha256-fM6dBxBC2b1/v+rfiP//QaAcTJmMtYPn4OUNwVqKhYk=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+```
+As you're already patching `distribution.js` in a `.patch` file, I'd recommend copying the `substituteInPlace` changes to that patch file for consistency.

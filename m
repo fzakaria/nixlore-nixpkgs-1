@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openfst: 1.8.2 -> 1.8.3
-Date: Sun, 01 Sep 2024 12:19:49 +0000
-Message-ID: <280667.merged.1725193189@nixpkgs.nixlore.dev>
-In-Reply-To: <280667@nixpkgs.nixlore.dev>
-References: <280667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] init kuyen-icon-theme, and antu-icon-theme
+Date: Mon, 09 Sep 2024 04:26:08 +0000
+Message-ID: <280874.closed.1725855968@nixpkgs.nixlore.dev>
+In-Reply-To: <280874@nixpkgs.nixlore.dev>
+References: <280874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280667
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d91a919512210b52ecc6d24f4b8db786c3405c1.
+Closed without merging.

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.earthly-vim: init at 2024-04-02
-Date: Mon, 09 Sep 2024 10:32:11 +0000
-Message-ID: <340732.c2337747620@nixpkgs.nixlore.dev>
-In-Reply-To: <340732@nixpkgs.nixlore.dev>
-References: <340732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.3.1 -> 0.4.2
+Date: Mon, 09 Sep 2024 10:32:12 +0000
+Message-ID: <340739.c2337747647@nixpkgs.nixlore.dev>
+In-Reply-To: <340739@nixpkgs.nixlore.dev>
+References: <340739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340732#issuecomment-2337747620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340739#issuecomment-2337747647
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

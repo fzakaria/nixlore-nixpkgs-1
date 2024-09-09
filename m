@@ -1,50 +1,91 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deltachat-desktop: 1.46.7 -> 1.46.8
-Date: Mon, 09 Sep 2024 19:09:32 +0000
-Message-ID: <340847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libdeltachat: 1.142.11 -> 1.142.12
+Date: Mon, 09 Sep 2024 19:09:33 +0000
+Message-ID: <340847.patch.e67bfd04e932@nixpkgs.nixlore.dev>
+In-Reply-To: <340847@nixpkgs.nixlore.dev>
+References: <340847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340847/commits/e67bfd04e932e0cd44d36491d2006dd309b32f86
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.46.7...1.46.8
+Diff: https://github.com/deltachat/deltachat-core-rust/compare/v1.142.11...v1.142.12
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.46.8/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/deltachat/deltachat-core-rust/blob/v1.142.12/CHANGELOG.md
 ---
+ pkgs/by-name/li/libdeltachat/Cargo.lock  | 10 +++++-----
+ pkgs/by-name/li/libdeltachat/package.nix |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340847
-base-commit: 3f010c164df9aaaf70f699f1fa96003cd79fca3f
+diff --git a/pkgs/by-name/li/libdeltachat/Cargo.lock b/pkgs/by-name/li/libdeltachat/Cargo.lock
+index f1165e58ffbb..7f24f43faac8 100644
+--- a/pkgs/by-name/li/libdeltachat/Cargo.lock
++++ b/pkgs/by-name/li/libdeltachat/Cargo.lock
+@@ -1353,7 +1353,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat"
+-version = "1.142.11"
++version = "1.142.12"
+ dependencies = [
+  "ansi_term",
+  "anyhow",
+@@ -1444,7 +1444,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat-jsonrpc"
+-version = "1.142.11"
++version = "1.142.12"
+ dependencies = [
+  "anyhow",
+  "async-channel 2.3.1",
+@@ -1469,7 +1469,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat-repl"
+-version = "1.142.11"
++version = "1.142.12"
+ dependencies = [
+  "ansi_term",
+  "anyhow",
+@@ -1484,7 +1484,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat-rpc-server"
+-version = "1.142.11"
++version = "1.142.12"
+ dependencies = [
+  "anyhow",
+  "deltachat",
+@@ -1513,7 +1513,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat_ffi"
+-version = "1.142.11"
++version = "1.142.12"
+ dependencies = [
+  "anyhow",
+  "deltachat",
+diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
+index 2e2409079c24..360ac8a80e1f 100644
+--- a/pkgs/by-name/li/libdeltachat/package.nix
++++ b/pkgs/by-name/li/libdeltachat/package.nix
+@@ -29,13 +29,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "libdeltachat";
+-  version = "1.142.11";
++  version = "1.142.12";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-core-rust";
+     rev = "v${version}";
+-    hash = "sha256-60RkdwfLl2oncRKdAP0GD50WkrCBcrJ5Pkkue+UUJ0g=";
++    hash = "sha256-WjzmRRHdi31Eg3UAy4rD2xrx1LVew9Y4bb50Zyv+8JA=";
+   };
+ 
+   patches = [

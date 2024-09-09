@@ -1,27 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases.*.withOptions
-Date: Mon, 09 Sep 2024 15:18:15 +0000
-Message-ID: <339195.rc1750461316@nixpkgs.nixlore.dev>
-In-Reply-To: <339195.patch.6ca042d09db3@nixpkgs.nixlore.dev>
-References: <339195@nixpkgs.nixlore.dev> <339195.patch.6ca042d09db3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextflow: 22.10.6 -> 24.08.0-edge + remove buildFHSEnv + compile from source + add tests
+Date: Mon, 09 Sep 2024 16:28:01 +0000
+Message-ID: <339197.rc1750567945@nixpkgs.nixlore.dev>
+In-Reply-To: <339197.rc1747750895@nixpkgs.nixlore.dev>
+References: <339197@nixpkgs.nixlore.dev> <339197.rc1747750895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#discussion_r1750461316
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339197#discussion_r1750567945
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -613,11 +614,13 @@ in
+> diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
+> @@ -1,54 +1,102 @@
 > [...]
-> +                pg-str = s: "'${builtins.replaceStrings ["'"] ["''"] s}'";
->                  name = database.name;
->                  options = lib.mapAttrsToList (k: v: "${k} = ${
-> -                  if toLower k == "owner" then "\\\"${v}\\\""
-> -                  else if toLower k == "template" then "${v}"
-> -                  else "'${v}'"
-> +                  if elem (toLower k) ["owner" "template" "tablespace"] then (pg-ident v)
-> +                  else if elem (toLower k) ["connection limit" "oid"] then "${v}" # int
+> +  patches = [ ./add-build-dependencies.patch ];
+> +
+> +  postPatch = ''
+> +    # Ironically, replacing 'bin/bash' by '/usr/bin/env [-S]' would work when
+> +    # actually using `nextflow` (in NixOS). However, that invocation fails
+> +    # within any Nix build environment (because there is no /usr/...). Thus,
+> +    # invoking `nextflow` within nixpkgs would be impossible.
+> +    substituteInPlace modules/nextflow/src/main/groovy/nextflow/executor/BashWrapperBuilder.groovy \
 
-This needs a test (ideally for all supported attribute names? no that seems like a lot of options), as I'm fairly sure one needs to call `toString` to stringify an integer.
+you can patch the resulting bash wrapper instead of the groovy file

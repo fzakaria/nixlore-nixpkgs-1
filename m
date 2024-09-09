@@ -1,50 +1,53 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nncp: 8.10.0 -> 8.11.0
-Date: Mon, 09 Sep 2024 11:38:20 +0000
-Message-ID: <340751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nncp: 8.10.0 -> 8.11.0
+Date: Mon, 09 Sep 2024 11:38:21 +0000
+Message-ID: <340751.patch.852d7a77a5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <340751@nixpkgs.nixlore.dev>
+References: <340751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340751/commits/852d7a77a5ce8b07a4e95da0444c2ed82782c534
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 - http://www.nncpgo.org/Release-8_005f11_005f0.html
 - go ≥ 1.22
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nn/nncp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340751
-base-commit: 6ae34b4c742ce9ab7704a9603bbb59c841b068c4
+diff --git a/pkgs/by-name/nn/nncp/package.nix b/pkgs/by-name/nn/nncp/package.nix
+index 23a85760940b..16f107e6b55c 100644
+--- a/pkgs/by-name/nn/nncp/package.nix
++++ b/pkgs/by-name/nn/nncp/package.nix
+@@ -3,7 +3,7 @@
+ , fetchurl
+ , lib
+ , genericUpdater
+-, go_1_21
++, go
+ , perl
+ , stdenv
+ , writeShellScript
+@@ -11,16 +11,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nncp";
+-  version = "8.10.0";
++  version = "8.11.0";
+   outputs = [ "out" "doc" "info" ];
+ 
+   src = fetchurl {
+     url = "http://www.nncpgo.org/download/nncp-${finalAttrs.version}.tar.xz";
+-    sha256 = "154e13ba15c0ea93f54525793b0699e496b2db7281e1555f08d785a528f3f7fc";
++    sha256 = "7EEUvNkYSqh4HzjbqjqgQlXfu6nDU2v3WWnma8M0r/I=";
+   };
+ 
+   nativeBuildInputs = [
+-    go_1_21
++    go
+   ];
+ 
+   # Build parameters

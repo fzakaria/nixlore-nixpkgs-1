@@ -1,25 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: git-branchless
-Date: Mon, 09 Sep 2024 20:30:48 +0000
-Message-ID: <338971.c2339030542@nixpkgs.nixlore.dev>
-In-Reply-To: <338971@nixpkgs.nixlore.dev>
-References: <338971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: 3.0.11 -> 3.0.16
+Date: Mon, 09 Sep 2024 22:48:45 +0000
+Message-ID: <338564.merged.1725922125@nixpkgs.nixlore.dev>
+In-Reply-To: <338564@nixpkgs.nixlore.dev>
+References: <338564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338971#issuecomment-2339030542
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338564
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well for me on linux in english locale, there's only one test failing, but nevertheless...
-> 
-> ```
-> 
-> failures:
->     test_amend_undo
-> 
-> test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
-> ```
-
-In [this issue](https://github.com/arxanas/git-branchless/issues/1345), @arxanas states a failing `test_amend_undo` is safe to ignore.
+Merged into master as b44ecfffd3aaa5fa73de41adfab9679b1fe068ec.

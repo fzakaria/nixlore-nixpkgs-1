@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: add required capabilities for wayland
-Date: Mon, 09 Sep 2024 08:09:43 +0000
-Message-ID: <339594.c2337421102@nixpkgs.nixlore.dev>
-In-Reply-To: <339594@nixpkgs.nixlore.dev>
-References: <339594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: Fix graphical tty output
+Date: Mon, 09 Sep 2024 08:23:37 +0000
+Message-ID: <339730.merged.1725870217@nixpkgs.nixlore.dev>
+In-Reply-To: <339730@nixpkgs.nixlore.dev>
+References: <339730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339594#issuecomment-2337421102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339730
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/espanso-daemon-problem/35309/27
+Merged into master as 5aae39d683e258302b72a17506e721e2ddc53070.

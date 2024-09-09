@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk22: add version test
-Date: Mon, 09 Sep 2024 06:06:00 +0000
-Message-ID: <340117.r2288891076@nixpkgs.nixlore.dev>
-In-Reply-To: <340117@nixpkgs.nixlore.dev>
-References: <340117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] python312Packages.notebook: 7.2.0 -> 7.2.2
+Date: Mon, 09 Sep 2024 06:10:01 +0000
+Message-ID: <340240.rc1749618348@nixpkgs.nixlore.dev>
+In-Reply-To: <340240.rc1749380607@nixpkgs.nixlore.dev>
+References: <340240@nixpkgs.nixlore.dev> <340240.rc1749380607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340117#pullrequestreview-2288891076
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340240#discussion_r1749618348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+> @@ -17,28 +17,28 @@
+> [...]
+>    pname = "notebook";
+> -  version = "7.2.0";
+> -  disabled = pythonOlder "3.8";
+> +  version = "7.2.2";
+> +  pyproject = true;
+>  
+> -  format = "pyproject";
+> +  disabled = pythonOlder "3.8";
 
-Should be good to go after CI is green. Just out of curiosity, why did you felt this change is needed?
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Definitely, this makes sense.

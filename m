@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/teeworlds: add option `environmentFile` for injecting secrets
-Date: Tue, 10 Sep 2024 07:45:41 +0000
-Message-ID: <334590.r2291627166@nixpkgs.nixlore.dev>
-In-Reply-To: <334590@nixpkgs.nixlore.dev>
-References: <334590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam-run: make free and create version without steam
+Date: Tue, 10 Sep 2024 09:18:44 +0000
+Message-ID: <334773.c2340122492@nixpkgs.nixlore.dev>
+In-Reply-To: <334773@nixpkgs.nixlore.dev>
+References: <334773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334590#pullrequestreview-2291627166
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334773#issuecomment-2340122492
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My understanding is, `steam-run` is used widely for running programs in fhsenv, that isn't necessarily related to steam, and is written into many guides and scattered advice. So we want to have a `steam-run` without `steam`, right?
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+I guess we should pick a more accurate name for it, such as `fhsenv-run`.

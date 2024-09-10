@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: 4.1.1 -> 4.2.0
-Date: Mon, 09 Sep 2024 22:20:01 +0000
-Message-ID: <336029.merged.1725920401@nixpkgs.nixlore.dev>
-In-Reply-To: <336029@nixpkgs.nixlore.dev>
-References: <336029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsmasq: remove deprecated option "extraConfig"
+Date: Tue, 10 Sep 2024 07:29:43 +0000
+Message-ID: <335957.rc1751413098@nixpkgs.nixlore.dev>
+In-Reply-To: <335957.patch.bd326c2ffdb5@nixpkgs.nixlore.dev>
+References: <335957@nixpkgs.nixlore.dev> <335957.patch.bd326c2ffdb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336029
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335957#discussion_r1751413098
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05ef576c8d49b0d9cfc630f4ae3d6536f932d1df.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -418,6 +418,8 @@
+>  
+>  - The `openlens` package got removed, suggested replacment `lens-desktop`
+>  
+> +- The `services.dnsmasq.extraConfig` option has been removed, as it had been deprecated for over 2 years. This option is replaced by `services.dnsmasq.settings`.
+
+nit: 
+```suggestion
+- The `services.dnsmasq.extraConfig` option has been removed, as it had been deprecated for over 2 years. This option has been replaced by `services.dnsmasq.settings`.
+```

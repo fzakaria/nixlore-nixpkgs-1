@@ -1,51 +1,47 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "Axel Karjalainen" <axel@axka.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: Fix remaining Android sdkVer and ndkVer references
-Date: Tue, 10 Sep 2024 21:48:06 +0000
-Message-ID: <341106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix remaining sdkVer and ndkVer references
+Date: Tue, 10 Sep 2024 21:48:07 +0000
+Message-ID: <341106.patch.73f899a989bb@nixpkgs.nixlore.dev>
+In-Reply-To: <341106@nixpkgs.nixlore.dev>
+References: <341106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341106/commits/73f899a989bb0976204422726ed9d4033efe0850
 X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1144d46 by @Artturin renamed sdkVer and ndkVer, but forgot one reference and incorrectly replaced another, this PR fixes it
-
-This closes #331850
-
-## Things done
-
-- Built `pkgsCross.aarch64-android-prebuilt.stdenv.cc` on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+1144d46 renamed sdkVer and ndkVer, but forgot one reference and
+incorrectly replaced another
 ---
+ pkgs/build-support/cc-wrapper/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341106
-base-commit: e9bb8e91ebf1e1f8a17e21d254110ce6e00f209c
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index a51c009fff13..5fcd8d694f44 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -688,7 +688,7 @@ stdenvNoCC.mkDerivation {
+     ''
+ 
+     + optionalString targetPlatform.isAndroid ''
+-      echo "-D__ANDROID_API__=${targetPlatform.sdkVer}" >> $out/nix-support/cc-cflags
++      echo "-D__ANDROID_API__=${targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
+     ''
+ 
+     # There are a few tools (to name one libstdcxx5) which do not work
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbdbc2d00bcc..a6bbd69898f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19448,7 +19448,7 @@ with pkgs;
+ 
+   # TODO(@Ericson2314): Build bionic libc from source
+   bionic = if stdenv.hostPlatform.useAndroidPrebuilt
+-    then pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVer}".libraries
++    then pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
+     else callPackage ../os-specific/linux/bionic-prebuilt { };
+ 
+   boolstuff = callPackage ../development/libraries/boolstuff { };

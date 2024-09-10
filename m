@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] see-cat: init at 0.8.1
-Date: Tue, 10 Sep 2024 07:31:55 +0000
-Message-ID: <340941.rc1751416243@nixpkgs.nixlore.dev>
-In-Reply-To: <340941.patch.a1ba031cd54b@nixpkgs.nixlore.dev>
-References: <340941@nixpkgs.nixlore.dev> <340941.patch.a1ba031cd54b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
+Date: Tue, 10 Sep 2024 07:32:25 +0000
+Message-ID: <340881.c2339888369@nixpkgs.nixlore.dev>
+In-Reply-To: <340881@nixpkgs.nixlore.dev>
+References: <340881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340941#discussion_r1751416243
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340881#issuecomment-2339888369
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/see-cat/package.nix b/pkgs/by-name/se/see-cat/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ];
-> +
-> +  meta = {
-> +    description = "Cute cat(1) for the terminal with advanced code viewing, Markdown rendering, 🌳 tree-sitter syntax highlighting, and more.";
+Result of `nixpkgs-review pr 340881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "Cute cat(1) for the terminal";
-```
+  1 package built:
+
+- waycheck

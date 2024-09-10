@@ -1,17 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotdl: 4.2.7 -> 4.2.8
-Date: Tue, 10 Sep 2024 12:44:49 +0000
-Message-ID: <340965.r2292341535@nixpkgs.nixlore.dev>
-In-Reply-To: <340965@nixpkgs.nixlore.dev>
-References: <340965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
+Date: Tue, 10 Sep 2024 12:45:22 +0000
+Message-ID: <340881.c2340637237@nixpkgs.nixlore.dev>
+In-Reply-To: <340881@nixpkgs.nixlore.dev>
+References: <340881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340965#pullrequestreview-2292341535
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340881#issuecomment-2340637237
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why do we need an update script ?
 
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+That will let `@r-ryantm` handle updates for you in the future, thereby reducing human effort :D

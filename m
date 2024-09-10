@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
-Date: Tue, 10 Sep 2024 17:04:37 +0000
-Message-ID: <340077.rc1752337772@nixpkgs.nixlore.dev>
-In-Reply-To: <340077.rc1752239270@nixpkgs.nixlore.dev>
-References: <340077@nixpkgs.nixlore.dev> <340077.rc1752239270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.humann: init at 3.0.0
+Date: Tue, 10 Sep 2024 17:20:01 +0000
+Message-ID: <340539.rc1752367827@nixpkgs.nixlore.dev>
+In-Reply-To: <340539.rc1751878099@nixpkgs.nixlore.dev>
+References: <340539@nixpkgs.nixlore.dev> <340539.rc1751878099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#discussion_r1752337772
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340539#discussion_r1752367827
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
-> @@ -160,15 +159,19 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/humann/default.nix b/pkgs/development/python-modules/humann/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
->    configureFlags =
->      [ "--disable-oss" ]
->      ++ lib.optional (!x11Support) "--without-x"
->      ++ lib.optional alsaSupport "--with-alsa-prefix=${alsa-lib.out}/lib"
->      ++ lib.optional stdenv.hostPlatform.isWindows "--disable-video-opengles"
->      ++ lib.optional stdenv.isDarwin "--disable-sdltest";
->  
-> +  dontDisableStatic = if withStatic then 1 else 0;
+> +  fetchzip,
+> +  fetchFromGitHub,
+> +  setuptools,
+> +  biom-format,
+> +  bowtie2,
+> +  diamond,
+> +  samtools,
+> +  humann-db,
 
-Outdated - done.
+Is there any scenario in which `humann-db` will not be passed?

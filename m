@@ -1,15 +1,17 @@
-From: "callumio" <callumio@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
-Date: Tue, 10 Sep 2024 07:27:38 +0000
-Message-ID: <340773.r2291542111@nixpkgs.nixlore.dev>
-In-Reply-To: <340773@nixpkgs.nixlore.dev>
-References: <340773@nixpkgs.nixlore.dev>
+Subject: Re: dnsmasq : warning: interface enp193s0f3u1 does not currently exist but the interface is shown in ip a output
+Date: Tue, 10 Sep 2024 07:28:01 +0000
+Message-ID: <340870.c2339879508@nixpkgs.nixlore.dev>
+In-Reply-To: <340870@nixpkgs.nixlore.dev>
+References: <340870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#pullrequestreview-2291542111
-X-GitHub-Login: callumio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340870#issuecomment-2339879508
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the analysis and solution provided @Slabity 
+
+I'm closing thos issue since it doesn't seem to be a real issue

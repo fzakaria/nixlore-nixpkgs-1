@@ -1,15 +1,16 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asterisk: 20.9.2 -> 20.9.3
-Date: Tue, 10 Sep 2024 09:05:28 +0000
-Message-ID: <340546.merged.1725959128@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 09:06:01 +0000
+Message-ID: <340546.c2340094230@nixpkgs.nixlore.dev>
 In-Reply-To: <340546@nixpkgs.nixlore.dev>
 References: <340546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340546
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340546#issuecomment-2340094230
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5a64ba9ec9514cdeb7dfff8d8d36636faec8f28.
+Successfully created backport PR for `release-24.05`:
+- #340959

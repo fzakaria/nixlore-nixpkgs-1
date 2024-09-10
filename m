@@ -1,16 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/upower: Switch to RFC 42 settings
-Date: Tue, 10 Sep 2024 22:00:16 +0000
-Message-ID: <341107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix remaining Android sdkVer and ndkVer references
+Date: Tue, 10 Sep 2024 22:05:51 +0000
+Message-ID: <341106.r2293868975@nixpkgs.nixlore.dev>
+In-Reply-To: <341106@nixpkgs.nixlore.dev>
+References: <341106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341107
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341106#pullrequestreview-2293868975
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the set of setting keys is hardcoded in the module, requiring us to mirror the upstream settings schema in the NixOS module. We should switch to https://github.com/NixOS/rfcs/pull/42, which would allow us to get rid of the schema, reducing the maintenance burden.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/341107
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

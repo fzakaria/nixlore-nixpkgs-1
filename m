@@ -1,43 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] Try
-Date: Tue, 10 Sep 2024 17:51:05 +0000
-Message-ID: <341067.patch.a6bed593ee26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] remove heavy python override stuff to allow ofborg to eval
+Date: Tue, 10 Sep 2024 17:51:06 +0000
+Message-ID: <341067.patch.af7172c88646@nixpkgs.nixlore.dev>
 In-Reply-To: <341067@nixpkgs.nixlore.dev>
 References: <341067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067/commits/a6bed593ee260bd1bcec345c42bb2a65ec158c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067/commits/af7172c88646e176f9fecc5f7c54a2d08d85d8bb
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/splice.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../interpreters/python/cpython/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index fad0f1cc711a..523c9fa76d54 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -14,8 +14,7 @@
- # For performance reasons, rather than uniformally splice in all cases, we only
- # do so when `pkgs` and `buildPackages` are distinct. The `actuallySplice`
- # parameter there the boolean value of that equality check.
--lib: pkgs: actuallySplice:
--
-+lib:
- let
-   inherit (lib)
-     attrByPath
-@@ -31,7 +30,10 @@ let
-     optionalAttrs
-     splitString
-     ;
-+in
-+pkgs: actuallySplice:
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index cde97c4049d9..20dada78235b 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -141,11 +141,11 @@ let
+     pythonVersion = with sourceVersion; "${major}.${minor}";
+     sitePackages = "lib/${libPrefix}/site-packages";
+     inherit hasDistutilsCxxPatch pythonAttr;
+-    pythonOnBuildForBuild = override pkgsBuildBuild.${pythonAttr};
+-    pythonOnBuildForHost = override pkgsBuildHost.${pythonAttr};
+-    pythonOnBuildForTarget = override pkgsBuildTarget.${pythonAttr};
+-    pythonOnHostForHost = override pkgsHostHost.${pythonAttr};
+-    pythonOnTargetForTarget = lib.optionalAttrs (lib.hasAttr pythonAttr pkgsTargetTarget) (override pkgsTargetTarget.${pythonAttr});
++    pythonOnBuildForBuild = pkgsBuildBuild.${pythonAttr};
++    pythonOnBuildForHost = pkgsBuildHost.${pythonAttr};
++    pythonOnBuildForTarget = pkgsBuildTarget.${pythonAttr};
++    pythonOnHostForHost = pkgsHostHost.${pythonAttr};
++    pythonOnTargetForTarget = lib.optionalAttrs (lib.hasAttr pythonAttr pkgsTargetTarget) (pkgsTargetTarget.${pythonAttr});
+   };
  
-+let
-   spliceReal =
-     { pkgsBuildBuild
-     , pkgsBuildHost
+   version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";

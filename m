@@ -1,15 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: 0.13.3 -> 0.14.0
-Date: Tue, 10 Sep 2024 12:24:51 +0000
-Message-ID: <340981.merged.1725971091@nixpkgs.nixlore.dev>
-In-Reply-To: <340981@nixpkgs.nixlore.dev>
-References: <340981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: include the systemd user unit
+Date: Tue, 10 Sep 2024 12:24:56 +0000
+Message-ID: <340874.rc1751847949@nixpkgs.nixlore.dev>
+In-Reply-To: <340874.rc1751750022@nixpkgs.nixlore.dev>
+References: <340874@nixpkgs.nixlore.dev> <340874.rc1751750022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340981
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340874#discussion_r1751847949
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ae535d44c1b8002cf53c3456811306b6834cd6f.
+> diff --git a/nixos/modules/programs/wayland/waybar.nix b/nixos/modules/programs/wayland/waybar.nix
+> @@ -11,12 +16,6 @@ in
+> [...]
+>      environment.systemPackages = [ cfg.package ];
+> -    systemd.user.services.waybar = {
+> -      description = "Waybar as systemd service";
+> -      wantedBy = [ "graphical-session.target" ];
+> -      partOf = [ "graphical-session.target" ];
+> -      script = "${cfg.package}/bin/waybar";
+> -    };
+>    };
+
+Added it.

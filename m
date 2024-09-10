@@ -1,12 +1,12 @@
 From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
-Date: Tue, 10 Sep 2024 09:47:30 +0000
-Message-ID: <338795.rc1751633638@nixpkgs.nixlore.dev>
-In-Reply-To: <338795.rc1749341180@nixpkgs.nixlore.dev>
-References: <338795@nixpkgs.nixlore.dev> <338795.rc1749341180@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 09:48:53 +0000
+Message-ID: <338795.rc1751635773@nixpkgs.nixlore.dev>
+In-Reply-To: <338795.rc1749341887@nixpkgs.nixlore.dev>
+References: <338795@nixpkgs.nixlore.dev> <338795.rc1749341887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1751633638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1751635773
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/me/megapixels/package.nix b/pkgs/by-name/me/megapixels/package.nix
 > @@ -54,6 +54,40 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      - DATADIR (`/usr/share/megapixels/postprocess.sh` on non-NixOS and `/nix/store/hash-megapixels-version/share/megapixels/postprocess.sh` on NixOS)
+> +      This would allow:
+> +      - Running Megapixels from a nix shell and have access to extra postprocessing scripts instead of having to install globally
+> +      - Installing Megapixels for different users with different postprocessing scripts installed per user without requiring hacks like setting the `/org/postmarketos/megapixels/postprocessor` dconf setting manually
 > +
-> +      The Megapixels package itself ships with a postprocessing script in `/nix/store/hash-megapixels-version/share/megapixels/postprocess.sh`.
-> +
-> +      Megapixels also searches for extra postprocessor scripts in DATADIR (`/usr/share/megapixels/postprocessor.d/` on non-NixOS and `/nix/store/hash-megapixels-version/share/megapixels/postprocessor.d/` on NixOS). This file does not exist on NixOS because Megapixels does not ship with any extra postprocessor scripts.
-> +
-> +      This patch modifies Megapixels to also search for `postprocessor.d/` in `/run/current-system/sw/share/megapixels/postprocessor.d/` instead of `/nix/store/hash-megapixels-version/share/megapixels/postprocessor.d/` as the latter path never exists.
-> +      This makes Megapixels behave more like it does on other distributions where one can install other postprocessors like `postprocessd` globally and have Megapixels be able to use these extra postprocessors.
+> +      but I (@Luflosi) won't do that as:
+> +      - I don't know how to do it
+> +      - This is much simpler
+> +      - In the settings menu of Megapixels the user can select a different postprocessing script. The path to the script is then stored in a dconf setting. If the path changes, for example because it is in the Nix store and a dependency of Megapixels or the postprocessor changes, Megapixels will try to use this now non-existing old path. This will cause Megapixels to not save any images that were taken until the user opens the settings again and selects a postprocessor again. Using a global path allows the setting to keep working.
 
-Sure.
+I removed everything else and kept only this line. I changed it very slightly and added one more small remark.

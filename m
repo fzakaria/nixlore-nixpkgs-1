@@ -1,58 +1,51 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/doc: move implementation notes for formats.libconfig to docs
-Date: Tue, 10 Sep 2024 15:28:09 +0000
-Message-ID: <341036.patch.d63965f14c04@nixpkgs.nixlore.dev>
-In-Reply-To: <341036@nixpkgs.nixlore.dev>
-References: <341036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.16.1 -> 0.16.2
+Date: Tue, 10 Sep 2024 15:28:53 +0000
+Message-ID: <341037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341036/commits/d63965f14c04c439fba5a05f347152827001af09
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf2adb82b7f1fd702ffd8a16b1c3f14b068874c6)
----
- nixos/doc/manual/development/settings-options.section.md | 8 ++++++++
- pkgs/pkgs-lib/formats/libconfig/default.nix              | 8 --------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Diff: https://github.com/golang/tools/compare/gopls/v0.16.1...gopls/v0.16.2
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 19984a7e345c..48cc62bb424c 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -269,6 +269,14 @@ have a predefined type and string generator already declared under
-           }
-         ```
- 
-+    `Implementation notes:`
-+
-+    - Since libconfig does not allow setting names to start with an underscore,
-+      this is used as a prefix for both special types and include directives.
-+
-+    - The difference between 32bit and 64bit values became optional in libconfig
-+      1.5, so we assume 64bit values for all numbers.
-+
- `pkgs.formats.json` { }
- 
- :   A function taking an empty attribute set (for future extensibility)
-diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
-index 7433a7285353..03426ef95a48 100644
---- a/pkgs/pkgs-lib/formats/libconfig/default.nix
-+++ b/pkgs/pkgs-lib/formats/libconfig/default.nix
-@@ -3,14 +3,6 @@
- }:
- let
-   inherit (pkgs) buildPackages callPackage;
--  # Implementation notes:
--  #   Libconfig spec: https://hyperrealm.github.io/libconfig/libconfig_manual.html
--  #
--  #   Since libconfig does not allow setting names to start with an underscore,
--  #   this is used as a prefix for both special types and include directives.
--  #
--  #   The difference between 32bit and 64bit values became optional in libconfig
--  #   1.5, so we assume 64bit values for all numbers.
- 
-   libconfig-generator = buildPackages.rustPlatform.buildRustPackage {
-     name = "libconfig-generator";
+Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.16.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341037
+base-commit: 7a199f5dd674b93ed2f997c0f8cf792b34937197

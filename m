@@ -1,49 +1,136 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] steamvr: init
-Date: Tue, 10 Sep 2024 20:28:32 +0000
-Message-ID: <341095@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] fetchSteam: init builder (derived from nix-community)
+Date: Tue, 10 Sep 2024 20:28:33 +0000
+Message-ID: <341095.patch.972b1348dad9@nixpkgs.nixlore.dev>
+In-Reply-To: <341095@nixpkgs.nixlore.dev>
+References: <341095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/972b1348dad98d6d88e51ebf5404a4eb5f13d888
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have been given permission to package SteamVR by a Valve employee.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/build-helpers/fetchers.chapter.md     | 28 +++++++++++
+ pkgs/build-support/fetchsteam/default.nix | 60 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 3 files changed, 90 insertions(+)
+ create mode 100644 pkgs/build-support/fetchsteam/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341095
-base-commit: 343b0a2225308ff6b8f2a1638f8664bc4bc7037b
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index 21cadfaa21fa..7af065e4f0df 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -888,3 +888,31 @@ fetchtorrent {
+ - `config`: When using `transmission` as the `backend`, a json configuration can
+   be supplied to transmission. Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
+ 
++## `fetchSteam` ${#fetchsteam}
++
++`fetchSteam` expects at least three arguments: `app`, `depot`, and `manifest`. Use [SteamDB](https://steamdb.info/) to find these values. `fetchSteam` only supports anonymous accounts.
++
++```nix
++{ fetchSteam }:
++
++fetchSteam {
++  name = "steamvr-linux-depot";
++  app = 250820;
++  depot = 250823;
++  manifest = 5747149350848671194;
++  hash = "sha256-q3jasX/prYhs+Vs7Ofru2N3WVxf/0tGlqTd5SvKRm10=";
++}
++```
++
++### Parameters {#fetchsteam-parameters}
++
++- `name` (string): The name of the resulting derivation. Defaults to `"${app}-${depot}-${manifest}-depot"`.
++- `app` (integer): The Steam app ID
++- `depot` (integer): The Steam depot ID
++- `manifest` (integer): The Steam manifest ID
++- `branch` (string): Optional. The branch to download from. Cannot require a password. Defaults to none.
++- `language` (string): Optional. The language for which to download the game. Defaults to DepotDownloader's default (english).
++- `lowViolence` (boolean): Optional. Whether to download low-violence variations. Defaults to `false`.
++- `fileList` (list of string): Optional. A list of files to download. Defaults to all files.
++- `fileListRegex` (boolean): Optional. Whether `fileList` should be treated as a list of regular expressions to match the paths of the files. Defaults to `false`.
++- `debug` (boolean): Optional. Prints additional debug information. Defaults to `false`.
+diff --git a/pkgs/build-support/fetchsteam/default.nix b/pkgs/build-support/fetchsteam/default.nix
+new file mode 100644
+index 000000000000..e1f47789b8cb
+--- /dev/null
++++ b/pkgs/build-support/fetchsteam/default.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  runCommand,
++  depotdownloader,
++  cacert,
++  writeText,
++}:
++
++{
++  name ? "${toString app}-${toString depot}-${toString manifest}-depot",
++  app,
++  depot,
++  manifest,
++  branch ? null,
++  language ? null,
++  lowViolence ? false,
++  fileList ? [ ],
++  fileListRegex ? false,
++  debug ? false,
++  hash ? lib.fakeHash,
++}:
++
++runCommand name
++  {
++    nativeBuildInputs = [ depotdownloader ];
++
++    env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++    outputHash = hash;
++    outputHashMode = "recursive";
++  }
++  ''
++    # Hack to prevent DepotDownloader from crashing trying to write to ~/.local/share/
++    export HOME=$(mktemp -d)
++
++    DepotDownloader \
++      -app "${toString app}" \
++      -depot "${toString depot}" \
++      -manifest "${toString manifest}" \
++      ${lib.optionalString (branch != null) "-beta ${branch}"} \
++      ${lib.optionalString (language != null) "-language ${language}"} \
++      ${lib.optionalString lowViolence "-lowviolence"} \
++      ${
++        lib.optionalString (fileList != [ ]) (
++          (lib.optionalString fileListRegex "regex:")
++          + (writeText "steam-file-list-${name}.txt" (lib.concatStringsSep "\n" fileList))
++        )
++      } \
++      ${lib.optionalString debug "-debug"} \
++      -loginid ${
++        # From DepotDownloader help:
++        #   -loginid <#> - a unique 32-bit integer Steam LogonID in decimal, required if running multiple instances of DepotDownloader concurrently.
++        # We are running multiple instances of DepotDownloader concurrently, so this is required.
++        # Setting this to the manifest mod 2^32 will almost always result in a deterministic unique value.
++        # Nix doesn't have a builtin for mod, so we have to do it manually.
++        toString (manifest - (manifest / 4294967295) * 4294967295)
++      } \
++      -dir $out
++    rm -rf $out/.DepotDownloader
++  ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20e9922915cc..70b40a6057d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -571,6 +571,8 @@ with pkgs;
+ 
+   fetchs3 = callPackage ../build-support/fetchs3 { };
+ 
++  fetchSteam = callPackage ../build-support/fetchsteam { };
++
+   fetchtorrent = callPackage ../build-support/fetchtorrent { };
+ 
+   fetchsvn = if stdenv.buildPlatform != stdenv.hostPlatform

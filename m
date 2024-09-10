@@ -1,17 +1,27 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] slither-analyzer: 0.10.3 -> 0.10.4 | python312Packages.web3: 6.5.0 -> 6.20.3 | python312Packages.pyunormalize: init at 15.1.0 | python312Packages.prettytable: 3.10.1 -> 3.10.2
-Date: Tue, 10 Sep 2024 07:13:35 +0000
-Message-ID: <337542.c2339852697@nixpkgs.nixlore.dev>
-In-Reply-To: <337542@nixpkgs.nixlore.dev>
-References: <337542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: init at 0.40.4
+Date: Tue, 10 Sep 2024 07:52:31 +0000
+Message-ID: <337331.c2339927982@nixpkgs.nixlore.dev>
+In-Reply-To: <337331@nixpkgs.nixlore.dev>
+References: <337331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337542#issuecomment-2339852697
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337331#issuecomment-2339927982
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what should we do next?
+Result of `nixpkgs-review pr 337331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 @drupol @fabaff @natsukium
+  1 package built:
+
+- code-cursor
+
+---
+
+I was also able to edit files and open a project. Tested under Sway/Wayland using https://github.com/bobvanderlinden/nixos-config.
+
+---
+
+To get this more viable for merging, please review this PR and add your approval to GitHub :+1:.

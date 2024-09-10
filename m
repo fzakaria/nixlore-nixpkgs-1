@@ -1,15 +1,26 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 12.5.0 -> 13.6.0
-Date: Tue, 10 Sep 2024 08:08:45 +0000
-Message-ID: <340950.c2339962225@nixpkgs.nixlore.dev>
-In-Reply-To: <340950@nixpkgs.nixlore.dev>
-References: <340950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] when-cli: init at 0.4.0
+Date: Tue, 10 Sep 2024 08:12:01 +0000
+Message-ID: <340949.rc1751479271@nixpkgs.nixlore.dev>
+In-Reply-To: <340949.patch.e7d5c84166f9@nixpkgs.nixlore.dev>
+References: <340949@nixpkgs.nixlore.dev> <340949.patch.e7d5c84166f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340950#issuecomment-2339962225
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340949#discussion_r1751479271
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently this package is broken due to upstream changes to frida-python which make it very difficult to build. Working on it.
+> diff --git a/pkgs/by-name/wh/when-cli/package.nix b/pkgs/by-name/wh/when-cli/package.nix
+> @@ -0,0 +1,26 @@
+> +{
+> +  lib,
+> +  fetchCrate,
+> +  rustPlatform,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +
+
+```suggestion
+```

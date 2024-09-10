@@ -1,19 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viddy: 1.1.0 -> 1.1.2
-Date: Tue, 10 Sep 2024 10:27:47 +0000
-Message-ID: <340972.r2292032803@nixpkgs.nixlore.dev>
-In-Reply-To: <340972@nixpkgs.nixlore.dev>
-References: <340972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gancio service fixes
+Date: Tue, 10 Sep 2024 10:30:59 +0000
+Message-ID: <340782.rc1751697928@nixpkgs.nixlore.dev>
+In-Reply-To: <340782.rc1751596951@nixpkgs.nixlore.dev>
+References: <340782@nixpkgs.nixlore.dev> <340782.rc1751596951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340972#pullrequestreview-2292032803
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340782#discussion_r1751697928
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/gancio.nix b/nixos/modules/services/web-apps/gancio.nix
+> @@ -222,8 +225,19 @@ in
+> [...]
+> +        # Set permission so that nginx can use gancio socket
+> +        # (gancio/nuxt does not support systemd socket activation)
+> +        postStart = ''
+> +          until [ -S ${cfg.settings.server.socket} ]; do
+> +            echo Waiting for ${cfg.settings.server.socket}
+> +            sleep 1
+> +          done
+> +          chmod 0660 ${cfg.settings.server.socket}
 
-tested locally
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Used `UMask = "0002"` in last update.

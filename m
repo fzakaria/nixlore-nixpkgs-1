@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
-Date: Tue, 10 Sep 2024 15:41:17 +0000
-Message-ID: <341007.c2341298631@nixpkgs.nixlore.dev>
-In-Reply-To: <341007@nixpkgs.nixlore.dev>
-References: <341007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: add qtwayland to ensure wayland platform support
+Date: Tue, 10 Sep 2024 15:42:01 +0000
+Message-ID: <341028.c2341301032@nixpkgs.nixlore.dev>
+In-Reply-To: <341028@nixpkgs.nixlore.dev>
+References: <341028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2341298631
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341028#issuecomment-2341301032
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is good to merge from my side.
+Okay, please feel free to create a PR that better reflects the Qt maintainer intentions then. I'd be happy to take a look and learn.

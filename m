@@ -1,52 +1,54 @@
-From: "cryptoluks" <cryptoluks@users.noreply.github.com>
+From: "cryptoluks" <9020527+cryptoluks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burpsuite: 2024.6.6 -> 2024.7.6, add missing dependency for built-in browser
-Date: Tue, 10 Sep 2024 08:20:36 +0000
-Message-ID: <340953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burpsuite: 2024.6.6 -> 2024.7.6, add missing dependency for built-in browser
+Date: Tue, 10 Sep 2024 08:20:37 +0000
+Message-ID: <340953.patch.5fe395084ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <340953@nixpkgs.nixlore.dev>
+References: <340953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340953/commits/5fe395084ad57583cd5d5feaa9fa7d1a7038cfc8
 X-GitHub-Login: cryptoluks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fixed an issue where Burp Suite's integrated browser failed to start due to a missing `libgbm` dependency by adding `mesa`, see https://github.com/NixOS/nixpkgs/issues/338013.
-- Updated the version to 2024.7.6.
-
-Note: The Burp menu's browser health check successfully identified the missing dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/burpsuite/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340953
-base-commit: 5c1ee3318dba9bf5b0c0f42f5a7ce32efe0b4a3b
+diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
+index 75014e8823d7..553328442c2a 100644
+--- a/pkgs/tools/networking/burpsuite/default.nix
++++ b/pkgs/tools/networking/burpsuite/default.nix
+@@ -9,20 +9,20 @@
+ }:
+ 
+ let
+-  version = "2024.6.6";
++  version = "2024.7.6";
+ 
+   product =
+     if proEdition then
+       {
+         productName = "pro";
+         productDesktop = "Burp Suite Professional Edition";
+-        hash = "sha256-EpDTxui/6w5RD15vpVXsNRqcajovgQDjlzLqEDdbPgY=";
++        hash = "sha256-mQWWRX8Ea0vA/Sw1rjghvnnY5inD0WJILyCSzAyhRQ8=";
+       }
+     else
+       {
+         productName = "community";
+         productDesktop = "Burp Suite Community Edition";
+-        hash = "sha256-5LyazMNcEOq+F3p7y50x9AogvBKLd6ToS3Wzc+fFpmc=";
++        hash = "sha256-OrixIA9KfztXwJQxkIe/6U9ZVeL8kMaK7LgLBMMibag=";
+       };
+ 
+   src = fetchurl {
+@@ -72,6 +72,7 @@ buildFHSEnv {
+       libdrm
+       libudev0-shim
+       libxkbcommon
++      mesa
+       nspr
+       nss
+       pango

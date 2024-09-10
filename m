@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.webtest: 3.0.0 -> 3.0.1
-Date: Tue, 10 Sep 2024 18:03:05 +0000
-Message-ID: <340467.c2341638256@nixpkgs.nixlore.dev>
-In-Reply-To: <340467@nixpkgs.nixlore.dev>
-References: <340467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
+Date: Tue, 10 Sep 2024 18:23:59 +0000
+Message-ID: <340077.rc1752494614@nixpkgs.nixlore.dev>
+In-Reply-To: <340077.rc1752244464@nixpkgs.nixlore.dev>
+References: <340077@nixpkgs.nixlore.dev> <340077.rc1752244464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340467#issuecomment-2341638256
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#discussion_r1752494614
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.webtest python311Packages.webtest python312Packages.wsgidav
+> diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
+
+Uniformity. There are many uses of `lib.optionals Bool  [ x ]`.

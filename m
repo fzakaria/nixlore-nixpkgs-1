@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.jnoortheen.nix-ide: 0.3.1 -> 0.3.4; adopt
-Date: Tue, 10 Sep 2024 18:56:04 +0000
-Message-ID: <340929.closed.1725994564@nixpkgs.nixlore.dev>
-In-Reply-To: <340929@nixpkgs.nixlore.dev>
-References: <340929@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openscad-unstable
+Date: Tue, 10 Sep 2024 19:00:34 +0000
+Message-ID: <341043.c2341791851@nixpkgs.nixlore.dev>
+In-Reply-To: <341043@nixpkgs.nixlore.dev>
+References: <341043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340929
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341043#issuecomment-2341791851
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am pretty sure it also happens at nixpkgs master at head (IIRC, this is what I checked earlier).

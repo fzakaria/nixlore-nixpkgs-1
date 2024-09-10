@@ -1,102 +1,50 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "benjamb" <benjamb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modrinth-app-unwrapped: migrate to mkDerivaion - TODO: combine
-Date: Tue, 10 Sep 2024 19:47:46 +0000
-Message-ID: <341085.patch.acb497f8a757@nixpkgs.nixlore.dev>
-In-Reply-To: <341085@nixpkgs.nixlore.dev>
-References: <341085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upower: Upgrade to 1.90.6 and extend CriticalPowerActions
+Date: Tue, 10 Sep 2024 19:51:24 +0000
+Message-ID: <341086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341085/commits/acb497f8a7573ca78a8d2e4d8625104924a218d0
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086
+X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mo/modrinth-app-unwrapped/package.nix     | 35 +++++++++++--------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 68f444dbe320..29a9d65d1a99 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -5,6 +5,7 @@
-   rustPlatform,
-   buildGoModule,
-   nix-update-script,
-+  cargo,
-   cargo-tauri,
-   desktop-file-utils,
-   esbuild,
-@@ -17,18 +18,26 @@
-   webkitgtk,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "modrinth-app-unwrapped";
-   version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "modrinth";
-     repo = "theseus";
--    rev = "refs/tags/v${version}";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     hash = "sha256-JWR0e2vOBvOLosr22Oo2mAlR0KAhL+261RRybhNctlM=";
-   };
- 
--  cargoLock = {
-+  pnpmRoot = "theseus_gui";
-+
-+  pnpmDeps = pnpm_8.fetchDeps {
-+    inherit (finalAttrs) pname src;
-+    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
-+    hash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
-+  };
-+
-+  cargoDeps = rustPlatform.importCargoLock {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
-       "tauri-plugin-single-instance-0.0.0" = "sha256-Mf2/cnKotd751ZcSHfiSLNe2nxBfo4dMBdoCwQhe7yI=";
-@@ -36,20 +45,16 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   nativeBuildInputs = [
--    cargo-tauri
--    desktop-file-utils
-     pnpm_8.configHook
-     nodejs
--    pkg-config
--  ];
- 
--  pnpmRoot = "theseus_gui";
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    cargo-tauri
- 
--  pnpmDeps = pnpm_8.fetchDeps {
--    inherit pname src;
--    sourceRoot = "${src.name}/${pnpmRoot}";
--    hash = "sha256-g/uUGfC9TQh0LE8ed51oFY17FySoeTvfaeEpzpNeMao=";
--  };
-+    desktop-file-utils
-+    pkg-config
-+  ];
- 
-   buildInputs =
-     [ openssl ]
-@@ -131,7 +136,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-     mainProgram = "modrinth-app";
-     homepage = "https://modrinth.com";
--    changelog = "https://github.com/modrinth/theseus/releases/tag/v${version}";
-+    changelog = "https://github.com/modrinth/theseus/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       gpl3Plus
-       unfreeRedistributable
-@@ -141,4 +146,4 @@ rustPlatform.buildRustPackage rec {
-     # this builds on architectures like aarch64, but the launcher itself does not support them yet
-     broken = !stdenv.isx86_64;
-   };
--}
-+})
+- Upgrade to 1.90.6
+- Support Suspend and Ignore CriticalPowerActions introduced in this release.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341086
+base-commit: 8e37e2ad5c2b0f76d13c112cfe9cee4a73ab53b4

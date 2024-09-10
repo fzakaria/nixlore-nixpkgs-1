@@ -1,86 +1,49 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/nginx-mime: add check optimal size of types_hash
-Date: Tue, 10 Sep 2024 18:55:03 +0000
-Message-ID: <341072.patch.9343e69f8fd3@nixpkgs.nixlore.dev>
-In-Reply-To: <341072@nixpkgs.nixlore.dev>
-References: <341072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desktop-postflop: use cargo-tauri_1.hook
+Date: Tue, 10 Sep 2024 19:07:32 +0000
+Message-ID: <341073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072/commits/9343e69f8fd394b8d54c9486919733bce840b738
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341073
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/nginx-mime.nix         | 26 ++++++++++++++++++++++++++
- pkgs/data/misc/mailcap/default.nix |  3 +++
- 3 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/nginx-mime.nix
+## Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 27d5b79c95c4..4d5fc7884fe9 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -667,6 +667,7 @@ in {
-   nginx-etag-compression = handleTest ./nginx-etag-compression.nix {};
-   nginx-globalredirect = handleTest ./nginx-globalredirect.nix {};
-   nginx-http3 = handleTest ./nginx-http3.nix {};
-+  nginx-mime = handleTest ./nginx-mime.nix {};
-   nginx-modsecurity = handleTest ./nginx-modsecurity.nix {};
-   nginx-moreheaders = handleTest ./nginx-moreheaders.nix {};
-   nginx-njs = handleTest ./nginx-njs.nix {};
-diff --git a/nixos/tests/nginx-mime.nix b/nixos/tests/nginx-mime.nix
-new file mode 100644
-index 000000000000..157b9f13f142
---- /dev/null
-+++ b/nixos/tests/nginx-mime.nix
-@@ -0,0 +1,26 @@
-+import ./make-test-python.nix (
-+  { lib, pkgs, ... }:
-+  {
-+    name = "nginx-mime";
-+    meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
-+
-+    nodes = {
-+      server =
-+        { pkgs, ... }:
-+        {
-+          services.nginx = {
-+            enable = true;
-+            virtualHosts."localhost" = { };
-+          };
-+        };
-+    };
-+
-+    testScript = ''
-+      server.start()
-+      server.wait_for_unit("nginx")
-+      # Check optimal size of types_hash
-+      server.fail("journalctl --unit nginx --grep 'could not build optimal types_hash'")
-+      server.shutdown()
-+    '';
-+  }
-+)
-diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-index b3560ecc505c..452e6f661abf 100644
---- a/pkgs/data/misc/mailcap/default.nix
-+++ b/pkgs/data/misc/mailcap/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, nixosTests
- 
- # updater
- , git
-@@ -44,6 +45,8 @@ stdenv.mkDerivation rec {
-     exec nix-update --version "$VERSION" "$@"
-   '';
- 
-+  passthru.tests.nginx-mime = nixosTests.nginx-mime;
-+
-   meta = with lib; {
-     description = "Helper application and MIME type associations for file types";
-     homepage = "https://pagure.io/mailcap";
+This PR migrates the `desktop-postflop` package to use `cargo-tauri.hook`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341073
+base-commit: d25ea431bd41e3535b9017c4f0f9c3b243b6e816

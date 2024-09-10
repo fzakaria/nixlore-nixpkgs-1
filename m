@@ -1,32 +1,75 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] readline63: use canExecute to determine whether to run test
-Date: Tue, 10 Sep 2024 20:28:37 +0000
-Message-ID: <341095.patch.0c8d623c530b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python312Packages.gevent-eventemitter: init at 2.1
+Date: Tue, 10 Sep 2024 20:28:38 +0000
+Message-ID: <341095.patch.dc38494af007@nixpkgs.nixlore.dev>
 In-Reply-To: <341095@nixpkgs.nixlore.dev>
 References: <341095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/0c8d623c530b0fa2c935a6336bb59eabbde7e591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/dc38494af0076228251c31c9693eed073b54ce11
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: seth <getchoo@tuta.io>
 ---
- pkgs/development/libraries/readline/6.3.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../gevent-eventemitter/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gevent-eventemitter/default.nix
 
-diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-index 80dd1eaffc13..d60338c0191b 100644
---- a/pkgs/development/libraries/readline/6.3.nix
-+++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
-   patchFlags = [ "-p0" ];
+diff --git a/pkgs/development/python-modules/gevent-eventemitter/default.nix b/pkgs/development/python-modules/gevent-eventemitter/default.nix
+new file mode 100644
+index 000000000000..fbef8a2a4d32
+--- /dev/null
++++ b/pkgs/development/python-modules/gevent-eventemitter/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  coverage,
++  gevent,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "gevent-eventemitter";
++  version = "2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rossengeorgiev";
++    repo = "gevent-eventemitter";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-aW4OsQi3N5yAMdbTd8rxbb2qYMfFJBR4WQFIXvxpiMw=";
++  };
++
++  build-system = [ setuptools ];
++  dependencies = [ gevent ];
++  nativeCheckInputs = [
++    coverage
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "EventEmitter with gevent";
++    homepage = "https://github.com/rossengeorgiev/gevent-eventemitter";
++    license = lib.licenses.mit; # https://github.com/rossengeorgiev/gevent-eventemitter/issues/5#issuecomment-2354040386
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 87a0435c5ba6..048a7c07e70c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5095,6 +5095,8 @@ self: super: with self; {
  
-   configureFlags =
--    lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+    lib.optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-       # This test requires running host code
-       "bash_cv_wcwidth_broken=no";
+   geventhttpclient = callPackage ../development/python-modules/geventhttpclient { };
  
++  gevent-eventemitter = callPackage ../development/python-modules/gevent-eventemitter { };
++
+   gevent-socketio = callPackage ../development/python-modules/gevent-socketio { };
+ 
+   gevent-websocket = callPackage ../development/python-modules/gevent-websocket { };

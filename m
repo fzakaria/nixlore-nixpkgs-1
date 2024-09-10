@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2024-08-12 -> 0-unstable-2024-09-08
-Date: Tue, 10 Sep 2024 14:52:06 +0000
-Message-ID: <340769.merged.1725979926@nixpkgs.nixlore.dev>
-In-Reply-To: <340769@nixpkgs.nixlore.dev>
-References: <340769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {xine-lib,xine-ui}: reformat and update
+Date: Tue, 10 Sep 2024 14:53:30 +0000
+Message-ID: <340813.c2341121873@nixpkgs.nixlore.dev>
+In-Reply-To: <340813@nixpkgs.nixlore.dev>
+References: <340813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340769
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340813#issuecomment-2341121873
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aa2d69f55ac003d12a4c92f6fa7efb296a1086e.
+Yes, the pinning was just a proof of concept.

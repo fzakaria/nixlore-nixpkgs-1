@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-polaris: 8.5.5 -> 9.3.0
-Date: Tue, 10 Sep 2024 03:33:59 +0000
-Message-ID: <340925.patch.62dfa7c48c22@nixpkgs.nixlore.dev>
-In-Reply-To: <340925@nixpkgs.nixlore.dev>
-References: <340925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] by-name-overlay: don't include empty directories
+Date: Tue, 10 Sep 2024 03:41:26 +0000
+Message-ID: <340778.c2339545743@nixpkgs.nixlore.dev>
+In-Reply-To: <340778@nixpkgs.nixlore.dev>
+References: <340778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340925/commits/62dfa7c48c2290365ea23f835e5df53ebfe8202a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340778#issuecomment-2339545743
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubernetes-polaris/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The fix for the issue is nice, but it's a tricky call as to whether it's worth it for the evaluation time increase. I'm on the edge!
 
-diff --git a/pkgs/tools/security/kubernetes-polaris/default.nix b/pkgs/tools/security/kubernetes-polaris/default.nix
-index 737c901e570b..01924846442c 100644
---- a/pkgs/tools/security/kubernetes-polaris/default.nix
-+++ b/pkgs/tools/security/kubernetes-polaris/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubernetes-polaris";
--  version = "8.5.5";
-+  version = "9.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "polaris";
-     rev = version;
--    sha256 = "sha256-DKfCXtFrZgmR0jiXwCD1iuwx/8aNEjwZ/fCQNeRhSu4=";
-+    sha256 = "sha256-qJAhxwVM/tYdCWLL1snUYjXGfgdcHkBFrI9xBg1/EXU=";
-   };
- 
--  vendorHash = "sha256-ZWetW+Xar4BXXlR0iG+O/NRqYk41x+PPVCGis2W2Nkk=";
-+  vendorHash = "sha256-6sxzRI22xiZOQds20iU5OsU+JqcNB2wOUrOZrOH1Sa4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+On one hand, I *think* (but haven't tested) that this shouldn't be an issue with nix3 commands, on the other, I feel like nixpkgs already has made compromises to support pre nix3 commands...
+
+Like personally, I lean not making nixpkgs slower here, or perhaps just refactoring this? Alternatively, maybe it's possible to make a fix that instead of doing file IO on all packages in by-name runs some `git ls-files` to find if there are any empty repositories not tracked by git, that would make the check a one time thing instead of a N time thing?
+
+EDIT: Alternatively, if there is a way to only check folders that aren't empty (i.e. are visible to git) maybe there is a more elegant solution in that directon?

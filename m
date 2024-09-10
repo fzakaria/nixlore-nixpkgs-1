@@ -1,15 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
-Date: Tue, 10 Sep 2024 11:47:43 +0000
-Message-ID: <340881.c2340441872@nixpkgs.nixlore.dev>
-In-Reply-To: <340881@nixpkgs.nixlore.dev>
-References: <340881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overlayed: init at 0.5.0
+Date: Tue, 10 Sep 2024 11:48:55 +0000
+Message-ID: <340991.c2340445664@nixpkgs.nixlore.dev>
+In-Reply-To: <340991@nixpkgs.nixlore.dev>
+References: <340991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340881#issuecomment-2340441872
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340991#issuecomment-2340445664
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do we need an update script ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4556

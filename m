@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dissect-squashfs: 1.6 -> 1.7
-Date: Tue, 10 Sep 2024 16:27:07 +0000
-Message-ID: <341048.patch.d02fecd72f56@nixpkgs.nixlore.dev>
-In-Reply-To: <341048@nixpkgs.nixlore.dev>
-References: <341048@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.faiss (on Darwin)
+Date: Tue, 10 Sep 2024 16:29:43 +0000
+Message-ID: <340842.c2341431183@nixpkgs.nixlore.dev>
+In-Reply-To: <340842@nixpkgs.nixlore.dev>
+References: <340842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341048/commits/d02fecd72f5621f2d44c85c6e26a04eac9f53944
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340842#issuecomment-2341431183
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect-squashfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes, it's still present so let's keep this open.
 
-diff --git a/pkgs/development/python-modules/dissect-squashfs/default.nix b/pkgs/development/python-modules/dissect-squashfs/default.nix
-index b932c18daad2..88f7f3ab8467 100644
---- a/pkgs/development/python-modules/dissect-squashfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-squashfs/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-squashfs";
--  version = "1.6";
-+  version = "1.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.squashfs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-XTVGhTnDtuYTAjEeliwYDjuKfP7ljHIxaQAsQI1x5lk=";
-+    hash = "sha256-ZRMCh/ycF594pADnX01S9oVxuY/cnJa4LLXP4ARoDs0=";
-   };
- 
-   build-system = [
+I've asked the faiss team if they could cut a release to include Darwin. We'll see what they say.
+
+Otherwise, I'll keep looking into potential patches.

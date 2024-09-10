@@ -1,121 +1,167 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] fetchSteam: Downgrade depotdownloader to 2.5.0
-Date: Tue, 10 Sep 2024 20:28:34 +0000
-Message-ID: <341095.patch.3a423079db07@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] Revert "readline63: drop"
+Date: Tue, 10 Sep 2024 20:28:35 +0000
+Message-ID: <341095.patch.c7afb4efb170@nixpkgs.nixlore.dev>
 In-Reply-To: <341095@nixpkgs.nixlore.dev>
 References: <341095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/3a423079db07348b233e1d6310b11933d174e372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/c7afb4efb170f3533c3d7233f5c704fc1069b88d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit ff9ecc868d2fa5f12a21eed7739aa6f5ca2b0816.
 ---
- .../depotdownloader_2_5_0/default.nix         | 31 +++++++++++++++++++
- .../fetchsteam/depotdownloader_2_5_0/deps.nix | 15 +++++++++
- pkgs/top-level/all-packages.nix               | 30 +++++++++++++++++-
- 3 files changed, 75 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix
- create mode 100644 pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix
+ pkgs/development/libraries/readline/6.3.nix   | 68 +++++++++++++++++++
+ .../libraries/readline/android.patch          | 16 +++++
+ .../readline/readline-6.3-patches.nix         | 12 ++++
+ pkgs/top-level/aliases.nix                    |  3 +
+ pkgs/top-level/all-packages.nix               |  2 +
+ 5 files changed, 101 insertions(+)
+ create mode 100644 pkgs/development/libraries/readline/6.3.nix
+ create mode 100644 pkgs/development/libraries/readline/android.patch
+ create mode 100644 pkgs/development/libraries/readline/readline-6.3-patches.nix
 
-diff --git a/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix
+diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
 new file mode 100644
-index 000000000000..5a2fee4e83ef
+index 000000000000..aff16c3e4184
 --- /dev/null
-+++ b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildDotnetModule
-+, fetchFromGitHub
-+, dotnetCorePackages
-+}:
++++ b/pkgs/development/libraries/readline/6.3.nix
+@@ -0,0 +1,68 @@
++{ fetchurl, lib, stdenv, ncurses }:
 +
-+buildDotnetModule rec {
-+  pname = "depotdownloader";
-+  version = "2.5.0";
++stdenv.mkDerivation {
++  pname = "readline";
++  version = "6.3p08";
 +
-+  src = fetchFromGitHub {
-+    owner = "SteamRE";
-+    repo = "DepotDownloader";
-+    rev = "DepotDownloader_${version}";
-+    sha256 = "Kgi0u+H5BIAhrjk9e+8H1h0p5Edm3+2twYBPY3JQGps=";
++  src = fetchurl {
++    url = "mirror://gnu/readline/readline-6.3.tar.gz";
++    sha256 = "0hzxr9jxqqx5sxsv9vmlxdnvlr9vi4ih1avjb869hbs6p5qn1fjn";
 +  };
 +
-+  projectFile = "DepotDownloader.sln";
-+  nugetDeps = ./deps.nix;
++  outputs = [ "out" "dev" "man" "doc" "info" ];
 +
-+  passthru.updateScript = ./update.sh;
++  strictDeps = true;
++  propagatedBuildInputs = [ ncurses ];
++
++  patchFlags = [ "-p0" ];
++
++  configureFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
++    # This test requires running host code
++    "bash_cv_wcwidth_broken=no";
++
++  patches =
++    [ ./link-against-ncurses.patch
++      ./no-arch_only-6.3.patch
++    ] ++ lib.optional stdenv.hostPlatform.useAndroidPrebuilt ./android.patch
++    ++
++    (let
++       patch = nr: sha256:
++         fetchurl {
++           url = "mirror://gnu/readline/readline-6.3-patches/readline63-${nr}";
++           inherit sha256;
++         };
++     in
++       import ./readline-6.3-patches.nix patch);
++
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++  };
 +
 +  meta = with lib; {
-+    description = "Steam depot downloader utilizing the SteamKit2 library";
-+    changelog = "https://github.com/SteamRE/DepotDownloader/releases/tag/DepotDownloader_${version}";
-+    license = licenses.gpl2Only;
-+    maintainers = [ maintainers.babbaj ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-+    mainProgram = "DepotDownloader";
++    description = "Library for interactive line editing";
++
++    longDescription = ''
++      The GNU Readline library provides a set of functions for use by
++      applications that allow users to edit command lines as they are
++      typed in.  Both Emacs and vi editing modes are available.  The
++      Readline library includes additional functions to maintain a
++      list of previously-entered command lines, to recall and perhaps
++      reedit those lines, and perform csh-like history expansion on
++      previous commands.
++
++      The history facilities are also placed into a separate library,
++      the History library, as part of the build process.  The History
++      library may be used without Readline in applications which
++      desire its capabilities.
++    '';
++
++    homepage = "https://savannah.gnu.org/projects/readline/";
++
++    license = licenses.gpl3Plus;
++
++    maintainers = [ ];
++
++    platforms = platforms.unix;
++    branch = "6.3";
 +  };
 +}
-diff --git a/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix
+diff --git a/pkgs/development/libraries/readline/android.patch b/pkgs/development/libraries/readline/android.patch
 new file mode 100644
-index 000000000000..58e2f63ba01d
+index 000000000000..7e81774be369
 --- /dev/null
-+++ b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix
-@@ -0,0 +1,15 @@
-+# This file was automatically generated by passthru.fetch-deps.
-+# Please dont edit it manually, your changes might get overwritten!
++++ b/pkgs/development/libraries/readline/android.patch
+@@ -0,0 +1,16 @@
++diff --git histlib.h histlib.h
++index c938a10..925ab72 100644
++--- histlib.h
+++++ histlib.h
++@@ -51,9 +51,9 @@
++ #endif
++ 
++ #ifndef member
++-#  ifndef strchr
+++#  if !defined (strchr) && !defined (__STDC__)
++ extern char *strchr ();
++-#  endif
+++#  endif /* !strchr && !__STDC__ */
++ #define member(c, s) ((c) ? ((char *)strchr ((s), (c)) != (char *)NULL) : 0)
++ #endif
++ 
+diff --git a/pkgs/development/libraries/readline/readline-6.3-patches.nix b/pkgs/development/libraries/readline/readline-6.3-patches.nix
+new file mode 100644
+index 000000000000..d0aaaf38f706
+--- /dev/null
++++ b/pkgs/development/libraries/readline/readline-6.3-patches.nix
+@@ -0,0 +1,12 @@
++# Automatically generated by `update-patch-set.sh'; do not edit.
 +
-+{ fetchNuGet }: [
-+  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
-+  (fetchNuGet { pname = "Microsoft.Win32.Registry"; version = "5.0.0"; sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n"; })
-+  (fetchNuGet { pname = "protobuf-net"; version = "3.2.16"; sha256 = "0pwlqlq2p8my2sr8b0cvdav5cm8wpwf3s4gy7s1ba701ac2zyb9y"; })
-+  (fetchNuGet { pname = "protobuf-net.Core"; version = "3.2.16"; sha256 = "00znhikq7valr3jaxg66cwli9hf75wkmmpf6rf8p790hf8lxq0c5"; })
-+  (fetchNuGet { pname = "QRCoder"; version = "1.4.3"; sha256 = "1hmlqbdyq5n9bsmns5h0dwcxpd2jvqr9a2y6dyc9kbjmc8j1dpla"; })
-+  (fetchNuGet { pname = "SteamKit2"; version = "2.5.0-beta.1"; sha256 = "0691285g4z12hv5kpv72l36h45086n14rw56x3dnixcvrjzg2q01"; })
-+  (fetchNuGet { pname = "System.Collections.Immutable"; version = "7.0.0"; sha256 = "1n9122cy6v3qhsisc9lzwa1m1j62b8pi2678nsmnlyvfpk0zdagm"; })
-+  (fetchNuGet { pname = "System.Runtime.CompilerServices.Unsafe"; version = "6.0.0"; sha256 = "0qm741kh4rh57wky16sq4m0v05fxmkjjr87krycf5vp9f0zbahbc"; })
-+  (fetchNuGet { pname = "System.Security.AccessControl"; version = "5.0.0"; sha256 = "17n3lrrl6vahkqmhlpn3w20afgz09n7i6rv0r3qypngwi7wqdr5r"; })
-+  (fetchNuGet { pname = "System.Security.Principal.Windows"; version = "5.0.0"; sha256 = "1mpk7xj76lxgz97a5yg93wi8lj0l8p157a5d50mmjy3gbz1904q8"; })
++patch: [
++(patch "001" "0vqlj22mkbn3x42qx2iqir7capx462dhagbzdw6hwxgfxavbny8s")
++(patch "002" "19g0l6vlfcqzwfwjj1slkmxzndjp4543hwrf26g8z216lp3h9qrr")
++(patch "003" "0bx53k876w8vwf4h2s6brr1i46ym87gi71bh8zl89n0gn3cbshgc")
++(patch "004" "1k2m8dg1awmjhmivdbx1c25866gfbpg0fy4845n8cw15zc3bjis5")
++(patch "005" "0jr7c28bzn882as5i54l53bhi723s1nkvzmwlh3rj6ld4bwqhxw7")
++(patch "006" "0mp5zgx50792gigkmjap3d0zpdv5qanii8djab7j6z69qsrpl8sw")
++(patch "007" "1sjv9w0mglh395i6hlq3ck7wdxvi2wyddlyb2j0jwg7cmnibayad")
++(patch "008" "11rpqhsxd132gc8455v51ma3a5zshznb0mh2p0zc5skcab7r7h1v")
 +]
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cd0b0dffff68..7544dcb07885 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1045,6 +1045,9 @@ mapAliases {
+   railway-travel = diebahn; # Added 2024-04-01
+   rambox-pro = rambox; # Added 2022-12-12
+   rapidjson-unstable = lib.warn "'rapidjson-unstable' has been renamed to 'rapidjson'" rapidjson; # Added 2024-07-28
++  rarian = throw "rarian has been removed as unused"; # Added 2023-07-05
++  rccl = throw "'rccl' has been replaced with 'rocmPackages.rccl'"; # Added 2023-10-08
++  rdc = throw "'rdc' has been replaced with 'rocmPackages.rdc'"; # Added 2023-10-08
+   redocly-cli = redocly; # Added 2024-04-14
+   redpanda = redpanda-client; # Added 2023-10-14
+   redpanda-server = throw "'redpanda-server' has been removed because it was broken for a long time"; # Added 2024-06-10
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70b40a6057d6..be45518e6be2 100644
+index be45518e6be2..f17633646be9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -571,7 +571,35 @@ with pkgs;
+@@ -10937,6 +10937,8 @@ with pkgs;
  
-   fetchs3 = callPackage ../build-support/fetchs3 { };
+   readline = readline82;
  
--  fetchSteam = callPackage ../build-support/fetchsteam { };
-+  fetchSteam = callPackage ../build-support/fetchsteam {
-+    # Latest depotdownloader has bug:
-+    #
-+    # > Logging anonymously into Steam3...Unhandled exception. System.IO.DirectoryNotFoundException: Could not find a part of the path '/sys/class/net'.
-+    # >    at System.IO.Enumeration.FileSystemEnumerator`1.CreateDirectoryHandle(String path, Boolean ignoreNotFound)
-+    # >    at System.IO.Enumeration.FileSystemEnumerator`1.Init()
-+    # >    at System.IO.Enumeration.FileSystemEnumerable`1..ctor(String directory, FindTransform transform, EnumerationOptions options, Boolean isNormalized)
-+    # >    at System.IO.Enumeration.FileSystemEnumerableFactory.UserDirectories(String directory, String expression, EnumerationOptions options)
-+    # >    at System.IO.Directory.InternalEnumeratePaths(String path, String searchPattern, SearchTarget searchTarget, EnumerationOptions options)
-+    # >    at System.IO.Directory.GetDirectories(String path, String searchPattern, EnumerationOptions enumerationOptions)
-+    # >    at SteamKit2.LinuxMachineInfoProvider.GetMacAddresses(Boolean checkForPhysicalDevice)
-+    # >    at SteamKit2.LinuxMachineInfoProvider.GetMacAddress()
-+    # >    at SteamKit2.HardwareUtils.GenerateMachineID(Object state)
-+    # >    at System.Threading.Tasks.Task`1.InnerInvoke()
-+    # >    at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
-+    # > --- End of stack trace from previous location ---
-+    # >    at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
-+    # >    at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
-+    # > --- End of stack trace from previous location ---
-+    # >    at SteamKit2.HardwareUtils.GetMachineID(IMachineInfoProvider machineInfoProvider)
-+    # >    at SteamKit2.SteamUser.LogOnAnonymous(AnonymousLogOnDetails details)
-+    # >    at SteamKit2.SteamUser.LogOnAnonymous()
-+    # >    at DepotDownloader.Steam3Session.ConnectedCallback(ConnectedCallback connected) in /build/source/DepotDownloader/Steam3Session.cs:line 478
-+    # >    at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_1(Object state)
-+    # >    at System.Threading.ThreadPoolWorkQueue.Dispatch()
-+    # >    at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
-+    # > /build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90: line 14:     8 Aborted                 (core dumped) DepotDownloader -app "250820" -depot "250824" -manifest "5862217504045387455" -loginid 101619330 -dir $out
-+    depotdownloader = callPackage ../build-support/fetchsteam/depotdownloader_2_5_0/default.nix { };
-+  };
++  readline63 = callPackage ../development/libraries/readline/6.3.nix { };
++
+   readline70 = callPackage ../development/libraries/readline/7.0.nix { };
  
-   fetchtorrent = callPackage ../build-support/fetchtorrent { };
- 
+   readline82 = callPackage ../development/libraries/readline/8.2.nix { };

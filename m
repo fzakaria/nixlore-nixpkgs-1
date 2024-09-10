@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python311Packages.llama-index-cli: 0.3.0 -> 0.3.1
-Date: Tue, 10 Sep 2024 10:20:02 +0000
-Message-ID: <340977.patch.25862e1a2b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python311Packages.llama-index-vector-stores-postgres: 0.2.1 -> 0.2.2
+Date: Tue, 10 Sep 2024 10:20:03 +0000
+Message-ID: <340977.patch.90a45d8cb1d9@nixpkgs.nixlore.dev>
 In-Reply-To: <340977@nixpkgs.nixlore.dev>
 References: <340977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340977/commits/25862e1a2b4b2c80aa418b9f3acb116b4730ab38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340977/commits/90a45d8cb1d940ad6dd860f3c09ea719bdd766f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llama-index-cli/default.nix | 4 ++--
+ .../llama-index-vector-stores-postgres/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-cli/default.nix b/pkgs/development/python-modules/llama-index-cli/default.nix
-index 264316d0d626..d3229e4de03c 100644
---- a/pkgs/development/python-modules/llama-index-cli/default.nix
-+++ b/pkgs/development/python-modules/llama-index-cli/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
+index fb8aa5970f88..f0a5aa3ac07e 100644
+--- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
++++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
 @@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-cli";
--  version = "0.3.0";
-+  version = "0.3.1";
+   pname = "llama-index-vector-stores-postgres";
+-  version = "0.2.1";
++  version = "0.2.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
 @@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_cli";
+     pname = "llama_index_vector_stores_postgres";
      inherit version;
--    hash = "sha256-pC4B/ioCqg/TtkXrFAP5BY+n9i++6ioGpVt/uMB9XQI=";
-+    hash = "sha256-GJDdaHz0QPNlE2WlSeMDNjFiwWe4772Ho6oQBY1tXHc=";
+-    hash = "sha256-xjlFAa3HTJRP/34HaN4fN5BE1VvfAWSLDZnj2s/ES/U=";
++    hash = "sha256-0QTT8eLkQb6Wjs+I2IbfJ8c4/vOJwQu4u1xOy4iDOCc=";
    };
  
-   build-system = [ poetry-core ];
+   pythonRemoveDeps = [ "psycopg2-binary" ];

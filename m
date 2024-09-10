@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20240813 -> 20240910
-Date: Tue, 10 Sep 2024 21:26:44 +0000
-Message-ID: <341076.merged.1726003604@nixpkgs.nixlore.dev>
-In-Reply-To: <341076@nixpkgs.nixlore.dev>
-References: <341076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] microcode-intel: 20240813 -> 20240910
+Date: Tue, 10 Sep 2024 21:27:16 +0000
+Message-ID: <341102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341076
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341102
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 352eb565743f5719cb8869599c1e06474336f54e.
+Bot-based backport to `release-24.05`, triggered by a label in #341076.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341102
+base-commit: e775ab787bc442cc21c4a420aba4e1e6e2367872

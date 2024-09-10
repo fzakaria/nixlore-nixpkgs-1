@@ -1,15 +1,15 @@
-From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.9.0 -> 4.11.0
-Date: Mon, 09 Sep 2024 06:53:23 +0000
-Message-ID: <326019.r2288963807@nixpkgs.nixlore.dev>
-In-Reply-To: <326019@nixpkgs.nixlore.dev>
-References: <326019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] gitu: 0.20.1 -> 0.22.1
+Date: Tue, 10 Sep 2024 18:55:27 +0000
+Message-ID: <325850.closed.1725994527@nixpkgs.nixlore.dev>
+In-Reply-To: <325850@nixpkgs.nixlore.dev>
+References: <325850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326019#pullrequestreview-2288963807
-X-GitHub-Login: Coda-Coda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325850
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is helpful, but currently preferring https://github.com/NixOS/nixpkgs/pull/331445.
+Closed without merging.

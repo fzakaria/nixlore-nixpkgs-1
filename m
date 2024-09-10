@@ -1,27 +1,15 @@
-From: "callumio" <callumio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
-Date: Tue, 10 Sep 2024 07:13:11 +0000
-Message-ID: <340773.rc1751389172@nixpkgs.nixlore.dev>
-In-Reply-To: <340773.patch.96c7a1115016@nixpkgs.nixlore.dev>
-References: <340773@nixpkgs.nixlore.dev> <340773.patch.96c7a1115016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_24,git: mark vulnerable
+Date: Tue, 10 Sep 2024 07:15:36 +0000
+Message-ID: <340885.c2339856155@nixpkgs.nixlore.dev>
+In-Reply-To: <340885@nixpkgs.nixlore.dev>
+References: <340885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#discussion_r1751389172
-X-GitHub-Login: callumio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340885#issuecomment-2339856155
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thrift-ls/package.nix b/pkgs/by-name/th/thrift-ls/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Qib/xbTQiR0VpHsCOt5HGkbytaQ0GSCqaHVYFNPYGVs=";
-> +  };
-> +
-> +  vendorHash = "sha256-YoZ2dku84065Ygh9XU6dOwmCkuwX0r8a0Oo8c1HPsS4=";
-> +
-> +  postInstall = ''
-> +    mv $out/bin/thrift-ls $out/bin/thriftls
-
-Could you explain why you're renaming the binary? I don't really have an issue with it, but wondering about the motivation.
+Why mark it vulnerable when the patch is shortly available? Isn't this then just creating noise?

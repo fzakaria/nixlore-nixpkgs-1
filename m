@@ -1,69 +1,84 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pstoedit: 3.78 -> 4.01
-Date: Tue, 10 Sep 2024 15:33:52 +0000
-Message-ID: <341040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pstoedit: 3.78 -> 4.01
+Date: Tue, 10 Sep 2024 15:33:53 +0000
+Message-ID: <341040.patch.468475a8919c@nixpkgs.nixlore.dev>
+In-Reply-To: <341040@nixpkgs.nixlore.dev>
+References: <341040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341040/commits/468475a8919c18ce142c40ee0b94e617896b99e3
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated pstoedit to the latest release. The patch for Ghostscript 9.22 is no longer needed and actually causes the program to fail if included:
-```
-pstoedit: version 4.01 / DLL interface 108 (release build - g++ 13.3.0 - 64-bit) : Copyright (C) 1993 - 2024 Wolfgang Glunz
-Error: /undefined in .bindoperators
-Operand stack:
-Execution stack:   %interp_exit   .runexec2   --nostringval--   --nostringval--   --nostringval--   2   %stopped_push   --nostringval--   --nostringval--   --nostringval--   false   1   %stopped_push   1933   1   3   %oparray_pop   1932   1   3   %oparray_pop   1917   1   3   %oparray_pop   1787   1   3   %oparray_pop   --nostringval--   %errorexec_pop   .runexec2   --nostringval--   --nostringval--   --nostringval--   2   %stopped_push   --nostringval--   --nostringval--   --nostringval--
-Dictionary stack:   --dict:754/1123(G)--   --dict:0/20(G)--   --dict:335/450(L)--
-Current allocation mode is global
-Current file position is 87594
-GPL Ghostscript 10.03.1: Unrecoverable error, exit code 1
-PostScript/PDF Interpreter finished. Return status 256 executed command : gs -q -dREALLYDELAYBIND -dWRITESYSTEMDICT -dNODISPLAY -dDELAYSAFER -dNOEPS "/tmp/psindT4Dam"
-The interpreter seems to have failed, cannot proceed !
-```
-
-Additionally, the program is now wrapped to ensure that `gs` is included in the PATH. Without this, the program fails with the following error:
-```
-pstoedit: version 4.01 / DLL interface 108 (release build - g++ 13.3.0 - 64-bit) : Copyright (C) 1993 - 2024 Wolfgang Glunz
-sh: line 1: gs: command not found
-PostScript/PDF Interpreter finished. Return status 32512 executed command : gs -q -dDELAYBIND -dWRITESYSTEMDICT -dNODISPLAY -dDELAYSAFER -dNOEPS "/tmp/psinz664K6"
-The interpreter seems to have failed, cannot proceed !
-```
-
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/pstoedit/default.nix       | 18 +++++++++---------
+ .../pstoedit/pstoedit-gs-9.22-compat.patch     | 13 -------------
+ 2 files changed, 9 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341040
-base-commit: d77ecc757ace937c1a677f290bc52adbaf212251
+diff --git a/pkgs/tools/graphics/pstoedit/default.nix b/pkgs/tools/graphics/pstoedit/default.nix
+index 810c2365b2c3..783846ede52c 100644
+--- a/pkgs/tools/graphics/pstoedit/default.nix
++++ b/pkgs/tools/graphics/pstoedit/default.nix
+@@ -1,24 +1,19 @@
+ { stdenv, fetchurl, pkg-config, darwin, lib
+ , zlib, ghostscript, imagemagick, plotutils, gd
+-, libjpeg, libwebp, libiconv
++, libjpeg, libwebp, libiconv, makeWrapper
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pstoedit";
+-  version = "3.78";
++  version = "4.01";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pstoedit/pstoedit-${version}.tar.gz";
+-    sha256 = "sha256-jMKONLx/iNkTeA+AdOgT3VqqCsIFams21L8ASg6Q2AE=";
++    hash = "sha256-RZdlq3NssQ+VVKesAsXqfzVcbC6fz9IXYRx9UQKxB2s=";
+   };
+ 
+-  #
+-  # Turn on "-rdb" option (REALLYDELAYBIND) by default to ensure compatibility with gs-9.22
+-  #
+-  patches = [ ./pstoedit-gs-9.22-compat.patch  ];
+-
+   outputs = [ "out" "dev" ];
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ makeWrapper pkg-config ];
+   buildInputs = [ zlib ghostscript imagemagick plotutils gd libjpeg libwebp ]
+   ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+     libiconv ApplicationServices
+@@ -30,6 +25,11 @@ stdenv.mkDerivation rec {
+     substituteInPlace config/pstoedit.pc.in --replace '@LIBPNG_LDFLAGS@' ""
+   '';
+ 
++  postInstall = ''
++    wrapProgram $out/bin/pstoedit \
++      --prefix PATH : ${lib.makeBinPath [ ghostscript ]}
++  '';
++
+   meta = with lib; {
+     description = "Translates PostScript and PDF graphics into other vector formats";
+     homepage = "https://sourceforge.net/projects/pstoedit/";
+diff --git a/pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch b/pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch
+deleted file mode 100644
+index 64fe805d5015..000000000000
+--- a/pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/pstoeditoptions.h b/src/pstoeditoptions.h
+-index 7846883..0fb6a6f 100755
+---- a/src/pstoeditoptions.h
+-+++ b/src/pstoeditoptions.h
+-@@ -453,7 +453,7 @@ private:
+- 		"Later versions of Ghostscript will probably support -dDELAYBIND again. "
+- 		"But also in that case the security risk remains. So be careful with what "
+- 		"files you process with pstoedit and Ghostscript.",
+--		false),	//
+-+		true),	//
+- #endif
+- 	pagetoextract		(true, "-page","page number",g_t,"extract a specific page: 0 means all pages",
+- 		"Select a single page from a multi-page PostScript or PDF file.",

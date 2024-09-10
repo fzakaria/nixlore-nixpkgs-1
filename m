@@ -1,68 +1,39 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Revert "nixVersions.nix_2_24,git: mark vulnerable"
-Date: Tue, 10 Sep 2024 16:35:39 +0000
-Message-ID: <341049.patch.df9a69329192@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixVersions.git: 2.25.0pre20240807 -> 2.25.0pre20240910
+Date: Tue, 10 Sep 2024 16:35:40 +0000
+Message-ID: <341049.patch.8c187ba62dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <341049@nixpkgs.nixlore.dev>
 References: <341049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341049/commits/df9a693291926b3c6804e1d0fa05cef257a38853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341049/commits/8c187ba62dc5c4f46f084947ad040a91a578c1bd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4eee59973aedfc0a710b5d356ad600a8a5ae0864.
-
-(cherry picked from commit dfaef71403faaa8d79b487c26d980e051678c607)
+(cherry picked from commit 9103a4d978ddc60e165fa26b22a471b7d50840fd)
 ---
- pkgs/tools/package-management/nix/default.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 15dd4e0a7ce8..ab552d614fc5 100644
+index ab552d614fc5..3416eed97638 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -184,9 +184,9 @@ in lib.makeExtensible (self: ({
-     self_attribute_name = "nix_2_23";
-   };
+@@ -201,12 +201,12 @@ in lib.makeExtensible (self: ({
  
--  nix_2_24 = ((common {
--    version = "2.24.3";
--    hash = "sha256-aBuGXm0UwDekCYLl7xDyw+BAJOg7728i57TbSXzPacc=";
-+  nix_2_24 = (common {
-+    version = "2.24.5";
-+    hash = "sha256-mYvdPwl4gcc17UAomkbbOJEgxBQpowmJDrRMWtlYzFY=";
-     self_attribute_name = "nix_2_24";
-   }).override (lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
-     # Fix the following error with the default x86_64-darwin SDK:
-@@ -197,13 +197,9 @@ in lib.makeExtensible (self: ({
-     # allocation function Clang uses with this setting actually works
-     # all the way back to 10.6.
-     stdenv = overrideSDK stdenv { darwinMinVersion = "10.13"; };
--  })).overrideAttrs (o: {
--    meta.knownVulnerabilities = [
--      "Nix >= 2.24.0 and master have a vulnerability. Please downgrade from nix_2_24 to nix_2_23"
--    ];
-   });
- 
--  git = ((common rec {
-+  git = (common rec {
+   git = (common rec {
      version = "2.25.0";
-     suffix = "pre20240807_${lib.substring 0 8 src.rev}";
+-    suffix = "pre20240807_${lib.substring 0 8 src.rev}";
++    suffix = "pre20240910_${lib.substring 0 8 src.rev}";
      src = fetchFromGitHub {
-@@ -222,13 +218,9 @@ in lib.makeExtensible (self: ({
-     # allocation function Clang uses with this setting actually works
-     # all the way back to 10.6.
-     stdenv = overrideSDK stdenv { darwinMinVersion = "10.13"; };
--  })).overrideAttrs (o: {
--    meta.knownVulnerabilities = [
--      "Nix >= 2.24.0 and master have a vulnerability. Please downgrade from nix_2_24 to nix_2_23"
--    ];
-   });
- 
--  latest = self.nix_2_23;
-+  latest = self.nix_2_24;
- 
-   # The minimum Nix version supported by Nixpkgs
-   # Note that some functionality *might* have been backported into this Nix version,
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "cfe66dbec325d5dcb601b642bd9c149ae1353147";
+-      hash = "sha256-1hqjl4br3MRK1pkzDrhBSxKUhdfQ/P4b5KbLfGua64g=";
++      rev = "b9d3cdfbd2b873cf34600b262247d77109dfd905";
++      hash = "sha256-7zH8TU5g3Bsg6ES0O8RcTm6JGYOMuDCGlSI3AQKbKy8=";
+     };
+     self_attribute_name = "git";
+   }).override (lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {

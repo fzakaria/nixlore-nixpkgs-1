@@ -1,17 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] splice.nix: inherit from lib
-Date: Tue, 10 Sep 2024 18:27:57 +0000
-Message-ID: <341067.c2341724879@nixpkgs.nixlore.dev>
-In-Reply-To: <341067@nixpkgs.nixlore.dev>
-References: <341067@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 18:28:01 +0000
+Message-ID: <341067.rc1752502980@nixpkgs.nixlore.dev>
+In-Reply-To: <341067.rc1752466481@nixpkgs.nixlore.dev>
+References: <341067@nixpkgs.nixlore.dev> <341067.rc1752466481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067#issuecomment-2341724879
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067#discussion_r1752502980
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval failed and of course it's QT.... https://gist.github.com/GrahamcOfBorg/f132dfbaac921f6172f0728c8b4c13df
+> diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+> @@ -102,7 +116,7 @@ let
+>      , pkgsHostTarget
+>      , pkgsTargetTarget
+>      } @ args:
+> -    if actuallySplice then spliceReal args else pkgsHostTarget;
+> +    if true then spliceReal args else pkgsHostTarget;
 
-I'll just do try `in (checked pkgs).pkgsCross.aarch64-multiplatform` instead of always splicing.
+Makes total sense. I'm very interested in this (and similar) PRs!

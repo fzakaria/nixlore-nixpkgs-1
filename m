@@ -1,26 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
-Date: Tue, 10 Sep 2024 09:49:09 +0000
-Message-ID: <338795.rc1751636137@nixpkgs.nixlore.dev>
-In-Reply-To: <338795.rc1749345195@nixpkgs.nixlore.dev>
-References: <338795@nixpkgs.nixlore.dev> <338795.rc1749345195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: disable webrtc-audio-processing if unavailable
+Date: Tue, 10 Sep 2024 09:56:11 +0000
+Message-ID: <339012.c2340207064@nixpkgs.nixlore.dev>
+In-Reply-To: <339012@nixpkgs.nixlore.dev>
+References: <339012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#discussion_r1751636137
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339012#issuecomment-2340207064
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch b/pkgs/by-name/me/megapixels/search-for-postprocessors-in-NixOS-specific-global-location.patch
-> @@ -0,0 +1,45 @@
-> +--- a/src/process_pipeline.c
-> ++++ b/src/process_pipeline.c
-> +@@ -171,7 +171,7 @@ mp_process_find_all_processors(GtkListStore *store)
-> +                         store, &iter, 0, buffer, 1, "(system) postprocess.sh", -1);
-> +         }
-> + 
-> +-        // Check packaged /usr/share/megapixels/postprocess.sh
-> ++        // Check packaged /nix/store/hash-megapixels-version/share/megapixels/postprocess.sh
-
-I removed that part of the patch.
+I'm not sure I understand why one would be more readable than the other? The only difference is whether you your absent value is null or an empty list, and given that we'll only ever used at most one, I don't understand what the point would be of keeping a list around?

@@ -1,49 +1,70 @@
-From: "lytedev" <lytedev@users.noreply.github.com>
+From: "Daniel Flanagan" <daniel@lyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jinja-lsp: init at 0.1.81
-Date: Tue, 10 Sep 2024 19:09:10 +0000
-Message-ID: <341074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jinja-lsp: init at 0.1.81
+Date: Tue, 10 Sep 2024 19:09:11 +0000
+Message-ID: <341074.patch.de35bdd7aaf6@nixpkgs.nixlore.dev>
+In-Reply-To: <341074@nixpkgs.nixlore.dev>
+References: <341074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341074/commits/de35bdd7aaf6da7a4b6b623e3b314cb96a03f873
 X-GitHub-Login: lytedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix       |  7 +++++++
+ pkgs/by-name/ji/jinja-lsp/package.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/ji/jinja-lsp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Sorry I hugely goofed up the previous PR and alerted a bunch of folks and lost the previous review context :cry:. https://github.com/NixOS/nixpkgs/pull/338003
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341074
-base-commit: 524da80dd348b521fc7507b07b36f57f7b59f113
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dd9b75ff8584..c932829fa361 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12334,6 +12334,13 @@
+     githubId = 39707188;
+     name = "Lynn Dong";
+   };
++  lytedev = {
++    email = "daniel+nixpkgs@gmail.com";
++    github = "lytedev";
++    githubId = 508402;
++    name = "Daniel Flanagan";
++    keys = [ { fingerprint = "823E B345 6C62 D193 8904  2027 5B20 20A0 F992 1EF4"; } ];
++  };
+   m00wl = {
+     name = "Moritz Lumme";
+     email = "moritz.lumme@gmail.com";
+diff --git a/pkgs/by-name/ji/jinja-lsp/package.nix b/pkgs/by-name/ji/jinja-lsp/package.nix
+new file mode 100644
+index 000000000000..47366ba19fba
+--- /dev/null
++++ b/pkgs/by-name/ji/jinja-lsp/package.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "jinja-lsp";
++  version = "0.1.81";
++
++  src = fetchCrate {
++    inherit version;
++    crateName = "jinja-lsp";
++    hash = "sha256-2xXztfLpE7ikE7ICUZVp//6tt9K0ILRFOmFLyH7DLsQ=";
++  };
++
++  cargoHash = "sha256-vMoDbUDImDp+DPjS0rfJD9hYUa79bKsDUyAhAZvEyxA=";
++
++  meta = with lib; {
++    description = "jinja-lsp enhances minijinja development experience by providing Helix/Nvim users with advanced features such as autocomplete, syntax highlighting, hover, goto definition, code actions and linting.";
++    homepage = "https://github.com/uros-5/jinja-lsp";
++    changelog = "https://github.com/uros-5/jinja-lsp/releases";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lytedev ];
++    mainProgram = "jinja-lsp";
++  };
++}

@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 30.3.3 -> 31.4.0
-Date: Mon, 09 Sep 2024 22:38:01 +0000
-Message-ID: <332636.merged.1725921481@nixpkgs.nixlore.dev>
-In-Reply-To: <332636@nixpkgs.nixlore.dev>
-References: <332636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.27
+Date: Tue, 10 Sep 2024 09:46:23 +0000
+Message-ID: <332639.c2340184792@nixpkgs.nixlore.dev>
+In-Reply-To: <332639@nixpkgs.nixlore.dev>
+References: <332639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332636
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332639#issuecomment-2340184792
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55fb76dc7e6ba219db53931bc7f8843832da8dc8.
+Result of `nixpkgs-review pr 332639` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- bun
+- helix-gpt

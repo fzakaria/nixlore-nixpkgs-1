@@ -1,33 +1,47 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia cdi container's glibc confilects with host glibc
-Date: Tue, 10 Sep 2024 10:25:10 +0000
-Message-ID: <338511.c2340272204@nixpkgs.nixlore.dev>
-In-Reply-To: <338511@nixpkgs.nixlore.dev>
-References: <338511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Tue, 10 Sep 2024 15:18:32 +0000
+Message-ID: <338264.c2341228799@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338511#issuecomment-2340272204
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2341228799
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `virtualisation.docker.enableNvidia = true` is used, and the commands are executed with the `--gpus` argument, like:
+So I tried adding a vendor "rotation" through all the platforms:
+```
+      for platform in linux_x86_64 linux_arm64 darwin_x86_64 darwin_arm64
+      do
+        ${bazelFhs}/bin/bazel --server_javabase=${runJdk} vendor \
+        --curses=no \
+        --vendor_dir ../vendor_dir \
+        --verbose_failures \
+        --experimental_strict_java_deps=off \
+        --strict_proto_deps=off \
+        --tool_java_runtime_version=local_jdk_21 \
+        --java_runtime_version=local_jdk_21 \
+        --tool_java_language_version=21 \
+        --java_language_version=21 \
+        --host_platform=@rules_go//go/toolchain:$platform \
+        --platforms=@rules_go//go/toolchain:$platform
+      done
+```
+
+Notably, I get the same SHA as the x86_64-linux built here.
 
 ```
-❯ docker run --rm --gpus all rockylinux:9 nvidia-smi -L
-GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
-GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207)
-
-❯ docker run -it --rm --gpus all rockylinux:9 bash
-[root@3b38493430f3 /]#
-
-❯ docker run --rm --gpus all opensuse/tumbleweed:latest nvidia-smi -L
-GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
-GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207)
-
-❯ docker run -it --rm --gpus all opensuse/tumbleweed:latest bash
-d51bce8493ce:/ 
+bazelDeps> installPhase completed in 1 minutes 18 seconds
+error: hash mismatch in fixed-output derivation '/nix/store/qhw8f4qjv1l2ssdk27v8g8rwgn4yy2hf-bazelDeps.drv':
+         specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+            got:    sha256-P3AvZq3cUon0KtJhOY0iiLJItLNUyAfcufeJo+YZQ48=
 ```
 
-They work as expected. It's a problem exclusively happening under the CDI mechanism.
+So I have a feeling there are two separate issues:
+- time-based issue caused by new golang versions, spiking the versions file they fetch
+- platform-based issue between darwin and linux, due to who-knows-what.
+
+The former I can fix, the latter I can test to see.

@@ -1,17 +1,17 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 9.0.0 -> 9.3.3
-Date: Tue, 10 Sep 2024 06:32:08 +0000
-Message-ID: <340787.c2339783087@nixpkgs.nixlore.dev>
-In-Reply-To: <340787@nixpkgs.nixlore.dev>
-References: <340787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 5.5.1 -> 5.5.2
+Date: Tue, 10 Sep 2024 06:34:23 +0000
+Message-ID: <340851.r2291483286@nixpkgs.nixlore.dev>
+In-Reply-To: <340851@nixpkgs.nixlore.dev>
+References: <340851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340787#issuecomment-2339783087
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340851#pullrequestreview-2291483286
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, However big formatting changes should happen in separate commits.
+Approved.
 
-Yeah mb on that. The formater triggered right before saving and I didn't check before committing...
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

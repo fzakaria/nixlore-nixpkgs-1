@@ -1,50 +1,57 @@
-From: "benjamb" <benjamb@users.noreply.github.com>
+From: "Ben Brown" <ben@demerara.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] upower: Upgrade to 1.90.6 and extend CriticalPowerActions
-Date: Tue, 10 Sep 2024 19:51:24 +0000
-Message-ID: <341086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] upower: 1.90.4 -> 1.90.6
+Date: Tue, 10 Sep 2024 19:51:25 +0000
+Message-ID: <341086.patch.0bca21186b24@nixpkgs.nixlore.dev>
+In-Reply-To: <341086@nixpkgs.nixlore.dev>
+References: <341086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086/commits/0bca21186b248b15dd3e0f1f9501b6c21520d4dd
 X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Upgrade to 1.90.6
-- Support Suspend and Ignore CriticalPowerActions introduced in this release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes: https://gitlab.freedesktop.org/upower/upower/-/blob/v1.90.6/NEWS
 ---
+ pkgs/by-name/up/upower/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341086
-base-commit: 8e37e2ad5c2b0f76d13c112cfe9cee4a73ab53b4
+diff --git a/pkgs/by-name/up/upower/package.nix b/pkgs/by-name/up/upower/package.nix
+index 5f2321bb407f..0f7dce691bcc 100644
+--- a/pkgs/by-name/up/upower/package.nix
++++ b/pkgs/by-name/up/upower/package.nix
+@@ -18,6 +18,7 @@
+ , libusb1
+ , glib
+ , gettext
++, polkit
+ , nixosTests
+ , useIMobileDevice ? true
+ , libimobiledevice
+@@ -34,7 +35,7 @@ assert withDocs -> withIntrospection;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "upower";
+-  version = "1.90.4";
++  version = "1.90.6";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optionals withDocs [ "devdoc" ]
+@@ -45,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "upower";
+     repo = "upower";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-5twHuDLisVF07Y5KYwlqWMi12+p6UpARJvoBN/+tX2o=";
++    hash = "sha256-Y3MIB6a11P00B/6E3UyoyjLLP8TIT3vM2FDO7zlBz/w=";
+   };
+ 
+   patches = lib.optionals (stdenv.hostPlatform.system == "i686-linux") [
+@@ -121,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   propagatedBuildInputs = [
+     glib
++    polkit
+   ];
+ 
+   mesonFlags = [

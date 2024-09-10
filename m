@@ -1,15 +1,15 @@
-From: "LongerHV" <LongerHV@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-polaris: 8.5.5 -> 9.3.0
-Date: Tue, 10 Sep 2024 13:32:20 +0000
-Message-ID: <340925.c2340801243@nixpkgs.nixlore.dev>
-In-Reply-To: <340925@nixpkgs.nixlore.dev>
-References: <340925@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Date: Tue, 10 Sep 2024 13:35:01 +0000
+Message-ID: <341007.c2340810529@nixpkgs.nixlore.dev>
+In-Reply-To: <341007@nixpkgs.nixlore.dev>
+References: <341007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340925#issuecomment-2340801243
-X-GitHub-Login: LongerHV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2340810529
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can remove `packr` dependency and a `preBuild` step (see https://github.com/FairwindsOps/polaris/pull/1035). I have even done than in my previous PR (https://github.com/NixOS/nixpkgs/pull/296588), but it was never merged...
+- [x] one check on aarch64-linux nixVersions.git currently fail, but I will probably just disable installChecks for now.

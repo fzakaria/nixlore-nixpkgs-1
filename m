@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/mime: support glob
-Date: Tue, 10 Sep 2024 15:38:09 +0000
-Message-ID: <340800.rc1752218358@nixpkgs.nixlore.dev>
-In-Reply-To: <340800.patch.24948e536b82@nixpkgs.nixlore.dev>
-References: <340800@nixpkgs.nixlore.dev> <340800.patch.24948e536b82@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Date: Tue, 10 Sep 2024 15:40:23 +0000
+Message-ID: <341007.rc1752221531@nixpkgs.nixlore.dev>
+In-Reply-To: <341007.rc1752133829@nixpkgs.nixlore.dev>
+References: <341007@nixpkgs.nixlore.dev> <341007.rc1752133829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340800#discussion_r1752218358
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#discussion_r1752221531
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
-> @@ -32,14 +32,15 @@ in
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -197,22 +197,20 @@ in lib.makeExtensible (self: ({
 > [...]
->            "nvim.desktop"
->            "codium.desktop"
->          ];
->        };
->        description = ''
->          Adds associations between mimetypes and applications. See the
->          [specifications](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html#associations) for more information.
-> +        Glob is supported.
+>        repo = "nix";
+> -      rev = "cfe66dbec325d5dcb601b642bd9c149ae1353147";
+> -      hash = "sha256-1hqjl4br3MRK1pkzDrhBSxKUhdfQ/P4b5KbLfGua64g=";
+> +      rev = "9c0e96884355aab65b1879feeb81c5fea1719ab0";
+> +      hash = "sha256-1d0YwZPZ7Ygr22Dw1rBhgPDSlf24dhowKBf6QeyhSKg=";
+>      };
+>      self_attribute_name = "git";
+> +    # TODO: upstream this
 
-Does that mean ``*/*`` or ``text/*`` or ``*``?
+Fixed.

@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python311Packages.llama-index-vector-stores-postgres: 0.2.2 -> 0.2.5
-Date: Tue, 10 Sep 2024 10:20:05 +0000
-Message-ID: <340977.patch.b92e287f3943@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python311Packages.llama-index-graph-stores-neo4j: 0.3.1 -> 0.3.2
+Date: Tue, 10 Sep 2024 10:20:06 +0000
+Message-ID: <340977.patch.726668fb7a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <340977@nixpkgs.nixlore.dev>
 References: <340977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340977/commits/b92e287f3943e6a4aa1459c8eeaad14e0f95eef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340977/commits/726668fb7a6d57ed9fd4a9971833c000abd1d030
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-vector-stores-postgres/default.nix            | 4 ++--
+ .../python-modules/llama-index-graph-stores-neo4j/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-index f0a5aa3ac07e..9a93709fb11c 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
+index e74cb94aa181..62fe9f466002 100644
+--- a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
++++ b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-vector-stores-postgres";
--  version = "0.2.2";
-+  version = "0.2.5";
+   pname = "llama-index-graph-stores-neo4j";
+-  version = "0.3.1";
++  version = "0.3.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_vector_stores_postgres";
+     pname = "llama_index_graph_stores_neo4j";
      inherit version;
--    hash = "sha256-0QTT8eLkQb6Wjs+I2IbfJ8c4/vOJwQu4u1xOy4iDOCc=";
-+    hash = "sha256-JLJygIsklBM9B3mOeQP8fu6YuHo104rvJKNj83eAQc4=";
+-    hash = "sha256-v4rtGi47qyV6cDXfQcKuGrES9IjG/Se5zpnhktuoNHc=";
++    hash = "sha256-O/iTlpbREmN1tbojbaqZ7gLAN2JdKmKEzhKCnpth6S0=";
    };
  
-   pythonRemoveDeps = [ "psycopg2-binary" ];
+   build-system = [ poetry-core ];

@@ -1,15 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.1.10 -> 0.1.13
-Date: Tue, 10 Sep 2024 21:38:54 +0000
-Message-ID: <340344.c2342056503@nixpkgs.nixlore.dev>
-In-Reply-To: <340344@nixpkgs.nixlore.dev>
-References: <340344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: fix permissions for some collectors
+Date: Tue, 10 Sep 2024 23:30:31 +0000
+Message-ID: <340073.c2342334828@nixpkgs.nixlore.dev>
+In-Reply-To: <340073@nixpkgs.nixlore.dev>
+References: <340073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340344#issuecomment-2342056503
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340073#issuecomment-2342334828
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just sent it.
+I'm running commit c7b89e5069fa2f34634059ae00ddf14dc6dd5eb4 on my devices with no issues but found a S.M.A.R.T. bug upstream.
+
+**Edit:** Was missing `CapabilityBoundingSet=CAP_SYS_RAWIO`

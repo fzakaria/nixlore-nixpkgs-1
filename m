@@ -1,43 +1,19 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gildas: 20240401_a -> 20240901_a and fix build on darwin
-Date: Tue, 10 Sep 2024 14:31:34 +0000
-Message-ID: <341026.patch.2bc2e4a4f079@nixpkgs.nixlore.dev>
-In-Reply-To: <341026@nixpkgs.nixlore.dev>
-References: <341026@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Date: Tue, 10 Sep 2024 14:32:34 +0000
+Message-ID: <341007.c2341013159@nixpkgs.nixlore.dev>
+In-Reply-To: <341007@nixpkgs.nixlore.dev>
+References: <341007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341026/commits/2bc2e4a4f0794089f5fceba4af40347405deb706
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2341013159
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #340997
----
- pkgs/applications/science/astronomy/gildas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Found a compilation error on nixVersions.git x86_64-darwin. Investigating
+> 
+> Most likely [NixOS/nix@0395ff9](https://github.com/NixOS/nix/commit/0395ff9bd39fb966b69abc76ae9e1f0f2dd1c7ca) as I've hit it too?
 
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index 5767efab733c..3b31f069b0e4 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -7,8 +7,8 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  srcVersion = "apr24a";
--  version = "20240401_a";
-+  srcVersion = "sep24a";
-+  version = "20240901_a";
-   pname = "gildas";
- 
-   src = fetchurl {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     # source code of the previous release to a different directory
-     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz" ];
--    sha256 = "sha256-Eq6S5S8xrhkCo6O2wUaHnoMDVG9WeiSurGvOc+2JKbM=";
-+    sha256 = "sha256-dZ03J3I1dgoSgSc9yGfO13ZvNawCSYKN3+SGvp1eyGA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config groff perl getopt gfortran which ];
+Afaik we are already doing this in nixpkgs.

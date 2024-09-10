@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-rom-manager: 2.5.17 -> 2.5.22
-Date: Mon, 09 Sep 2024 22:24:16 +0000
-Message-ID: <327864.merged.1725920656@nixpkgs.nixlore.dev>
-In-Reply-To: <327864@nixpkgs.nixlore.dev>
-References: <327864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update riseup-vpn: 0.21.11 -> 0.24.5-unstable-2024-07-08
+Date: Tue, 10 Sep 2024 23:34:40 +0000
+Message-ID: <327838.r2294298969@nixpkgs.nixlore.dev>
+In-Reply-To: <327838@nixpkgs.nixlore.dev>
+References: <327838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327864
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327838#pullrequestreview-2294298969
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eef1b8907018d468f3e6b2ee102b12541a990901.
+Approved.
+
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>

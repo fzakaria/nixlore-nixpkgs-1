@@ -1,24 +1,15 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-unstable: b7b64d959f -> 59575c19d8
-Date: Tue, 10 Sep 2024 16:54:18 +0000
-Message-ID: <335314.rc1752323015@nixpkgs.nixlore.dev>
-In-Reply-To: <335314.rc1724074518@nixpkgs.nixlore.dev>
-References: <335314@nixpkgs.nixlore.dev> <335314.rc1724074518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_14.lldbPlugins.llef: 1.1.0 -> 1.2.0
+Date: Tue, 10 Sep 2024 19:43:22 +0000
+Message-ID: <335122.merged.1725997402@nixpkgs.nixlore.dev>
+In-Reply-To: <335122@nixpkgs.nixlore.dev>
+References: <335122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335314#discussion_r1752323015
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335122
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -185,7 +189,8 @@ stdenv.mkDerivation rec {
->    HOME = "$TMP";
->  
->    # debug builds fail all but the python test
-> -  doInstallCheck = !(debug);
-> +  doCheck = (stable || testing);
-> +  doInstallCheck = !debug && (stable || testing);
-
-@jfly I disabled only the tests that fail and added note for debug build.
+Merged into master as 166126d1e72cc5c55c0f9b6ccafa757ec52c9a98.

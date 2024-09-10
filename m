@@ -1,42 +1,27 @@
-From: "nicoo" <nicoo@mur.at>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/podman: set `preferLocalBuild` on trivial `runCommand`s
-Date: Tue, 10 Sep 2024 10:32:22 +0000
-Message-ID: <340980.patch.61095e9576bd@nixpkgs.nixlore.dev>
-In-Reply-To: <340980@nixpkgs.nixlore.dev>
-References: <340980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gancio service fixes
+Date: Tue, 10 Sep 2024 10:33:35 +0000
+Message-ID: <340782.rc1751701318@nixpkgs.nixlore.dev>
+In-Reply-To: <340782.rc1751587070@nixpkgs.nixlore.dev>
+References: <340782@nixpkgs.nixlore.dev> <340782.rc1751587070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340980/commits/61095e9576bdd7318e0b3c3ad11311c33c94a42f
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340782#discussion_r1751701318
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/podman/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/gancio.nix b/nixos/modules/services/web-apps/gancio.nix
+> @@ -54,24 +54,20 @@ in
+> [...]
+> -              example = "::";
+> -              description = ''
+> -                The address (IPv4, IPv6 or DNS) for the gancio server to listen on.
+> -              '';
+> -            };
+> -            port = mkOption {
+> -              type = types.port;
+> -              default = 13120;
 
-diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-index 5a1317f437a1..aa1d383738ad 100644
---- a/nixos/modules/virtualisation/podman/default.nix
-+++ b/nixos/modules/virtualisation/podman/default.nix
-@@ -21,6 +21,7 @@ let
-     {
-       outputs = [ "out" "man" ];
-       inherit (podmanPackage) meta;
-+      preferLocalBuild = true;
-     } ''
-     mkdir -p $out/bin
-     ln -s ${podmanPackage}/bin/podman $out/bin/docker
-@@ -235,7 +236,10 @@ in
-       systemd.tmpfiles.packages = [
-         # The /run/podman rule interferes with our podman group, so we remove
-         # it and let the systemd socket logic take care of it.
--        (pkgs.runCommand "podman-tmpfiles-nixos" { package = cfg.package; } ''
-+        (pkgs.runCommand "podman-tmpfiles-nixos" {
-+          package = cfg.package;
-+          preferLocalBuild = true;
-+        } ''
-           mkdir -p $out/lib/tmpfiles.d/
-           grep -v 'D! /run/podman 0700 root root' \
-             <$package/lib/tmpfiles.d/podman.conf \
+I see, probably not a big deal then :)

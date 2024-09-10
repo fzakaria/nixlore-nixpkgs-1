@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.5.4 -> 1.5.5
-Date: Tue, 10 Sep 2024 17:29:22 +0000
-Message-ID: <339864.merged.1725989362@nixpkgs.nixlore.dev>
-In-Reply-To: <339864@nixpkgs.nixlore.dev>
-References: <339864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] waydroid: 1.4.2 -> 1.4.3; add update script, move to by-name, format, and other cleanup
+Date: Tue, 10 Sep 2024 18:55:59 +0000
+Message-ID: <339882.closed.1725994559@nixpkgs.nixlore.dev>
+In-Reply-To: <339882@nixpkgs.nixlore.dev>
+References: <339882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339864
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339882
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28a7deeee119773d0c57f975cb596963e40e560e.
+Closed without merging.

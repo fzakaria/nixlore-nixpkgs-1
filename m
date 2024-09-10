@@ -1,12 +1,12 @@
 From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases.*.withOptions
-Date: Tue, 10 Sep 2024 00:28:15 +0000
-Message-ID: <339195.rc1751087574@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 00:30:49 +0000
+Message-ID: <339195.rc1751088916@nixpkgs.nixlore.dev>
 In-Reply-To: <339195.rc1750461316@nixpkgs.nixlore.dev>
 References: <339195@nixpkgs.nixlore.dev> <339195.rc1750461316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#discussion_r1751087574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#discussion_r1751088916
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                  if elem (toLower k) ["owner" "template" "tablespace"] then (pg-ident v)
 > +                  else if elem (toLower k) ["connection limit" "oid"] then "${v}" # int
 
-The type of `withOptions`  is `types.attrsOf types.str;`  so `toString` is not needed.
+> This needs a test
+
+So how should we test it ?

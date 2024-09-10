@@ -1,17 +1,20 @@
-From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
-Date: Tue, 10 Sep 2024 06:23:02 +0000
-Message-ID: <340773.c2339769433@nixpkgs.nixlore.dev>
-In-Reply-To: <340773@nixpkgs.nixlore.dev>
-References: <340773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.55.3 -> 1.57.0
+Date: Tue, 10 Sep 2024 06:27:49 +0000
+Message-ID: <340856.c2339776423@nixpkgs.nixlore.dev>
+In-Reply-To: <340856@nixpkgs.nixlore.dev>
+References: <340856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#issuecomment-2339769433
-X-GitHub-Login: ThanePatrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340856#issuecomment-2339776423
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @roberth Squashed commits
+Most likely unrelated to this PR:
+>        Failed assertions:
+>        - Setting virtualisation.diskSize to `auto` is not supported by the current image build or vm runner; use an explicit size.
 
-I believe it's easier to continue with this branch so the changes to maintainer list do not need to be done in @callumio branch
+
+@NixOS/nixpkgs-merge-bot merge

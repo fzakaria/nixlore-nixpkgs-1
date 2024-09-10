@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vegeta: 12.11.1 -> 12.12.0
-Date: Tue, 10 Sep 2024 19:14:57 +0000
-Message-ID: <330445.merged.1725995697@nixpkgs.nixlore.dev>
-In-Reply-To: <330445@nixpkgs.nixlore.dev>
-References: <330445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticmq-server-bin: 1.6.5 -> 1.6.7
+Date: Tue, 10 Sep 2024 19:21:04 +0000
+Message-ID: <330134.merged.1725996064@nixpkgs.nixlore.dev>
+In-Reply-To: <330134@nixpkgs.nixlore.dev>
+References: <330134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330134
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd30009a45edb09e7c5868f39ee6ab2a9c0ada9d.
+Merged into master as 0e2860fa44b3c89531bac9a9fea7a3aaa3a05421.

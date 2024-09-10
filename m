@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpbm: 11.7.0 -> 11.7.1
-Date: Tue, 10 Sep 2024 19:59:24 +0000
-Message-ID: <341089.patch.1ba931d6e744@nixpkgs.nixlore.dev>
-In-Reply-To: <341089@nixpkgs.nixlore.dev>
-References: <341089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] limine: reformat, update, build single arch
+Date: Tue, 10 Sep 2024 20:05:47 +0000
+Message-ID: <341087.c2341915935@nixpkgs.nixlore.dev>
+In-Reply-To: <341087@nixpkgs.nixlore.dev>
+References: <341087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341089/commits/1ba931d6e74482bf51b74a073e7702b465380acc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087#issuecomment-2341915935
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/netpbm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is fine I guess, but it'd still be good to understand why it broke if it used to work… 
 
-diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index 8ad43c0326c0..bbd24d056bdb 100644
---- a/pkgs/tools/graphics/netpbm/default.nix
-+++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -20,14 +20,14 @@ stdenv.mkDerivation {
-   # Determine version and revision from:
-   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
-   pname = "netpbm";
--  version = "11.7.0";
-+  version = "11.7.1";
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
--    rev = "4925";
--    sha256 = "Y6o/9nq9ICqlKCDh59eiT38CZ+cfB1ezb8arF0uBYsk=";
-+    rev = "4932";
-+    sha256 = "bmPqUPOlkQ0vKim+t8ct2ErFU4uWw6L5foODGWrrExs=";
-   };
- 
-   nativeBuildInputs = [
+I can try to bisect when I have spare capacity but I have a bit of a queue right now.

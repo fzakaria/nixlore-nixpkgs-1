@@ -1,24 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Subject: [PATCH 1/1] zsh-wd: 0.7.1 -> 0.8.0
 Date: Tue, 10 Sep 2024 16:25:24 +0000
-Message-ID: <341007.c2341422517@nixpkgs.nixlore.dev>
-In-Reply-To: <341007@nixpkgs.nixlore.dev>
-References: <341007@nixpkgs.nixlore.dev>
+Message-ID: <341045.patch.607ff34a7eb5@nixpkgs.nixlore.dev>
+In-Reply-To: <341045@nixpkgs.nixlore.dev>
+References: <341045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2341422517
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341045/commits/607ff34a7eb5f154ea199f5392c86d1d4a6210d4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+---
+ pkgs/by-name/zs/zsh-wd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-341007-to-release-24.05 origin/release-24.05
-cd .worktree/backport-341007-to-release-24.05
-git switch --create backport-341007-to-release-24.05
-git cherry-pick -x b576c486ef2e94feba02f93a4544eb6f392223a0 dfaef71403faaa8d79b487c26d980e051678c607 3986d6976bd418f24737acd6938291e69ddfa43b 9103a4d978ddc60e165fa26b22a471b7d50840fd 74787857f812116406bf53c56b16ba2c1df55ace
-```
+diff --git a/pkgs/by-name/zs/zsh-wd/package.nix b/pkgs/by-name/zs/zsh-wd/package.nix
+index dec73b722765..bf861684d2af 100644
+--- a/pkgs/by-name/zs/zsh-wd/package.nix
++++ b/pkgs/by-name/zs/zsh-wd/package.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "wd";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mfaerevaag";
+     repo = "wd";
+     rev = "v${version}";
+-    sha256 = "sha256-Zc49X/8T66xnDkfotf0p6AVyHHd4P3eNDMOsO1sUryY=";
++    sha256 = "sha256-rHHCnHa0/t2ij+6rExgvNt2EFBnkgs6l7oE6zL+xc58=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];

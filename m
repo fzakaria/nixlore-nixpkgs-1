@@ -1,30 +1,19 @@
-From: "jennydaman" <jennydaman@users.noreply.github.com>
+From: "psiri" <psiri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to add / run packages with pixi
-Date: Fri, 06 Sep 2024 02:41:50 +0000
-Message-ID: <316443.c2333077024@nixpkgs.nixlore.dev>
-In-Reply-To: <316443@nixpkgs.nixlore.dev>
-References: <316443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] globalprotect-openconnect: add core logic and packages for 2.x releases
+Date: Tue, 10 Sep 2024 02:54:42 +0000
+Message-ID: <316526.c2339507996@nixpkgs.nixlore.dev>
+In-Reply-To: <316526@nixpkgs.nixlore.dev>
+References: <316526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316443#issuecomment-2333077024
-X-GitHub-Login: jennydaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316526#issuecomment-2339507996
+X-GitHub-Login: psiri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer using `pkgs.buildFHSUserEnv` to wrap `pixi` installed using home-manager (so that I don't have to use `nix develop` and bash).
+I have tested this locally (installed to system packages using a similar `callPackage` method mentioned above) with the latest version as of this moment (2.3.7) and it's working great.  
 
-Here's what I did:
+I've tested against a dozen or so portals supporting various combinations of auth (everything from local to SAML to CIE / Cloud Auth) and had success.
 
-```nix
-{ lib, pkgs, ... }:
-{
-  home.packages = [
-    (pkgs.buildFHSUserEnv {
-      name = "pixi";
-      runScript = "pixi";
-      targetPkgs = pkgs: with pkgs; [ pixi ];
-    })
-  ];
-}
-```
+While I switched almost everything over to Nix last year, lack of GP support for newer Palo Alto auth methods had forced me to use a VM up until now.  Awesome work @Binary-Eater , much appreciated!

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnl: 3.8.0 -> 3.9.0
-Date: Tue, 10 Sep 2024 15:24:24 +0000
-Message-ID: <285700.closed.1725981864@nixpkgs.nixlore.dev>
-In-Reply-To: <285700@nixpkgs.nixlore.dev>
-References: <285700@nixpkgs.nixlore.dev>
+Subject: Re: ark can't password protect zip files
+Date: Tue, 10 Sep 2024 19:46:00 +0000
+Message-ID: <285694.closed.1725997560@nixpkgs.nixlore.dev>
+In-Reply-To: <285694@nixpkgs.nixlore.dev>
+References: <285694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285700
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285694
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

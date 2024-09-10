@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.dissect-ntfs: 3.11 -> 3.12
-Date: Tue, 10 Sep 2024 16:44:28 +0000
-Message-ID: <341051.patch.b58824e4e610@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.dissect-ntfs: refactor
+Date: Tue, 10 Sep 2024 16:44:29 +0000
+Message-ID: <341051.patch.89edc98b9364@nixpkgs.nixlore.dev>
 In-Reply-To: <341051@nixpkgs.nixlore.dev>
 References: <341051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341051/commits/b58824e4e61040a70e561c46db4554468093f177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341051/commits/89edc98b936400029cfcca46de501dd87df70127
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect-ntfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-ntfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
-index 6e79803b03bf..e9a892aaa698 100644
+index e9a892aaa698..772df769ae39 100644
 --- a/pkgs/development/python-modules/dissect-ntfs/default.nix
 +++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
-@@ -12,7 +12,7 @@
- 
+@@ -13,7 +13,7 @@
  buildPythonPackage rec {
    pname = "dissect-ntfs";
--  version = "3.11";
-+  version = "3.12";
-   format = "pyproject";
+   version = "3.12";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.ntfs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rwn7nKfEmv92JdSMhKztMWptvggzlWhGA0gg5C0EbFM=";
-+    hash = "sha256-zRAZqziVS4I7FDa7E4j67ekl9FXt0X+0oUpwmpNeI+I=";
+ 
+@@ -24,12 +24,12 @@ buildPythonPackage rec {
+     hash = "sha256-zRAZqziVS4I7FDa7E4j67ekl9FXt0X+0oUpwmpNeI+I=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     dissect-cstruct
+     dissect-util
+   ];

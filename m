@@ -1,17 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: replace pythonImportCheck(s) with pythonImportsCheck
-Date: Tue, 10 Sep 2024 07:37:41 +0000
-Message-ID: <340818.r2291612234@nixpkgs.nixlore.dev>
-In-Reply-To: <340818@nixpkgs.nixlore.dev>
-References: <340818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] see-cat: init at 0.8.1
+Date: Tue, 10 Sep 2024 07:39:58 +0000
+Message-ID: <340941.rc1751428139@nixpkgs.nixlore.dev>
+In-Reply-To: <340941.rc1751415192@nixpkgs.nixlore.dev>
+References: <340941@nixpkgs.nixlore.dev> <340941.rc1751415192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340818#pullrequestreview-2291612234
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340941#discussion_r1751428139
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/see-cat/package.nix b/pkgs/by-name/se/see-cat/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "see";
+> +  version = "0.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "guilhermeprokisch";
+> +    repo = pname;
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Yeah, it should be

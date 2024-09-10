@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.html2image: 2.0.4.3 -> 2.0.5
-Date: Tue, 10 Sep 2024 02:17:10 +0000
-Message-ID: <340907.patch.c6409268aaf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.html2image: refactor
+Date: Tue, 10 Sep 2024 02:17:11 +0000
+Message-ID: <340907.patch.e521ac602864@nixpkgs.nixlore.dev>
 In-Reply-To: <340907@nixpkgs.nixlore.dev>
 References: <340907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340907/commits/c6409268aaf79f9d6902bcf39b4ef2cba6a3969b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340907/commits/e521ac602864c397b6afee82fa553dacae563c55
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/html2image/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/html2image/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/html2image/default.nix b/pkgs/development/python-modules/html2image/default.nix
-index 4d7252b1c305..c53b9280eb59 100644
+index c53b9280eb59..bcf78da3db8f 100644
 --- a/pkgs/development/python-modules/html2image/default.nix
 +++ b/pkgs/development/python-modules/html2image/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "html2image";
--  version = "2.0.4.3";
-+  version = "2.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vgalin";
-     repo = "html2image";
--    rev = version;
--    hash = "sha256-BDl2Kibp1WOAOYNlXa2aaEgQTitk+OZu72OgytciZYI=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-k5y89nUF+fhUj9uzTAPkkAdOb2TsTL2jm/ZXwHlxu/A=";
-   };
+@@ -21,13 +21,13 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-    --replace poetry.masonry.api poetry.core.masonry.api \
+-    --replace "poetry>=" "poetry-core>="
++    --replace-fail poetry.masonry.api poetry.core.masonry.api \
++    --replace-fail "poetry>=" "poetry-core>="
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     requests
+     websocket-client
+   ];

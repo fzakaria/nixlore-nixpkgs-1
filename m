@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "camerondugan" <camerondugan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticmq-server-bin: 1.6.5 -> 1.6.7
-Date: Tue, 10 Sep 2024 19:21:04 +0000
-Message-ID: <330134.merged.1725996064@nixpkgs.nixlore.dev>
-In-Reply-To: <330134@nixpkgs.nixlore.dev>
-References: <330134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] (deprecated) cosmic-player: init at unstable-2024-03-13
+Date: Tue, 10 Sep 2024 19:32:24 +0000
+Message-ID: <330167.r2293609519@nixpkgs.nixlore.dev>
+In-Reply-To: <330167@nixpkgs.nixlore.dev>
+References: <330167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330134
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167#pullrequestreview-2293609519
+X-GitHub-Login: camerondugan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e2860fa44b3c89531bac9a9fea7a3aaa3a05421.
+Approved.
+
+Looks good, I compiled and played an mp4
+
+Reviewed-by: camerondugan <camerondugan@users.noreply.github.com>

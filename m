@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-workstation: don't break patches
-Date: Tue, 10 Sep 2024 21:47:55 +0000
-Message-ID: <338791.merged.1726004875@nixpkgs.nixlore.dev>
-In-Reply-To: <338791@nixpkgs.nixlore.dev>
-References: <338791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] twitch-dl: 2.3.1 -> 2.9.2
+Date: Tue, 10 Sep 2024 22:19:09 +0000
+Message-ID: <338817.c2342170586@nixpkgs.nixlore.dev>
+In-Reply-To: <338817@nixpkgs.nixlore.dev>
+References: <338817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338791
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338817#issuecomment-2342170586
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9bb8e91ebf1e1f8a17e21d254110ce6e00f209c.
+bruh

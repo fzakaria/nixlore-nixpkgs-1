@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
-Date: Tue, 10 Sep 2024 14:32:34 +0000
-Message-ID: <341007.c2341013159@nixpkgs.nixlore.dev>
-In-Reply-To: <341007@nixpkgs.nixlore.dev>
-References: <341007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krohnkite: init at 0.9.7
+Date: Tue, 10 Sep 2024 14:32:43 +0000
+Message-ID: <340606.rc1752109951@nixpkgs.nixlore.dev>
+In-Reply-To: <340606.rc1750119349@nixpkgs.nixlore.dev>
+References: <340606@nixpkgs.nixlore.dev> <340606.rc1750119349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2341013159
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340606#discussion_r1752109951
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Found a compilation error on nixVersions.git x86_64-darwin. Investigating
-> 
-> Most likely [NixOS/nix@0395ff9](https://github.com/NixOS/nix/commit/0395ff9bd39fb966b69abc76ae9e1f0f2dd1c7ca) as I've hit it too?
+> diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +buildNpmPackage rec {
+> +  pname = "krohnkite";
+> +  version = "0.9.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "anametologin";
+> +    repo = pname;
+> +    rev = version;
 
-Afaik we are already doing this in nixpkgs.
+Yep. Without this version could technically also refer to a branch named the same.

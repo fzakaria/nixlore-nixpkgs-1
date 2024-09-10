@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.brother-ql: switch to maintained fork
-Date: Tue, 10 Sep 2024 20:34:18 +0000
-Message-ID: <328273.merged.1726000458@nixpkgs.nixlore.dev>
-In-Reply-To: <328273@nixpkgs.nixlore.dev>
-References: <328273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-extension-layer: 1.3.283.0 -> 1.3.290
+Date: Tue, 10 Sep 2024 21:44:58 +0000
+Message-ID: <328149.c2342063535@nixpkgs.nixlore.dev>
+In-Reply-To: <328149@nixpkgs.nixlore.dev>
+References: <328149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328273
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328149#issuecomment-2342063535
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e13336b5d073ace1b6846198129c99ada668176c.
+Already on master.

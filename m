@@ -1,17 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
-Date: Tue, 10 Sep 2024 14:30:58 +0000
-Message-ID: <341007.c2341007950@nixpkgs.nixlore.dev>
-In-Reply-To: <341007@nixpkgs.nixlore.dev>
-References: <341007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: support structuredAttrs in setup hooks
+Date: Tue, 10 Sep 2024 14:31:28 +0000
+Message-ID: <340862.r2292719504@nixpkgs.nixlore.dev>
+In-Reply-To: <340862@nixpkgs.nixlore.dev>
+References: <340862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2341007950
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340862#pullrequestreview-2292719504
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Found a compilation error on nixVersions.git x86_64-darwin. Investigating
+Approved.
 
-Most likely https://github.com/NixOS/nix/commit/0395ff9bd39fb966b69abc76ae9e1f0f2dd1c7ca as I've hit it too?
+Thank you so much 🥲 When doing https://github.com/NixOS/nixpkgs/pull/339702, before I fixed the SSH signing tests, I had a terribly hard time trying to figure out how to get it to pass `cargo nextest run --filterset "not 'test(#test_ssh_signing::*)'"` and eventually gave up and changed the syntax to `!test(test_ssh_signing::)`.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

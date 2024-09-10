@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtscrcpy: init at 2.2.1
-Date: Tue, 10 Sep 2024 02:01:07 +0000
-Message-ID: <340257.c2339462693@nixpkgs.nixlore.dev>
-In-Reply-To: <340257@nixpkgs.nixlore.dev>
-References: <340257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.leetcode-nvim: init at 2024-06-27
+Date: Tue, 10 Sep 2024 02:59:02 +0000
+Message-ID: <340378.c2339511520@nixpkgs.nixlore.dev>
+In-Reply-To: <340378@nixpkgs.nixlore.dev>
+References: <340378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340257#issuecomment-2339462693
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340378#issuecomment-2339511520
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is an issue preventing the build from happening, it affects my system and github CI. Apparently the submodule `QtScrcpyCore`, from the repo [barry-ran/QtScrcpyCore](https://github.com/barry-ran/QtScrcpyCore) cannot be cloned, giving this error
-
-See https://github.com/NixOS/nixpkgs/issues/195117. The best option here would be manually copying that repo to store, since we don't have a lot of submodules. I'll try to fix `fetchgit`.
-
-edit: https://github.com/NixOS/nixpkgs/issues/195117#issuecomment-1410398050 would be fine.
+Close https://github.com/NixOS/nixpkgs/issues/274061

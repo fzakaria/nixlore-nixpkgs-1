@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 0.27.4 -> 0.27.5
-Date: Tue, 10 Sep 2024 15:01:55 +0000
-Message-ID: <341022.r2292804584@nixpkgs.nixlore.dev>
-In-Reply-To: <341022@nixpkgs.nixlore.dev>
-References: <341022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: add qtwayland to ensure wayland platform support
+Date: Tue, 10 Sep 2024 15:03:07 +0000
+Message-ID: <341028.c2341171858@nixpkgs.nixlore.dev>
+In-Reply-To: <341028@nixpkgs.nixlore.dev>
+References: <341028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341022#pullrequestreview-2292804584
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341028#issuecomment-2341171858
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Qt cross is currently broken, but I don't think propagating qtwayland would make it any more broken.

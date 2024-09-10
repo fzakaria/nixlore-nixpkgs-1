@@ -1,29 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "callumio" <callumio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] see-cat: init at 0.8.1
-Date: Tue, 10 Sep 2024 07:31:10 +0000
-Message-ID: <340941.rc1751415192@nixpkgs.nixlore.dev>
-In-Reply-To: <340941.patch.a1ba031cd54b@nixpkgs.nixlore.dev>
-References: <340941@nixpkgs.nixlore.dev> <340941.patch.a1ba031cd54b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
+Date: Tue, 10 Sep 2024 07:31:33 +0000
+Message-ID: <340773.c2339886717@nixpkgs.nixlore.dev>
+In-Reply-To: <340773@nixpkgs.nixlore.dev>
+References: <340773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340941#discussion_r1751415192
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#issuecomment-2339886717
+X-GitHub-Login: callumio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/see-cat/package.nix b/pkgs/by-name/se/see-cat/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "see";
-> +  version = "0.5.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "guilhermeprokisch";
-> +    repo = pname;
+> Thanks @roberth Squashed commits
+> 
+> I believe it's easier to continue with this branch so the changes to maintainer list do not need to be done in @callumio branch
 
-```suggestion
-    repo = "see";
-```
+As for continuing on this branch, that's fine by me :smile:.
+Please follow [the commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) though and feel free to ask if you're unsure.

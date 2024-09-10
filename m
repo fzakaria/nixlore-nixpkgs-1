@@ -1,136 +1,121 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] fetchSteam: init builder (derived from nix-community)
-Date: Tue, 10 Sep 2024 20:28:33 +0000
-Message-ID: <341095.patch.972b1348dad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] fetchSteam: Downgrade depotdownloader to 2.5.0
+Date: Tue, 10 Sep 2024 20:28:34 +0000
+Message-ID: <341095.patch.3a423079db07@nixpkgs.nixlore.dev>
 In-Reply-To: <341095@nixpkgs.nixlore.dev>
 References: <341095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/972b1348dad98d6d88e51ebf5404a4eb5f13d888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/3a423079db07348b233e1d6310b11933d174e372
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/build-helpers/fetchers.chapter.md     | 28 +++++++++++
- pkgs/build-support/fetchsteam/default.nix | 60 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 3 files changed, 90 insertions(+)
- create mode 100644 pkgs/build-support/fetchsteam/default.nix
+ .../depotdownloader_2_5_0/default.nix         | 31 +++++++++++++++++++
+ .../fetchsteam/depotdownloader_2_5_0/deps.nix | 15 +++++++++
+ pkgs/top-level/all-packages.nix               | 30 +++++++++++++++++-
+ 3 files changed, 75 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix
+ create mode 100644 pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix
 
-diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-index 21cadfaa21fa..7af065e4f0df 100644
---- a/doc/build-helpers/fetchers.chapter.md
-+++ b/doc/build-helpers/fetchers.chapter.md
-@@ -888,3 +888,31 @@ fetchtorrent {
- - `config`: When using `transmission` as the `backend`, a json configuration can
-   be supplied to transmission. Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
- 
-+## `fetchSteam` ${#fetchsteam}
-+
-+`fetchSteam` expects at least three arguments: `app`, `depot`, and `manifest`. Use [SteamDB](https://steamdb.info/) to find these values. `fetchSteam` only supports anonymous accounts.
-+
-+```nix
-+{ fetchSteam }:
-+
-+fetchSteam {
-+  name = "steamvr-linux-depot";
-+  app = 250820;
-+  depot = 250823;
-+  manifest = 5747149350848671194;
-+  hash = "sha256-q3jasX/prYhs+Vs7Ofru2N3WVxf/0tGlqTd5SvKRm10=";
-+}
-+```
-+
-+### Parameters {#fetchsteam-parameters}
-+
-+- `name` (string): The name of the resulting derivation. Defaults to `"${app}-${depot}-${manifest}-depot"`.
-+- `app` (integer): The Steam app ID
-+- `depot` (integer): The Steam depot ID
-+- `manifest` (integer): The Steam manifest ID
-+- `branch` (string): Optional. The branch to download from. Cannot require a password. Defaults to none.
-+- `language` (string): Optional. The language for which to download the game. Defaults to DepotDownloader's default (english).
-+- `lowViolence` (boolean): Optional. Whether to download low-violence variations. Defaults to `false`.
-+- `fileList` (list of string): Optional. A list of files to download. Defaults to all files.
-+- `fileListRegex` (boolean): Optional. Whether `fileList` should be treated as a list of regular expressions to match the paths of the files. Defaults to `false`.
-+- `debug` (boolean): Optional. Prints additional debug information. Defaults to `false`.
-diff --git a/pkgs/build-support/fetchsteam/default.nix b/pkgs/build-support/fetchsteam/default.nix
+diff --git a/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix
 new file mode 100644
-index 000000000000..e1f47789b8cb
+index 000000000000..5a2fee4e83ef
 --- /dev/null
-+++ b/pkgs/build-support/fetchsteam/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  runCommand,
-+  depotdownloader,
-+  cacert,
-+  writeText,
++++ b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildDotnetModule
++, fetchFromGitHub
++, dotnetCorePackages
 +}:
 +
-+{
-+  name ? "${toString app}-${toString depot}-${toString manifest}-depot",
-+  app,
-+  depot,
-+  manifest,
-+  branch ? null,
-+  language ? null,
-+  lowViolence ? false,
-+  fileList ? [ ],
-+  fileListRegex ? false,
-+  debug ? false,
-+  hash ? lib.fakeHash,
-+}:
++buildDotnetModule rec {
++  pname = "depotdownloader";
++  version = "2.5.0";
 +
-+runCommand name
-+  {
-+    nativeBuildInputs = [ depotdownloader ];
++  src = fetchFromGitHub {
++    owner = "SteamRE";
++    repo = "DepotDownloader";
++    rev = "DepotDownloader_${version}";
++    sha256 = "Kgi0u+H5BIAhrjk9e+8H1h0p5Edm3+2twYBPY3JQGps=";
++  };
 +
-+    env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++  projectFile = "DepotDownloader.sln";
++  nugetDeps = ./deps.nix;
 +
-+    outputHash = hash;
-+    outputHashMode = "recursive";
-+  }
-+  ''
-+    # Hack to prevent DepotDownloader from crashing trying to write to ~/.local/share/
-+    export HOME=$(mktemp -d)
++  passthru.updateScript = ./update.sh;
 +
-+    DepotDownloader \
-+      -app "${toString app}" \
-+      -depot "${toString depot}" \
-+      -manifest "${toString manifest}" \
-+      ${lib.optionalString (branch != null) "-beta ${branch}"} \
-+      ${lib.optionalString (language != null) "-language ${language}"} \
-+      ${lib.optionalString lowViolence "-lowviolence"} \
-+      ${
-+        lib.optionalString (fileList != [ ]) (
-+          (lib.optionalString fileListRegex "regex:")
-+          + (writeText "steam-file-list-${name}.txt" (lib.concatStringsSep "\n" fileList))
-+        )
-+      } \
-+      ${lib.optionalString debug "-debug"} \
-+      -loginid ${
-+        # From DepotDownloader help:
-+        #   -loginid <#> - a unique 32-bit integer Steam LogonID in decimal, required if running multiple instances of DepotDownloader concurrently.
-+        # We are running multiple instances of DepotDownloader concurrently, so this is required.
-+        # Setting this to the manifest mod 2^32 will almost always result in a deterministic unique value.
-+        # Nix doesn't have a builtin for mod, so we have to do it manually.
-+        toString (manifest - (manifest / 4294967295) * 4294967295)
-+      } \
-+      -dir $out
-+    rm -rf $out/.DepotDownloader
-+  ''
++  meta = with lib; {
++    description = "Steam depot downloader utilizing the SteamKit2 library";
++    changelog = "https://github.com/SteamRE/DepotDownloader/releases/tag/DepotDownloader_${version}";
++    license = licenses.gpl2Only;
++    maintainers = [ maintainers.babbaj ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    mainProgram = "DepotDownloader";
++  };
++}
+diff --git a/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix
+new file mode 100644
+index 000000000000..58e2f63ba01d
+--- /dev/null
++++ b/pkgs/build-support/fetchsteam/depotdownloader_2_5_0/deps.nix
+@@ -0,0 +1,15 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
++  (fetchNuGet { pname = "Microsoft.Win32.Registry"; version = "5.0.0"; sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n"; })
++  (fetchNuGet { pname = "protobuf-net"; version = "3.2.16"; sha256 = "0pwlqlq2p8my2sr8b0cvdav5cm8wpwf3s4gy7s1ba701ac2zyb9y"; })
++  (fetchNuGet { pname = "protobuf-net.Core"; version = "3.2.16"; sha256 = "00znhikq7valr3jaxg66cwli9hf75wkmmpf6rf8p790hf8lxq0c5"; })
++  (fetchNuGet { pname = "QRCoder"; version = "1.4.3"; sha256 = "1hmlqbdyq5n9bsmns5h0dwcxpd2jvqr9a2y6dyc9kbjmc8j1dpla"; })
++  (fetchNuGet { pname = "SteamKit2"; version = "2.5.0-beta.1"; sha256 = "0691285g4z12hv5kpv72l36h45086n14rw56x3dnixcvrjzg2q01"; })
++  (fetchNuGet { pname = "System.Collections.Immutable"; version = "7.0.0"; sha256 = "1n9122cy6v3qhsisc9lzwa1m1j62b8pi2678nsmnlyvfpk0zdagm"; })
++  (fetchNuGet { pname = "System.Runtime.CompilerServices.Unsafe"; version = "6.0.0"; sha256 = "0qm741kh4rh57wky16sq4m0v05fxmkjjr87krycf5vp9f0zbahbc"; })
++  (fetchNuGet { pname = "System.Security.AccessControl"; version = "5.0.0"; sha256 = "17n3lrrl6vahkqmhlpn3w20afgz09n7i6rv0r3qypngwi7wqdr5r"; })
++  (fetchNuGet { pname = "System.Security.Principal.Windows"; version = "5.0.0"; sha256 = "1mpk7xj76lxgz97a5yg93wi8lj0l8p157a5d50mmjy3gbz1904q8"; })
++]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20e9922915cc..70b40a6057d6 100644
+index 70b40a6057d6..be45518e6be2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -571,6 +571,8 @@ with pkgs;
+@@ -571,7 +571,35 @@ with pkgs;
  
    fetchs3 = callPackage ../build-support/fetchs3 { };
  
-+  fetchSteam = callPackage ../build-support/fetchsteam { };
-+
+-  fetchSteam = callPackage ../build-support/fetchsteam { };
++  fetchSteam = callPackage ../build-support/fetchsteam {
++    # Latest depotdownloader has bug:
++    #
++    # > Logging anonymously into Steam3...Unhandled exception. System.IO.DirectoryNotFoundException: Could not find a part of the path '/sys/class/net'.
++    # >    at System.IO.Enumeration.FileSystemEnumerator`1.CreateDirectoryHandle(String path, Boolean ignoreNotFound)
++    # >    at System.IO.Enumeration.FileSystemEnumerator`1.Init()
++    # >    at System.IO.Enumeration.FileSystemEnumerable`1..ctor(String directory, FindTransform transform, EnumerationOptions options, Boolean isNormalized)
++    # >    at System.IO.Enumeration.FileSystemEnumerableFactory.UserDirectories(String directory, String expression, EnumerationOptions options)
++    # >    at System.IO.Directory.InternalEnumeratePaths(String path, String searchPattern, SearchTarget searchTarget, EnumerationOptions options)
++    # >    at System.IO.Directory.GetDirectories(String path, String searchPattern, EnumerationOptions enumerationOptions)
++    # >    at SteamKit2.LinuxMachineInfoProvider.GetMacAddresses(Boolean checkForPhysicalDevice)
++    # >    at SteamKit2.LinuxMachineInfoProvider.GetMacAddress()
++    # >    at SteamKit2.HardwareUtils.GenerateMachineID(Object state)
++    # >    at System.Threading.Tasks.Task`1.InnerInvoke()
++    # >    at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
++    # > --- End of stack trace from previous location ---
++    # >    at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
++    # >    at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
++    # > --- End of stack trace from previous location ---
++    # >    at SteamKit2.HardwareUtils.GetMachineID(IMachineInfoProvider machineInfoProvider)
++    # >    at SteamKit2.SteamUser.LogOnAnonymous(AnonymousLogOnDetails details)
++    # >    at SteamKit2.SteamUser.LogOnAnonymous()
++    # >    at DepotDownloader.Steam3Session.ConnectedCallback(ConnectedCallback connected) in /build/source/DepotDownloader/Steam3Session.cs:line 478
++    # >    at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_1(Object state)
++    # >    at System.Threading.ThreadPoolWorkQueue.Dispatch()
++    # >    at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
++    # > /build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90: line 14:     8 Aborted                 (core dumped) DepotDownloader -app "250820" -depot "250824" -manifest "5862217504045387455" -loginid 101619330 -dir $out
++    depotdownloader = callPackage ../build-support/fetchsteam/depotdownloader_2_5_0/default.nix { };
++  };
+ 
    fetchtorrent = callPackage ../build-support/fetchtorrent { };
  
-   fetchsvn = if stdenv.buildPlatform != stdenv.hostPlatform

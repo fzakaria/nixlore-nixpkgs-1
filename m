@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astartectl: 23.5.2 -> 24.5.0
-Date: Tue, 10 Sep 2024 10:00:14 +0000
-Message-ID: <340973.patch.d571aab7c0e6@nixpkgs.nixlore.dev>
-In-Reply-To: <340973@nixpkgs.nixlore.dev>
-References: <340973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pw-viz:_0.2.0_=E2=86=92_0.3.0,_fix_build?=
+Date: Tue, 10 Sep 2024 10:02:49 +0000
+Message-ID: <340974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340973/commits/d571aab7c0e68ebfdab504757e7e618a59fc770b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340974
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/astartectl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/as/astartectl/package.nix b/pkgs/by-name/as/astartectl/package.nix
-index 4e6f2af641ec..361f77ff763f 100644
---- a/pkgs/by-name/as/astartectl/package.nix
-+++ b/pkgs/by-name/as/astartectl/package.nix
-@@ -5,7 +5,7 @@
- }:
- buildGoModule rec {
-   pname = "astartectl";
--  version = "23.5.2";
-+  version = "24.5.0";
- 
-   # Workaround for go vendor failing
-   # https://github.com/astarte-platform/astartectl/pull/244
-@@ -15,7 +15,7 @@ buildGoModule rec {
-     owner = "astarte-platform";
-     repo = "astartectl";
-     rev = "v${version}";
--    hash = "sha256-EIyta/10K6WQ1vzQZryz+c3K2AwMOUUQCw5f4Wkp6Yk=";
-+    hash = "sha256-4Iyd+1hLSatWyeV2J7RSqo2jVEc8dSp5JBObsn3RciI=";
-   };
- 
-   vendorHash = "sha256-NWPLHbUHrk/oJXCOJF8kKhQiZR8aqZChxuz73Acu1cM=";
+Update `pw-viz` to v0.3.0 using `nix-update`, fixing its build (currently failing on Hydra)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review` (in progress)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  Application starts and display the current PipeWire graph
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340974
+base-commit: 81118d306de4e8dae904d8cf56e89b0e27408fc4

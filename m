@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.28.9 -> 0.29.0
-Date: Tue, 10 Sep 2024 01:33:24 +0000
-Message-ID: <340899.patch.ea498c7af0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <340899@nixpkgs.nixlore.dev>
-References: <340899@nixpkgs.nixlore.dev>
+Subject: Re: rofi-screenshot: awk: command not found
+Date: Tue, 10 Sep 2024 01:34:24 +0000
+Message-ID: <340898.c2339437361@nixpkgs.nixlore.dev>
+In-Reply-To: <340898@nixpkgs.nixlore.dev>
+References: <340898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340899/commits/ea498c7af0eb2dc6bb226ff9bd8fbced991c7bf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340898#issuecomment-2339437361
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index c4bce67ff89d..b65ad77b4527 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.28.9";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     rev = "v${version}";
--    hash = "sha256-SM288I+N645vzGmLO5hfDeFDqSJOe11+0VZVPneagHw=";
-+    hash = "sha256-wzAvu8G1VJ/JLLxHwe4po/DkuLoAixLOx6XVatQThm8=";
-   };
- 
--  vendorHash = "sha256-UlxylKiszgB2XQ4bZI23/YY/RsFCE7OlHT3DBsRhvCk=";
-+  vendorHash = "sha256-YvfzqKjNxs2xaK0YSw3fNKluF3kIKu2KNSHhaLewNIw=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+On second thoughts, this might actually be a bug in ffcast, which is maintained by @sikmir

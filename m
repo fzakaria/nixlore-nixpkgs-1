@@ -1,20 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.27
-Date: Tue, 10 Sep 2024 09:46:23 +0000
-Message-ID: <332639.c2340184792@nixpkgs.nixlore.dev>
-In-Reply-To: <332639@nixpkgs.nixlore.dev>
-References: <332639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: Simplify plugin loading
+Date: Tue, 10 Sep 2024 11:32:23 +0000
+Message-ID: <332800.c2340411314@nixpkgs.nixlore.dev>
+In-Reply-To: <332800@nixpkgs.nixlore.dev>
+References: <332800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332639#issuecomment-2340184792
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332800#issuecomment-2340411314
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332639` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Any objections to merging this?
 
-  2 packages built:
-
-- bun
-- helix-gpt
+I tested the modified mechanism successfully with vspipe, vsedit and mpv, both with and without plugins, on 6 August.

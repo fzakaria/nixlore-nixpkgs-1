@@ -1,15 +1,15 @@
-From: "Andy3153" <Andy3153@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pygobject3` doesn't really seem to work
-Date: Tue, 10 Sep 2024 16:03:50 +0000
-Message-ID: <341038.c2341361840@nixpkgs.nixlore.dev>
-In-Reply-To: <341038@nixpkgs.nixlore.dev>
-References: <341038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: replace pythonImportCheck(s) with pythonImportsCheck
+Date: Tue, 10 Sep 2024 16:05:25 +0000
+Message-ID: <340818.merged.1725984325@nixpkgs.nixlore.dev>
+In-Reply-To: <340818@nixpkgs.nixlore.dev>
+References: <340818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341038#issuecomment-2341361840
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340818
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like only `gobject-introspection` was needed to not get an error on that import... but, point still stands. Why isn't it in the derivation's `dependencies` list?
+Merged into master as cb5fb5dfe85f94aa7ef3dfccf209d9b2db409541.

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1227 -> 3.0.1228
-Date: Tue, 10 Sep 2024 13:40:59 +0000
-Message-ID: <340984.merged.1725975659@nixpkgs.nixlore.dev>
-In-Reply-To: <340984@nixpkgs.nixlore.dev>
-References: <340984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwok: init at 0.6.0
+Date: Tue, 10 Sep 2024 13:42:24 +0000
+Message-ID: <341012.c2340838480@nixpkgs.nixlore.dev>
+In-Reply-To: <341012@nixpkgs.nixlore.dev>
+References: <341012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341012#issuecomment-2340838480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9a469bc217b9df889358d21d620452d0e67d9f7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4557

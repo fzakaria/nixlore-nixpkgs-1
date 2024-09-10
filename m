@@ -1,23 +1,32 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes for FFmpeg 7, round 1
-Date: Tue, 10 Sep 2024 14:18:17 +0000
-Message-ID: <340640.rc1752078504@nixpkgs.nixlore.dev>
-In-Reply-To: <340640.rc1749752368@nixpkgs.nixlore.dev>
-References: <340640@nixpkgs.nixlore.dev> <340640.rc1749752368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Date: Tue, 10 Sep 2024 14:19:10 +0000
+Message-ID: <341007.c2340968102@nixpkgs.nixlore.dev>
+In-Reply-To: <341007@nixpkgs.nixlore.dev>
+References: <341007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340640#discussion_r1752078504
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2340968102
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
-> @@ -7,18 +7,23 @@
->  
->  let
->    pname = "liquidsoap";
-> -  version = "2.2.5";
-> +  version = "2.3.x-unstable-2024-09-02";
+Result of `nixpkgs-review pr 341007` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It’s a bit subtle – usually `VERSION-unstable-YYYY-MM-DD` means an unstable version *after* `VERSION`. In this case, the version was after the birth of the `rolling-release-v2.3.x` branch and the marking of the 2.3.x release “series” as being available in alpha, but before the release of 2.3.0. So `2.3-unstable-…` feels a little misleading to me, as it would be prior to the release of 2.3.0, and we could conceivably use e.g. `2.3.0-unstable-…` to designate a commit from the rolling release branch *after* the release of 2.3.0. (Anyway, I dropped this from the PR.)
+  14 packages built:
+
+- colmena
+- harmonia
+- nil
+- nix-eval-jobs
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.git
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man
+- nixVersions.latest (nixVersions.nix_2_24)
+- nixVersions.latest.dev (nixVersions.nix_2_24.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_24.doc)
+- nixVersions.latest.man (nixVersions.nix_2_24.man)

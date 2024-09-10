@@ -1,19 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam-run: make free and create version without steam
-Date: Tue, 10 Sep 2024 10:55:20 +0000
-Message-ID: <334773.c2340335652@nixpkgs.nixlore.dev>
-In-Reply-To: <334773@nixpkgs.nixlore.dev>
-References: <334773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
+Date: Tue, 10 Sep 2024 11:53:39 +0000
+Message-ID: <334924.rc1751805352@nixpkgs.nixlore.dev>
+In-Reply-To: <334924.rc1749381312@nixpkgs.nixlore.dev>
+References: <334924@nixpkgs.nixlore.dev> <334924.rc1749381312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334773#issuecomment-2340335652
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#discussion_r1751805352
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My understanding is, `steam-run` is used widely for running programs in fhsenv, that isn't necessarily related to steam, and is written into many guides and scattered advice. So we want to have a `steam-run` without `steam`, right?
-> 
-> I guess we should pick a more accurate name for it, such as `fhsenv-run`.
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -110,7 +110,7 @@ let
+>        inherit lib;
+>        inherit (self) config;
+>        inherit (self) runtimeShell stdenv stdenvNoCC;
+> -      inherit (self.pkgsBuildHost) jq shellcheck-minimal;
+> +      inherit (self.pkgsBuildHost) jq shellcheck-minimal unixtools tmate;
 
-I think this is more a documentation issue. `nix-ld` is probably a much better solution for most people than `steam-run`
+Because in order to provide `unixtools` and `tmate` to `trivial-builders.nix` so that we can put the `addTmateBreakpoint` function in there. Though as @roberth says, `trivial-builders.nix` may not be the correct location for this to reside.

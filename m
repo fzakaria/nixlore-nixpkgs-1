@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-patchelf: refactor structuredAttrs support
-Date: Tue, 10 Sep 2024 16:38:09 +0000
-Message-ID: <340858.c2341449189@nixpkgs.nixlore.dev>
-In-Reply-To: <340858@nixpkgs.nixlore.dev>
-References: <340858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: bump required Bash version from 4 to 5
+Date: Tue, 10 Sep 2024 16:38:37 +0000
+Message-ID: <340765.r2293053004@nixpkgs.nixlore.dev>
+In-Reply-To: <340765@nixpkgs.nixlore.dev>
+References: <340765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340858#issuecomment-2341449189
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340765#pullrequestreview-2293053004
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've noticed a lot of PRs targeting staging recently dealing with various aspects of support for `__structuredAttrs` -- is there a tracking issue for better support I can use to look at recent changes? For example, I'm not familiar with the function being used in this PR, `concatTo`.
+Approved.
 
-There is no tracking issue, the discussion around this all happened in https://github.com/NixOS/nixpkgs/pull/318614.
+I support this change. I do think that it deserves a mention in the stdenv docs, likely in the "Tools provided by `stdenv`" section.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

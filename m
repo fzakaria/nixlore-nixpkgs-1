@@ -1,18 +1,30 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thrift-ls: change binary name to mimic upstream
-Date: Tue, 10 Sep 2024 11:05:18 +0000
-Message-ID: <340976.r2292111458@nixpkgs.nixlore.dev>
-In-Reply-To: <340976@nixpkgs.nixlore.dev>
-References: <340976@nixpkgs.nixlore.dev>
+Subject: Package Request: PokeForce
+Date: Tue, 10 Sep 2024 11:05:42 +0000
+Message-ID: <340988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340976#pullrequestreview-2292111458
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340988
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**: PokeForce is a fan-made online multiplayer game that combines various elements from the Pokémon universe, including battles, exploration, and community features.
 
-Could you avoid reformatting all of `maintainer-list.nix` when adding yourself ?
-I'm guessing your editor is configured to auto-format files upon saving.
+**Metadata**
+
+* **homepage URL**: [https://pokeforce.org/](https://client.pokeforce.org/)
+* **source URL**: Closed source (can be downloaded from [https://client.pokeforce.org](https://client.pokeforce.org/))
+* **license**: Proprietary
+* **platforms**: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340988

@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
-Date: Tue, 10 Sep 2024 15:37:19 +0000
-Message-ID: <340881.c2341287023@nixpkgs.nixlore.dev>
-In-Reply-To: <340881@nixpkgs.nixlore.dev>
-References: <340881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/mime: support glob
+Date: Tue, 10 Sep 2024 15:38:09 +0000
+Message-ID: <340800.rc1752218358@nixpkgs.nixlore.dev>
+In-Reply-To: <340800.patch.24948e536b82@nixpkgs.nixlore.dev>
+References: <340800@nixpkgs.nixlore.dev> <340800.patch.24948e536b82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340881#issuecomment-2341287023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340800#discussion_r1752218358
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bot falls back to nix-update which I personally also always use.
+> diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
+> @@ -32,14 +32,15 @@ in
+> [...]
+>            "nvim.desktop"
+>            "codium.desktop"
+>          ];
+>        };
+>        description = ''
+>          Adds associations between mimetypes and applications. See the
+>          [specifications](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html#associations) for more information.
+> +        Glob is supported.
+
+Does that mean ``*/*`` or ``text/*`` or ``*``?

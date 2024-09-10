@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyperv-daemons: fix fcopy build and nixfmt-rfc-style
-Date: Tue, 10 Sep 2024 13:27:02 +0000
-Message-ID: <332346.rc1751967975@nixpkgs.nixlore.dev>
-In-Reply-To: <332346.patch.64e18ca9ffa1@nixpkgs.nixlore.dev>
-References: <332346@nixpkgs.nixlore.dev> <332346.patch.64e18ca9ffa1@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 17:30:35 +0000
+Message-ID: <332346.rc1752385517@nixpkgs.nixlore.dev>
+In-Reply-To: <332346.rc1751967975@nixpkgs.nixlore.dev>
+References: <332346@nixpkgs.nixlore.dev> <332346.rc1751967975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332346#discussion_r1751967975
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332346#discussion_r1752385517
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      service "${
 > +        fcopy_name
 
-It was already a string
+oops 🙈

@@ -1,21 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mediawiki: wfGetDB deprecated
-Date: Tue, 10 Sep 2024 17:25:56 +0000
-Message-ID: <336773.c2341548934@nixpkgs.nixlore.dev>
-In-Reply-To: <336773@nixpkgs.nixlore.dev>
-References: <336773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchYarnDeps: fix by deduplicating requests
+Date: Tue, 10 Sep 2024 18:17:43 +0000
+Message-ID: <336784.c2341698571@nixpkgs.nixlore.dev>
+In-Reply-To: <336784@nixpkgs.nixlore.dev>
+References: <336784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336773#issuecomment-2341548934
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336784#issuecomment-2341698571
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @auroraanna thanks for filing this bug! i _think_ https://wiki.nixos.org uses this module so it is **very** helpful that you filed it
+Diff looks good. Took a random package to test that nothing is horribly broken due to this:
 
-i want to clarify that i am not a `wordpress` maintainer though, and don't believe i ever have been
+```
+nix build -Lf. vim-language-server.offlineCache --rebuild
+```
 
----
-
-if you have the knowledge on how to fix this i'm sure the team would really appreciate if you could create a PR, though if not then maybe payas, @GetPsyched, @ibizaman, or @573 would be [interested](https://discourse.nixos.org/t/join-the-nixos-wiki-infra-team/50689) in taking a look
+And it passed. Thanks.

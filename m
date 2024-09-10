@@ -1,20 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Eviepayne" <Eviepayne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
-Date: Sat, 07 Sep 2024 19:05:17 +0000
-Message-ID: <306767.c2336408279@nixpkgs.nixlore.dev>
-In-Reply-To: <306767@nixpkgs.nixlore.dev>
-References: <306767@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Hydra Launcher
+Date: Tue, 10 Sep 2024 00:17:49 +0000
+Message-ID: <306618.c2339372095@nixpkgs.nixlore.dev>
+In-Reply-To: <306618@nixpkgs.nixlore.dev>
+References: <306618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2336408279
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306618#issuecomment-2339372095
+X-GitHub-Login: Eviepayne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- updated to latest version
-- added `.desktop` and icon
-- changed name to `perfect_dark` to be the same as the flatpak
-- updated descriptions with the ones from the flatpak metadata
-- ran `nix-fmt`
-- rebased on latest `master` branch
+I don't know if nixpkgs will take in a package specifically for piracy.

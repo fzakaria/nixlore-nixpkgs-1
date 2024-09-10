@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.optuna: 3.6.1 -> 4.0.0
-Date: Tue, 10 Sep 2024 05:19:04 +0000
-Message-ID: <340935.patch.606f74d1bcf2@nixpkgs.nixlore.dev>
-In-Reply-To: <340935@nixpkgs.nixlore.dev>
-References: <340935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-pgbouncer-exporter: 0.8.0 -> 0.9.0, fix secrets handling
+Date: Tue, 10 Sep 2024 05:23:10 +0000
+Message-ID: <340852.merged.1725945790@nixpkgs.nixlore.dev>
+In-Reply-To: <340852@nixpkgs.nixlore.dev>
+References: <340852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340935/commits/606f74d1bcf2235efe421210b3cc1e5e0aa2503b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340852
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/optuna/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-index 8ace135676fe..dfdca6fe6d94 100644
---- a/pkgs/development/python-modules/optuna/default.nix
-+++ b/pkgs/development/python-modules/optuna/default.nix
-@@ -44,7 +44,7 @@
- 
- buildPythonPackage rec {
-   pname = "optuna";
--  version = "3.6.1";
-+  version = "4.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     owner = "optuna";
-     repo = "optuna";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+ZqMRIza4K5VWTUm7tC87S08SI+C8GKd2Uh3rGoHwd0=";
-+    hash = "sha256-ZCK6otX90s8SB91TLkKwJ4net2dGmAKdIESeHXy87K0=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 86af11a62626543d41eeaa7a17f0e8780b3e465d.

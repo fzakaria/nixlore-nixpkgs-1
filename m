@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krohnkite: init at 0.9.7
-Date: Tue, 10 Sep 2024 14:33:24 +0000
-Message-ID: <340606.rc1752111294@nixpkgs.nixlore.dev>
-In-Reply-To: <340606.rc1750120166@nixpkgs.nixlore.dev>
-References: <340606@nixpkgs.nixlore.dev> <340606.rc1750120166@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Date: Tue, 10 Sep 2024 14:34:03 +0000
+Message-ID: <341007.c2341019689@nixpkgs.nixlore.dev>
+In-Reply-To: <341007@nixpkgs.nixlore.dev>
+References: <341007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340606#discussion_r1752111294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007#issuecomment-2341019689
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  nodejs = nodejs_22;
-> +
-> +  nativeBuildInputs = [
-> +    kpackage
-> +    p7zip
-> +    kwin
-> +    git
+Result of `nixpkgs-review pr 341007` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-zip would be a lot more unixy, so if that is easy to do I would prefer that.
+  18 packages built:
+
+- colmena
+- harmonia
+- nil
+- nix-eval-jobs
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.git
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man
+- nixVersions.latest
+- nixVersions.latest.dev
+- nixVersions.latest.doc
+- nixVersions.latest.man
+- nixVersions.nix_2_23
+- nixVersions.nix_2_23.dev
+- nixVersions.nix_2_23.doc
+- nixVersions.nix_2_23.man

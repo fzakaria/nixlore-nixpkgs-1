@@ -1,19 +1,16 @@
-From: "RLado" <RLado@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid storing secret API keys in nix store in oink module
-Date: Tue, 10 Sep 2024 20:29:39 +0000
-Message-ID: <340376.c2341954880@nixpkgs.nixlore.dev>
-In-Reply-To: <340376@nixpkgs.nixlore.dev>
-References: <340376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
+Date: Tue, 10 Sep 2024 20:37:09 +0000
+Message-ID: <340523.c2341966309@nixpkgs.nixlore.dev>
+In-Reply-To: <340523@nixpkgs.nixlore.dev>
+References: <340523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340376#issuecomment-2341954880
-X-GitHub-Login: RLado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#issuecomment-2341966309
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for explaining. 
-
-I have added the possibility to override the global API keys using `OINK_OVERRIDE_SECRETAPIKEY` and `OINK_OVERRIDE_APIKEY` environment variables. Hopefully this addresses your use case.
-
-Let me know if you have any other comments or suggestions regarding this change.
+@mirkolenz Maybe you could try and just build texinfo7 as @emilazy suggested by runing `nix build -o result-texinfo7 github:NixOS/nixpkgs/pull/340523/merge#texinfo7`
+and then verifying that `./result-texinfo7/bin/texi2any --version` contains 7.1.1

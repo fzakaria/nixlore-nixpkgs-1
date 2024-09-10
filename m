@@ -1,76 +1,48 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "dretyuiop" <dretyuiop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkWrapper: init function to generate a wrapper to a dummy script that just runs the arguments
-Date: Tue, 10 Sep 2024 01:39:27 +0000
-Message-ID: <340902.patch.102522acf270@nixpkgs.nixlore.dev>
-In-Reply-To: <340902@nixpkgs.nixlore.dev>
-References: <340902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twilight-kde: init at 0-unstable-2023-03-10
+Date: Tue, 10 Sep 2024 01:40:11 +0000
+Message-ID: <340903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340902/commits/102522acf270c14a01bab63458770c091feafb64
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340903
+X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/build-support/make-wrapper.nix | 35 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  3 +++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/build-support/make-wrapper.nix
+## Description of changes
+https://github.com/yeyushengfan258/Twilight-kde
 
-diff --git a/pkgs/build-support/make-wrapper.nix b/pkgs/build-support/make-wrapper.nix
-new file mode 100644
-index 000000000000..987b174dbe76
---- /dev/null
-+++ b/pkgs/build-support/make-wrapper.nix
-@@ -0,0 +1,35 @@
-+{
-+  makeWrapper,
-+  runCommand,
-+  writeShellScript,
-+}:
-+
-+name: extras: makeWrapperArgs:
-+runCommand name
-+  {
-+    inherit makeWrapperArgs;
-+
-+    nativeBuildInputs = [ makeWrapper ] ++ extras;
-+
-+    payload = writeShellScript "execute" ''
-+      exec "$@"
-+    '';
-+
-+    dontWrapGApps = true;
-+    dontWrapQtApps = true;
-+
-+  }
-+  ''
-+    [[ -v gappsWrapperArgs ]] && makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    [[ -v qtWrapperArgs ]] &&  makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+    mkdir -p $out/bin
-+    echo makeWrapper args:
-+    _makeWrapperArgs=()
-+    for arg in "''${makeWrapperArgs[@]}"; do
-+      if [ ! -z "$arg" ]; then
-+        echo arg: $arg
-+        _makeWrapperArgs+=("$arg")
-+      fi
-+    done
-+    makeWrapper $payload $out/bin/$name "''${_makeWrapperArgs[@]}"
-+  ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0401e964f626..5b06052c978b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16352,6 +16352,9 @@ with pkgs;
-     inherit bintools libc;
-   } // extraArgs; in self);
- 
-+
-+  mkWrapper = callPackage ../build-support/make-wrapper.nix {};
-+
-   yaml-language-server = callPackage  ../development/tools/language-servers/yaml-language-server { };
- 
-   # prolog
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340903
+base-commit: 213f6c1d28af1ba5a69bd05533dc243e90f79ca7

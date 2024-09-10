@@ -1,33 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sby: 0.44 -> 0.45
-Date: Tue, 10 Sep 2024 12:07:50 +0000
-Message-ID: <340966.c2340508929@nixpkgs.nixlore.dev>
-In-Reply-To: <340966@nixpkgs.nixlore.dev>
-References: <340966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.4.7 -> 0.4.8
+Date: Tue, 10 Sep 2024 12:08:20 +0000
+Message-ID: <340986.merged.1725970100@nixpkgs.nixlore.dev>
+In-Reply-To: <340986@nixpkgs.nixlore.dev>
+References: <340986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340966#issuecomment-2340508929
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340986
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  15 packages built:
-
-- glasgow
-- glasgow.dist
-- python311Packages.amaranth
-- python311Packages.amaranth-boards
-- python311Packages.amaranth-boards.dist
-- python311Packages.amaranth-soc
-- python311Packages.amaranth-soc.dist
-- python311Packages.amaranth.dist
-- python312Packages.amaranth
-- python312Packages.amaranth-boards
-- python312Packages.amaranth-boards.dist
-- python312Packages.amaranth-soc
-- python312Packages.amaranth-soc.dist
-- python312Packages.amaranth.dist
-- sby
+Merged into master as b10a780187150bc8a33ee547fd16f0524ae56bb6.

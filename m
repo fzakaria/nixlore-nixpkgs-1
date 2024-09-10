@@ -1,48 +1,51 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 20.1.0 -> 20.3.2
-Date: Sat, 12 Dec 2026 03:50:37 +0000
-Message-ID: <600332.c7643792324@nixpkgs.nixlore.dev>
-In-Reply-To: <600332@nixpkgs.nixlore.dev>
-References: <600332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dyalog: 19.0.49960 -> 19.0.50027
+Date: Tue, 10 Sep 2024 17:03:23 +0000
+Message-ID: <341056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600332#issuecomment-7643792324
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341056
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Unfortunately, Dyalog keeps removing the older releases from their site, and we cannot cache them unfortunately.
 
-Command: `nixpkgs-review pr 600332`
-Commit: [`5f4e8481ea96a00083f596f492a5f98bfa79429e`](https://github.com/NixOS/nixpkgs/commit/5f4e8481ea96a00083f596f492a5f98bfa79429e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f4e8481ea96a00083f596f492a5f98bfa79429e..pull/600332/head))
-Merge: [`9fd5266e77f0cd6bdb17e80b303878dbf1cdc3d7`](https://github.com/NixOS/nixpkgs/commit/9fd5266e77f0cd6bdb17e80b303878dbf1cdc3d7)
+I might have to contact them and ask them to maybe leave up the last few versions.
 
-Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/48926463382/attempts/1
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- super-productivity
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+GitHub: https://github.com/NixOS/nixpkgs/pull/341056
+base-commit: 1c299233a4e150741170ae77ec3fba5dc5d6a5dd

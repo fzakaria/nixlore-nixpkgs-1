@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.unstructured: 0.15.9 -> 0.15.10
-Date: Tue, 10 Sep 2024 17:42:14 +0000
-Message-ID: <341066.patch.4bc803e67d88@nixpkgs.nixlore.dev>
-In-Reply-To: <341066@nixpkgs.nixlore.dev>
-References: <341066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playerctl: enable zsh completions
+Date: Tue, 10 Sep 2024 17:43:12 +0000
+Message-ID: <341057.c2341581961@nixpkgs.nixlore.dev>
+In-Reply-To: <341057@nixpkgs.nixlore.dev>
+References: <341057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341066/commits/4bc803e67d88bf80241523a73f19bc3e658d32f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341057#issuecomment-2341581961
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 3f1931ed6e68..70113a9ed04e 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -57,7 +57,7 @@
-   grpcio,
- }:
- let
--  version = "0.15.9";
-+  version = "0.15.10";
-   optional-dependencies = {
-     huggingflace = [
-       langdetect
-@@ -100,7 +100,7 @@ buildPythonPackage {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
-     rev = "refs/tags/${version}";
--    hash = "sha256-AJz7E/XBtsZtN0wQzA9Elk/gXPtkcrkN934OIc0MTYg=";
-+    hash = "sha256-Wgv7IcyYuOICYZDmj/jdkpSHx53ZXCR06952GmVEGOY=";
-   };
- 
-   propagatedBuildInputs = [
+  8 packages built:
+
+- CuboCore.coretoppings
+- gtklock-playerctl-module
+- i3lock-pixeled
+- nwg-panel
+- nwg-panel.dist
+- playerctl
+- waybar
+- yabar-unstable

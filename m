@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "john-shaffer" <john-shaffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] when-cli: init at 0.4.0
-Date: Tue, 10 Sep 2024 13:35:09 +0000
-Message-ID: <340949.merged.1725975309@nixpkgs.nixlore.dev>
-In-Reply-To: <340949@nixpkgs.nixlore.dev>
-References: <340949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srvc: drop
+Date: Tue, 10 Sep 2024 13:38:39 +0000
+Message-ID: <340931.c2340821769@nixpkgs.nixlore.dev>
+In-Reply-To: <340931@nixpkgs.nixlore.dev>
+References: <340931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340949
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340931#issuecomment-2340821769
+X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0813bb16a8ccdba5b918ce24973f55590acf1f6.
+Yes, I was. The project has been abandoned by the company and has no outside contributors. I did try to fix the upstream first, but I could not get the darwin build to succeed and I wasn't able to debug it.
+
+It's still usable via `nix run github:insilica/rs-srvc`, since that uses an older rust version.

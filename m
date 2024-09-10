@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-framework: init at 2.2.1
-Date: Tue, 10 Sep 2024 08:29:35 +0000
-Message-ID: <340605.r2291744233@nixpkgs.nixlore.dev>
-In-Reply-To: <340605@nixpkgs.nixlore.dev>
-References: <340605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-pubsub: 2.23.0 -> 2.23.1
+Date: Tue, 10 Sep 2024 08:29:40 +0000
+Message-ID: <340910.merged.1725956980@nixpkgs.nixlore.dev>
+In-Reply-To: <340910@nixpkgs.nixlore.dev>
+References: <340910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340605#pullrequestreview-2291744233
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340910
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as 5733e0204b0465637d1b631dd5ceaffad722cafd.

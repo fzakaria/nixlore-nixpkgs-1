@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.7 -> 0.4.8
-Date: Tue, 10 Sep 2024 11:50:00 +0000
-Message-ID: <340986.r2292201339@nixpkgs.nixlore.dev>
-In-Reply-To: <340986@nixpkgs.nixlore.dev>
-References: <340986@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ghidra
+Date: Tue, 10 Sep 2024 11:50:40 +0000
+Message-ID: <340883.c2340450158@nixpkgs.nixlore.dev>
+In-Reply-To: <340883@nixpkgs.nixlore.dev>
+References: <340883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340986#pullrequestreview-2292201339
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340883#issuecomment-2340450158
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The "fix" was just a change in build instruction https://github.com/NationalSecurityAgency/ghidra/commit/30628db2d09d7b4ce46368b7522dc315e7b245c5 :^).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I'll prepare a PR to fix it.

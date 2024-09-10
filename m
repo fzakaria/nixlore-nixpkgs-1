@@ -1,27 +1,168 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overlayed: init at 0.5.0
-Date: Tue, 10 Sep 2024 22:56:00 +0000
-Message-ID: <340991.rc1752904518@nixpkgs.nixlore.dev>
-In-Reply-To: <340991.rc1752844940@nixpkgs.nixlore.dev>
-References: <340991@nixpkgs.nixlore.dev> <340991.rc1752844940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virglrenderer: 1.0.1 -> 1.1.0
+Date: Tue, 10 Sep 2024 22:58:46 +0000
+Message-ID: <340978.c2342305638@nixpkgs.nixlore.dev>
+In-Reply-To: <340978@nixpkgs.nixlore.dev>
+References: <340978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340991#discussion_r1752904518
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340978#issuecomment-2342305638
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ov/overlayed/webui.nix b/pkgs/by-name/ov/overlayed/webui.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    pnpm.configHook
-> +  ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    cd apps/desktop
-> +    node --max_old_space_size=1024000 ./node_modules/vite/bin/vite.js build
+Result of `nixpkgs-review pr 340978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It fails build.
+  6 packages marked as broken and skipped:
+
+- cot
+- cot.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+- python312Packages.cot
+- python312Packages.cot.dist
+
+  4 packages failed to build:
+
+- nemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+
+  134 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- barbicanclient (python311Packages.python-barbicanclient)
+- barbicanclient.dist (python311Packages.python-barbicanclient.dist)
+- colima
+- crosvm
+- crosvm.debug
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- glanceclient (python311Packages.python-glanceclient)
+- glanceclient.dist (python311Packages.python-glanceclient.dist)
+- guestfs-tools
+- heatclient (python311Packages.python-heatclient)
+- heatclient.dist (python311Packages.python-heatclient.dist)
+- ironicclient (python311Packages.python-ironicclient)
+- ironicclient.dist (python311Packages.python-ironicclient.dist)
+- kata-runtime
+- krun
+- libguestfs
+- lima
+- lima-bin
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxPackages_5_15_hardened.virtualbox (linuxKernel.packages.linux_5_15_hardened.virtualbox)
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxPackages_5_4_hardened.virtualbox (linuxKernel.packages.linux_5_4_hardened.virtualbox)
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_10.virtualbox)
+- linuxPackages_6_1_hardened.virtualbox (linuxKernel.packages.linux_6_1_hardened.virtualbox)
+- linuxPackages.virtualbox (linuxKernel.packages.linux_6_6.virtualbox)
+- linuxPackages_hardened.virtualbox (linuxPackages_6_6_hardened.virtualbox)
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox ,linuxPackages_xanmod_stable.virtualbox)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- lxd-lts
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- mistralclient (python311Packages.python-mistralclient)
+- mistralclient.dist (python311Packages.python-mistralclient.dist)
+- multipass
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- out-of-tree
+- python311Packages.cot
+- python311Packages.cot.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.openstacksdk.man
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-designateclient
+- python311Packages.python-designateclient.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- swiftclient (python311Packages.python-swiftclient)
+- swiftclient.dist (python311Packages.python-swiftclient.dist)
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- qemu
+- qemu.debug
+- qemu.ga
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- qemu_kvm
+- qemu_kvm.debug
+- qemu_kvm.ga
+- qemu_xen (qemu_xen_4_19)
+- qemu_xen.debug (qemu_xen_4_19.debug)
+- qemu_xen.ga (qemu_xen_4_19.ga)
+- qemu_xen_4_17
+- qemu_xen_4_17.debug
+- qemu_xen_4_17.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.debug
+- qemu_xen_4_18.ga
+- qtemu
+- quickemu
+- vagrant
+- virglrenderer
+- virglrenderer.debug
+- virtualbox
+- virtualbox.modsrc
+- virtualboxHardened
+- virtualboxHardened.modsrc
+- virtualboxHeadless
+- virtualboxHeadless.modsrc
+- virtualboxKvm
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc
+- vmctl

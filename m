@@ -1,24 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmtiles: 1.20.0 -> 1.21.0
-Date: Tue, 10 Sep 2024 20:10:43 +0000
-Message-ID: <340901.c2341924344@nixpkgs.nixlore.dev>
-In-Reply-To: <340901@nixpkgs.nixlore.dev>
-References: <340901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoekt: unstable-2022-11-09 -> 0-unstable-2024-09-05
+Date: Tue, 10 Sep 2024 20:17:28 +0000
+Message-ID: <340626.rc1752670524@nixpkgs.nixlore.dev>
+In-Reply-To: <340626.rc1751015915@nixpkgs.nixlore.dev>
+References: <340626@nixpkgs.nixlore.dev> <340626.rc1751015915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340901#issuecomment-2341924344
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340626#discussion_r1752670524
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin:
-```sh
-pmtiles> Running phase: checkPhase
-pmtiles> panic: open /etc/protocols: operation not permitted
-pmtiles> goroutine 1 [running]:
-pmtiles> modernc.org/libc/honnef.co/go/netdb.init.0()
-pmtiles>        /private/tmp/nix-build-pmtiles-1.21.0.drv-0/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x6f3
-pmtiles> FAIL   github.com/protomaps/go-pmtiles/pmtiles 0.031s
-pmtiles> FAIL
-```
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7443,9 +7443,7 @@ with pkgs;
+>  
+>    zeekscript = callPackage ../tools/security/zeekscript { };
+>  
+> -  zoekt = callPackage ../tools/text/zoekt {
+> -    buildGoModule = buildGo121Module;
+> -  };
+> +  zoekt = callPackage ../tools/text/zoekt { };
+
+Done. Also rebased on latest trunk.

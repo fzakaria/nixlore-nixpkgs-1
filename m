@@ -1,19 +1,32 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: Compress squashfs with zstd 19
-Date: Tue, 10 Sep 2024 06:41:33 +0000
-Message-ID: <338652.c2339797741@nixpkgs.nixlore.dev>
-In-Reply-To: <338652@nixpkgs.nixlore.dev>
-References: <338652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: disable webrtc-audio-processing if unavailable
+Date: Tue, 10 Sep 2024 08:04:15 +0000
+Message-ID: <339012.rc1751466392@nixpkgs.nixlore.dev>
+In-Reply-To: <339012.patch.437364b43456@nixpkgs.nixlore.dev>
+References: <339012@nixpkgs.nixlore.dev> <339012.patch.437364b43456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338652#issuecomment-2339797741
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339012#discussion_r1751466392
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @ElvishJerricco for your investigation. Could the same argument be made for the netboot variant?
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -56,6 +56,14 @@
+> [...]
+>  }:
+>  
+> +let
+> +  webrtc-audio-processing' =
+> +    lib.findFirst (lib.meta.availableOn stdenv.hostPlatform) null [
+> +      webrtc-audio-processing_1
+> +      webrtc-audio-processing
+> +    ];
 
-https://github.com/NixOS/nixpkgs/blob/28108159e3ac34437a49c74f59eb225549f08b4c/nixos/modules/installer/netboot/netboot.nix#L11-L17
-
-That variant is also used, when doing a kexec.
+```suggestion
+    lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+      webrtc-audio-processing_1
+      webrtc-audio-processing
+    ];
+```

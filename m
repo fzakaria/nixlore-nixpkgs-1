@@ -1,15 +1,24 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: 0.54.0 -> 0.56.0
-Date: Tue, 10 Sep 2024 19:56:57 +0000
-Message-ID: <341015.c2341901533@nixpkgs.nixlore.dev>
-In-Reply-To: <341015@nixpkgs.nixlore.dev>
-References: <341015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.20.0 -> 1.21.0
+Date: Tue, 10 Sep 2024 20:10:43 +0000
+Message-ID: <340901.c2341924344@nixpkgs.nixlore.dev>
+In-Reply-To: <340901@nixpkgs.nixlore.dev>
+References: <340901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341015#issuecomment-2341901533
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340901#issuecomment-2341924344
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`requirements.txt` asks for [litellm==1.44.7](https://github.com/paul-gauthier/aider/blob/v0.56.0/requirements.txt#L97) so possibly https://github.com/NixOS/nixpkgs/pull/340757 is what breaks aider
+On darwin:
+```sh
+pmtiles> Running phase: checkPhase
+pmtiles> panic: open /etc/protocols: operation not permitted
+pmtiles> goroutine 1 [running]:
+pmtiles> modernc.org/libc/honnef.co/go/netdb.init.0()
+pmtiles>        /private/tmp/nix-build-pmtiles-1.21.0.drv-0/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x6f3
+pmtiles> FAIL   github.com/protomaps/go-pmtiles/pmtiles 0.031s
+pmtiles> FAIL
+```

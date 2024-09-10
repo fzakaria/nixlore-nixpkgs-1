@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] prometheus-pgbouncer-exporter: 0.8.0 -> 0.9.0, fix secrets handling
-Date: Tue, 10 Sep 2024 06:50:24 +0000
-Message-ID: <340868.merged.1725951024@nixpkgs.nixlore.dev>
-In-Reply-To: <340868@nixpkgs.nixlore.dev>
-References: <340868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] by-name-overlay: don't include empty directories
+Date: Tue, 10 Sep 2024 06:51:41 +0000
+Message-ID: <340778.c2339813913@nixpkgs.nixlore.dev>
+In-Reply-To: <340778@nixpkgs.nixlore.dev>
+References: <340778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340868
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340778#issuecomment-2339813913
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b249c241bc4abe7df69bb2bc6f17ce7212478fd1.
+> The fix for the issue is nice, but it's a tricky call as to whether it's worth it for the evaluation time increase. I'm on the edge!
+
+Yah, expected that a fix would hit performance...
+
+> We probably at least should find a way to warn people affected by #338227, because an empty folder is invisible to e.g. `git status` so people using `nix-build` will have no idea why their commands don't work when they "didn't change anything" >_>
+
+Agree, maybe a warning would be enough, especially as more and more people are moving towards nix3, where this isn't an issue.

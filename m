@@ -1,49 +1,40 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_radicle-node:_1.0.0-rc.17_=E2=86=92_1.0.0?=
-Date: Tue, 10 Sep 2024 11:58:45 +0000
-Message-ID: <340994@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_radicle-node:_1.0.0-rc.17_=E2=86=92_1.0.0?=
+Date: Tue, 10 Sep 2024 11:58:46 +0000
+Message-ID: <340994.patch.6f5b0ef20153@nixpkgs.nixlore.dev>
+In-Reply-To: <340994@nixpkgs.nixlore.dev>
+References: <340994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340994/commits/6f5b0ef20153916b202ad53450c10e2272d1d580
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://radicle.xyz/2024/09/10/radicle-1.0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/radicle-node/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340994
-base-commit: ab775a195f3af572226ad68a4efb1eca5c49e64f
+diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+index e3f33c7132df..8482cf0b7ea5 100644
+--- a/pkgs/by-name/ra/radicle-node/package.nix
++++ b/pkgs/by-name/ra/radicle-node/package.nix
+@@ -18,7 +18,7 @@
+ , xdg-utils
+ }: rustPlatform.buildRustPackage rec {
+   pname = "radicle-node";
+-  version = "1.0.0-rc.17";
++  version = "1.0.0";
+   env.RADICLE_VERSION = version;
+ 
+   src = fetchgit {
+@@ -26,7 +26,7 @@
+     rev = "refs/namespaces/z6MksFqXN3Yhqk8pTJdUGLwATkRfQvwZXPqR2qMEhbS9wzpT/refs/tags/v${version}";
+     hash = "sha256-sb0GroWfZWC9YCGby88eiPnhFCdDA9EUhVpoyuAA+Mk=";
+   };
+-  cargoHash = "sha256-5xqoWW3pPU/vQs1ewPb24/fv/oKBF+ZZzbsYhC7LopM=";
++  cargoHash = "sha256-+VjYX1gGf5aIGSQRMtvK6JI118X50HaxFwg5H14Vq7g=";
+ 
+   nativeBuildInputs = [ asciidoctor installShellFiles makeWrapper ];
+   nativeCheckInputs = [ git ];

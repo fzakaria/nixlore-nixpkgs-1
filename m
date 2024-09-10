@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
-Date: Tue, 10 Sep 2024 12:45:22 +0000
-Message-ID: <340881.c2340637237@nixpkgs.nixlore.dev>
-In-Reply-To: <340881@nixpkgs.nixlore.dev>
-References: <340881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: Drop nds32le toolchain build
+Date: Tue, 10 Sep 2024 12:47:06 +0000
+Message-ID: <340928.r2292351458@nixpkgs.nixlore.dev>
+In-Reply-To: <340928@nixpkgs.nixlore.dev>
+References: <340928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340881#issuecomment-2340637237
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340928#pullrequestreview-2292351458
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why do we need an update script ?
+Approved.
 
-That will let `@r-ryantm` handle updates for you in the future, thereby reducing human effort :D
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>

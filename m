@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yalexs: 8.6.3 -> 8.6.4
-Date: Tue, 10 Sep 2024 12:58:32 +0000
-Message-ID: <340958.merged.1725973112@nixpkgs.nixlore.dev>
-In-Reply-To: <340958@nixpkgs.nixlore.dev>
-References: <340958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: Fix build under gradle 8.9+
+Date: Tue, 10 Sep 2024 13:00:07 +0000
+Message-ID: <340995.c2340686670@nixpkgs.nixlore.dev>
+In-Reply-To: <340995@nixpkgs.nixlore.dev>
+References: <340995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340958
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340995#issuecomment-2340686670
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 227e0b3b0c9a1118540f58da93f020780815786f.
+Result of `nixpkgs-review pr 340995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- ghidra
+- ghidra-extensions.ghidra-delinker-extension
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.lightkeeper
+- ghidra-extensions.machinelearning
+- ghidra-extensions.ret-sync
+- ghidra-extensions.sleighdevtools

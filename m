@@ -1,16 +1,32 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: fix permissions for some collectors
-Date: Tue, 10 Sep 2024 14:44:35 +0000
-Message-ID: <340073.c2341075376@nixpkgs.nixlore.dev>
-In-Reply-To: <340073@nixpkgs.nixlore.dev>
-References: <340073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbsdgames: init at 5-unstable-2023-03-13
+Date: Tue, 10 Sep 2024 14:51:57 +0000
+Message-ID: <340530.rc1752142084@nixpkgs.nixlore.dev>
+In-Reply-To: <340530.patch.deff7c8eef49@nixpkgs.nixlore.dev>
+References: <340530@nixpkgs.nixlore.dev> <340530.patch.deff7c8eef49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340073#issuecomment-2341075376
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340530#discussion_r1752142084
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rhoriguchi could you re-review, please? Since I force-pushed changes since your approval.
-I changed the access to the `ndsudo` folder 550 and removed the user, group, and mode for symlinks.
+> diff --git a/pkgs/by-name/nb/nbsdgames/package.nix b/pkgs/by-name/nb/nbsdgames/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  installShellFiles,
+> +  pkg-config,
+> +  ncurses,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "nbsdgames";
+> +  version = "unstable-2023-03-13";
+
+From https://repology.org/project/nbsdgames/versions it seems that the current packaged version is `5`.
+Per our version policies, it should be:
+
+```suggestion
+  version = "5-unstable-2023-03-13";
+```

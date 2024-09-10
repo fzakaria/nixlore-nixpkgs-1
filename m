@@ -1,50 +1,57 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.05] python312Packages.webob: 1.8.7 -> 1.8.8
-Date: Tue, 10 Sep 2024 20:22:12 +0000
-Message-ID: <341094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.webob: 1.8.7 -> 1.8.8
+Date: Tue, 10 Sep 2024 20:22:13 +0000
+Message-ID: <341094.patch.757ad392b4af@nixpkgs.nixlore.dev>
+In-Reply-To: <341094@nixpkgs.nixlore.dev>
+References: <341094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341094/commits/757ad392b4af2d37dd932821d3f55a3bd310fc76
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2024-42353
+addresses CVE-2024-42353
 
-Backport of #339326
+switch to github source as pypi isn't up to date
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 5097974f8e231d14862ed2def077cc7c775f608e)
 ---
+ pkgs/development/python-modules/webob/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341094
-base-commit: 55c490afcd80d2e6a69ea6436b88e5e77ec81890
+diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
+index 921b75ef0778..60cf24f37191 100644
+--- a/pkgs/development/python-modules/webob/default.nix
++++ b/pkgs/development/python-modules/webob/default.nix
+@@ -1,22 +1,23 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "webob";
+-  version = "1.8.7";
++  version = "1.8.8";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    pname = "WebOb";
+-    inherit version;
+-    hash = "sha256-tk71FBvlWc+t5EjwRPpFwiYDUe3Lao72t+AMfc7wwyM=";
++  src = fetchFromGitHub {
++    owner = "Pylons";
++    repo = "webob";
++    rev = "refs/tags/${version}";
++    hash = "sha256-QN0UMLzO0g8Oalnn5GlOulXUxtXOx89jeeEvJV53rVs=";
+   };
+ 
+   nativeCheckInputs = [ pytestCheckHook ];

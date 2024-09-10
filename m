@@ -1,35 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: include the systemd user unit
-Date: Tue, 10 Sep 2024 11:11:13 +0000
-Message-ID: <340874.r2292122838@nixpkgs.nixlore.dev>
-In-Reply-To: <340874@nixpkgs.nixlore.dev>
-References: <340874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.28.9 -> 0.29.0
+Date: Tue, 10 Sep 2024 11:11:14 +0000
+Message-ID: <340899.r2292123540@nixpkgs.nixlore.dev>
+In-Reply-To: <340899@nixpkgs.nixlore.dev>
+References: <340899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340874#pullrequestreview-2292122838
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340899#pullrequestreview-2292123540
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Final unit looks good.
+LGTM :)
 
-```ini
-[Unit]
-Description=Highly customizable Wayland bar for Sway and Wlroots based compositors.
-Documentation=https://github.com/Alexays/Waybar/wiki/
-PartOf=graphical-session.target
-After=graphical-session.target
-Requisite=graphical-session.target
-
-[Service]
-ExecStart=/nix/store/yar3wkz3528wb465v9axk6dj480lpdyq-waybar-0.10.4/bin/waybar
-ExecReload=kill -SIGUSR2 $MAINPID
-Restart=on-failure
-
-[Install]
-WantedBy=graphical-session.target
-
-```
+Reviewed-by: ghost <ghost@users.noreply.github.com>

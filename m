@@ -1,49 +1,57 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
-Date: Tue, 10 Sep 2024 18:55:01 +0000
-Message-ID: <341072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nginx: add option typesHashMaxSize
+Date: Tue, 10 Sep 2024 18:55:02 +0000
+Message-ID: <341072.patch.d856c0374dde@nixpkgs.nixlore.dev>
+In-Reply-To: <341072@nixpkgs.nixlore.dev>
+References: <341072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072/commits/d856c0374dde8fa015ca4f3d1ab81150ac497d80
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Allow to change maximum size of the types hash tables.
-It is recommended to reduce the size if a custom file with mime-types is used.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/web-servers/nginx/default.nix    | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341072
-base-commit: 39fbc9ce2412372861d88946500f5f26a4188963
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index b5ff630a4d48..a7efd69adac3 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -129,12 +129,9 @@ let
+   ''));
+ 
+   commonHttpConfig = ''
+-      # Load mime types.
++      # Load mime types and configure maximum size of the types hash tables.
+       include ${cfg.defaultMimeTypes};
+-      # When recommendedOptimisation is disabled nginx fails to start because the mailmap mime.types database
+-      # contains 1026 entries and the default is only 1024. Setting to a higher number to remove the need to
+-      # overwrite it because nginx does not allow duplicated settings.
+-      types_hash_max_size 4096;
++      types_hash_max_size ${toString cfg.typesHashMaxSize};
+ 
+       include ${cfg.package}/conf/fastcgi.conf;
+       include ${cfg.package}/conf/uwsgi_params;
+@@ -896,6 +893,19 @@ in
+           '';
+       };
+ 
++      typesHashMaxSize = mkOption {
++        type = types.ints.positive;
++        default = if cfg.defaultMimeTypes == "${pkgs.mailcap}/etc/nginx/mime.types" then 2688 else 1024;
++        defaultText = literalExpression ''if cfg.defaultMimeTypes == "''${pkgs.mailcap}/etc/nginx/mime.types" then 2688 else 1024'';
++        description = ''
++          Sets the maximum size of the types hash tables (`types_hash_max_size`).
++          It is recommended that the minimum size possible size is used.
++          If {option}`recommendedOptimisation` is disabled, nginx would otherwise
++          fail to start since the mailmap `mime.types` database has more entries
++          than the nginx default value 1024.
++        '';
++      };
++
+       proxyCachePath = mkOption {
+         type = types.attrsOf (types.submodule ({ ... }: {
+           options = {

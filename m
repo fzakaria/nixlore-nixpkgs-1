@@ -1,50 +1,40 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/freebsd: don't inherit curl from previous stage
-Date: Tue, 10 Sep 2024 02:44:05 +0000
-Message-ID: <340913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/freebsd: don't inherit curl from previous stage
+Date: Tue, 10 Sep 2024 02:44:06 +0000
+Message-ID: <340913.patch.5da4fa1dd683@nixpkgs.nixlore.dev>
+In-Reply-To: <340913@nixpkgs.nixlore.dev>
+References: <340913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340913/commits/5da4fa1dd6835e8d8c7dc398c5728b330dde415e
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I noticed while testing other PRs that curl was compiling with the bootstrap libs. Not good! It turns out that whatever reason we had for adding this line no longer applies, as curl compiles just fine from the rest of the stdenv.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was adding dependencies on the bootstrap files for longer than
+necessary.
 ---
+ pkgs/stdenv/freebsd/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340913
-base-commit: 5bf8cbcbeb05725a1c04e1e4ff264a74c8e9aabb
+diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
+index 08768e0b9131..667905f264b0 100644
+--- a/pkgs/stdenv/freebsd/default.nix
++++ b/pkgs/stdenv/freebsd/default.nix
+@@ -485,7 +485,6 @@ in
+       # we can import the foundational libs from boot-0
+       # we can import bins and libs that DON'T get imported OR LINKED into the final stdenv from boot-0
+       curl = prevStage.curlReal;
+-      curlReal = super.curl;
+       inherit (prevStage)
+         fetchurl
+         python3
+@@ -511,7 +510,6 @@ in
+     name = "freebsd";
+     overrides = prevStage: self: super: {
+       __bootstrapArchive = bootstrapArchive;
+-      curl = prevStage.curlReal;
+       fetchurl = prevStage.fetchurlReal;
+       freebsd = super.freebsd.overrideScope (
+         self': super': { localesPrev = prevStage.freebsd.localesReal; }

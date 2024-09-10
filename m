@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bevelbar: 24.06 -> 24.07
-Date: Mon, 09 Sep 2024 22:55:16 +0000
-Message-ID: <337670.merged.1725922516@nixpkgs.nixlore.dev>
-In-Reply-To: <337670@nixpkgs.nixlore.dev>
-References: <337670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.8.0 -> 1.14.0
+Date: Tue, 10 Sep 2024 01:27:00 +0000
+Message-ID: <337739.c2339430581@nixpkgs.nixlore.dev>
+In-Reply-To: <337739@nixpkgs.nixlore.dev>
+References: <337739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337670
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337739#issuecomment-2339430581
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d348534f502721f80429215dc217d62063d003b2.
+Result of `nixpkgs-review pr 337739` at 959c9e7b run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dotenvx

@@ -1,167 +1,116 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] Revert "readline63: drop"
-Date: Tue, 10 Sep 2024 20:28:35 +0000
-Message-ID: <341095.patch.c7afb4efb170@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] readline63: nixfmt
+Date: Tue, 10 Sep 2024 20:28:36 +0000
+Message-ID: <341095.patch.1ff27dc2bc7a@nixpkgs.nixlore.dev>
 In-Reply-To: <341095@nixpkgs.nixlore.dev>
 References: <341095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/c7afb4efb170f3533c3d7233f5c704fc1069b88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095/commits/1ff27dc2bc7acf8afae1e2d25c905aeb26d398c5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ff9ecc868d2fa5f12a21eed7739aa6f5ca2b0816.
 ---
- pkgs/development/libraries/readline/6.3.nix   | 68 +++++++++++++++++++
- .../libraries/readline/android.patch          | 16 +++++
- .../readline/readline-6.3-patches.nix         | 12 ++++
- pkgs/top-level/aliases.nix                    |  3 +
- pkgs/top-level/all-packages.nix               |  2 +
- 5 files changed, 101 insertions(+)
- create mode 100644 pkgs/development/libraries/readline/6.3.nix
- create mode 100644 pkgs/development/libraries/readline/android.patch
- create mode 100644 pkgs/development/libraries/readline/readline-6.3-patches.nix
+ pkgs/development/libraries/readline/6.3.nix   | 48 ++++++++++++-------
+ .../readline/readline-6.3-patches.nix         | 16 +++----
+ 2 files changed, 40 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
-new file mode 100644
-index 000000000000..aff16c3e4184
---- /dev/null
+index aff16c3e4184..80dd1eaffc13 100644
+--- a/pkgs/development/libraries/readline/6.3.nix
 +++ b/pkgs/development/libraries/readline/6.3.nix
-@@ -0,0 +1,68 @@
-+{ fetchurl, lib, stdenv, ncurses }:
-+
-+stdenv.mkDerivation {
-+  pname = "readline";
-+  version = "6.3p08";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/readline/readline-6.3.tar.gz";
-+    sha256 = "0hzxr9jxqqx5sxsv9vmlxdnvlr9vi4ih1avjb869hbs6p5qn1fjn";
-+  };
-+
-+  outputs = [ "out" "dev" "man" "doc" "info" ];
-+
-+  strictDeps = true;
-+  propagatedBuildInputs = [ ncurses ];
-+
-+  patchFlags = [ "-p0" ];
-+
-+  configureFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+    # This test requires running host code
-+    "bash_cv_wcwidth_broken=no";
-+
-+  patches =
-+    [ ./link-against-ncurses.patch
-+      ./no-arch_only-6.3.patch
-+    ] ++ lib.optional stdenv.hostPlatform.useAndroidPrebuilt ./android.patch
-+    ++
-+    (let
-+       patch = nr: sha256:
-+         fetchurl {
-+           url = "mirror://gnu/readline/readline-6.3-patches/readline63-${nr}";
-+           inherit sha256;
-+         };
-+     in
-+       import ./readline-6.3-patches.nix patch);
-+
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+  };
-+
-+  meta = with lib; {
-+    description = "Library for interactive line editing";
-+
-+    longDescription = ''
-+      The GNU Readline library provides a set of functions for use by
-+      applications that allow users to edit command lines as they are
-+      typed in.  Both Emacs and vi editing modes are available.  The
-+      Readline library includes additional functions to maintain a
-+      list of previously-entered command lines, to recall and perhaps
-+      reedit those lines, and perform csh-like history expansion on
-+      previous commands.
-+
-+      The history facilities are also placed into a separate library,
-+      the History library, as part of the build process.  The History
-+      library may be used without Readline in applications which
-+      desire its capabilities.
-+    '';
-+
-+    homepage = "https://savannah.gnu.org/projects/readline/";
-+
-+    license = licenses.gpl3Plus;
-+
-+    maintainers = [ ];
-+
-+    platforms = platforms.unix;
-+    branch = "6.3";
-+  };
-+}
-diff --git a/pkgs/development/libraries/readline/android.patch b/pkgs/development/libraries/readline/android.patch
-new file mode 100644
-index 000000000000..7e81774be369
---- /dev/null
-+++ b/pkgs/development/libraries/readline/android.patch
-@@ -0,0 +1,16 @@
-+diff --git histlib.h histlib.h
-+index c938a10..925ab72 100644
-+--- histlib.h
-++++ histlib.h
-+@@ -51,9 +51,9 @@
-+ #endif
-+ 
-+ #ifndef member
-+-#  ifndef strchr
-++#  if !defined (strchr) && !defined (__STDC__)
-+ extern char *strchr ();
-+-#  endif
-++#  endif /* !strchr && !__STDC__ */
-+ #define member(c, s) ((c) ? ((char *)strchr ((s), (c)) != (char *)NULL) : 0)
-+ #endif
-+ 
+@@ -1,4 +1,9 @@
+-{ fetchurl, lib, stdenv, ncurses }:
++{
++  fetchurl,
++  lib,
++  stdenv,
++  ncurses,
++}:
+ 
+ stdenv.mkDerivation {
+   pname = "readline";
+@@ -9,30 +14,41 @@ stdenv.mkDerivation {
+     sha256 = "0hzxr9jxqqx5sxsv9vmlxdnvlr9vi4ih1avjb869hbs6p5qn1fjn";
+   };
+ 
+-  outputs = [ "out" "dev" "man" "doc" "info" ];
++  outputs = [
++    "out"
++    "dev"
++    "man"
++    "doc"
++    "info"
++  ];
+ 
+   strictDeps = true;
+   propagatedBuildInputs = [ ncurses ];
+ 
+   patchFlags = [ "-p0" ];
+ 
+-  configureFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+-    # This test requires running host code
+-    "bash_cv_wcwidth_broken=no";
++  configureFlags =
++    lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
++      # This test requires running host code
++      "bash_cv_wcwidth_broken=no";
+ 
+   patches =
+-    [ ./link-against-ncurses.patch
++    [
++      ./link-against-ncurses.patch
+       ./no-arch_only-6.3.patch
+-    ] ++ lib.optional stdenv.hostPlatform.useAndroidPrebuilt ./android.patch
+-    ++
+-    (let
+-       patch = nr: sha256:
+-         fetchurl {
+-           url = "mirror://gnu/readline/readline-6.3-patches/readline63-${nr}";
+-           inherit sha256;
+-         };
+-     in
+-       import ./readline-6.3-patches.nix patch);
++    ]
++    ++ lib.optional stdenv.hostPlatform.useAndroidPrebuilt ./android.patch
++    ++ (
++      let
++        patch =
++          nr: sha256:
++          fetchurl {
++            url = "mirror://gnu/readline/readline-6.3-patches/readline63-${nr}";
++            inherit sha256;
++          };
++      in
++      import ./readline-6.3-patches.nix patch
++    );
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
 diff --git a/pkgs/development/libraries/readline/readline-6.3-patches.nix b/pkgs/development/libraries/readline/readline-6.3-patches.nix
-new file mode 100644
-index 000000000000..d0aaaf38f706
---- /dev/null
+index d0aaaf38f706..8593efe40ee0 100644
+--- a/pkgs/development/libraries/readline/readline-6.3-patches.nix
 +++ b/pkgs/development/libraries/readline/readline-6.3-patches.nix
-@@ -0,0 +1,12 @@
-+# Automatically generated by `update-patch-set.sh'; do not edit.
-+
-+patch: [
-+(patch "001" "0vqlj22mkbn3x42qx2iqir7capx462dhagbzdw6hwxgfxavbny8s")
-+(patch "002" "19g0l6vlfcqzwfwjj1slkmxzndjp4543hwrf26g8z216lp3h9qrr")
-+(patch "003" "0bx53k876w8vwf4h2s6brr1i46ym87gi71bh8zl89n0gn3cbshgc")
-+(patch "004" "1k2m8dg1awmjhmivdbx1c25866gfbpg0fy4845n8cw15zc3bjis5")
-+(patch "005" "0jr7c28bzn882as5i54l53bhi723s1nkvzmwlh3rj6ld4bwqhxw7")
-+(patch "006" "0mp5zgx50792gigkmjap3d0zpdv5qanii8djab7j6z69qsrpl8sw")
-+(patch "007" "1sjv9w0mglh395i6hlq3ck7wdxvi2wyddlyb2j0jwg7cmnibayad")
-+(patch "008" "11rpqhsxd132gc8455v51ma3a5zshznb0mh2p0zc5skcab7r7h1v")
-+]
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cd0b0dffff68..7544dcb07885 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1045,6 +1045,9 @@ mapAliases {
-   railway-travel = diebahn; # Added 2024-04-01
-   rambox-pro = rambox; # Added 2022-12-12
-   rapidjson-unstable = lib.warn "'rapidjson-unstable' has been renamed to 'rapidjson'" rapidjson; # Added 2024-07-28
-+  rarian = throw "rarian has been removed as unused"; # Added 2023-07-05
-+  rccl = throw "'rccl' has been replaced with 'rocmPackages.rccl'"; # Added 2023-10-08
-+  rdc = throw "'rdc' has been replaced with 'rocmPackages.rdc'"; # Added 2023-10-08
-   redocly-cli = redocly; # Added 2024-04-14
-   redpanda = redpanda-client; # Added 2023-10-14
-   redpanda-server = throw "'redpanda-server' has been removed because it was broken for a long time"; # Added 2024-06-10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be45518e6be2..f17633646be9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10937,6 +10937,8 @@ with pkgs;
+@@ -1,12 +1,12 @@
+ # Automatically generated by `update-patch-set.sh'; do not edit.
  
-   readline = readline82;
- 
-+  readline63 = callPackage ../development/libraries/readline/6.3.nix { };
-+
-   readline70 = callPackage ../development/libraries/readline/7.0.nix { };
- 
-   readline82 = callPackage ../development/libraries/readline/8.2.nix { };
+ patch: [
+-(patch "001" "0vqlj22mkbn3x42qx2iqir7capx462dhagbzdw6hwxgfxavbny8s")
+-(patch "002" "19g0l6vlfcqzwfwjj1slkmxzndjp4543hwrf26g8z216lp3h9qrr")
+-(patch "003" "0bx53k876w8vwf4h2s6brr1i46ym87gi71bh8zl89n0gn3cbshgc")
+-(patch "004" "1k2m8dg1awmjhmivdbx1c25866gfbpg0fy4845n8cw15zc3bjis5")
+-(patch "005" "0jr7c28bzn882as5i54l53bhi723s1nkvzmwlh3rj6ld4bwqhxw7")
+-(patch "006" "0mp5zgx50792gigkmjap3d0zpdv5qanii8djab7j6z69qsrpl8sw")
+-(patch "007" "1sjv9w0mglh395i6hlq3ck7wdxvi2wyddlyb2j0jwg7cmnibayad")
+-(patch "008" "11rpqhsxd132gc8455v51ma3a5zshznb0mh2p0zc5skcab7r7h1v")
++  (patch "001" "0vqlj22mkbn3x42qx2iqir7capx462dhagbzdw6hwxgfxavbny8s")
++  (patch "002" "19g0l6vlfcqzwfwjj1slkmxzndjp4543hwrf26g8z216lp3h9qrr")
++  (patch "003" "0bx53k876w8vwf4h2s6brr1i46ym87gi71bh8zl89n0gn3cbshgc")
++  (patch "004" "1k2m8dg1awmjhmivdbx1c25866gfbpg0fy4845n8cw15zc3bjis5")
++  (patch "005" "0jr7c28bzn882as5i54l53bhi723s1nkvzmwlh3rj6ld4bwqhxw7")
++  (patch "006" "0mp5zgx50792gigkmjap3d0zpdv5qanii8djab7j6z69qsrpl8sw")
++  (patch "007" "1sjv9w0mglh395i6hlq3ck7wdxvi2wyddlyb2j0jwg7cmnibayad")
++  (patch "008" "11rpqhsxd132gc8455v51ma3a5zshznb0mh2p0zc5skcab7r7h1v")
+ ]

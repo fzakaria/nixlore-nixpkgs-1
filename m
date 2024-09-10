@@ -1,24 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] waybar: include the systemd user unit
-Date: Tue, 10 Sep 2024 11:09:41 +0000
-Message-ID: <340874.c2340365525@nixpkgs.nixlore.dev>
-In-Reply-To: <340874@nixpkgs.nixlore.dev>
-References: <340874@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 11:10:52 +0000
+Message-ID: <340874.rc1751750022@nixpkgs.nixlore.dev>
+In-Reply-To: <340874.patch.a03d5e6f56fc@nixpkgs.nixlore.dev>
+References: <340874@nixpkgs.nixlore.dev> <340874.patch.a03d5e6f56fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340874#issuecomment-2340365525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340874#discussion_r1751750022
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/programs/wayland/waybar.nix b/nixos/modules/programs/wayland/waybar.nix
+> @@ -11,12 +16,6 @@ in
+> [...]
+>      environment.systemPackages = [ cfg.package ];
+> -    systemd.user.services.waybar = {
+> -      description = "Waybar as systemd service";
+> -      wantedBy = [ "graphical-session.target" ];
+> -      partOf = [ "graphical-session.target" ];
+> -      script = "${cfg.package}/bin/waybar";
+> -    };
+>    };
 
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  2 packages built:
-
-- disko
-- waybar
+We should also add `cfg.package` to `systemd.packages`

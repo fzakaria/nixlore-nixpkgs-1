@@ -1,19 +1,35 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viddy: 1.1.0 -> 1.1.2
-Date: Tue, 10 Sep 2024 11:10:52 +0000
-Message-ID: <340972.c2340367900@nixpkgs.nixlore.dev>
-In-Reply-To: <340972@nixpkgs.nixlore.dev>
-References: <340972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: include the systemd user unit
+Date: Tue, 10 Sep 2024 11:11:13 +0000
+Message-ID: <340874.r2292122838@nixpkgs.nixlore.dev>
+In-Reply-To: <340874@nixpkgs.nixlore.dev>
+References: <340874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340972#issuecomment-2340367900
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340874#pullrequestreview-2292122838
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+Final unit looks good.
 
-- viddy
+```ini
+[Unit]
+Description=Highly customizable Wayland bar for Sway and Wlroots based compositors.
+Documentation=https://github.com/Alexays/Waybar/wiki/
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=/nix/store/yar3wkz3528wb465v9axk6dj480lpdyq-waybar-0.10.4/bin/waybar
+ExecReload=kill -SIGUSR2 $MAINPID
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
+
+```

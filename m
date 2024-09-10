@@ -1,15 +1,17 @@
-From: "nebunebu" <nebunebu@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: 3.7.1 -> 3.8.0
-Date: Tue, 10 Sep 2024 00:37:46 +0000
-Message-ID: <339705.c2339389637@nixpkgs.nixlore.dev>
-In-Reply-To: <339705@nixpkgs.nixlore.dev>
-References: <339705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubecolor: 0.3.3 -> 0.4.0, and fix included packages
+Date: Tue, 10 Sep 2024 06:12:27 +0000
+Message-ID: <339640.r2291448115@nixpkgs.nixlore.dev>
+In-Reply-To: <339640@nixpkgs.nixlore.dev>
+References: <339640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339705#issuecomment-2339389637
-X-GitHub-Login: nebunebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339640#pullrequestreview-2291448115
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt adding `glib-networking` also worked for me
+Approved.
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

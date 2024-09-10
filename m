@@ -1,32 +1,15 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests: fix nixos-rebuild-specialisations test
-Date: Tue, 10 Sep 2024 14:55:32 +0000
-Message-ID: <341029.patch.1f38ed70139f@nixpkgs.nixlore.dev>
-In-Reply-To: <341029@nixpkgs.nixlore.dev>
-References: <341029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: add qtwayland to ensure wayland platform support
+Date: Tue, 10 Sep 2024 14:55:44 +0000
+Message-ID: <341028.c2341133526@nixpkgs.nixlore.dev>
+In-Reply-To: <341028@nixpkgs.nixlore.dev>
+References: <341028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341029/commits/1f38ed70139f73474113a5ee04df2a94c99717b0
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341028#issuecomment-2341133526
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://hydra.nixos.org/build/272096143
----
- nixos/tests/nixos-rebuild-specialisations.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/tests/nixos-rebuild-specialisations.nix b/nixos/tests/nixos-rebuild-specialisations.nix
-index 9192b8a8a030..ab67bbaba676 100644
---- a/nixos/tests/nixos-rebuild-specialisations.nix
-+++ b/nixos/tests/nixos-rebuild-specialisations.nix
-@@ -21,6 +21,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         pkgs.grub2
-       ];
- 
-+      system.switch.enable = true;
-+
-       virtualisation = {
-         cores = 2;
-         memorySize = 4096;
+https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1708451480

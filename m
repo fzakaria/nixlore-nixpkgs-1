@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitea: 1.22.1 -> 1.22.2
-Date: Mon, 09 Sep 2024 23:18:54 +0000
-Message-ID: <339891.c2339316145@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 02:27:08 +0000
+Message-ID: <339891.c2339484878@nixpkgs.nixlore.dev>
 In-Reply-To: <339891@nixpkgs.nixlore.dev>
 References: <339891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339891#issuecomment-2339316145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339891#issuecomment-2339484878
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you still have the store-path for hash `sha256-gXBBiDIIS0aW6qK37HcF0AuJOliblinznRVXoo6DV1s= ` in your store?
-
-By now it is probably in the go cache. When cloning directly, it is known that the results are sometimes different and none deterministic. I don't think we need to invest to much time here especially because we have security fixes in the update.
+@Ma27, ah yes that makes sense. We switched to the MS-supported MSSQL DB library, and MS does use an upper case M for their GitHub username (and go imports). As for the frontend hash change, I sadly don't have it in my store still as I rather aggressively gc on my darwin device (I need to eventually invest in more drives for my NAS as all of my devices are filling up)

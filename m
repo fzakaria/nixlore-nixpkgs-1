@@ -1,17 +1,15 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE ISO Image Writer Unstable, is broken
-Date: Tue, 10 Sep 2024 20:28:56 +0000
-Message-ID: <337352.c2341953774@nixpkgs.nixlore.dev>
-In-Reply-To: <337352@nixpkgs.nixlore.dev>
-References: <337352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.13.6 -> 3.13.7
+Date: Tue, 10 Sep 2024 22:24:15 +0000
+Message-ID: <337489.merged.1726007055@nixpkgs.nixlore.dev>
+In-Reply-To: <337489@nixpkgs.nixlore.dev>
+References: <337489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337352#issuecomment-2341953774
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337489
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you start the program from a terminal and see if it logs anything interesting?
-
-![image](https://github.com/user-attachments/assets/4d7a1855-9d5f-4172-98d8-30140727b3a5)
+Merged into master as b8f59b3d01d6f6a83b3ff1f5e267ac03a33d11f2.

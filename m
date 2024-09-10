@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcdr: 2.2.3 -> 2.2.4
-Date: Tue, 10 Sep 2024 21:20:08 +0000
-Message-ID: <341004.merged.1726003208@nixpkgs.nixlore.dev>
-In-Reply-To: <341004@nixpkgs.nixlore.dev>
-References: <341004@nixpkgs.nixlore.dev>
+Subject: Re: `pygobject3` doesn't really seem to work
+Date: Tue, 10 Sep 2024 21:27:06 +0000
+Message-ID: <341038.c2342040116@nixpkgs.nixlore.dev>
+In-Reply-To: <341038@nixpkgs.nixlore.dev>
+References: <341038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341004
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341038#issuecomment-2342040116
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e917af3ce55f1e5178e53ceb5fa4d0d6517f326.
+The `gobject-introspection` is already propagated by `pygobject3`.
+
+The PR actually narrows the propagation so that only `setupHook` part of `gobject-introspection` introspection is propagated. So it will not help you – in fact, it might break packages relying on `gobject-introspection` itself propagating `glib`.

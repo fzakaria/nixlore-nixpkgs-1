@@ -1,57 +1,94 @@
 From: "Ben Brown" <ben@demerara.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] upower: 1.90.4 -> 1.90.6
-Date: Tue, 10 Sep 2024 19:51:25 +0000
-Message-ID: <341086.patch.0bca21186b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] upower: Support Suspend and Ignore CriticalPowerActions
+Date: Tue, 10 Sep 2024 19:51:26 +0000
+Message-ID: <341086.patch.e81102472a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <341086@nixpkgs.nixlore.dev>
 References: <341086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086/commits/0bca21186b248b15dd3e0f1f9501b6c21520d4dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086/commits/e81102472a7e4dfef41dad898c9741f279b1440d
 X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/upower/upower/-/blob/v1.90.6/NEWS
 ---
- pkgs/by-name/up/upower/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/services/hardware/upower.nix | 43 ++++++++++++++++++++--
+ 1 file changed, 40 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/up/upower/package.nix b/pkgs/by-name/up/upower/package.nix
-index 5f2321bb407f..0f7dce691bcc 100644
---- a/pkgs/by-name/up/upower/package.nix
-+++ b/pkgs/by-name/up/upower/package.nix
-@@ -18,6 +18,7 @@
- , libusb1
- , glib
- , gettext
-+, polkit
- , nixosTests
- , useIMobileDevice ? true
- , libimobiledevice
-@@ -34,7 +35,7 @@ assert withDocs -> withIntrospection;
+diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
+index 43604b17e848..7b2ae8e8eee4 100644
+--- a/nixos/modules/services/hardware/upower.nix
++++ b/nixos/modules/services/hardware/upower.nix
+@@ -179,13 +179,31 @@ in
+         '';
+       };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "upower";
--  version = "1.90.4";
-+  version = "1.90.6";
++      allowRiskyCriticalPowerAction = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Enable the risky critical power actions "Suspend" and "Ignore".
++        '';
++      };
++
+       criticalPowerAction = lib.mkOption {
+-        type = lib.types.enum [ "PowerOff" "Hibernate" "HybridSleep" ];
++        type = lib.types.enum [
++          "PowerOff"
++          "Hibernate"
++          "HybridSleep"
++          "Suspend"
++          "Ignore"
++        ];
+         default = "HybridSleep";
+         description = ''
+           The action to take when `timeAction` or
+           `percentageAction` has been reached for the batteries
+-          (UPS or laptop batteries) supplying the computer
++          (UPS or laptop batteries) supplying the computer.
++
++          When set to `Suspend` or `Ignore`,
++          {option}`services.upower.allowRiskyCriticalPowerAction` must be set
++          to `true`.
+         '';
+       };
  
-   outputs = [ "out" "dev" ]
-     ++ lib.optionals withDocs [ "devdoc" ]
-@@ -45,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upower";
-     repo = "upower";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5twHuDLisVF07Y5KYwlqWMi12+p6UpARJvoBN/+tX2o=";
-+    hash = "sha256-Y3MIB6a11P00B/6E3UyoyjLLP8TIT3vM2FDO7zlBz/w=";
+@@ -193,10 +211,28 @@ in
+ 
    };
  
-   patches = lib.optionals (stdenv.hostPlatform.system == "i686-linux") [
-@@ -121,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+-
+   ###### implementation
  
-   propagatedBuildInputs = [
-     glib
-+    polkit
-   ];
+   config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion =
++          let
++            inherit (builtins) elem;
++            riskyActions = [
++              "Suspend"
++              "Ignore"
++            ];
++            riskyActionEnabled = elem cfg.criticalPowerAction riskyActions;
++          in
++          riskyActionEnabled -> cfg.allowRiskyCriticalPowerAction;
++        message = ''
++          services.upower.allowRiskyCriticalPowerAction must be true if
++          services.upower.criticalPowerAction is set to
++          '${cfg.criticalPowerAction}'.
++        '';
++      }
++    ];
  
-   mesonFlags = [
+     environment.systemPackages = [ cfg.package ];
+ 
+@@ -218,6 +254,7 @@ in
+         TimeLow = cfg.timeLow;
+         TimeCritical = cfg.timeCritical;
+         TimeAction = cfg.timeAction;
++        AllowRiskyCriticalPowerAction = cfg.allowRiskyCriticalPowerAction;
+         CriticalPowerAction = cfg.criticalPowerAction;
+       };
+     };

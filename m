@@ -1,27 +1,38 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Gancio service fixes
-Date: Tue, 10 Sep 2024 10:32:09 +0000
-Message-ID: <340782.rc1751699432@nixpkgs.nixlore.dev>
-In-Reply-To: <340782.rc1751596951@nixpkgs.nixlore.dev>
-References: <340782@nixpkgs.nixlore.dev> <340782.rc1751596951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/podman: set `preferLocalBuild` on trivial `runCommand`s
+Date: Tue, 10 Sep 2024 10:32:21 +0000
+Message-ID: <340980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340782#discussion_r1751699432
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340980
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/gancio.nix b/nixos/modules/services/web-apps/gancio.nix
-> @@ -222,8 +225,19 @@ in
-> [...]
-> +        # Set permission so that nginx can use gancio socket
-> +        # (gancio/nuxt does not support systemd socket activation)
-> +        postStart = ''
-> +          until [ -S ${cfg.settings.server.socket} ]; do
-> +            echo Waiting for ${cfg.settings.server.socket}
-> +            sleep 1
-> +          done
-> +          chmod 0660 ${cfg.settings.server.socket}
+## Description of changes
 
-Okay, going from 0600 to 0660 isn't as much ground for concern. Consider adding a small comment
+In the NixOS podman module, added `preferLocalBuild` to `runCommand`'s arguments.
+
+This does not preclude the use of substituters like `cache.nixos.org`, but ensures the trivial derivations aren't sent to distributed builders.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested `nixosTests.podman`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/340980
+base-commit: ba90d4b03bff7f64ce20600f2961b9a50eecec80

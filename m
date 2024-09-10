@@ -1,53 +1,63 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Alexandru Scvortov" <code@scvalex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livebook: 0.13.3 -> 0.14.0
-Date: Tue, 10 Sep 2024 10:44:01 +0000
-Message-ID: <340981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livebook: 0.13.3 -> 0.14.0
+Date: Tue, 10 Sep 2024 10:44:02 +0000
+Message-ID: <340981.patch.a70eab343b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <340981@nixpkgs.nixlore.dev>
+References: <340981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340981/commits/a70eab343b1b5af03700d8e2312f3d89e1f85300
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade livebook to the latest release.  [Changelog](https://github.com/livebook-dev/livebook/releases/tag/v0.14.0).
-
-Also bump the used Elixir version to 1.17 because upstream did the same in their Docker image.
-
-I tested by running the passthru tests and running locally.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/livebook/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix            | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/340981
-base-commit: ba90d4b03bff7f64ce20600f2961b9a50eecec80
+diff --git a/pkgs/servers/web-apps/livebook/default.nix b/pkgs/servers/web-apps/livebook/default.nix
+index 8e8e0b997464..b85e3d7420c2 100644
+--- a/pkgs/servers/web-apps/livebook/default.nix
++++ b/pkgs/servers/web-apps/livebook/default.nix
+@@ -1,7 +1,7 @@
+ { lib, beamPackages, makeWrapper, rebar3, elixir, erlang, fetchFromGitHub, nixosTests }:
+ beamPackages.mixRelease rec {
+   pname = "livebook";
+-  version = "0.13.3";
++  version = "0.14.0";
+ 
+   inherit elixir;
+ 
+@@ -13,13 +13,13 @@ beamPackages.mixRelease rec {
+     owner = "livebook-dev";
+     repo = "livebook";
+     rev = "v${version}";
+-    hash = "sha256-luvqH6fjovRhVQrsP00XLSQ/rjHZgUbUWmL2B5XCyKI=";
++    hash = "sha256-8z6t7AzOPS7zxNdS5+qGE1DpvhWNbHnDLCta7igA5vY=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-/U/UmNVtl7H0rdgXpibM/bYvRbio8WzVRTv4tQ7GQcY=";
++    hash = "sha256-7avxuqbZtNWgUfalbq/OtggmUI/4QK+S792iqcCjRHM=";
+   };
+ 
+   postInstall = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac6998c1f8f2..c10a6cfe1c0a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3793,8 +3793,8 @@ with pkgs;
+   lesspass-cli = callPackage ../tools/security/lesspass-cli { };
+ 
+   livebook = callPackage ../servers/web-apps/livebook {
+-    elixir = elixir_1_16;
+-    beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_16; });
++    elixir = elixir_1_17;
++    beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_17; });
+   };
+ 
+   lsix = callPackage ../tools/graphics/lsix { };

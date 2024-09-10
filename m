@@ -1,21 +1,27 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fireplace: init at 0-unstable-2020-02-02
-Date: Tue, 10 Sep 2024 11:03:10 +0000
-Message-ID: <340389.c2340351738@nixpkgs.nixlore.dev>
-In-Reply-To: <340389@nixpkgs.nixlore.dev>
-References: <340389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.haralyzer: init at 2.4.1
+Date: Tue, 10 Sep 2024 12:06:36 +0000
+Message-ID: <340315.rc1751823162@nixpkgs.nixlore.dev>
+In-Reply-To: <340315.rc1751724976@nixpkgs.nixlore.dev>
+References: <340315@nixpkgs.nixlore.dev> <340315.rc1751724976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340389#issuecomment-2340351738
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340315#discussion_r1751823162
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thank you for a great review @eclairevoyant!
-> 
-> as per @eclairevoyant
-> 
-> > Also please change the PR title and commit message to fireplace: init at 0-unstable-2020-02-02
+> diff --git a/pkgs/development/python-modules/haralyzer/default.nix b/pkgs/development/python-modules/haralyzer/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  buildPythonPackage,
+> +
+> +  # build-system
+> +  setuptools,
+> +
+> +  # dependencies
+> +  python-dateutil,
+> +  python3Packages,
 
-Done!
+Good catch, done.

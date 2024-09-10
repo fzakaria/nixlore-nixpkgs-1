@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: fix nixos-rebuild-specialisations test
-Date: Tue, 10 Sep 2024 15:01:52 +0000
-Message-ID: <341029.c2341165637@nixpkgs.nixlore.dev>
-In-Reply-To: <341029@nixpkgs.nixlore.dev>
-References: <341029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 0.27.4 -> 0.27.5
+Date: Tue, 10 Sep 2024 15:01:55 +0000
+Message-ID: <341022.r2292804584@nixpkgs.nixlore.dev>
+In-Reply-To: <341022@nixpkgs.nixlore.dev>
+References: <341022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341029#issuecomment-2341165637
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341022#pullrequestreview-2292804584
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry!
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

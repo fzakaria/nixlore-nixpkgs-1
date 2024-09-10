@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't login to sync in LibreWolf
-Date: Sun, 25 Aug 2024 04:27:31 +0000
-Message-ID: <304575.closed.1724560051@nixpkgs.nixlore.dev>
-In-Reply-To: <304575@nixpkgs.nixlore.dev>
-References: <304575@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: limine
+Date: Tue, 10 Sep 2024 09:55:03 +0000
+Message-ID: <304746.c2340204429@nixpkgs.nixlore.dev>
+In-Reply-To: <304746@nixpkgs.nixlore.dev>
+References: <304746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304575
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304746#issuecomment-2340204429
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll look into it and hopefully find a pragamatic solution soon

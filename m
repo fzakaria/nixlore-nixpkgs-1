@@ -1,15 +1,15 @@
-From: "lytedev" <lytedev@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jinja-lsp: init at 0.1.81
-Date: Tue, 10 Sep 2024 18:55:56 +0000
-Message-ID: <338003.closed.1725994556@nixpkgs.nixlore.dev>
-In-Reply-To: <338003@nixpkgs.nixlore.dev>
-References: <338003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swig: swig3 -> swig4
+Date: Tue, 10 Sep 2024 20:01:05 +0000
+Message-ID: <337624.c2341908203@nixpkgs.nixlore.dev>
+In-Reply-To: <337624@nixpkgs.nixlore.dev>
+References: <337624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338003
-X-GitHub-Login: lytedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337624#issuecomment-2341908203
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bcdarwin The `staging-next` cycle was merged, and if there were any regressions caused by this we didn’t notice them :) Hopefully we can get rid of `swig3` soon.

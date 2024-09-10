@@ -1,29 +1,33 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases.*.withOptions
-Date: Tue, 10 Sep 2024 00:30:49 +0000
-Message-ID: <339195.rc1751088916@nixpkgs.nixlore.dev>
-In-Reply-To: <339195.rc1750461316@nixpkgs.nixlore.dev>
-References: <339195@nixpkgs.nixlore.dev> <339195.rc1750461316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] modules/virtualisation: add shared options, merge various diskSize options
+Date: Tue, 10 Sep 2024 00:57:04 +0000
+Message-ID: <339535.c2339405707@nixpkgs.nixlore.dev>
+In-Reply-To: <339535@nixpkgs.nixlore.dev>
+References: <339535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#discussion_r1751088916
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339535#issuecomment-2339405707
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -613,11 +614,13 @@ in
-> [...]
-> +                pg-str = s: "'${builtins.replaceStrings ["'"] ["''"] s}'";
->                  name = database.name;
->                  options = lib.mapAttrsToList (k: v: "${k} = ${
-> -                  if toLower k == "owner" then "\\\"${v}\\\""
-> -                  else if toLower k == "template" then "${v}"
-> -                  else "'${v}'"
-> +                  if elem (toLower k) ["owner" "template" "tablespace"] then (pg-ident v)
-> +                  else if elem (toLower k) ["connection limit" "oid"] then "${v}" # int
+This broke all nixos tests and has as such become a channel blocker.
 
-> This needs a test
+```
+❯ nom-build -A nixosTests.installer
+error:
+       … while evaluating the attribute 'drvPath'
+         at /home/hexa/git/nixos/staging/lib/customisation.nix:365:7:
+          364|     in commonAttrs // {
+          365|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          366|       outPath = assert condition; drv.outPath;
 
-So how should we test it ?
+       … while evaluating 'strict' to select 'drvPath' on it
+         at /builtin/derivation.nix:1:552:
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error:
+       Failed assertions:
+       - Setting virtualisation.diskSize to `auto` is not supported by the current image build or vm runner; use an explicit size.

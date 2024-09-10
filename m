@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-09-01
-Date: Tue, 10 Sep 2024 05:46:38 +0000
-Message-ID: <338840.merged.1725947198@nixpkgs.nixlore.dev>
-In-Reply-To: <338840@nixpkgs.nixlore.dev>
-References: <338840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iso-image: Compress squashfs with zstd 19
+Date: Tue, 10 Sep 2024 06:41:33 +0000
+Message-ID: <338652.c2339797741@nixpkgs.nixlore.dev>
+In-Reply-To: <338652@nixpkgs.nixlore.dev>
+References: <338652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338840
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338652#issuecomment-2339797741
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28e9b6d60ffd048dbbfbce525f8ab5bd726a22c3.
+Thank you @ElvishJerricco for your investigation. Could the same argument be made for the netboot variant?
+
+https://github.com/NixOS/nixpkgs/blob/28108159e3ac34437a49c74f59eb225549f08b4c/nixos/modules/installer/netboot/netboot.nix#L11-L17
+
+That variant is also used, when doing a kexec.

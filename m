@@ -1,17 +1,31 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "truearken" <truearken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.45.0 -> 2.45.1
-Date: Tue, 10 Sep 2024 08:18:21 +0000
-Message-ID: <340892.r2291713620@nixpkgs.nixlore.dev>
-In-Reply-To: <340892@nixpkgs.nixlore.dev>
-References: <340892@nixpkgs.nixlore.dev>
+Subject: Package request: nodePackages.@ui5/cli
+Date: Tue, 10 Sep 2024 08:19:21 +0000
+Message-ID: <340952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340892#pullrequestreview-2291713620
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340952
+X-GitHub-Login: truearken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: cideM <cideM@users.noreply.github.com>
+OpenUI5 Tooling CLI from SAP
+
+**Metadata**
+
+* homepage URL: https://sap.github.io/ui5-tooling/stable/pages/CLI/
+* source URL: https://www.npmjs.com/package/@ui5/cli
+* license: Apache-2.0 license
+* platforms: node
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/340952

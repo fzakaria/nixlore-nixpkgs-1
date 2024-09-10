@@ -1,15 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Tue, 10 Sep 2024 16:23:10 +0000
-Message-ID: <341043.c2341418210@nixpkgs.nixlore.dev>
-In-Reply-To: <341043@nixpkgs.nixlore.dev>
-References: <341043@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_nixVersions.nix=5F2=5F24:_2.24.5_=E2=86=92_2.24?= =?utf-8?q?.6,_nixVersions.latest:_nix=5F2=5F23_=E2=86=92_nix=5F2=5F24?=
+Date: Tue, 10 Sep 2024 16:24:55 +0000
+Message-ID: <341007.merged.1725985495@nixpkgs.nixlore.dev>
+In-Reply-To: <341007@nixpkgs.nixlore.dev>
+References: <341007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341043#issuecomment-2341418210
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341007
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hzeller do you have any idea about this? it is weird that `version.h` is missing in the nix store in the log.
+Merged into master as 12143360d0aa05d0ad9c64d28d72f1051081ff79.

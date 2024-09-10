@@ -1,12 +1,12 @@
 From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feat: added thrift language server 0.2.1
-Date: Tue, 10 Sep 2024 08:41:30 +0000
-Message-ID: <340773.rc1751528069@nixpkgs.nixlore.dev>
+Date: Tue, 10 Sep 2024 08:43:56 +0000
+Message-ID: <340773.rc1751531786@nixpkgs.nixlore.dev>
 In-Reply-To: <340773.rc1751389172@nixpkgs.nixlore.dev>
 References: <340773@nixpkgs.nixlore.dev> <340773.rc1751389172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#discussion_r1751528069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340773#discussion_r1751531786
 X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    mv $out/bin/thrift-ls $out/bin/thriftls
 
-Renaming the binary to match behavior of upstream. 
-If we don't change the name then the binary will work for users with nvim lsp-config
+If you are open to it I can create a PR with the fix and add myself as a maintainer. 
+The binary is compiled with a different output name:
+https://github.com/joyme123/thrift-ls/blob/main/Makefile

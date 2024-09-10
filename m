@@ -1,21 +1,27 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtscrcpy: init at 2.2.1
-Date: Tue, 10 Sep 2024 16:57:33 +0000
-Message-ID: <340257.c2341488480@nixpkgs.nixlore.dev>
-In-Reply-To: <340257@nixpkgs.nixlore.dev>
-References: <340257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
+Date: Tue, 10 Sep 2024 17:04:37 +0000
+Message-ID: <340077.rc1752337772@nixpkgs.nixlore.dev>
+In-Reply-To: <340077.rc1752239270@nixpkgs.nixlore.dev>
+References: <340077@nixpkgs.nixlore.dev> <340077.rc1752239270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340257#issuecomment-2341488480
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#discussion_r1752337772
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > There is an issue preventing the build from happening, it affects my system and github CI. Apparently the submodule `QtScrcpyCore`, from the repo [barry-ran/QtScrcpyCore](https://github.com/barry-ran/QtScrcpyCore) cannot be cloned, giving this error
-> 
-> See #195117. The best option here would be manually copying that repo to store, since we don't have a lot of submodules. I'll try to fix `fetchgit`.
-> 
-> edit: [#195117 (comment)](https://github.com/NixOS/nixpkgs/issues/195117#issuecomment-1410398050) would be fine.
+> diff --git a/pkgs/by-name/sd/SDL2/package.nix b/pkgs/by-name/sd/SDL2/package.nix
+> @@ -160,15 +159,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    configureFlags =
+>      [ "--disable-oss" ]
+>      ++ lib.optional (!x11Support) "--without-x"
+>      ++ lib.optional alsaSupport "--with-alsa-prefix=${alsa-lib.out}/lib"
+>      ++ lib.optional stdenv.hostPlatform.isWindows "--disable-video-opengles"
+>      ++ lib.optional stdenv.isDarwin "--disable-sdltest";
+>  
+> +  dontDisableStatic = if withStatic then 1 else 0;
 
-Cool, the solution in the provided issue works perfectly. My question is just if this would be a temporary fix to keep until the issue has been resolved properly
+Outdated - done.

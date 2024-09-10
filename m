@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] microcode-intel: 20240813 -> 20240910
-Date: Tue, 10 Sep 2024 22:51:30 +0000
-Message-ID: <341102.merged.1726008690@nixpkgs.nixlore.dev>
-In-Reply-To: <341102@nixpkgs.nixlore.dev>
-References: <341102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
+Date: Tue, 10 Sep 2024 22:56:02 +0000
+Message-ID: <341072.rc1752904535@nixpkgs.nixlore.dev>
+In-Reply-To: <341072.patch.d856c0374dde@nixpkgs.nixlore.dev>
+References: <341072@nixpkgs.nixlore.dev> <341072.patch.d856c0374dde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341102
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#discussion_r1752904535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 79a31ab9500bc2a504e5043cfafa4addf5c3b3b4.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -896,6 +893,22 @@ in
+>            '';
+>        };
+>  
+> +      typesHashMaxSize = mkOption {
+> +        type = types.ints.positive;
+> +        default = if cfg.defaultMimeTypes == "${pkgs.mailcap}/etc/nginx/mime.types" then 2688 else 1024;
+
+I think we should move this into a let in and deduplicate with the other option to prevent it accidentally getting out of date.

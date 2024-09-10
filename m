@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4-layer-shell: 1.0.2 -> 1.0.3
-Date: Tue, 10 Sep 2024 17:39:40 +0000
-Message-ID: <341016.merged.1725989980@nixpkgs.nixlore.dev>
-In-Reply-To: <341016@nixpkgs.nixlore.dev>
-References: <341016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-patchelf: refactor structuredAttrs support
+Date: Tue, 10 Sep 2024 17:40:39 +0000
+Message-ID: <340858.rc1752402014@nixpkgs.nixlore.dev>
+In-Reply-To: <340858.rc1751449166@nixpkgs.nixlore.dev>
+References: <340858@nixpkgs.nixlore.dev> <340858.rc1751449166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341016
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340858#discussion_r1752402014
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0abf6a1549b1285b2b03feaad711e3bb1447d968.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -409,8 +409,10 @@ concatTo() {
+>                          # Reproduces https://github.com/NixOS/nixpkgs/pull/318614/files#diff-7c7ca80928136cfc73a02d5b28350bd900e331d6d304857053ffc9f7beaad576L359
+>                          targetref+=( ${nameref+"${nameref[@]}"} )
+>                      else
+> +                        set -o noglob
+>                          # shellcheck disable=SC2206
+>                          targetref+=( ${nameref-} )
+> +                        set +o noglob
+
+> You can use local - to make shell options local to the function call.
+
+Exactly what I wanted, but didn't know how to do. Thanks!

@@ -1,36 +1,30 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers: add sanana
-Date: Tue, 10 Sep 2024 19:52:03 +0000
-Message-ID: <341087.patch.7c3d1d6ccf0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] limine: add sanana as maintainer
+Date: Tue, 10 Sep 2024 19:52:04 +0000
+Message-ID: <341087.patch.67ff8244c317@nixpkgs.nixlore.dev>
 In-Reply-To: <341087@nixpkgs.nixlore.dev>
 References: <341087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087/commits/7c3d1d6ccf0a88197bc249194ede3c4344f48544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087/commits/67ff8244c3175b510b53b89eaaf671fc2c6fa2c6
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/li/limine/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 26cecd9d0dda..953e9d09d3d2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18592,6 +18592,13 @@
-     githubId = 34161949;
-     keys = [ { fingerprint = "155C F413 0129 C058 9A5F  5524 3658 73F2 F0C6 153B"; } ];
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index 59618561a94b..a12d2d733eef 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -70,6 +70,7 @@ stdenv.mkDerivation {
+     maintainers = [
+       maintainers._48cf
+       maintainers.phip1611
++      maintainers.sanana
+       maintainers.surfaceflinger
+     ];
    };
-+  sanana = {
-+    email = "asya@waifu.club";
-+    github = "AsyaTheAbove";
-+    githubId = 40492846;
-+    keys = [ { fingerprint = "B766 7717 1644 5ABC DE82  94AA 4679 BF7D CC04 4783"; } ];
-+    name = "sanana the skenana";
-+  };
-   sander = {
-     email = "s.vanderburg@tudelft.nl";
-     github = "svanderburg";

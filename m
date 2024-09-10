@@ -1,15 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
-Date: Tue, 10 Sep 2024 13:45:15 +0000
-Message-ID: <340881.c2340851245@nixpkgs.nixlore.dev>
-In-Reply-To: <340881@nixpkgs.nixlore.dev>
-References: <340881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pg-semver: init at 0.40.0
+Date: Tue, 10 Sep 2024 13:45:17 +0000
+Message-ID: <341014.rc1752010430@nixpkgs.nixlore.dev>
+In-Reply-To: <341014.patch.60533972eca4@nixpkgs.nixlore.dev>
+References: <341014@nixpkgs.nixlore.dev> <341014.patch.60533972eca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340881#issuecomment-2340851245
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#discussion_r1752010430
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. I was always under the assumption that you need an update script for it to work properly. On the other hand, without an update script, a human can't manually run `nix-shell maintainers/scripts/update.nix --argstr package <attr>`
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  version = "0.40.0";
+> +
+> +  buildInputs = [ postgresql ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "theory";
+> +    repo = "pg-semver";
+> +    rev = "v${version}";
+
+```suggestion
+    rev = "refs/tags/v${finalAttrs.version}";
+```

@@ -1,31 +1,18 @@
-From: "kd2flz" <kd2flz@users.noreply.github.com>
+From: "nyanmisaka" <nyanmisaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: realmd
-Date: Mon, 09 Sep 2024 19:26:52 +0000
-Message-ID: <303144.c2338910517@nixpkgs.nixlore.dev>
-In-Reply-To: <303144@nixpkgs.nixlore.dev>
-References: <303144@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg > 6.0 should have oneVPL enabled
+Date: Tue, 10 Sep 2024 08:25:28 +0000
+Message-ID: <303074.c2339999636@nixpkgs.nixlore.dev>
+In-Reply-To: <303074@nixpkgs.nixlore.dev>
+References: <303074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303144#issuecomment-2338910517
-X-GitHub-Login: kd2flz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303074#issuecomment-2339999636
+X-GitHub-Login: nyanmisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's good news, thanks for the work on this.
+@Atemu
+FYI the [LibVPL](https://github.com/intel/libvpl) is just a loader that selects the appropriate runtime version automatically based on the generation of the Intel GPU - [MediaSDK runtime](https://github.com/Intel-Media-SDK/MediaSDK) for 10th Gen and older, and [VPL runtime](https://github.com/intel/vpl-gpu-rt) for 11th Gen and newer. To be compatible with both old and new GPUs, just make sure both runtimes are installed at the same time, which will not break anything.
 
-David Rhoads
-________________________________
-From: Anthony Roussel ***@***.***>
-Sent: Monday, September 9, 2024 15:02
-To: NixOS/nixpkgs
-Cc: David Rhoads; Mention
-Subject: Re: [NixOS/nixpkgs] Module request: realmd (Issue #303144)
-
-Hello @kd2flz<https://github.com/kd2flz>!
-Yes good news, these PRs to prepare the work on Samba AD DC are now merged.
-I am working on the Samba AD DC NixOS module (domain provision) which is required to test the realmd NixOS module.
-
-—
-Reply to this email directly, view it on GitHub<https://github.com/NixOS/nixpkgs/issues/303144#issuecomment-2338869009>, or unsubscribe<https://github.com/notifications/unsubscribe-auth/ALGVCJEM7ZM2MXYDEZ6PYWTZVXWEPAVCNFSM6AAAAABGAWD25CVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDGMZYHA3DSMBQHE>.
-You are receiving this because you were mentioned.Message ID: ***@***.***>
+Without VPL enabled, the `av1_qsv` hardware encoder in FFmpeg is not available.

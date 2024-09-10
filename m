@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] route-detect: init at 0.8.0
-Date: Tue, 10 Sep 2024 18:06:10 +0000
-Message-ID: <341070.c2341649314@nixpkgs.nixlore.dev>
-In-Reply-To: <341070@nixpkgs.nixlore.dev>
-References: <341070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] splice.nix: inherit from lib
+Date: Tue, 10 Sep 2024 18:11:59 +0000
+Message-ID: <341067.rc1752466481@nixpkgs.nixlore.dev>
+In-Reply-To: <341067.patch.a6bed593ee26@nixpkgs.nixlore.dev>
+References: <341067@nixpkgs.nixlore.dev> <341067.patch.a6bed593ee26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341070#issuecomment-2341649314
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067#discussion_r1752466481
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341070` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+> @@ -102,7 +116,7 @@ let
+>      , pkgsHostTarget
+>      , pkgsTargetTarget
+>      } @ args:
+> -    if actuallySplice then spliceReal args else pkgsHostTarget;
+> +    if true then spliceReal args else pkgsHostTarget;
 
-  2 packages built:
-
-- route-detect
-- route-detect.dist
+This isn't intentional, right?

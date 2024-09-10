@@ -1,17 +1,29 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
-Date: Tue, 10 Sep 2024 21:51:47 +0000
-Message-ID: <341058.c2342071539@nixpkgs.nixlore.dev>
-In-Reply-To: <341058@nixpkgs.nixlore.dev>
-References: <341058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steamvr: init
+Date: Tue, 10 Sep 2024 21:55:05 +0000
+Message-ID: <341095.rc1752775768@nixpkgs.nixlore.dev>
+In-Reply-To: <341095.rc1752744319@nixpkgs.nixlore.dev>
+References: <341095@nixpkgs.nixlore.dev> <341095.rc1752744319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#issuecomment-2342071539
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341095#discussion_r1752775768
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm.. the installer tests failing according to ofborg seem to run fine locally and as it's a timeout, maybe hydra is overburdened or so? :thinking: 
+> diff --git a/pkgs/build-support/fetchsteam/default.nix b/pkgs/build-support/fetchsteam/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  manifest,
+> +  branch ? null,
+> +  language ? null,
+> +  lowViolence ? false,
+> +  fileList ? [ ],
+> +  fileListRegex ? false,
+> +  debug ? false,
+> +  hash ? lib.fakeHash,
 
-`nom-build -A nixosTests.installer.bcachefsSimple -A nixosTests.installer.clevisBcachefs -A nixosTests` needs almost 8 minutes on a rather beefy server, doing nothing else. But it finishes successfully.
+I don't think the added complexity of doing it that way is particularly worth it. Those fetchers probably predate `lib.fakeHash`, so they chose the way that was simpler back then.
+
+If you want to block on this, I'll change it, but I'd strongly prefer to keep it this way.

@@ -1,15 +1,15 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Faster SquashFS decompression of Nix Store
-Date: Wed, 11 Sep 2024 16:54:01 +0000
-Message-ID: <341149.c2344184413@nixpkgs.nixlore.dev>
-In-Reply-To: <341149@nixpkgs.nixlore.dev>
-References: <341149@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python-pymssql
+Date: Wed, 11 Sep 2024 16:54:08 +0000
+Message-ID: <341194.c2344184854@nixpkgs.nixlore.dev>
+In-Reply-To: <341194@nixpkgs.nixlore.dev>
+References: <341194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341149#issuecomment-2344184413
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341194#issuecomment-2344184854
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test boot.biosCdrom
+...wait, this has already been sorted in #334385, I'm just not running a release that has that package. Thank you!

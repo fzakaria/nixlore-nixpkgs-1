@@ -1,61 +1,46 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3.pkgs.datafusion: clean up `typing-extensions` dependency specification
-Date: Wed, 11 Sep 2024 09:47:43 +0000
-Message-ID: <341169.patch.ff2743051025@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3.pkgs.duckdb-engine: disable tests that are incompatible with duckdb 1.1.1
+Date: Wed, 11 Sep 2024 09:47:44 +0000
+Message-ID: <341169.patch.1ee444ada4db@nixpkgs.nixlore.dev>
 In-Reply-To: <341169@nixpkgs.nixlore.dev>
 References: <341169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169/commits/ff2743051025a92000cea92142dc31046ebb11f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169/commits/1ee444ada4db7b0cfa5106a5f07ab19f4d3f3600
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datafusion/default.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/duckdb-engine/default.nix           | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index b7c68f839e87..96ac76d17530 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -12,6 +12,7 @@
-   Security,
-   SystemConfiguration,
-   typing-extensions,
-+  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+index 1a560f24f770..cf5b3ed3568d 100644
+--- a/pkgs/development/python-modules/duckdb-engine/default.nix
++++ b/pkgs/development/python-modules/duckdb-engine/default.nix
+@@ -5,6 +5,7 @@
+   pytestCheckHook,
+   pythonAtLeast,
+   pythonOlder,
++  python,
+   duckdb,
+   hypothesis,
+   pandas,
+@@ -63,6 +64,15 @@ buildPythonPackage rec {
+     "duckdb_engine/tests/test_datatypes.py"
+   ];
  
- let
-@@ -19,16 +20,16 @@ let
-     name = "arrow-testing";
-     owner = "apache";
-     repo = "arrow-testing";
--    rev = "5bab2f264a23f5af68f69ea93d24ef1e8e77fc88";
--    hash = "sha256-Pxx8ohUpXb5u1995IvXmxQMqWiDJ+7LAll/AjQP7ph8=";
-+    rev = "4d209492d514c2d3cb2d392681b9aa00e6d8da1c";
-+    hash = "sha256-IkiCbuy0bWyClPZ4ZEdkEP7jFYLhM7RCuNLd6Lazd4o=";
-   };
++  disabledTests = [
++    # incompatible with duckdb 1.1.1
++    "test_with_cache"
++  ] ++ lib.optionals (python.pythonVersion == "3.11") [
++    # incompatible with duckdb 1.1.1
++    "test_all_types_reflection"
++    "test_nested_types"
++  ];
++
+   pythonImportsCheck = [ "duckdb_engine" ];
  
-   parquet-testing = fetchFromGitHub {
-     name = "parquet-testing";
-     owner = "apache";
-     repo = "parquet-testing";
--    rev = "e13af117de7c4f0a4d9908ae3827b3ab119868f3";
--    hash = "sha256-rVI9zyk9IRDlKv4u8BeMb0HRdWLfCpqOlYCeUdA7BB8=";
-+    rev = "50af3d8ce206990d81014b1862e5ce7380dc3e08";
-+    hash = "sha256-edyv/r5olkj09aHtm8LHZY0b3jUtLNUcufwI41qKYaY=";
-   };
- in
- 
-@@ -66,8 +67,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     pyarrow
--    typing-extensions
--  ];
-+  ] ++ lib.optionals (pythonOlder "3.13") [ typing-extensions ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+   meta = with lib; {

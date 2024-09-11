@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom quits immediately with `INTERPRETER PANIC - Unable to load font`
-Date: Wed, 11 Sep 2024 14:30:51 +0000
-Message-ID: <341200.c2343849402@nixpkgs.nixlore.dev>
-In-Reply-To: <341200@nixpkgs.nixlore.dev>
-References: <341200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 14:34:17 +0000
+Message-ID: <341146.c2343858509@nixpkgs.nixlore.dev>
+In-Reply-To: <341146@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341200#issuecomment-2343849402
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2343858509
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea. I have tested 404-Life_not_found.zblorb from https://ifarchive.org/indexes/if-archive/games/zcode/ and found no issue.
+Could you post logs for `lua53Packages.sqlite` on darwin so I could look into the fail, please? I don't have any mac system to run build myself

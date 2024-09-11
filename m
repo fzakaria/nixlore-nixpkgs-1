@@ -1,19 +1,21 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wakapi: 2.11.2 -> 2.12.0; modernize
-Date: Wed, 11 Sep 2024 20:20:12 +0000
-Message-ID: <340779.r2298540549@nixpkgs.nixlore.dev>
-In-Reply-To: <340779@nixpkgs.nixlore.dev>
-References: <340779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-patchelf: refactor structuredAttrs support
+Date: Wed, 11 Sep 2024 20:25:33 +0000
+Message-ID: <340858.c2344636639@nixpkgs.nixlore.dev>
+In-Reply-To: <340858@nixpkgs.nixlore.dev>
+References: <340858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340779#pullrequestreview-2298540549
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340858#issuecomment-2344636639
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > The Zig build hook appears to have been broken by these changes.
+> 
+> Do you mean the autoPatchelfHook ones specifically, or a previous PR @jcollie?
 
-Tested on x86_64-linux
+I'm not exactly sure which PR broke what, but I see this now when trying to build a Zig package:
 
-Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>
+```/nix/store/3bwyb6sw8qzir9prnh3609anzw9nvp6g-zig-hook/nix-support/setup-hook: line 15: concatTo: command not found```

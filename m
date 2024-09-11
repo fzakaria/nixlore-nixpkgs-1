@@ -1,36 +1,66 @@
-From: "Matteo Pacini" <m@matteopacini.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/91] swiftlint: 0.56.1 -> 0.57.0
-Date: Wed, 11 Sep 2024 15:13:08 +0000
-Message-ID: <341208.patch.5d569f0bf31e@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/91] music-assistant: 2.2.2 -> 2.2.3
+Date: Wed, 11 Sep 2024 15:13:09 +0000
+Message-ID: <341208.patch.d699dd0f075b@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/5d569f0bf31e22170d1ed2effee6c3673ec57a60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/d699dd0f075b1f6b1c4c63c61f6d735685e9a158
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/music-assistant/server/releases/tag/2.2.3
 ---
- pkgs/by-name/sw/swiftlint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/music-assistant/frontend.nix  | 4 ++--
+ pkgs/by-name/mu/music-assistant/package.nix   | 2 +-
+ pkgs/by-name/mu/music-assistant/providers.nix | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sw/swiftlint/package.nix b/pkgs/by-name/sw/swiftlint/package.nix
-index defd4f4ffc3c..7ea7c372a069 100644
---- a/pkgs/by-name/sw/swiftlint/package.nix
-+++ b/pkgs/by-name/sw/swiftlint/package.nix
-@@ -7,11 +7,11 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "swiftlint";
--  version = "0.56.1";
-+  version = "0.57.0";
+diff --git a/pkgs/by-name/mu/music-assistant/frontend.nix b/pkgs/by-name/mu/music-assistant/frontend.nix
+index 6b06397a5dbe..8bfd8d2da10e 100644
+--- a/pkgs/by-name/mu/music-assistant/frontend.nix
++++ b/pkgs/by-name/mu/music-assistant/frontend.nix
+@@ -6,12 +6,12 @@
  
-   src = fetchurl {
-     url = "https://github.com/realm/SwiftLint/releases/download/${version}/portable_swiftlint.zip";
--    hash = "sha256-EEOEKwZsLOdSdf24uj1oN6uyY4Ox+HIkClXIJ1d+wpk=";
-+    hash = "sha256-m1+5hPze016ryyoQrs8CCbcLjWY3ONMn4Zgh6sReuBA=";
+ buildPythonPackage rec {
+   pname = "music-assistant-frontend";
+-  version = "2.8.9";
++  version = "2.8.12";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vXdBqMe5+GfB2D9G1YceUJ0ksqQAtUktpYrJgDZcBGU=";
++    hash = "sha256-QqjryLHEpsdcZkIu/QmrQ0t9u4PysnE7FTXsIWBz7tk=";
    };
  
-   dontPatch = true;
+   postPatch = ''
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index 531e0b00a215..3435e3e5b916 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -24,7 +24,7 @@ in
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "music-assistant";
+-  version = "2.2.2";
++  version = "2.2.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+index 0495e794b714..18a2d175c50c 100644
+--- a/pkgs/by-name/mu/music-assistant/providers.nix
++++ b/pkgs/by-name/mu/music-assistant/providers.nix
+@@ -1,7 +1,7 @@
+ # Do not edit manually, run ./update-providers.py
+ 
+ {
+-  version = "2.2.2";
++  version = "2.2.3";
+   providers = {
+     airplay = [
+     ];

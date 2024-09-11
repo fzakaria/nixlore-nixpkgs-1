@@ -1,37 +1,51 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.plotly: 5.23.0 -> 5.24.0
-Date: Wed, 11 Sep 2024 03:42:02 +0000
-Message-ID: <341141.patch.ffb79889e910@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.plotly: switch to fetchFromGitHub
+Date: Wed, 11 Sep 2024 03:42:03 +0000
+Message-ID: <341141.patch.fcfb2f3d4d4a@nixpkgs.nixlore.dev>
 In-Reply-To: <341141@nixpkgs.nixlore.dev>
 References: <341141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341141/commits/ffb79889e9105affcf09e0a3f7e141520f831185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341141/commits/fcfb2f3d4d4a76c8e86e39189427a6a7038d0138
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/plotly/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 38b4ed40dca2..c556d0a97c3c 100644
+index c556d0a97c3c..5b65c4f4839b 100644
 --- a/pkgs/development/python-modules/plotly/default.nix
 +++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "plotly";
--  version = "5.23.0";
-+  version = "5.24.0";
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   packaging,
+   tenacity,
+@@ -13,12 +13,16 @@ buildPythonPackage rec {
+   version = "5.24.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ieV9ADoRYwOjTeZwCGI5E2fdVkIiq3H4Ux33Ann8AZM=";
-+    hash = "sha256-6un09URIaCRCySwelxSOOtDFLwz4Ywbht22rokrdVUo=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-6un09URIaCRCySwelxSOOtDFLwz4Ywbht22rokrdVUo=";
++  src = fetchFromGitHub {
++    owner = "plotly";
++    repo = "plotly.py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-frSUybQxst4wG8g8U43Nay9dYCUXuR3dBealwPVyFdI=";
    };
  
    postPatch = ''
++    cd packages/python/plotly
++
+     substituteInPlace pyproject.toml \
+       --replace-fail "\"jupyterlab~=3.0;python_version>='3.6'\"," ""
+   '';

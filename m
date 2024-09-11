@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/91] mautrix-googlechat: 0.5.1 -> 0.5.2
-Date: Wed, 11 Sep 2024 15:12:32 +0000
-Message-ID: <341208.patch.ea5283134976@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/91] ocamlPackages.cryptokit: 1.19 -> 1.20.1
+Date: Wed, 11 Sep 2024 15:12:33 +0000
+Message-ID: <341208.patch.52dc97ca376b@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/ea52831349761ed5cbec2df679bb16c6d8f1e209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/52dc97ca376b7decac3d9ab43dd4be1e7c859add
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mautrix-googlechat/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/cryptokit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mautrix-googlechat/default.nix b/pkgs/servers/mautrix-googlechat/default.nix
-index e0f5bc80b8f1..8cb0e5e537cb 100644
---- a/pkgs/servers/mautrix-googlechat/default.nix
-+++ b/pkgs/servers/mautrix-googlechat/default.nix
-@@ -7,13 +7,13 @@
- , enableSqlite ? true
- }: python3.pkgs.buildPythonApplication rec {
-   pname = "mautrix-googlechat";
--  version = "0.5.1";
-+  version = "0.5.2";
+diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
+index e104f94d13a9..157c2b420290 100644
+--- a/pkgs/development/ocaml-modules/cryptokit/default.nix
++++ b/pkgs/development/ocaml-modules/cryptokit/default.nix
+@@ -2,7 +2,7 @@
  
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "googlechat";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-a/EWz/aCkBE6XdDpmZcx2Q7/xKNwGCiZUhZc9YIIDhU=";
-+    hash = "sha256-4H+zUH0GEQ5e/9Bv0BVdf1/pXulx2ihZrhJ+jl/db+U=";
+ buildDunePackage rec {
+   pname = "cryptokit";
+-  version = "1.19";
++  version = "1.20.1";
+ 
+   minimalOCamlVersion = "4.08";
+ 
+@@ -10,7 +10,7 @@ buildDunePackage rec {
+     owner = "xavierleroy";
+     repo = "cryptokit";
+     rev = "release${lib.replaceStrings ["."] [""] version}";
+-    hash = "sha256-8RRAPFgL2pqKotc1I3fIB9q2cNi46SP8pt+0rZM+QUc=";
++    hash = "sha256-VFY10jGctQfIUVv7dK06KP8zLZHLXTxvLyTCObS+W+E=";
    };
  
-   patches = [
+   # dont do autotools configuration, but do trigger findlib's preConfigure hook

@@ -1,77 +1,72 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] protobuf: protobuf_25 -> protobuf_28
-Date: Wed, 11 Sep 2024 07:40:12 +0000
-Message-ID: <341158.patch.7cdaa0b80c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] grpc: 1.62.1 -> 1.66.1
+Date: Wed, 11 Sep 2024 07:40:13 +0000
+Message-ID: <341158.patch.7f39165cca05@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/7cdaa0b80c9da64b2acb6cc8e8f73d2f4489aaeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/7f39165cca05d34ac547b179a58f311d4f46440c
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump default protobuf from 25.4 to 28.0, as well as the corresponding
-python package.
+Diff: https://github.com/grpc/grpc/compare/v1.62.1...v1.66.1
 
-Changelog:
-https://github.com/protocolbuffers/protobuf/releases/tag/v28.0
-
-Diff: https://github.com/protocolbuffers/protobuf/compare/v25.4...v28.0
+Changelog: https://github.com/grpc/grpc/releases/tag/v1.66.1
 ---
- pkgs/development/libraries/protobuf/generic.nix | 6 ++----
- pkgs/top-level/all-packages.nix                 | 2 +-
- pkgs/top-level/python-packages.nix              | 2 +-
- 3 files changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/grpc/default.nix           |  7 ++++---
+ .../libraries/grpc/dynamic-lookup-darwin.patch        | 11 +++++++++++
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
 
-diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index 71f8e90b774a..7fcabb9f1836 100644
---- a/pkgs/development/libraries/protobuf/generic.nix
-+++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "protobuf";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     inherit hash;
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 2110755a1719..831fbe6884ad 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grpc";
+-  version = "1.62.1"; # N.B: if you change this, please update:
++  version = "1.66.1"; # N.B: if you change this, please update:
+     # pythonPackages.grpcio-tools
+     # pythonPackages.grpcio-status
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    hash = "sha256-L0bn6Bg36UKIRxznH9o4T7WXUqMwFjr8ybeQfbUi8xM=";
++    hash = "sha256-CmQUUbIYPWRS7q7OX+TmkTvoqtJAUEwhL/lev8JdB8U=";
+     fetchSubmodules = true;
    };
  
-@@ -89,9 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -40,7 +40,8 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/lopsided98/grpc/commit/a9b917666234f5665c347123d699055d8c2537b2.patch";
+       hash = "sha256-Lm0GQsz/UjBbXXEE14lT0dcRzVmCKycrlrdBJj+KLu8=";
+     })
+-  ];
++    # fix build of 1.63.0 and newer on darwin: https://github.com/grpc/grpc/issues/36654
++  ] ++ (lib.optional stdenv.hostPlatform.isDarwin ./dynamic-lookup-darwin.patch);
  
-   passthru = {
-     tests = {
--      pythonProtobuf = python3.pkgs.protobuf.override (_: {
--        protobuf = finalAttrs.finalPackage;
--      });
-+      pythonProtobuf = python3.pkgs.protobuf;
-       inherit grpc;
-     };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce1cdfdeff14..9f43ea8d398c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23147,7 +23147,7 @@ with pkgs;
- 
-   prospector = callPackage ../development/tools/prospector { };
- 
--  protobuf = protobuf_25;
-+  protobuf = protobuf_28;
- 
-   inherit
-     ({
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 079d58d61c12..b5e3f377a07b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10894,7 +10894,7 @@ self: super: with self; {
-   protobuf5 = callPackage ../development/python-modules/protobuf/default.nix { };
- 
-   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
--  protobuf = protobuf4;
-+  protobuf = protobuf5;
- 
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
- 
+   nativeBuildInputs = [ cmake pkg-config ]
+     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) grpc;
+diff --git a/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+new file mode 100644
+index 000000000000..d72ffcc72190
+--- /dev/null
++++ b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+@@ -0,0 +1,11 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 053b9e3784..0979b504da 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -38083,3 +38083,6 @@ generate_pkgconfig(
++   "-lgrpcpp_otel_plugin"
++   "-laddress_sorting -lupb_textformat_lib -lupb_json_lib -lupb_wire_lib -lupb_message_lib -lutf8_range_lib -lupb_mini_descriptor_lib -lupb_mem_lib -lupb_base_lib"
++   "grpcpp_otel_plugin.pc")
+++
+++target_link_options(upb_textformat_lib PRIVATE -Wl,-undefined,dynamic_lookup)
+++target_link_options(upb_json_lib PRIVATE -Wl,-undefined,dynamic_lookup)

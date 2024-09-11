@@ -1,34 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openimageio: update owner/repo information
-Date: Wed, 11 Sep 2024 20:10:12 +0000
-Message-ID: <341241.patch.5c5da2d248d6@nixpkgs.nixlore.dev>
-In-Reply-To: <341241@nixpkgs.nixlore.dev>
-References: <341241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove eclairevoyant
+Date: Wed, 11 Sep 2024 20:15:13 +0000
+Message-ID: <341075.c2344620405@nixpkgs.nixlore.dev>
+In-Reply-To: <341075@nixpkgs.nixlore.dev>
+References: <341075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341241/commits/5c5da2d248d603fd013a196fdb4facec293d5503
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341075#issuecomment-2344620405
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenImageIO/oiio is now redirected to https://github.com/AcademySoftwareFoundation/OpenImageIO
----
- pkgs/development/libraries/openimageio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Of course, if it was simply frustration, I'd continue, I mean I stuck around for over a year so far :slightly_smiling_face: In this case, though, I think writing up all these guidelines which turn out to not matter does a massive disservice to (especially new) contributors who try to follow them, and dissuades said contributions. I mostly stuck around because I had hope that we can actually try to improve the experience for new-to-nixpkgs contributors, not intentionally cause them confusion over the capriciousness of reviewers. So, I think my entire reason to stay doesn't make sense anymore.
 
-diff --git a/pkgs/development/libraries/openimageio/default.nix b/pkgs/development/libraries/openimageio/default.nix
-index 5e0b0cbdc04a..51c1f255c326 100644
---- a/pkgs/development/libraries/openimageio/default.nix
-+++ b/pkgs/development/libraries/openimageio/default.nix
-@@ -18,8 +18,8 @@ stdenv.mkDerivation rec {
-   version = "2.5.15.0";
- 
-   src = fetchFromGitHub {
--    owner = "OpenImageIO";
--    repo = "oiio";
-+    owner = "AcademySoftwareFoundation";
-+    repo = "OpenImageIO";
-     rev = "v${version}";
-     hash = "sha256-jtX6IDR/yFn10hf+FxM0s4St9XYxhQ1UlMAsNzOxuio=";
-   };
+Of course stepping away entirely from nixpkgs doesn't require stepping away from using nix, I have a long-running fork of nixpkgs that I use for my own configs, and in any case the packages I init'd are mostly self-maintaining due to the time I spent on update scripts for them. So, it should be alright.

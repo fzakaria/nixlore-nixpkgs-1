@@ -1,22 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
-Date: Wed, 11 Sep 2024 19:44:34 +0000
-Message-ID: <341238.c2344568113@nixpkgs.nixlore.dev>
-In-Reply-To: <341238@nixpkgs.nixlore.dev>
-References: <341238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] waycheck: 1.2.1 -> 1.3.1 and some additional TLC
+Date: Wed, 11 Sep 2024 19:55:41 +0000
+Message-ID: <341142.r2298498249@nixpkgs.nixlore.dev>
+In-Reply-To: <341142@nixpkgs.nixlore.dev>
+References: <341142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341238#issuecomment-2344568113
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341142#pullrequestreview-2298498249
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341238` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+As the one that requested the backport, +1
 
-- python311Packages.gpy
-- python311Packages.gpy.dist
-- python312Packages.gpy
-- python312Packages.gpy.dist
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

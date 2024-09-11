@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emiluaPlugins: introduce qt5 and qt6
-Date: Wed, 11 Sep 2024 16:35:40 +0000
-Message-ID: <341130.merged.1726072540@nixpkgs.nixlore.dev>
-In-Reply-To: <341130@nixpkgs.nixlore.dev>
-References: <341130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 16:38:50 +0000
+Message-ID: <341146.c2344146626@nixpkgs.nixlore.dev>
+In-Reply-To: <341146@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341130
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2344146626
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2786386d92dc6c5eccf53c6a02c75c5cc4f7de30.
+Yeah, the only thing left is dropping 2202339ee4f5cca96dd8c714777f5992295aad70, and it gets LGTM by me

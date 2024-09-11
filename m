@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: 2024_07_26.57a21d2 -> 2024_08_21.1d6142f
-Date: Wed, 11 Sep 2024 19:51:24 +0000
-Message-ID: <333621.merged.1726084284@nixpkgs.nixlore.dev>
-In-Reply-To: <333621@nixpkgs.nixlore.dev>
-References: <333621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-smartctl-exporter: fix NVMe scanning
+Date: Wed, 11 Sep 2024 22:02:03 +0000
+Message-ID: <333961.rc1755731403@nixpkgs.nixlore.dev>
+In-Reply-To: <333961.patch.bf286053f9ca@nixpkgs.nixlore.dev>
+References: <333961@nixpkgs.nixlore.dev> <333961.patch.bf286053f9ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333621
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333961#discussion_r1755731403
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f068d05e36020bb98e3b960cd60d8351f588e148.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+> @@ -236,9 +236,17 @@ let
+> [...]
+> -        "${name}-exporter" = {};
+> -      });
+> +      users.groups = mkMerge [
+> +        (mkIf (conf.group == "${name}-exporter" && !enableDynamicUser) {
+> +          "${name}-exporter" = {};
+> +        })
+> +        (mkIf (name == "smartctl") {
+> +          "smartctl-exporter-nvme-access" = {};
+
+Let's name it `smartctl-exporter-access` instead. Nothing about the group is NVME specific except that the ACL just happens to be set for NVME control devices.

@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/91] python312Packages.dissect-cstruct: 4.0 -> 4.1
-Date: Wed, 11 Sep 2024 15:12:55 +0000
-Message-ID: <341208.patch.fbc1ba046490@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/91] gopls: 0.16.1 -> 0.16.2
+Date: Wed, 11 Sep 2024 15:12:56 +0000
+Message-ID: <341208.patch.128fd810043f@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/fbc1ba046490d03a0230d1fbeecee9ad02e10982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/128fd810043f4b67fd53626181b3b47fb220f186
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect-cstruct/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/golang/tools/compare/gopls/v0.16.1...gopls/v0.16.2
 
-diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
-index e4d8f0037e5d..05127c50e84d 100644
---- a/pkgs/development/python-modules/dissect-cstruct/default.nix
-+++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
-@@ -10,7 +10,7 @@
+Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.16.2
+---
+ pkgs/by-name/go/gopls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
+index 655a6a8c1ff4..b9f44017da96 100644
+--- a/pkgs/by-name/go/gopls/package.nix
++++ b/pkgs/by-name/go/gopls/package.nix
+@@ -2,17 +2,17 @@
  
- buildPythonPackage rec {
-   pname = "dissect-cstruct";
--  version = "4.0";
-+  version = "4.1";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "gopls";
+-  version = "0.16.1";
++  version = "0.16.2";
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.cstruct";
-     rev = "refs/tags/${version}";
--    hash = "sha256-iQbHt8qhplwR/CHaDOWr/pDCZ+lPbrWDJKr3989DLDA=";
-+    hash = "sha256-8CEvn2TJTXm0t4GBG9OQo9TgSy1+sTZIusaiiGNu05M=";
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "tools";
+     rev = "gopls/v${version}";
+-    hash = "sha256-4RpQrlFj0stefVBouxyYN3Pf0PkYZ4cn4IKIskqUhVY=";
++    hash = "sha256-amy00VMUcmyjDoZ4d9/+YswfcZ+1/cGvFsA4sAmc1dA=";
    };
  
-   build-system = [
+   modRoot = "gopls";
+-  vendorHash = "sha256-D+ew0XyHRns1i9KAdV5vhCs3Uu338EujYjwU6IIZ8OY=";
++  vendorHash = "sha256-ta94xPboFtSxFeuMtPX76XiC1O7osNl4oLk64wIyyz4=";
+ 
+   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
+   ldflags = [ "-X main.version=v${version}" ];

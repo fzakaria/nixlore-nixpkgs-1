@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: add qtwayland to ensure wayland platform support
-Date: Wed, 11 Sep 2024 09:11:40 +0000
-Message-ID: <341028.c2343086297@nixpkgs.nixlore.dev>
-In-Reply-To: <341028@nixpkgs.nixlore.dev>
-References: <341028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.optuna: 3.6.1 -> 4.0.0
+Date: Wed, 11 Sep 2024 09:14:56 +0000
+Message-ID: <340935.r2296166264@nixpkgs.nixlore.dev>
+In-Reply-To: <340935@nixpkgs.nixlore.dev>
+References: <340935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341028#issuecomment-2343086297
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340935#pullrequestreview-2296166264
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could add options like that pretty easily, if there's interest.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

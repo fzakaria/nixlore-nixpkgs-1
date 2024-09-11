@@ -1,17 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swig: swig3 -> swig4
-Date: Wed, 11 Sep 2024 18:20:47 +0000
-Message-ID: <337624.c2344375881@nixpkgs.nixlore.dev>
-In-Reply-To: <337624@nixpkgs.nixlore.dev>
-References: <337624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
+Date: Wed, 11 Sep 2024 18:40:26 +0000
+Message-ID: <337781.c2344412433@nixpkgs.nixlore.dev>
+In-Reply-To: <337781@nixpkgs.nixlore.dev>
+References: <337781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337624#issuecomment-2344375881
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#issuecomment-2344412433
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy first attempt at removing from `gforth` is up in #341230.
+Result of `nixpkgs-review pr 337781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unfortunately, I'm also trying to sneak an unstable SWIG into tree via #337775.
+  1 package built:
+
+- servo

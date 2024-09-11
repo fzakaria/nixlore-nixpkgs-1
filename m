@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/91] git-town: 16.0.0 -> 16.1.1
-Date: Wed, 11 Sep 2024 15:12:52 +0000
-Message-ID: <341208.patch.70bca8e9709d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/91] nerdctl: 1.7.6 -> 1.7.7
+Date: Wed, 11 Sep 2024 15:12:53 +0000
+Message-ID: <341208.patch.126f401656cc@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/70bca8e9709d31bc221b5bd4615ef19054ab4cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/126f401656cc68954ace11e19c58032a1e5d0177
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/git-town/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-town/default.nix b/pkgs/applications/version-management/git-town/default.nix
-index 12b52ec042b8..892c856bc867 100644
---- a/pkgs/applications/version-management/git-town/default.nix
-+++ b/pkgs/applications/version-management/git-town/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
+index af9c96c6c5eb..7d27205855c4 100644
+--- a/pkgs/applications/networking/cluster/nerdctl/default.nix
++++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
+@@ -10,16 +10,16 @@
  
  buildGoModule rec {
-   pname = "git-town";
--  version = "16.0.0";
-+  version = "16.1.1";
+   pname = "nerdctl";
+-  version = "1.7.6";
++  version = "1.7.7";
  
    src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
+     owner = "containerd";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-aSnUJLoHq5byILuiNRrguawfBzL5as7u7ekAbuAmUgM=";
-+    hash = "sha256-H4FtFSI/c7UxRLZB8kz873DIN6kLUwmRZtz3+4zaR7w=";
+-    hash = "sha256-z83c8Ji0zSM1QDwjB4FwhHW6XCqG0Hb5crM3jjK46jk=";
++    hash = "sha256-GHFs8QvLcXu+DZ851TCLI7EVc9wMS5fRC4TYBXzyv3Q=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-KqWmwwQRrWoyRehuSJBnlyPQgwk5hUGk2/d0Ue/reVc=";
++  vendorHash = "sha256-5LRsT04T/CKv+YHaiM2g6giimWWXyzPju3iZuj2DfAY=";
+ 
+   nativeBuildInputs = [ makeWrapper installShellFiles ];
+ 

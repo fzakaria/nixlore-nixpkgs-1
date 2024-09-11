@@ -1,347 +1,150 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darktable: move to packages by-name
-Date: Wed, 11 Sep 2024 04:17:40 +0000
-Message-ID: <341144.patch.da07910d1ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <341144@nixpkgs.nixlore.dev>
-References: <341144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.plotly: 5.23.0 -> 5.24.0 and some TLC
+Date: Wed, 11 Sep 2024 04:22:56 +0000
+Message-ID: <341141.c2342591712@nixpkgs.nixlore.dev>
+In-Reply-To: <341141@nixpkgs.nixlore.dev>
+References: <341141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341144/commits/da07910d1ba4c18d4eb8f8409a875b8c224a5603
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341141#issuecomment-2342591712
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/darktable/default.nix            | 150 ------------------
- pkgs/by-name/da/darktable/package.nix         | 150 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +-
- 3 files changed, 151 insertions(+), 151 deletions(-)
- delete mode 100644 pkgs/applications/graphics/darktable/default.nix
- create mode 100644 pkgs/by-name/da/darktable/package.nix
+Result of `nixpkgs-review pr 341141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
-deleted file mode 100644
-index 0d19158f4476..000000000000
---- a/pkgs/applications/graphics/darktable/default.nix
-+++ /dev/null
-@@ -1,150 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, libsoup
--, graphicsmagick
--, json-glib
--, wrapGAppsHook3
--, cairo
--, cmake
--, ninja
--, curl
--, perl
--, desktop-file-utils
--, exiv2
--, glib
--, glib-networking
--, ilmbase
--, gtk3
--, intltool
--, lcms2
--, lensfun
--, libX11
--, libexif
--, libgphoto2
--, libjpeg
--, libpng
--, librsvg
--, libtiff
--, libjxl
--, openexr_3
--, osm-gps-map
--, pkg-config
--, sqlite
--, libxslt
--, openjpeg
--, pugixml
--, colord
--, colord-gtk
--, libwebp
--, libsecret
--, adwaita-icon-theme
--, SDL2
--, ocl-icd
--, pcre
--, gtk-mac-integration
--, isocodes
--, llvmPackages
--, gmic
--, libavif
--, icu
--, jasper
--, libheif
--, libaom
--, portmidi
--, lua
--}:
--
--stdenv.mkDerivation rec {
--  version = "4.8.1";
--  pname = "darktable";
--
--  src = fetchurl {
--    url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
--    sha256 = "sha256-kBsOLK7Tb7hhn99MYO37jTETS5R9MFS1xm/VXDivWZE=";
--  };
--
--  nativeBuildInputs = [ cmake ninja llvmPackages.llvm pkg-config intltool perl desktop-file-utils wrapGAppsHook3 ];
--
--  buildInputs = [
--    cairo
--    curl
--    exiv2
--    glib
--    glib-networking
--    gtk3
--    ilmbase
--    lcms2
--    lensfun
--    libexif
--    libgphoto2
--    libjpeg
--    libpng
--    librsvg
--    libtiff
--    libjxl
--    openexr_3
--    sqlite
--    libxslt
--    libsoup
--    graphicsmagick
--    json-glib
--    openjpeg
--    pugixml
--    libwebp
--    libsecret
--    SDL2
--    adwaita-icon-theme
--    osm-gps-map
--    pcre
--    isocodes
--    gmic
--    libavif
--    icu
--    jasper
--    libheif
--    libaom
--    portmidi
--    lua
--  ] ++ lib.optionals stdenv.isLinux [
--    colord
--    colord-gtk
--    libX11
--    ocl-icd
--  ] ++ lib.optional stdenv.isDarwin gtk-mac-integration
--  ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
--
--  cmakeFlags = [
--    "-DBUILD_USERMANUAL=False"
--  ] ++ lib.optionals stdenv.isDarwin [
--    "-DUSE_COLORD=OFF"
--    "-DUSE_KWALLET=OFF"
--  ];
--
--  # darktable changed its rpath handling in commit
--  # 83c70b876af6484506901e6b381304ae0d073d3c and as a result the
--  # binaries can't find libdarktable.so, so change LD_LIBRARY_PATH in
--  # the wrappers:
--  preFixup =
--    let
--      libPathEnvVar = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
--      libPathPrefix = "$out/lib/darktable" + lib.optionalString stdenv.isLinux ":${ocl-icd}/lib";
--    in
--    ''
--      for f in $out/share/darktable/kernels/*.cl; do
--        sed -r "s|#include \"(.*)\"|#include \"$out/share/darktable/kernels/\1\"|g" -i "$f"
--      done
--
--      gappsWrapperArgs+=(
--        --prefix ${libPathEnvVar} ":" "${libPathPrefix}"
--      )
--    '';
--
--  meta = with lib; {
--    description = "Virtual lighttable and darkroom for photographers";
--    homepage = "https://www.darktable.org";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ flosse mrVanDalo paperdigits freyacodes ];
--  };
--}
-diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
-new file mode 100644
-index 000000000000..0d19158f4476
---- /dev/null
-+++ b/pkgs/by-name/da/darktable/package.nix
-@@ -0,0 +1,150 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, libsoup
-+, graphicsmagick
-+, json-glib
-+, wrapGAppsHook3
-+, cairo
-+, cmake
-+, ninja
-+, curl
-+, perl
-+, desktop-file-utils
-+, exiv2
-+, glib
-+, glib-networking
-+, ilmbase
-+, gtk3
-+, intltool
-+, lcms2
-+, lensfun
-+, libX11
-+, libexif
-+, libgphoto2
-+, libjpeg
-+, libpng
-+, librsvg
-+, libtiff
-+, libjxl
-+, openexr_3
-+, osm-gps-map
-+, pkg-config
-+, sqlite
-+, libxslt
-+, openjpeg
-+, pugixml
-+, colord
-+, colord-gtk
-+, libwebp
-+, libsecret
-+, adwaita-icon-theme
-+, SDL2
-+, ocl-icd
-+, pcre
-+, gtk-mac-integration
-+, isocodes
-+, llvmPackages
-+, gmic
-+, libavif
-+, icu
-+, jasper
-+, libheif
-+, libaom
-+, portmidi
-+, lua
-+}:
-+
-+stdenv.mkDerivation rec {
-+  version = "4.8.1";
-+  pname = "darktable";
-+
-+  src = fetchurl {
-+    url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
-+    sha256 = "sha256-kBsOLK7Tb7hhn99MYO37jTETS5R9MFS1xm/VXDivWZE=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ninja llvmPackages.llvm pkg-config intltool perl desktop-file-utils wrapGAppsHook3 ];
-+
-+  buildInputs = [
-+    cairo
-+    curl
-+    exiv2
-+    glib
-+    glib-networking
-+    gtk3
-+    ilmbase
-+    lcms2
-+    lensfun
-+    libexif
-+    libgphoto2
-+    libjpeg
-+    libpng
-+    librsvg
-+    libtiff
-+    libjxl
-+    openexr_3
-+    sqlite
-+    libxslt
-+    libsoup
-+    graphicsmagick
-+    json-glib
-+    openjpeg
-+    pugixml
-+    libwebp
-+    libsecret
-+    SDL2
-+    adwaita-icon-theme
-+    osm-gps-map
-+    pcre
-+    isocodes
-+    gmic
-+    libavif
-+    icu
-+    jasper
-+    libheif
-+    libaom
-+    portmidi
-+    lua
-+  ] ++ lib.optionals stdenv.isLinux [
-+    colord
-+    colord-gtk
-+    libX11
-+    ocl-icd
-+  ] ++ lib.optional stdenv.isDarwin gtk-mac-integration
-+  ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
-+
-+  cmakeFlags = [
-+    "-DBUILD_USERMANUAL=False"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "-DUSE_COLORD=OFF"
-+    "-DUSE_KWALLET=OFF"
-+  ];
-+
-+  # darktable changed its rpath handling in commit
-+  # 83c70b876af6484506901e6b381304ae0d073d3c and as a result the
-+  # binaries can't find libdarktable.so, so change LD_LIBRARY_PATH in
-+  # the wrappers:
-+  preFixup =
-+    let
-+      libPathEnvVar = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-+      libPathPrefix = "$out/lib/darktable" + lib.optionalString stdenv.isLinux ":${ocl-icd}/lib";
-+    in
-+    ''
-+      for f in $out/share/darktable/kernels/*.cl; do
-+        sed -r "s|#include \"(.*)\"|#include \"$out/share/darktable/kernels/\1\"|g" -i "$f"
-+      done
-+
-+      gappsWrapperArgs+=(
-+        --prefix ${libPathEnvVar} ":" "${libPathPrefix}"
-+      )
-+    '';
-+
-+  meta = with lib; {
-+    description = "Virtual lighttable and darkroom for photographers";
-+    homepage = "https://www.darktable.org";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ flosse mrVanDalo paperdigits freyacodes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a6bbd69898f5..00d656b1d663 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29289,7 +29289,7 @@ with pkgs;
- 
-   darkman = callPackage ../applications/misc/darkman { };
- 
--  darktable = callPackage ../applications/graphics/darktable {
-+  darktable = callPackage ../by-name/da/darktable/package.nix {
-     lua = lua5_4;
-     pugixml = pugixml.override { shared = true; };
-     stdenv = if stdenv.isDarwin && stdenv.isx86_64 then overrideSDK llvmPackages_18.stdenv { darwinMinVersion = "10.14"; darwinSdkVersion = "11.0"; } else stdenv;
+  8 packages marked as broken and skipped:
+
+- python311Packages.pymatgen
+- python311Packages.pymatgen.dist
+- python311Packages.sumo
+- python311Packages.sumo.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+
+  3 packages failed to build:
+
+- apkleaks
+- apkleaks.dist
+- jadx
+
+  115 packages built:
+
+- checkov
+- checkov.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- hp2p
+- python311Packages.ax-platform
+- python311Packages.ax-platform.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
+- python311Packages.chart-studio
+- python311Packages.chart-studio.dist
+- python311Packages.compressai
+- python311Packages.compressai.dist
+- python311Packages.cufflinks
+- python311Packages.cufflinks.dist
+- python311Packages.dash
+- python311Packages.dash-bootstrap-components
+- python311Packages.dash-bootstrap-components.dist
+- python311Packages.dash.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.igraph
+- python311Packages.igraph.dist
+- python311Packages.kmapper
+- python311Packages.kmapper.dist
+- python311Packages.leidenalg
+- python311Packages.leidenalg.dist
+- python311Packages.meshtastic
+- python311Packages.meshtastic.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.plotly
+- python311Packages.plotly.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python311Packages.reflex
+- python311Packages.reflex.dist
+- python311Packages.scikit-tda
+- python311Packages.scikit-tda.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.synergy
+- python311Packages.synergy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.catboost
+- python312Packages.catboost.dist
+- python312Packages.chart-studio
+- python312Packages.chart-studio.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.cufflinks
+- python312Packages.cufflinks.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.orange3
+- python312Packages.orange3.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.reflex
+- python312Packages.reflex.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+- quark-engine
+- quark-engine.dist
+- skytemple
+- skytemple.dist
+- theharvester
+- theharvester.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

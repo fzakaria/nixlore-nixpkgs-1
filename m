@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mypy: 1.10.1 -> 1.11.2
-Date: Wed, 11 Sep 2024 15:48:34 +0000
-Message-ID: <336875.merged.1726069714@nixpkgs.nixlore.dev>
-In-Reply-To: <336875@nixpkgs.nixlore.dev>
-References: <336875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock: 1.7.2 -> 1.8.0
+Date: Wed, 11 Sep 2024 20:06:33 +0000
+Message-ID: <336925.c2344604852@nixpkgs.nixlore.dev>
+In-Reply-To: <336925@nixpkgs.nixlore.dev>
+References: <336925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336925#issuecomment-2344604852
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 457fc3f13faefe9213b7ea4af9bf70bccbcaea10.
+@ofborg test sway

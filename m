@@ -1,17 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: use makeBinaryWrapper instead of makeShellWrapper
-Date: Wed, 11 Sep 2024 06:32:20 +0000
-Message-ID: <340951.r2295792980@nixpkgs.nixlore.dev>
-In-Reply-To: <340951@nixpkgs.nixlore.dev>
-References: <340951@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wealthfolio
+Date: Wed, 11 Sep 2024 06:38:55 +0000
+Message-ID: <341027.c2342779392@nixpkgs.nixlore.dev>
+In-Reply-To: <341027@nixpkgs.nixlore.dev>
+References: <341027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340951#pullrequestreview-2295792980
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341027#issuecomment-2342779392
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+@kilianar Look at clash-verge-rev. It's tauri program. https://github.com/NixOS/nixpkgs/blob/62f0186c41a3f1398e3e025f7dc0ccc603482d5a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix

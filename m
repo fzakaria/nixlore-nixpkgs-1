@@ -1,19 +1,21 @@
-From: "venikx" <venikx@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] excalidraw_export: init at v1.1.0
-Date: Wed, 11 Sep 2024 16:55:08 +0000
-Message-ID: <341078.c2344188419@nixpkgs.nixlore.dev>
-In-Reply-To: <341078@nixpkgs.nixlore.dev>
-References: <341078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 16:57:17 +0000
+Message-ID: <341146.r2297958409@nixpkgs.nixlore.dev>
+In-Reply-To: <341146@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341078#issuecomment-2344188419
-X-GitHub-Login: venikx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#pullrequestreview-2297958409
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is there a preference to using buildNpmPackage? If yes, I have no issue converting this.
-> 
-> Yes, there seems to be consensus among Node-involved Nixpkgs maintainers that we should avoid adding new packages to `nodePackages`. (c.f. #229475)
+Approved.
 
-Updated to use `buildNpmPackage` instead of the `node2nix` stuff.
+LGTM!
+
+Will post x86_64-linux and aarch64-linux `nixpkgs-review` runs soon
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

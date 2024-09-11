@@ -1,17 +1,17 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixpkgs-manual.lib-docs (aarch64-darwin)
-Date: Wed, 11 Sep 2024 18:55:01 +0000
-Message-ID: <339808.c2344441195@nixpkgs.nixlore.dev>
-In-Reply-To: <339808@nixpkgs.nixlore.dev>
-References: <339808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
+Date: Wed, 11 Sep 2024 19:05:59 +0000
+Message-ID: <339921.c2344467647@nixpkgs.nixlore.dev>
+In-Reply-To: <339921@nixpkgs.nixlore.dev>
+References: <339921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339808#issuecomment-2344441195
-X-GitHub-Login: gshpychka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#issuecomment-2344467647
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @gshpychka did you ever have auto-optimise-store enabled? Just wondering because I used to (before last week), so wondering if there is some kind of residual impurity after disabling it that gives me this persisting error, or if it's something else entirely.
+I'm a bit confused... it seemed like it worked for a while, but now I'm getting this: https://github.com/yetone/avante.nvim/issues/544
 
-I don't *think* so, because enabling it breaks builds for me (linked issue above).
+haven't really changed anything, so unsure of why this is happening

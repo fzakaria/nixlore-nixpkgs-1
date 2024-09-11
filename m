@@ -1,28 +1,62 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: accept lists
-Date: Wed, 11 Sep 2024 20:50:40 +0000
-Message-ID: <341244.rc1755588097@nixpkgs.nixlore.dev>
-In-Reply-To: <341244.patch.4c8a43881f3c@nixpkgs.nixlore.dev>
-References: <341244@nixpkgs.nixlore.dev> <341244.patch.4c8a43881f3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: fix darwin
+Date: Wed, 11 Sep 2024 20:51:27 +0000
+Message-ID: <341232.c2344678902@nixpkgs.nixlore.dev>
+In-Reply-To: <341232@nixpkgs.nixlore.dev>
+References: <341232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341244#discussion_r1755588097
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341232#issuecomment-2344678902
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-> @@ -5,7 +5,9 @@ with lib;
->  let
->    cfg = config.services.samba;
->  
-> -  settingsFormat = pkgs.formats.ini { };
-> +  settingsFormat = pkgs.formats.ini {
-> +    listToValue = lib.concatMapStringsSep " " (generators.mkValueStringDefault { });
+Result of `nixpkgs-review pr 341232` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This could be
-```suggestion
-    listToValue = lib.concatStringsSep " ";
-```
-using https://github.com/NixOS/nixpkgs/pull/341248
+  2 packages marked as broken and skipped:
+
+- python311Packages.pysvn
+- python312Packages.pysvn
+
+  2 packages failed to build:
+
+- patroni
+- patroni.dist
+
+  34 packages built:
+
+- apacheHttpdPackages.subversion
+- apacheHttpdPackages.subversion.dev
+- apacheHttpdPackages.subversion.man
+- cabal2nix
+- git-doc (git-doc.doc ,gitFull.doc)
+- gitFull
+- gitSVN
+- gitSVN.doc
+- luarocks-packages-updater
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- perl536Packages.SVNSimple
+- perl536Packages.SVNSimple.devdoc
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- python311Packages.ydiff
+- python311Packages.ydiff.dist
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- vcstool
+- vcstool.dist
+- wp4nix

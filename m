@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_sqlite3: 5.1.0 -> 5.2.0
-Date: Wed, 11 Sep 2024 15:48:11 +0000
-Message-ID: <331544.merged.1726069691@nixpkgs.nixlore.dev>
-In-Reply-To: <331544@nixpkgs.nixlore.dev>
-References: <331544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Wed, 11 Sep 2024 18:10:01 +0000
+Message-ID: <331150.c2344356179@nixpkgs.nixlore.dev>
+In-Reply-To: <331150@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331544
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#issuecomment-2344356179
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d0846f37f9ef695d178d26b562489f2c7d7fd2a.
+I noticed that even when installing the package persistently (e.g. using `nix-env` or adding it to a nixos configuration), we still can't launch it from the desktop entry.
+
+No logs are produced either.
+
+Running it from a terminal works as expected.
+
+I haven't had chance to look into this properly, and based on https://github.com/NixOS/nixpkgs/issues/318567 this may not be a new issue. I wonder if anyone has any ideas though?

@@ -1,19 +1,17 @@
-From: "damiankorcz" <damiankorcz@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switchres: init at 2.2.1
-Date: Wed, 11 Sep 2024 03:26:00 +0000
-Message-ID: <340709.c2342543217@nixpkgs.nixlore.dev>
-In-Reply-To: <340709@nixpkgs.nixlore.dev>
-References: <340709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 9.0.5 -> 10.0.2
+Date: Wed, 11 Sep 2024 03:32:38 +0000
+Message-ID: <340830.c2342548469@nixpkgs.nixlore.dev>
+In-Reply-To: <340830@nixpkgs.nixlore.dev>
+References: <340830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340709#issuecomment-2342543217
-X-GitHub-Login: damiankorcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340830#issuecomment-2342548469
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 340709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Diff LGTM but please update the commit message according to the contribution guidelines.
 
-  1 package built:
-
-- switchres
+can you please reference me what I should exactly do since i am new to doing this ? @Mindavi

@@ -1,83 +1,122 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/91] python311Packages.flask-compress: 1.14 -> 1.15
-Date: Wed, 11 Sep 2024 15:12:47 +0000
-Message-ID: <341208.patch.4710faecac82@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/91] python312Packages.simple-parsing: init at 0.1.6
+Date: Wed, 11 Sep 2024 15:12:48 +0000
+Message-ID: <341208.patch.6b95f3074328@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/4710faecac82708d2dd3e16ea674e2731b5e1cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/6b95f3074328ca1d6c2a513898f10ad71c1badae
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/colour-science/flask-compress/compare/refs/tags/v1.14...v1.15
-
-Changelog: https://github.com/colour-science/flask-compress/blob/v1.15/CHANGELOG.md
 ---
- .../python-modules/flask-compress/default.nix | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ .../python-modules/simple-parsing/default.nix | 83 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simple-parsing/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-compress/default.nix b/pkgs/development/python-modules/flask-compress/default.nix
-index 6e6fb8d2b437..130c767c39f4 100644
---- a/pkgs/development/python-modules/flask-compress/default.nix
-+++ b/pkgs/development/python-modules/flask-compress/default.nix
-@@ -6,41 +6,48 @@
-   setuptools,
-   setuptools-scm,
-   flask,
-+  zstandard,
-   brotli,
-   brotlicffi,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
--  version = "1.14";
--  pname = "Flask-Compress";
--  format = "pyproject";
-+  version = "1.15";
-+  pname = "flask-compress";
+diff --git a/pkgs/development/python-modules/simple-parsing/default.nix b/pkgs/development/python-modules/simple-parsing/default.nix
+new file mode 100644
+index 000000000000..b263f24ba1d6
+--- /dev/null
++++ b/pkgs/development/python-modules/simple-parsing/default.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++  poetry-dynamic-versioning,
++
++  # dependencies
++  docstring-parser,
++  typing-extensions,
++
++  # optional-dependencies
++  tomli,
++  tomli-w,
++  pyyaml,
++
++  # tests
++  matplotlib,
++  numpy,
++  orion,
++  pytest-benchmark,
++  pytest-regressions,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "simple-parsing";
++  version = "0.1.6";
 +  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "colour-science";
-     repo = "flask-compress";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eP6i4h+O4vkjlhfy3kyB+PY7iHVzOnRBRD8lj5yHehU=";
-+    hash = "sha256-J7d/OIUsDWM6DoXS0P4EOE3k6txXKm6m4Yq/EJk6FRE=";
-   };
- 
--  nativeBuildInputs = [
++
++  src = fetchFromGitHub {
++    owner = "lebrice";
++    repo = "SimpleParsing";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-RDS1sWzaQqXp/0a7dXlUHnd6z+GTIpUN1MnUCTI9LGw=";
++  };
++
 +  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
 +  dependencies = [
-     flask
-+    zstandard
-   ] ++ lib.optionals (!isPyPy) [ brotli ] ++ lib.optionals isPyPy [ brotlicffi ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "flask_compress" ];
- 
--  meta = with lib; {
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools_scm[toml]<8" "setuptools_scm"
-+  '';
++    docstring-parser
++    typing-extensions
++  ];
++
++  optional-dependencies = {
++    toml = [
++      tomli
++      tomli-w
++    ];
++    yaml = [ pyyaml ];
++  };
++
++  pythonImportsCheck = [ "simple_parsing" ];
++
++  nativeCheckInputs = [
++    matplotlib
++    numpy
++    orion
++    pytest-benchmark
++    pytest-regressions
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Expected: OrderedDict([('a', 1), ('b', 2), ('c', 5), ('d', 6), ('e', 7)])
++    # Got: OrderedDict({'a': 1, 'b': 2, 'c': 5, 'd': 6, 'e': 7})
++    # https://github.com/lebrice/SimpleParsing/issues/326
++    "simple_parsing.utils.dict_union"
++  ];
 +
 +  meta = {
-     description = "Compress responses in your Flask app with gzip, deflate or brotli";
-     homepage = "https://github.com/colour-science/flask-compress";
-     changelog = "https://github.com/colour-science/flask-compress/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ nickcao ];
++    description = "Simple, Elegant, Typed Argument Parsing with argparse";
++    changelog = "https://github.com/lebrice/SimpleParsing/releases/tag/v${version}";
++    homepage = "https://github.com/lebrice/SimpleParsing";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nickcao ];
-   };
- }
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 49045d27c5b8..bd1254196d4c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14166,6 +14166,8 @@ self: super: with self; {
+ 
+   simber = callPackage ../development/python-modules/simber { };
+ 
++  simple-parsing = callPackage ../development/python-modules/simple-parsing { };
++
+   simple-term-menu = callPackage ../development/python-modules/simple-term-menu { };
+ 
+   simpleaudio = callPackage ../development/python-modules/simpleaudio { };

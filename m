@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] hwdata: 0.385 -> 0.386
-Date: Wed, 11 Sep 2024 07:41:12 +0000
-Message-ID: <341158.patch.3500e97c8efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python312Packages.sqlalchemy: 2.0.32 -> 2.0.33
+Date: Wed, 11 Sep 2024 07:41:13 +0000
+Message-ID: <341158.patch.ccff8b60ace7@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/3500e97c8efc9fd28c44059e2a5b0acbbe469236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/ccff8b60ace758f7deb58767429249b7ee06666c
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_33
 ---
- pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index 0fd5af8c5da7..35c86c7d7a22 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 426be56eea9d..9e52a7d4cae6 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -41,7 +41,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.385";
-+  version = "0.386";
+ buildPythonPackage rec {
+   pname = "sqlalchemy";
+-  version = "2.0.32";
++  version = "2.0.33";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    hash = "sha256-IGyERrqlX+VcbDUGykQ8h87uzbOA6DUm6nTZMgYQYKg=";
-+    hash = "sha256-JN/Y/hNyeqUS5RY5nXs5tLMwQoc0s0e6j9bl06FIbMg=";
+   disabled = pythonOlder "3.7";
+@@ -50,14 +50,11 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-B0T4GsTIis2ZZykRnNOFfhyfW4qU/waXeP0BS5+G1IM=";
++    hash = "sha256-VZtQm56mDOzU6cqUdBR7TTA67sJZi9CL9F+ug5vjcZk=";
    };
  
-   configureFlags = [ "--datadir=${placeholder "out"}/share" ];
+   postPatch = ''
+     sed -i '/tag_build = dev/d' setup.cfg
+-
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=61.0,<69.3" "setuptools"
+   '';
+ 
+   nativeBuildInputs = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];

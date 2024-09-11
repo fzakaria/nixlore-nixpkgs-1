@@ -1,30 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessive CPU/Memory utilization evaluating cross-compiled packages causing OOMs during evaluation
-Date: Wed, 11 Sep 2024 19:10:36 +0000
-Message-ID: <338231.c2344490553@nixpkgs.nixlore.dev>
-In-Reply-To: <338231@nixpkgs.nixlore.dev>
-References: <338231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `tmp.nix`: mount `/tmp` on a `tmpfs`
+Date: Wed, 11 Sep 2024 19:14:12 +0000
+Message-ID: <338181.c2344510691@nixpkgs.nixlore.dev>
+In-Reply-To: <338181@nixpkgs.nixlore.dev>
+References: <338181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338231#issuecomment-2344490553
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338181#issuecomment-2344510691
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cause is the override function introduced in https://github.com/NixOS/nixpkgs/pull/169475. Bypassing it makes cross evals of python apps much cheaper.
+@Aleksanaa could you point me to an example or doc on how to do a proper release note?
 
-```patch
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 56e0be3ea59c..4002c7b619bd 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -132,7 +132,7 @@ let
-     # When we override the interpreter we also need to override the spliced versions of the interpreter
-     # bluez is excluded manually to break an infinite recursion.
-     inputs' = lib.filterAttrs (n: v: n != "bluez" && n != "passthruFun" && ! lib.isDerivation v) inputs;
--    override = attr: let python = attr.override (inputs' // { self = python; }); in python;
-+    override = attr: attr
-   in passthruFun rec {
-     inherit self sourceVersion packageOverrides;
-     implementation = "cpython";
+Although I do agree with the discussion here, going with `/tmp` on `tmpfs` is probably the way to go. That's the way I'm running my setup currently, with:
+```
+boot = {
+  tmp.useTmpfs = true;
+};
+systemd.services.nix-daemon = {
+  environment.TMPDIR = "/var/tmp";
+};
+```
+and its working swimmingly.
+
+Once I've figured how to do a proper release note I'll make a pull request for the `tmpfs` method, and close this one.

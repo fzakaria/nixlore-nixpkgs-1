@@ -1,43 +1,40 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/91] gildas: 20240401_a -> 20240901_a and fix build on darwin
-Date: Wed, 11 Sep 2024 15:12:54 +0000
-Message-ID: <341208.patch.2bc2e4a4f079@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/91] python312Packages.dissect-cstruct: 4.0 -> 4.1
+Date: Wed, 11 Sep 2024 15:12:55 +0000
+Message-ID: <341208.patch.fbc1ba046490@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/2bc2e4a4f0794089f5fceba4af40347405deb706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/fbc1ba046490d03a0230d1fbeecee9ad02e10982
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #340997
 ---
- pkgs/applications/science/astronomy/gildas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dissect-cstruct/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index 5767efab733c..3b31f069b0e4 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -7,8 +7,8 @@ let
- in
+diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
+index e4d8f0037e5d..05127c50e84d 100644
+--- a/pkgs/development/python-modules/dissect-cstruct/default.nix
++++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation rec {
--  srcVersion = "apr24a";
--  version = "20240401_a";
-+  srcVersion = "sep24a";
-+  version = "20240901_a";
-   pname = "gildas";
+ buildPythonPackage rec {
+   pname = "dissect-cstruct";
+-  version = "4.0";
++  version = "4.1";
+   pyproject = true;
  
-   src = fetchurl {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     # source code of the previous release to a different directory
-     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz" ];
--    sha256 = "sha256-Eq6S5S8xrhkCo6O2wUaHnoMDVG9WeiSurGvOc+2JKbM=";
-+    sha256 = "sha256-dZ03J3I1dgoSgSc9yGfO13ZvNawCSYKN3+SGvp1eyGA=";
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "fox-it";
+     repo = "dissect.cstruct";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iQbHt8qhplwR/CHaDOWr/pDCZ+lPbrWDJKr3989DLDA=";
++    hash = "sha256-8CEvn2TJTXm0t4GBG9OQo9TgSy1+sTZIusaiiGNu05M=";
    };
  
-   nativeBuildInputs = [ pkg-config groff perl getopt gfortran which ];
+   build-system = [

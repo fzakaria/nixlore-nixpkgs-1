@@ -1,40 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/91] pdm: 2.18.1 -> 2.18.2
-Date: Wed, 11 Sep 2024 15:13:12 +0000
-Message-ID: <341208.patch.9b9eefe6be28@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/91] python312Packages.bundlewrap: 4.19.0 -> 4.20.0
+Date: Wed, 11 Sep 2024 15:13:13 +0000
+Message-ID: <341208.patch.b8115c2d0394@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/9b9eefe6be28f2eba9f182d0952441cbe42195fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/b8115c2d0394a73a6e28aa4929bd43494ff5c604
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/pdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bundlewrap/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-index 234a6265144b..a92d2132d697 100644
---- a/pkgs/tools/package-management/pdm/default.nix
-+++ b/pkgs/tools/package-management/pdm/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
+index 35790227d5e5..1a1f03dea288 100644
+--- a/pkgs/development/python-modules/bundlewrap/default.nix
++++ b/pkgs/development/python-modules/bundlewrap/default.nix
+@@ -18,8 +18,8 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.18.1";
-+  version = "2.18.2";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "bundlewrap";
+-  version = "4.19.0";
+-  format = "setuptools";
++  version = "4.20.0";
++  pyproject = true;
  
-   disabled = python3.pkgs.pythonOlder "3.8";
-@@ -19,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "pdm-project";
-     repo = "pdm";
+   disabled = pythonOlder "3.8";
+ 
+@@ -27,11 +27,11 @@ buildPythonPackage rec {
+     owner = "bundlewrap";
+     repo = "bundlewrap";
      rev = "refs/tags/${version}";
--    hash = "sha256-pCBwt55tu9bEVVHfdPsJ5vaJXVXEZ2+4ft9LathwBt0=";
-+    hash = "sha256-R3oeu8HvPWAQoO0FHHx9lSKmB/riPtQ9gq4qKtQCeiA=";
+-    hash = "sha256-sNdtJRpP54xlkYis4whoGiJJ/Tjnrs4TW6EO3eAMBAo=";
++    hash = "sha256-GoMOEPZb7efFoZn7D2y1XO4XtP9z+1EmakLvSxcCT8I=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
+-  nativeBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++  dependencies = [
+     setuptools
+     cryptography
+     jinja2

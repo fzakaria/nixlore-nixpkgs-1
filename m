@@ -1,54 +1,39 @@
-From: "gares" <gares@users.noreply.github.com>
+From: "Enrico Tassi" <Enrico.Tassi@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] do not pass VFILES if version >= 1.1.0
-Date: Wed, 11 Sep 2024 09:54:58 +0000
-Message-ID: <341171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] do not pass VFILES if version >= 1.1.0
+Date: Wed, 11 Sep 2024 09:54:59 +0000
+Message-ID: <341171.patch.8b446f5cfb0c@nixpkgs.nixlore.dev>
+In-Reply-To: <341171@nixpkgs.nixlore.dev>
+References: <341171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341171/commits/8b446f5cfb0c1c18ff998ba255cf65d894d9ea6a
 X-GitHub-Login: gares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since 1.1.0 there is no need to pass VFILES=structures.v to the makefile, since all tests are separate.
-Passing this option makes it impossible to move structures.v to another place in the upstream repo, see https://github.com/math-comp/hierarchy-builder/pull/444
-
-I don't know nix, I hope what I wrote makes sense.
-
-@CohenCyril @proux01
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/hierarchy-builder/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341171
-base-commit: 05da042450e51567c8f0fb6e90e4dbec100ac868
+diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+index aee4d65b7cfa..65b910c5491d 100644
+--- a/pkgs/development/coq-modules/hierarchy-builder/default.nix
++++ b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+@@ -29,8 +29,6 @@ let hb = mkCoqDerivation {
+ 
+   mlPlugin = true;
+ 
+-  extraInstallFlags = [ "VFILES=structures.v" ];
+-
+   meta = with lib; {
+     description = "High level commands to declare a hierarchy based on packed classes";
+     maintainers = with maintainers; [ cohencyril siraben ];
+@@ -43,4 +41,7 @@ hb.overrideAttrs (o:
+   //
+   lib.optionalAttrs (lib.versions.isGe "1.1.0" o.version || o.version == "dev")
+   { installFlags = [ "DESTDIR=$(out)" ] ++ o.installFlags; }
++  //
++  lib.optionalAttrs (lib.versions.isLt "1.1.0" o.version)
++  { installFlags = [ "VFILES=structures.v" ] ++ o.installFlags; }
+ )

@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add unrar license and use
-Date: Wed, 11 Sep 2024 12:31:36 +0000
-Message-ID: <341115.c2343541473@nixpkgs.nixlore.dev>
-In-Reply-To: <341115@nixpkgs.nixlore.dev>
-References: <341115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftlint: 0.56.1 -> 0.57.0
+Date: Wed, 11 Sep 2024 12:33:38 +0000
+Message-ID: <341117.r2296801933@nixpkgs.nixlore.dev>
+In-Reply-To: <341117@nixpkgs.nixlore.dev>
+References: <341117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341115#issuecomment-2343541473
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341117#pullrequestreview-2296801933
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it is intentional. Some programs are unfree (as in open source free) but we are allowed to distribute them.
+Approved.
 
-We don’t do it. See https://github.com/NixOS/nixpkgs/issues/83884, and https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-2241222950 for why we shouldn’t do it as a blanket policy separate to any ideological concerns.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

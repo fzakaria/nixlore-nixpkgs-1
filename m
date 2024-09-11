@@ -1,24 +1,19 @@
 From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/samba: migrate to structural settings (RFC42)
-Date: Wed, 11 Sep 2024 21:18:18 +0000
-Message-ID: <302681.c2344719541@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 21:33:04 +0000
+Message-ID: <302681.c2344740407@nixpkgs.nixlore.dev>
 In-Reply-To: <302681@nixpkgs.nixlore.dev>
 References: <302681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#issuecomment-2344719541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#issuecomment-2344740407
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthonyroussel 
+@misuzu @anthonyroussel 
 
-There is no need to split the section from a user perspective. We can also do this via somthing along the lines of:
+I think I found a solution in https://github.com/NixOS/nixpkgs/pull/341257
 
-```
-  globalSettings = { global = cfg.settings.global; };
-  shareSettings = builtins.removeAttrs cfg.settings [ "global" ];
-```
-
-However I'm not sure how to tell `formats.ini` to put this two attrsets in the right order.
+I just ran the samba module test ~but did not try yet with the above reproducer if it really fixes the issue.~ and tired with the above config and with the changes the order is restored.

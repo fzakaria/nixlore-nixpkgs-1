@@ -1,51 +1,67 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signalbackup-tools: 20240830 -> 20240910
-Date: Wed, 11 Sep 2024 17:49:03 +0000
-Message-ID: <341225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signalbackup-tools: 20240830 -> 20240910
+Date: Wed, 11 Sep 2024 17:49:04 +0000
+Message-ID: <341225.patch.a9f8b9aa65c4@nixpkgs.nixlore.dev>
+In-Reply-To: <341225@nixpkgs.nixlore.dev>
+References: <341225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341225/commits/a9f8b9aa65c4bbbb0d28817d38c69478cbc53929
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest version, and add new `pkg-config` and `dbus` deps on Linux.
-
 Diff: https://github.com/bepaald/signalbackup-tools/compare/20240830...20240910
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../signalbackup-tools/default.nix            | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341225
-base-commit: a2fb8b9c6d09eb0c5cd7b65cf0f4a2d2ad622c7d
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index 6cc2cc3d401c..ee88f6020aac 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -1,21 +1,39 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, darwin, openssl, sqlite }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  cmake,
++  pkg-config,
++
++  darwin,
++  dbus,
++  openssl,
++  sqlite,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20240830";
++  version = "20240910";
+ 
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = "signalbackup-tools";
+     rev = version;
+-    hash = "sha256-d93f/kKOd7D7FdtgrhrJhQS1DxiUKsdcf2JuUTmRDrw=";
++    hash = "sha256-VOC13xXWRGHq7K5ju1U/+SNj+qgkJCSYN11l01hwYhI=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++  ] ++ lib.optionals stdenv.isLinux [
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     openssl
+     sqlite
++  ] ++ lib.optionals stdenv.isLinux [
++    dbus
+   ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk_11_0.frameworks.Security
+   ];

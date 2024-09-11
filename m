@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
-Date: Wed, 11 Sep 2024 06:30:18 +0000
-Message-ID: <324637.rc1753212479@nixpkgs.nixlore.dev>
-In-Reply-To: <324637.rc1666171283@nixpkgs.nixlore.dev>
-References: <324637@nixpkgs.nixlore.dev> <324637.rc1666171283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomplate: 3.11.8 -> 4.1.0
+Date: Wed, 11 Sep 2024 08:49:40 +0000
+Message-ID: <325009.c2343036715@nixpkgs.nixlore.dev>
+In-Reply-To: <325009@nixpkgs.nixlore.dev>
+References: <325009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1753212479
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325009#issuecomment-2343036715
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  openssl,
-> +  wayland,
-> +  libxkbcommon,
-> +  libGL,
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "surfer";
-> +  version = "v0.2.0";
+Result of `nixpkgs-review pr 325009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Remember to edit commit message accordingly
+  1 package built:
+
+- gomplate

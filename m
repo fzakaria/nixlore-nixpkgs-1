@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] Merge staging-next-24.05 into staging-24.05
-Date: Wed, 11 Sep 2024 10:00:56 +0000
-Message-ID: <341173.patch.01ac90e2fdc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] expat: 2.6.2 -> 2.6.3
+Date: Wed, 11 Sep 2024 10:00:57 +0000
+Message-ID: <341173.patch.fb7de0f563e2@nixpkgs.nixlore.dev>
 In-Reply-To: <341173@nixpkgs.nixlore.dev>
 References: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/01ac90e2fdc295631e71ba8697b82d16e66d5ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/fb7de0f563e2e9d0148571a5c4c5661ddee3ee43
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 01ac90e2fdc295631e71ba8697b82d16e66d5ea2 is a merge and has no patch of its own.]
+Changes: https://github.com/libexpat/libexpat/blob/R_2_6_3/expat/Changes
+(cherry picked from commit 41723c52fa412d1c3fdb16ffc413fd6205014119)
+---
+ pkgs/development/libraries/expat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
+index 9944277e946b..be4083e04276 100644
+--- a/pkgs/development/libraries/expat/default.nix
++++ b/pkgs/development/libraries/expat/default.nix
+@@ -16,7 +16,7 @@
+ # files.
+ 
+ let
+-  version = "2.6.2";
++  version = "2.6.3";
+   tag = "R_${lib.replaceStrings ["."] ["_"] version}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = with finalAttrs; "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
+-    hash = "sha256-7hS0xdiQixvsN62TdgfqsYPU2YBqCK3uRyw8MSHSc2Q=";
++    hash = "sha256-J02yVKaXm95arUBHY6cElWlA5GWEPyqb2e168i4sDvw=";
+   };
+ 
+   strictDeps = true;

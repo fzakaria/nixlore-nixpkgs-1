@@ -1,39 +1,55 @@
-From: "Hentioe" <meow.i5.br@gmail.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphicsmagick: add heif support
-Date: Wed, 11 Sep 2024 14:10:31 +0000
-Message-ID: <341202.patch.aeaf865ea991@nixpkgs.nixlore.dev>
-In-Reply-To: <341202@nixpkgs.nixlore.dev>
-References: <341202@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python-pymssql
+Date: Wed, 11 Sep 2024 14:18:20 +0000
+Message-ID: <341194.c2343809591@nixpkgs.nixlore.dev>
+In-Reply-To: <341194@nixpkgs.nixlore.dev>
+References: <341194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341202/commits/aeaf865ea991a0ee4c1699d7b65ae47f8cbe29c8
-X-GitHub-Login: Hentioe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341194#issuecomment-2343809591
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphicsmagick/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
-index 1bed406de757..5a449d959f75 100644
---- a/pkgs/by-name/gr/graphicsmagick/package.nix
-+++ b/pkgs/by-name/gr/graphicsmagick/package.nix
-@@ -14,6 +14,7 @@
- , libtool
- , libwebp
- , libxml2
-+, libheifSupport ? true, libheif
- , nukeReferences
- , pkg-config
- , quantumdepth ? 8
-@@ -47,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libwebp
-     libxml2
-     zlib
--  ];
-+  ] ++ lib.optionals libheifSupport [ libheif ];
- 
-   nativeBuildInputs = [
-     nukeReferences
+As a starting point, here's a snippet from a `shell.nix` I've just tested is capable of at least one minimal database connection and query:
+```nix
+let
+  pkgs = import <nixpkgs> {};
+  python = pkgs.python3.override {
+    self = python;
+    packageOverrides = pyfinal: pyprev: {
+      pymssql = pyfinal.callPackage pymssql {};
+    };
+  };
+  pymssql = {
+    lib,
+    buildPythonPackage,
+    fetchPypi,
+    cython,
+    setuptools,
+    setuptools-scm,
+    toml,
+    tomli,
+    freetds,
+    libkrb5,
+    openssl,
+  }: buildPythonPackage rec {
+    pname = "pymssql";
+    version = "2.3.1";
+    src = fetchPypi {
+      inherit pname version;
+      hash = "sha256-3e4VxMGT4UyS/izXIMqb4duh4PQXgkA4C49fbwDaBMY=";
+    };
+    pyproject = true;
+    buildInputs = [freetds libkrb5 openssl];
+    dependencies = [cython toml tomli];
+    build-system = [
+      setuptools
+      setuptools-scm
+    ];
+  };
+in pkgs.mkShell {
+  packages = [(python.withPackages (p: [p.pymssql]))];
+}
+```

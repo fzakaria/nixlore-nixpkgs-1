@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
-Date: Tue, 10 Sep 2024 23:35:09 +0000
-Message-ID: <333744.c2342338913@nixpkgs.nixlore.dev>
-In-Reply-To: <333744@nixpkgs.nixlore.dev>
-References: <333744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig: 6.21.3 -> 6.22.0
+Date: Wed, 11 Sep 2024 00:08:04 +0000
+Message-ID: <334049.merged.1726013284@nixpkgs.nixlore.dev>
+In-Reply-To: <334049@nixpkgs.nixlore.dev>
+References: <334049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#issuecomment-2342338913
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334049
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this is why my original change didn't make this behavior the default.
+Merged into master as e9ac7da4ef107d5bca4dc81856d6c85ab0eaf181.

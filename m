@@ -1,15 +1,17 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luarocks_bootstrap: Fix build
-Date: Wed, 11 Sep 2024 18:12:30 +0000
-Message-ID: <337752.c2344360478@nixpkgs.nixlore.dev>
-In-Reply-To: <337752@nixpkgs.nixlore.dev>
-References: <337752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swig: swig3 -> swig4
+Date: Wed, 11 Sep 2024 18:20:47 +0000
+Message-ID: <337624.c2344375881@nixpkgs.nixlore.dev>
+In-Reply-To: <337624@nixpkgs.nixlore.dev>
+References: <337624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337752#issuecomment-2344360478
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337624#issuecomment-2344375881
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix!
+@emilazy first attempt at removing from `gforth` is up in #341230.
+
+Unfortunately, I'm also trying to sneak an unstable SWIG into tree via #337775.

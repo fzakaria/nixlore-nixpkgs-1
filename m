@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.9.3 -> 0.9.4
-Date: Wed, 11 Sep 2024 00:14:43 +0000
-Message-ID: <340864.merged.1726013683@nixpkgs.nixlore.dev>
-In-Reply-To: <340864@nixpkgs.nixlore.dev>
-References: <340864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cp2k: 2024.2 -> 2024.3
+Date: Wed, 11 Sep 2024 00:15:25 +0000
+Message-ID: <340886.merged.1726013725@nixpkgs.nixlore.dev>
+In-Reply-To: <340886@nixpkgs.nixlore.dev>
+References: <340886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340864
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340886
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b07ddc5cf8f28bc87896f6a2c63e9e3ec8584e40.
+Merged into master as f9a8bf9339fcc28d05291d79fa592e28a1a6d4a6.

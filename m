@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] [Backport staging-24.05] gnupatch: fix segfault on cleanup (#337558)
-Date: Wed, 11 Sep 2024 10:00:04 +0000
-Message-ID: <341173.patch.0d8898f8bad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge release-24.05 into staging-next-24.05
+Date: Wed, 11 Sep 2024 10:00:05 +0000
+Message-ID: <341173.patch.fde5de02b7e4@nixpkgs.nixlore.dev>
 In-Reply-To: <341173@nixpkgs.nixlore.dev>
 References: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/0d8898f8bad7391ce68cee88f8a7ce6f011c290b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/fde5de02b7e4b7a2cb4eea13b69749cc613c9994
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0d8898f8bad7391ce68cee88f8a7ce6f011c290b is a merge and has no patch of its own.]
+[nixlore: commit fde5de02b7e4b7a2cb4eea13b69749cc613c9994 is a merge and has no patch of its own.]

@@ -1,34 +1,26 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/shairport-sync: Add pulse group also for pipewire
-Date: Wed, 11 Sep 2024 09:56:09 +0000
-Message-ID: <341172.patch.1c7e6a2de9f2@nixpkgs.nixlore.dev>
-In-Reply-To: <341172@nixpkgs.nixlore.dev>
-References: <341172@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-24.05 iteration 5 - 2024-09-11
+Date: Wed, 11 Sep 2024 09:59:30 +0000
+Message-ID: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341172/commits/1c7e6a2de9f2a0fa149ef36c1e2be6d4fafca822
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works according to https://github.com/mikebrady/shairport-sync/issues/1171
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/334794
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-From https://github.com/NixOS/nixpkgs/pull/181350/commits/0e4664b4976a748702d493e43d7a796b82222ddc
 ---
- nixos/modules/services/networking/shairport-sync.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
-index eb61663e4d92..df7e143bb41f 100644
---- a/nixos/modules/services/networking/shairport-sync.nix
-+++ b/nixos/modules/services/networking/shairport-sync.nix
-@@ -82,7 +82,7 @@ in
-         createHome = true;
-         home = "/var/lib/shairport-sync";
-         group = cfg.group;
--        extraGroups = [ "audio" ] ++ optional config.hardware.pulseaudio.enable "pulse";
-+        extraGroups = [ "audio" ] ++ optional (config.hardware.pulseaudio.enable || config.services.pipewire.pulse.enable) "pulse";
-       };
-       groups.${cfg.group} = {};
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/341173
+base-commit: 303cde20ae88be82d3c176d4783ab37bd45f22b7

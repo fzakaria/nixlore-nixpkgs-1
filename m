@@ -1,78 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyixapi: refactor
-Date: Wed, 11 Sep 2024 09:17:59 +0000
-Message-ID: <341163.patch.11430482fe22@nixpkgs.nixlore.dev>
-In-Reply-To: <341163@nixpkgs.nixlore.dev>
-References: <341163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conmon-rs: 0.6.5 -> 0.6.6
+Date: Wed, 11 Sep 2024 09:21:28 +0000
+Message-ID: <341164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341163/commits/11430482fe22188ac779c3e0e8e9e9e3aeaa0d04
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341164
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable tests
-- relax pyjwt
----
- .../python-modules/pyixapi/default.nix        | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pyixapi/default.nix b/pkgs/development/python-modules/pyixapi/default.nix
-index 3a051450c5dc..50c825dcc959 100644
---- a/pkgs/development/python-modules/pyixapi/default.nix
-+++ b/pkgs/development/python-modules/pyixapi/default.nix
-@@ -1,10 +1,12 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   poetry-core,
--  requests,
-   pyjwt,
-+  pythonOlder,
-+  pytestCheckHook,
-+  requests,
- }:
- 
- buildPythonPackage rec {
-@@ -12,24 +14,32 @@ buildPythonPackage rec {
-   version = "0.2.3";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-qkgPBIYv9xzGa29RiPAU3zNhcyutTUX1Vkmpd9YdeJU=";
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "peering-manager";
-+    repo = "pyixapi";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-IiLjxOtyxGSaItxgEbsF8AER/j4Qe7SP9ZAEPjTiYI4=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  pythonRelaxDeps = [ "pyjwt" ];
-+
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     requests
-     pyjwt
-   ];
- 
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "pyixapi" ];
- 
-   meta = with lib; {
-+    description = "Python API client library for IX-API";
-     homepage = "https://github.com/peering-manager/pyixapi/";
-     changelog = "https://github.com/peering-manager/pyixapi/releases/tag/${version}";
--    description = "Python API client library for IX-API";
-     license = licenses.asl20;
-     maintainers = teams.wdz.members;
-   };
+Update to the latest release.
+
+cc @NixOS/podman
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341164
+base-commit: 2eeebc0d5d4150799a49f5187323ca826bcf8f0a

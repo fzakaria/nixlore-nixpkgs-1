@@ -1,53 +1,95 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "Frank Lanitz" <frank@frank.uvena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] homebank: 5.8.2 -> 5.8.3
-Date: Wed, 11 Sep 2024 19:18:30 +0000
-Message-ID: <341236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] homebank: move to pkgs/by-name
+Date: Wed, 11 Sep 2024 19:18:31 +0000
+Message-ID: <341236.patch.3c59a7e43fe7@nixpkgs.nixlore.dev>
+In-Reply-To: <341236@nixpkgs.nixlore.dev>
+References: <341236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341236/commits/3c59a7e43fe7e2ac4afd51e9e0befdacbdb06451
 X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This MR upgrades homebank to most latest releases 5.8.3. It also move it to a by-name structure
-
-During this change I've hard coded Gtk3 in the package, as it was done in all-packages anyway and this release will not build with neither Gtk2 nor Gtk4 anyway.
-
-ChangeLog for the upstream release: https://www.gethomebank.org/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/homebank/default.nix | 23 -------------------
+ pkgs/by-name/ho/homebank/package.nix          | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ----
+ 3 files changed, 23 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/office/homebank/default.nix
+ create mode 100644 pkgs/by-name/ho/homebank/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341236
-base-commit: 98a31cdb8d64cc0d260b9ba6260ca9502bf5c944
+diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
+deleted file mode 100644
+index ef61bb15c301..000000000000
+--- a/pkgs/applications/office/homebank/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ fetchurl, lib, stdenv, gtk, pkg-config, libofx, intltool, wrapGAppsHook3
+-, libsoup_3, adwaita-icon-theme }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "homebank";
+-  version = "5.8.2";
+-  src = fetchurl {
+-    url = "https://www.gethomebank.org/public/sources/homebank-${version}.tar.gz";
+-    hash = "sha256-1CpForKKHXp6le8vVlObm22VTh2LqQlI9Qk4bwlzfLA=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook3 intltool ];
+-  buildInputs = [ gtk libofx libsoup_3 adwaita-icon-theme];
+-
+-  meta = with lib; {
+-    description = "Free, easy, personal accounting for everyone";
+-    mainProgram = "homebank";
+-    homepage = "https://www.gethomebank.org";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ pSub frlan ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
+new file mode 100644
+index 000000000000..38ed47bb0b69
+--- /dev/null
++++ b/pkgs/by-name/ho/homebank/package.nix
+@@ -0,0 +1,23 @@
++{ fetchurl, lib, stdenv, gtk3, pkg-config, libofx, intltool, wrapGAppsHook3
++, libsoup_3, adwaita-icon-theme }:
++
++stdenv.mkDerivation rec {
++  pname = "homebank";
++  version = "5.8.2";
++  src = fetchurl {
++    url = "https://www.gethomebank.org/public/sources/homebank-${version}.tar.gz";
++    hash = "sha256-1CpForKKHXp6le8vVlObm22VTh2LqQlI9Qk4bwlzfLA=";
++  };
++
++  nativeBuildInputs = [ pkg-config wrapGAppsHook3 intltool ];
++  buildInputs = [ gtk3 libofx libsoup_3 adwaita-icon-theme];
++
++  meta = with lib; {
++    description = "Free, easy, personal accounting for everyone";
++    mainProgram = "homebank";
++    homepage = "https://www.gethomebank.org";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ pSub frlan ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c4d82f04ae2..d5d3b291e597 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30187,10 +30187,6 @@ with pkgs;
+ 
+   hmm = callPackage ../applications/misc/hmm { };
+ 
+-  homebank = callPackage ../applications/office/homebank {
+-    gtk = gtk3;
+-  };
+-
+   hollywood = callPackage ../applications/misc/hollywood {
+     inherit (python3Packages) pygments;
+   };

@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dk: 2.2 -> 2.3
-Date: Tue, 10 Sep 2024 22:12:17 +0000
-Message-ID: <327226.merged.1726006337@nixpkgs.nixlore.dev>
-In-Reply-To: <327226@nixpkgs.nixlore.dev>
-References: <327226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neard: remove
+Date: Wed, 11 Sep 2024 15:47:59 +0000
+Message-ID: <327287.r2297680781@nixpkgs.nixlore.dev>
+In-Reply-To: <327287@nixpkgs.nixlore.dev>
+References: <327287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327226
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327287#pullrequestreview-2297680781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d92e0ad9cfb17b852e9391bff389d49e5ed1081.
+Approved.
+
+python27, out of the window
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

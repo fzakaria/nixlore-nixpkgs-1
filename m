@@ -1,29 +1,29 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] do not pass VFILES if version >= 1.1.0
-Date: Wed, 11 Sep 2024 10:39:37 +0000
-Message-ID: <341171.rc1754003649@nixpkgs.nixlore.dev>
-In-Reply-To: <341171.patch.dc9a7f716dd0@nixpkgs.nixlore.dev>
-References: <341171@nixpkgs.nixlore.dev> <341171.patch.dc9a7f716dd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] limine: reformat, update, build single arch
+Date: Wed, 11 Sep 2024 10:40:06 +0000
+Message-ID: <341087.c2343281290@nixpkgs.nixlore.dev>
+In-Reply-To: <341087@nixpkgs.nixlore.dev>
+References: <341087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341171#discussion_r1754003649
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087#issuecomment-2343281290
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
-> @@ -43,4 +41,7 @@ hb.overrideAttrs (o:
->    //
->    lib.optionalAttrs (lib.versions.isGe "1.1.0" o.version || o.version == "dev")
->    { installFlags = [ "DESTDIR=$(out)" ] ++ o.installFlags; }
-> +  //
-> +  lib.optionalAttrs (lib.versions.isLt "1.1.0" o.version)
-> +  { installFlags = [ "VFILES=structures.v" ] ++ o.installFlags; }
+>  that's what you think then I'll try to get a flag for --enable-all done
 
-```suggestion
-  (if lib.versions.isGe "1.1.0" o.version || o.version == "dev" then
-   { installFlags = [ "DESTDIR=$(out)" ] ++ o.installFlags; }
-   else
-   { installFlags = [ "VFILES=structures.v" ] ++ o.installFlags; })
-```
+An overridable flag would be fine, as well.
+
+> however I don't think any bootloader in nixpkgs does that.
+
+Fair point! To be honest, when I added Limine to nixpkgs, I always had the "I'm an OS hacker and need a Multiboot2 bootloader that is cooler as GRUB" glasses on. For that, Limine is nice.
+
+But Limine should also align with the other bootloaders in nixpkgs. I agree with you, we are on the same page.
+Further, to have a `boot.loader.limine.enable` option eventually would be cool.
+
+
+TL;DR:
+
+As long as a working `--enable-all` flag (attribute to the derivation) or the `symlinkJoin` approach mentioned above will work reasonably, I'm fine with that. I just don't want to limit end users and provide them with flexibility for using Limine as bootloader in their custom OS projects.

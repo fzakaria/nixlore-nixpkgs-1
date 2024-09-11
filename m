@@ -1,41 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/91] python312Packages.pytest-twisted: 1.14.2-unstable-2024-08-22 -> 1.14.3
-Date: Wed, 11 Sep 2024 15:13:10 +0000
-Message-ID: <341208.patch.7bbb22467ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/91] vscode-extensions.ms-python.python: 2024.5.11021008 -> 2024.15.2024091001
+Date: Wed, 11 Sep 2024 15:13:11 +0000
+Message-ID: <341208.patch.db267c9be834@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/7bbb22467ed4f30c59c612db3e430c1bb8708a60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/db267c9be834ee2439787d964ff97fe2afa6c064
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytest-dev/pytest-twisted/compare/0f10b1500aa6c46a2b206abc690a4e00e3c7556b...v1.14.3
-
-Changelog: https://github.com/pytest-dev/pytest-twisted/releases/tag/v1.14.3
 ---
- pkgs/development/python-modules/pytest-twisted/default.nix | 4 ++--
+ .../editors/vscode/extensions/ms-python.python/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-twisted/default.nix b/pkgs/development/python-modules/pytest-twisted/default.nix
-index ca345bda486c..a430b889b53f 100644
---- a/pkgs/development/python-modules/pytest-twisted/default.nix
-+++ b/pkgs/development/python-modules/pytest-twisted/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-twisted";
--  version = "1.14.2-unstable-2024-08-22";
-+  version = "1.14.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = "pytest-twisted";
--    rev = "0f10b1500aa6c46a2b206abc690a4e00e3c7556b";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-1dAfCa6hON0Vh9StI1Xw69IAwBzUkR6DdjQ0HNyoyME=";
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+index 5d56759f0861..cd2e10055d06 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+@@ -21,8 +21,8 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+   mktplcRef = {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2024.5.11021008";
+-    hash = "sha256-UnI0leRKqCtFLBdGS/UvLuCcxQhibyY0ChmzQ9uytoY=";
++    version = "2024.15.2024091001";
++    hash = "sha256-CtPOLKaTIp4uMIaGVo3h6XxP/BYilgU6GBSA5wZMW8o=";
    };
  
+   buildInputs = [ icu ];

@@ -1,15 +1,24 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 2.1.1-rc2 -> 2.1.1
-Date: Wed, 11 Sep 2024 18:47:40 +0000
-Message-ID: <339651.c2344427499@nixpkgs.nixlore.dev>
-In-Reply-To: <339651@nixpkgs.nixlore.dev>
-References: <339651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgrapheme: fix cross compilation
+Date: Wed, 11 Sep 2024 19:25:46 +0000
+Message-ID: <339568.rc1755457941@nixpkgs.nixlore.dev>
+In-Reply-To: <339568.rc1753022432@nixpkgs.nixlore.dev>
+References: <339568@nixpkgs.nixlore.dev> <339568.rc1753022432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339651#issuecomment-2344427499
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339568#discussion_r1755457941
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased to current master; @turion, did you get a chance to run the darwin tests? :-)
+> diff --git a/pkgs/by-name/li/libgrapheme/package.nix b/pkgs/by-name/li/libgrapheme/package.nix
+> @@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-pou93edr1Vul1kEWzl5CoT3wRcgcCFLemrYIlqoUMSU=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace configure \
+> +      --replace-fail "uname" "echo ${stdenv.hostPlatform.uname.system}"
+
+But deterministic-host-uname returns build host name, not a target host name.

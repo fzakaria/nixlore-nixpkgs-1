@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.cython: adopt and rework
-Date: Wed, 11 Sep 2024 22:29:47 +0000
-Message-ID: <340579.rc1755761215@nixpkgs.nixlore.dev>
-In-Reply-To: <340579.rc1752855705@nixpkgs.nixlore.dev>
-References: <340579@nixpkgs.nixlore.dev> <340579.rc1752855705@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.faiss (on Darwin)
+Date: Wed, 11 Sep 2024 23:18:20 +0000
+Message-ID: <340842.c2344923821@nixpkgs.nixlore.dev>
+In-Reply-To: <340842@nixpkgs.nixlore.dev>
+References: <340842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340579#discussion_r1755761215
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340842#issuecomment-2344923821
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-> @@ -56,34 +38,87 @@ buildPythonPackage rec {
-> [...]
-> +          ''--exclude="(${builtins.concatStringsSep "|" excludedTests})"''
-> +        ]
-> +      );
-> +    in
-> +    ''
-> +      runHook preCheck
-> +      export HOME="$NIX_BUILD_TOP"
-> +      ${python.interpreter} runtests.py # ${commandline}
-
-Oh I forgot this.
+See https://github.com/facebookresearch/faiss/issues/3846

@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vfkit
-Date: Sun, 08 Sep 2024 15:14:03 +0000
-Message-ID: <306179.closed.1725808443@nixpkgs.nixlore.dev>
-In-Reply-To: <306179@nixpkgs.nixlore.dev>
-References: <306179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.3.3 -> 3.3.8
+Date: Wed, 11 Sep 2024 17:19:40 +0000
+Message-ID: <306195.c2344260848@nixpkgs.nixlore.dev>
+In-Reply-To: <306195@nixpkgs.nixlore.dev>
+References: <306195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306179
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306195#issuecomment-2344260848
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #331607.

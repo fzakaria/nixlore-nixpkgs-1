@@ -1,29 +1,49 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.mkOptions: allow arbitrary option metadata
-Date: Wed, 11 Sep 2024 15:20:58 +0000
-Message-ID: <341199.c2343978286@nixpkgs.nixlore.dev>
-In-Reply-To: <341199@nixpkgs.nixlore.dev>
-References: <341199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: 256.4 -> 256.6
+Date: Wed, 11 Sep 2024 15:22:22 +0000
+Message-ID: <341209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199#issuecomment-2343978286
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341209
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a good direction.
-I've previously proposed something highly similar, but didn't get around to building it:
-- https://github.com/NixOS/nixpkgs/issues/305741
-  - also solving https://github.com/NixOS/nixpkgs/issues/257300
+## Description of changes
 
-I'm a little concerned with the UX here because the attribute names won't be checked, or the values for that matter.
-Perhaps we should typecheck these, and reject unknown/typo ones?
-Performance won't be a problem as they don't need to be part of the main evaluation, ie that of `config`.
+https://github.com/systemd/systemd/compare/v256.4...v256.6
 
-For it to remain extensible, the type checking would have to added as part of `evalModules`, which adds various "runtime" information to the options (such as `value`) and has access to the `_module` option namespace that we can use for declaring these types.
-It only needs to say something like `{ meta = mapAttrs (checkOptionMeta config) opt.meta; }` somewhere, where `checkOptionMeta = config: name: value: if config?_module.metaTypes.${name} then ... else throw ...;`.
+## Things done
 
-Or would could remove the `mapAttrs` and make `_module.metaType` a `types.lazyAttrsOf types.optionType` containing a [record](https://github.com/NixOS/nixpkgs/pull/334680), taking care of the merge functionality as well.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I think we'll also want to propagate the type information from a module evaluation to all the contained types. We already propagate context like the option prefix, so this would have to follow that pattern. I don't know if this makes the evaluation significantly more expensive. I guess this is the tricky part then.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341209
+base-commit: f4cd623ed3467952e14982a6a22cd00075e77243

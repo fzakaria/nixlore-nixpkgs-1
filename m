@@ -1,15 +1,15 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awakened-poe-trade: init at 3.25.102
-Date: Wed, 11 Sep 2024 21:46:53 +0000
-Message-ID: <341252.c2344760281@nixpkgs.nixlore.dev>
-In-Reply-To: <341252@nixpkgs.nixlore.dev>
-References: <341252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc49, gcc49Stdenv, gfortran49: remove old implementation
+Date: Wed, 11 Sep 2024 21:48:29 +0000
+Message-ID: <341254.c2344762246@nixpkgs.nixlore.dev>
+In-Reply-To: <341254@nixpkgs.nixlore.dev>
+References: <341254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341252#issuecomment-2344760281
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341254#issuecomment-2344762246
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renamed the package to go under `pkgs/by-name/aw/awakened-poe-trade`, and renamed all executables and desktop files accordingly. I think you're right and we should keep it consistent with other maintainers. Also added the meta you told me to add (force pushed and squished commits).
+Will take a look tonight

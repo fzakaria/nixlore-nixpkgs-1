@@ -1,24 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgrapheme: fix cross compilation
-Date: Wed, 11 Sep 2024 19:25:46 +0000
-Message-ID: <339568.rc1755457941@nixpkgs.nixlore.dev>
-In-Reply-To: <339568.rc1753022432@nixpkgs.nixlore.dev>
-References: <339568@nixpkgs.nixlore.dev> <339568.rc1753022432@nixpkgs.nixlore.dev>
+Subject: Re: ESPHome module: Failure to compile firmware because of DynamicUsers
+Date: Wed, 11 Sep 2024 20:14:17 +0000
+Message-ID: <339557.c2344618850@nixpkgs.nixlore.dev>
+In-Reply-To: <339557@nixpkgs.nixlore.dev>
+References: <339557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339568#discussion_r1755457941
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339557#issuecomment-2344618850
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libgrapheme/package.nix b/pkgs/by-name/li/libgrapheme/package.nix
-> @@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
->      hash = "sha256-pou93edr1Vul1kEWzl5CoT3wRcgcCFLemrYIlqoUMSU=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace configure \
-> +      --replace-fail "uname" "echo ${stdenv.hostPlatform.uname.system}"
-
-But deterministic-host-uname returns build host name, not a target host name.
+I just tried deleting the 2 dirs and it didn't work either

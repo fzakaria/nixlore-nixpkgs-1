@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init MultiQC at 1.23
-Date: Sun, 25 Aug 2024 15:26:20 +0000
-Message-ID: <284361.c2308895489@nixpkgs.nixlore.dev>
-In-Reply-To: <284361@nixpkgs.nixlore.dev>
-References: <284361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: Remove duplicate postInstall logic
+Date: Wed, 11 Sep 2024 08:48:19 +0000
+Message-ID: <284337.r2296102537@nixpkgs.nixlore.dev>
+In-Reply-To: <284337@nixpkgs.nixlore.dev>
+References: <284337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284361#issuecomment-2308895489
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284337#pullrequestreview-2296102537
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not understanding why so  much duplication.
+LGTM, we did the same with `clojure-lsp`, isn't it?
+
+@thiagokokada what do you think?

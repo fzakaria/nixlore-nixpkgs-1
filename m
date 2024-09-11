@@ -1,55 +1,34 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.protobuf: 5.28.0 -> 5.28.1
-Date: Wed, 11 Sep 2024 20:35:59 +0000
-Message-ID: <341245.patch.d72ee974ef5c@nixpkgs.nixlore.dev>
-In-Reply-To: <341245@nixpkgs.nixlore.dev>
-References: <341245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.RPostgres: add postgresql to nativeBuildInputs
+Date: Wed, 11 Sep 2024 20:37:27 +0000
+Message-ID: <341226.c2344656875@nixpkgs.nixlore.dev>
+In-Reply-To: <341226@nixpkgs.nixlore.dev>
+References: <341226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341245/commits/d72ee974ef5cf3e8551ba733acc484bd543895f2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341226#issuecomment-2344656875
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/protocolbuffers/protobuf/compare/v28.0...v28.1
+It can't find a running database locally, but you can spin up your own. AFAIK there's no way to run NixOS services in a default.nix shell unless you're using something like devenv. It'd be nice if that was built-in.
 
-Changelog: https://github.com/protocolbuffers/protobuf/releases/v28.1
----
- pkgs/development/python-modules/protobuf/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+If you have docker:
+```bash
+docker run -u postgres -e POSTGRES_HOST_AUTH_METHOD=trust -p 5432:5432 postgres:alpine
+```
+Once that's running, the README example should work with a modified connection:
+```r
+con <- RPostgres::dbConnect(RPostgres::Postgres(), host = "localhost", user = "postgres")
 
-diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-index 049833dc1b09..74cce747222a 100644
---- a/pkgs/development/python-modules/protobuf/default.nix
-+++ b/pkgs/development/python-modules/protobuf/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "protobuf";
--  version = "5.28.0";
-+  version = "5.28.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3edK8Pp3T6mIkiCZkila2/uR2j+pjI9nqIr+j1o0mt0=";
-+    hash = "sha256-Qll+k4+Du38+SzXwOqRSCNSa6NW8tLwQufyCXgq15CM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,10 +30,11 @@ buildPythonPackage rec {
-     "google._upb._message"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Protocol Buffers are Google's data interchange format";
-     homepage = "https://developers.google.com/protocol-buffers/";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ SuperSandro2000 ];
-+    changelog = "https://github.com/protocolbuffers/protobuf/releases/v${version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-   };
- }
+library(RPostgres)
+dbListTables(con)
+dbWriteTable(con, "mtcars", mtcars)
+dbListTables(con)
+
+dbListFields(con, "mtcars")
+dbReadTable(con, "mtcars")
+...
+```
+I've also tested this on an AWS Redshift instance and am not seeing any apparent issues.

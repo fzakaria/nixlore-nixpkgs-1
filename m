@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/91] python312Packages.dissect-ntfs: 3.11 -> 3.12
-Date: Wed, 11 Sep 2024 15:12:57 +0000
-Message-ID: <341208.patch.b58824e4e610@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/91] fastly: 10.13.3 -> 10.14.0
+Date: Wed, 11 Sep 2024 15:12:58 +0000
+Message-ID: <341208.patch.6316f217591e@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/b58824e4e61040a70e561c46db4554468093f177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/6316f217591e1e04411d0a322420fd7265006129
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect-ntfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/fastly/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
-index 6e79803b03bf..e9a892aaa698 100644
---- a/pkgs/development/python-modules/dissect-ntfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index b853c21ac31a..e656d68d6356 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -10,13 +10,13 @@
  
- buildPythonPackage rec {
-   pname = "dissect-ntfs";
--  version = "3.11";
-+  version = "3.12";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "10.13.3";
++  version = "10.14.0";
  
-   disabled = pythonOlder "3.11";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.ntfs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rwn7nKfEmv92JdSMhKztMWptvggzlWhGA0gg5C0EbFM=";
-+    hash = "sha256-zRAZqziVS4I7FDa7E4j67ekl9FXt0X+0oUpwmpNeI+I=";
-   };
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tjaYsvCj0Vy0DyTgoZthtQhYYLuBw1+ncVdb9rB71Vw=";
++    hash = "sha256-bYxA/+bzbam7fT9kAPZ7W5gLDu8l5vowL26OrD+qlCA=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -33,7 +33,7 @@ buildGoModule rec {
+     "cmd/fastly"
+   ];
+ 
+-  vendorHash = "sha256-WZfaIoVwLMoXU/NLVQAiwH6SuEU0BEKy4Vg887K6c6o=";
++  vendorHash = "sha256-innmJ40h80SFx8dRVsY4vR5QehFuavkl357zShXiyIE=";
  
    nativeBuildInputs = [
+     installShellFiles
+@@ -52,8 +52,8 @@ buildGoModule rec {
+   ];
+   preBuild = let
+     cliConfigToml = fetchurl {
+-      url = "https://web.archive.org/web/20231130153524/https://developer.fastly.com/api/internal/cli-config";
+-      hash = "sha256-ZKr6D4DI+lr8FDjfLMgpn4Zq4i5kiwcLEDEScuuCBBw=";
++      url = "https://web.archive.org/web/20240910172801/https://developer.fastly.com/api/internal/cli-config";
++      hash = "sha256-r4ahroyU4hyTN88UK02FvXU8OTQ6OoNInt9WrzZk7Bk=";
+     };
+   in ''
+     cp ${cliConfigToml} ./pkg/config/config.toml

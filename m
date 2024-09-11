@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.memo: 0-unstable-2024-07-02 -> 0-unstable-2024-09-03
-Date: Wed, 11 Sep 2024 00:18:13 +0000
-Message-ID: <340839.merged.1726013893@nixpkgs.nixlore.dev>
-In-Reply-To: <340839@nixpkgs.nixlore.dev>
-References: <340839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-wd: 0.7.1 -> 0.8.0
+Date: Wed, 11 Sep 2024 00:20:54 +0000
+Message-ID: <341045.c2342381363@nixpkgs.nixlore.dev>
+In-Reply-To: <341045@nixpkgs.nixlore.dev>
+References: <341045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341045#issuecomment-2342381363
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54dc5d189a31dc7a4f6547e7685e68b80fe46e7e.
+Result of `nixpkgs-review pr 341045` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zsh-wd

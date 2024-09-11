@@ -1,21 +1,19 @@
-From: "RapidPencil" <RapidPencil@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VS Code 1.92.2 doesn't start in nix-shell
-Date: Wed, 11 Sep 2024 09:36:16 +0000
-Message-ID: <340553.c2343141999@nixpkgs.nixlore.dev>
-In-Reply-To: <340553@nixpkgs.nixlore.dev>
-References: <340553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.08.20.08.02.stable_00 -> 0.2024.09.03.08.02.stable_03
+Date: Wed, 11 Sep 2024 09:46:01 +0000
+Message-ID: <340319.c2343162395@nixpkgs.nixlore.dev>
+In-Reply-To: <340319@nixpkgs.nixlore.dev>
+References: <340319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340553#issuecomment-2343141999
-X-GitHub-Login: RapidPencil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340319#issuecomment-2343162395
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to happen to Ubuntu 24.04 users for multiple electron apps. 
+Result of `nixpkgs-review pr 340319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This resolves it for me (but this is obviously not a proper fix):
+  1 package built:
 
-```
-sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-```
+- warp-terminal

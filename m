@@ -1,15 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge staging-next-24.05 into staging-24.05
-Date: Wed, 11 Sep 2024 10:00:29 +0000
-Message-ID: <341173.patch.63f3f533647a@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] vim: 9.1.0689 -> 9.1.0707
+Date: Wed, 11 Sep 2024 10:00:30 +0000
+Message-ID: <341173.patch.986d01943ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <341173@nixpkgs.nixlore.dev>
 References: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/63f3f533647a13de3e82fe4074fb6bcfa137d83c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/986d01943ab0f5bc4571597143e8c4cedeb6cb6b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 63f3f533647a13de3e82fe4074fb6bcfa137d83c is a merge and has no patch of its own.]
+Fixes 2 heap-buffer-overflows (GHSA-4ghr-c62x-cqfh / CVE-2024-43802, GHSA-wxf9-c5gx-qrwr).
+
+https://www.openwall.com/lists/oss-security/2024/08/31/1
+https://www.openwall.com/lists/oss-security/2024/08/25/1
+(cherry picked from commit 90534869fb973c7d8d49f343ff1c999d19f06e55)
+---
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 8710f5926f92..8a66a71bbe15 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "9.1.0689";
++  version = "9.1.0707";
+ 
+   outputs = [ "out" "xxd" ];
+ 
+@@ -8,7 +8,7 @@ rec {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    hash = "sha256-87y/STnGB2Yf64TMwCd6VCFF2kvy+DmNyaXVKPIc86E=";
++    hash = "sha256-iHOLABPk5B7Sh7EBYnM7wdxnK2Wv7q4WS3FEp780SV4=";
+   };
+ 
+   enableParallelBuilding = true;

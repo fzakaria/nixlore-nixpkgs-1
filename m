@@ -1,40 +1,28 @@
-From: "xTrayambak" <xTrayambak@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_louvre_2.2.0-1_=E2=86=92_2.9.0-1?=
-Date: Wed, 11 Sep 2024 16:11:59 +0000
-Message-ID: <341217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 16:12:04 +0000
+Message-ID: <341146.rc1755107678@nixpkgs.nixlore.dev>
+In-Reply-To: <341146.patch.b19131c8322b@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev> <341146.patch.b19131c8322b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341217
-X-GitHub-Login: xTrayambak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#discussion_r1755107678
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: louvre
-- Latest released version: 2.9.0-1
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -546,7 +546,6 @@ in
+>  
+>    neotest  = prev.neotest.overrideAttrs(oa: {
+>      # A few tests fail for strange reasons on darwin
+> -    doCheck = !stdenv.isDarwin;
 
-- Current version on the unstable channel: 2.2.0-1
-- Current version on the stable/release channel: 1.2.1-2
-
-- [ X ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@2xsaiko
-
-# Relevant Notes
-[Louvre Changelog](https://github.com/CuarzoSoftware/Louvre/blob/main/CHANGES)
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/341217
+it should probably be
+```diff
+-    # A few tests fail for strange reasons on darwin
+-    doCheck = !stdenv.isDarwin;
++    doCheck = true;
+```
+because https://discourse.nixos.org/t/questions-about-docheck-and-checkinputs/21827

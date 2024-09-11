@@ -1,13 +1,13 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wakapi: add database options; gate db creation behind database.createLocally
-Date: Wed, 11 Sep 2024 11:23:12 +0000
-Message-ID: <341176.rc1754134400@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 11:23:33 +0000
+Message-ID: <341176.rc1754135425@nixpkgs.nixlore.dev>
 In-Reply-To: <341176.rc1754121246@nixpkgs.nixlore.dev>
 References: <341176@nixpkgs.nixlore.dev> <341176.rc1754121246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#discussion_r1754134400
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341176#discussion_r1754135425
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        assertion = cfg.db.createLocally -> cfg.db.dialect != null;
 > +        message = "`services.wakapi.database.createLocally` is true, but a database dialect is not set!";
 
-that would also do, the current message implies that you can pick any dialect and `createLocally` will do something
+Though null already covers "not postgres". I'm not sure, maybe it's safer to just mention we only support postgresql.

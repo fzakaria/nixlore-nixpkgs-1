@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] vim: 9.1.0412 -> 9.1.0509
+Subject: [PATCH 1/1] n8n: drop myself from maintainers
 Date: Wed, 11 Sep 2024 09:59:39 +0000
-Message-ID: <341173.patch.a8a718a756a6@nixpkgs.nixlore.dev>
-In-Reply-To: <341173@nixpkgs.nixlore.dev>
-References: <341173@nixpkgs.nixlore.dev>
+Message-ID: <341174.patch.63da9c21a83e@nixpkgs.nixlore.dev>
+In-Reply-To: <341174@nixpkgs.nixlore.dev>
+References: <341174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/a8a718a756a65add1bbddbbefce2109e42cb9214
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341174/commits/63da9c21a83e4ff3965ebbe8409cb2aa70625aba
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7861a5d64245ba146306e83edbbb8bcce07ddb7c)
+I don't use the thing since it's gone unfree, and I don't really
+have a way to test it easily anymore either.
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/n8/n8n/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index eb5b49a44345..48bea7e4d8c1 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0412";
-+  version = "9.1.0509";
- 
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-uLdXFZ8eW+iMXrvkaEkArZmRfAiyORaEZxFFPt0TrdI=";
-+    hash = "sha256-CATjUalRjvVjEfWT5evFAk//Oj4iB1fDBsRU5MhDyn4=";
-   };
- 
-   enableParallelBuilding = true;
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 87a6a64ea9d4..b77a39a2c3a1 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -100,7 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with maintainers; [
+       freezeboy
+       gepbird
+-      k900
+     ];
+     license = licenses.sustainableUse;
+     mainProgram = "n8n";

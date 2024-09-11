@@ -1,82 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.multidict: 6.0.5 -> 6.1.0
-Date: Wed, 11 Sep 2024 02:35:02 +0000
-Message-ID: <341135.patch.bfbe0e92723e@nixpkgs.nixlore.dev>
-In-Reply-To: <341135@nixpkgs.nixlore.dev>
-References: <341135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen: 4.17.4 -> 4.17.5, 4.18.2 -> 4.18.3
+Date: Wed, 11 Sep 2024 02:46:35 +0000
+Message-ID: <341132.c2342504924@nixpkgs.nixlore.dev>
+In-Reply-To: <341132@nixpkgs.nixlore.dev>
+References: <341132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341135/commits/bfbe0e92723ed30bf3511383e7a7a734b29921fa
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341132#issuecomment-2342504924
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/multidict/compare/refs/tags/v6.0.5...v6.1.0
+Result of `nixpkgs-review pr 341132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/aio-libs/multidict/blob/v6.1.0/CHANGES.rst
----
- .../python-modules/multidict/default.nix      | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+  26 packages built:
 
-diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
-index 0321c5deba97..416df76262f4 100644
---- a/pkgs/development/python-modules/multidict/default.nix
-+++ b/pkgs/development/python-modules/multidict/default.nix
-@@ -1,37 +1,45 @@
- {
-   lib,
--  fetchPypi,
-+  fetchFromGitHub,
-   buildPythonPackage,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "multidict";
--  version = "6.0.5";
-+  version = "6.1.0";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-9+MBB17a9QUA8LNBVDxBGU2N865cr0cC8glfPKc92No=";
-+  src = fetchFromGitHub {
-+    owner = "aio-libs";
-+    repo = "multidict";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-rvL1XzMNBVBlElE5wznecL3Ku9h4tG9VeqGRd04iPXw=";
-   };
- 
-   postPatch = ''
--    substituteInPlace pytest.ini \
--      --replace-fail "-p pytest_cov" ""
--    sed -i '/--cov/d' pytest.ini
-     # `python3 -I -c "import multidict"` fails with ModuleNotFoundError
-     substituteInPlace tests/test_circular_imports.py \
-       --replace-fail '"-I",' ""
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  dependencies = lib.optionals (pythonOlder "3.11") [
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
-   preCheck = ''
-     # import from $out
+- qemu_xen_4_17
+- qemu_xen_4_17.debug
+- qemu_xen_4_17.ga
+- qemu_xen_4_18
+- qemu_xen_4_18.debug
+- qemu_xen_4_18.ga
+- xenPackages.xen_4_17
+- xenPackages.xen_4_17-slim
+- xenPackages.xen_4_17-slim.boot
+- xenPackages.xen_4_17-slim.dev
+- xenPackages.xen_4_17-slim.doc
+- xenPackages.xen_4_17-slim.man
+- xenPackages.xen_4_17.boot
+- xenPackages.xen_4_17.dev
+- xenPackages.xen_4_17.doc
+- xenPackages.xen_4_17.man
+- xenPackages.xen_4_18
+- xenPackages.xen_4_18-slim
+- xenPackages.xen_4_18-slim.boot
+- xenPackages.xen_4_18-slim.dev
+- xenPackages.xen_4_18-slim.doc
+- xenPackages.xen_4_18-slim.man
+- xenPackages.xen_4_18.boot
+- xenPackages.xen_4_18.dev
+- xenPackages.xen_4_18.doc
+- xenPackages.xen_4_18.man

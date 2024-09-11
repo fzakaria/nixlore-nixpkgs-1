@@ -1,17 +1,20 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: 5.2.3 -> 5.3.0
-Date: Wed, 11 Sep 2024 22:15:32 +0000
-Message-ID: <341201.c2344795732@nixpkgs.nixlore.dev>
-In-Reply-To: <341201@nixpkgs.nixlore.dev>
-References: <341201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.23.0 -> 2.24.0
+Date: Wed, 11 Sep 2024 22:18:59 +0000
+Message-ID: <341261.c2344799695@nixpkgs.nixlore.dev>
+In-Reply-To: <341261@nixpkgs.nixlore.dev>
+References: <341261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341201#issuecomment-2344795732
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341261#issuecomment-2344799695
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be the first time I have ever included, or have seen someone include a link to the diff in the commit description...
+Result of `nixpkgs-review pr 341261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- I've included a link.
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

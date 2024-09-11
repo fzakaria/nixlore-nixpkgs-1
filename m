@@ -1,15 +1,15 @@
 From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] Merge staging-next into staging
-Date: Wed, 11 Sep 2024 07:41:31 +0000
-Message-ID: <341158.patch.30fb0f1a67b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] libbpf: 1.4.5 -> 1.4.6 (#339413)
+Date: Wed, 11 Sep 2024 07:41:32 +0000
+Message-ID: <341158.patch.a99ac2f7be56@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/30fb0f1a67b324bd1712ac5afc26d4bfdabef5e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/a99ac2f7be56663477648f1978eea24a70cf0db9
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 30fb0f1a67b324bd1712ac5afc26d4bfdabef5e6 is a merge and has no patch of its own.]
+[nixlore: commit a99ac2f7be56663477648f1978eea24a70cf0db9 is a merge and has no patch of its own.]

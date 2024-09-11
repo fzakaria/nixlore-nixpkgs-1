@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: unset SSL_CERT_FILE
-Date: Wed, 11 Sep 2024 03:40:01 +0000
-Message-ID: <338536.c2342556203@nixpkgs.nixlore.dev>
-In-Reply-To: <338536@nixpkgs.nixlore.dev>
-References: <338536@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/scripts/build.nix isn't ignoring empty dirs in pkg/by-name
+Date: Wed, 11 Sep 2024 04:19:38 +0000
+Message-ID: <338227.closed.1726028378@nixpkgs.nixlore.dev>
+In-Reply-To: <338227@nixpkgs.nixlore.dev>
+References: <338227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338536#issuecomment-2342556203
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338227
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the associated PR: https://github.com/NixOS/hydra/pull/781
+Closed.

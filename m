@@ -1,15 +1,15 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: fix timeline option types
-Date: Wed, 11 Sep 2024 11:25:00 +0000
-Message-ID: <327418.c2343366249@nixpkgs.nixlore.dev>
-In-Reply-To: <327418@nixpkgs.nixlore.dev>
-References: <327418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.ssprove:_0.2.0_=E2=86=92_0.2.1?=
+Date: Wed, 11 Sep 2024 12:59:03 +0000
+Message-ID: <327401.c2343604385@nixpkgs.nixlore.dev>
+In-Reply-To: <327401@nixpkgs.nixlore.dev>
+References: <327401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327418#issuecomment-2343366249
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327401#issuecomment-2343604385
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and fixed merge conflict.
+I took care of it. Thanks for your contributions.

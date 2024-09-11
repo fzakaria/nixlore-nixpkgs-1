@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.52.1 -> 2.52.2
-Date: Wed, 11 Sep 2024 22:26:05 +0000
-Message-ID: <340998.c2344812713@nixpkgs.nixlore.dev>
-In-Reply-To: <340998@nixpkgs.nixlore.dev>
-References: <340998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.cython: adopt and rework
+Date: Wed, 11 Sep 2024 22:29:47 +0000
+Message-ID: <340579.rc1755761215@nixpkgs.nixlore.dev>
+In-Reply-To: <340579.rc1752855705@nixpkgs.nixlore.dev>
+References: <340579@nixpkgs.nixlore.dev> <340579.rc1752855705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340998#issuecomment-2344812713
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340579#discussion_r1755761215
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
+> @@ -56,34 +38,87 @@ buildPythonPackage rec {
+> [...]
+> +          ''--exclude="(${builtins.concatStringsSep "|" excludedTests})"''
+> +        ]
+> +      );
+> +    in
+> +    ''
+> +      runHook preCheck
+> +      export HOME="$NIX_BUILD_TOP"
+> +      ${python.interpreter} runtests.py # ${commandline}
+
+Oh I forgot this.

@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] userborn: 0.1.0 -> 0.2.0
-Date: Wed, 11 Sep 2024 09:17:58 +0000
-Message-ID: <341039.merged.1726046278@nixpkgs.nixlore.dev>
-In-Reply-To: <341039@nixpkgs.nixlore.dev>
-References: <341039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.17.0 -> 0.17.3
+Date: Wed, 11 Sep 2024 09:45:20 +0000
+Message-ID: <340960.r2296235579@nixpkgs.nixlore.dev>
+In-Reply-To: <340960@nixpkgs.nixlore.dev>
+References: <340960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341039
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340960#pullrequestreview-2296235579
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eeebc0d5d4150799a49f5187323ca826bcf8f0a.
+Approved.
+
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

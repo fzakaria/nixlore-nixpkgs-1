@@ -1,23 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_gcc:_gcc=5F13_=E2=86=92_gcc=5F14?=
-Date: Wed, 11 Sep 2024 17:03:22 +0000
-Message-ID: <340612.rc1755180632@nixpkgs.nixlore.dev>
-In-Reply-To: <340612.rc1754769029@nixpkgs.nixlore.dev>
-References: <340612@nixpkgs.nixlore.dev> <340612.rc1754769029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
+Date: Wed, 11 Sep 2024 17:47:57 +0000
+Message-ID: <340866.c2344315547@nixpkgs.nixlore.dev>
+In-Reply-To: <340866@nixpkgs.nixlore.dev>
+References: <340866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340612#discussion_r1755180632
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340866#issuecomment-2344315547
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
-> @@ -47,6 +47,10 @@ stdenv.mkDerivation rec {
->      "-DGEN_FILES=off"
->    ];
->  
-> +  env = lib.optionalAttrs stdenv.cc.isGNU {
-> +    NIX_CFLAGS_COMPILE = "-Wno-error=calloc-transposed-args";
-
-Thanks for the discussion. I'll go with the team.
+@sarahec you reverted the changelog and test fixes?

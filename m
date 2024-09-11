@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: add qtwayland to ensure wayland platform support
-Date: Wed, 11 Sep 2024 04:32:01 +0000
-Message-ID: <341028.c2342599794@nixpkgs.nixlore.dev>
-In-Reply-To: <341028@nixpkgs.nixlore.dev>
-References: <341028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 9.0.5 -> 10.0.2
+Date: Wed, 11 Sep 2024 05:14:51 +0000
+Message-ID: <340830.c2342641023@nixpkgs.nixlore.dev>
+In-Reply-To: <340830@nixpkgs.nixlore.dev>
+References: <340830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341028#issuecomment-2342599794
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340830#issuecomment-2342641023
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are already doing that for everything, really, you can just `qt.enable = true;` and add whatever plugins to `environment.systemPackages`.
+Change the commit message to be the same as the title of this pull request.
+
+- `git commit --amend`
+- edit the commit message to be equal to this PR title
+- `git push --force-with-lease`
+
+
+Rederence: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

@@ -1,33 +1,76 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/91] vscode-extensions.asvetliakov.vscode-neovim: 1.18.10 -> 1.18.11
-Date: Wed, 11 Sep 2024 15:13:01 +0000
-Message-ID: <341208.patch.8f8a301679d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/91] python312Packages.wsgi-intercept: refactor
+Date: Wed, 11 Sep 2024 15:13:02 +0000
+Message-ID: <341208.patch.db6ba9c29cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/8f8a301679d513958df485dd29d40592ff64bd56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/db6ba9c29cb2bfc6778d1bd3408c79248b5f0cc7
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/wsgi-intercept/default.nix | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b76efb103edb..e32282400902 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -406,8 +406,8 @@ let
-         mktplcRef = {
-           name = "vscode-neovim";
-           publisher = "asvetliakov";
--          version = "1.18.10";
--          hash = "sha256-0Bb1DFuVjpAaMGK6o8+yIprVZgEf64itSh87H3jL7R8=";
-+          version = "1.18.11";
-+          hash = "sha256-j1igEItS4TT1WxSxK3tFG29McTTo8ojEs6TJShGZiGI=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/asvetliakov.vscode-neovim/changelog";
+diff --git a/pkgs/development/python-modules/wsgi-intercept/default.nix b/pkgs/development/python-modules/wsgi-intercept/default.nix
+index 3a1e587fc106..e99c8a6d0f46 100644
+--- a/pkgs/development/python-modules/wsgi-intercept/default.nix
++++ b/pkgs/development/python-modules/wsgi-intercept/default.nix
+@@ -1,10 +1,9 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   six,
+   httplib2,
+-  py,
+   pytestCheckHook,
+   pythonOlder,
+   requests,
+@@ -19,10 +18,11 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    pname = "wsgi_intercept";
+-    inherit version;
+-    hash = "sha256-eb1sY5qxH36r5dGK2aIPYu6CocQ1EkqHbP/YA49sJME=";
++  src = fetchFromGitHub {
++    owner = "cdent";
++    repo = "wsgi-intercept";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-hs5yB0+eDlh/pNPaqYIU9C+RBpyrdPOAscQGIoqzmvU=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -30,9 +30,8 @@ buildPythonPackage rec {
+   dependencies = [ six ];
+ 
+   nativeCheckInputs = [
+-    httplib2
+-    py
+     pytestCheckHook
++    httplib2
+     requests
+     urllib3
+   ];
+@@ -48,11 +47,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "wsgi_intercept" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Module that acts as a WSGI application in place of a real URI for testing";
+     homepage = "https://github.com/cdent/wsgi-intercept";
+     changelog = "https://github.com/cdent/wsgi-intercept/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mikecm ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mikecm ];
+   };
+ }

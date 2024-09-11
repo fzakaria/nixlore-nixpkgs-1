@@ -1,19 +1,17 @@
 From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Wed, 11 Sep 2024 12:43:27 +0000
-Message-ID: <338264.c2343567666@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 13:34:21 +0000
+Message-ID: <338264.c2343693348@nixpkgs.nixlore.dev>
 In-Reply-To: <338264@nixpkgs.nixlore.dev>
 References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2343567666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2343693348
 X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 338264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@flurie I took the liberty to submit a fix upstream with [rules_go](https://github.com/bazelbuild/rules_go/pull/4099).
 
-  1 package built:
-
-- bazel_7
+That will not immediately help you but should be the (slow and painful) way forward.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] init kuyen-icon-theme, and antu-icon-theme
-Date: Mon, 09 Sep 2024 04:26:08 +0000
-Message-ID: <280874.closed.1725855968@nixpkgs.nixlore.dev>
-In-Reply-To: <280874@nixpkgs.nixlore.dev>
-References: <280874@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nextcloud18.packages.apps.{files_markdown,files_texteditor,memories,news}
+Date: Wed, 11 Sep 2024 08:25:57 +0000
+Message-ID: <280709.c2342986768@nixpkgs.nixlore.dev>
+In-Reply-To: <280709@nixpkgs.nixlore.dev>
+References: <280709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280709#issuecomment-2342986768
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this as this is not a NixOS issue anymore

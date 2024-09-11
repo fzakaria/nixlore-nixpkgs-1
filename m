@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.28.9 -> 0.29.0
-Date: Wed, 11 Sep 2024 00:38:00 +0000
-Message-ID: <340899.c2342396494@nixpkgs.nixlore.dev>
-In-Reply-To: <340899@nixpkgs.nixlore.dev>
-References: <340899@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openscad-unstable
+Date: Wed, 11 Sep 2024 00:52:59 +0000
+Message-ID: <341043.c2342408671@nixpkgs.nixlore.dev>
+In-Reply-To: <341043@nixpkgs.nixlore.dev>
+References: <341043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340899#issuecomment-2342396494
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341043#issuecomment-2342408671
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #341126
+With a bit of manual bi-secting it looks like commit c4f9868fa12e739f7ab3a5a40c705e3f58e318bc might the culprit.
+The one before (in the sense of `git log`) 17aec19b9a03a646da4341fcf2e0a3672970f663 works.
+
+However, it does not really look super-related.

@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/91] systemd: 256.4 -> 256.6
-Date: Wed, 11 Sep 2024 16:35:26 +0000
-Message-ID: <341208.c2344139884@nixpkgs.nixlore.dev>
-In-Reply-To: <341208@nixpkgs.nixlore.dev>
-References: <341208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emiluaPlugins: introduce qt5 and qt6
+Date: Wed, 11 Sep 2024 16:35:30 +0000
+Message-ID: <341130.r2297877575@nixpkgs.nixlore.dev>
+In-Reply-To: <341130@nixpkgs.nixlore.dev>
+References: <341130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208#issuecomment-2344139884
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341130#pullrequestreview-2297877575
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If only GitHub would fix their shit. Pipedream :(
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

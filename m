@@ -1,31 +1,31 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] or-tools: pin protobuf python to python312Packages.protobuf4
-Date: Wed, 11 Sep 2024 07:40:26 +0000
-Message-ID: <341158.patch.4c41bfc12970@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] ola: pin protobuf python to python312Packages.protobuf4
+Date: Wed, 11 Sep 2024 07:40:27 +0000
+Message-ID: <341158.patch.8f4eb776fbbf@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/4c41bfc129701046b6929079860c4f3cc308d7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/8f4eb776fbbf9b5ae48ef5c696d4cd5aee7a7e6f
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/or-tools/default.nix | 2 +-
+ pkgs/applications/misc/ola/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
-index cb4670204d11..8e7f2e26f7a3 100644
---- a/pkgs/development/libraries/science/math/or-tools/default.nix
-+++ b/pkgs/development/libraries/science/math/or-tools/default.nix
-@@ -102,7 +102,7 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [
-     abseil-cpp
-     protobuf
--    (python.pkgs.protobuf.override { protobuf = protobuf; })
-+    (python.pkgs.protobuf4.override { protobuf = protobuf; })
-     python.pkgs.numpy
+diff --git a/pkgs/applications/misc/ola/default.nix b/pkgs/applications/misc/ola/default.nix
+index 8d4d4df4ef75..f58b418d52f0 100644
+--- a/pkgs/applications/misc/ola/default.nix
++++ b/pkgs/applications/misc/ola/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     python3
    ];
-   nativeCheckInputs = [
+   propagatedBuildInputs = [
+-    (python3.pkgs.protobuf.override { protobuf = protobuf; })
++    (python3.pkgs.protobuf4.override { protobuf = protobuf; })
+     python3.pkgs.numpy
+   ];
+ 

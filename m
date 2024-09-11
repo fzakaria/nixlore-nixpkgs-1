@@ -1,48 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/91] python312Packages.bundlewrap: 4.19.0 -> 4.20.0
-Date: Wed, 11 Sep 2024 15:13:13 +0000
-Message-ID: <341208.patch.b8115c2d0394@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/91] python312Packages.dissect-ntfs: refactor
+Date: Wed, 11 Sep 2024 15:13:14 +0000
+Message-ID: <341208.patch.89edc98b9364@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/b8115c2d0394a73a6e28aa4929bd43494ff5c604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/89edc98b936400029cfcca46de501dd87df70127
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bundlewrap/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/dissect-ntfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
-index 35790227d5e5..1a1f03dea288 100644
---- a/pkgs/development/python-modules/bundlewrap/default.nix
-+++ b/pkgs/development/python-modules/bundlewrap/default.nix
-@@ -18,8 +18,8 @@
- 
+diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
+index e9a892aaa698..772df769ae39 100644
+--- a/pkgs/development/python-modules/dissect-ntfs/default.nix
++++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
+@@ -13,7 +13,7 @@
  buildPythonPackage rec {
-   pname = "bundlewrap";
--  version = "4.19.0";
--  format = "setuptools";
-+  version = "4.20.0";
+   pname = "dissect-ntfs";
+   version = "3.12";
+-  format = "pyproject";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.11";
  
-@@ -27,11 +27,11 @@ buildPythonPackage rec {
-     owner = "bundlewrap";
-     repo = "bundlewrap";
-     rev = "refs/tags/${version}";
--    hash = "sha256-sNdtJRpP54xlkYis4whoGiJJ/Tjnrs4TW6EO3eAMBAo=";
-+    hash = "sha256-GoMOEPZb7efFoZn7D2y1XO4XtP9z+1EmakLvSxcCT8I=";
+@@ -24,12 +24,12 @@ buildPythonPackage rec {
+     hash = "sha256-zRAZqziVS4I7FDa7E4j67ekl9FXt0X+0oUpwmpNeI+I=";
    };
  
--  nativeBuildInputs = [ setuptools ];
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+  dependencies = [
+-  nativeBuildInputs = [
++  build-system = [
      setuptools
-     cryptography
-     jinja2
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     dissect-cstruct
+     dissect-util
+   ];

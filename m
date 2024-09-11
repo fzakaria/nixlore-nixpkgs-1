@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefirst: 2.5.0 -> 2.5.11
-Date: Wed, 11 Sep 2024 17:05:52 +0000
-Message-ID: <339516.merged.1726074352@nixpkgs.nixlore.dev>
-In-Reply-To: <339516@nixpkgs.nixlore.dev>
-References: <339516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plumed: 2.9.1 -> 2.9.2
+Date: Wed, 11 Sep 2024 17:28:39 +0000
+Message-ID: <339408.c2344277334@nixpkgs.nixlore.dev>
+In-Reply-To: <339408@nixpkgs.nixlore.dev>
+References: <339408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339516
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339408#issuecomment-2344277334
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c11f65794cb19f4ad915b6a488b7c1d970461314.
+@GrahamcOfBorg build gromacs gromacsPlumed

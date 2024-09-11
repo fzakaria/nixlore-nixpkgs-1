@@ -1,15 +1,29 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] vpsfree-client: 0.18.0 -> 0.19.0
-Date: Wed, 11 Sep 2024 13:44:41 +0000
-Message-ID: <340006.merged.1726062281@nixpkgs.nixlore.dev>
-In-Reply-To: <340006@nixpkgs.nixlore.dev>
-References: <340006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] {nixos/gpu-screen-recorder,gpu-screen-recorder{-,gtk}}: update to 4.1.11, remove `cap_sys_nice`
+Date: Wed, 11 Sep 2024 14:30:28 +0000
+Message-ID: <339874.rc1754756917@nixpkgs.nixlore.dev>
+In-Reply-To: <339874.rc1753881892@nixpkgs.nixlore.dev>
+References: <339874@nixpkgs.nixlore.dev> <339874.rc1753881892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340006
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339874#discussion_r1754756917
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e65aa8301ba4f0ab8cb98f944c14aa9da07394f8.
+> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+> @@ -18,6 +24,16 @@ in {
+> [...]
+> +        type = lib.types.bool;
+> +        default = false;
+> +        description = ''
+> +          Tell NVIDIA driver to preserve video memory on suspend
+> +          This is a workaround for an NVIDIA driver bug that breaks CUDA
+> +          (and gpu screen recorder) on suspend
+> +        '';
+> +      };
+
+In `programs.gpu-screen-recorder.enable`?
+
+Smth: `To avoid a bug that breaks gpu screen recorder on suspend set powerManagement.enable to true`

@@ -1,32 +1,15 @@
-From: "Michael Paepcke" <git@paepcke.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] linux: enable CONFIG_SND_HDA_CODEC_CS8409: restrict kernel >=6.6
-Date: Wed, 11 Sep 2024 09:59:52 +0000
-Message-ID: <341173.patch.8c5a6413637a@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] Merge pull request #336627 from NixOS/backport-322968-to-staging-24.05
+Date: Wed, 11 Sep 2024 09:59:53 +0000
+Message-ID: <341173.patch.ea27198a56ca@nixpkgs.nixlore.dev>
 In-Reply-To: <341173@nixpkgs.nixlore.dev>
 References: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/8c5a6413637a099d4f05e61d4a63dfd63af25b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/ea27198a56cabf07acee8109221d600f91b0ae43
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 14d51d6ebc4021939b57dd2554bd75e1cba2ad1f)
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 723fceba3f5b..bce3d13ed032 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -507,7 +507,7 @@ let
-       # Support configuring jack functions via fw mechanism at boot
-       SND_HDA_PATCH_LOADER = yes;
-       SND_HDA_CODEC_CA0132_DSP = whenOlder "5.7" yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
--      SND_HDA_CODEC_CS8409 = module; # Cirrus Logic HDA Bridge CS8409
-+      SND_HDA_CODEC_CS8409 = whenAtLeast "6.6" module; # Cirrus Logic HDA Bridge CS8409
-       SND_OSSEMUL         = yes;
-       SND_USB_CAIAQ_INPUT = yes;
-       SND_USB_AUDIO_MIDI_V2 = whenAtLeast "6.5" yes;
+[nixlore: commit ea27198a56cabf07acee8109221d600f91b0ae43 is a merge and has no patch of its own.]

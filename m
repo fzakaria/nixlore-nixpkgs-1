@@ -1,15 +1,25 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.mpd: remove `with lib;`
-Date: Wed, 11 Sep 2024 15:22:14 +0000
-Message-ID: <339100.merged.1726068134@nixpkgs.nixlore.dev>
-In-Reply-To: <339100@nixpkgs.nixlore.dev>
-References: <339100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lze: init at 0.1.1
+Date: Wed, 11 Sep 2024 15:52:47 +0000
+Message-ID: <339387.c2344051227@nixpkgs.nixlore.dev>
+In-Reply-To: <339387@nixpkgs.nixlore.dev>
+References: <339387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339100
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339387#issuecomment-2344051227
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3884721bad63a2cda9f12b7c672038c1fbb1b85f.
+Result of `nixpkgs-review pr 339387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- lua51Packages.lze
+- luaPackages.lze (lua52Packages.lze)
+- lua53Packages.lze
+- lua54Packages.lze
+- luajitPackages.lze
+- vimPlugins.lze
+- vimPluginsUpdater

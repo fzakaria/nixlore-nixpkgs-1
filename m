@@ -1,122 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/91] python312Packages.simple-parsing: init at 0.1.6
-Date: Wed, 11 Sep 2024 15:12:48 +0000
-Message-ID: <341208.patch.6b95f3074328@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/91] python312Packages.lm-format-enforcer: 0.10.4 -> 0.10.7
+Date: Wed, 11 Sep 2024 15:12:49 +0000
+Message-ID: <341208.patch.185bb17f8c6a@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/6b95f3074328ca1d6c2a513898f10ad71c1badae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/185bb17f8c6a408d07cda68634937e3b966d89a7
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/simple-parsing/default.nix | 83 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/python-modules/simple-parsing/default.nix
+ .../development/python-modules/lm-format-enforcer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simple-parsing/default.nix b/pkgs/development/python-modules/simple-parsing/default.nix
-new file mode 100644
-index 000000000000..b263f24ba1d6
---- /dev/null
-+++ b/pkgs/development/python-modules/simple-parsing/default.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  poetry-core,
-+  poetry-dynamic-versioning,
-+
-+  # dependencies
-+  docstring-parser,
-+  typing-extensions,
-+
-+  # optional-dependencies
-+  tomli,
-+  tomli-w,
-+  pyyaml,
-+
-+  # tests
-+  matplotlib,
-+  numpy,
-+  orion,
-+  pytest-benchmark,
-+  pytest-regressions,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "simple-parsing";
-+  version = "0.1.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lebrice";
-+    repo = "SimpleParsing";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-RDS1sWzaQqXp/0a7dXlUHnd6z+GTIpUN1MnUCTI9LGw=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
-+
-+  dependencies = [
-+    docstring-parser
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    toml = [
-+      tomli
-+      tomli-w
-+    ];
-+    yaml = [ pyyaml ];
-+  };
-+
-+  pythonImportsCheck = [ "simple_parsing" ];
-+
-+  nativeCheckInputs = [
-+    matplotlib
-+    numpy
-+    orion
-+    pytest-benchmark
-+    pytest-regressions
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Expected: OrderedDict([('a', 1), ('b', 2), ('c', 5), ('d', 6), ('e', 7)])
-+    # Got: OrderedDict({'a': 1, 'b': 2, 'c': 5, 'd': 6, 'e': 7})
-+    # https://github.com/lebrice/SimpleParsing/issues/326
-+    "simple_parsing.utils.dict_union"
-+  ];
-+
-+  meta = {
-+    description = "Simple, Elegant, Typed Argument Parsing with argparse";
-+    changelog = "https://github.com/lebrice/SimpleParsing/releases/tag/v${version}";
-+    homepage = "https://github.com/lebrice/SimpleParsing";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49045d27c5b8..bd1254196d4c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14166,6 +14166,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
+index fd6d202f0f4c..f615bea4926c 100644
+--- a/pkgs/development/python-modules/lm-format-enforcer/default.nix
++++ b/pkgs/development/python-modules/lm-format-enforcer/default.nix
+@@ -10,14 +10,14 @@
  
-   simber = callPackage ../development/python-modules/simber { };
+ buildPythonPackage rec {
+   pname = "lm-format-enforcer";
+-  version = "0.10.4";
++  version = "0.10.7";
+   pyproject = true;
  
-+  simple-parsing = callPackage ../development/python-modules/simple-parsing { };
-+
-   simple-term-menu = callPackage ../development/python-modules/simple-term-menu { };
+   src = fetchFromGitHub {
+     owner = "noamgat";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GOnMj910rgzYeIeN2yLcXZDDel/Hu6nv7ov5BrlHJLg=";
++    hash = "sha256-25/qnSKBXbyAnasNYuv+LV2U2KLipKtH6B+wXlH6eRs=";
+   };
  
-   simpleaudio = callPackage ../development/python-modules/simpleaudio { };
+   build-system = [ poetry-core ];

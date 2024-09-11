@@ -1,58 +1,36 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/91] fastly: 10.13.3 -> 10.14.0
-Date: Wed, 11 Sep 2024 15:12:58 +0000
-Message-ID: <341208.patch.6316f217591e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/91] emacsPackages.units-mode: replace program
+Date: Wed, 11 Sep 2024 15:12:59 +0000
+Message-ID: <341208.patch.9343905733cd@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/6316f217591e1e04411d0a322420fd7265006129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/9343905733cd6b5cce2a54cce99ea1e29c84ee07
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/fastly/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../editors/emacs/elisp-packages/melpa-packages.nix        | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index b853c21ac31a..e656d68d6356 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index fdd699a5d783..3b5dd1c2912b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -551,6 +551,13 @@ let
+           '';
+         });
  
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.13.3";
-+  version = "10.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tjaYsvCj0Vy0DyTgoZthtQhYYLuBw1+ncVdb9rB71Vw=";
-+    hash = "sha256-bYxA/+bzbam7fT9kAPZ7W5gLDu8l5vowL26OrD+qlCA=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-WZfaIoVwLMoXU/NLVQAiwH6SuEU0BEKy4Vg887K6c6o=";
-+  vendorHash = "sha256-innmJ40h80SFx8dRVsY4vR5QehFuavkl357zShXiyIE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -52,8 +52,8 @@ buildGoModule rec {
-   ];
-   preBuild = let
-     cliConfigToml = fetchurl {
--      url = "https://web.archive.org/web/20231130153524/https://developer.fastly.com/api/internal/cli-config";
--      hash = "sha256-ZKr6D4DI+lr8FDjfLMgpn4Zq4i5kiwcLEDEScuuCBBw=";
-+      url = "https://web.archive.org/web/20240910172801/https://developer.fastly.com/api/internal/cli-config";
-+      hash = "sha256-r4ahroyU4hyTN88UK02FvXU8OTQ6OoNInt9WrzZk7Bk=";
-     };
-   in ''
-     cp ${cliConfigToml} ./pkg/config/config.toml
++        units-mode = super.units-mode.overrideAttrs (attrs: {
++          postPatch = attrs.postPatch or "" + ''
++            substituteInPlace units-mode.el \
++              --replace-fail 'units-binary-path "units"' 'units-binary-path "${lib.getExe pkgs.units}"'
++          '';
++        });
++
+         vdiff-magit = super.vdiff-magit.overrideAttrs (attrs: {
+           nativeBuildInputs =
+             (attrs.nativeBuildInputs or [ ]) ++ [ pkgs.git ];

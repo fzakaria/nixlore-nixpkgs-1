@@ -1,38 +1,42 @@
-From: "Frank Lanitz" <frank@frank.uvena.de>
+From: "zilti" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] homebank: format
-Date: Wed, 11 Sep 2024 19:18:33 +0000
-Message-ID: <341236.patch.9a43175f8aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <341236@nixpkgs.nixlore.dev>
-References: <341236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Chicken: fix env vars
+Date: Wed, 11 Sep 2024 19:19:28 +0000
+Message-ID: <341237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341236/commits/9a43175f8aaaa09bc8774138c4e99710dd991c9b
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237
+X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebank/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
-index ffc14ea79630..ff5a4f5e86fb 100644
---- a/pkgs/by-name/ho/homebank/package.nix
-+++ b/pkgs/by-name/ho/homebank/package.nix
-@@ -5,12 +5,13 @@ stdenv.mkDerivation rec {
-   pname = "homebank";
-   version = "5.8.3";
-   src = fetchurl {
--    url = "https://www.gethomebank.org/public/sources/homebank-${version}.tar.gz";
-+    url =
-+      "https://www.gethomebank.org/public/sources/homebank-${version}.tar.gz";
-     hash = "sha256-5Ag9UjAdxT5R6cYV6VT7ktaVHqd0kzQoLCpfS5q5xMI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook3 intltool ];
--  buildInputs = [ gtk3 libofx libsoup_3 adwaita-icon-theme];
-+  buildInputs = [ gtk3 libofx libsoup_3 adwaita-icon-theme ];
- 
-   meta = with lib; {
-     description = "Free, easy, personal accounting for everyone";
+Adjustment for Chicken's environment variables to properly allow for overrides for manual egg installations.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341237
+base-commit: 07535c6e6a12817d78b0ef243570c6206ce8ee3f

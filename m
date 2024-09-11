@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Allow setting arbitrary console modes
-Date: Wed, 11 Sep 2024 00:19:22 +0000
-Message-ID: <332239.c2342380012@nixpkgs.nixlore.dev>
-In-Reply-To: <332239@nixpkgs.nixlore.dev>
-References: <332239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysqlconnectorcpp: 8.4.0 -> 9.0.0
+Date: Wed, 11 Sep 2024 00:29:11 +0000
+Message-ID: <332375.merged.1726014551@nixpkgs.nixlore.dev>
+In-Reply-To: <332375@nixpkgs.nixlore.dev>
+References: <332375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332239#issuecomment-2342380012
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332375
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict solved through the GitHub UI... Hopefully this doesn't blow up, I didn't realise it would merge instead of rebase.
-
-The conflict was created by #340597. I have no idea how that got in instead of this, adding "5" alone as a new valid option makes absolutely no sense at all.
+Merged into master as 1ebd46d4e806aa29dbf0c3396d3e020c2ebf0b5b.

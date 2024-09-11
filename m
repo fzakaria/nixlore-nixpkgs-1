@@ -1,39 +1,115 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/91] python312Packages.lm-format-enforcer: 0.10.4 -> 0.10.7
-Date: Wed, 11 Sep 2024 15:12:49 +0000
-Message-ID: <341208.patch.185bb17f8c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/91] python312Packages.dash: 2.17.1 -> 2.18.0
+Date: Wed, 11 Sep 2024 15:12:50 +0000
+Message-ID: <341208.patch.0c9a27991251@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/185bb17f8c6a408d07cda68634937e3b966d89a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/0c9a27991251b394e0c8b8c9d0fec7af49b9f5ca
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/lm-format-enforcer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dash/default.nix           | 45 +++++++++----------
+ 1 file changed, 20 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
-index fd6d202f0f4c..f615bea4926c 100644
---- a/pkgs/development/python-modules/lm-format-enforcer/default.nix
-+++ b/pkgs/development/python-modules/lm-format-enforcer/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+index 125c25d8a6b5..3ba13153d123 100644
+--- a/pkgs/development/python-modules/dash/default.nix
++++ b/pkgs/development/python-modules/dash/default.nix
+@@ -1,14 +1,13 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+ 
+-  setuptools,
+-  nodejs,
+-  yarn,
+-  fixup-yarn-lock,
++  yarnConfigHook,
+   fetchYarnDeps,
++  nodejs,
++
++  setuptools,
+ 
+   flask,
+   werkzeug,
+@@ -37,23 +36,19 @@
  
  buildPythonPackage rec {
-   pname = "lm-format-enforcer";
--  version = "0.10.4";
-+  version = "0.10.7";
+   pname = "dash";
+-  version = "2.17.1";
++  version = "2.18.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.8";
+-
    src = fetchFromGitHub {
-     owner = "noamgat";
-     repo = pname;
+     owner = "plotly";
+     repo = "dash";
      rev = "refs/tags/v${version}";
--    hash = "sha256-GOnMj910rgzYeIeN2yLcXZDDel/Hu6nv7ov5BrlHJLg=";
-+    hash = "sha256-25/qnSKBXbyAnasNYuv+LV2U2KLipKtH6B+wXlH6eRs=";
+-    hash = "sha256-51/nMnXUhb+hTL4xS9x4urI+2eENo/8sEKtk/kt6xTk=";
++    hash = "sha256-4/MiiS2uspjfGg0KIrgzShG7eW10Be6CoISCOnXSou0=";
    };
  
-   build-system = [ poetry-core ];
+   nativeBuildInputs = [
+-    setuptools
++    yarnConfigHook
+     nodejs
+-    yarn
+-    fixup-yarn-lock
+   ];
+ 
+   yarnOfflineCache = fetchYarnDeps {
+@@ -61,25 +56,25 @@ buildPythonPackage rec {
+     hash = "sha256-L/or8jO6uEypI5krwy/ElIxa6jJrXGsCRZ9mh+0kcGA=";
+   };
+ 
+-  preBuild = ''
++  # as of writing this yarnConfigHook has no parameter that changes in which directory it will be run
++  # until then we use preConfigure for entering the directory and preBuild for exiting it
++  preConfigure = ''
+     pushd @plotly/dash-jupyterlab
+ 
+-    export HOME=$(mktemp -d)
+-
+-    yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
+-    fixup-yarn-lock yarn.lock
+-
+-    substituteInPlace package.json --replace jlpm yarn
+-    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts
+-    patchShebangs node_modules
++    substituteInPlace package.json \
++        --replace-fail 'jlpm' 'yarn'
++  '';
+ 
+-    # Generates the jupyterlab extension files
+-    yarn run build:pack
++  preBuild = ''
++    # Generate the jupyterlab extension files
++    yarn --offline run build:pack
+ 
+     popd
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     flask
+     werkzeug
+     plotly
+@@ -93,7 +88,7 @@ buildPythonPackage rec {
+     nest-asyncio
+   ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     celery = [
+       celery
+       redis

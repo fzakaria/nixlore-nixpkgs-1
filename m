@@ -1,61 +1,34 @@
-From: "Samuel Tardieu" <sam@rfc1149.net>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binsider: init at 0.1.0
-Date: Wed, 11 Sep 2024 13:34:03 +0000
-Message-ID: <341193.patch.864ea663407b@nixpkgs.nixlore.dev>
-In-Reply-To: <341193@nixpkgs.nixlore.dev>
-References: <341193@nixpkgs.nixlore.dev>
+Subject: Package request: python-pymssql
+Date: Wed, 11 Sep 2024 13:34:15 +0000
+Message-ID: <341194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341193/commits/864ea663407b79aa8e6e17545cb94871c7817bc7
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341194
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/binsider/package.nix | 36 ++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/bi/binsider/package.nix
+**Project description**
 
-diff --git a/pkgs/by-name/bi/binsider/package.nix b/pkgs/by-name/bi/binsider/package.nix
-new file mode 100644
-index 000000000000..3b85edb9b6e7
---- /dev/null
-+++ b/pkgs/by-name/bi/binsider/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  stdenv,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "binsider";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "orhun";
-+    repo = "binsider";
-+    rev = "v${version}";
-+    hash = "sha256-+QgbSpiDKPTVdSm0teEab1O6OJZKEDpC2ZIZ728e69Y=";
-+  };
-+
-+  cargoHash = "sha256-lXYTZ3nvLrfEgo7AY/qSQYpXsyrdJuQQw43xREezNn0=";
-+
-+  # Tests need the executable in target/debug/
-+  preCheck = ''
-+    cargo build
-+  '';
-+
-+  meta = with lib; {
-+    description = "Analyzer of executables using a terminal user interface";
-+    homepage = "https://github.com/orhun/binsider";
-+    license = with licenses; [
-+      asl20 # or
-+      mit
-+    ];
-+    maintainers = with maintainers; [ samueltardieu ];
-+    mainProgram = "binsider";
-+    broken = stdenv.isDarwin || stdenv.isAarch64;
-+  };
-+}
+pymssql is a Python library providing a DB-API interface to Microsoft SQL Server.
+
+There is already a `pymssql` attribute listed in `python-aliases.nix`, but it throws "pymssql has been abandoned upstream" with a comment saying this was added in 2020. The pymssql PIP PyPI package at https://pypi.org/project/pymssql/ has had updates in the past month, however, so I think this isn't (or at least is no longer) true.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/pymssql/ / https://pymssql.readthedocs.io/en/latest/
+* source URL: https://github.com/pymssql/pymssql
+* license: LGPL 2.1
+* platforms: I _assume_ it's supported anywhere Python is supported…
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341194

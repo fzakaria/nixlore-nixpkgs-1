@@ -1,47 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Michael Paepcke" <git@paepcke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] stdenv: create `env-vars` file before writing data to it
-Date: Wed, 11 Sep 2024 09:59:50 +0000
-Message-ID: <341173.patch.0ab819db1771@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] linux: enable CONFIG_SND_HDA_CODEC_CS8409
+Date: Wed, 11 Sep 2024 09:59:51 +0000
+Message-ID: <341173.patch.04cc9358a7bd@nixpkgs.nixlore.dev>
 In-Reply-To: <341173@nixpkgs.nixlore.dev>
 References: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/0ab819db177151e74180b37c8f25f2b2db8ea7be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/04cc9358a7bd96c227934f16eea6a3668fbde049
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the regression introduced by c47a1e701df7f00352b8cf401fa79c0d2f5fcc59
-on Darwin. The creation of the file using `install` and process
-substitution does not work on Darwin, you get the following complain:
-```
-install: skipping file '/dev/fd/63', as it was replaced while being copied
-```
+Add linux kernel support for Cirrus Logic CS8409 as module.
 
-Fixes #335016
+This will for example unlock on-board Sound for some 2016-2019 Apple Intel Hardware Series (iMac, MacBookAir, MacBookPro) - tested on MacBookPro14,1
 
-(cherry picked from commit d00775c1d9a3acbff2d121fbae54691a7f07d18a)
+(cherry picked from commit 14d17610a912a810741c58ae2498d540179f5215)
 ---
- pkgs/stdenv/generic/setup.sh | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 07f584ff22ac..e46c3c61ee68 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -981,7 +981,13 @@ substituteAllInPlace() {
- # the environment used for building.
- dumpVars() {
-     if [ "${noDumpEnvVars:-0}" != 1 ]; then
--        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
-+        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
-+        # so first we create the file and then write to it
-+        # See https://github.com/NixOS/nixpkgs/issues/335016
-+        {
-+            install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" &&
-+            export 2>/dev/null >| "$NIX_BUILD_TOP/env-vars"
-+        } || true
-     fi
- }
- 
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index aa7ac85312da..723fceba3f5b 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -507,6 +507,7 @@ let
+       # Support configuring jack functions via fw mechanism at boot
+       SND_HDA_PATCH_LOADER = yes;
+       SND_HDA_CODEC_CA0132_DSP = whenOlder "5.7" yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
++      SND_HDA_CODEC_CS8409 = module; # Cirrus Logic HDA Bridge CS8409
+       SND_OSSEMUL         = yes;
+       SND_USB_CAIAQ_INPUT = yes;
+       SND_USB_AUDIO_MIDI_V2 = whenAtLeast "6.5" yes;

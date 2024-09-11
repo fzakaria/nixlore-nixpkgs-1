@@ -1,46 +1,54 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3.pkgs.duckdb-engine: disable tests that are incompatible with duckdb 1.1.1
-Date: Wed, 11 Sep 2024 09:47:44 +0000
-Message-ID: <341169.patch.1ee444ada4db@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3.pkgs.pylance: disable tests that are incompatible with duckdb 1.1.1
+Date: Wed, 11 Sep 2024 09:47:45 +0000
+Message-ID: <341169.patch.df3c93ce731e@nixpkgs.nixlore.dev>
 In-Reply-To: <341169@nixpkgs.nixlore.dev>
 References: <341169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169/commits/1ee444ada4db7b0cfa5106a5f07ab19f4d3f3600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169/commits/df3c93ce731e3aa3a1af1c5f3223d400d4da5688
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/duckdb-engine/default.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/pylance/default.nix        | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
-index 1a560f24f770..cf5b3ed3568d 100644
---- a/pkgs/development/python-modules/duckdb-engine/default.nix
-+++ b/pkgs/development/python-modules/duckdb-engine/default.nix
-@@ -5,6 +5,7 @@
-   pytestCheckHook,
-   pythonAtLeast,
-   pythonOlder,
-+  python,
-   duckdb,
-   hypothesis,
-   pandas,
-@@ -63,6 +64,15 @@ buildPythonPackage rec {
-     "duckdb_engine/tests/test_datatypes.py"
-   ];
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index ff66678e664a..1563bcf88dd4 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -100,16 +100,21 @@ buildPythonPackage rec {
+     cd python/python/tests
+   '';
  
-+  disabledTests = [
-+    # incompatible with duckdb 1.1.1
-+    "test_with_cache"
-+  ] ++ lib.optionals (python.pythonVersion == "3.11") [
-+    # incompatible with duckdb 1.1.1
-+    "test_all_types_reflection"
-+    "test_nested_types"
-+  ];
-+
-   pythonImportsCheck = [ "duckdb_engine" ];
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # AttributeError: module 'torch.distributed' has no attribute 'is_initialized'
+-    "test_convert_int_tensors"
+-    "test_ground_truth"
+-    "test_index_cast_centroids"
+-    "test_index_with_no_centroid_movement"
+-    "test_iter_filter"
+-    "test_iter_over_dataset_fixed_shape_tensor"
+-    "test_iter_over_dataset_fixed_size_lists"
+-  ];
++  disabledTests =
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      # AttributeError: module 'torch.distributed' has no attribute 'is_initialized'
++      "test_convert_int_tensors"
++      "test_ground_truth"
++      "test_index_cast_centroids"
++      "test_index_with_no_centroid_movement"
++      "test_iter_filter"
++      "test_iter_over_dataset_fixed_shape_tensor"
++      "test_iter_over_dataset_fixed_size_lists"
++    ]
++    ++ [
++      # incompatible with duckdb 1.1.1
++      "test_duckdb_pushdown_extension_types"
++    ];
  
-   meta = with lib; {
+   passthru.updateScript = nix-update-script {
+     extraArgs = [

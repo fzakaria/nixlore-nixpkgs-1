@@ -1,19 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-patchelf: refactor structuredAttrs support
-Date: Wed, 11 Sep 2024 19:21:21 +0000
-Message-ID: <340858.r2298419425@nixpkgs.nixlore.dev>
-In-Reply-To: <340858@nixpkgs.nixlore.dev>
-References: <340858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wakapi: 2.11.2 -> 2.12.0; modernize
+Date: Wed, 11 Sep 2024 19:27:42 +0000
+Message-ID: <340779.rc1755462521@nixpkgs.nixlore.dev>
+In-Reply-To: <340779.rc1755303206@nixpkgs.nixlore.dev>
+References: <340779@nixpkgs.nixlore.dev> <340779.rc1755303206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340858#pullrequestreview-2298419425
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340779#discussion_r1755462521
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wa/wakapi/package.nix b/pkgs/by-name/wa/wakapi/package.nix
+> @@ -1,17 +1,23 @@
+> [...]
+> +{
+> +  lib,
+> +  buildGo123Module,
+> +  fetchFromGitHub,
+> +}:
+> +let
+> +  version = "2.12.0";
+> +in
 
-I did a few builds and everything came up roses. Let's merge this in the next day or so.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+yeah it can still update like this

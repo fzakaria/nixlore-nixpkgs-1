@@ -1,18 +1,24 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ESPHome module: Failure to compile firmware because of DynamicUsers
-Date: Wed, 11 Sep 2024 01:53:38 +0000
-Message-ID: <339557.c2342458028@nixpkgs.nixlore.dev>
-In-Reply-To: <339557@nixpkgs.nixlore.dev>
-References: <339557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgrapheme: fix cross compilation
+Date: Wed, 11 Sep 2024 02:18:19 +0000
+Message-ID: <339568.rc1753022432@nixpkgs.nixlore.dev>
+In-Reply-To: <339568.patch.5fc29fc1bb21@nixpkgs.nixlore.dev>
+References: <339568@nixpkgs.nixlore.dev> <339568.patch.5fc29fc1bb21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339557#issuecomment-2342458028
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339568#discussion_r1753022432
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you delete the 2 dirs before starting the service? Without that option, it should be able to see both dirs but it won't recreate that private symlink so you should delete it first but make a backup of your config.
+> diff --git a/pkgs/by-name/li/libgrapheme/package.nix b/pkgs/by-name/li/libgrapheme/package.nix
+> @@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-pou93edr1Vul1kEWzl5CoT3wRcgcCFLemrYIlqoUMSU=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace configure \
+> +      --replace-fail "uname" "echo ${stdenv.hostPlatform.uname.system}"
 
-- `/var/lib/esphome`
-- `/var/lib/private/esphome`
+You could use `deterministic-host-uname` instead.

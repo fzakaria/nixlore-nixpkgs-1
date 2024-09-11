@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/README.md: classify and add rules to the naming convention
-Date: Wed, 11 Sep 2024 08:34:22 +0000
-Message-ID: <340452.rc1753605364@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 08:34:49 +0000
+Message-ID: <340452.rc1753606820@nixpkgs.nixlore.dev>
 In-Reply-To: <340452.patch.51aef637353f@nixpkgs.nixlore.dev>
 References: <340452@nixpkgs.nixlore.dev> <340452.patch.51aef637353f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340452#discussion_r1753605364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340452#discussion_r1753606820
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -327,43 +327,53 @@ A (typically large) program with a distinct user interface, primarily used inter
 > [...]
 >  
->  Most of the time, these are the same. For instance, the package `e2fsprogs` has a `pname` attribute `"e2fsprogs"`, is bound to the variable name `e2fsprogs` in `all-packages.nix`, and the Nix expression is in `pkgs/os-specific/linux/e2fsprogs/default.nix`.
+> -- The `version` attribute _must_ start with a digit e.g., `"0.3.1rc2"` or `"0-unstable-1970-01-01"`.
+> +  - It _must not_ contain uppercase letters — e.g., `"mplayer"` instead of `"MPlayer"`.
 >  
-> -There are a few naming guidelines:
-> +These are a few naming guidelines:
->  
-> -- The `pname` attribute _should_ be identical to the upstream package name.
-> +- For `pname` attribute:
+> -- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format.
+> -
+> -Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
+> +- For variable name of the package:
 
 ```suggestion
-- For the `pname` attribute:
+- For the package attribute name:
 ```

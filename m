@@ -1,37 +1,92 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] nodejs: fix libv8 object files list
-Date: Wed, 11 Sep 2024 07:40:06 +0000
-Message-ID: <341158.patch.b3dd92e2139a@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] zeromq: modernize
+Date: Wed, 11 Sep 2024 07:40:07 +0000
+Message-ID: <341158.patch.48d2e61a94da@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/b3dd92e2139a75c79d996f6758681eee83da6672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/48d2e61a94dadce25aacd58d169c7c7fd4bc47bf
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/nodejs.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/zeromq/4.x.nix | 44 +++++++++++++----------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 96c8d9f64551..dbe759fac7e4 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -346,7 +346,13 @@ let
-       # assemble a static v8 library and put it in the 'libv8' output
-       mkdir -p $libv8/lib
-       pushd out/Release/obj
--      find . -path "./torque_*/**/*.o" -or -path "./v8*/**/*.o" | sort -u >files
-+      find . -path "**/torque_*/**/*.o" -or -path "**/v8*/**/*.o" \
-+        -and -not -name "torque.*" \
-+        -and -not -name "mksnapshot.*" \
-+        -and -not -name "gen-regexp-special-case.*" \
-+        -and -not -name "bytecode_builtins_list_generator.*" \
-+        | sort -u >files
-+      test -s files # ensure that the list is not empty
-       $AR -cqs $libv8/lib/libv8.a @files
-       popd
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index d8509c8fc3f4..be4bf7575868 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -1,30 +1,38 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, asciidoc
+-, pkg-config
+-, libsodium
+-, enableDrafts ? false
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  libsodium,
++  asciidoc,
++  enableDrafts ? false,
+ }:
  
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zeromq";
+   version = "4.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "zeromq";
+     repo = "libzmq";
+-    rev = "v${version}";
+-    sha256 = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
+   };
+ 
+-  nativeBuildInputs = [ cmake asciidoc pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    asciidoc
++  ];
++
+   buildInputs = [ libsodium ];
+ 
+   doCheck = false; # fails all the tests (ctest)
+ 
+-  cmakeFlags = lib.optional enableDrafts "-DENABLE_DRAFTS=ON";
++  cmakeFlags = [
++    (lib.cmakeBool "ENABLE_DRAFTS" enableDrafts)
++  ];
+ 
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+@@ -32,12 +40,12 @@ stdenv.mkDerivation rec {
+       --replace '$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     branch = "4";
+     homepage = "http://www.zeromq.org";
+     description = "Intelligent Transport Layer";
+-    license = licenses.mpl20;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ fpletz ];
++    license = lib.licenses.mpl20;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ fpletz ];
+   };
+-}
++})

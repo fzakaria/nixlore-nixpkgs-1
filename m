@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 130.0-1 -> 130.0-3
-Date: Wed, 11 Sep 2024 16:51:04 +0000
-Message-ID: <340882.merged.1726073464@nixpkgs.nixlore.dev>
-In-Reply-To: <340882@nixpkgs.nixlore.dev>
-References: <340882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_gcc:_gcc=5F13_=E2=86=92_gcc=5F14?=
+Date: Wed, 11 Sep 2024 17:03:22 +0000
+Message-ID: <340612.rc1755180632@nixpkgs.nixlore.dev>
+In-Reply-To: <340612.rc1754769029@nixpkgs.nixlore.dev>
+References: <340612@nixpkgs.nixlore.dev> <340612.rc1754769029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340882
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340612#discussion_r1755180632
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3cb06aa265975748223e6efbf8fde7d856da77.
+> diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
+> @@ -47,6 +47,10 @@ stdenv.mkDerivation rec {
+>      "-DGEN_FILES=off"
+>    ];
+>  
+> +  env = lib.optionalAttrs stdenv.cc.isGNU {
+> +    NIX_CFLAGS_COMPILE = "-Wno-error=calloc-transposed-args";
+
+Thanks for the discussion. I'll go with the team.

@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.acquire: 3.15 -> 3.16
-Date: Wed, 11 Sep 2024 09:56:27 +0000
-Message-ID: <341046.r2296260197@nixpkgs.nixlore.dev>
-In-Reply-To: <341046@nixpkgs.nixlore.dev>
-References: <341046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krohnkite: init at 0.9.7
+Date: Wed, 11 Sep 2024 09:56:29 +0000
+Message-ID: <340606.c2343183848@nixpkgs.nixlore.dev>
+In-Reply-To: <340606@nixpkgs.nixlore.dev>
+References: <340606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341046#pullrequestreview-2296260197
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340606#issuecomment-2343183848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@ofborg build krohnkite

@@ -1,36 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/91] python312Packages.dazl: 7.11.0 -> 7.12.0
-Date: Wed, 11 Sep 2024 15:13:03 +0000
-Message-ID: <341208.patch.eb81486b9f6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/91] python312Packages.aiokafka: refactor
+Date: Wed, 11 Sep 2024 15:13:04 +0000
+Message-ID: <341208.patch.45c1cd7888f2@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/eb81486b9f6d55250f70a071ecdb5d84abda3898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/45c1cd7888f253b1dfe4d707c682df8161f1d40b
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dazl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/aio-libs/aiokafka/compare/refs/tags/v0.10.0...v0.11.0
 
-diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
-index e73892f1f998..3c1c982b74a5 100644
---- a/pkgs/development/python-modules/dazl/default.nix
-+++ b/pkgs/development/python-modules/dazl/default.nix
-@@ -26,11 +26,11 @@
+Changelog: https://github.com/aio-libs/aiokafka/releases/tag/v0.11.0
+---
+ .../python-modules/aiokafka/default.nix       | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiokafka/default.nix b/pkgs/development/python-modules/aiokafka/default.nix
+index 6044c069609b..c44bf8e44468 100644
+--- a/pkgs/development/python-modules/aiokafka/default.nix
++++ b/pkgs/development/python-modules/aiokafka/default.nix
+@@ -2,17 +2,15 @@
+   lib,
+   async-timeout,
+   buildPythonPackage,
++  cramjam,
+   cython,
+   fetchFromGitHub,
+   gssapi,
+-  kafka-python,
+-  lz4,
+   packaging,
+-  python-snappy,
+   pythonOlder,
+   setuptools,
++  typing-extensions,
+   zlib,
+-  zstandard,
+ }:
  
  buildPythonPackage rec {
-   pname = "dazl";
--  version = "7.11.0";
-+  version = "7.12.0";
+@@ -20,7 +18,7 @@ buildPythonPackage rec {
+   version = "0.11.0";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IErym/Fd8G75NOa+xOyV87UNmEaB31XPvg8GWCSP7k8=";
-+    hash = "sha256-fbemLaOh1PHBvQAmMy06JWgnOqdy/kLByAZh4U8ghxc=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+@@ -38,15 +36,19 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     async-timeout
+-    kafka-python
+     packaging
++    typing-extensions
+   ];
+ 
+   optional-dependencies = {
+-    snappy = [ python-snappy ];
+-    lz4 = [ lz4 ];
+-    zstd = [ zstandard ];
++    snappy = [ cramjam ];
++    lz4 = [ cramjam ];
++    zstd = [ cramjam ];
+     gssapi = [ gssapi ];
++    all = [
++      cramjam
++      gssapi
++    ];
    };
  
-   patches = [
+   # Checks require running Kafka server

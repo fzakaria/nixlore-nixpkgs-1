@@ -1,66 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/91] music-assistant: 2.2.2 -> 2.2.3
-Date: Wed, 11 Sep 2024 15:13:09 +0000
-Message-ID: <341208.patch.d699dd0f075b@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/91] python312Packages.pytest-twisted: 1.14.2-unstable-2024-08-22 -> 1.14.3
+Date: Wed, 11 Sep 2024 15:13:10 +0000
+Message-ID: <341208.patch.7bbb22467ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/d699dd0f075b1f6b1c4c63c61f6d735685e9a158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/7bbb22467ed4f30c59c612db3e430c1bb8708a60
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/server/releases/tag/2.2.3
----
- pkgs/by-name/mu/music-assistant/frontend.nix  | 4 ++--
- pkgs/by-name/mu/music-assistant/package.nix   | 2 +-
- pkgs/by-name/mu/music-assistant/providers.nix | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/pytest-dev/pytest-twisted/compare/0f10b1500aa6c46a2b206abc690a4e00e3c7556b...v1.14.3
 
-diff --git a/pkgs/by-name/mu/music-assistant/frontend.nix b/pkgs/by-name/mu/music-assistant/frontend.nix
-index 6b06397a5dbe..8bfd8d2da10e 100644
---- a/pkgs/by-name/mu/music-assistant/frontend.nix
-+++ b/pkgs/by-name/mu/music-assistant/frontend.nix
-@@ -6,12 +6,12 @@
+Changelog: https://github.com/pytest-dev/pytest-twisted/releases/tag/v1.14.3
+---
+ pkgs/development/python-modules/pytest-twisted/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-twisted/default.nix b/pkgs/development/python-modules/pytest-twisted/default.nix
+index ca345bda486c..a430b889b53f 100644
+--- a/pkgs/development/python-modules/pytest-twisted/default.nix
++++ b/pkgs/development/python-modules/pytest-twisted/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "music-assistant-frontend";
--  version = "2.8.9";
-+  version = "2.8.12";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vXdBqMe5+GfB2D9G1YceUJ0ksqQAtUktpYrJgDZcBGU=";
-+    hash = "sha256-QqjryLHEpsdcZkIu/QmrQ0t9u4PysnE7FTXsIWBz7tk=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 531e0b00a215..3435e3e5b916 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -24,7 +24,7 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "music-assistant";
--  version = "2.2.2";
-+  version = "2.2.3";
+   pname = "pytest-twisted";
+-  version = "1.14.2-unstable-2024-08-22";
++  version = "1.14.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
-index 0495e794b714..18a2d175c50c 100644
---- a/pkgs/by-name/mu/music-assistant/providers.nix
-+++ b/pkgs/by-name/mu/music-assistant/providers.nix
-@@ -1,7 +1,7 @@
- # Do not edit manually, run ./update-providers.py
+     owner = "pytest-dev";
+     repo = "pytest-twisted";
+-    rev = "0f10b1500aa6c46a2b206abc690a4e00e3c7556b";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-1dAfCa6hON0Vh9StI1Xw69IAwBzUkR6DdjQ0HNyoyME=";
+   };
  
- {
--  version = "2.2.2";
-+  version = "2.2.3";
-   providers = {
-     airplay = [
-     ];

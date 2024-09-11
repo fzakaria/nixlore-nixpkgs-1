@@ -1,55 +1,83 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sauerbraten: 2020-12-27 -> 2020-12-29
-Date: Wed, 11 Sep 2024 17:28:51 +0000
-Message-ID: <341224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sauerbraten: format with nixfmt
+Date: Wed, 11 Sep 2024 17:28:52 +0000
+Message-ID: <341224.patch.214ef50a2a73@nixpkgs.nixlore.dev>
+In-Reply-To: <341224@nixpkgs.nixlore.dev>
+References: <341224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341224/commits/214ef50a2a7310b5b2d382d3f6906ccbe36f40f8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested locally
-
-- **sauerbraten: format with nixfmt**
-- **sauerbraten: move to pkgs/by-name**
-- **sauerbraten: 2020-12-27 -> 2020-12-29**
-
-cc @7c6f434c @ajs124
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/sauerbraten/default.nix | 36 +++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341224
-base-commit: c31310245435eb2bbd15b6f5e0ea4ee52d2b16a7
+diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
+index b32ffadaea16..f23b1a296846 100644
+--- a/pkgs/games/sauerbraten/default.nix
++++ b/pkgs/games/sauerbraten/default.nix
+@@ -1,13 +1,14 @@
+-{ lib
+-, stdenv
+-, fetchzip
+-, SDL2
+-, SDL2_image
+-, SDL2_mixer
+-, zlib
+-, makeWrapper
+-, copyDesktopItems
+-, makeDesktopItem
++{
++  lib,
++  stdenv,
++  fetchzip,
++  SDL2,
++  SDL2_image,
++  SDL2_mixer,
++  zlib,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,7 +16,9 @@ stdenv.mkDerivation rec {
+   version = "2020-12-27";
+ 
+   src = fetchzip {
+-    url = "mirror://sourceforge/sauerbraten/sauerbraten_${builtins.replaceStrings [ "-" ] [ "_" ] version}_linux.tar.bz2";
++    url = "mirror://sourceforge/sauerbraten/sauerbraten_${
++      builtins.replaceStrings [ "-" ] [ "_" ] version
++    }_linux.tar.bz2";
+     sha256 = "0llknzj23vx6f3y452by9c7wlhzclyq4bqi22qd52m3l916z2mn5";
+   };
+ 
+@@ -42,7 +45,11 @@ stdenv.mkDerivation rec {
+       icon = "sauerbraten";
+       desktopName = "Sauerbraten";
+       comment = "FPS that uses an improved version of the Cube engine";
+-      categories = [ "Application" "Game" "ActionGame" ];
++      categories = [
++        "Application"
++        "Game"
++        "ActionGame"
++      ];
+     })
+   ];
+ 
+@@ -67,7 +74,10 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Free multiplayer & singleplayer first person shooter, the successor of the Cube FPS";
+     homepage = "http://sauerbraten.org";
+-    maintainers = with maintainers; [ raskin ajs124 ];
++    maintainers = with maintainers; [
++      raskin
++      ajs124
++    ];
+     mainProgram = "sauerbraten_client";
+     hydraPlatforms =
+       # raskin: tested amd64-linux;

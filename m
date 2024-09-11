@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sauerbraten: 2020-12-27 -> 2020-12-29
-Date: Wed, 11 Sep 2024 17:37:11 +0000
-Message-ID: <341224.c2344294997@nixpkgs.nixlore.dev>
-In-Reply-To: <341224@nixpkgs.nixlore.dev>
-References: <341224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] splice.nix: inherit from lib
+Date: Wed, 11 Sep 2024 17:44:57 +0000
+Message-ID: <341067.c2344310132@nixpkgs.nixlore.dev>
+In-Reply-To: <341067@nixpkgs.nixlore.dev>
+References: <341067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341224#issuecomment-2344294997
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067#issuecomment-2344310132
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341224` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Had to stop returning of cross/always splice because they've been killing ofborg lol
 
-  1 package built:
-
-- sauerbraten
+![image](https://github.com/user-attachments/assets/ce1ddd5b-738f-4dde-8293-6bb2cdb93666)

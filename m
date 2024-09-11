@@ -1,31 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/README.md: classify and add rules to the naming convention
-Date: Wed, 11 Sep 2024 11:49:26 +0000
-Message-ID: <340452.rc1754219543@nixpkgs.nixlore.dev>
-In-Reply-To: <340452.rc1753490366@nixpkgs.nixlore.dev>
-References: <340452@nixpkgs.nixlore.dev> <340452.rc1753490366@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 12:01:40 +0000
+Message-ID: <340452.c2343475576@nixpkgs.nixlore.dev>
+In-Reply-To: <340452@nixpkgs.nixlore.dev>
+References: <340452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340452#discussion_r1754219543
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340452#issuecomment-2343475576
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -327,43 +327,53 @@ A (typically large) program with a distinct user interface, primarily used inter
-> [...]
-> +## Package naming
-> +
->  In Nixpkgs, there are generally three different names associated with a package:
->  
->  - The `pname` attribute of the derivation. This is what most users see, in particular when using `nix-env`.
->  
-> -- The variable name used for the instantiated package in `all-packages.nix`, and when passing it as a dependency to other functions. Typically this is called the _package attribute name_. This is what Nix expression authors see. It can also be used when installing using `nix-env -iA`.
-> +- The variable name used for the instantiated package in [by-name structure](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) or `all-packages.nix`, and when passing it as a dependency to other functions. Typically this is called the _package attribute name_. This is what Nix expression authors see. It can also be used when installing using `nix-env -iA`.
+@fricklerhandwerk Would you give a final review? It looks good from my side now.
 
-It doesn't actually matter. I was just being conservative with the existing text.
-
-```suggestion
-- The attribute name used for the package in the [`pkgs/by-name` structure](./pkgs/by-name/README.md) or in [`all-packages.nix`](./pkgs/top-level/all-packages.nix), and when passing it as a dependency in recipes.
-```
+I'd also like to refactor more of this README to make the structure clear, but I don't want to expand the scope of this PR too much

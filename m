@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ups: add envvars for interactive use
-Date: Wed, 11 Sep 2024 14:36:19 +0000
-Message-ID: <341080.r2297350072@nixpkgs.nixlore.dev>
-In-Reply-To: <341080@nixpkgs.nixlore.dev>
-References: <341080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 14:36:37 +0000
+Message-ID: <341146.c2343865357@nixpkgs.nixlore.dev>
+In-Reply-To: <341146@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341080#pullrequestreview-2297350072
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2343865357
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sure. It seems like this should be in the derivation for nut itself, but sure.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Here's the logs https://gist.github.com/khaneliman/8a89abf2deb070edbe69b63d79f15701

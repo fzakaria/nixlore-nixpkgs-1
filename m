@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: use patched editline
-Date: Wed, 11 Sep 2024 07:59:19 +0000
-Message-ID: <341131.c2342929147@nixpkgs.nixlore.dev>
-In-Reply-To: <341131@nixpkgs.nixlore.dev>
-References: <341131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix expandOnBoot=false and rigid path to nix-path-registration
+Date: Wed, 11 Sep 2024 08:02:34 +0000
+Message-ID: <341071.rc1753502443@nixpkgs.nixlore.dev>
+In-Reply-To: <341071.rc1752675025@nixpkgs.nixlore.dev>
+References: <341071@nixpkgs.nixlore.dev> <341071.rc1752675025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341131#issuecomment-2342929147
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341071#discussion_r1753502443
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO there should be a high bar to having custom patched versions of dependencies for single programs, and I'm not sure this really meets it.  If this patch is really suitable for upstream, why make a new, Lix-only editline package rather than applying it to the normal editline?  But even then, given it was only sent upstream a couple of days ago, why not wait and see what happens upstream?  What's the hurry?  (If we apply it before it's upstream there's a risk we end up diverged from upstream forever, which is not a good situation to be in, especially by accident.  If we wait and see, there's a good chance we can avoid having to worry about that situation.)
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -255,11 +264,8 @@ in
+> [...]
+>  
+> -    boot.postBootCommands = lib.mkIf config.sdImage.expandOnBoot ''
+> -      # On the first boot do some maintenance tasks
+> -      if [ -f /nix-path-registration ]; then
+> -        set -euo pipefail
+> -        set -x
+> +    boot.postBootCommands = let
+> +      expandOnBoot = if config.sdImage.expandOnBoot then ''
+
+thanks for the review :) fixed and fixed up

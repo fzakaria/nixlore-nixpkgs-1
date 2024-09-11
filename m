@@ -1,15 +1,20 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.RPostgres: add postgresql to nativeBuildInputs
-Date: Wed, 11 Sep 2024 23:24:22 +0000
-Message-ID: <341226.merged.1726097062@nixpkgs.nixlore.dev>
-In-Reply-To: <341226@nixpkgs.nixlore.dev>
-References: <341226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.23.0 -> 2.24.0
+Date: Wed, 11 Sep 2024 23:41:12 +0000
+Message-ID: <341261.c2344978093@nixpkgs.nixlore.dev>
+In-Reply-To: <341261@nixpkgs.nixlore.dev>
+References: <341261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341226
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341261#issuecomment-2344978093
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b3e123c706a13b493d9e577738600977f168744.
+Result of `nixpkgs-review pr 341261` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

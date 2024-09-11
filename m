@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.ftfy: 6.2.0 -> 6.2.3
-Date: Wed, 11 Sep 2024 14:11:03 +0000
-Message-ID: <332794.merged.1726063863@nixpkgs.nixlore.dev>
-In-Reply-To: <332794@nixpkgs.nixlore.dev>
-References: <332794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 9.0.5 -> 10.0.10
+Date: Wed, 11 Sep 2024 14:32:28 +0000
+Message-ID: <332671.c2343854120@nixpkgs.nixlore.dev>
+In-Reply-To: <332671@nixpkgs.nixlore.dev>
+References: <332671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332794
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332671#issuecomment-2343854120
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 739692d17f82d8c7f13de85b17e85e605cd0390f.
+Updated to 10.0.4

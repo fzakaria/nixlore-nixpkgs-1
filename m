@@ -1,15 +1,25 @@
-From: "Masrkai" <Masrkai@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 9.0.5 -> 10.0.2
-Date: Wed, 11 Sep 2024 07:43:27 +0000
-Message-ID: <340830.closed.1726040607@nixpkgs.nixlore.dev>
-In-Reply-To: <340830@nixpkgs.nixlore.dev>
-References: <340830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc: disable tests when building statically
+Date: Wed, 11 Sep 2024 07:43:28 +0000
+Message-ID: <341023.rc1753437262@nixpkgs.nixlore.dev>
+In-Reply-To: <341023.patch.74df7532f2f9@nixpkgs.nixlore.dev>
+References: <341023@nixpkgs.nixlore.dev> <341023.patch.74df7532f2f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340830
-X-GitHub-Login: Masrkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341023#discussion_r1753437262
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+> @@ -109,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      # Checks are broken on aarch64 darwin
+>      # https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-885892436
+>      !stdenv.isDarwin &&
+> +    # Checks are broken on x86_64 linux musl
+> +    !stdenv.hostPlatform.isMusl &&
+
+An explanation of the actual problem would be nice.
+
+Also, if the problem is building a shared library, then this should work fine for non-static musl, right?  So the check should probably be `!stdenv.hostPlatform.isStatic`?

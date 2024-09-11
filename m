@@ -1,67 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/91] python312Packages.opentsne: 1.0.1 -> 1.0.2
-Date: Wed, 11 Sep 2024 15:12:42 +0000
-Message-ID: <341208.patch.3b9a5c7421ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/91] python312Packages.gemfileparser2: 0.9.3 -> 0.9.4
+Date: Wed, 11 Sep 2024 15:12:43 +0000
+Message-ID: <341208.patch.7d380b308964@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/3b9a5c7421ce8fb00803708d48c2a607eb8fce54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/7d380b3089644385b4b6084e6c8f75300da7a623
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opentsne/default.nix           | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/gemfileparser2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentsne/default.nix b/pkgs/development/python-modules/opentsne/default.nix
-index 9dfe9b1ebde3..492d6ee00946 100644
---- a/pkgs/development/python-modules/opentsne/default.nix
-+++ b/pkgs/development/python-modules/opentsne/default.nix
-@@ -4,38 +4,35 @@
-   fetchFromGitHub,
-   cython,
-   numpy,
--  oldest-supported-numpy,
-   scipy,
-   scikit-learn,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
--  wheel,
- }:
+diff --git a/pkgs/development/python-modules/gemfileparser2/default.nix b/pkgs/development/python-modules/gemfileparser2/default.nix
+index 1f92395c8a29..713a589a2827 100644
+--- a/pkgs/development/python-modules/gemfileparser2/default.nix
++++ b/pkgs/development/python-modules/gemfileparser2/default.nix
+@@ -9,14 +9,14 @@
  
- let
-   self = buildPythonPackage rec {
-     pname = "opentsne";
--    version = "1.0.1";
-+    version = "1.0.2";
-     pyproject = true;
+ buildPythonPackage rec {
+   pname = "gemfileparser2";
+-  version = "0.9.3";
++  version = "0.9.4";
+   format = "pyproject";
  
--    disabled = pythonOlder "3.7";
-+    disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.7";
  
-     src = fetchFromGitHub {
-       owner = "pavlin-policar";
-       repo = "openTSNE";
-       rev = "refs/tags/v${version}";
--      hash = "sha256-UTfEjjNz1mm5fhyTw9GRlMNURwWlr6kLMjrMngkFV3Y=";
-+      hash = "sha256-e1YXF9cdguzcEW0KanIHYlZQiUc+FH8IVOaPshAswco=";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-BFKJZOf0W2b0YNbKIwnrmoKGvtP8A6R9PrUt7kYC/Dk=";
++    hash = "sha256-ezfioBwlZMGb1cEzzwa1afXUrTnxsgpzX0CNOTyVzgY=";
+   };
  
--    nativeBuildInputs = [
-+    build-system = [
-       cython
--      oldest-supported-numpy
-+      numpy
-       setuptools
--      wheel
-     ];
- 
--    propagatedBuildInputs = [
-+    dependencies = [
-       numpy
-       scipy
-       scikit-learn
+   dontConfigure = true;

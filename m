@@ -1,65 +1,37 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libsForQt5.qttools: nixfmt
-Date: Wed, 11 Sep 2024 07:40:00 +0000
-Message-ID: <341158.patch.df8c7eaf8ecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] mpg123: 1.32.6 -> 1.32.7
+Date: Wed, 11 Sep 2024 07:40:01 +0000
+Message-ID: <341158.patch.dc6555f0d87b@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/df8c7eaf8ecd035b041c5679c411fc74e5efc772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/dc6555f0d87bd28dd7c155e8b6cfb44617063a0c
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://www.mpg123.de/#2024-08-07
 ---
- .../libraries/qt-5/modules/qttools.nix        | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/applications/audio/mpg123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
-index 632fd09e49be..b55c5329ee7a 100644
---- a/pkgs/development/libraries/qt-5/modules/qttools.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qttools.nix
-@@ -1,9 +1,23 @@
--{ qtModule, stdenv, lib, qtbase, qtdeclarative, substituteAll }:
-+{
-+  qtModule,
-+  stdenv,
-+  lib,
-+  qtbase,
-+  qtdeclarative,
-+  substituteAll,
-+}:
+diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+index f7480557eb5e..9fe4e925c13a 100644
+--- a/pkgs/applications/audio/mpg123/default.nix
++++ b/pkgs/applications/audio/mpg123/default.nix
+@@ -22,11 +22,11 @@ assert withConplay -> !libOnly;
  
- qtModule {
-   pname = "qttools";
--  propagatedBuildInputs = [ qtbase qtdeclarative ];
--  outputs = [ "out" "dev" "bin" ];
-+  propagatedBuildInputs = [
-+    qtbase
-+    qtdeclarative
-+  ];
-+  outputs = [
-+    "out"
-+    "dev"
-+    "bin"
-+  ];
+ stdenv.mkDerivation rec {
+   pname = "${lib.optionalString libOnly "lib"}mpg123";
+-  version = "1.32.6";
++  version = "1.32.7";
  
-   patches = [
-     # fixQtBuiltinPaths overwrites builtin paths we should keep
-@@ -32,11 +46,11 @@ qtModule {
-     "bin/qthelpconverter"
-     "bin/lprodump"
-     "bin/qdistancefieldgenerator"
--  ] ++ lib.optionals stdenv.isDarwin [
--    "bin/macdeployqt"
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ "bin/macdeployqt" ];
+   src = fetchurl {
+     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
+-    hash = "sha256-zN0dCrwx1z2LQ1/GWMeQSdCpBbMGabakKgOtFp3GCeY=";
++    hash = "sha256-PIkZJDcHlRysDjw5u/KGU7yv/EPJj/FoAaJzUNuPDyE=";
+   };
  
--  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && qtdeclarative != null) ''-DNIXPKGS_QMLIMPORTSCANNER="${qtdeclarative.dev}/bin/qmlimportscanner"'';
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString (
-+    stdenv.isDarwin && qtdeclarative != null
-+  ) ''-DNIXPKGS_QMLIMPORTSCANNER="${qtdeclarative.dev}/bin/qmlimportscanner"'';
- 
-   setupHook = ../hooks/qttools-setup-hook.sh;
- }
+   outputs = [ "out" "dev" "man" ] ++ lib.optional withConplay "conplay";

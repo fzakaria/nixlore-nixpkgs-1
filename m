@@ -1,41 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/samba: accept lists
-Date: Wed, 11 Sep 2024 20:27:10 +0000
-Message-ID: <341244.patch.4c8a43881f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <341244@nixpkgs.nixlore.dev>
-References: <341244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: fix darwin
+Date: Wed, 11 Sep 2024 20:31:59 +0000
+Message-ID: <341232.rc1755554281@nixpkgs.nixlore.dev>
+In-Reply-To: <341232.patch.a0778fea1425@nixpkgs.nixlore.dev>
+References: <341232@nixpkgs.nixlore.dev> <341232.patch.a0778fea1425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341244/commits/4c8a43881f3c6407491db1b93a2556088939d58c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341232#discussion_r1755554281
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/samba.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+> @@ -49,6 +49,14 @@ let
+>      # "-P" CPPFLAG is needed to build Python bindings and subversionClient
+>      CPPFLAGS = [ "-P" ];
+>  
+> +    env = lib.optionalAttrs stdenv.cc.isClang {
+> +      NIX_CFLAGS_COMPILE = toString [
 
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index f236d44d5d0e..cb68a27b20dd 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -5,7 +5,9 @@ with lib;
- let
-   cfg = config.services.samba;
- 
--  settingsFormat = pkgs.formats.ini { };
-+  settingsFormat = pkgs.formats.ini {
-+    listToValue = lib.concatMapStringsSep " " (generators.mkValueStringDefault { });
-+  };
-   # Ensure the global section is always first
-   globalConfigFile = settingsFormat.generate "smb-global.conf" { global = cfg.settings.global; };
-   sharesConfigFile = settingsFormat.generate "smb-shares.conf" (lib.removeAttrs cfg.settings [ "global" ]);
-@@ -122,7 +124,6 @@ in
-               type = lib.types.listOf lib.types.str;
-               default = [ "root" ];
-               description = "List of users who are denied to login via Samba.";
--              apply = x: lib.concatStringsSep " " x;
-             };
-             global."passwd program" = lib.mkOption {
-               type = lib.types.str;
+I forget why but IIRC `toString` on lists is cursed; best to explicitly `concatStringsSep " "`.

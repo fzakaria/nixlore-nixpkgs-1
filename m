@@ -1,21 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lze: init at 0.1.1
-Date: Wed, 11 Sep 2024 11:46:13 +0000
-Message-ID: <339387.r2296617130@nixpkgs.nixlore.dev>
-In-Reply-To: <339387@nixpkgs.nixlore.dev>
-References: <339387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flask-compress: 1.14 -> 1.15
+Date: Wed, 11 Sep 2024 12:51:16 +0000
+Message-ID: <339261.merged.1726059076@nixpkgs.nixlore.dev>
+In-Reply-To: <339261@nixpkgs.nixlore.dev>
+References: <339261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339387#pullrequestreview-2296617130
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339261
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, though nixpkgs-review would be nice
-
-CC @mrcjkb @teto
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into master as 83fdae672641854f5dc69a5c52cfc84f7f5a05b5.

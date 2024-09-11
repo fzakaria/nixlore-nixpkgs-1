@@ -1,40 +1,19 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: 256.4 -> 256.6
-Date: Wed, 11 Sep 2024 15:22:23 +0000
-Message-ID: <341209.patch.5cd6d4ec03bf@nixpkgs.nixlore.dev>
-In-Reply-To: <341209@nixpkgs.nixlore.dev>
-References: <341209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 15:29:18 +0000
+Message-ID: <341146.c2343997825@nixpkgs.nixlore.dev>
+In-Reply-To: <341146@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341209/commits/5cd6d4ec03bf439f9826c783341b3c93c4570a10
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2343997825
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Found why tests in neotest fail
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5fdb66011ed3..6f063b16d2be 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -184,7 +184,7 @@ assert withBootloader -> withEfi;
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "256.4";
-+  version = "256.6";
- 
-   # Use the command below to update `releaseTimestamp` on every (major) version
-   # change. More details in the commentary at mesonFlags.
-@@ -202,7 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "systemd";
-     repo = "systemd";
-     rev = "v${version}";
--    hash = "sha256-dugBiRgDFpB0eKhhIT3LkA8FhClM0lvvwCMJ+dKtjPM=";
-+    hash = "sha256-HQ8kO7Y23RZJnT9XaiclVSSNRW/ApA0D5QbMHQkN5FM=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* :
+https://github.com/NixOS/nixpkgs/blob/e6b04a8777a9ad21f36cbe3934b26ade37a66384/pkgs/development/lua-modules/overrides.nix#L547-L549
+
+Edit: neotest fails on aarch64-linux, not darwin...

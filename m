@@ -1,39 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python312Packages.pythran: 0.15.0 -> 0.16.1
-Date: Wed, 11 Sep 2024 07:41:33 +0000
-Message-ID: <341158.patch.121787aa4da2@nixpkgs.nixlore.dev>
-In-Reply-To: <341158@nixpkgs.nixlore.dev>
-References: <341158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: use patched editline
+Date: Wed, 11 Sep 2024 07:59:19 +0000
+Message-ID: <341131.c2342929147@nixpkgs.nixlore.dev>
+In-Reply-To: <341131@nixpkgs.nixlore.dev>
+References: <341131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/121787aa4da29d2c337780c91453d002b3bc553b
-X-GitHub-Login: gngram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341131#issuecomment-2342929147
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pythran/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
-index e74a9d62b210..c1fce200011b 100644
---- a/pkgs/development/python-modules/pythran/default.nix
-+++ b/pkgs/development/python-modules/pythran/default.nix
-@@ -25,14 +25,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "pythran";
--  version = "0.15.0";
-+  version = "0.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "serge-sans-paille";
-     repo = "pythran";
-     rev = "refs/tags/${version}";
--    hash = "sha256-TpD8YZnnv48PKYrUqR0/qvJG1XRbcMBcrkcERh6Q4q0=";
-+    hash = "sha256-wiQmShniYZmB8hk/MC5FWFf1s5vqEHiYBkXTo4OeZ+E=";
-   };
- 
-   patches = [
+IMO there should be a high bar to having custom patched versions of dependencies for single programs, and I'm not sure this really meets it.  If this patch is really suitable for upstream, why make a new, Lix-only editline package rather than applying it to the normal editline?  But even then, given it was only sent upstream a couple of days ago, why not wait and see what happens upstream?  What's the hurry?  (If we apply it before it's upstream there's a risk we end up diverged from upstream forever, which is not a good situation to be in, especially by accident.  If we wait and see, there's a good chance we can avoid having to worry about that situation.)

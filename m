@@ -1,21 +1,25 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
-Date: Wed, 11 Sep 2024 09:01:24 +0000
-Message-ID: <341072.c2343062442@nixpkgs.nixlore.dev>
-In-Reply-To: <341072@nixpkgs.nixlore.dev>
-References: <341072@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 09:01:27 +0000
+Message-ID: <341072.rc1753695610@nixpkgs.nixlore.dev>
+In-Reply-To: <341072.rc1752892926@nixpkgs.nixlore.dev>
+References: <341072@nixpkgs.nixlore.dev> <341072.rc1752892926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#issuecomment-2343062442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#discussion_r1753695610
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> source?
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -896,6 +893,22 @@ in
+>            '';
+>        };
+>  
+> +      typesHashMaxSize = mkOption {
+> +        type = types.ints.positive;
+> +        default = if cfg.defaultMimeTypes == "${pkgs.mailcap}/etc/nginx/mime.types" then 2688 else 1024;
+> +        defaultText = literalExpression "if cfg.defaultMimeTypes == ''$''{pkgs.mailcap}/etc/nginx/mime.types'' then 2688 else 1024";
 
-https://nginx.org/en/docs/hash.html
-
-> This strikes me like the kinda thing that explodes at runtime, not build/eval time. Can this be added to the tests?
-
-I'll see what I can do.
+Thanks, fixed.

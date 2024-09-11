@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Wed, 11 Sep 2024 06:20:34 +0000
-Message-ID: <341043.c2342717906@nixpkgs.nixlore.dev>
-In-Reply-To: <341043@nixpkgs.nixlore.dev>
-References: <341043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: use makeBinaryWrapper instead of makeShellWrapper
+Date: Wed, 11 Sep 2024 06:32:20 +0000
+Message-ID: <340951.r2295792980@nixpkgs.nixlore.dev>
+In-Reply-To: <340951@nixpkgs.nixlore.dev>
+References: <340951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341043#issuecomment-2342717906
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340951#pullrequestreview-2295792980
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^ the above was a red herring (as somewhat expected). Unapplying that commit locally will not fix the issue.
+Approved.
+
+Reviewed-by: thillux <thillux@users.noreply.github.com>

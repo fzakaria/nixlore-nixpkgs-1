@@ -1,42 +1,59 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] duckdb: 1.0.0 -> 1.1.1
-Date: Wed, 11 Sep 2024 09:47:39 +0000
-Message-ID: <341169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] duckdb: 1.0.0 -> 1.1.1
+Date: Wed, 11 Sep 2024 09:47:40 +0000
+Message-ID: <341169.patch.8a1008f8014b@nixpkgs.nixlore.dev>
+In-Reply-To: <341169@nixpkgs.nixlore.dev>
+References: <341169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341169/commits/8a1008f8014bcd32e1fe67f8faf0af204fa7f91b
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump duckdb 1.0.0 -> 1.1.0.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/341169
-base-commit: af41b494694d8fd3e4111de783f87a01e196abae
+ pkgs/development/libraries/duckdb/default.nix   | 9 ++++-----
+ pkgs/development/libraries/duckdb/versions.json | 6 +++---
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+index ea7b2535f329..6ca7bd516383 100644
+--- a/pkgs/development/libraries/duckdb/default.nix
++++ b/pkgs/development/libraries/duckdb/default.nix
+@@ -45,11 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_UNITTESTS=ON"
+   ];
+ 
+-  postInstall = ''
+-    mkdir -p $lib
+-    mv $out/lib $lib
+-  '';
+-
+   doInstallCheck = true;
+ 
+   installCheckPhase =
+@@ -98,6 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
+         # wants http connection
+         "test/sql/copy/csv/recursive_query_csv.test"
+         "test/sql/copy/csv/test_mixed_lines.test"
++        "test/parquet/parquet_long_string_stats.test"
++        "test/sql/attach/attach_remote.test"
++        "test/sql/copy/csv/test_sniff_httpfs.test"
++        "test/sql/httpfs/internal_issue_2490.test"
+       ] ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+         "test/sql/aggregate/aggregates/test_kurtosis.test"
+         "test/sql/aggregate/aggregates/test_skewness.test"
+diff --git a/pkgs/development/libraries/duckdb/versions.json b/pkgs/development/libraries/duckdb/versions.json
+index 8ae8b4bc57d2..47cad94b53f3 100644
+--- a/pkgs/development/libraries/duckdb/versions.json
++++ b/pkgs/development/libraries/duckdb/versions.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "1.0.0",
+-  "rev": "1f98600c2cf8722a6d2f2d805bb4af5e701319fc",
+-  "hash": "sha256-bzFxWv8+Ac8vZLd2OWJyu4T0/0dc7wykdOORMpx92Ic="
++  "version": "1.1.1",
++  "rev": "af39bd0dcf66876e09ac2a7c3baa28fe1b301151",
++  "hash": "sha256-YPS3DqIYmFKXGkiQiU7/QKNNn7+YyavrA4uDenKuX2g="
+ }

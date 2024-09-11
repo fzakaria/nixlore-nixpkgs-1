@@ -1,68 +1,40 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] zeromq: create and install man pages
-Date: Wed, 11 Sep 2024 07:40:08 +0000
-Message-ID: <341158.patch.774ed1996184@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python312Packages.lxml: 5.2.2 -> 5.3.0
+Date: Wed, 11 Sep 2024 07:40:09 +0000
+Message-ID: <341158.patch.d35a532382bd@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/774ed19961843d91316b9020e925e390b3caeeef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/d35a532382bd4a0134b0a0ebd7fa2994b5bd0ff4
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/lxml/lxml/releases/tag/lxml-5.3.0
 ---
- pkgs/development/libraries/zeromq/4.x.nix | 25 +++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/development/python-modules/lxml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
-index be4bf7575868..3c3933e400c5 100644
---- a/pkgs/development/libraries/zeromq/4.x.nix
-+++ b/pkgs/development/libraries/zeromq/4.x.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   libsodium,
-   asciidoc,
-+  xmlto,
-   enableDrafts ? false,
- }:
+diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+index bc09e20503e9..d2aa92fca5de 100644
+--- a/pkgs/development/python-modules/lxml/default.nix
++++ b/pkgs/development/python-modules/lxml/default.nix
+@@ -17,14 +17,14 @@
  
-@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     asciidoc
-+    xmlto
-   ];
+ buildPythonPackage rec {
+   pname = "lxml";
+-  version = "5.2.2";
++  version = "5.3.0";
+   pyproject = true;
  
-   buildInputs = [ libsodium ];
-@@ -40,6 +42,29 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace '$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
-   '';
+   src = fetchFromGitHub {
+     owner = "lxml";
+     repo = "lxml";
+     rev = "refs/tags/lxml-${version}";
+-    hash = "sha256-c9r2uqjXmQOXyPCsJTzi1OatkQ9rhJbKqpxaoFz2l18=";
++    hash = "sha256-xhKtqsh5FfgXt1fKUhN/Aib/004P7epArv3/XxDSBtw=";
+   };
  
-+  postBuild = ''
-+    # From https://gitlab.archlinux.org/archlinux/packaging/packages/zeromq/-/blob/main/PKGBUILD
-+    # man pages aren't created when using cmake
-+    # https://github.com/zeromq/libzmq/issues/4160
-+    pushd ../doc
-+    for FILE in *.txt; do
-+        asciidoc \
-+            -d manpage \
-+            -b docbook \
-+            -f asciidoc.conf \
-+            -a zmq_version="${finalAttrs.version}" \
-+            "''${FILE}"
-+        xmlto --skip-validation man "''${FILE%.txt}.xml"
-+    done
-+    popd
-+  '';
-+
-+  postInstall = ''
-+    # Install manually created man pages
-+    install -vDm644 -t "$out/share/man/man3" ../doc/*.3
-+    install -vDm644 -t "$out/share/man/man7" ../doc/*.7
-+  '';
-+
-   meta = {
-     branch = "4";
-     homepage = "http://www.zeromq.org";
+   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `tmp.nix`: mount `/tmp` on a `tmpfs`
-Date: Wed, 11 Sep 2024 02:58:12 +0000
-Message-ID: <338181.c2342514089@nixpkgs.nixlore.dev>
-In-Reply-To: <338181@nixpkgs.nixlore.dev>
-References: <338181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
+Date: Wed, 11 Sep 2024 03:33:39 +0000
+Message-ID: <338264.c2342550574@nixpkgs.nixlore.dev>
+In-Reply-To: <338264@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338181#issuecomment-2342514089
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2342550574
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, yeah, bind mounts preventing that optimization is annoying.
+@ofborg build bazel_7

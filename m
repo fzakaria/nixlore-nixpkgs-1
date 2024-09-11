@@ -1,17 +1,22 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Faster SquashFS decompression of Nix Store
-Date: Wed, 11 Sep 2024 20:17:52 +0000
-Message-ID: <341149.c2344624688@nixpkgs.nixlore.dev>
-In-Reply-To: <341149@nixpkgs.nixlore.dev>
-References: <341149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gpy: 1.13.1 -> 1.13.2
+Date: Wed, 11 Sep 2024 20:19:29 +0000
+Message-ID: <341238.c2344627231@nixpkgs.nixlore.dev>
+In-Reply-To: <341238@nixpkgs.nixlore.dev>
+References: <341238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341149#issuecomment-2344624688
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341238#issuecomment-2344627231
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why `boot.uefiNetboot` for aarch64-linux timed out in ofborg but the uefiNetboot, uefiUsb, and biosCdrom tests pass locally for me so this should be good to go.
+Result of `nixpkgs-review pr 341238` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-At some point it may be worth asking upstream Linux to add a Kconfig option to explicitly set the default value for the `threads` mount option.
+  4 packages built:
+
+- python311Packages.gpy
+- python311Packages.gpy.dist
+- python312Packages.gpy
+- python312Packages.gpy.dist

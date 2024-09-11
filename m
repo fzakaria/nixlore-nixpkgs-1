@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.simple-parsing: init at 0.1.6
-Date: Wed, 11 Sep 2024 12:14:23 +0000
-Message-ID: <340127.merged.1726056863@nixpkgs.nixlore.dev>
-In-Reply-To: <340127@nixpkgs.nixlore.dev>
-References: <340127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
+Date: Wed, 11 Sep 2024 12:23:53 +0000
+Message-ID: <340523.c2343524170@nixpkgs.nixlore.dev>
+In-Reply-To: <340523@nixpkgs.nixlore.dev>
+References: <340523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#issuecomment-2343524170
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a22539afb1c6ef1a1e2ac22ec1cd9190a79e861.
+I'm also failing on `tzdata-2024b`. Doesn't seem to be a memory problem or the likes. I'll attach the logs from the failing build. Don't have much time to analyze right now, but maybe it'll help anyway.
+[tzdata-2024b-failure-to-build.log](https://github.com/user-attachments/files/16963584/tzdata-2024b-failure-to-build.log)

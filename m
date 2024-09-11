@@ -1,15 +1,30 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wealthfolio
-Date: Wed, 11 Sep 2024 06:38:55 +0000
-Message-ID: <341027.c2342779392@nixpkgs.nixlore.dev>
-In-Reply-To: <341027@nixpkgs.nixlore.dev>
-References: <341027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nomadnet: 0.5.0 -> 0.5.1, python3Packages.rns: 0.7.6 -> 0.7.7, python3Packages.lxmf: 0.4.5 -> 0.5.0
+Date: Wed, 11 Sep 2024 06:47:43 +0000
+Message-ID: <340799.c2342798057@nixpkgs.nixlore.dev>
+In-Reply-To: <340799@nixpkgs.nixlore.dev>
+References: <340799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341027#issuecomment-2342779392
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340799#issuecomment-2342798057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilianar Look at clash-verge-rev. It's tauri program. https://github.com/NixOS/nixpkgs/blob/62f0186c41a3f1398e3e025f7dc0ccc603482d5a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+Result of `nixpkgs-review pr 340799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python311Packages.lxmf
+- python311Packages.lxmf.dist
+- python311Packages.nomadnet
+- python311Packages.nomadnet.dist
+- python311Packages.rns
+- python311Packages.rns.dist
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist

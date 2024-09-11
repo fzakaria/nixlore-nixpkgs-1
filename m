@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: 7.1.6 -> 7.1.7
-Date: Wed, 11 Sep 2024 09:54:03 +0000
-Message-ID: <341084.merged.1726048443@nixpkgs.nixlore.dev>
-In-Reply-To: <341084@nixpkgs.nixlore.dev>
-References: <341084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polars: 0.20.15 -> 1.6.0
+Date: Wed, 11 Sep 2024 09:54:38 +0000
+Message-ID: <341145.c2343180047@nixpkgs.nixlore.dev>
+In-Reply-To: <341145@nixpkgs.nixlore.dev>
+References: <341145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341145#issuecomment-2343180047
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05da042450e51567c8f0fb6e90e4dbec100ac868.
+Not having a laptop at the moment i couldnt test the previous PR, i was under the impression that compilation was broken.
+This seems to pass ofborg however.
+Maybe im missing something but this looks good to be. Ill leave it open a couple more days for anyone else to comment.

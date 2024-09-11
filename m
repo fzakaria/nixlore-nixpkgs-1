@@ -1,43 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] vim: 9.1.0679 -> 9.1.0689
-Date: Wed, 11 Sep 2024 09:59:56 +0000
-Message-ID: <341173.patch.7a0cc0df321b@nixpkgs.nixlore.dev>
-In-Reply-To: <341173@nixpkgs.nixlore.dev>
-References: <341173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240907 -> 1.0.2.20240911
+Date: Wed, 11 Sep 2024 09:59:57 +0000
+Message-ID: <341167.c2343191017@nixpkgs.nixlore.dev>
+In-Reply-To: <341167@nixpkgs.nixlore.dev>
+References: <341167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/7a0cc0df321bc4ea4012bae7102fe66c91b800b8
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341167#issuecomment-2343191017
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes GHSA-v2x2-cjcg-f9jm
+Result of `nixpkgs-review pr 341167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://www.openwall.com/lists/oss-security/2024/08/22/3
-(cherry picked from commit cc390828efcd16cb1c32899471cafc53c0821662)
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  4 packages marked as broken and skipped:
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 998f7d2271d4..8710f5926f92 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0679";
-+  version = "9.1.0689";
- 
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-o8GQfHw7KNjDx4zrCfZXyViS9WGiYD3tzS8inq0xqh0=";
-+    hash = "sha256-87y/STnGB2Yf64TMwCd6VCFF2kvy+DmNyaXVKPIc86E=";
-   };
- 
-   enableParallelBuilding = true;
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

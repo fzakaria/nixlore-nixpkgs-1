@@ -1,15 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: edgedb 5.2.3 -> 5.3.0
-Date: Wed, 11 Sep 2024 10:31:50 +0000
-Message-ID: <341122.c2343265985@nixpkgs.nixlore.dev>
-In-Reply-To: <341122@nixpkgs.nixlore.dev>
-References: <341122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/xen: init guest-agent module
+Date: Wed, 11 Sep 2024 10:32:14 +0000
+Message-ID: <341129.rc1753981643@nixpkgs.nixlore.dev>
+In-Reply-To: <341129.rc1753356359@nixpkgs.nixlore.dev>
+References: <341129@nixpkgs.nixlore.dev> <341129.rc1753356359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341122#issuecomment-2343265985
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#discussion_r1753981643
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to handle this.
+> diff --git a/nixos/modules/virtualisation/xen-domU.nix b/nixos/modules/virtualisation/xen-domU.nix
+> @@ -1,18 +1,90 @@
+> [...]
+> +      ];
+> +      kernelModules = [
+> +        "xen_wdt"
+> +        "xen_balloon"
+> +        "xen_fbfront"
+> +        "drm_xen_front"
+> +        "xen_kbdfront"
+> +        "xen_tpmfront"
+
+Yep. My mistake!

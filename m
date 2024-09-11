@@ -1,16 +1,17 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo7: 7.1 -> 7.1.1
-Date: Wed, 11 Sep 2024 12:11:54 +0000
-Message-ID: <340523.c2343498615@nixpkgs.nixlore.dev>
-In-Reply-To: <340523@nixpkgs.nixlore.dev>
-References: <340523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.simple-parsing: init at 0.1.6
+Date: Wed, 11 Sep 2024 12:14:07 +0000
+Message-ID: <340127.r2296725782@nixpkgs.nixlore.dev>
+In-Reply-To: <340127@nixpkgs.nixlore.dev>
+References: <340127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340523#issuecomment-2343498615
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340127#pullrequestreview-2296725782
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far so good on `aarch64-darwin`. Gonna give you a shout once it completes or aborts 😄
-https://github.com/user-attachments/assets/ddba098c-327c-400f-88a4-0643b69fd7bf
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

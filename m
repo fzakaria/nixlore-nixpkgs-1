@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libvmi: 0.12.0 -> 0.14.0-unstable-2024-08-06, libkvmi: init at 1.1.0-unstable-2023-12-13
-Date: Wed, 11 Sep 2024 00:54:49 +0000
-Message-ID: <328873.rc1752977588@nixpkgs.nixlore.dev>
-In-Reply-To: <328873.rc1749767581@nixpkgs.nixlore.dev>
-References: <328873@nixpkgs.nixlore.dev> <328873.rc1749767581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.r2pipe: 1.9.2 -> 1.9.4
+Date: Wed, 11 Sep 2024 13:39:20 +0000
+Message-ID: <328885.merged.1726061960@nixpkgs.nixlore.dev>
+In-Reply-To: <328885@nixpkgs.nixlore.dev>
+References: <328885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328873#discussion_r1752977588
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328885
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvmi/package.nix b/pkgs/by-name/li/libvmi/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    ++ lib.optional xenSupport xen-slim
-> +    ++ lib.optional (!legacyKVM) libkvmi
-> +    ++ lib.optional withVMIFS fuse;
-> +
-> +  configureFlags =
-> +    lib.optional (!xenSupport) "--disable-xen"
-> +    ++ lib.optional legacyKVM "--enable-kvm-legacy"
-> +    ++ lib.optional withVMIFS "--enable-vmifs";
-
-Thanks for hanging in there! Changes addressed.
+Merged into master as 4ed10b3ab32aac297bad5a19f2b39bcf9b250481.

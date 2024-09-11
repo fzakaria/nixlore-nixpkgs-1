@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chd: init at 0-unstable-2022-02-01
-Date: Tue, 10 Sep 2024 18:55:18 +0000
-Message-ID: <322805.closed.1725994518@nixpkgs.nixlore.dev>
-In-Reply-To: <322805@nixpkgs.nixlore.dev>
-References: <322805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-conversion: Allow static linking
+Date: Wed, 11 Sep 2024 23:49:56 +0000
+Message-ID: <322738.merged.1726098596@nixpkgs.nixlore.dev>
+In-Reply-To: <322738@nixpkgs.nixlore.dev>
+References: <322738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322805
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322738
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bcd43fb1056196a4fea4b3c0cd1bfbdb8df72084.

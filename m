@@ -1,15 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: 3.29.6 -> 3.30.4
-Date: Wed, 11 Sep 2024 11:18:11 +0000
-Message-ID: <328256.c2343352795@nixpkgs.nixlore.dev>
-In-Reply-To: <328256@nixpkgs.nixlore.dev>
-References: <328256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-googlechat: 0.5.1 -> 0.5.2
+Date: Wed, 11 Sep 2024 12:27:39 +0000
+Message-ID: <328408.c2343532751@nixpkgs.nixlore.dev>
+In-Reply-To: <328408@nixpkgs.nixlore.dev>
+References: <328408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328256#issuecomment-2343352795
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328408#issuecomment-2343532751
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @DontEatOreo
+Result of `nixpkgs-review pr 328408` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- mautrix-googlechat
+- mautrix-googlechat.dist

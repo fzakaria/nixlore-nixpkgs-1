@@ -1,473 +1,100 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
-Date: Wed, 11 Sep 2024 13:44:45 +0000
-Message-ID: <341146.c2343720110@nixpkgs.nixlore.dev>
-In-Reply-To: <341146@nixpkgs.nixlore.dev>
-References: <341146@nixpkgs.nixlore.dev>
+Subject: haskell: Setup register refuses to install a library that includes a plugin in its cabal files' ghc-options
+Date: Wed, 11 Sep 2024 13:45:29 +0000
+Message-ID: <341196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2343720110
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341196
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341146` run on (emulated) aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  6 packages marked as broken and skipped:
+when trying to build a library which depends on a plugin, the `installPhase` fails when calling `Setup register` with the following problem:
+```
+> Installing library in /nix/store/2y5x510ipfswl631ygbbz1l8y08cl6c4-reproducer-0.1.0.0/lib/ghc-9.8.2/lib/x86_64-linux-ghc-9.8.2/reproducer-0.1.0.0-GVHWldQUbsi1fhUKDcLu7H
+> Error: Setup: '/nix/store/ckjnjsfhghla0bzw7pgxg6rxcrcxarhv-ghc-9.8.2/bin/ghc'
+> exited with an error:
+> <command line>: Could not find module ‘Polysemy.Plugin’.
+> Use -v to see a list of the files searched for.
+```
+### Steps To Reproduce
 
-- lua52Packages.neotest
-- lua53Packages.neotest
-- lua54Packages.neotest
-- lua54Packages.sqlite
-- luajitPackages.neotest
-- vimPlugins.sg-nvim
+here's a reproducer, just run `nix build .#reproducer`
+https://github.com/MangoIV/nixpkgs-plugin-reproducer
 
-  1 package failed to build:
+### Expected behavior
 
-- vimPlugins.neotest (logs <https://gist.github.com/PerchunPak/b95beef56f8d357aaa166582c54ff64a>; no idea why logs show successful build)
+two different possibilities:
+1. cabal doesn't require a plugin in Setup register
+2. make the plugin available to Setup register
 
-  442 packages built:
+### Additional context
 
-- lua51Packages.neotest
-- lua51Packages.sqlite
-- lua52Packages.sqlite
-- lua53Packages.sqlite
-- luajitPackages.sqlite
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.Coqtail
-- vimPlugins.Ionide-vim
-- vimPlugins.LazyVim
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.YouCompleteMe
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.alpha-nvim
-- vimPlugins.aniseed
-- vimPlugins.arrow-nvim
-- vimPlugins.astrotheme
-- vimPlugins.asyncrun-vim
-- vimPlugins.asynctasks-vim
-- vimPlugins.auto-hlsearch-nvim
-- vimPlugins.auto-session
-- vimPlugins.autosave-nvim
-- vimPlugins.bamboo-nvim
-- vimPlugins.barbar-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.base46
-- vimPlugins.better-escape-nvim
-- vimPlugins.bufexplorer
-- vimPlugins.catppuccin-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.ccc-nvim
-- vimPlugins.chadtree
-- vimPlugins.cinnamon-nvim
-- vimPlugins.citruszest-nvim
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.cmp-ai
-- vimPlugins.cmp-async-path
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-snippy
-- vimPlugins.cobalt2-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codeium-nvim
-- vimPlugins.codeium-vim
-- vimPlugins.command-t
-- vimPlugins.comment-box-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.compiler-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.conjure
-- vimPlugins.copilot-lua
-- vimPlugins.copilot-vim
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.crates-nvim
-- vimPlugins.csv-vim
-- vimPlugins.cyberdream-nvim
-- vimPlugins.darkearth-nvim
-- vimPlugins.ddc-filter-matcher_head
-- vimPlugins.ddc-filter-sorter_rank
-- vimPlugins.ddc-source-lsp
-- vimPlugins.ddc-ui-native
-- vimPlugins.ddc-ui-pum
-- vimPlugins.ddc-vim
-- vimPlugins.debugprint-nvim
-- vimPlugins.deepwhite-nvim
-- vimPlugins.delimitMate
-- vimPlugins.denops-vim
-- vimPlugins.deol-nvim
-- vimPlugins.diagram-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.edge
-- vimPlugins.edgy-nvim
-- vimPlugins.efmls-configs-nvim
-- vimPlugins.emmet-vim
-- vimPlugins.everforest
-- vimPlugins.eyeliner-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.gbprod-nord
-- vimPlugins.git-conflict-nvim
-- vimPlugins.git-messenger-vim
-- vimPlugins.gitlinker-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.go-nvim
-- vimPlugins.grug-far-nvim
-- vimPlugins.gruvbox-material
-- vimPlugins.gruvbox-material-nvim
-- vimPlugins.guard-collection
-- vimPlugins.guard-nvim
-- vimPlugins.hardhat-nvim
-- vimPlugins.hardtime-nvim
-- vimPlugins.harpoon
-- vimPlugins.harpoon2
-- vimPlugins.haskell-scope-highlighting-nvim
-- vimPlugins.haskell-snippets-nvim
-- vimPlugins.headlines-nvim
-- vimPlugins.helpview-nvim
-- vimPlugins.hex-nvim
-- vimPlugins.hop-nvim
-- vimPlugins.hotpot-nvim
-- vimPlugins.hydra-nvim
-- vimPlugins.idris2-nvim
-- vimPlugins.image-nvim
-- vimPlugins.img-clip-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.jellybeans-nvim
-- vimPlugins.jinja-vim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lazygit-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lh-brackets
-- vimPlugins.lh-vim-lib
-- vimPlugins.lir-nvim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.live-command-nvim
-- vimPlugins.lsp-format-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.luasnip
-- vimPlugins.lush-nvim
-- vimPlugins.marks-nvim
-- vimPlugins.markview-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.material-nvim
-- vimPlugins.melange-nvim
-- vimPlugins.miasma-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogen
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neoscroll-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-gtest
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-java
-- vimPlugins.neotest-minitest
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-plenary
-- vimPlugins.neotest-python
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-vitest
-- vimPlugins.neotest-zig
-- vimPlugins.neovim-ayu
-- vimPlugins.nerdcommenter
-- vimPlugins.netrw-nvim
-- vimPlugins.nfnl
-- vimPlugins.night-owl-nvim
-- vimPlugins.nightfox-nvim
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.no-clown-fiesta-nvim
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-colorizer-lua
-- vimPlugins.nvim-coverage
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-go
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-rr
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-docs-view
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-genghis
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lightbulb
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-nu
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-spider
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-parsers.angular
-- vimPlugins.nvim-treesitter-parsers.apex
-- vimPlugins.nvim-treesitter-parsers.arduino
-- vimPlugins.nvim-treesitter-parsers.asm
-- vimPlugins.nvim-treesitter-parsers.awk
-- vimPlugins.nvim-treesitter-parsers.bash
-- vimPlugins.nvim-treesitter-parsers.beancount
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.comment
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.css
-- vimPlugins.nvim-treesitter-parsers.cuda
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.devicetree
-- vimPlugins.nvim-treesitter-parsers.earthfile
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.embedded_template
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.gap
-- vimPlugins.nvim-treesitter-parsers.gaptst
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.glimmer
-- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
-- vimPlugins.nvim-treesitter-parsers.glimmer_typescript
-- vimPlugins.nvim-treesitter-parsers.go
-- vimPlugins.nvim-treesitter-parsers.goctl
-- vimPlugins.nvim-treesitter-parsers.gotmpl
-- vimPlugins.nvim-treesitter-parsers.groovy
-- vimPlugins.nvim-treesitter-parsers.haskell
-- vimPlugins.nvim-treesitter-parsers.helm
-- vimPlugins.nvim-treesitter-parsers.hlsl
-- vimPlugins.nvim-treesitter-parsers.hlsplaylist
-- vimPlugins.nvim-treesitter-parsers.html
-- vimPlugins.nvim-treesitter-parsers.http
-- vimPlugins.nvim-treesitter-parsers.idl
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.janet_simple
-- vimPlugins.nvim-treesitter-parsers.java
-- vimPlugins.nvim-treesitter-parsers.javascript
-- vimPlugins.nvim-treesitter-parsers.jsdoc
-- vimPlugins.nvim-treesitter-parsers.json
-- vimPlugins.nvim-treesitter-parsers.jsonnet
-- vimPlugins.nvim-treesitter-parsers.julia
-- vimPlugins.nvim-treesitter-parsers.kotlin
-- vimPlugins.nvim-treesitter-parsers.latex
-- vimPlugins.nvim-treesitter-parsers.leo
-- vimPlugins.nvim-treesitter-parsers.liquid
-- vimPlugins.nvim-treesitter-parsers.lua
-- vimPlugins.nvim-treesitter-parsers.markdown
-- vimPlugins.nvim-treesitter-parsers.markdown_inline
-- vimPlugins.nvim-treesitter-parsers.matlab
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.muttrc
-- vimPlugins.nvim-treesitter-parsers.nickel
-- vimPlugins.nvim-treesitter-parsers.nix
-- vimPlugins.nvim-treesitter-parsers.norg
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.pascal
-- vimPlugins.nvim-treesitter-parsers.perl
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.php_only
-- vimPlugins.nvim-treesitter-parsers.phpdoc
-- vimPlugins.nvim-treesitter-parsers.pod
-- vimPlugins.nvim-treesitter-parsers.python
-- vimPlugins.nvim-treesitter-parsers.ql
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.r
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.regex
-- vimPlugins.nvim-treesitter-parsers.ruby
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.sflog
-- vimPlugins.nvim-treesitter-parsers.slang
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.snakemake
-- vimPlugins.nvim-treesitter-parsers.soql
-- vimPlugins.nvim-treesitter-parsers.sosl
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.styled
-- vimPlugins.nvim-treesitter-parsers.svelte
-- vimPlugins.nvim-treesitter-parsers.swift
-- vimPlugins.nvim-treesitter-parsers.systemtap
-- vimPlugins.nvim-treesitter-parsers.tact
-- vimPlugins.nvim-treesitter-parsers.tcl
-- vimPlugins.nvim-treesitter-parsers.templ
-- vimPlugins.nvim-treesitter-parsers.tmux
-- vimPlugins.nvim-treesitter-parsers.tsx
-- vimPlugins.nvim-treesitter-parsers.typescript
-- vimPlugins.nvim-treesitter-parsers.v
-- vimPlugins.nvim-treesitter-parsers.vhdl
-- vimPlugins.nvim-treesitter-parsers.vhs
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.nvim-treesitter-parsers.zathurarc
-- vimPlugins.nvim-treesitter-parsers.zig
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-autotag
-- vimPlugins.nvim-ts-context-commentstring
-- vimPlugins.nvim-ufo
-- vimPlugins.nvim-web-devicons
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.ollama-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.other-nvim
-- vimPlugins.otter-nvim
-- vimPlugins.outline-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.oxocarbon-nvim
-- vimPlugins.package-info-nvim
-- vimPlugins.persisted-nvim
-- vimPlugins.plantuml-syntax
-- vimPlugins.playground
-- vimPlugins.plenary-nvim
-- vimPlugins.precognition-nvim
-- vimPlugins.pum-vim
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.render-markdown
-- vimPlugins.rest-nvim
-- vimPlugins.rose-pine
-- vimPlugins.roslyn-nvim
-- vimPlugins.satellite-nvim
-- vimPlugins.scnvim
-- vimPlugins.scrollbar-nvim
-- vimPlugins.searchbox-nvim
-- vimPlugins.sideways-vim
-- vimPlugins.slimv
-- vimPlugins.smart-open-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.sonokai
-- vimPlugins.splitjoin-vim
-- vimPlugins.ssr
-- vimPlugins.ssr-nvim
-- vimPlugins.startup-nvim
-- vimPlugins.statuscol-nvim
-- vimPlugins.supermaven-nvim
-- vimPlugins.tabout-nvim
-- vimPlugins.tagbar
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-manix
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-project-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tender-vim
-- vimPlugins.themed-tabs-nvim
-- vimPlugins.tiny-inline-diagnostic-nvim
-- vimPlugins.todo-comments-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.transparent-nvim
-- vimPlugins.treesj
-- vimPlugins.triptych-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.ultimate-autopair-nvim
-- vimPlugins.unison
-- vimPlugins.vifm-vim
-- vimPlugins.vim-LanguageTool
-- vimPlugins.vim-addon-manager
-- vimPlugins.vim-addon-mru
-- vimPlugins.vim-addon-toggle-buffer
-- vimPlugins.vim-advanced-sorters
-- vimPlugins.vim-airline
-- vimPlugins.vim-android
-- vimPlugins.vim-codefmt
-- vimPlugins.vim-dadbod-completion
-- vimPlugins.vim-dadbod-ui
-- vimPlugins.vim-dirvish
-- vimPlugins.vim-dispatch
-- vimPlugins.vim-flog
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-go
-- vimPlugins.vim-godot
-- vimPlugins.vim-graphql
-- vimPlugins.vim-jack-in
-- vimPlugins.vim-just
-- vimPlugins.vim-lsp-settings
-- vimPlugins.vim-markdown-toc
-- vimPlugins.vim-matchup
-- vimPlugins.vim-monokai
-- vimPlugins.vim-pets
-- vimPlugins.vim-pluto
-- vimPlugins.vim-puppet
-- vimPlugins.vim-rails
-- vimPlugins.vim-sleuth
-- vimPlugins.vim-slime
-- vimPlugins.vim-snippets
-- vimPlugins.vim-speeddating
-- vimPlugins.vim-spirv
-- vimPlugins.vim-test
-- vimPlugins.vim-textobj-variable-segment
-- vimPlugins.vim-visual-multi
-- vimPlugins.vim-zettel
-- vimPlugins.vim2nix
-- vimPlugins.vimade
-- vimPlugins.vimproc-vim
-- vimPlugins.vimshell-vim
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vimux
-- vimPlugins.vscode-nvim
-- vimPlugins.which-key-nvim
-- vimPlugins.whitespace-nvim
-- vimPlugins.wiki-vim
-- vimPlugins.wrapping-nvim
-- vimPlugins.wtf-nvim
-- vimPlugins.yats-vim
-- vimPlugins.yazi-nvim
-- vimPlugins.zellij-nav-nvim
-- vimPlugins.zenbones-nvim
-- vimPlugins.zig-vim
-- vimPluginsUpdater
+1. the bug is ghc 9.8 specific, it does *not* reproduce with ghc 9.6
+2. the bug is nixpkgs specific, it does *not* reproduce with plain cabal
+3. adding
+   ```bash
+    export NIX_GHC_PACKAGE_PATH_FOR_TEST="''${NIX_GHC_PACKAGE_PATH_FOR_TEST:-$packageConfDir:}"
+    if [[ -n "''${NIX_GHC_PACKAGE_PATH_FOR_TEST}" ]]; then
+      export GHC_PACKAGE_PATH="''${NIX_GHC_PACKAGE_PATH_FOR_TEST}"
+    fi
+    ```
+    to the `installPhase` doesn't fix the issue, but improves the situation in that `cabal` will now die while complaining that the package that exposes the module is private.
+    ```
+    ++ export NIX_GHC_PACKAGE_PATH_FOR_TEST=/build/tmp.rCFTAQTR24/package.conf.d:
+    ++ NIX_GHC_PACKAGE_PATH_FOR_TEST=/build/tmp.rCFTAQTR24/package.conf.d:
+    ++ [[ -n /build/tmp.rCFTAQTR24/package.conf.d: ]]
+    ++ export GHC_PACKAGE_PATH=/build/tmp.rCFTAQTR24/package.conf.d:
+    ++ GHC_PACKAGE_PATH=/build/tmp.rCFTAQTR24/package.conf.d:
+    ++ runHook preInstall
+    ++ local hookName=preInstall
+    <snip>
+    ++ ./Setup copy
+    Installing library in /nix/store/4xw0kylznhhvp9gkklp5fngx49rwsdzz-pkg-0.1.0/lib/ghc-9.8.2/lib/x86_64-linux-ghc-9.8.2/pkg-0.1.0-KVsuGUjsxi5DaiM26qpZ9T
+    ++ local packageConfDir=/nix/store/4xw0kylznhhvp9gkklp5fngx49rwsdzz-pkg-0.1.0/lib/ghc-9.8.2/lib/package.conf.d
+    ++ local packageConfFile=/nix/store/4xw0kylznhhvp9gkklp5fngx49rwsdzz-pkg-0.1.0/lib/ghc-9.8.2/lib/package.conf.d/pkg-0.1.0.conf
+    ++ mkdir -p /nix/store/4xw0kylznhhvp9gkklp5fngx49rwsdzz-pkg-0.1.0/lib/ghc-9.8.2/lib/package.conf.d
+    ++ ./Setup register --gen-pkg-config=/nix/store/4xw0kylznhhvp9gkklp5fngx49rwsdzz-pkg-0.1.0/lib/ghc-9.8.2/lib/package.conf.d/pkg-0.1.0.conf
+    Error: Setup: '/nix/store/pndpvzz83bqdl61pag3jyckjqa9zga4j-ghc-9.8.2/bin/ghc' exited with an error:
+    <command line>: Could not load module ‘The.Plugin’.
+    It is a member of the hidden package ‘library-of-plugin-version'.
+    Perhaps you need to add ‘library-of-plugin-version’ to the build-depends in your .cabal file.
+    Use -v to see a list of the files searched for.
+    ```4. tests etc. all pass, it is *only* the `installPhase` that is problematic
+5. the bug does not reproduce if the plugin option is set as a pragma in the source files, as compared to in the `ghc-options` stanza in the cabal file
+
+### Notify maintainers
+
+@sternenseemann @maralorn
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.49, NixOS, 24.11 (Vicuna), 24.11.20240905.9bb1e75`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.0
+System type: x86_64-linux
+Additional system types: aarch64-linux, i686-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/mangoiv/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/mangoiv/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/mangoiv/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/mangoiv/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/dzs6wmlzg8hdh9mjailpghvxrzs43jdn-lix-2.91.0/share`
+ - nixpkgs: `/nix/store/x615nvk9kw68cmsg01aahd1v0kzv9ifn-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341196

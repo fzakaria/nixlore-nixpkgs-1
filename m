@@ -1,213 +1,48 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services.xserver.desktopManager.phosh: remove `with lib;`
-Date: Wed, 11 Sep 2024 20:26:39 +0000
-Message-ID: <341243.patch.2b6ef0072944@nixpkgs.nixlore.dev>
-In-Reply-To: <341243@nixpkgs.nixlore.dev>
-References: <341243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/samba: accept lists
+Date: Wed, 11 Sep 2024 20:27:09 +0000
+Message-ID: <341244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341243/commits/2b6ef00729447c8d88aaca7b457c3f137677d5ca
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341244
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/desktop-managers/phosh.nix   | 69 +++++++++----------
- 1 file changed, 33 insertions(+), 36 deletions(-)
+## Description of changes
+fixes a regression introduced in https://github.com/NixOS/nixpkgs/pull/302681
 
-diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
-index 12b39f927c01..e16eace5407c 100644
---- a/nixos/modules/services/x11/desktop-managers/phosh.nix
-+++ b/nixos/modules/services/x11/desktop-managers/phosh.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
- let
-   cfg = config.services.xserver.desktopManager.phosh;
- 
-@@ -21,29 +18,29 @@ let
-     };
-   };
- 
--  phocConfigType = types.submodule {
-+  phocConfigType = lib.types.submodule {
-     options = {
--      xwayland = mkOption {
-+      xwayland = lib.mkOption {
-         description = ''
-           Whether to enable XWayland support.
- 
-           To start XWayland immediately, use `immediate`.
-         '';
--        type = types.enum [ "true" "false" "immediate" ];
-+        type = lib.types.enum [ "true" "false" "immediate" ];
-         default = "false";
-       };
--      cursorTheme = mkOption {
-+      cursorTheme = lib.mkOption {
-         description = ''
-           Cursor theme to use in Phosh.
-         '';
--        type = types.str;
-+        type = lib.types.str;
-         default = "default";
-       };
--      outputs = mkOption {
-+      outputs = lib.mkOption {
-         description = ''
-           Output configurations.
-         '';
--        type = types.attrsOf phocOutputType;
-+        type = lib.types.attrsOf phocOutputType;
-         default = {
-           DSI-1 = {
-             scale = 2;
-@@ -53,34 +50,34 @@ let
-     };
-   };
- 
--  phocOutputType = types.submodule {
-+  phocOutputType = lib.types.submodule {
-     options = {
--      modeline = mkOption {
-+      modeline = lib.mkOption {
-         description = ''
-           One or more modelines.
-         '';
--        type = types.either types.str (types.listOf types.str);
-+        type = lib.types.either lib.types.str (lib.types.listOf lib.types.str);
-         default = [];
-         example = [
-           "87.25 720 776 848  976 1440 1443 1453 1493 -hsync +vsync"
-           "65.13 768 816 896 1024 1024 1025 1028 1060 -HSync +VSync"
-         ];
-       };
--      mode = mkOption {
-+      mode = lib.mkOption {
-         description = ''
-           Default video mode.
-         '';
--        type = types.nullOr types.str;
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "768x1024";
-       };
--      scale = mkOption {
-+      scale = lib.mkOption {
-         description = ''
-           Display scaling factor.
-         '';
--        type = types.nullOr (
--          types.addCheck
--          (types.either types.int types.float)
-+        type = lib.types.nullOr (
-+          lib.types.addCheck
-+          (lib.types.either lib.types.int lib.types.float)
-           (x : x > 0)
-         ) // {
-           description = "null or positive integer or float";
-@@ -88,11 +85,11 @@ let
-         default = null;
-         example = 2;
-       };
--      rotate = mkOption {
-+      rotate = lib.mkOption {
-         description = ''
-           Screen transformation.
-         '';
--        type = types.enum [
-+        type = lib.types.enum [
-           "90" "180" "270" "flipped" "flipped-90" "flipped-180" "flipped-270" null
-         ];
-         default = null;
-@@ -100,7 +97,7 @@ let
-     };
-   };
- 
--  optionalKV = k: v: optionalString (v != null) "${k} = ${builtins.toString v}";
-+  optionalKV = k: v: lib.optionalString (v != null) "${k} = ${builtins.toString v}";
- 
-   renderPhocOutput = name: output: let
-     modelines = if builtins.isList output.modeline
-@@ -109,18 +106,18 @@ let
-     renderModeline = l: "modeline = ${l}";
-   in ''
-     [output:${name}]
--    ${concatStringsSep "\n" (map renderModeline modelines)}
-+    ${lib.concatStringsSep "\n" (map renderModeline modelines)}
-     ${optionalKV "mode" output.mode}
-     ${optionalKV "scale" output.scale}
-     ${optionalKV "rotate" output.rotate}
-   '';
- 
-   renderPhocConfig = phoc: let
--    outputs = mapAttrsToList renderPhocOutput phoc.outputs;
-+    outputs = lib.mapAttrsToList renderPhocOutput phoc.outputs;
-   in ''
-     [core]
-     xwayland = ${phoc.xwayland}
--    ${concatStringsSep "\n" outputs}
-+    ${lib.concatStringsSep "\n" outputs}
-     [cursor]
-     theme = ${phoc.cursorTheme}
-   '';
-@@ -129,37 +126,37 @@ in
- {
-   options = {
-     services.xserver.desktopManager.phosh = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Enable the Phone Shell.";
-       };
- 
--      package = mkPackageOption pkgs "phosh" { };
-+      package = lib.mkPackageOption pkgs "phosh" { };
- 
--      user = mkOption {
-+      user = lib.mkOption {
-         description = "The user to run the Phosh service.";
--        type = types.str;
-+        type = lib.types.str;
-         example = "alice";
-       };
- 
--      group = mkOption {
-+      group = lib.mkOption {
-         description = "The group to run the Phosh service.";
--        type = types.str;
-+        type = lib.types.str;
-         example = "users";
-       };
- 
--      phocConfig = mkOption {
-+      phocConfig = lib.mkOption {
-         description = ''
-           Configurations for the Phoc compositor.
-         '';
--        type = types.oneOf [ types.lines types.path phocConfigType ];
-+        type = lib.types.oneOf [ lib.types.lines lib.types.path phocConfigType ];
-         default = {};
-       };
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.defaultUnit = "graphical.target";
-     # Inspired by https://gitlab.gnome.org/World/Phosh/phosh/-/blob/main/data/phosh.service
-     systemd.services.phosh = {
-@@ -216,7 +213,7 @@ in
- 
-     security.pam.services.phosh = {};
- 
--    hardware.graphics.enable = mkDefault true;
-+    hardware.graphics.enable = lib.mkDefault true;
- 
-     services.gnome.core-shell.enable = true;
-     services.gnome.core-os-services.enable = true;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341244
+base-commit: e50aafe633e7c497407f0af1dda2486e4407d4aa

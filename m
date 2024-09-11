@@ -1,51 +1,34 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] ffmpeg_6: 6.1.1 -> 6.1.2
-Date: Wed, 11 Sep 2024 09:59:34 +0000
-Message-ID: <341173.patch.e5c3ef1ea21d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] ffmpeg_7: 7.0.1 -> 7.0.2
+Date: Wed, 11 Sep 2024 09:59:35 +0000
+Message-ID: <341173.patch.e0fbd153a7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <341173@nixpkgs.nixlore.dev>
 References: <341173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/e5c3ef1ea21dd31c7ae8ab070f9f5509bc057295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341173/commits/e0fbd153a7ce9e85f1e21446bc61ee5acdb16b8f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19eba8feb8f31af052f847fcec52069dba89be8f)
+(cherry picked from commit 41c2a080d04d2af50200be3658fa65548c212889)
 ---
  pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
- pkgs/development/libraries/ffmpeg/generic.nix | 5 -----
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index 5bd9171275be..01ee5f82fdcd 100644
+index 01ee5f82fdcd..f7607862c3e5 100644
 --- a/pkgs/development/libraries/ffmpeg/default.nix
 +++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -27,8 +27,8 @@ let
-   };
- 
-   v6 = {
--    version = "6.1.1";
--    hash = "sha256-Q0c95hbCVUHQWPoh5uC8uzMylmB4BnWg+VhXEgSouzo=";
-+    version = "6.1.2";
-+    hash = "sha256-h/N56iKkAR5kH+PRQceWZvHe3k+70KWMDEP5iVq/YFQ=";
+@@ -32,8 +32,8 @@ let
    };
  
    v7 = {
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 4b487dbf9320..0238a71e0e93 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -475,11 +475,6 @@ stdenv.mkDerivation (finalAttrs: {
-         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/cb049d377f54f6b747667a93e4b719380c3e9475";
-         hash = "sha256-sxRXKKgUak5vsQTiV7ge8vp+N22CdTIvuczNgVRP72c=";
-       })
--      (fetchpatch2 {
--        name = "fix_vulkan_av1";
--        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/e06ce6d2b45edac4a2df04f304e18d4727417d24";
--        hash = "sha256-73mlX1rdJrguw7OXaSItfHtI7gflDrFj+7SepVvvUIg=";
--      })
-       (fetchpatch2 {
-         name = "CVE-2024-31582.patch";
-         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
+-    version = "7.0.1";
+-    hash = "sha256-HiCT6bvLx4zmJ6ffutoimdz5ENQ55CRF64WBT3HeXMA=";
++    version = "7.0.2";
++    hash = "sha256-6bcTxMt0rH/Nso3X7zhrFNkkmWYtxsbUqVQKh25R1Fs=";
+   };
+ in
+ 

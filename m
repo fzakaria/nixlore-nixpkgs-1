@@ -1,40 +1,67 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/91] python312Packages.cmaes: 0.11.0 -> 0.11.1
-Date: Wed, 11 Sep 2024 15:12:41 +0000
-Message-ID: <341208.patch.6efed4036bd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/91] python312Packages.opentsne: 1.0.1 -> 1.0.2
+Date: Wed, 11 Sep 2024 15:12:42 +0000
+Message-ID: <341208.patch.3b9a5c7421ce@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/6efed4036bd621fe4142fb9436393f1ad8159aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/3b9a5c7421ce8fb00803708d48c2a607eb8fce54
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cmaes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/opentsne/default.nix           | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmaes/default.nix b/pkgs/development/python-modules/cmaes/default.nix
-index 3ba69af21618..6a0f96d469e5 100644
---- a/pkgs/development/python-modules/cmaes/default.nix
-+++ b/pkgs/development/python-modules/cmaes/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/opentsne/default.nix b/pkgs/development/python-modules/opentsne/default.nix
+index 9dfe9b1ebde3..492d6ee00946 100644
+--- a/pkgs/development/python-modules/opentsne/default.nix
++++ b/pkgs/development/python-modules/opentsne/default.nix
+@@ -4,38 +4,35 @@
+   fetchFromGitHub,
+   cython,
+   numpy,
+-  oldest-supported-numpy,
+   scipy,
+   scikit-learn,
+   pytestCheckHook,
+   pythonOlder,
+   setuptools,
+-  wheel,
+ }:
  
- buildPythonPackage rec {
-   pname = "cmaes";
--  version = "0.11.0";
-+  version = "0.11.1";
-   format = "pyproject";
+ let
+   self = buildPythonPackage rec {
+     pname = "opentsne";
+-    version = "1.0.1";
++    version = "1.0.2";
+     pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "CyberAgentAILab";
-     repo = "cmaes";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YuoJUo+bMMHkB9LH6mX3iw06NT8xFeu9LJvX94vfLc4=";
-+    hash = "sha256-u2CgU9n8N9AMxfMBbDbnYzBMdl/IGOLTxOeh8RlnB/Y=";
-   };
+-    disabled = pythonOlder "3.7";
++    disabled = pythonOlder "3.9";
  
-   nativeBuildInputs = [ setuptools ];
+     src = fetchFromGitHub {
+       owner = "pavlin-policar";
+       repo = "openTSNE";
+       rev = "refs/tags/v${version}";
+-      hash = "sha256-UTfEjjNz1mm5fhyTw9GRlMNURwWlr6kLMjrMngkFV3Y=";
++      hash = "sha256-e1YXF9cdguzcEW0KanIHYlZQiUc+FH8IVOaPshAswco=";
+     };
+ 
+-    nativeBuildInputs = [
++    build-system = [
+       cython
+-      oldest-supported-numpy
++      numpy
+       setuptools
+-      wheel
+     ];
+ 
+-    propagatedBuildInputs = [
++    dependencies = [
+       numpy
+       scipy
+       scikit-learn

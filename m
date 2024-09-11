@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.plotly: 5.23.0 -> 5.24.0 and some TLC
-Date: Wed, 11 Sep 2024 04:25:27 +0000
-Message-ID: <341141.c2342593817@nixpkgs.nixlore.dev>
-In-Reply-To: <341141@nixpkgs.nixlore.dev>
-References: <341141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.metacoq: update for coq 8.20
+Date: Wed, 11 Sep 2024 04:35:25 +0000
+Message-ID: <341091.merged.1726029325@nixpkgs.nixlore.dev>
+In-Reply-To: <341091@nixpkgs.nixlore.dev>
+References: <341091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341141#issuecomment-2342593817
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341091
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both `apkleaks` and `jadx` appear to be broken on `master`.
+Merged into master as d2df1fd9415aecc5959965c16f6af3941deb3b8b.

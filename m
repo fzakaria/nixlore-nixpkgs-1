@@ -1,24 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgrapheme: fix cross compilation
-Date: Wed, 11 Sep 2024 02:18:19 +0000
-Message-ID: <339568.rc1753022432@nixpkgs.nixlore.dev>
-In-Reply-To: <339568.patch.5fc29fc1bb21@nixpkgs.nixlore.dev>
-References: <339568@nixpkgs.nixlore.dev> <339568.patch.5fc29fc1bb21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-zscript: init at 2023-10-02
+Date: Wed, 11 Sep 2024 11:52:47 +0000
+Message-ID: <339710.r2296645102@nixpkgs.nixlore.dev>
+In-Reply-To: <339710@nixpkgs.nixlore.dev>
+References: <339710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339568#discussion_r1753022432
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339710#pullrequestreview-2296645102
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libgrapheme/package.nix b/pkgs/by-name/li/libgrapheme/package.nix
-> @@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
->      hash = "sha256-pou93edr1Vul1kEWzl5CoT3wRcgcCFLemrYIlqoUMSU=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace configure \
-> +      --replace-fail "uname" "echo ${stdenv.hostPlatform.uname.system}"
+Changes requested.
 
-You could use `deterministic-host-uname` instead.
+Could you specify version (`2023-10-02`) in commit message and PR title please?
+
+```
+vimPlugins.vim-zscript: init at 2023-10-02
+```

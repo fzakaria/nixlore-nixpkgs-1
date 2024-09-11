@@ -1,21 +1,15 @@
-From: "49RpK5dY" <49RpK5dY@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron apps don't launch: Cannot find target for triple amdgcn
-Date: Wed, 11 Sep 2024 17:43:00 +0000
-Message-ID: <340196.c2344306567@nixpkgs.nixlore.dev>
-In-Reply-To: <340196@nixpkgs.nixlore.dev>
-References: <340196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_polars_0.20.15_=E2=86=92_1.6.0?=
+Date: Wed, 11 Sep 2024 19:03:14 +0000
+Message-ID: <340233.closed.1726081394@nixpkgs.nixlore.dev>
+In-Reply-To: <340233@nixpkgs.nixlore.dev>
+References: <340233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340196#issuecomment-2344306567
-X-GitHub-Login: 49RpK5dY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340233
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem with mpv.
-```
-ac: Unknown GPU, using 0 for raster_config
-Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)
-zsh: segmentation fault (core dumped)
-```
-The system is 24.05 stable `44a71ff39c182edaf25a7ace5c9454e7cba2c658` but mpv is from unstable. AMD GPU RX 5700. When locking unstable packages at `71e91c409d1e654808b2621f28a327acfdad8dc2` works but any update to unstable brakes mpv.
+Closed.

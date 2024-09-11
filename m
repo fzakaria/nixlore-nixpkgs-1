@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/91] python312Packages.plux: 1.10.0 -> 1.11.0
-Date: Wed, 11 Sep 2024 15:12:30 +0000
-Message-ID: <341208.patch.bfcb5ecb0ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/91] python312Packages.ansible: 10.1.0 -> 10.2.0
+Date: Wed, 11 Sep 2024 15:12:31 +0000
+Message-ID: <341208.patch.edeec132050e@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/bfcb5ecb0ecff38631b01ae050fa6c4a6eadacb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/edeec132050ecc6a25a8307abd2edad02960d659
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plux/default.nix | 4 ++--
+ pkgs/development/python-modules/ansible/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plux/default.nix b/pkgs/development/python-modules/plux/default.nix
-index 5fbc757db88b..e1735a7c07ab 100644
---- a/pkgs/development/python-modules/plux/default.nix
-+++ b/pkgs/development/python-modules/plux/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index 2dd2567589f2..fd3c58b4c685 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -22,7 +22,7 @@
  
- buildPythonPackage rec {
-   pname = "plux";
--  version = "1.10.0";
-+  version = "1.11.0";
-   pyproject = true;
+ let
+   pname = "ansible";
+-  version = "10.1.0";
++  version = "10.2.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -32,7 +32,7 @@ buildPythonPackage {
  
-   # Tests are not available from PyPi
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "localstack";
-     repo = "plux";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-krlI7WimBluzkw3MVtGeotK5NFf+gsaUfL4CfhNPfpE=";
-+    hash = "sha256-M4N3Ccuw95OcLsWQVtITv4QShBJKliTh5QIoqji8x9o=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fYxEVX9XBocwbhnQ4ylq0jBZPLEr2jXc/JJ0pgY68io=";
++    hash = "sha256-iqBim6js7WRl4s60kCnpPTN8Sm/Fo+bpiCXCWN1qcFc=";
    };
  
-   build-system = [
+   postPatch = ''

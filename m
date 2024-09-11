@@ -1,17 +1,19 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gossip: add missing dependencies
-Date: Wed, 11 Sep 2024 12:55:04 +0000
-Message-ID: <341182.c2343593109@nixpkgs.nixlore.dev>
-In-Reply-To: <341182@nixpkgs.nixlore.dev>
-References: <341182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
+Date: Wed, 11 Sep 2024 12:58:01 +0000
+Message-ID: <341146.c2343601533@nixpkgs.nixlore.dev>
+In-Reply-To: <341146@nixpkgs.nixlore.dev>
+References: <341146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341182#issuecomment-2343593109
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2343601533
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still fails on `aarch64-darwin`:
-[build_log_pr_341182.log](https://github.com/user-attachments/files/16963888/build_log_pr_341182.log)
-Currently in a workshop. Can build and test, but can't really focus too much on it 😅
+> > Better to just manually revert its update. I don't think luaPackages update is too far away
+> 
+> Yes, this is what I meant but poorly phrased.
+
+Didn't realize that's why it was held back, sure I'll undo that bump.

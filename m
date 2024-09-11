@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] python312Packages.optree: 0.11.0 -> 0.12.1
-Date: Wed, 11 Sep 2024 23:11:48 +0000
-Message-ID: <341267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.optree: 0.11.0 -> 0.12.1
+Date: Wed, 11 Sep 2024 23:11:49 +0000
+Message-ID: <341267.patch.bc48b48d4351@nixpkgs.nixlore.dev>
+In-Reply-To: <341267@nixpkgs.nixlore.dev>
+References: <341267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341267/commits/bc48b48d4351d82da18d2149ef342c829c219ea6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #327295.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d874e38a86ad9a001708286ba97214d1df2ddb31)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/341267
-base-commit: 6fa7cce4ed1ee95e1d14b7706eb25561ffc4a482
+ pkgs/development/python-modules/optree/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/optree/default.nix b/pkgs/development/python-modules/optree/default.nix
+index 27a057b24ddd..57a1894ed8c6 100644
+--- a/pkgs/development/python-modules/optree/default.nix
++++ b/pkgs/development/python-modules/optree/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "optree";
+-  version = "0.11.0";
++  version = "0.12.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -21,8 +21,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "metaopt";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-VnnnEoXkYJO+S7baH+JZvsW18Tk3TiY9+Cd230OlZWo=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-4GvB9Z7qnEjsUSl+x5wd8czV80F50MwJdlNdylUU0zY=";
+   };
+ 
+   dontUseCmakeConfigure = true;

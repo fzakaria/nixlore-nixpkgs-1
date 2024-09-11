@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/91] python312Packages.datadog: 0.49.1 -> 0.50.0
-Date: Wed, 11 Sep 2024 15:12:44 +0000
-Message-ID: <341208.patch.12e96c77f163@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/91] python312Packages.gemfileparser2: update meta.homepage
+Date: Wed, 11 Sep 2024 15:12:45 +0000
+Message-ID: <341208.patch.727a2402f83e@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/12e96c77f163a15b978481a06cedcc9fc947a09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/727a2402f83e8eb3bc87cebc18c994d58fd143ea
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datadog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gemfileparser2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 6df2f77721f9..766e7af77ad8 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/gemfileparser2/default.nix b/pkgs/development/python-modules/gemfileparser2/default.nix
+index 713a589a2827..5e0b6ea0db71 100644
+--- a/pkgs/development/python-modules/gemfileparser2/default.nix
++++ b/pkgs/development/python-modules/gemfileparser2/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   dontConfigure = true;
  
- buildPythonPackage rec {
-   pname = "datadog";
--  version = "0.49.1";
-+  version = "0.50.0";
-   pyproject = true;
+   postPatch = ''
+-    # https://github.com/nexB/gemfileparser2/pull/8
++    # https://github.com/aboutcode-org/gemfileparser2/pull/8
+     substituteInPlace setup.cfg \
+       --replace ">=3.6.*" ">=3.6"
+   '';
+@@ -35,8 +35,8 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TLenmRr2ytuGj+RQzUVkc+ZfEfxni3189hBE/xxgdNg=";
-+    hash = "sha256-OljoX42kfEpHiTtCx1lXC6AoDNISQT2bckbLj8uG9YY=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+   meta = with lib; {
+     description = "Library to parse Rubygem gemspec and Gemfile files";
+-    homepage = "https://github.com/nexB/gemfileparser2";
+-    changelog = "https://github.com/nexB/gemfileparser2/blob/v${version}/CHANGELOG.rst";
++    homepage = "https://github.com/aboutcode-org/gemfileparser2";
++    changelog = "https://github.com/aboutcode-org/gemfileparser2/blob/v${version}/CHANGELOG.rst";
+     license = with licenses; [
+       mit # or
+       gpl3Plus

@@ -1,67 +1,37 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/ups: deduplicate environment variables
-Date: Wed, 11 Sep 2024 19:15:35 +0000
-Message-ID: <341235.patch.69c5ed795dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ups: set env vars in the global environment
+Date: Wed, 11 Sep 2024 19:15:36 +0000
+Message-ID: <341235.patch.75c189db7c18@nixpkgs.nixlore.dev>
 In-Reply-To: <341235@nixpkgs.nixlore.dev>
 References: <341235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341235/commits/69c5ed795dfdd6f8ad54975cb206ca35a7ed5361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341235/commits/75c189db7c189d7e78928e32c8ef34020cbb4801
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No functional change, but more DRY.
+This allows using upsdrvctl interactively, which otherwise tries to use
+a missing ups.conf in the Nix store, instead of the correct
+/etc/nut/ups.conf.
 
-(cherry picked from commit 801388a6fa413e6d4c7afd07d83aca86a9da8b28)
+(cherry picked from commit 1cb392fdcd14fb7a4dbf6ad79b303aaccc682ca7)
 ---
- nixos/modules/services/monitoring/ups.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ nixos/modules/services/monitoring/ups.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
-index 3c102be691c3..1d2968b3b485 100644
+index 1d2968b3b485..adc403e66360 100644
 --- a/nixos/modules/services/monitoring/ups.nix
 +++ b/nixos/modules/services/monitoring/ups.nix
-@@ -8,6 +8,11 @@ let
-   cfg = config.power.ups;
-   defaultPort = 3493;
+@@ -501,7 +501,9 @@ in
+       })
+     ];
  
-+  envVars = {
-+    NUT_CONFPATH = "/etc/nut";
-+    NUT_STATEPATH = "/var/lib/nut";
-+  };
-+
-   nutFormat = {
++    # For interactive use.
+     environment.systemPackages = [ pkgs.nut ];
++    environment.variables = envVars;
  
-     type = with lib.types; let
-@@ -520,8 +525,7 @@ in
-         ExecReload = "${pkgs.nut}/sbin/upsmon -c reload";
-         LoadCredential = mapAttrsToList (name: monitor: "upsmon_password_${name}:${monitor.passwordFile}") cfg.upsmon.monitor;
-       };
--      environment.NUT_CONFPATH = "/etc/nut";
--      environment.NUT_STATEPATH = "/var/lib/nut";
-+      environment = envVars;
-     };
- 
-     systemd.services.upsd = let
-@@ -540,8 +544,7 @@ in
-         ExecReload = "${pkgs.nut}/sbin/upsd -c reload";
-         LoadCredential = mapAttrsToList (name: user: "upsdusers_password_${name}:${user.passwordFile}") cfg.users;
-       };
--      environment.NUT_CONFPATH = "/etc/nut";
--      environment.NUT_STATEPATH = "/var/lib/nut";
-+      environment = envVars;
-       restartTriggers = [
-         config.environment.etc."nut/upsd.conf".source
-       ];
-@@ -558,8 +561,7 @@ in
-         # TODO: replace 'root' by another username.
-         ExecStart = "${pkgs.nut}/bin/upsdrvctl -u root start";
-       };
--      environment.NUT_CONFPATH = "/etc/nut";
--      environment.NUT_STATEPATH = "/var/lib/nut";
-+      environment = envVars;
-       restartTriggers = [
-         config.environment.etc."nut/ups.conf".source
-       ];
+     networking.firewall = mkIf cfg.openFirewall {
+       allowedTCPPorts =

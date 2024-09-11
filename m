@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.cf-xarray: 0.9.4 -> 0.9.5
-Date: Wed, 11 Sep 2024 06:03:41 +0000
-Message-ID: <341152.c2342694964@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 06:03:44 +0000
+Message-ID: <341152.c2342695056@nixpkgs.nixlore.dev>
 In-Reply-To: <341152@nixpkgs.nixlore.dev>
 References: <341152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341152#issuecomment-2342694964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341152#issuecomment-2342695056
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341152` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   12 packages built:
 

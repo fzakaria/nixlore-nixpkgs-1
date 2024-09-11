@@ -1,62 +1,106 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] {commafeed,h2,runelite,openrefine}: fix maven plugin versions
-Date: Wed, 11 Sep 2024 21:34:51 +0000
-Message-ID: <341258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] commafeed: fix maven plugin versions
+Date: Wed, 11 Sep 2024 21:34:52 +0000
+Message-ID: <341258.patch.32d992d30b15@nixpkgs.nixlore.dev>
+In-Reply-To: <341258@nixpkgs.nixlore.dev>
+References: <341258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341258/commits/32d992d30b15f6ad0ce3999a892af77e5a73c405
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds some patch files to a few maven-based packages so that the `mvnHash` doesn't become invalid when `maven` gets an update.
-
-This does not cover every package that has this issue, as I don't want to do unnecessary work until there's a discussion about this.
-
-You can see which package hashes needed updating in https://github.com/NixOS/nixpkgs/pull/324437
-
-`maven-enforcer-plugin`'s `requirePluginVersions` rule help catch undeclared default lifecycle plugin versions.
-It is not strictly required to be in the patch, but I believe it should stay.
-
 ---
+ .../commafeed/fix-maven-plugin-versions.patch | 65 +++++++++++++++++++
+ pkgs/by-name/co/commafeed/package.nix         |  4 +-
+ 2 files changed, 68 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/co/commafeed/fix-maven-plugin-versions.patch
 
-I really wish we came up with a better solution than this, though.
-
-Maybe this could somehow be done automatically with a script that uses `xmlstarlet` to edit the `pom.xml` files.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341258
-base-commit: ed0fe13cc637546cad8c3ee903a23459b59f5080
+diff --git a/pkgs/by-name/co/commafeed/fix-maven-plugin-versions.patch b/pkgs/by-name/co/commafeed/fix-maven-plugin-versions.patch
+new file mode 100644
+index 000000000000..89cb6e3627a3
+--- /dev/null
++++ b/pkgs/by-name/co/commafeed/fix-maven-plugin-versions.patch
+@@ -0,0 +1,65 @@
++diff --git a/pom.xml b/pom.xml
++index da9fb82..3312c6f 100644
++--- a/pom.xml
+++++ b/pom.xml
++@@ -35,6 +35,60 @@
++ 					</compilerArgs>
++ 				</configuration>
++ 			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-enforcer-plugin</artifactId>
+++				<version>3.5.0</version>
+++				<executions>
+++					<execution>
+++						<id>require-all-plugin-versions-to-be-set</id>
+++						<phase>validate</phase>
+++						<goals>
+++							<goal>enforce</goal>
+++						</goals>
+++						<configuration>
+++							<rules>
+++								<requirePluginVersions />
+++							</rules>
+++						</configuration>
+++					</execution>
+++				</executions>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-clean-plugin</artifactId>
+++				<version>3.4.0</version>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-install-plugin</artifactId>
+++				<version>3.1.3</version>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-site-plugin</artifactId>
+++				<version>3.20.0</version>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-deploy-plugin</artifactId>
+++				<version>3.1.3</version>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-surefire-plugin</artifactId>
+++				<version>3.3.1</version>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-jar-plugin</artifactId>
+++				<version>3.4.2</version>
+++			</plugin>
+++			<plugin>
+++				<groupId>org.apache.maven.plugins</groupId>
+++				<artifactId>maven-resources-plugin</artifactId>
+++				<version>3.3.1</version>
+++			</plugin>
++ 		</plugins>
++ 	</build>
++ 
+diff --git a/pkgs/by-name/co/commafeed/package.nix b/pkgs/by-name/co/commafeed/package.nix
+index 297d36ddb179..2685d13d469e 100644
+--- a/pkgs/by-name/co/commafeed/package.nix
++++ b/pkgs/by-name/co/commafeed/package.nix
+@@ -52,7 +52,9 @@ maven.buildMavenPackage {
+ 
+   pname = "commafeed";
+ 
+-  mvnHash = "sha256-7nm8Cz05Qa44TMC0ioklvKAXQnE9J2wUDZFXLQt2A1w=";
++  patches = [ ./fix-maven-plugin-versions.patch ];
++
++  mvnHash = "sha256-Tr5HyvB/VboLLN6lJbkfGmUUNMsYqaDAbcg3GHrOENY=";
+ 
+   mvnParameters = lib.escapeShellArgs [
+     "-Dskip.installnodenpm"

@@ -1,15 +1,39 @@
-From: "gngram" <gngram@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] libbpf: 1.4.5 -> 1.4.6 (#339413)
-Date: Wed, 11 Sep 2024 07:41:32 +0000
-Message-ID: <341158.patch.a99ac2f7be56@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python312Packages.pythran: 0.15.0 -> 0.16.1
+Date: Wed, 11 Sep 2024 07:41:33 +0000
+Message-ID: <341158.patch.121787aa4da2@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/a99ac2f7be56663477648f1978eea24a70cf0db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/121787aa4da29d2c337780c91453d002b3bc553b
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a99ac2f7be56663477648f1978eea24a70cf0db9 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/pythran/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
+index e74a9d62b210..c1fce200011b 100644
+--- a/pkgs/development/python-modules/pythran/default.nix
++++ b/pkgs/development/python-modules/pythran/default.nix
+@@ -25,14 +25,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pythran";
+-  version = "0.15.0";
++  version = "0.16.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "serge-sans-paille";
+     repo = "pythran";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-TpD8YZnnv48PKYrUqR0/qvJG1XRbcMBcrkcERh6Q4q0=";
++    hash = "sha256-wiQmShniYZmB8hk/MC5FWFf1s5vqEHiYBkXTo4OeZ+E=";
+   };
+ 
+   patches = [

@@ -1,36 +1,36 @@
 From: "Matteo Pacini" <m@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/91] pcsx2-bin: 2.1.116 -> 2.1.136
-Date: Wed, 11 Sep 2024 15:13:07 +0000
-Message-ID: <341208.patch.09e885cfda8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/91] swiftlint: 0.56.1 -> 0.57.0
+Date: Wed, 11 Sep 2024 15:13:08 +0000
+Message-ID: <341208.patch.5d569f0bf31e@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/09e885cfda8b4cf45388c552c9c9840d5b597a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/5d569f0bf31e22170d1ed2effee6c3673ec57a60
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pc/pcsx2-bin/package.nix | 4 ++--
+ pkgs/by-name/sw/swiftlint/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pc/pcsx2-bin/package.nix b/pkgs/by-name/pc/pcsx2-bin/package.nix
-index be8b07aab425..6a343140cab7 100644
---- a/pkgs/by-name/pc/pcsx2-bin/package.nix
-+++ b/pkgs/by-name/pc/pcsx2-bin/package.nix
+diff --git a/pkgs/by-name/sw/swiftlint/package.nix b/pkgs/by-name/sw/swiftlint/package.nix
+index defd4f4ffc3c..7ea7c372a069 100644
+--- a/pkgs/by-name/sw/swiftlint/package.nix
++++ b/pkgs/by-name/sw/swiftlint/package.nix
 @@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "pcsx2-bin";
--  version = "2.1.116";
-+  version = "2.1.136";
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "swiftlint";
+-  version = "0.56.1";
++  version = "0.57.0";
  
    src = fetchurl {
-     url = "https://github.com/PCSX2/pcsx2/releases/download/v${finalAttrs.version}/pcsx2-v${finalAttrs.version}-macos-Qt.tar.xz";
--    hash = "sha256-QKblXvqziToYOhSf7k9c/5J5NviRqo4NBLFCN1Q+0VA=";
-+    hash = "sha256-TAyOQLBOHOe+EBjirmST7Dmg6F13e/9SACr24/7FVgE=";
+     url = "https://github.com/realm/SwiftLint/releases/download/${version}/portable_swiftlint.zip";
+-    hash = "sha256-EEOEKwZsLOdSdf24uj1oN6uyY4Ox+HIkClXIJ1d+wpk=";
++    hash = "sha256-m1+5hPze016ryyoQrs8CCbcLjWY3ONMn4Zgh6sReuBA=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   dontPatch = true;

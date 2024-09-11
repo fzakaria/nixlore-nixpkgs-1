@@ -1,27 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gb-studio: init at 3.1.0
-Date: Sun, 28 Jul 2024 22:42:49 +0000
-Message-ID: <268959.rc1694351455@nixpkgs.nixlore.dev>
-In-Reply-To: <268959.rc1659865485@nixpkgs.nixlore.dev>
-References: <268959@nixpkgs.nixlore.dev> <268959.rc1659865485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensorflow-probability: 0.21.0 -> 0.24.0
+Date: Wed, 11 Sep 2024 21:01:56 +0000
+Message-ID: <268911.c2344695433@nixpkgs.nixlore.dev>
+In-Reply-To: <268911@nixpkgs.nixlore.dev>
+References: <268911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268959#discussion_r1694351455
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268911#issuecomment-2344695433
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gb-studio/default.nix b/pkgs/development/tools/gb-studio/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      startupNotify = true;
-> +      categories = [ "GNOME" "GTK" "Utility" ];
-> +    };
-> +    # bash
-> +  in ''
-> +    mv "$out/bin/${pname}-${version}" "$out/bin/${pname}"
-> +    mkdir -p $out/share/applications
-> +    cp ${desktopItem}/share/applications/*.desktop $out/share/applications
+Result of `nixpkgs-review pr 268911` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-missed the earlier comment, oops
+  12 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist

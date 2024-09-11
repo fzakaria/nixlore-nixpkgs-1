@@ -1,301 +1,69 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] curl: 8.9.1 -> 8.10.1
-Date: Wed, 11 Sep 2024 21:36:22 +0000
-Message-ID: <341259.patch.eec7d19b98e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] curlpp: remove deprecated curl flag
+Date: Wed, 11 Sep 2024 21:36:23 +0000
+Message-ID: <341259.patch.650072229d78@nixpkgs.nixlore.dev>
 In-Reply-To: <341259@nixpkgs.nixlore.dev>
 References: <341259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341259/commits/eec7d19b98e5c89ba08710442a308c4defac38d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341259/commits/650072229d789b6c83ef110b9e665a9680ace842
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://curl.se/ch/8.10.0.html
-https://curl.se/ch/8.10.1.html
+The flag did not work anyway:
+https://github.com/curl/curl/commit/ae76ebe2d1202a09b009c9294f63c2a1bc228bd8
 ---
- .../tools/networking/curl/CVE-2024-8096.patch | 200 ------------------
- pkgs/tools/networking/curl/default.nix        |  13 +-
- .../networking/curl/fix-sigpipe-leak.patch    |  32 ---
- 3 files changed, 2 insertions(+), 243 deletions(-)
- delete mode 100644 pkgs/tools/networking/curl/CVE-2024-8096.patch
- delete mode 100644 pkgs/tools/networking/curl/fix-sigpipe-leak.patch
+ .../curlpp/curl_8_10_build_failure.patch      | 25 +++++++++++++++++++
+ pkgs/development/libraries/curlpp/default.nix |  5 ++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/curlpp/curl_8_10_build_failure.patch
 
-diff --git a/pkgs/tools/networking/curl/CVE-2024-8096.patch b/pkgs/tools/networking/curl/CVE-2024-8096.patch
-deleted file mode 100644
-index 0f780f08c326..000000000000
---- a/pkgs/tools/networking/curl/CVE-2024-8096.patch
-+++ /dev/null
-@@ -1,200 +0,0 @@
--From aeb1a281cab13c7ba791cb104e556b20e713941f Mon Sep 17 00:00:00 2001
--From: Daniel Stenberg <daniel@haxx.se>
--Date: Tue, 20 Aug 2024 16:14:39 +0200
--Subject: [PATCH] gtls: fix OCSP stapling management
--
--Reported-by: Hiroki Kurosawa
--Closes #14642
-----
-- lib/vtls/gtls.c | 146 ++++++++++++++++++++++++------------------------
-- 1 file changed, 73 insertions(+), 73 deletions(-)
--
--diff --git a/lib/vtls/gtls.c b/lib/vtls/gtls.c
--index 03d6fcc038aac3..c7589d9d39bc81 100644
----- a/lib/vtls/gtls.c
--+++ b/lib/vtls/gtls.c
--@@ -850,6 +850,13 @@ static CURLcode gtls_client_init(struct Curl_cfilter *cf,
--   init_flags |= GNUTLS_NO_TICKETS;
-- #endif
-- 
--+#if defined(GNUTLS_NO_STATUS_REQUEST)
--+  if(!config->verifystatus)
--+    /* Disable the "status_request" TLS extension, enabled by default since
--+       GnuTLS 3.8.0. */
--+    init_flags |= GNUTLS_NO_STATUS_REQUEST;
--+#endif
--+
--   rc = gnutls_init(&gtls->session, init_flags);
--   if(rc != GNUTLS_E_SUCCESS) {
--     failf(data, "gnutls_init() failed: %d", rc);
--@@ -1321,104 +1328,97 @@ Curl_gtls_verifyserver(struct Curl_easy *data,
--     infof(data, "  server certificate verification SKIPPED");
-- 
--   if(config->verifystatus) {
---    if(gnutls_ocsp_status_request_is_checked(session, 0) == 0) {
---      gnutls_datum_t status_request;
---      gnutls_ocsp_resp_t ocsp_resp;
--+    gnutls_datum_t status_request;
--+    gnutls_ocsp_resp_t ocsp_resp;
--+    gnutls_ocsp_cert_status_t status;
--+    gnutls_x509_crl_reason_t reason;
-- 
---      gnutls_ocsp_cert_status_t status;
---      gnutls_x509_crl_reason_t reason;
--+    rc = gnutls_ocsp_status_request_get(session, &status_request);
-- 
---      rc = gnutls_ocsp_status_request_get(session, &status_request);
--+    if(rc == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE) {
--+      failf(data, "No OCSP response received");
--+      return CURLE_SSL_INVALIDCERTSTATUS;
--+    }
-- 
---      infof(data, " server certificate status verification FAILED");
--+    if(rc < 0) {
--+      failf(data, "Invalid OCSP response received");
--+      return CURLE_SSL_INVALIDCERTSTATUS;
--+    }
-- 
---      if(rc == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE) {
---        failf(data, "No OCSP response received");
---        return CURLE_SSL_INVALIDCERTSTATUS;
---      }
--+    gnutls_ocsp_resp_init(&ocsp_resp);
-- 
---      if(rc < 0) {
---        failf(data, "Invalid OCSP response received");
---        return CURLE_SSL_INVALIDCERTSTATUS;
---      }
--+    rc = gnutls_ocsp_resp_import(ocsp_resp, &status_request);
--+    if(rc < 0) {
--+      failf(data, "Invalid OCSP response received");
--+      return CURLE_SSL_INVALIDCERTSTATUS;
--+    }
-- 
---      gnutls_ocsp_resp_init(&ocsp_resp);
--+    (void)gnutls_ocsp_resp_get_single(ocsp_resp, 0, NULL, NULL, NULL, NULL,
--+                                      &status, NULL, NULL, NULL, &reason);
-- 
---      rc = gnutls_ocsp_resp_import(ocsp_resp, &status_request);
---      if(rc < 0) {
---        failf(data, "Invalid OCSP response received");
---        return CURLE_SSL_INVALIDCERTSTATUS;
---      }
--+    switch(status) {
--+    case GNUTLS_OCSP_CERT_GOOD:
--+      break;
-- 
---      (void)gnutls_ocsp_resp_get_single(ocsp_resp, 0, NULL, NULL, NULL, NULL,
---                                        &status, NULL, NULL, NULL, &reason);
--+    case GNUTLS_OCSP_CERT_REVOKED: {
--+      const char *crl_reason;
-- 
---      switch(status) {
---      case GNUTLS_OCSP_CERT_GOOD:
--+      switch(reason) {
--+      default:
--+      case GNUTLS_X509_CRLREASON_UNSPECIFIED:
--+        crl_reason = "unspecified reason";
--         break;
-- 
---      case GNUTLS_OCSP_CERT_REVOKED: {
---        const char *crl_reason;
---
---        switch(reason) {
---          default:
---          case GNUTLS_X509_CRLREASON_UNSPECIFIED:
---            crl_reason = "unspecified reason";
---            break;
---
---          case GNUTLS_X509_CRLREASON_KEYCOMPROMISE:
---            crl_reason = "private key compromised";
---            break;
---
---          case GNUTLS_X509_CRLREASON_CACOMPROMISE:
---            crl_reason = "CA compromised";
---            break;
---
---          case GNUTLS_X509_CRLREASON_AFFILIATIONCHANGED:
---            crl_reason = "affiliation has changed";
---            break;
--+      case GNUTLS_X509_CRLREASON_KEYCOMPROMISE:
--+        crl_reason = "private key compromised";
--+        break;
-- 
---          case GNUTLS_X509_CRLREASON_SUPERSEDED:
---            crl_reason = "certificate superseded";
---            break;
--+      case GNUTLS_X509_CRLREASON_CACOMPROMISE:
--+        crl_reason = "CA compromised";
--+        break;
-- 
---          case GNUTLS_X509_CRLREASON_CESSATIONOFOPERATION:
---            crl_reason = "operation has ceased";
---            break;
--+      case GNUTLS_X509_CRLREASON_AFFILIATIONCHANGED:
--+        crl_reason = "affiliation has changed";
--+        break;
-- 
---          case GNUTLS_X509_CRLREASON_CERTIFICATEHOLD:
---            crl_reason = "certificate is on hold";
---            break;
--+      case GNUTLS_X509_CRLREASON_SUPERSEDED:
--+        crl_reason = "certificate superseded";
--+        break;
-- 
---          case GNUTLS_X509_CRLREASON_REMOVEFROMCRL:
---            crl_reason = "will be removed from delta CRL";
---            break;
--+      case GNUTLS_X509_CRLREASON_CESSATIONOFOPERATION:
--+        crl_reason = "operation has ceased";
--+        break;
-- 
---          case GNUTLS_X509_CRLREASON_PRIVILEGEWITHDRAWN:
---            crl_reason = "privilege withdrawn";
---            break;
--+      case GNUTLS_X509_CRLREASON_CERTIFICATEHOLD:
--+        crl_reason = "certificate is on hold";
--+        break;
-- 
---          case GNUTLS_X509_CRLREASON_AACOMPROMISE:
---            crl_reason = "AA compromised";
---            break;
---        }
--+      case GNUTLS_X509_CRLREASON_REMOVEFROMCRL:
--+        crl_reason = "will be removed from delta CRL";
--+        break;
-- 
---        failf(data, "Server certificate was revoked: %s", crl_reason);
--+      case GNUTLS_X509_CRLREASON_PRIVILEGEWITHDRAWN:
--+        crl_reason = "privilege withdrawn";
--         break;
---      }
-- 
---      default:
---      case GNUTLS_OCSP_CERT_UNKNOWN:
---        failf(data, "Server certificate status is unknown");
--+      case GNUTLS_X509_CRLREASON_AACOMPROMISE:
--+        crl_reason = "AA compromised";
--         break;
--       }
-- 
---      gnutls_ocsp_resp_deinit(ocsp_resp);
--+      failf(data, "Server certificate was revoked: %s", crl_reason);
--+      break;
--+    }
-- 
---      return CURLE_SSL_INVALIDCERTSTATUS;
--+    default:
--+    case GNUTLS_OCSP_CERT_UNKNOWN:
--+      failf(data, "Server certificate status is unknown");
--+      break;
--     }
---    else
---      infof(data, "  server certificate status verification OK");
--+
--+    gnutls_ocsp_resp_deinit(ocsp_resp);
--+    if(status != GNUTLS_OCSP_CERT_GOOD)
--+      return CURLE_SSL_INVALIDCERTSTATUS;
--   }
--   else
--     infof(data, "  server certificate status verification SKIPPED");
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 033657371747..acb527061339 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -49,25 +49,16 @@ assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsS
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.9.1";
-+  version = "8.10.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.xz"
-       "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-8pL2zAUdW7q/cl74XUMt/qzIcR3XF+qXYSrlkGQ4AeU=";
-+    hash = "sha256-c6Sw6ZWWoJ+lkkpPt+S5lahf2g0YosAquc8TS+vOBO4=";
+diff --git a/pkgs/development/libraries/curlpp/curl_8_10_build_failure.patch b/pkgs/development/libraries/curlpp/curl_8_10_build_failure.patch
+new file mode 100644
+index 000000000000..c90dd96b6e7c
+--- /dev/null
++++ b/pkgs/development/libraries/curlpp/curl_8_10_build_failure.patch
+@@ -0,0 +1,25 @@
++diff --git a/doc/guide.tex b/doc/guide.tex
++index 12165e7..76b5c59 100644
++--- a/doc/guide.tex
+++++ b/doc/guide.tex
++@@ -623,8 +623,6 @@ see the ``how to enhance cURLpp'' section.
++         cURL::CURLOPT_LOW_SPEED_TIME > LowSpeedTime;
++       typedef cURLpp::OptionTrait< long, 
++         cURL::CURLOPT_MAXCONNECTS > MaxConnects;
++-      typedef cURLpp::OptionTrait< cURL::curl_closepolicy, 
++-        cURL::CURLOPT_CLOSEPOLICY > ClosePolicy;
++       typedef cURLpp::OptionTrait< bool, 
++         cURL::CURLOPT_FRESH_CONNECT > FreshConnect;
++       typedef cURLpp::OptionTrait< bool, 
++diff --git a/include/curlpp/Options.hpp b/include/curlpp/Options.hpp
++index c705c9d..ca6fec6 100644
++--- a/include/curlpp/Options.hpp
+++++ b/include/curlpp/Options.hpp
++@@ -278,7 +278,6 @@ namespace options
++ 	typedef curlpp::OptionTrait<long, CURLOPT_LOW_SPEED_LIMIT> LowSpeedLimit;
++ 	typedef curlpp::OptionTrait<long, CURLOPT_LOW_SPEED_TIME> LowSpeedTime;
++ 	typedef curlpp::OptionTrait<long, CURLOPT_MAXCONNECTS> MaxConnects;
++-	typedef curlpp::OptionTrait<curl_closepolicy, CURLOPT_CLOSEPOLICY> ClosePolicy;
++ 	typedef curlpp::OptionTrait<bool, CURLOPT_FRESH_CONNECT> FreshConnect;
++ 	typedef curlpp::OptionTrait<bool, CURLOPT_FORBID_REUSE> ForbidReuse;
++ 	typedef curlpp::OptionTrait<long, CURLOPT_CONNECTTIMEOUT> ConnectTimeout;
+diff --git a/pkgs/development/libraries/curlpp/default.nix b/pkgs/development/libraries/curlpp/default.nix
+index c8fe78d0462f..26f52d9dbaed 100644
+--- a/pkgs/development/libraries/curlpp/default.nix
++++ b/pkgs/development/libraries/curlpp/default.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1b0ylnnrhdax4kwjq64r1fk0i24n5ss6zfzf4hxwgslny01xiwrk";
    };
  
--  patches = [
--    # fixes https://github.com/curl/curl/issues/14344
--    # https://github.com/curl/curl/pull/14390
--    ./fix-sigpipe-leak.patch
--  ] ++ lib.optionals gnutlsSupport [
--    # https://curl.se/docs/CVE-2024-8096.html
--    ./CVE-2024-8096.patch
--  ];
--
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
-   # necessary for FreeBSD code path in configure
-   postPatch = ''
-diff --git a/pkgs/tools/networking/curl/fix-sigpipe-leak.patch b/pkgs/tools/networking/curl/fix-sigpipe-leak.patch
-deleted file mode 100644
-index f4f0346d8815..000000000000
---- a/pkgs/tools/networking/curl/fix-sigpipe-leak.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From 3eec5afbd0b6377eca893c392569b2faf094d970 Mon Sep 17 00:00:00 2001
--From: Daniel Stenberg <daniel@haxx.se>
--Date: Mon, 5 Aug 2024 00:17:17 +0200
--Subject: [PATCH] sigpipe: init the struct so that first apply ignores
--
--Initializes 'no_signal' to TRUE, so that a call to sigpipe_apply() after
--init ignores the signal (unless CURLOPT_NOSIGNAL) is set.
--
--I have read the existing code multiple times now and I think it gets the
--initial state reversed this missing to ignore.
--
--Regression from 17e6f06ea37136c36d27
--
--Reported-by: Rasmus Thomsen
--Fixes #14344
--Closes #14390
-----
-- lib/sigpipe.h | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/lib/sigpipe.h b/lib/sigpipe.h
--index b91a2f51333956..d78afd905d3414 100644
----- a/lib/sigpipe.h
--+++ b/lib/sigpipe.h
--@@ -39,6 +39,7 @@ struct sigpipe_ignore {
-- static void sigpipe_init(struct sigpipe_ignore *ig)
-- {
--   memset(ig, 0, sizeof(*ig));
--+  ig->no_signal = TRUE;
-- }
-- 
-- /*
++  patches = [
++    # https://github.com/jpbarrette/curlpp/pull/171
++    ./curl_8_10_build_failure.patch
++  ];
++
+   buildInputs = [ curl ];
+   nativeBuildInputs = [ cmake ];
+ 

@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/91] python312Packages.tinytuya: 1.14.0 -> 1.15.1
-Date: Wed, 11 Sep 2024 15:12:34 +0000
-Message-ID: <341208.patch.4190957df97b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/91] python312Packages.r2pipe: 1.9.2 -> 1.9.4
+Date: Wed, 11 Sep 2024 15:12:35 +0000
+Message-ID: <341208.patch.64c6e4221391@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/4190957df97bf02d791f8c172f6edaf41d316298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/64c6e42213917d4cbaaf76188afcb76d6eb1b4ad
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tinytuya/default.nix | 4 ++--
+ pkgs/development/python-modules/r2pipe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
-index cb9b37a01a84..249332475d94 100644
---- a/pkgs/development/python-modules/tinytuya/default.nix
-+++ b/pkgs/development/python-modules/tinytuya/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/r2pipe/default.nix b/pkgs/development/python-modules/r2pipe/default.nix
+index d248b962f0d3..a1de5b4107c3 100644
+--- a/pkgs/development/python-modules/r2pipe/default.nix
++++ b/pkgs/development/python-modules/r2pipe/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "tinytuya";
--  version = "1.14.0";
-+  version = "1.15.1";
-   pyproject = true;
+   pname = "r2pipe";
+-  version = "1.9.2";
++  version = "1.9.4";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "jasonacox";
-     repo = "tinytuya";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ytM7S0V/hDOCb3RyzAXZEd2zV/sMVQPrah/2zRACMsQ=";
-+    hash = "sha256-T7bT4be/h67iPIH/7hjNCYsUDP+4o4HLV523sBIjGVs=";
+   disabled = pythonOlder "3.7";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-BNWP2uAJcEOCE92QakNI7Ils0iXRN5PUA9cSVrhDmx4=";
++    hash = "sha256-Ah3kb+Hk1pMlQ8D1SMPAISbL2n6TDG0Ih9ezmW7oIRk=";
    };
  
-   build-system = [ setuptools ];
+   # Tiny sanity check to make sure r2pipe finds radare2 (since r2pipe doesn't

@@ -1,21 +1,19 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-patchelf: refactor structuredAttrs support
-Date: Wed, 11 Sep 2024 20:25:33 +0000
-Message-ID: <340858.c2344636639@nixpkgs.nixlore.dev>
-In-Reply-To: <340858@nixpkgs.nixlore.dev>
-References: <340858@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_merkaartor:_0.19.0_=E2=86=92_0.20.0?=
+Date: Wed, 11 Sep 2024 20:27:49 +0000
+Message-ID: <340598.c2344640372@nixpkgs.nixlore.dev>
+In-Reply-To: <340598@nixpkgs.nixlore.dev>
+References: <340598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340858#issuecomment-2344636639
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340598#issuecomment-2344640372
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The Zig build hook appears to have been broken by these changes.
-> 
-> Do you mean the autoPatchelfHook ones specifically, or a previous PR @jcollie?
+Result of `nixpkgs-review pr 340598` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not exactly sure which PR broke what, but I see this now when trying to build a Zig package:
+  1 package built:
 
-```/nix/store/3bwyb6sw8qzir9prnh3609anzw9nvp6g-zig-hook/nix-support/setup-hook: line 15: concatTo: command not found```
+- merkaartor

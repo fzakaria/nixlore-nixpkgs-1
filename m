@@ -1,94 +1,64 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/91] python312Packages.kafka-python: drop
-Date: Wed, 11 Sep 2024 15:13:05 +0000
-Message-ID: <341208.patch.8ad810aa5d43@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/91] xml2rfc: 3.21.0 -> 3.23.0
+Date: Wed, 11 Sep 2024 15:13:06 +0000
+Message-ID: <341208.patch.8e4b8f8bed16@nixpkgs.nixlore.dev>
 In-Reply-To: <341208@nixpkgs.nixlore.dev>
 References: <341208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/8ad810aa5d432cf9e5e3dfb51dd129f0e07ecdfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341208/commits/8e4b8f8bed16ce54197db43c139b808b64e47067
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only users aiokafka and parsedmarc stopped depending on it.
 ---
- .../python-modules/kafka-python/default.nix   | 41 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/kafka-python/default.nix
+ pkgs/development/python-modules/xml2rfc/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kafka-python/default.nix b/pkgs/development/python-modules/kafka-python/default.nix
-deleted file mode 100644
-index 67e7febd7f17..000000000000
---- a/pkgs/development/python-modules/kafka-python/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  pytest,
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index a2f1191de9a3..229ee20bc95c 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -22,13 +22,12 @@
+   pythonOlder,
+   pyyaml,
+   requests,
 -  six,
--  mock,
--}:
--
--buildPythonPackage rec {
--  version = "2.0.2";
--  format = "setuptools";
--  pname = "kafka-python";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "04dfe7fea2b63726cd6f3e79a2d86e709d608d74406638c5da33a01d45a9d7e3";
--  };
--
--  nativeCheckInputs = [
--    pytest
+   wcwidth,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xml2rfc";
+-  version = "3.21.0";
++  version = "3.23.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -37,15 +36,13 @@ buildPythonPackage rec {
+     owner = "ietf-tools";
+     repo = "xml2rfc";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7lYNEyoLYbxn1ld08eXaN8BumYhN9EftpHQKxdu64MY=";
++    hash = "sha256-6yjWDHcEp1NLqyNopaKvLHtCstpVRPBdy2UiLa5Zvnw=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+-      --replace "SHELL := /bin/bash" "SHELL := bash" \
+-      --replace "test flaketest" "test"
+-    substituteInPlace setup.py \
+-      --replace "'tox'," ""
++      --replace-fail "SHELL := /bin/bash" "SHELL := bash" \
++      --replace-fail "test flaketest" "test"
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -64,7 +61,6 @@ buildPythonPackage rec {
+     pypdf2
+     pyyaml
+     requests
 -    six
--    mock
--  ];
--
--  checkPhase = ''
--    py.test
--  '';
--
--  # Upstream uses tox but we don't on Nix. Running tests manually produces however
--  #     from . import unittest
--  # E   ImportError: cannot import name 'unittest'
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Pure Python client for Apache Kafka";
--    homepage = "https://github.com/dpkp/kafka-python";
--    license = licenses.asl20;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 721f2409520a..2deac32df67c 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -283,6 +283,7 @@ mapAliases ({
-   jupyter-server-ydoc = jupyter-collaboration; # added 2023-07-18
-   jupyterlab_launcher = throw "jupyterlab_launcher has been removed as it's abandoned for over 5 years and broken"; # added 2023-11-11
-   jupyterlab_server = jupyterlab-server; # added 2023-11-12
-+  kafka-python = kafka-python-ng; # added 2024-07-19
-   Kajiki = kajiki; # added 2023-02-19
-   keepkey_agent = keepkey-agent; # added 2024-01-06
-   Keras = keras; # added 2021-11-25
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b67720f4067..f1f4c4d015f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6612,8 +6612,6 @@ self: super: with self; {
+     wcwidth
+   ];
  
-   kaa-metadata = callPackage ../development/python-modules/kaa-metadata { };
- 
--  kafka-python = callPackage ../development/python-modules/kafka-python { };
--
-   kafka-python-ng = callPackage ../development/python-modules/kafka-python-ng { };
- 
-   kaggle = callPackage ../development/python-modules/kaggle { };

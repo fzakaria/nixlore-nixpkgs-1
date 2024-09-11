@@ -1,57 +1,50 @@
-From: "TheSaintDiratof" <TheSaintDiratof@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: expand-response-params
-Date: Wed, 11 Sep 2024 02:30:44 +0000
-Message-ID: <341134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.multidict: 6.0.5 -> 6.1.0
+Date: Wed, 11 Sep 2024 02:35:01 +0000
+Message-ID: <341135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341134
-X-GitHub-Login: TheSaintDiratof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+Diff: https://github.com/aio-libs/multidict/compare/refs/tags/v6.0.5...v6.1.0
 
-Steps to reproduce the behavior:
-1. Install fresh FreeBSD 14.1-RELEASE
-2. build expand-response-params
+Changelog: https://github.com/aio-libs/multidict/blob/v6.1.0/CHANGES.rst
 
-### Build log
-```
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-/nix/store/nnrdjb3bfq1gl9hqzmy0ia1vq0vpl9zw-binutils/bin/ld: cannot find -lgcc: No such file or directory
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-### Additional context
+## Things done
 
-Add any other context about the problem here.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-### Metadata
-
-I cannot run nix-shell -p nix-info --run "nix-info-m"
-I have tried installing nix from binary repos and ports
-```console
-[user@system:~]$ uname -a
-FreeBSD MbIcJIuTeJIb 14.1-RELEASE FreeBSD 14.1-RELEASE releng/14.1-n267679-10e31f0946d8 GENERIC amd64
-[user@system:~]$ nix --version
-nix (Nix) 2.20.2
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/341134
+GitHub: https://github.com/NixOS/nixpkgs/pull/341135
+base-commit: 408e32a8fe61e234aa1a55b8376ca20c7f1e366e

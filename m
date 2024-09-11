@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
-Date: Wed, 11 Sep 2024 14:22:15 +0000
-Message-ID: <325479.rc1754727356@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 14:22:51 +0000
+Message-ID: <325479.rc1754729425@nixpkgs.nixlore.dev>
 In-Reply-To: <325479.patch.b8c8cbbbdf66@nixpkgs.nixlore.dev>
 References: <325479@nixpkgs.nixlore.dev> <325479.patch.b8c8cbbbdf66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#discussion_r1754727356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#discussion_r1754729425
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
 > @@ -311,63 +316,98 @@ rec {
 > [...]
-> +      :::{.note}
-> +      The order of the overlays in the list is important.
-> +      :::
 >  
-> -    `g`
-> +    : Each overlay function takes two arguments, by convention `final` and `prev`, and returns an attribute set.
-> +      - `final` is the result of the fixed-point function, with all overlays applied.
-> +      - `prev` is the result of the previous overlay function.
+> -    `final`
+> +    ```
+> +    # Pseudo code
+> +    let
+> +      #               final      prev
+> +      #                 ↓          ↓
+> +      OverlayFn :: ( { ... } -> { ... } -> { ... } );
+
+This isn't a valid type statement. (It'd be `OverlayFn :: Type`, but that's not useful, and we haven't actually defined `Type`, so let's just not go here.)
 
 ```suggestion
-      - `prev` is the result of the previous overlay function(s).
+      OverlayFn = { ... } -> { ... } -> { ... };
 ```
 
-Just in case someone thinks that very last one has a special significance.
+I've also removed the unnecessary parentheses that made it look more complicated than it is.

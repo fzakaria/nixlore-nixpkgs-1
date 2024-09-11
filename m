@@ -1,53 +1,59 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] lib.modules: Use user option prefix instead of optionMeta declaration prefix
-Date: Wed, 11 Sep 2024 14:01:50 +0000
-Message-ID: <341199.patch.a578a34c8b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] lib/tests/modules: Test missing option meta definition
+Date: Wed, 11 Sep 2024 14:01:51 +0000
+Message-ID: <341199.patch.f6107f47a1f5@nixpkgs.nixlore.dev>
 In-Reply-To: <341199@nixpkgs.nixlore.dev>
 References: <341199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199/commits/a578a34c8b1691026ef2c8f37a833630aa6b3d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199/commits/f6107f47a1f54df570c0465b3ceaf44b6920eda5
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feels like cheating, but it works out much better for the
-error messages:
-
-    nix-repl> :p (evalModules { modules = [ {
-        options.foo = mkOption { };
-        options._module.optionMeta.wonk = mkOption { };
-      } ]; }).options.foo.meta
-    error: The option `options.foo.meta.wonk' was accessed but has no value defined. Try setting the option.
 ---
- lib/modules.nix      | 2 +-
- lib/tests/modules.sh | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ lib/tests/modules.sh                       | 1 +
+ lib/tests/modules/option-meta-required.nix | 2 ++
+ lib/tests/modules/option-meta.nix          | 3 +++
+ 3 files changed, 6 insertions(+)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 842645e3252d..13292c1ed0c5 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -843,7 +843,7 @@ let
-           # The option path. Although the things we're checking happen to be options,
-           # that's not what we're checking against, and that's what the prefix is
-           # about. The checkable options are more like _file, and we'll make use of that.
--          prefix = [ "_modules" "optionMeta" ];
-+          prefix = [ "options" ] ++ opt.loc ++ [ "meta" ];
-           modules =
-             [
-               { options = _module.optionMeta or { }; }
 diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index ef3ec7cfffc6..950afba9653a 100755
+index 950afba9653a..7ff0b5644f89 100755
 --- a/lib/tests/modules.sh
 +++ b/lib/tests/modules.sh
-@@ -149,7 +149,7 @@ checkConfigError '.*This can happen if you e.g. declared your options in .types.
- checkConfigError '.*A definition for option .bad. is not of type .non-empty .list of .submodule...\.' config.bad ./error-nonEmptyListOf-submodule.nix
- 
+@@ -151,6 +151,7 @@ checkConfigError '.*A definition for option .bad. is not of type .non-empty .lis
  checkConfigOutput '^true$' options.foo.meta.required ./option-meta.nix
--checkConfigError '.*The option ._modules\.optionMeta\.reuired. does not exist.*' options.undeclared.meta.reuired ./option-meta.nix
-+checkConfigError '.*The option .options\.undeclared\.meta\.reuired. does not exist.*' options.undeclared.meta.reuired ./option-meta.nix
+ checkConfigError '.*The option .options\.undeclared\.meta\.reuired. does not exist.*' options.undeclared.meta.reuired ./option-meta.nix
  checkConfigError '.*option-meta\.nix:[0-9]+:[0-9]+.: false' options.undeclared.meta.reuired ./option-meta.nix
++checkConfigError '.*The option .options\.missingDef\.meta\.required. was accessed but has no value defined\. Try setting the option.*' options.missingDef.meta.required ./option-meta.nix
  
  # types.attrTag
+ checkConfigOutput '^true$' config.okChecks ./types-attrTag.nix
+diff --git a/lib/tests/modules/option-meta-required.nix b/lib/tests/modules/option-meta-required.nix
+index 2bc2f646f5e0..3114d1b89be3 100644
+--- a/lib/tests/modules/option-meta-required.nix
++++ b/lib/tests/modules/option-meta-required.nix
+@@ -7,6 +7,8 @@ in
+     required = lib.mkOption {
+       type = types.bool;
+       description = "Whether an option is required or something; just an example meta attribute for testing.";
++      # Most meta options should have a default, but for this test we don't define,
++      # as missingDef in ./option-meta.nix relies on this.
+     };
+   };
+ }
+diff --git a/lib/tests/modules/option-meta.nix b/lib/tests/modules/option-meta.nix
+index 1b5590c9255a..caa3375f53bf 100644
+--- a/lib/tests/modules/option-meta.nix
++++ b/lib/tests/modules/option-meta.nix
+@@ -16,6 +16,9 @@ in
+       # typo, no q
+       meta.reuired = false;
+     };
++    missingDef = mkOption {
++      type = lib.types.str;
++    };
+   };
+   config = {
+     foo = "bar";

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libnl: 3.8.0 -> 3.10.0
-Date: Wed, 11 Sep 2024 07:39:55 +0000
-Message-ID: <341158.patch.e8308ffeacbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] readline: 8.2p10 -> 8.2p13
+Date: Wed, 11 Sep 2024 07:39:56 +0000
+Message-ID: <341158.patch.b1ae8aa3fbf7@nixpkgs.nixlore.dev>
 In-Reply-To: <341158@nixpkgs.nixlore.dev>
 References: <341158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/e8308ffeacbf4bb2ed6ef91794f81ab913e7bc33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341158/commits/b1ae8aa3fbf7a98d815422c2768c805b197f42f8
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libnl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/readline/readline-8.2-patches.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
-index 68f4ee20df88..da1b8609bf81 100644
---- a/pkgs/os-specific/linux/libnl/default.nix
-+++ b/pkgs/os-specific/linux/libnl/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnl";
--  version = "3.8.0";
-+  version = "3.10.0";
- 
-   src = fetchFromGitHub {
-     repo = "libnl";
-     owner = "thom311";
-     rev = "libnl${lib.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-zVpoRlB5xDfo6wJkCJGGptuCXkNkriudtZF2Job9YD4=";
-+    hash = "sha256-QwDn7S9lyU+/Pc9daqy1qDZFU03dUQF5PDqFEn03WWc=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" ] ++ lib.optional pythonSupport "py";
+diff --git a/pkgs/development/libraries/readline/readline-8.2-patches.nix b/pkgs/development/libraries/readline/readline-8.2-patches.nix
+index 77d5c495bac1..37f9aeb8f7f7 100644
+--- a/pkgs/development/libraries/readline/readline-8.2-patches.nix
++++ b/pkgs/development/libraries/readline/readline-8.2-patches.nix
+@@ -11,4 +11,7 @@ patch: [
+ (patch "008" "0smjjzhwxi2ibpdisnk53lh1pzgka6rhlqyh3662xy69v34ysxx1")
+ (patch "009" "05m1fwbs7mbs3pz3pg87gbbayandrrcgaqawzliqb6g1jbk8b61x")
+ (patch "010" "0k3vyrjs2g6y2cfs03l2gp37fhxgqpiwvxb1c7z4q88cbb32x3km")
++(patch "011" "1msdahvz56l9m5m69a87zp2c7qrfv0dxwd09rj1697isgy83s0g0")
++(patch "012" "1lybzig73pqpcbw79im0kn6299lkcbnh24yigygn5jm2sj7dz2kc")
++(patch "013" "1a48lyrhvn6nbj5qhradfpbbs3md5maz7wb32yvaghvfgnak990y")
+ ]

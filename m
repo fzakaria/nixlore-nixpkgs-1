@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "tukanoidd" <tukanoidd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: use patched editline
-Date: Wed, 11 Sep 2024 08:21:06 +0000
-Message-ID: <341131.c2342976884@nixpkgs.nixlore.dev>
-In-Reply-To: <341131@nixpkgs.nixlore.dev>
-References: <341131@nixpkgs.nixlore.dev>
+Subject: Re: Fontconfig won't acknowledge system-wide fonts if run as user
+Date: Wed, 11 Sep 2024 08:22:52 +0000
+Message-ID: <341159.c2342980536@nixpkgs.nixlore.dev>
+In-Reply-To: <341159@nixpkgs.nixlore.dev>
+References: <341159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341131#issuecomment-2342976884
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341159#issuecomment-2342980536
+X-GitHub-Login: tukanoidd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other thing to consider here is that Lix does not *need* this patch. Lix's UX is merely *improved* by this patch. I agree this should wait for upstream.
+I just realized nixos-unstable branch hasnt had an update in a while, and im not sure the existing fontconfig fixes were merged there yet, I'm going to try nixos-unstable-small and see if anything changes (based on assumption that those were put there, atleast just by the fact that the last commit there was made a couple of hours ago)

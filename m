@@ -1,27 +1,27 @@
 From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Thu, 12 Sep 2024 15:13:24 +0000
-Message-ID: <332699.rc1757083613@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.r2300658126@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.r2300658126@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 15:16:22 +0000
+Message-ID: <332699.rc1757088734@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1742717163@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1742717163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1757083613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1757088734
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/libeufin/bank.nix b/nixos/modules/services/libeufin/bank.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/nixos/modules/services/taler/exchange.nix b/nixos/modules/services/taler/exchange.nix
+> @@ -0,0 +1,184 @@
 > [...]
-> +        };
-> +        requires = [ "${dbinitServiceName}.service" ];
-> +        after = [ "${dbinitServiceName}.service" ];
-> +        wantedBy = [ "multi-user.target" ]; # TODO slice?
-> +      };
-> +      ${dbinitServiceName} = {
-> +        path = [ config.services.postgresql.package ];
-> +        script =
+> +  lib,
+> +  config,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +let
+> +  this = config.services.taler.exchange;
 
-Why `script` instead of `ExecStart`?
+I agree with @SuperSandro2000, there's no other instance of `this` being used in such a way in nixpkgs AFAICT, using `cfg` is a very established idiom.

@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
-Date: Thu, 12 Sep 2024 15:15:23 +0000
-Message-ID: <337781.r2300667300@nixpkgs.nixlore.dev>
-In-Reply-To: <337781@nixpkgs.nixlore.dev>
-References: <337781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: expose 'enable-md2' option
+Date: Thu, 12 Sep 2024 15:20:18 +0000
+Message-ID: <337885.merged.1726154418@nixpkgs.nixlore.dev>
+In-Reply-To: <337885@nixpkgs.nixlore.dev>
+References: <337885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#pullrequestreview-2300667300
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337885
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, thanks!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as c02a0dff784ec917b4a2fc04b3360ff9c59167d8.

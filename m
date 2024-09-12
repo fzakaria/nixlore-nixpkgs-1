@@ -1,31 +1,37 @@
-From: "uncenter" <47499684+uncenter@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: update description to match the project
-Date: Thu, 12 Sep 2024 14:37:46 +0000
-Message-ID: <341390.patch.bf8dbb9dd6c1@nixpkgs.nixlore.dev>
-In-Reply-To: <341390@nixpkgs.nixlore.dev>
-References: <341390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.linien-common: fix build
+Date: Thu, 12 Sep 2024 14:38:19 +0000
+Message-ID: <341388.c2346488102@nixpkgs.nixlore.dev>
+In-Reply-To: <341388@nixpkgs.nixlore.dev>
+References: <341388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341390/commits/bf8dbb9dd6c13c85370ce935d3d070419c5abcb8
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341388#issuecomment-2346488102
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 341388` at e5e586ba run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 7d93c0394a29..4f3431300ea9 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -167,7 +167,7 @@ stdenv'.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Like neofetch, but much faster because written in C";
-+    description = "An actively maintained, feature-rich and performance oriented, neofetch like system information tool";
-     homepage = "https://github.com/fastfetch-cli/fastfetch";
-     changelog = "https://github.com/fastfetch-cli/fastfetch/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
+  4 packages built successfully:
+
+- python311Packages.linien-client
+- python311Packages.linien-common
+- python312Packages.linien-client
+- python312Packages.linien-common
+
+--------
+
+Result of `nixpkgs-review pr 341388` at e5e586ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- linien-gui <https://gist.github.com/natsukium/fa463a7c651fc70350d75973ff205fea>
+
+  4 packages built successfully:
+
+- python311Packages.linien-client
+- python311Packages.linien-common
+- python312Packages.linien-client
+- python312Packages.linien-common

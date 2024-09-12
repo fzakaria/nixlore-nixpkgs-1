@@ -1,92 +1,49 @@
-From: "Emily" <vcs@emily.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] picocom: devendor linenoise
-Date: Thu, 12 Sep 2024 14:38:27 +0000
-Message-ID: <341391.patch.a5cd7bba1173@nixpkgs.nixlore.dev>
-In-Reply-To: <341391@nixpkgs.nixlore.dev>
-References: <341391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.kombu: 5.4.0 -> 5.4.1
+Date: Thu, 12 Sep 2024 14:38:56 +0000
+Message-ID: <341392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341391/commits/a5cd7bba11737aad7f2aae9de0e5c6ab8e121fac
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341392
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocom/package.nix           |  8 ++++-
- .../pi/picocom/use-system-linenoise.patch     | 30 +++++++++++++++++++
- 2 files changed, 37 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/pi/picocom/use-system-linenoise.patch
+Changelog: https://github.com/celery/kombu/blob/v5.4.1/Changelog.rst
 
-diff --git a/pkgs/by-name/pi/picocom/package.nix b/pkgs/by-name/pi/picocom/package.nix
-index 5f3458df7d3e..9e9d1380558a 100644
---- a/pkgs/by-name/pi/picocom/package.nix
-+++ b/pkgs/by-name/pi/picocom/package.nix
-@@ -3,8 +3,10 @@
-   stdenv,
-   fetchFromGitLab,
-   replaceVars,
-+  pkg-config,
-   go-md2man,
-   installShellFiles,
-+  linenoise,
-   darwin,
-   lrzsz,
- }:
-@@ -21,15 +23,19 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
-+    ./use-system-linenoise.patch
-     (replaceVars ./lrzsz-path.patch { inherit lrzsz; })
-   ];
- 
-   nativeBuildInputs = [
-+    pkg-config
-     go-md2man
-     installShellFiles
-   ];
- 
--  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.IOKit ];
-+  buildInputs = [
-+    linenoise
-+  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.IOKit ];
- 
-   makeFlags = [
-     "HISTFILE=.cache/picocom_history"
-diff --git a/pkgs/by-name/pi/picocom/use-system-linenoise.patch b/pkgs/by-name/pi/picocom/use-system-linenoise.patch
-new file mode 100644
-index 000000000000..ee31a0d617cc
---- /dev/null
-+++ b/pkgs/by-name/pi/picocom/use-system-linenoise.patch
-@@ -0,0 +1,30 @@
-+diff --git a/Makefile b/Makefile
-+index 8fca24ee38..33b59b5b96 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -39,9 +39,9 @@
-+ ## Comment these out to disable "linenoise"-library support
-+ HISTFILE = .picocom_history
-+ CPPFLAGS += -DHISTFILE=\"$(HISTFILE)\" \
-+-	    -DLINENOISE
-+-OBJS += linenoise-1.0/linenoise.o
-+-linenoise-1.0/linenoise.o : linenoise-1.0/linenoise.c linenoise-1.0/linenoise.h
-++	    -DLINENOISE \
-++	    $(shell pkg-config --cflags linenoise)
-++LDFLAGS += $(shell pkg-config --libs linenoise)
-+ 
-+ ## Comment this in to enable (force) custom baudrate support
-+ ## even on systems not enabled by default.
-+diff --git a/picocom.c b/picocom.c
-+index 775ee9c3bb..ba2f9bd666 100644
-+--- a/picocom.c
-++++ b/picocom.c
-+@@ -48,7 +48,7 @@
-+ #include "split.h"
-+ #include "term.h"
-+ #ifdef LINENOISE
-+-#include "linenoise-1.0/linenoise.h"
-++#include <linenoise.h>
-+ #endif
-+ 
-+ #include "custbaud.h"
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341392
+base-commit: 07535c6e6a12817d78b0ef243570c6206ce8ee3f

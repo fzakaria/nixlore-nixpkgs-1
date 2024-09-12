@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 2.3.5 -> 2.3.6
-Date: Thu, 12 Sep 2024 23:16:43 +0000
-Message-ID: <331983.merged.1726183003@nixpkgs.nixlore.dev>
-In-Reply-To: <331983@nixpkgs.nixlore.dev>
-References: <331983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: 1.1.0 -> 1.1.1
+Date: Thu, 12 Sep 2024 23:25:50 +0000
+Message-ID: <332030.merged.1726183550@nixpkgs.nixlore.dev>
+In-Reply-To: <332030@nixpkgs.nixlore.dev>
+References: <332030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332030
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 139c828d7145e71e29dcd190a9bbfd420a86ca81.
+Merged into staging as ebd949848bdca21505279f0a0c9de1935d5f95a6.

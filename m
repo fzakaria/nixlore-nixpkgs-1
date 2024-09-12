@@ -1,34 +1,50 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.bash
-Date: Thu, 12 Sep 2024 06:25:42 +0000
-Message-ID: <333338.c2345373401@nixpkgs.nixlore.dev>
-In-Reply-To: <333338@nixpkgs.nixlore.dev>
-References: <333338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] [staging] perl: 5.38.2 -> 5.40.0
+Date: Thu, 12 Sep 2024 07:12:03 +0000
+Message-ID: <333286.c2345445567@nixpkgs.nixlore.dev>
+In-Reply-To: <333286@nixpkgs.nixlore.dev>
+References: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333338#issuecomment-2345373401
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286#issuecomment-2345445567
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> autoreconfHook will fix that EDIT: but there will be infinite recursion, with autoconf too. EDIT EDIT: We can just use stdenv.hostPlatform.isMinGW conditionals
+@Atemu I've tested building by setting a max value for `$NIX_BUILD_CORES` to 8, this appears to work, but needs to be tested a bit more with cross and static build. Does this seem like a reasonable implementation?
 
-Just to make sure I understood it correctly: You can't compile bash with mingw using the code yet, right?
+```patch
+diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
+index b95adaf8287d..20364a145925 100644
+--- a/pkgs/development/interpreters/perl/interpreter.nix
++++ b/pkgs/development/interpreters/perl/interpreter.nix
+@@ -148,7 +148,7 @@ stdenv.mkDerivation (rec {
 
-With your changes, I get
-```
-error: builder for '/nix/store/19gh74qxjk3ykkxc0jgbb3vkiz77gkdh-bash-x86_64-w64-mingw32-5.2p26.drv' failed with exit code 1;
-       last 10 log lines:
-       > autoheader: warning: missing template: ULIMIT_MAXFDS
-       > autoheader: warning: missing template: UNDER_SYS_SIGLIST_DECLARED
-       > autoheader: warning: missing template: UNUSABLE_RT_SIGNALS
-       > autoheader: warning: missing template: USING_BASH_MALLOC
-       > autoheader: warning: missing template: WCONTINUED_BROKEN
-       > autoheader: warning: missing template: clock_t
-       > autoheader: warning: missing template: sig_atomic_t
-       > autoheader: warning: missing template: sigset_t
-       > autoheader: warning: missing template: socklen_t
-       > autoreconf: error: /nix/store/r3jjjnf7fmbhw3cmm1fr2s9q1zcpv8ji-autoconf-2.72/bin/autoheader failed with exit status: 1
-       For full logs, run 'nix-store -l /nix/store/19gh74qxjk3ykkxc0jgbb3vkiz77gkdh-bash-x86_64-w64-mingw32-5.2p26.drv'.
+   dontAddPrefix = !crossCompiling;
+
+-  enableParallelBuilding = false;
++  enableParallelBuilding = true;
+
+   # perl includes the build date, the uname of the build system and the
+   # username of the build user in some files.
+@@ -210,6 +210,18 @@ stdenv.mkDerivation (rec {
+       perlOnTargetForTarget = if lib.hasAttr perlAttr pkgsTargetTarget then (override pkgsTargetTarget.${perlAttr}) else { };
+     };
+
++  buildPhase = ''
++    runHook preBuild
++
++    if (( $NIX_BUILD_CORES > 8)); then
++      NIX_BUILD_CORES=8
++    fi
++
++    make -j$NIX_BUILD_CORES
++
++    runHook postBuild
++  '';
++
+   doCheck = false; # some tests fail, expensive
+
+   # TODO: it seems like absolute paths to some coreutils is required.
 ```

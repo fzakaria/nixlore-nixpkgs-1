@@ -1,15 +1,27 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Chicken: fix env vars
-Date: Thu, 12 Sep 2024 15:16:01 +0000
-Message-ID: <341237.closed.1726154161@nixpkgs.nixlore.dev>
-In-Reply-To: <341237@nixpkgs.nixlore.dev>
-References: <341237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocom: support aarch64 darwin high baud rate
+Date: Thu, 12 Sep 2024 15:17:36 +0000
+Message-ID: <341287.rc1757090885@nixpkgs.nixlore.dev>
+In-Reply-To: <341287.rc1756808079@nixpkgs.nixlore.dev>
+References: <341287@nixpkgs.nixlore.dev> <341287.rc1756808079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237
-X-GitHub-Login: zilti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341287#discussion_r1757090885
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/misc/picocom/default.nix b/pkgs/tools/misc/picocom/default.nix
+> @@ -18,6 +19,15 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  patches = [
+> +    # support high baud rates on Apple arm64 processor
+> +    # https://github.com/npat-efault/picocom/pull/129
+> +    (fetchpatch {
+> +      url = "https://github.com/npat-efault/picocom/commit/f806bf28266cccdb75ba89d754de8d8fa64c6127.patch";
+> +      hash = "sha256-shAJHr0sgzGu7LInP1d9NXPA1A8uXr0RUQOgsH6JYQw=";
+> +    })
+
+i loosely followed some threads about  commits getting garbage collected but never saw evidence of it ever happening (tho could've missed said evidence). it seems to go against gh business model to delete anything as it is all valid training data.  anyway, will vendor in the future regardless to speed up review process.

@@ -1,19 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
-Date: Thu, 12 Sep 2024 19:20:44 +0000
-Message-ID: <341072.r2301228743@nixpkgs.nixlore.dev>
-In-Reply-To: <341072@nixpkgs.nixlore.dev>
-References: <341072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
+Date: Thu, 12 Sep 2024 19:23:15 +0000
+Message-ID: <341414.c2347070607@nixpkgs.nixlore.dev>
+In-Reply-To: <341414@nixpkgs.nixlore.dev>
+References: <341414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#pullrequestreview-2301228743
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#issuecomment-2347070607
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> A common use case I see is that one would like to keep the default mime-types, but add one or two additional file types.
 
-LGTM, i leave it to code-owner to decide if the `typesHashMaxSize` limit should be this tight, and whether the `types_hash` test should be a (i assume) release blocker.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Add another parameter `addMimeTypes`? Or the ability to specify to use `null` for `defaultMimeTypes`?

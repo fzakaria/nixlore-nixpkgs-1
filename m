@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-kasa: 0.7.2 -> 0.7.3
-Date: Thu, 12 Sep 2024 12:38:36 +0000
-Message-ID: <341316.merged.1726144716@nixpkgs.nixlore.dev>
-In-Reply-To: <341316@nixpkgs.nixlore.dev>
-References: <341316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unicodeit: init at 0.7.5
+Date: Thu, 12 Sep 2024 12:38:43 +0000
+Message-ID: <341370.c2346172027@nixpkgs.nixlore.dev>
+In-Reply-To: <341370@nixpkgs.nixlore.dev>
+References: <341370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341316
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341370#issuecomment-2346172027
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a24384a063ccd8ad2706a2d72689418f86e92f19.
+Result of `nixpkgs-review pr 341370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

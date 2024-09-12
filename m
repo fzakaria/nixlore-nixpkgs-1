@@ -1,47 +1,96 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] swig3: drop
-Date: Thu, 12 Sep 2024 13:40:22 +0000
-Message-ID: <341384.patch.bfab6b0f8386@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] swig: move to `pkgs/by-name`
+Date: Thu, 12 Sep 2024 13:40:23 +0000
+Message-ID: <341384.patch.44e6a1456fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <341384@nixpkgs.nixlore.dev>
 References: <341384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341384/commits/bfab6b0f83860193ff1873a3f15449f9427e11bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341384/commits/44e6a1456fc05325fa00e641fb8d0f900874098a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version is no longer used for anything in the tree.
----
- pkgs/development/tools/misc/swig/3.x.nix | 36 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  1 -
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/swig/3.x.nix
+Let’s see if we can’t keep only one version of this going forward.
 
-diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
+`swigWithJava` has been an alias since 2009(!), so let’s just drop it.
+---
+ pkgs/by-name/sw/swig/package.nix       | 39 ++++++++++++++++++++++++++
+ pkgs/development/tools/misc/swig/4.nix | 39 --------------------------
+ pkgs/top-level/aliases.nix             |  2 ++
+ pkgs/top-level/all-packages.nix        |  4 ---
+ 4 files changed, 41 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/sw/swig/package.nix
+ delete mode 100644 pkgs/development/tools/misc/swig/4.nix
+
+diff --git a/pkgs/by-name/sw/swig/package.nix b/pkgs/by-name/sw/swig/package.nix
+new file mode 100644
+index 000000000000..bae53ad42f9d
+--- /dev/null
++++ b/pkgs/by-name/sw/swig/package.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre2 }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "swig";
++  version = "4.2.1";
++
++  src = fetchFromGitHub {
++    owner = "swig";
++    repo = "swig";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-VlUsiRZLScmbC7hZDzKqUr9481YXVwo0eXT/jy6Fda8=";
++  };
++
++  PCRE_CONFIG = "${pcre2.dev}/bin/pcre-config";
++  nativeBuildInputs = [ autoconf automake libtool bison ];
++  buildInputs = [ pcre2 ];
++
++  configureFlags = [ "--without-tcl" ];
++
++  # Disable ccache documentation as it needs yodl
++  postPatch = ''
++    sed -i '/man1/d' CCache/Makefile.in
++  '';
++
++  preConfigure = ''
++    ./autogen.sh
++  '';
++
++  meta = {
++    changelog = "https://github.com/swig/swig/blob/${finalAttrs.src.rev}/CHANGES.current";
++    description = "Interface compiler that connects C/C++ code to higher-level languages";
++    homepage = "https://swig.org/";
++    # Different types of licenses available: https://www.swig.org/Release/LICENSE .
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ orivej ];
++    mainProgram = "swig";
++    platforms = with lib.platforms; linux ++ darwin;
++  };
++})
+diff --git a/pkgs/development/tools/misc/swig/4.nix b/pkgs/development/tools/misc/swig/4.nix
 deleted file mode 100644
-index 4b266044ff84..000000000000
---- a/pkgs/development/tools/misc/swig/3.x.nix
+index bae53ad42f9d..000000000000
+--- a/pkgs/development/tools/misc/swig/4.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre }:
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, bison, pcre2 }:
 -
--stdenv.mkDerivation rec {
+-stdenv.mkDerivation (finalAttrs: {
 -  pname = "swig";
--  version = "3.0.12";
+-  version = "4.2.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "swig";
 -    repo = "swig";
--    rev = "rel-${version}";
--    sha256 = "1wyffskbkzj5zyhjnnpip80xzsjcr3p0q5486z3wdwabnysnhn8n";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-VlUsiRZLScmbC7hZDzKqUr9481YXVwo0eXT/jy6Fda8=";
 -  };
 -
--  PCRE_CONFIG = "${pcre.dev}/bin/pcre-config";
+-  PCRE_CONFIG = "${pcre2.dev}/bin/pcre-config";
 -  nativeBuildInputs = [ autoconf automake libtool bison ];
--  buildInputs = [ pcre ];
+-  buildInputs = [ pcre2 ];
 -
 -  configureFlags = [ "--without-tcl" ];
 -
@@ -54,35 +103,42 @@ index 4b266044ff84..000000000000
 -    ./autogen.sh
 -  '';
 -
--  meta = with lib; {
+-  meta = {
+-    changelog = "https://github.com/swig/swig/blob/${finalAttrs.src.rev}/CHANGES.current";
 -    description = "Interface compiler that connects C/C++ code to higher-level languages";
 -    homepage = "https://swig.org/";
--    # Different types of licenses available: http://www.swig.org/Release/LICENSE .
--    license = licenses.gpl3Plus;
--    platforms = with platforms; linux ++ darwin;
+-    # Different types of licenses available: https://www.swig.org/Release/LICENSE .
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ orivej ];
+-    mainProgram = "swig";
+-    platforms = with lib.platforms; linux ++ darwin;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9c7df2a52020..c196c223b895 100644
+index c196c223b895..cd191e12b83d 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1482,6 +1482,7 @@ mapAliases ({
-   swift-im = throw "swift-im has been removed as it is unmaintained and depends on deprecated Python 2 / Qt WebKit"; # Added 2023-01-06
+@@ -1483,6 +1483,8 @@ mapAliases ({
    swig1 = throw "swig1 has been removed as it is obsolete"; # Added 2024-08-23
    swig2 = throw "swig2 has been removed as it is obsolete"; # Added 2024-08-23
-+  swig3 = throw "swig3 has been removed as it is obsolete"; # Added 2024-09-12
+   swig3 = throw "swig3 has been removed as it is obsolete"; # Added 2024-09-12
++  swig4 = swig; # Added 2024-09-12
++  swigWithJava = throw "swigWithJava has been removed as the main swig package has supported Java since 2009"; # Added 2024-09-12
    swtpm-tpm2 = swtpm; # Added 2021-02-26
    Sylk = sylk; # Added 2024-06-12
    symbiyosys = sby; # Added 2024-08-18
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c12c64eac07b..525e8ff5e2fe 100644
+index 525e8ff5e2fe..4ec1ff406922 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18955,7 +18955,6 @@ with pkgs;
+@@ -18955,10 +18955,6 @@ with pkgs;
  
    systemfd = callPackage ../development/tools/systemfd { };
  
--  swig3 = callPackage ../development/tools/misc/swig/3.x.nix { };
-   swig4 = callPackage ../development/tools/misc/swig/4.nix { };
-   swig = swig4;
-   swigWithJava = swig;
+-  swig4 = callPackage ../development/tools/misc/swig/4.nix { };
+-  swig = swig4;
+-  swigWithJava = swig;
+-
+   c2ffi = callPackage ../development/tools/misc/c2ffi { };
+ 
+   c0 = callPackage ../development/compilers/c0 {

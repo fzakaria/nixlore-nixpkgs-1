@@ -1,63 +1,172 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 17.2.4 -> 17.2.5
-Date: Thu, 12 Sep 2024 14:52:54 +0000
-Message-ID: <341398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab: 17.2.4 -> 17.2.5
+Date: Thu, 12 Sep 2024 14:52:55 +0000
+Message-ID: <341398.patch.2e347965246f@nixpkgs.nixlore.dev>
+In-Reply-To: <341398@nixpkgs.nixlore.dev>
+References: <341398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341398/commits/2e347965246f95b7a5431f4c9f2e98e523e1919f
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- https://gitlab.com/gitlab-org/gitlab/-/blob/v17.2.5-ee/CHANGELOG.md
-- Fixes CVE-2024-2743
-- Fixes CVE-2024-4283
-- Fixes CVE-2024-4472
-- Fixes CVE-2024-4612
-- Fixes CVE-2024-4660
-- Fixes CVE-2024-5435
-- Fixes CVE-2024-6389
-- Fixes CVE-2024-6446
-- Fixes CVE-2024-6685
-- Fixes CVE-2024-8124
-- Fixes CVE-2024-8311
-- Fixes CVE-2024-8631
-- Fixes CVE-2024-8635
-- Fixes CVE-2024-8640
-- Fixes CVE-2024-8641
+https://gitlab.com/gitlab-org/gitlab/-/blob/v17.2.5-ee/CHANGELOG.md
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes CVE-2024-2743
+Fixes CVE-2024-4283
+Fixes CVE-2024-4472
+Fixes CVE-2024-4612
+Fixes CVE-2024-4660
+Fixes CVE-2024-5435
+Fixes CVE-2024-6389
+Fixes CVE-2024-6446
+Fixes CVE-2024-6685
+Fixes CVE-2024-8124
+Fixes CVE-2024-8311
+Fixes CVE-2024-8631
+Fixes CVE-2024-8635
+Fixes CVE-2024-8640
+Fixes CVE-2024-8641
 ---
+ .../applications/version-management/gitlab/data.json | 12 ++++++------
+ .../version-management/gitlab/gitaly/default.nix     |  4 ++--
+ .../gitlab/gitlab-pages/default.nix                  |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix              |  2 +-
+ .../version-management/gitlab/rubyEnv/Gemfile.lock   |  8 ++++----
+ .../version-management/gitlab/rubyEnv/gemset.nix     |  8 ++++----
+ 6 files changed, 19 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341398
-base-commit: 07535c6e6a12817d78b0ef243570c6206ce8ee3f
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 9a431ad88530..8b73993462c7 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,15 +1,15 @@
+ {
+-  "version": "17.2.4",
+-  "repo_hash": "0hj1v7w68axzdy2lwwc320zpg2r2qv2f9rl23yisni6975p03ayi",
++  "version": "17.2.5",
++  "repo_hash": "0l3s3k3v306ihn47lkj49b8vlly7v11clciwpf7ly4c5mwvwjlx6",
+   "yarn_hash": "10y540bxwaz355p9r4q34199aibadrd5p4d9ck2y3n6735k0hm74",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v17.2.4-ee",
++  "rev": "v17.2.5-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "17.2.4",
+-    "GITLAB_PAGES_VERSION": "17.2.4",
++    "GITALY_SERVER_VERSION": "17.2.5",
++    "GITLAB_PAGES_VERSION": "17.2.5",
+     "GITLAB_SHELL_VERSION": "14.37.0",
+     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.2.0",
+-    "GITLAB_WORKHORSE_VERSION": "17.2.4"
++    "GITLAB_WORKHORSE_VERSION": "17.2.5"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index c469613ec647..68acfdcf5343 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "17.2.4";
++  version = "17.2.5";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ 
+@@ -20,7 +20,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      hash = "sha256-Y+Yi5kH/0s+yMuD/90Tdxeshp9m0Mrx080jmWnq/zZ0=";
++      hash = "sha256-R6GmIBU7rzLBsegcXPjc9Dxp9qe3tP6unqOsnyiozgw=";
+     };
+ 
+     vendorHash = "sha256-FqnGVRldhevJgBBvJcvGXzRaYWqSHzZiXIQmCNzJv+4=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+index 0fecac629883..30dd1ff03d37 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "gitlab-pages";
+-  version = "17.2.4";
++  version = "17.2.5";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-pages";
+     rev = "v${version}";
+-    hash = "sha256-7sB2MjU1iwqrOK8dNb7a14NFtrJ/7yoT07tzYVyCSJ8=";
++    hash = "sha256-5qksHuY7EzCoCMBxF4souvUz8xFstfzOZT3CF5YsV7M=";
+   };
+ 
+   vendorHash = "sha256-yNHeM8MExcLwv2Ga4vtBmPFBt/Rj7Gd4QQYDlnAIo+c=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index a7d2c7d2c0fd..5948a05158b5 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "17.2.4";
++  version = "17.2.5";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+index f8d33908e6ca..c62ad405603a 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+@@ -813,11 +813,11 @@ GEM
+       gapic-common (>= 0.20.0, < 2.a)
+       google-cloud-common (~> 1.0)
+       google-cloud-errors (~> 1.0)
+-    google-cloud-core (1.6.0)
+-      google-cloud-env (~> 1.0)
++    google-cloud-core (1.7.0)
++      google-cloud-env (>= 1.0, < 3.a)
+       google-cloud-errors (~> 1.0)
+-    google-cloud-env (1.6.0)
+-      faraday (>= 0.17.3, < 3.0)
++    google-cloud-env (2.1.1)
++      faraday (>= 1.0, < 3.a)
+     google-cloud-errors (1.3.0)
+     google-cloud-location (0.6.0)
+       gapic-common (>= 0.20.0, < 2.a)
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
+index 325a467cd624..f24b73179060 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
+@@ -2729,10 +2729,10 @@ src:
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0amp8vd16pzbdrfbp7k0k38rqxpwd88bkyp35l3x719hbb6l85za";
++      sha256 = "0dagdfx3rnk9xplnj19gqpqn41fd09xfn8lp2p75psihhnj2i03l";
+       type = "gem";
+     };
+-    version = "1.6.0";
++    version = "1.7.0";
+   };
+   google-cloud-env = {
+     dependencies = ["faraday"];
+@@ -2740,10 +2740,10 @@ src:
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "05gshdqscg4kil6ppfzmikyavsx449bxyj47j33r4n4p8swsqyb1";
++      sha256 = "16b9yjbrzal1cjkdbn29fl06ikjn1dpg1vdsjak1xvhpsp3vhjyg";
+       type = "gem";
+     };
+-    version = "1.6.0";
++    version = "2.1.1";
+   };
+   google-cloud-errors = {
+     groups = ["default"];

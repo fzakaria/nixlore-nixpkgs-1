@@ -1,46 +1,52 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: db.sqlite atomic protection?
-Date: Thu, 12 Sep 2024 06:04:40 +0000
-Message-ID: <341308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.gina-vim: rename plugin to fix alias
+Date: Thu, 12 Sep 2024 06:11:19 +0000
+Message-ID: <341309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341308
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341309
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have a suggestion for NixOS, but ill first explain why this is a problem. 
-Recently I came across an issue where, while rebuilding, db.sqlite was interrupted and it didnt get to finish updating, that had to be the case because I came up with several issues, an example being 
-```
-[spiderunderurbed@daspidercave:/nix/var/nix/db]$ sudo nixos-rebuild switch --impure
-error: executing SQLite statement 'pragma synchronous = normal': unable to open database file, unable to open database file (in '/nix/var/nix/db/db.sqlite')
-```
-and deleting old generations:
-```
-[spiderunderurbed@daspidercave:/nix/var/nix/db]$ sudo nix-env --delete-generations old
-error: executing SQLite statement 'pragma synchronous = normal': unable to open database file, unable to open database file (in '/nix/var/nix/db/db.sqlite')
+## Description of changes
 
-[spiderunderurbed@daspidercave:/nix/var/nix/db]$
- ```
-Same thing happened with garbage collection, shells or anything else communicating with the nix daemon.
+The `gina-vim` plugin was marked as deprecated (rightfully so) but was not removed from `vim-plugin-names`.
+This lead to an eval failure reported in #337444.
 
-I looked for how to solve this issue, found all these resources:
-https://discourse.nixos.org/t/nix-store-sqlite-db-corruption/22841 
-https://github.com/NixOS/nix/issues/3091
+This PR properly ~~removes~~ renames the plugin.
 
-The issue on github lead to the conclusion that reinstalling from scratch was most likely the solution, or fixing the sql file, this would be tedious and in some cases impossible. So, I dont know if nixos can be considered atomic (updates properly or not at all), but i think the SQL file should have protections as this is not the first time it happened and probably wont be the last. So I am suggesting that whatever happens to the sql file be atomic, where there is a staging form of the sql file, and if the configuration is successful it override the stable version of the sql, If the sql file's size is big then some deduplication can be done. 
+## Things done
 
-I am unaware of alot of inner-workings of nixos, so this might be a thing but if it is, I dont think such a safeguard helped.
-### Steps to reproduce
-
-Its a rare issue, if the nix-daemon is interrupted while its writting to the sql file you will certainly get the error.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-(I cant run but this issue should be present if you are ever unlucky updating)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/341308
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341309
+base-commit: 66f12eb36cd03c88c549729baaced25947b88f8c

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] steam: decimate
-Date: Thu, 12 Sep 2024 09:38:14 +0000
-Message-ID: <341219.rc1756509150@nixpkgs.nixlore.dev>
-In-Reply-To: <341219.patch.a3ccb7f562a9@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev> <341219.patch.a3ccb7f562a9@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 09:39:28 +0000
+Message-ID: <341219.rc1756511138@nixpkgs.nixlore.dev>
+In-Reply-To: <341219.rc1756509150@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev> <341219.rc1756509150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1756509150
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1756511138
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    **
 > -    EOF
 
-We should at least move it into the description
+I don't think this check has actually ever worked properly tbh.

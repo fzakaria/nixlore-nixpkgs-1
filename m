@@ -1,17 +1,30 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Thu, 12 Sep 2024 06:16:00 +0000
-Message-ID: <338264.c2345359772@nixpkgs.nixlore.dev>
-In-Reply-To: <338264@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: only autoconnect after backend is up
+Date: Thu, 12 Sep 2024 08:23:12 +0000
+Message-ID: <338210.rc1756380310@nixpkgs.nixlore.dev>
+In-Reply-To: <338210.patch.d25d241e3819@nixpkgs.nixlore.dev>
+References: <338210@nixpkgs.nixlore.dev> <338210.patch.d25d241e3819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2345359772
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338210#discussion_r1756380310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Take a built Bazel 7.3, patch it, and wrap it in FHS. I found just patching did not work, but I'm not sure if it needs both at once?
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -121,10 +121,16 @@ in {
+> [...]
+>        };
+> -      script = ''
+> -        status=$(${config.systemd.package}/bin/systemctl show -P StatusText tailscaled.service)
+> -        if [[ $status != Connected* ]]; then
+> -          ${cfg.package}/bin/tailscale up --auth-key 'file:${cfg.authKeyFile}' ${escapeShellArgs cfg.extraUpFlags}
+> +      # https://github.com/tailscale/tailscale/blob/v1.72.1/ipn/backend.go#L24-L32
+> +      script = let
+> +        statusCommand = "${lib.getExe cfg.package} status --json | ${lib.getExe pkgs.jq} -r '.BackendState'";
 
-FHS alone would be enough if the patching is just prefixing the `PATH`. I think it's fine to leave both, maybe add a comment specifying why the FHS is necessary (I assume it's because the java sources hardcode some absolute paths to `/bin/bash` and similar?).
+```suggestion
+        statusCommand = "${lib.getExe cfg.package} status --json --peers=false | ${lib.getExe pkgs.jq} -r '.BackendState'";
+```
+for me that reduced the outputted json by a lot

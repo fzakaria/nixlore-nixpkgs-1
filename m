@@ -1,23 +1,35 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_latest.prl-tools: 19.4.1-54985 -> 20.0.0-55653
-Date: Thu, 12 Sep 2024 16:49:03 +0000
-Message-ID: <341283.c2346788608@nixpkgs.nixlore.dev>
-In-Reply-To: <341283@nixpkgs.nixlore.dev>
-References: <341283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Chicken: fix env vars
+Date: Thu, 12 Sep 2024 16:51:24 +0000
+Message-ID: <341237.c2346793193@nixpkgs.nixlore.dev>
+In-Reply-To: <341237@nixpkgs.nixlore.dev>
+References: <341237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341283#issuecomment-2346788608
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237#issuecomment-2346793193
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I've tested on my machine, and it seems like the following items in `nixos/modules/virtualisation/parallels-guest.nix` become unneeded after migrating to FUSE. Would you please drop them in the same PR?
-> 
-> * The option `hardware.parallels.autoMountShares` (which is now always true)
-> * The service `systemd.services.prlfsmountd` (`prlfsmountd` no longer stays in the background, and the service fails anyway, according to `systemctl status prlfsmountd.service`)
+> Well... this is just all an utter mess.
 
-Thanks. I have made the following updates to `parallels-guest`:
+This is just how things go normally.  You have to explain elaborately what is exactly the case that you want to fix.  Your title "fix env vars" is very generic.  I also have a bit trouble understanding your case.  If you are talking about manually adding eggs, that are not packaged in nixpkgs yet, then you may have a point.  All upstream eggs are already packaged and ready to use.
 
-- Removed option `autoMountShares` and service definition of `prlfsmountd`.
-- Added backward compatibility for removed options.
+I am sure we could gladly use your help but have to show what is currently not working.  The best scenario would even be to provide a testcase in form of code, not only would that help us to understand your situation but it could help us see if we break such functionality in the future.
+
+
+> To put it into a code example, this would fail currently, but is fixed with the patch:
+>  export CHICKEN_INSTALL_REPOSITORY=$HOME/.local/chicken/eggs
+>  export CHICKEN_REPOSITORY_PATH=$HOME/.local/chicken/eggs
+>  chicken-install utf8
+
+
+You should not need to imperatively install eggs, which are already packaged. For example
+
+```
+nix-shell -p chicken chickenPackages.chickenEggs.utf8 --run "csi -e '(import utf8)'"
+```
+
+works for me and with that csi I am able to access the utf8 package.
+For manual packages, you may have a point but anything that just involves already packaged eggs and evaluating code in geiser on them already works.

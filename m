@@ -1,18 +1,19 @@
-From: "brsvh" <brsvh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Thu, 12 Sep 2024 02:14:43 +0000
-Message-ID: <332957.c2345119489@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: Simplify plugin loading
+Date: Thu, 12 Sep 2024 10:01:20 +0000
+Message-ID: <332800.r2299812283@nixpkgs.nixlore.dev>
+In-Reply-To: <332800@nixpkgs.nixlore.dev>
+References: <332800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2345119489
-X-GitHub-Login: brsvh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332800#pullrequestreview-2299812283
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais `igrep` has been updated:
+Approved.
 
-- #340644
-- konradsz/igrep#69
+Ok, the plugins seems to be working as before.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

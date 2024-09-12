@@ -1,49 +1,39 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] htb-toolkit: 0-unstable-2024-04-22 -> 0-unstable-2024-09-12
-Date: Thu, 12 Sep 2024 09:44:03 +0000
-Message-ID: <341355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] htb-toolkit: 0-unstable-2024-04-22 -> 0-unstable-2024-09-12
+Date: Thu, 12 Sep 2024 09:44:04 +0000
+Message-ID: <341355.patch.d532d28e5644@nixpkgs.nixlore.dev>
+In-Reply-To: <341355@nixpkgs.nixlore.dev>
+References: <341355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341355/commits/d532d28e564453c942d3527eaf6159e521c93c08
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixing avatar async issue on FlyPie menu.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/htb-toolkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341355
-base-commit: 24194a801194f2efecde10ffa9e5fdf842077a57
+diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+index dbbe025bf661..1f94e2030fe0 100644
+--- a/pkgs/by-name/ht/htb-toolkit/package.nix
++++ b/pkgs/by-name/ht/htb-toolkit/package.nix
+@@ -15,13 +15,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "htb-toolkit";
+-  version = "0-unstable-2024-04-22";
++  version = "0-unstable-2024-09-12";
+ 
+   src = fetchFromGitHub {
+     owner = "D3vil0p3r";
+     repo = "htb-toolkit";
+     # https://github.com/D3vil0p3r/htb-toolkit/issues/3
+-    rev = "921e4b352a9dd8b3bc8ac8774e13509abd179aef";
++    rev = "b005cd275a0b00d3fb1acc22aebe1c412b11fa71";
+     hash = "sha256-o91p/m06pm9qoYZZVh+qHulqHO2G7xVJQPpEvRsq+8Q=";
+   };
+ 

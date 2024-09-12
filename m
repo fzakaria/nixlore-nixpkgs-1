@@ -1,51 +1,24 @@
-From: "Scott Edlund" <sedlund@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cntb: 1.4.8 -> 1.4.12
-Date: Thu, 12 Sep 2024 13:59:03 +0000
-Message-ID: <341386.patch.4fe6d22a940e@nixpkgs.nixlore.dev>
-In-Reply-To: <341386@nixpkgs.nixlore.dev>
-References: <341386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashfocus: Add missing procps dependency
+Date: Thu, 12 Sep 2024 13:59:52 +0000
+Message-ID: <341358.rc1756934224@nixpkgs.nixlore.dev>
+In-Reply-To: <341358.patch.f9acaa00195a@nixpkgs.nixlore.dev>
+References: <341358@nixpkgs.nixlore.dev> <341358.patch.f9acaa00195a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341386/commits/4fe6d22a940e3ff4fc2ae60bc6044676a6ae68db
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341358#discussion_r1756934224
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cntb/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/misc/flashfocus/default.nix b/pkgs/misc/flashfocus/default.nix
+> @@ -18,6 +18,7 @@ python3Packages.buildPythonApplication rec {
+>  
+>    nativeBuildInputs = with python3Packages; [
+>      setuptools
+> +    procps
 
-diff --git a/pkgs/by-name/cn/cntb/package.nix b/pkgs/by-name/cn/cntb/package.nix
-index 24b319308919..c54695abf703 100644
---- a/pkgs/by-name/cn/cntb/package.nix
-+++ b/pkgs/by-name/cn/cntb/package.nix
-@@ -3,18 +3,24 @@
- , fetchFromGitHub
- }: buildGoModule rec {
-   pname = "cntb";
--  version = "1.4.8";
-+  version = "1.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "contabo";
-     repo = "cntb";
--    rev = version;
--    hash = "sha256-Cj1PO82JeztThFAHR4/8UyqKrodgxBqVDMDsun3iGDo=";
-+    rev = "v${version}";
-+    hash = "sha256-clDIrZdvEy4oO0ZvqDNLJbr4Ij8D5dcyZPxey6zLV6Q=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-4PhLUUtlnRh2dKkeVD7rZDDVP0eTDVAohvLLftQxQyE=";
-+  vendorHash = "sha256-IBDVHQe6OOGQ27G7uXKRtavy4tnCvIbL07j969/E9Vg=";
-+
-+  ldflags = [
-+    "-X contabo.com/cli/cntb/cmd.version=${src.rev}"
-+    "-X contabo.com/cli/cntb/cmd.commit=${src.rev}"
-+    "-X contabo.com/cli/cntb/cmd.date=1970-01-01T00:00:00Z"
-+  ];
- 
-   meta = with lib; {
-     description = "CLI tool for managing your products from Contabo like VPS and VDS";
+This won't work, the package will just be available during the build.
+
+Do the same thing as the nc replacement above but with `getExe'` because procps has many executables

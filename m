@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: Add wrapGAppsHook3
-Date: Thu, 12 Sep 2024 02:39:01 +0000
-Message-ID: <341222.rc1756010171@nixpkgs.nixlore.dev>
-In-Reply-To: <341222.patch.d961443de7de@nixpkgs.nixlore.dev>
-References: <341222@nixpkgs.nixlore.dev> <341222.patch.d961443de7de@nixpkgs.nixlore.dev>
+Subject: Re: `nix eval ".#pkgsCross.aarch64-multiplatform"` loops
+Date: Thu, 12 Sep 2024 02:51:26 +0000
+Message-ID: <341274.c2345161598@nixpkgs.nixlore.dev>
+In-Reply-To: <341274@nixpkgs.nixlore.dev>
+References: <341274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341222#discussion_r1756010171
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341274#issuecomment-2345161598
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -95,7 +96,14 @@ in stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> +  preFixup = ''
-> +    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
-> +
-> +  dontWrapGApps = true;
-> +
->    nativeBuildInputs = [
-> +    wrapGAppsHook
+@Artturin i think it's a nix flake bug
 
-```suggestion
-    wrapGAppsNoGuiHook
-```
+you can use `nix eval --raw .#pkgsCross.aarch64-multiplatform`
+
+this was fixed in newer nix https://nix.dev/manual/nix/2.23/release-notes/rl-2.22#other-changes

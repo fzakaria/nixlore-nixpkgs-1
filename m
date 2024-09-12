@@ -1,28 +1,28 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "waldman" <waldman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] Backport 339264 to release 24.05
-Date: Wed, 11 Sep 2024 23:16:06 +0000
-Message-ID: <340037.r2298895351@nixpkgs.nixlore.dev>
-In-Reply-To: <340037@nixpkgs.nixlore.dev>
-References: <340037@nixpkgs.nixlore.dev>
+Subject: Re: nsswitch.nix breaks internal DNS resolution for OpenVPN3
+Date: Thu, 12 Sep 2024 00:41:00 +0000
+Message-ID: <339836.c2345033505@nixpkgs.nixlore.dev>
+In-Reply-To: <339836@nixpkgs.nixlore.dev>
+References: <339836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340037#pullrequestreview-2298895351
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339836#issuecomment-2345033505
+X-GitHub-Login: waldman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Cool, got a better work-around than remount rw, find the file on `/nix/store`, edit it, remount read-only and then rinse and repeat on every `nix-switch rebuild`.
 
-LGTM
+For any one out-there that could find this useful... Just:
+```
+$ sudo -i
+# rm /etc/nsswitch.conf
+# cat /etc/static/nsswitch.conf > /etc/nswitch.conf
+```
 
-Result of `nixpkgs-review pr 340037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- k3s (k3s_1_30)
-- k3s_1_28
-- k3s_1_29
-- k3s_1_31
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Now, open `/etc/nswitch.conf` and edit it as you please, then:
+```
+# chattr +i /etc/nsswitch.conf
+```
+The command above will make the file immutable so new `nix-switch rebuild` will not overwrite it! =))

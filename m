@@ -1,22 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Layer-09" <Layer-09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1229 -> 3.0.1230
-Date: Thu, 12 Sep 2024 07:40:48 +0000
-Message-ID: <341321.c2345497994@nixpkgs.nixlore.dev>
-In-Reply-To: <341321@nixpkgs.nixlore.dev>
-References: <341321@nixpkgs.nixlore.dev>
+Subject: Package request: oryx
+Date: Thu, 12 Sep 2024 07:41:52 +0000
+Message-ID: <341336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341321#issuecomment-2345497994
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341336
+X-GitHub-Login: Layer-09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  4 packages built:
+TUI for sniffing network traffic using eBPF 
 
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+**Metadata**
+
+* homepage URL: https://github.com/pythops/oryx
+* source URL: https://github.com/pythops/oryx
+* license: gpl3Only
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341336

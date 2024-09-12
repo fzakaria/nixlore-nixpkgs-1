@@ -1,15 +1,17 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] easytier: init at 1.2.3
-Date: Thu, 12 Sep 2024 06:56:28 +0000
-Message-ID: <339616.c2345419119@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 09:53:47 +0000
+Message-ID: <339616.c2345799915@nixpkgs.nixlore.dev>
 In-Reply-To: <339616@nixpkgs.nixlore.dev>
 References: <339616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#issuecomment-2345419119
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339616#issuecomment-2345799915
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I need to do next?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1948

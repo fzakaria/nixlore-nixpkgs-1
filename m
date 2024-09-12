@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lxmf: 0.5.0 -> 0.5.1, python312Packages.nomadnet: 0.5.1 -> 0.5.2
-Date: Thu, 12 Sep 2024 08:05:01 +0000
-Message-ID: <341314.c2345547419@nixpkgs.nixlore.dev>
-In-Reply-To: <341314@nixpkgs.nixlore.dev>
-References: <341314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.1.8 -> 2024.2.4
+Date: Thu, 12 Sep 2024 08:07:10 +0000
+Message-ID: <341296.r2299529379@nixpkgs.nixlore.dev>
+In-Reply-To: <341296@nixpkgs.nixlore.dev>
+References: <341296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341314#issuecomment-2345547419
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341296#pullrequestreview-2299529379
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Diff LGTM
 
-- python311Packages.lxmf
-- python311Packages.lxmf.dist
-- python311Packages.nomadnet
-- python311Packages.nomadnet.dist
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
+Reviewed-by: drupol <drupol@users.noreply.github.com>

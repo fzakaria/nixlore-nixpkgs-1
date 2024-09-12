@@ -1,17 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musicpod: init at 1.11.0
-Date: Thu, 12 Sep 2024 17:28:59 +0000
-Message-ID: <341359.r2300975682@nixpkgs.nixlore.dev>
-In-Reply-To: <341359@nixpkgs.nixlore.dev>
-References: <341359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unicodeit: init at 0.7.5
+Date: Thu, 12 Sep 2024 17:29:12 +0000
+Message-ID: <341370.rc1757292965@nixpkgs.nixlore.dev>
+In-Reply-To: <341370.rc1757285071@nixpkgs.nixlore.dev>
+References: <341370@nixpkgs.nixlore.dev> <341370.rc1757285071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341359#pullrequestreview-2300975682
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341370#discussion_r1757292965
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/un/unicodeit/package.nix b/pkgs/by-name/un/unicodeit/package.nix
+> @@ -0,0 +1,5 @@
+> +{
 
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+This is the standard practice documented [in the nixpkgs manual], yes.
+
+[in the nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/#topythonapplication-function

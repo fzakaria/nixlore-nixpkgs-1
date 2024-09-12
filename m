@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/qemu-vm: force enable switch-to-configuration when installing bootloader
-Date: Thu, 12 Sep 2024 09:20:04 +0000
-Message-ID: <341288.rc1756479150@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 09:21:34 +0000
+Message-ID: <341288.rc1756482100@nixpkgs.nixlore.dev>
 In-Reply-To: <341288.rc1756329989@nixpkgs.nixlore.dev>
 References: <341288@nixpkgs.nixlore.dev> <341288.rc1756329989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341288#discussion_r1756479150
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341288#discussion_r1756482100
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    system.switch.enable = lib.mkIf shouldInstallBootloader true;
 
-Ok, my point was that being true by default in anything but NixOS tests on hydra there's no reason to require it explicitely.
+I understand that, but then we should probably assert here, because otherwise build-disk-image fails with a very non-obvious reason.

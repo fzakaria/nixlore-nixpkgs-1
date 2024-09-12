@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] byedpi: init at 0.13.1
-Date: Thu, 12 Sep 2024 02:34:14 +0000
-Message-ID: <336363.rc1756006397@nixpkgs.nixlore.dev>
-In-Reply-To: <336363.rc1725533461@nixpkgs.nixlore.dev>
-References: <336363@nixpkgs.nixlore.dev> <336363.rc1725533461@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 08:25:04 +0000
+Message-ID: <336363.rc1756383457@nixpkgs.nixlore.dev>
+In-Reply-To: <336363.rc1756005408@nixpkgs.nixlore.dev>
+References: <336363@nixpkgs.nixlore.dev> <336363.rc1756005408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336363#discussion_r1756006397
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336363#discussion_r1756383457
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/by/byedpi/package.nix b/pkgs/by-name/by/byedpi/package.nix
 > @@ -0,0 +1,35 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "byedpi";
-> +  version = "0.12";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "hufrea";
-> +    repo = "byedpi";
-> +    rev = "refs/tags/v${finalAttrs.version}";
+> +  meta = {
+> +    description = "SOCKS proxy server implementing some DPI bypass methods";
+> +    homepage = "https://github.com/hufrea/byedpi";
+> +    changelog = "https://github.com/hufrea/byedpi/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ averyanalex ];
+> +    platforms = lib.platforms.all;
 
-To differentiate with branches. Although imo fetching a branch is a stupid idea
+Yes, looks like it only supports linux and windows, thanks

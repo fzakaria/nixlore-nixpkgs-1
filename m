@@ -1,18 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_latest.prl-tools: 19.4.1-54985 -> 20.0.0-55653
-Date: Thu, 12 Sep 2024 11:55:08 +0000
-Message-ID: <341283.c2346085601@nixpkgs.nixlore.dev>
-In-Reply-To: <341283@nixpkgs.nixlore.dev>
-References: <341283@nixpkgs.nixlore.dev>
+Subject: Re: UKI direct boot
+Date: Thu, 12 Sep 2024 11:55:36 +0000
+Message-ID: <341357.c2346086483@nixpkgs.nixlore.dev>
+In-Reply-To: <341357@nixpkgs.nixlore.dev>
+References: <341357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341283#issuecomment-2346085601
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2346086483
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I've tested on my machine, and it seems like the following items in `nixos/modules/virtualisation/parallels-guest.nix` become unneeded after migrating to FUSE. Would you please drop them in the same PR?
+You could just use an [activation script](https://search.nixos.org/options?channel=unstable&show=system.userActivationScripts&from=0&size=50&sort=relevance&type=packages&query=activationScript) to add the boot entry via EFI variables if I get your question right here. 
 
-- The option `hardware.parallels.autoMountShares` (which is now always true)
-- The service `systemd.services.prlfsmountd` (`prlfsmountd` no longer stays in the background, and the service fails anyway, according to `systemctl status prlfsmountd.service`)
+I don't think this is something that upstream-NixOS should support, as most users will just have a boot menu. But feel free to open a PR adding such a hook if you think that this is useful.

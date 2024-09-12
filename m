@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/tests: don't include switch-to-configuration in DUT by default
-Date: Thu, 12 Sep 2024 04:13:20 +0000
-Message-ID: <340445.c2345232905@nixpkgs.nixlore.dev>
-In-Reply-To: <340445@nixpkgs.nixlore.dev>
-References: <340445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README.md: classify and add rules to the naming convention
+Date: Thu, 12 Sep 2024 06:11:03 +0000
+Message-ID: <340452.merged.1726121463@nixpkgs.nixlore.dev>
+In-Reply-To: <340452@nixpkgs.nixlore.dev>
+References: <340452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340445#issuecomment-2345232905
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340452
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/341288
+Merged into master as 8ef21e88b600a3a2f7403da0275d54dab1400fef.

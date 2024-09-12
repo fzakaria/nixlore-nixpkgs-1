@@ -1,15 +1,19 @@
 From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] immersed-vr: rename to immersed
-Date: Thu, 12 Sep 2024 23:50:04 +0000
-Message-ID: <341266.c2347423426@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 23:51:52 +0000
+Message-ID: <341266.r2301597446@nixpkgs.nixlore.dev>
 In-Reply-To: <341266@nixpkgs.nixlore.dev>
 References: <341266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341266#issuecomment-2347423426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341266#pullrequestreview-2301597446
 X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood. Sure, we should match the naming of other package managers.
+Approved.
+
+LGTM!!
+
+Reviewed-by: haruki7049 <haruki7049@users.noreply.github.com>

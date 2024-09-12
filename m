@@ -1,37 +1,28 @@
-From: "dainbow" <dainbow@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_or-tools_9.11_=E2=86=92_9.12?=
-Date: Thu, 12 Sep 2024 18:05:51 +0000
-Message-ID: <341428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
+Date: Thu, 12 Sep 2024 18:08:33 +0000
+Message-ID: <341414.rc1757346692@nixpkgs.nixlore.dev>
+In-Reply-To: <341414.patch.014acd08523e@nixpkgs.nixlore.dev>
+References: <341414@nixpkgs.nixlore.dev> <341414.patch.014acd08523e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341428
-X-GitHub-Login: dainbow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#discussion_r1757346692
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: or-tools
-- Latest released version:
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -128,18 +128,22 @@ let
+>      }
+>    ''));
+>  
+> +  mimeTypesConfig = toString (flip mapAttrsToList cfg.mimeTypes (mimeTypes: extension: ''
+> +    ${mimeTypes} ${concatStringsSep " " extension};
+> +  ''));
 
-- Current version on the unstable channel: 9.7
-- Current version on the stable/release channel: 9.4
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@andersk
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/341428
+```suggestion
+  mimeTypesConfig = lib.concatLines (flip mapAttrsToList cfg.mimeTypes (mimeType: extensions: ''
+    ${mimeType} ${concatStringsSep " " extensions};
+  ''));
+```

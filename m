@@ -1,47 +1,118 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dogecoin: restore
-Date: Thu, 12 Sep 2024 05:16:23 +0000
-Message-ID: <341302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "dogecoin, dogecoind: remove"
+Date: Thu, 12 Sep 2024 05:16:24 +0000
+Message-ID: <341302.patch.06967c24a673@nixpkgs.nixlore.dev>
+In-Reply-To: <341302@nixpkgs.nixlore.dev>
+References: <341302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341302/commits/06967c24a6736ddb0adf031d230d2cb0dab1a882
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 3f9a9a4ad6b3d83fa8182554be2a6ca854945a3d.
 ---
+ .../blockchains/dogecoin/default.nix          | 59 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  2 -
+ pkgs/top-level/all-packages.nix               |  7 +++
+ 3 files changed, 66 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/blockchains/dogecoin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341302
-base-commit: d756a97730aae98216702cfe3b2858beebfc5b44
+diff --git a/pkgs/applications/blockchains/dogecoin/default.nix b/pkgs/applications/blockchains/dogecoin/default.nix
+new file mode 100644
+index 000000000000..1c6a7212e2ed
+--- /dev/null
++++ b/pkgs/applications/blockchains/dogecoin/default.nix
+@@ -0,0 +1,59 @@
++{ lib, stdenv , fetchFromGitHub
++, pkg-config, autoreconfHook
++, db5, openssl, boost, zlib, miniupnpc, libevent
++, protobuf, qtbase ? null
++, wrapQtAppsHook ? null, qttools ? null, qmake ? null, qrencode
++, withGui, withUpnp ? true, withUtils ? true, withWallet ? true
++, withZmq ? true, zeromq, util-linux ? null, Cocoa ? null }:
++
++stdenv.mkDerivation rec {
++  pname = "dogecoin" + lib.optionalString (!withGui) "d";
++  version = "1.14.6";
++
++  src = fetchFromGitHub {
++    owner = "dogecoin";
++    repo = "dogecoin";
++    rev = "v${version}";
++    sha256 = "sha256-PmbmmA2Mq07dwB3cI7A9c/ewtu0I+sWvQT39Yekm/sU=";
++  };
++
++  preConfigure = lib.optionalString withGui ''
++    export LRELEASE=${lib.getDev qttools}/bin/lrelease
++  '';
++
++  nativeBuildInputs = [ pkg-config autoreconfHook util-linux ]
++    ++ lib.optionals withGui [ wrapQtAppsHook qttools ];
++
++  buildInputs = [ openssl protobuf boost zlib libevent ]
++    ++ lib.optionals withGui [ qtbase qrencode ]
++    ++ lib.optionals withUpnp [ miniupnpc ]
++    ++ lib.optionals withWallet [ db5 ]
++    ++ lib.optionals withZmq [ zeromq ]
++    ++ lib.optionals stdenv.isDarwin [ Cocoa ];
++
++  configureFlags = [
++    "--with-incompatible-bdb"
++    "--with-boost-libdir=${boost.out}/lib"
++  ] ++ lib.optionals (!withGui) [ "--with-gui=no" ]
++    ++ lib.optionals (!withUpnp) [ "--without-miniupnpc" ]
++    ++ lib.optionals (!withUtils) [ "--without-utils" ]
++    ++ lib.optionals (!withWallet) [ "--disable-wallet" ]
++    ++ lib.optionals (!withZmq) [ "--disable-zmq" ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Wow, such coin, much shiba, very rich";
++    longDescription = ''
++      Dogecoin is a decentralized, peer-to-peer digital currency that
++      enables you to easily send money online. Think of it as "the
++      internet currency."
++      It is named after a famous Internet meme, the "Doge" - a Shiba Inu dog.
++    '';
++    homepage = "https://www.dogecoin.com/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ edwtjo offline ];
++    platforms = platforms.unix;
++    broken = true;
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9c7df2a52020..c713e4110cbe 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -341,8 +341,6 @@ mapAliases ({
+   docker-machine-kvm = throw "'docker-machine-kvm' has been removed, because 'docker-machine' was archived upstream and removed"; # Added 2023-12-27
+   docker-machine-xhyve = throw "'docker-machine-xhyve' has been removed, because 'docker-machine' was archived upstream and removed"; # Added 2023-12-27
+   docker-proxy = throw "`docker-proxy` has been merged to the main repo of Moby since Docker 22.06"; # Added 2024-03-14
+-  dogecoin = throw "'dogecoin' has been removed, as it was broken and unmaintained"; # Added 2024-03-11
+-  dogecoind = throw "'dogecoind' has been removed, as it was broken and unmaintained"; # Added 2024-03-11
+   dolphin-emu-beta = dolphin-emu; # Added 2023-02-11
+   dolphinEmu = dolphin-emu; # Added 2021-11-10
+   dolphinEmuMaster = dolphin-emu-beta; # Added 2021-11-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c12c64eac07b..7613cdbf4c76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34821,6 +34821,13 @@ with pkgs;
+   dcrd = callPackage ../applications/blockchains/dcrd { };
+   dcrwallet = callPackage ../applications/blockchains/dcrwallet { };
+ 
++  dogecoin  = libsForQt5.callPackage ../applications/blockchains/dogecoin {
++    withGui = true;
++  };
++  dogecoind = callPackage ../applications/blockchains/dogecoin {
++    withGui = false;
++  };
++
+   eclair = callPackage ../applications/blockchains/eclair { };
+ 
+   electrs = callPackage ../applications/blockchains/electrs {

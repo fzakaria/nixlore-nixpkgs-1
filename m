@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gina-vim: rename plugin to fix alias
-Date: Thu, 12 Sep 2024 08:25:14 +0000
-Message-ID: <341309.c2345592351@nixpkgs.nixlore.dev>
-In-Reply-To: <341309@nixpkgs.nixlore.dev>
-References: <341309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immersed-vr: rename to immersed
+Date: Thu, 12 Sep 2024 08:29:29 +0000
+Message-ID: <341266.c2345609756@nixpkgs.nixlore.dev>
+In-Reply-To: <341266@nixpkgs.nixlore.dev>
+References: <341266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341309#issuecomment-2345592351
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341266#issuecomment-2345609756
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gina recommends https://github.com/lambdalisue/vim-gin as an alternative. I dont think we package it and it is using deno, I am not sure how easy it's to add. Till then maybe we can keep gina. It might be deprecated but doesn't mean it's broken yet.
+Are you saying that only the immersed-vr package in nixpkgs is not named immersed compared to other package managers?

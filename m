@@ -1,15 +1,15 @@
-From: "Tritlo" <Tritlo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doc: NixOS manual does not mention that secure boot must be disabled for ISOs to boot
-Date: Thu, 12 Sep 2024 11:39:22 +0000
-Message-ID: <341310.c2346056104@nixpkgs.nixlore.dev>
-In-Reply-To: <341310@nixpkgs.nixlore.dev>
-References: <341310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.19.2 -> 0.19.3
+Date: Thu, 12 Sep 2024 11:39:24 +0000
+Message-ID: <341305.merged.1726141164@nixpkgs.nixlore.dev>
+In-Reply-To: <341305@nixpkgs.nixlore.dev>
+References: <341305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341310#issuecomment-2346056104
-X-GitHub-Login: Tritlo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341305
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's probably it! There's no mention of this in the manual though.
+Merged into master as 4b99e902fb8f58d27a4c41cce94c4ad89aaced9b.

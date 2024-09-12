@@ -1,28 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 5.0.1 -> 6.0.0
-Date: Thu, 12 Sep 2024 14:59:55 +0000
-Message-ID: <341155.c2346543836@nixpkgs.nixlore.dev>
-In-Reply-To: <341155@nixpkgs.nixlore.dev>
-References: <341155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/virtualisation: add shared options, merge various diskSize options
+Date: Thu, 12 Sep 2024 15:05:23 +0000
+Message-ID: <341058.c2346558361@nixpkgs.nixlore.dev>
+In-Reply-To: <341058@nixpkgs.nixlore.dev>
+References: <341058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341155#issuecomment-2346543836
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341058#issuecomment-2346558361
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- maestral (python312Packages.maestral)
-- maestral-gui
-- maestral-gui.dist
-- maestral.dist (python312Packages.maestral.dist)
-- python311Packages.desktop-notifier
-- python311Packages.desktop-notifier.dist
-- python311Packages.maestral
-- python311Packages.maestral.dist
-- python312Packages.desktop-notifier
-- python312Packages.desktop-notifier.dist
+@arianvp do you want to test those changes for the AWS AMIs before we merge?

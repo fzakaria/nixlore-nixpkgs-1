@@ -1,19 +1,42 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.optree: 0.11.0 -> 0.12.1
-Date: Thu, 12 Sep 2024 16:33:24 +0000
-Message-ID: <341267.r2300864118@nixpkgs.nixlore.dev>
-In-Reply-To: <341267@nixpkgs.nixlore.dev>
-References: <341267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] chromedriver,{ungoogled-,}chromium: 128.0.6613.119-1 -> 128.0.6613.137-1
+Date: Thu, 12 Sep 2024 16:34:44 +0000
+Message-ID: <341360.c2346762423@nixpkgs.nixlore.dev>
+In-Reply-To: <341360@nixpkgs.nixlore.dev>
+References: <341360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341267#pullrequestreview-2300864118
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341360#issuecomment-2346762423
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 341360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As the person that requested the backport, +1
+  24 packages built:
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback

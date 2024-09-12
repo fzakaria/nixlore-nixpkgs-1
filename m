@@ -1,27 +1,15 @@
-From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byedpi: init at 0.13.1
-Date: Thu, 12 Sep 2024 08:25:04 +0000
-Message-ID: <336363.rc1756383457@nixpkgs.nixlore.dev>
-In-Reply-To: <336363.rc1756005408@nixpkgs.nixlore.dev>
-References: <336363@nixpkgs.nixlore.dev> <336363.rc1756005408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmaxminddb: 1.10.0 -> 1.11.0
+Date: Thu, 12 Sep 2024 23:51:57 +0000
+Message-ID: <336461.merged.1726185117@nixpkgs.nixlore.dev>
+In-Reply-To: <336461@nixpkgs.nixlore.dev>
+References: <336461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336363#discussion_r1756383457
-X-GitHub-Login: AveryanAlex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336461
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/by/byedpi/package.nix b/pkgs/by-name/by/byedpi/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "SOCKS proxy server implementing some DPI bypass methods";
-> +    homepage = "https://github.com/hufrea/byedpi";
-> +    changelog = "https://github.com/hufrea/byedpi/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ averyanalex ];
-> +    platforms = lib.platforms.all;
-
-Yes, looks like it only supports linux and windows, thanks
+Merged into staging as 8d89a8c82c81a0f2eeded7adf876e353af5ff991.

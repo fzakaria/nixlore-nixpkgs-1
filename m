@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_{14,15,16,17}.lldb: use SWIG 4; swig3: drop
-Date: Thu, 12 Sep 2024 17:11:46 +0000
-Message-ID: <341384.c2346829131@nixpkgs.nixlore.dev>
-In-Reply-To: <341384@nixpkgs.nixlore.dev>
-References: <341384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 128.0.6613.113 -> 128.0.6613.137
+Date: Thu, 12 Sep 2024 17:14:35 +0000
+Message-ID: <341365.merged.1726161275@nixpkgs.nixlore.dev>
+In-Reply-To: <341365@nixpkgs.nixlore.dev>
+References: <341365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341384#issuecomment-2346829131
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341365
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to include the LLDB patches for Swift too; building that locally on `x86_64-darwin`. I hate Swift’s LLVM thing…
+Merged into master as b6050e73492a4d129b5fd3cb757804a918a9665e.

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocom: support aarch64 darwin high baud rate
-Date: Thu, 12 Sep 2024 12:57:01 +0000
-Message-ID: <341287.r2300225077@nixpkgs.nixlore.dev>
-In-Reply-To: <341287@nixpkgs.nixlore.dev>
-References: <341287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ms-active-directory: 1.14.0 -> 1.14.1
+Date: Thu, 12 Sep 2024 12:57:09 +0000
+Message-ID: <341323.merged.1726145829@nixpkgs.nixlore.dev>
+In-Reply-To: <341323@nixpkgs.nixlore.dev>
+References: <341323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341287#pullrequestreview-2300225077
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341323
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM in principle. The upstream repository hasn’t been touched in 6 years and this commit has been merged into the https://gitlab.com/wsakernel/picocom fork. Fedora, OpenSUSE, and Buildroot have switched to the fork; perhaps we should too in lieu of potentially adding patches forever.
+Merged into master as 1faf732abcc04e897d2a0e79c4f946d90e1a6575.

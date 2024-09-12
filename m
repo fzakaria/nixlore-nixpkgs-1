@@ -1,22 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dogecoin: restore
-Date: Thu, 12 Sep 2024 13:33:13 +0000
-Message-ID: <341302.r2300328417@nixpkgs.nixlore.dev>
-In-Reply-To: <341302@nixpkgs.nixlore.dev>
-References: <341302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flitter: unstable-2020-10-05 -> 1.0.0
+Date: Thu, 12 Sep 2024 13:36:08 +0000
+Message-ID: <341162.c2346305984@nixpkgs.nixlore.dev>
+In-Reply-To: <341162@nixpkgs.nixlore.dev>
+References: <341162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341302#pullrequestreview-2300328417
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341162#issuecomment-2346305984
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+darwin ofborg fails. Interestingly, hydra does not list a single darwin build of flitter since 2022 due to it [depending python3.9 pyinput](https://hydra.nixos.org/build/178368303) which is broken on darwin.
 
-Thanks for the PR.
-
-1. Can you please adjust the PR title, it should be: `dogecoin: init at <version>`
-2. Can you fix the minor comments I added?
-3. Make sure the PR only contains 1 single commit
-4. Fix the commit log message and PR title according to the contributors guidelines
+Now that ocaml is removed it will likely try to build the darwin version again, please either fix the darwin build, remove darwin from supported platforms, or mark darwin as broken.

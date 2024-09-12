@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/generic-extlinux-compatible: add mirroredBoots option
-Date: Thu, 12 Sep 2024 15:39:31 +0000
-Message-ID: <335131.c2346636259@nixpkgs.nixlore.dev>
-In-Reply-To: <335131@nixpkgs.nixlore.dev>
-References: <335131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
+Date: Thu, 12 Sep 2024 19:13:26 +0000
+Message-ID: <335482.c2347052217@nixpkgs.nixlore.dev>
+In-Reply-To: <335482@nixpkgs.nixlore.dev>
+References: <335482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335131#issuecomment-2346636259
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335482#issuecomment-2347052217
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 did you have some time to test it yet?
+If 5.15 is not supported upstream, we can either do so here as well, or package two versions. I'm leaning towards the former.

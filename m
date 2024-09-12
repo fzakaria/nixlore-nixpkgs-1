@@ -1,22 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: force enable switch-to-configuration when installing bootloader
-Date: Thu, 12 Sep 2024 07:54:20 +0000
-Message-ID: <341288.rc1756332169@nixpkgs.nixlore.dev>
-In-Reply-To: <341288.rc1756329989@nixpkgs.nixlore.dev>
-References: <341288@nixpkgs.nixlore.dev> <341288.rc1756329989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240911 -> 1.0.2.20240912
+Date: Thu, 12 Sep 2024 07:54:33 +0000
+Message-ID: <341315.c2345524951@nixpkgs.nixlore.dev>
+In-Reply-To: <341315@nixpkgs.nixlore.dev>
+References: <341315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341288#discussion_r1756332169
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341315#issuecomment-2345524951
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -1264,6 +1266,7 @@ in
->          (isEnabled "OVERLAY_FS")
->        ];
->  
-> +    system.switch.enable = lib.mkIf shouldInstallBootloader true;
+Result of `nixpkgs-review pr 341315` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, because it could be disabled for any other reason and would still be needed here.
+  4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

@@ -1,27 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: timescaledb 2.14.2
-Date: Thu, 12 Sep 2024 16:46:32 +0000
-Message-ID: <341408.c2346783625@nixpkgs.nixlore.dev>
-In-Reply-To: <341408@nixpkgs.nixlore.dev>
-References: <341408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_latest.prl-tools: 19.4.1-54985 -> 20.0.0-55653
+Date: Thu, 12 Sep 2024 16:49:03 +0000
+Message-ID: <341283.c2346788608@nixpkgs.nixlore.dev>
+In-Reply-To: <341283@nixpkgs.nixlore.dev>
+References: <341283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341408#issuecomment-2346783625
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341283#issuecomment-2346788608
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I hope it's ok to tag you)
+> Thanks! I've tested on my machine, and it seems like the following items in `nixos/modules/virtualisation/parallels-guest.nix` become unneeded after migrating to FUSE. Would you please drop them in the same PR?
+> 
+> * The option `hardware.parallels.autoMountShares` (which is now always true)
+> * The service `systemd.services.prlfsmountd` (`prlfsmountd` no longer stays in the background, and the service fails anyway, according to `systemctl status prlfsmountd.service`)
 
-Given the following output....
+Thanks. I have made the following updates to `parallels-guest`:
 
-```
-       > CMake Error at CMakeLists.txt:334 (message):
-       >   Could not parse PostgreSQL version The real pg_config can be found in the
-       >   -dev output.
-```
-
-... yes, because I introduced that error message.
-
-Will look into what happens there.
+- Removed option `autoMountShares` and service definition of `prlfsmountd`.
+- Added backward compatibility for removed options.

@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mailchecker: 6.0.8 -> 6.0.9
-Date: Thu, 12 Sep 2024 07:04:55 +0000
-Message-ID: <341319.patch.f0227af9cf26@nixpkgs.nixlore.dev>
-In-Reply-To: <341319@nixpkgs.nixlore.dev>
-References: <341319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.10.7-zen1 -> 6.10.9-zen1; linuxKernel.kernels.linux_lqx: 6.10.6-lqx1 -> 6.10.9-lqx1
+Date: Thu, 12 Sep 2024 07:05:00 +0000
+Message-ID: <341136.c2345433203@nixpkgs.nixlore.dev>
+In-Reply-To: <341136@nixpkgs.nixlore.dev>
+References: <341136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341319/commits/f0227af9cf26fb398f688d6427afe6a0531bea7f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341136#issuecomment-2345433203
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FGRibreau/mailchecker/blob/v6.0.9/CHANGELOG.md
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index 1ade04030dc1..06aabd241b55 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "6.0.8";
-+  version = "6.0.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3Og42v2DAquCPvzL6sRnKbs5nZuAO2AWa+UkltWR43Y=";
-+    hash = "sha256-8X6Qf/5vb67cJD9X6wyclR9h3smvjpaSLB3NCTOJuI0=";
-   };
- 
-   build-system = [ setuptools ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-341136-to-release-24.05 origin/release-24.05
+cd .worktree/backport-341136-to-release-24.05
+git switch --create backport-341136-to-release-24.05
+git cherry-pick -x 160e68227e20f07de71f341454e42f2076ea1190
+```

@@ -1,55 +1,265 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpi-imager: migrate to pkgs/by-name, reformat with nixfmt-rfc-style, migrate to qt6
-Date: Thu, 12 Sep 2024 17:59:56 +0000
-Message-ID: <341427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpi-imager: migrate to pkgs/by-name and reformat with nixfmt-rfc-style
+Date: Thu, 12 Sep 2024 17:59:57 +0000
+Message-ID: <341427.patch.fc61ce1f8ccd@nixpkgs.nixlore.dev>
+In-Reply-To: <341427@nixpkgs.nixlore.dev>
+References: <341427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341427/commits/fc61ce1f8ccd9134b5cd8a2aba6591c918bdf5a5
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Migrate to pkgs/by-name
-* Reformat with nixfmt-rfc-style
-
-Notes:
-* This PR is here to prepare work for v1.9 upgrade
-* Looks like Qt6 does not work correctly with rpi-imager (nothing appears in "choose OS/devices" windows)
-* I think we should get rid of the bundled dependencies (curl, xz, libarchive, ...) in src/dependencies and use Nix packages instead (but we need to patch source files)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/rp/rpi-imager/lsblkCheckFix.patch | 16 ++++
+ pkgs/by-name/rp/rpi-imager/package.nix        | 86 +++++++++++++++++++
+ pkgs/tools/misc/rpi-imager/default.nix        | 84 ------------------
+ .../tools/misc/rpi-imager/lsblkCheckFix.patch | 16 ----
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 102 insertions(+), 102 deletions(-)
+ create mode 100644 pkgs/by-name/rp/rpi-imager/lsblkCheckFix.patch
+ create mode 100644 pkgs/by-name/rp/rpi-imager/package.nix
+ delete mode 100644 pkgs/tools/misc/rpi-imager/default.nix
+ delete mode 100644 pkgs/tools/misc/rpi-imager/lsblkCheckFix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341427
-base-commit: 7d043503327e7f119330af5a48e4d827cd954b9e
+diff --git a/pkgs/by-name/rp/rpi-imager/lsblkCheckFix.patch b/pkgs/by-name/rp/rpi-imager/lsblkCheckFix.patch
+new file mode 100644
+index 000000000000..aa4fdeecfdb0
+--- /dev/null
++++ b/pkgs/by-name/rp/rpi-imager/lsblkCheckFix.patch
+@@ -0,0 +1,16 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 170ce7a..063a137 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -332,11 +332,6 @@ else()
++         if (NOT LSBLK)
++             message(FATAL_ERROR "Unable to locate lsblk (used for disk enumeration)")
++         endif()
++-
++-        execute_process(COMMAND "${LSBLK}" "--json" OUTPUT_QUIET RESULT_VARIABLE ret)
++-        if (ret EQUAL "1")
++-            message(FATAL_ERROR "util-linux package too old. lsblk does not support --json (used for disk enumeration)")
++-        endif()
++     endif()
++
++     configure_file(
+diff --git a/pkgs/by-name/rp/rpi-imager/package.nix b/pkgs/by-name/rp/rpi-imager/package.nix
+new file mode 100644
+index 000000000000..ad04c817d5eb
+--- /dev/null
++++ b/pkgs/by-name/rp/rpi-imager/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  curl,
++  fetchFromGitHub,
++  libarchive,
++  nix-update-script,
++  pkg-config,
++  qt5,
++  testers,
++  util-linux,
++  xz,
++  enableTelemetry ? false,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rpi-imager";
++  version = "1.8.5";
++
++  src = fetchFromGitHub {
++    owner = "raspberrypi";
++    repo = "rpi-imager";
++    rev = "refs/tags/v${finalAttrs.version}";
++    sha256 = "sha256-JrotKMyAgQO3Y5RsFAar9N5/wDpWiBcy8RfvBWDiJMs=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/src";
++
++  # By default, the builder checks for JSON support in lsblk by running "lsblk --json",
++  # but that throws an error, as /sys/dev doesn't exist in the sandbox.
++  # This patch removes the check.
++  patches = [ ./lsblkCheckFix.patch ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt5.wrapQtAppsHook
++    util-linux
++  ];
++
++  buildInputs =
++    [
++      curl
++      libarchive
++      qt5.qtbase
++      qt5.qtdeclarative
++      qt5.qtgraphicaleffects
++      qt5.qtquickcontrols2
++      qt5.qtsvg
++      qt5.qttools
++      xz
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      qt5.qtwayland
++    ];
++
++  # Disable telemetry and update check.
++  cmakeFlags = lib.optionals (!enableTelemetry) [
++    "-DENABLE_CHECK_VERSION=OFF"
++    "-DENABLE_TELEMETRY=OFF"
++  ];
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "QT_QPA_PLATFORM=offscreen rpi-imager --version";
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Raspberry Pi Imaging Utility";
++    homepage = "https://github.com/raspberrypi/rpi-imager/";
++    changelog = "https://github.com/raspberrypi/rpi-imager/releases/tag/v${finalAttrs.version}";
++    license = licenses.asl20;
++    mainProgram = "rpi-imager";
++    maintainers = with maintainers; [
++      ymarkus
++      anthonyroussel
++    ];
++    platforms = platforms.all;
++    # does not build on darwin
++    broken = stdenv.isDarwin;
++  };
++})
+diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
+deleted file mode 100644
+index 2a68d92b9c13..000000000000
+--- a/pkgs/tools/misc/rpi-imager/default.nix
++++ /dev/null
+@@ -1,84 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, wrapQtAppsHook
+-, cmake
+-, pkg-config
+-, util-linux
+-, curl
+-, libarchive
+-, qtbase
+-, qtdeclarative
+-, qtsvg
+-, qttools
+-, qtquickcontrols2
+-, qtgraphicaleffects
+-, xz
+-, testers
+-, nix-update-script
+-, enableTelemetry ? false
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "rpi-imager";
+-  version = "1.8.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "raspberrypi";
+-    repo = "rpi-imager";
+-    rev = "refs/tags/v${finalAttrs.version}";
+-    sha256 = "sha256-JrotKMyAgQO3Y5RsFAar9N5/wDpWiBcy8RfvBWDiJMs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    util-linux
+-    wrapQtAppsHook
+-  ];
+-
+-  # Disable telemetry and update check.
+-  cmakeFlags = lib.optionals (!enableTelemetry) [
+-    "-DENABLE_CHECK_VERSION=OFF"
+-    "-DENABLE_TELEMETRY=OFF"
+-  ];
+-
+-  buildInputs = [
+-    curl
+-    libarchive
+-    qtbase
+-    qtdeclarative
+-    qtsvg
+-    qttools
+-    qtquickcontrols2
+-    qtgraphicaleffects
+-    xz
+-  ];
+-
+-  sourceRoot = "${finalAttrs.src.name}/src";
+-
+-  /* By default, the builder checks for JSON support in lsblk by running "lsblk --json",
+-    but that throws an error, as /sys/dev doesn't exist in the sandbox.
+-    This patch removes the check. */
+-  patches = [ ./lsblkCheckFix.patch ];
+-
+-  passthru = {
+-    tests.version = testers.testVersion {
+-      package = finalAttrs.finalPackage;
+-      command = "QT_QPA_PLATFORM=offscreen rpi-imager --version";
+-    };
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Raspberry Pi Imaging Utility";
+-    homepage = "https://github.com/raspberrypi/rpi-imager/";
+-    changelog = "https://github.com/raspberrypi/rpi-imager/releases/tag/v${finalAttrs.version}";
+-    license = licenses.asl20;
+-    mainProgram = "rpi-imager";
+-    maintainers = with maintainers; [ ymarkus anthonyroussel ];
+-    platforms = platforms.all;
+-    # does not build on darwin
+-    broken = stdenv.isDarwin;
+-  };
+-})
+diff --git a/pkgs/tools/misc/rpi-imager/lsblkCheckFix.patch b/pkgs/tools/misc/rpi-imager/lsblkCheckFix.patch
+deleted file mode 100644
+index aa4fdeecfdb0..000000000000
+--- a/pkgs/tools/misc/rpi-imager/lsblkCheckFix.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 170ce7a..063a137 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -332,11 +332,6 @@ else()
+-         if (NOT LSBLK)
+-             message(FATAL_ERROR "Unable to locate lsblk (used for disk enumeration)")
+-         endif()
+--
+--        execute_process(COMMAND "${LSBLK}" "--json" OUTPUT_QUIET RESULT_VARIABLE ret)
+--        if (ret EQUAL "1")
+--            message(FATAL_ERROR "util-linux package too old. lsblk does not support --json (used for disk enumeration)")
+--        endif()
+-     endif()
+-
+-     configure_file(
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd5e3b427ba9..2c9708b3c6fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12144,8 +12144,6 @@ with pkgs;
+ 
+   rpPPPoE = callPackage ../tools/networking/rp-pppoe { };
+ 
+-  rpi-imager = libsForQt5.callPackage ../tools/misc/rpi-imager { };
+-
+   rpiboot = callPackage ../development/misc/rpiboot { };
+ 
+   rpm = callPackage ../tools/package-management/rpm {

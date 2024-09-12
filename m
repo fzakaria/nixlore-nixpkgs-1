@@ -1,12 +1,12 @@
 From: "jatcwang" <jatcwang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] instant-scala: init at 0.1.0
-Date: Thu, 12 Sep 2024 19:10:25 +0000
-Message-ID: <337451.rc1757428756@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 20:02:45 +0000
+Message-ID: <337451.rc1757506482@nixpkgs.nixlore.dev>
 In-Reply-To: <337451.rc1743702845@nixpkgs.nixlore.dev>
 References: <337451@nixpkgs.nixlore.dev> <337451.rc1743702845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1757428756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1757506482
 X-GitHub-Login: jatcwang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  
 > +  propagateBuildInputs = [
 
-The idea is that any downsteram packages (if any) that uses instant-scala will require bash & scala-cli to run anyway.
-
-(If I'm understanding it right.. Basing my interpretation off https://gist.github.com/CMCDragonkai/45359ee894bc0c7f90d562c4841117b5)
+I have changed it to buildInputs for now but keen to learn which way is correct based on what this script (instant-scala) is doing.

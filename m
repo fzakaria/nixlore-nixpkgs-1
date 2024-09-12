@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: fix darwin build
-Date: Thu, 12 Sep 2024 10:48:22 +0000
-Message-ID: <341206.c2345952416@nixpkgs.nixlore.dev>
-In-Reply-To: <341206@nixpkgs.nixlore.dev>
-References: <341206@nixpkgs.nixlore.dev>
+Subject: Re: UKI direct boot
+Date: Thu, 12 Sep 2024 10:48:40 +0000
+Message-ID: <341357.c2345954829@nixpkgs.nixlore.dev>
+In-Reply-To: <341357@nixpkgs.nixlore.dev>
+References: <341357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341206#issuecomment-2345952416
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2345954829
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> and older ones could be accessible using boot from file functionality in firmware
+
+The kernel requires the `init=` argument pointing to the required system generation.

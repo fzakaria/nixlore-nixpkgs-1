@@ -1,38 +1,26 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shattered-pixel-dungeon: 2.4.2 -> 2.5.0
-Date: Thu, 12 Sep 2024 15:05:55 +0000
-Message-ID: <341401.patch.50d30adedbd0@nixpkgs.nixlore.dev>
-In-Reply-To: <341401@nixpkgs.nixlore.dev>
-References: <341401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Chicken: fix env vars
+Date: Thu, 12 Sep 2024 15:08:57 +0000
+Message-ID: <341237.rc1757073246@nixpkgs.nixlore.dev>
+In-Reply-To: <341237.rc1756719267@nixpkgs.nixlore.dev>
+References: <341237@nixpkgs.nixlore.dev> <341237.rc1756719267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341401/commits/50d30adedbd03f4bd51f13e2c94dbb6146bdf237
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237#discussion_r1757073246
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/shattered-pixel-dungeon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
+> @@ -66,6 +66,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      command = "csi -version";
+>    };
+>  
+> +  postInstall = ''
+> +    for f in $out/bin/*
+> +    do
+> +      wrapProgram $f \
+> +        --prefix CHICKEN_REPOSITORY_PATH : "$out/lib/chicken/${toString finalAttrs.binaryVersion}:$CHICKEN_REPOSITORY_PATH" \
 
-diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
-index f5a8ceb20984..0de47544df89 100644
---- a/pkgs/games/shattered-pixel-dungeon/default.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/default.nix
-@@ -5,13 +5,13 @@
- 
- callPackage ./generic.nix rec {
-   pname = "shattered-pixel-dungeon";
--  version = "2.4.2";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "00-Evan";
-     repo = "shattered-pixel-dungeon";
-     rev = "v${version}";
--    hash = "sha256-1msmjKDEd/pFMqLB4vJgR6GPC9z4CnNew2hlemLw2d0=";
-+    hash = "sha256-G/g84Jl+jkmvxmQtCIPHsW9vHi3FPKt7A087SkVxNVE=";
-   };
- 
-   depsPath = ./deps.json;
+I misunderstood what's happening here.  The `$CHICKEN_REPOSITORY_PATH` on the right is evaluated at build time, and appears to be unset when building chicken.  So I think it's redundant right now.  In theory it would propagate that variable if it was set, but I'm not sure that's a good idea anyway.

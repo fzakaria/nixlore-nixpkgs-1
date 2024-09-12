@@ -1,25 +1,37 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "dainbow" <dainbow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] picocom: switch to maintained fork; linenoise: use `fixDarwinDylibNames`
-Date: Thu, 12 Sep 2024 18:04:13 +0000
-Message-ID: <341391.c2346928159@nixpkgs.nixlore.dev>
-In-Reply-To: <341391@nixpkgs.nixlore.dev>
-References: <341391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_or-tools_9.11_=E2=86=92_9.12?=
+Date: Thu, 12 Sep 2024 18:05:51 +0000
+Message-ID: <341428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341391#issuecomment-2346928159
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341428
+X-GitHub-Login: dainbow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: or-tools
+- Latest released version:
 
-  1 package failed to build:
+- Current version on the unstable channel: 9.7
+- Current version on the stable/release channel: 9.4
 
-- nemu
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  1 package built:
+**Notify maintainers**
 
-- picocom
+@andersk
 
-nemu failure also on master: https://hydra.nixos.org/build/271919298
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341428

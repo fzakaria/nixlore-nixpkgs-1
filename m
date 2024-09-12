@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.icalevents: 0.1.27 -> 0.1.28
-Date: Thu, 12 Sep 2024 01:48:07 +0000
-Message-ID: <340804.c2345092161@nixpkgs.nixlore.dev>
-In-Reply-To: <340804@nixpkgs.nixlore.dev>
-References: <340804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk_2: 2.13.0 -> 2.14.0
+Date: Thu, 12 Sep 2024 02:28:08 +0000
+Message-ID: <340812.merged.1726108088@nixpkgs.nixlore.dev>
+In-Reply-To: <340812@nixpkgs.nixlore.dev>
+References: <340812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340804#issuecomment-2345092161
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340812
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke home-assistant-custom-components.waste_collection_schedule: https://github.com/mampfes/hacs_waste_collection_schedule/issues/2643
-fixed in https://github.com/NixOS/nixpkgs/pull/341281
+Merged into master as 604151b9dba6c6000cb558cc19c171ec1378bcb6.

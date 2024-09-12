@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocom: support aarch64 darwin high baud rate
-Date: Thu, 12 Sep 2024 12:55:41 +0000
-Message-ID: <341287.rc1756808079@nixpkgs.nixlore.dev>
-In-Reply-To: <341287.patch.0c17f4283a18@nixpkgs.nixlore.dev>
-References: <341287@nixpkgs.nixlore.dev> <341287.patch.0c17f4283a18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mailchecker: 6.0.8 -> 6.0.9
+Date: Thu, 12 Sep 2024 12:56:13 +0000
+Message-ID: <341319.merged.1726145773@nixpkgs.nixlore.dev>
+In-Reply-To: <341319@nixpkgs.nixlore.dev>
+References: <341319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341287#discussion_r1756808079
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341319
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/picocom/default.nix b/pkgs/tools/misc/picocom/default.nix
-> @@ -18,6 +19,15 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  patches = [
-> +    # support high baud rates on Apple arm64 processor
-> +    # https://github.com/npat-efault/picocom/pull/129
-> +    (fetchpatch {
-> +      url = "https://github.com/npat-efault/picocom/commit/f806bf28266cccdb75ba89d754de8d8fa64c6127.patch";
-> +      hash = "sha256-shAJHr0sgzGu7LInP1d9NXPA1A8uXr0RUQOgsH6JYQw=";
-> +    })
-
-If we want to stick with patching instead of moving to the active fork, we should vendor this in the repository (see https://github.com/NixOS/nixpkgs/pull/341131#discussion_r1753046220 for rationale).
+Merged into master as a480fb381ad313604d7479423c4354cb35296a36.

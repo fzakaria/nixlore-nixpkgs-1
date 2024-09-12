@@ -1,54 +1,30 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python311Packages.osprofiler: 4.1.0 -> 4.2.0
-Date: Thu, 12 Sep 2024 18:32:24 +0000
-Message-ID: <341431.patch.aba2d9e6ee6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python311Packages.osprofiler: add meta.mainProgram
+Date: Thu, 12 Sep 2024 18:32:25 +0000
+Message-ID: <341431.patch.008e8512579b@nixpkgs.nixlore.dev>
 In-Reply-To: <341431@nixpkgs.nixlore.dev>
 References: <341431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341431/commits/aba2d9e6ee6e9407f70243004ae931f95e01ddd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341431/commits/008e8512579bd1e5b2b86b8d9d61ef2d0866f8c3
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/osprofiler/compare/4.1.0...4.2.0
 ---
- pkgs/development/python-modules/osprofiler/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/osprofiler/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/osprofiler/default.nix b/pkgs/development/python-modules/osprofiler/default.nix
-index 546d7e5fedf6..efcf777fd8a0 100644
+index efcf777fd8a0..01c8c09f1c15 100644
 --- a/pkgs/development/python-modules/osprofiler/default.nix
 +++ b/pkgs/development/python-modules/osprofiler/default.nix
-@@ -4,6 +4,7 @@
-   fetchPypi,
-   netaddr,
-   oslo-concurrency,
-+  oslo-config,
-   oslo-serialization,
-   oslo-utils,
-   prettytable,
-@@ -14,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "osprofiler";
--  version = "4.1.0";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-V4N7YgWBsTREouIFZHddT8c+/2fHiIr5mUftWC/lFLA=";
-+    hash = "sha256-bdHEviZFqPJBIQVdpbtGFojcr8fmtNS6vA7xumaQJ4E=";
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+     description = "OpenStack Library to profile request between all involved services";
+     homepage = "https://opendev.org/openstack/osprofiler/";
+     license = licenses.asl20;
++    mainProgram = "osprofiler";
+     maintainers = teams.openstack.members;
    };
- 
-   build-system = [ setuptools ];
-@@ -27,6 +28,7 @@ buildPythonPackage rec {
-   dependencies = [
-     netaddr
-     oslo-concurrency
-+    oslo-config
-     oslo-serialization
-     oslo-utils
-     prettytable
+ }

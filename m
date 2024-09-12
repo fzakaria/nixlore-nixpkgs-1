@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "sawshep" <sawshep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gina-vim: rename plugin to fix alias
-Date: Thu, 12 Sep 2024 14:02:42 +0000
-Message-ID: <341309.c2346392958@nixpkgs.nixlore.dev>
-In-Reply-To: <341309@nixpkgs.nixlore.dev>
-References: <341309@nixpkgs.nixlore.dev>
+Subject: Re: Build failure with latest Ghidra (11.1.2) on Nix - existing files in the project directory?
+Date: Thu, 12 Sep 2024 14:03:55 +0000
+Message-ID: <341382.c2346396177@nixpkgs.nixlore.dev>
+In-Reply-To: <341382@nixpkgs.nixlore.dev>
+References: <341382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341309#issuecomment-2346392958
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341382#issuecomment-2346396177
+X-GitHub-Login: sawshep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any remaining blocker on your PR ?
-
-No, only review. I will also fix merge conflicts in a moment
+Gradle might need to be pinned to an earlier version in the build

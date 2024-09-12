@@ -1,37 +1,26 @@
-From: "aleksana" <me@aleksana.moe>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cozy: fix build
-Date: Thu, 12 Sep 2024 15:19:34 +0000
-Message-ID: <341403.patch.c23a4e8fd03a@nixpkgs.nixlore.dev>
-In-Reply-To: <341403@nixpkgs.nixlore.dev>
-References: <341403@nixpkgs.nixlore.dev>
+Subject: Package request: IndigoBench
+Date: Thu, 12 Sep 2024 15:19:54 +0000
+Message-ID: <341404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341403/commits/c23a4e8fd03a723f9e55f13d5ca444fd969232fb
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341404
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cozy/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+**Project description**
 
-diff --git a/pkgs/applications/audio/cozy/default.nix b/pkgs/applications/audio/cozy/default.nix
-index 677789346087..22ebd11c7725 100644
---- a/pkgs/applications/audio/cozy/default.nix
-+++ b/pkgs/applications/audio/cozy/default.nix
-@@ -24,6 +24,14 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-oMgdz2dny0u1XV13aHu5s8/pcAz8z/SAOf4hbCDsdjw";
-   };
- 
-+  # FIX: The "Support Debian non-standard python paths" resolves to store path of python
-+  postPatch = ''
-+    substituteInPlace meson.build \
-+      --replace-fail \
-+        'from distutils.sysconfig import get_python_lib; print(get_python_lib(prefix=""))' \
-+        "print(\"$out/${python3Packages.python.sitePackages}\")"
-+  '';
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+IndigoBench is a standalone benchmark application based on Indigo 4's advanced rendering engine, useful for measuring the performance of modern CPUs and GPUs.
+
+Due to the use of industry-standard **OpenCL**, a wide variety of GPUs from NVIDIA, AMD and Intel are supported. 
+
+**Metadata**
+
+* Homepage URL: https://www.indigorenderer.com/indigobench
+* License: IndigoBench is completely free and can be used without an Indigo licence on Windows, Mac and Linux.
+* Platforms: Windows, MAC, Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341404

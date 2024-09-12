@@ -1,32 +1,22 @@
-From: "Layer-09" <Layer-09@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: oryx
-Date: Thu, 12 Sep 2024 07:41:52 +0000
-Message-ID: <341336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.meshtastic: 2.4.1 -> 2.4.3
+Date: Thu, 12 Sep 2024 07:43:24 +0000
+Message-ID: <341318.c2345503718@nixpkgs.nixlore.dev>
+In-Reply-To: <341318@nixpkgs.nixlore.dev>
+References: <341318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341336
-X-GitHub-Login: Layer-09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341318#issuecomment-2345503718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 341318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-TUI for sniffing network traffic using eBPF 
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: https://github.com/pythops/oryx
-* source URL: https://github.com/pythops/oryx
-* license: gpl3Only
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/341336
+- python311Packages.meshtastic
+- python311Packages.meshtastic.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist

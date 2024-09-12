@@ -1,19 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
-Date: Wed, 11 Sep 2024 22:12:22 +0000
-Message-ID: <334674.c2344792130@nixpkgs.nixlore.dev>
-In-Reply-To: <334674@nixpkgs.nixlore.dev>
-References: <334674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
+Date: Thu, 12 Sep 2024 09:17:02 +0000
+Message-ID: <334854.c2345721497@nixpkgs.nixlore.dev>
+In-Reply-To: <334854@nixpkgs.nixlore.dev>
+References: <334854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#issuecomment-2344792130
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#issuecomment-2345721497
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've resolved the review comments - but I can't get it building like this somehow the tests on "protonvpn-gui" will be executed despite `doCheck` is false or do I miss something?
+Took me a while but the passthru tests now build locally and are all green. Thanks to you two I learned a lot!
 
-Maybe someone can help out here :)
-
-Is there a way to keep these as separate commit as splitting it up to the 15 commits with new files is quite a mess and does not even work well with `git stash`?
+@SomeoneSerge FYI

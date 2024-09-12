@@ -1,22 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.whenever: 0.6.8 -> 0.6.9
-Date: Thu, 12 Sep 2024 21:48:45 +0000
-Message-ID: <341454.c2347306493@nixpkgs.nixlore.dev>
-In-Reply-To: <341454@nixpkgs.nixlore.dev>
-References: <341454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kombu: 5.4.0 -> 5.4.1
+Date: Thu, 12 Sep 2024 21:49:37 +0000
+Message-ID: <341392.r2301482357@nixpkgs.nixlore.dev>
+In-Reply-To: <341392@nixpkgs.nixlore.dev>
+References: <341392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341454#issuecomment-2347306493
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341392#pullrequestreview-2301482357
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.whenever
-- python311Packages.whenever.dist
-- python312Packages.whenever
-- python312Packages.whenever.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

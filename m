@@ -1,27 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-smartctl-exporter: fix NVMe scanning
-Date: Thu, 12 Sep 2024 06:22:10 +0000
-Message-ID: <333961.rc1756201039@nixpkgs.nixlore.dev>
-In-Reply-To: <333961.rc1755731403@nixpkgs.nixlore.dev>
-References: <333961@nixpkgs.nixlore.dev> <333961.rc1755731403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl-impersonate: 0.6.1 -> 0.7.0
+Date: Thu, 12 Sep 2024 17:01:26 +0000
+Message-ID: <333589.c2346810968@nixpkgs.nixlore.dev>
+In-Reply-To: <333589@nixpkgs.nixlore.dev>
+References: <333589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333961#discussion_r1756201039
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333589#issuecomment-2346810968
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-> @@ -236,9 +236,17 @@ let
-> [...]
-> -        "${name}-exporter" = {};
-> -      });
-> +      users.groups = mkMerge [
-> +        (mkIf (conf.group == "${name}-exporter" && !enableDynamicUser) {
-> +          "${name}-exporter" = {};
-> +        })
-> +        (mkIf (name == "smartctl") {
-> +          "smartctl-exporter-nvme-access" = {};
+> Also it looks like the migration to curl 8.7.1 is post-curl-impersonate-0.7.0 so we may want to package a snapshot too…
 
-Ok, done.
+Sorry, I didn't really understand what you meant by this, could you explain what you meant by packaging a snapshot ourselves?

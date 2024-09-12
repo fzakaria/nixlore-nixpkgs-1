@@ -1,28 +1,19 @@
-From: "waldman" <waldman@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nsswitch.nix breaks internal DNS resolution for OpenVPN3
-Date: Thu, 12 Sep 2024 00:41:00 +0000
-Message-ID: <339836.c2345033505@nixpkgs.nixlore.dev>
-In-Reply-To: <339836@nixpkgs.nixlore.dev>
-References: <339836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: Init at 2024-09-15
+Date: Thu, 12 Sep 2024 02:06:56 +0000
+Message-ID: <339921.c2345112444@nixpkgs.nixlore.dev>
+In-Reply-To: <339921@nixpkgs.nixlore.dev>
+References: <339921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339836#issuecomment-2345033505
-X-GitHub-Login: waldman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339921#issuecomment-2345112444
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, got a better work-around than remount rw, find the file on `/nix/store`, edit it, remount read-only and then rinse and repeat on every `nix-switch rebuild`.
+yep, no build dir in there... weird, trying to figure it out
 
-For any one out-there that could find this useful... Just:
-```
-$ sudo -i
-# rm /etc/nsswitch.conf
-# cat /etc/static/nsswitch.conf > /etc/nswitch.conf
-```
+edit: not having it there was my fault, was trying some stuff
 
-Now, open `/etc/nswitch.conf` and edit it as you please, then:
-```
-# chattr +i /etc/nsswitch.conf
-```
-The command above will make the file immutable so new `nix-switch rebuild` will not overwrite it! =))
+it is in fact there, but doesn't work

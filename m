@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntb: 1.4.8 -> 1.4.12
-Date: Thu, 12 Sep 2024 21:43:38 +0000
-Message-ID: <341386.merged.1726177418@nixpkgs.nixlore.dev>
-In-Reply-To: <341386@nixpkgs.nixlore.dev>
-References: <341386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flitter: unstable-2020-10-05 -> 1.0.0
+Date: Thu, 12 Sep 2024 21:45:06 +0000
+Message-ID: <341162.merged.1726177506@nixpkgs.nixlore.dev>
+In-Reply-To: <341162@nixpkgs.nixlore.dev>
+References: <341162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341386
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341162
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc6b98ceff13e72b2a1860805085f4bd8770bf62.
+Merged into master as 08c4d042002114d3511b7a5c449682f7f9f841df.

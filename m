@@ -1,51 +1,53 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "Nate Smith" <nate@theinternate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aider-chat: skip version check in tests
-Date: Thu, 12 Sep 2024 20:29:10 +0000
-Message-ID: <341441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aider-chat: skip version check in tests
+Date: Thu, 12 Sep 2024 20:29:11 +0000
+Message-ID: <341441.patch.df8c8b2e6244@nixpkgs.nixlore.dev>
+In-Reply-To: <341441@nixpkgs.nixlore.dev>
+References: <341441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341441/commits/df8c8b2e624495f3038346c6f16995fa7f07f2a9
 X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+aider checks for a new version and prompts for an install on each
+launch. These prompts cause checks to fail on the package whenever a new
+version of the application is released.
 
-aider checks for a new version and prompts for an install on each launch. These prompts cause checks to fail on the package whenever a new version of the application is released.
-
-Skip those version checks and include some dependencies missing from the dependency check.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Skip those version checks and include some dependencies missing from the
+dependency check.
 ---
+ pkgs/by-name/ai/aider-chat/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341441
-base-commit: c960ba48d1b84714b29e8fa1157e4ef77d7e848f
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index 4317402281b1..ba5540a97688 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -51,6 +51,7 @@ python3.pkgs.buildPythonApplication {
+       numpy
+       packaging
+       pathspec
++      pexpect
+       pillow
+       playwright
+       prompt-toolkit
+@@ -93,6 +94,8 @@ python3.pkgs.buildPythonApplication {
+       "test_browser_flag_imports_streamlit"
+       # AttributeError
+       "test_simple_send_with_retries"
++      # Expected 'check_version' to have been called once
++      "test_main_exit_calls_version_check"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # Tests fails on darwin
+@@ -102,6 +105,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
++    export AIDER_CHECK_UPDATE=false
+   '';
+ 
+   meta = {

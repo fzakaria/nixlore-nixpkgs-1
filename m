@@ -1,109 +1,29 @@
-From: "Alistair Grant" <alistairgrant@fastmail.com.au>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glamoroustoolkit: 1.0.11 -> 1.1.0
-Date: Thu, 12 Sep 2024 06:37:43 +0000
-Message-ID: <341311.patch.ebf2798150b1@nixpkgs.nixlore.dev>
-In-Reply-To: <341311@nixpkgs.nixlore.dev>
-References: <341311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: packaging fixes
+Date: Thu, 12 Sep 2024 06:42:45 +0000
+Message-ID: <341161.rc1756226157@nixpkgs.nixlore.dev>
+In-Reply-To: <341161.rc1755459577@nixpkgs.nixlore.dev>
+References: <341161@nixpkgs.nixlore.dev> <341161.rc1755459577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341311/commits/ebf2798150b150b07787416d380b881ee501c107
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341161#discussion_r1756226157
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/glamoroustoolkit/default.nix        | 34 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -52,30 +52,6 @@ let
+> [...]
+> -    patch: hash:
+> -    fetchpatch {
+> -      url = "file://${src}/llm/patches/${patch}";
+> -      inherit hash;
+> -      stripLen = 1;
+> -      extraPrefix = "llm/llama.cpp/";
+> -    };
+> -
 
-diff --git a/pkgs/development/tools/glamoroustoolkit/default.nix b/pkgs/development/tools/glamoroustoolkit/default.nix
-index 05b74f6339be..e2f5ed297fc2 100644
---- a/pkgs/development/tools/glamoroustoolkit/default.nix
-+++ b/pkgs/development/tools/glamoroustoolkit/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , stdenv
- , fetchzip
-+, fetchurl
-+, patchelf
- , wrapGAppsHook3
- , cairo
- , dbus
-@@ -18,25 +20,39 @@
- , libglvnd
- , libuuid
- , libxcb
-+, harfbuzz
-+, libsoup_3
-+, webkitgtk_4_1
-+, zenity
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.0.11";
-+  version = "1.1.0";
- 
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-GQeYR232zoHLIt1AzznD7rp6u4zMiAdj1+0OfXfT6AQ=";
-+    hash = "sha256-863xmWC9AuNFTmmBTZVDSchgbqXuk14t1r6B6MeLU74=";
-   };
- 
--  nativeBuildInputs = [ wrapGAppsHook3 ];
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    (patchelf.overrideAttrs (old: {
-+      version = "0.11";
-+      src = fetchurl {
-+        url = "https://nixos.org/releases/patchelf/patchelf-0.11/patchelf-0.11.tar.bz2";
-+        sha256 = "16ms3ijcihb88j3x6cl8cbvhia72afmfcphczb9cfwr0gbc22chx";
-+      };
-+    }))
-+  ];
- 
-   sourceRoot = ".";
- 
-   dontConfigure = true;
-   dontBuild = true;
-   dontPatchELF = true;
-+  dontStrip = true;
- 
-   installPhase = ''
-     runHook preInstall
-@@ -48,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--preFixup = let
-+  preFixup = let
-     libPath = lib.makeLibraryPath [
-       cairo
-       dbus
-@@ -65,8 +81,14 @@ preFixup = let
-       libglvnd
-       libuuid
-       libxcb
-+      harfbuzz        # libWebView.so
-+      libsoup_3       # libWebView.so
-+      webkitgtk_4_1   # libWebView.so
-       stdenv.cc.cc.lib
-     ];
-+    binPath = lib.makeBinPath [
-+      zenity          # File selection dialog
-+    ];
-   in ''
-     chmod +x $out/lib/*.so
-     patchelf \
-@@ -94,6 +116,10 @@ preFixup = let
-     ln -s $out/lib/libcairo.so $out/lib/libcairo.so.2
-     rm $out/lib/libgit2.so
-     ln -s "${libgit2}/lib/libgit2.so" $out/lib/libgit2.so.1.1
-+
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${binPath}
-+    )
-   '';
- 
-   meta = {
+It *might* be worth putting the patch hook as prePatch or postUnpack rather than postPatch if we expect to apply patches of our own, or even in the postFetch of the src derivation, so that we can treat the loose patches as just an unfortunate distribution detail of the upstream source, not unlike the submodule itself.
+
+Sticking it in postFetch would have the tiny bonus of not applying them in both the module fetch and the actual build, but that's a negligible difference and could be solved the same way as the actual build.

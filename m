@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Thu, 12 Sep 2024 12:45:52 +0000
-Message-ID: <341219.c2346186825@nixpkgs.nixlore.dev>
-In-Reply-To: <341219@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: force enable switch-to-configuration when installing bootloader
+Date: Thu, 12 Sep 2024 12:46:50 +0000
+Message-ID: <341288.r2300199390@nixpkgs.nixlore.dev>
+In-Reply-To: <341288@nixpkgs.nixlore.dev>
+References: <341288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2346186825
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341288#pullrequestreview-2300199390
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildEnv bits going to staging: https://github.com/NixOS/nixpkgs/pull/341371
+Approved.
+
+@ofborg test bootspec.basic
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

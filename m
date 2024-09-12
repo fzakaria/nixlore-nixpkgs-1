@@ -1,15 +1,18 @@
-From: "gorillamoe" <gorillamoe@users.noreply.github.com>
+From: "brsvh" <brsvh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.kulala-nvim: init at 2024-09-30
-Date: Wed, 11 Sep 2024 19:17:07 +0000
-Message-ID: <332758.c2344518464@nixpkgs.nixlore.dev>
-In-Reply-To: <332758@nixpkgs.nixlore.dev>
-References: <332758@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Thu, 12 Sep 2024 02:14:43 +0000
+Message-ID: <332957.c2345119489@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332758#issuecomment-2344518464
-X-GitHub-Login: gorillamoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2345119489
+X-GitHub-Login: brsvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have checked with the latest commit on main, ts http grammar not installed. Won't crash, just works. 🤷🏾
+@alyssais `igrep` has been updated:
+
+- #340644
+- konradsz/igrep#69

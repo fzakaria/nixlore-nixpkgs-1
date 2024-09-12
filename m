@@ -1,27 +1,29 @@
-From: "casaca24" <casaca24@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klong: init at 20221212
-Date: Thu, 12 Sep 2024 01:15:47 +0000
-Message-ID: <341279.rc1755943684@nixpkgs.nixlore.dev>
-In-Reply-To: <341279.rc1755929401@nixpkgs.nixlore.dev>
-References: <341279@nixpkgs.nixlore.dev> <341279.rc1755929401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-unstable: mark broken.
+Date: Thu, 12 Sep 2024 01:20:10 +0000
+Message-ID: <341212.c2345067344@nixpkgs.nixlore.dev>
+In-Reply-To: <341212@nixpkgs.nixlore.dev>
+References: <341212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#discussion_r1755943684
-X-GitHub-Login: casaca24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341212#issuecomment-2345067344
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/klong/default.nix b/pkgs/development/interpreters/klong/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A simple Array programming language.";
-> +    homepage = "https://t3x.org/klong";
-> +    license = licenses.publicDomain;
-> +    mainProgram = "kg";
-> +    platforms = platforms.all;
+Why don't you just download
+https://patch-diff.githubusercontent.com/raw/openscad/openscad/pull/5282.patch
+as updated_manifold.patch and apply it in patches?
 
-thank you very much!
+It is not ready yet.
+
+—
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/341212#issuecomment-2345055629>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AABCNCOBSNRP4W6MKKUYIPDZWDSLNAVCNFSM6AAAAABOBIFHX6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDGNBVGA2TKNRSHE>
+> .
+> You are receiving this because you authored the thread.
+> Message ID: ***@***.***>
+>

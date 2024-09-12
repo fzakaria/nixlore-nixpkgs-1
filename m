@@ -1,26 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-dataproc: 5.10.2 -> 5.11.0
-Date: Thu, 12 Sep 2024 09:16:01 +0000
-Message-ID: <341347.c2345719242@nixpkgs.nixlore.dev>
-In-Reply-To: <341347@nixpkgs.nixlore.dev>
-References: <341347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: force enable switch-to-configuration when installing bootloader
+Date: Thu, 12 Sep 2024 09:17:34 +0000
+Message-ID: <341288.rc1756474891@nixpkgs.nixlore.dev>
+In-Reply-To: <341288.rc1756329989@nixpkgs.nixlore.dev>
+References: <341288@nixpkgs.nixlore.dev> <341288.rc1756329989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341347#issuecomment-2345719242
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341288#discussion_r1756474891
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1264,6 +1266,7 @@ in
+>          (isEnabled "OVERLAY_FS")
+>        ];
+>  
+> +    system.switch.enable = lib.mkIf shouldInstallBootloader true;
 
-  8 packages built:
-
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.google-cloud-dataproc
-- python311Packages.google-cloud-dataproc.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.google-cloud-dataproc
-- python312Packages.google-cloud-dataproc.dist
+I feel like I might expect an error instead in that case?

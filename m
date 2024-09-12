@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.azure-mgmt-billing: 6.0.0 -> 7.0.0
-Date: Thu, 12 Sep 2024 09:36:10 +0000
-Message-ID: <341342.c2345761893@nixpkgs.nixlore.dev>
-In-Reply-To: <341342@nixpkgs.nixlore.dev>
-References: <341342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam: decimate
+Date: Thu, 12 Sep 2024 09:38:14 +0000
+Message-ID: <341219.rc1756509150@nixpkgs.nixlore.dev>
+In-Reply-To: <341219.patch.a3ccb7f562a9@nixpkgs.nixlore.dev>
+References: <341219@nixpkgs.nixlore.dev> <341219.patch.a3ccb7f562a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341342#issuecomment-2345761893
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#discussion_r1756509150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -264,83 +81,39 @@ in buildFHSEnv rec {
+> [...]
+> -    WARNING: Steam is not set up. Add the following options to /etc/nixos/configuration.nix
+> -    and then run \`sudo nixos-rebuild switch\`:
+> -    {
+> -      hardware.graphics.enable32Bit = true;
+> -      hardware.pulseaudio.support32Bit = true;
+> -    }
+> -    **
+> -    EOF
 
-  2 packages failed to build:
-
-- azure-cli
-- azure-cli.dist
-
-  4 packages built:
-
-- python311Packages.azure-mgmt-billing
-- python311Packages.azure-mgmt-billing.dist
-- python312Packages.azure-mgmt-billing
-- python312Packages.azure-mgmt-billing.dist
+We should at least move it into the description

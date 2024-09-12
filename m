@@ -1,49 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.himalaya-vim: fix url
-Date: Thu, 12 Sep 2024 12:46:52 +0000
-Message-ID: <341374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.himalaya-vim: fix url
+Date: Thu, 12 Sep 2024 12:46:53 +0000
+Message-ID: <341374.patch.55de2fbfda51@nixpkgs.nixlore.dev>
+In-Reply-To: <341374@nixpkgs.nixlore.dev>
+References: <341374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341374/commits/55de2fbfda51e338fd097e238a9d4602c8550295
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The previous URL returns 404.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++------
+ .../editors/vim/plugins/vim-plugin-names            |  2 +-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341374
-base-commit: d5d601581e5f1b2e17becb3cb940530cd91582ce
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index b4baa2b072fb..5df8bf42ade4 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4861,13 +4861,14 @@ final: prev:
+ 
+   himalaya-vim = buildVimPlugin {
+     pname = "himalaya-vim";
+-    version = "2024-05-27";
+-    src = fetchgit {
+-      url = "https://git.sr.ht/~soywod/himalaya-vim";
+-      rev = "cea041c927a04a841aea53abcedd4a0d153d4ca8";
+-      sha256 = "0yrilhvqklfbfknkdskywf95mfhbr9rfjs2gmppnzgfs7fg6jn63";
++    version = "2024-09-10";
++    src = fetchFromGitHub {
++      owner = "pimalaya";
++      repo = "himalaya-vim";
++      rev = "f25c003e8fe532348b4080bf8d738cfa1bbf1f5f";
++      sha256 = "0dv6mxwq6yv6if1lfb45j49rl6bghyr1hn1xfbz9g9cbb7fna2x1";
+     };
+-    meta.homepage = "https://git.sr.ht/~soywod/himalaya-vim";
++    meta.homepage = "https://github.com/pimalaya/himalaya-vim/";
+   };
+ 
+   hlint-refactor-vim = buildVimPlugin {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6d945652455d..0760c7e47d97 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -405,7 +405,7 @@ https://github.com/OXY2DEV/helpview.nvim/,HEAD,
+ https://github.com/RaafatTurki/hex.nvim/,HEAD,
+ https://github.com/Yggdroot/hiPairs/,,
+ https://github.com/tzachar/highlight-undo.nvim/,HEAD,
+-https://git.sr.ht/~soywod/himalaya-vim,,
++https://github.com/pimalaya/himalaya-vim/,,
+ https://github.com/mpickering/hlint-refactor-vim/,,
+ https://github.com/calops/hmts.nvim/,,
+ https://github.com/edluffy/hologram.nvim/,,

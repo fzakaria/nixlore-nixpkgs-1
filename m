@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitebrowser: Fix build for macOS
-Date: Thu, 12 Sep 2024 08:36:34 +0000
-Message-ID: <339218.c2345634275@nixpkgs.nixlore.dev>
-In-Reply-To: <339218@nixpkgs.nixlore.dev>
-References: <339218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmorRulesFromClosure: include lib64
+Date: Thu, 12 Sep 2024 09:57:03 +0000
+Message-ID: <339543.c2345807020@nixpkgs.nixlore.dev>
+In-Reply-To: <339543@nixpkgs.nixlore.dev>
+References: <339543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339218#issuecomment-2345634275
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339543#issuecomment-2345807020
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg can you please advise or suggest what to do here? The error message seems not to be related to my changes.
+@gangaram-tii, you should be able to retarget to `staging` without opening a new PR.

@@ -2,14 +2,14 @@ From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: frigate: enabling frigate module causes *excessive* eval RAM usage (and OOMs)
 Date: Thu, 12 Sep 2024 17:31:57 +0000
-Message-ID: <341424.c2346863232@nixpkgs.nixlore.dev>
+Message-ID: <341424.closed.1726162317@nixpkgs.nixlore.dev>
 In-Reply-To: <341424@nixpkgs.nixlore.dev>
 References: <341424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341424#issuecomment-2346863232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341424
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow thanks @mweinelt ! Closing and tracking that.
+Closed.

@@ -1,15 +1,26 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Chicken: fix env vars
-Date: Thu, 12 Sep 2024 07:36:03 +0000
-Message-ID: <341237.c2345488918@nixpkgs.nixlore.dev>
-In-Reply-To: <341237@nixpkgs.nixlore.dev>
-References: <341237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mailchecker: 6.0.8 -> 6.0.9
+Date: Thu, 12 Sep 2024 07:38:57 +0000
+Message-ID: <341319.c2345494449@nixpkgs.nixlore.dev>
+In-Reply-To: <341319@nixpkgs.nixlore.dev>
+References: <341319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237#issuecomment-2345488918
-X-GitHub-Login: zilti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341319#issuecomment-2345494449
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More than one thing is broken really, but the main thing is: when you want to use `chicken-install`, you have to set `CHICKEN_REPOSITORY_PATH` and `CHICKEN_INSTALL_REPOSITORY`. Doing the former currently overrides the repository path completely, which means Chicken won't find its internal libraries anymore. So manually installing an egg and trying to use it will currently break Chicken. This patch ensures that Chicken will always also have its original `CHICKEN_REPOSITORY_PATH`, making it work again.
+Result of `nixpkgs-review pr 341319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.mailchecker
+- python311Packages.mailchecker.dist
+- python311Packages.python-benedict
+- python311Packages.python-benedict.dist
+- python312Packages.mailchecker
+- python312Packages.mailchecker.dist
+- python312Packages.python-benedict
+- python312Packages.python-benedict.dist

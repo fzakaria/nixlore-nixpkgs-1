@@ -1,19 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klong: init at 20221212
-Date: Thu, 12 Sep 2024 01:06:00 +0000
-Message-ID: <341279.r2299027655@nixpkgs.nixlore.dev>
-In-Reply-To: <341279@nixpkgs.nixlore.dev>
-References: <341279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-unstable: mark broken.
+Date: Thu, 12 Sep 2024 01:06:41 +0000
+Message-ID: <341212.c2345055629@nixpkgs.nixlore.dev>
+In-Reply-To: <341212@nixpkgs.nixlore.dev>
+References: <341212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#pullrequestreview-2299027655
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341212#issuecomment-2345055629
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#category-hierarchy) is the README for the package category hierarchy
-
-I think package should go in the `pkgs/by-name` folder instead of where it is, so instead of the current location, it would be  `pkgs/by-name/kl/klong/package.nix`
-
-Also for the future, Aleksanaa's requested changes for the commits come from these sections: [Commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and [Commit conventions for `pkgs`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)
+Why don't you just download https://patch-diff.githubusercontent.com/raw/openscad/openscad/pull/5282.patch as `updated_manifold.patch` and apply it in `patches`?

@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] calibre: add patches for CVE-2024-6781, CVE-2024-6782, CVE-2024-7008, CVE-2024-7009
-Date: Thu, 12 Sep 2024 19:53:25 +0000
-Message-ID: <338869.merged.1726170805@nixpkgs.nixlore.dev>
-In-Reply-To: <338869@nixpkgs.nixlore.dev>
-References: <338869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pazi: 0.4.1 -> 0.5.0
+Date: Thu, 12 Sep 2024 20:05:08 +0000
+Message-ID: <339013.merged.1726171508@nixpkgs.nixlore.dev>
+In-Reply-To: <339013@nixpkgs.nixlore.dev>
+References: <339013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338869
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339013
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 5d09c06d05fe9ac35ea063ccc55c8f9bb522dcbf.
+Merged into master as 60d9ce79c35e8c70ad02e08dbf759ff6899c29ee.

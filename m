@@ -1,27 +1,30 @@
-From: "siddarthkay" <siddarthkay@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
-Date: Thu, 12 Sep 2024 12:43:07 +0000
-Message-ID: <324248.rc1756785037@nixpkgs.nixlore.dev>
-In-Reply-To: <324248.rc1746962080@nixpkgs.nixlore.dev>
-References: <324248@nixpkgs.nixlore.dev> <324248.rc1746962080@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 14:13:50 +0000
+Message-ID: <324248.rc1756959899@nixpkgs.nixlore.dev>
+In-Reply-To: <324248.patch.15d5ce368772@nixpkgs.nixlore.dev>
+References: <324248@nixpkgs.nixlore.dev> <324248.patch.15d5ce368772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#discussion_r1756785037
-X-GitHub-Login: siddarthkay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#discussion_r1756959899
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix b/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
-> @@ -1,18 +1,42 @@
+> @@ -1,18 +1,41 @@
 > [...]
-> +    exit 1
-> +  '';
-> +in
->  stdenv.mkDerivation {
-> -  pname = "xcode-wrapper${lib.optionalString allowHigher "-plus"}";
-> -  inherit version;
-> +  pname = "xcode-wrapper-impure";
-> +  version = if versions != [ ] then lib.concatStringsSep "," versions else "";
+>    __noChroot = true;
+>    buildCommand = ''
+>      mkdir -p $out/bin
+>      cd $out/bin
+> +    ${if versions == [ ] then ''
+> +    ln -s "${xcodebuildPath}"
+> +    '' else ''
+> +    ln -s "${xcodebuildWrapper}"
 
-removed this entirely and instead of using `pname` with `version` I am now using `name`
+Shouldn't this be:
+```suggestion
+    ln -s "${xcodebuildWrapper}/bin/xcode-select"
+```

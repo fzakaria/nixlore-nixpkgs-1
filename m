@@ -1,33 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] linux_4_19: 4.19.321 -> 4.19.322
-Date: Thu, 12 Sep 2024 16:10:19 +0000
-Message-ID: <341410.patch.a4821155b872@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] linux_latest-libre: 19624 -> 19631
+Date: Thu, 12 Sep 2024 16:10:20 +0000
+Message-ID: <341410.patch.e05f91dc7b49@nixpkgs.nixlore.dev>
 In-Reply-To: <341410@nixpkgs.nixlore.dev>
 References: <341410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341410/commits/a4821155b872ac32eeac19989d2b950c99e03836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341410/commits/e05f91dc7b4953b0c205f96727ee143bdfb029b3
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 38c63bc86ea9..5007b5bf8ccc 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "hash": "sha256:0axkwfhvq3w2072xjqww476qa3rjglxyqmf72mlp9b5ymswil8kp"
-     },
-     "4.19": {
--        "version": "4.19.321",
--        "hash": "sha256:1n86dfv8qcm21z3inrz0n7gnwik7s51xfrabyq8ajy15b93a2fpi"
-+        "version": "4.19.322",
-+        "hash": "sha256:0qj106lj554y1kdqj8kwyf7pk9bvrrpgz6s8zyh7d61mk7wws9sf"
-     },
-     "6.6": {
-         "version": "6.6.51",
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 46b412c30226..7f4f1aa29116 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19624";
+-    sha256 = "0q3kg7dqvsiar3m70mvmn6bkkm4k1zn4fbh5r8ynib753wlhf504";
++    rev = "19631";
++    sha256 = "0hydmrdwqrrmrnk6r583m7c2hq1k68c9c8yqjc0bd6q4x7ys32ci";
+   }
+ , ...
+ } @ args:

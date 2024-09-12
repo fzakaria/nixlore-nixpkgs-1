@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buffer: 0.9.2 -> 0.9.5
-Date: Thu, 12 Sep 2024 13:29:44 +0000
-Message-ID: <341234.merged.1726147784@nixpkgs.nixlore.dev>
-In-Reply-To: <341234@nixpkgs.nixlore.dev>
-References: <341234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gina-vim: rename plugin to fix alias
+Date: Thu, 12 Sep 2024 13:30:35 +0000
+Message-ID: <341309.c2346292291@nixpkgs.nixlore.dev>
+In-Reply-To: <341309@nixpkgs.nixlore.dev>
+References: <341309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341234
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341309#issuecomment-2346292291
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ac0684312c23b87cc3156ea3efcdc16089891d7.
+> Current update script is broken and doesn't do what I described, it is fixed in #336137. Though, for some reason, it correctly renamed the plugin
+> 
+> Also, let's not pollute commit history and change only parts that are related to this PR. And return deprecation please, it should work now
+
+You are right, let's do things properly.
+
+Is there any remaining blocker on your PR ?

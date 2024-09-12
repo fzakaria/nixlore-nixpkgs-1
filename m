@@ -1,25 +1,30 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] limine: reformat, update, build single arch
-Date: Thu, 12 Sep 2024 18:14:30 +0000
-Message-ID: <341087.c2346946582@nixpkgs.nixlore.dev>
-In-Reply-To: <341087@nixpkgs.nixlore.dev>
-References: <341087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
+Date: Thu, 12 Sep 2024 18:14:54 +0000
+Message-ID: <341414.rc1757354715@nixpkgs.nixlore.dev>
+In-Reply-To: <341414.patch.014acd08523e@nixpkgs.nixlore.dev>
+References: <341414@nixpkgs.nixlore.dev> <341414.patch.014acd08523e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341087#issuecomment-2346946582
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#discussion_r1757354715
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm closing #338953 in favor of this
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -642,6 +646,21 @@ in
+> [...]
+> +        default = {};
+> +        example = literalExpression ''
+> +          "application/atom+xml" = [ "atom" ];
+> +          "image/jpeg" = [ "jpg" "jpef" ];
+> +          "text/css" = [ "css" ];
+> +        '';
+> +        description = ''
+> +          Allow configure and use custom mime-types.
 
-> Is there enough in the pkgsi686Linux cache for it to be reasonable to get limine from there?
-
-Not sure
-> Having a list of targets to build (which could currently exclude RISC-V) sounds reasonable though. It might be worth looking at the QEMU expression here for inspiration on how to handle target lists.
-
-IIRC, only GCC has issues with RISC-V, which is an issue with GCC itself, so it would be best to keep RISC-V in the list of targets to build when building with Clang
-> focusing on the OS developer use‐case.
-
-I agree with @phip1611 on this, it is entirely possible to support both, and in fact the use-cases aren't that much different other than a few QoL changes for the OSdev use-case.
+```suggestion
+          Configure custom mime-types for various file extensions.
+          {option}`services.nginx.defaultMimeTypes` will be used if this option is empty.
+```

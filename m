@@ -1,59 +1,21 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion: fix darwin
-Date: Thu, 12 Sep 2024 04:03:28 +0000
-Message-ID: <341232.c2345224039@nixpkgs.nixlore.dev>
-In-Reply-To: <341232@nixpkgs.nixlore.dev>
-References: <341232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-unwrapped, cinny-desktop: 4.1.0 -> 4.2.1
+Date: Thu, 12 Sep 2024 04:05:54 +0000
+Message-ID: <341229.c2345226127@nixpkgs.nixlore.dev>
+In-Reply-To: <341229@nixpkgs.nixlore.dev>
+References: <341229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341232#issuecomment-2345224039
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341229#issuecomment-2345226127
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341232` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341229` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  3 packages marked as broken and skipped:
 
-- python311Packages.pysvn
-- python312Packages.pysvn
-
-  36 packages built:
-
-- apacheHttpdPackages.subversion
-- apacheHttpdPackages.subversion.dev
-- apacheHttpdPackages.subversion.man
-- cabal2nix
-- git-doc (git-doc.doc ,gitFull.doc)
-- gitFull
-- gitSVN
-- gitSVN.doc
-- luarocks-packages-updater
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-update-source
-- nix-update-source.dist
-- patroni
-- patroni.dist
-- perl536Packages.SVNSimple
-- perl536Packages.SVNSimple.devdoc
-- perl538Packages.SVNSimple
-- perl538Packages.SVNSimple.devdoc
-- python311Packages.ydiff
-- python311Packages.ydiff.dist
-- ydiff (python312Packages.ydiff)
-- ydiff.dist (python312Packages.ydiff.dist)
-- rapidsvn
-- subversion
-- subversion.dev
-- subversion.man
-- subversionClient
-- subversionClient.dev
-- subversionClient.man
-- svn-all-fast-export
-- svn2git
-- svnfs
-- vcstool
-- vcstool.dist
-- wp4nix
+- cinny
+- cinny-desktop
+- cinny-unwrapped

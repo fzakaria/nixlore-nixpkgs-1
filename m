@@ -1,22 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-spanner: 3.48.0 -> 3.49.1
-Date: Thu, 12 Sep 2024 09:18:30 +0000
-Message-ID: <341344.c2345724722@nixpkgs.nixlore.dev>
-In-Reply-To: <341344@nixpkgs.nixlore.dev>
-References: <341344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: force enable switch-to-configuration when installing bootloader
+Date: Thu, 12 Sep 2024 09:20:04 +0000
+Message-ID: <341288.rc1756479150@nixpkgs.nixlore.dev>
+In-Reply-To: <341288.rc1756329989@nixpkgs.nixlore.dev>
+References: <341288@nixpkgs.nixlore.dev> <341288.rc1756329989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341344#issuecomment-2345724722
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341288#discussion_r1756479150
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1264,6 +1266,7 @@ in
+>          (isEnabled "OVERLAY_FS")
+>        ];
+>  
+> +    system.switch.enable = lib.mkIf shouldInstallBootloader true;
 
-  4 packages built:
-
-- python311Packages.google-cloud-spanner
-- python311Packages.google-cloud-spanner.dist
-- python312Packages.google-cloud-spanner
-- python312Packages.google-cloud-spanner.dist
+Ok, my point was that being true by default in anything but NixOS tests on hydra there's no reason to require it explicitely.

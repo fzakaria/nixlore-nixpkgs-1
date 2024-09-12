@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miracle-wm: 0.3.2 -> 0.3.5
-Date: Thu, 12 Sep 2024 20:06:21 +0000
-Message-ID: <338386.merged.1726171581@nixpkgs.nixlore.dev>
-In-Reply-To: <338386@nixpkgs.nixlore.dev>
-References: <338386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openseachest: 23.12 -> 24.08
+Date: Thu, 12 Sep 2024 22:15:15 +0000
+Message-ID: <338086.merged.1726179315@nixpkgs.nixlore.dev>
+In-Reply-To: <338086@nixpkgs.nixlore.dev>
+References: <338086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338086
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1eeefe868f82c99bc46d28b63b3bbf315779447.
+Merged into master as f6556fc148a8798362f8cef5d0c87ba32de52377.

@@ -1,68 +1,25 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: blender (aarch64-linux)
-Date: Thu, 12 Sep 2024 21:10:37 +0000
-Message-ID: <341446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] llvmPackages_{14,15,16,17}.lldb: use SWIG 4; swig3: drop
+Date: Thu, 12 Sep 2024 21:11:35 +0000
+Message-ID: <341384.c2347250655@nixpkgs.nixlore.dev>
+In-Reply-To: <341384@nixpkgs.nixlore.dev>
+References: <341384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341446
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341384#issuecomment-2347250655
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+nixpkgs-review happy, x86_64-linux:
 
-Steps to reproduce the behavior:
-1. build *blender* on aarch64-linux
-
-### Build log
-
-Relevant excerpt:
 ```
--- Could NOT find OpenImageDenoise (missing: OPENIMAGEDENOISE_LIBRARY OPENIMAGEDENOISE_INCLUDE_DIR)
-CMake Error at build_files/cmake/macros.cmake:1408 (message):
-  OpenImageDenoise required but not found
-Call Stack (most recent call first):
-  build_files/cmake/platform/platform_unix.cmake:555 (set_and_warn_library_found)
-  CMakeLists.txt:1429 (include)
+7 packages marked as broken and skipped:
+
+lldb_12 lldb_12.dev lldb_12.lib lldb_13 lldb_13.dev lldb_13.lib llvmPackages_13.lldbPlugins.llef
+
+43 packages built:
+
+deadbeef deadbeef-with-plugins ghidra-extensions.ghidraninja-ghidra-scripts lldb_14 lldb_14.dev lldb_14.lib lldb_15 lldb_15.dev lldb_15.lib lldb_16 lldb_16.dev lldb_16.lib lldb_17 lldb_17.dev lldb_17.lib llvmPackages_14.lldbPlugins.llef llvmPackages_15.lldb-manpages llvmPackages_15.lldbPlugins.llef llvmPackages_16.lldb-manpages llvmPackages_16.lldbPlugins.llef llvmPackages_17.lldb-manpages llvmPackages_17.lldbPlugins.llef sourcekit-lsp swift swift-corelibs-libdispatch swift-corelibs-libdispatch.dev swift-corelibs-libdispatch.man swift-format swift.man swiftPackages.Foundation swiftPackages.Foundation.dev swiftPackages.XCTest swiftPackages.swift-docc swiftPackages.swift-driver swiftPackages.swift-unwrapped swiftPackages.swift-unwrapped.dev swiftPackages.swift-unwrapped.doc swiftPackages.swift-unwrapped.lib swiftPackages.swift-unwrapped.man swiftPackages.swiftNoSwiftDriver swiftPackages.swiftNoSwiftDriver.man swiftPackages.swiftpm vscode-extensions.vadimcn.vscode-lldb
 ```
-
-### Additional info
-
-Bisected to 6faf3cb673a94547992441a3dde9a8f5ab3547c0
-
-### Notify maintainers
-
-@amarshall @veprbl
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.11.0-rc7, NixOS, 24.11 (Vicuna), 24.11.20240911.a2fb8b9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.0
-System type: aarch64-linux
-Additional system types: 
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/user/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/user/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/user/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/kpq39nmvjw83h9rhz3rja2q95x844c7s-lix-2.91.0/share`
- - nixpkgs: `/nix/store/h6wxwwmxdv9i4n0rr9i335mql52258j3-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/341446

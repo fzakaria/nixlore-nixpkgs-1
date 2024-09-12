@@ -1,50 +1,36 @@
-From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
+From: "SEbbaDK" <sebbadk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashfocus: Add missing procps dependency
-Date: Thu, 12 Sep 2024 10:32:56 +0000
-Message-ID: <341358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashfocus: Add missing procps dependency
+Date: Thu, 12 Sep 2024 10:32:57 +0000
+Message-ID: <341358.patch.f9acaa00195a@nixpkgs.nixlore.dev>
+In-Reply-To: <341358@nixpkgs.nixlore.dev>
+References: <341358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341358/commits/f9acaa00195af15c1a7bc52d90cc2fc183af6d79
 X-GitHub-Login: SEbbaDK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While the current flashfocus package works, since procps is generally in the users runtime. When run in a stripped environment, the package will fail because it tries to run a missing binary. I have run with this as a packageOverride locally for a while.
-
-## Things done
-Added procps a nativeDependecy to the package
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/flashfocus/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341358
-base-commit: 3db5e3d32af2023723365d127b8544ab8256941c
+diff --git a/pkgs/misc/flashfocus/default.nix b/pkgs/misc/flashfocus/default.nix
+index 8c7fb067f1ab..70bcb37c191c 100644
+--- a/pkgs/misc/flashfocus/default.nix
++++ b/pkgs/misc/flashfocus/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, fetchPypi, netcat-openbsd, nix-update-script }:
++{ lib, python3Packages, fetchPypi, netcat-openbsd, nix-update-script, procps }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "flashfocus";
+@@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
+     xpybutil
+     marshmallow
+     pyyaml
++    procps
+   ];
+ 
+   # Tests require access to a X session

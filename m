@@ -1,17 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc49, gcc49Stdenv, gfortran49: remove old implementation
-Date: Thu, 12 Sep 2024 15:49:33 +0000
-Message-ID: <341254.r2300754043@nixpkgs.nixlore.dev>
-In-Reply-To: <341254@nixpkgs.nixlore.dev>
-References: <341254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocom: support aarch64 darwin high baud rate
+Date: Thu, 12 Sep 2024 15:50:02 +0000
+Message-ID: <341287.rc1757145824@nixpkgs.nixlore.dev>
+In-Reply-To: <341287.rc1756808079@nixpkgs.nixlore.dev>
+References: <341287@nixpkgs.nixlore.dev> <341287.rc1756808079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341254#pullrequestreview-2300754043
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341287#discussion_r1757145824
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/picocom/default.nix b/pkgs/tools/misc/picocom/default.nix
+> @@ -18,6 +19,15 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  patches = [
+> +    # support high baud rates on Apple arm64 processor
+> +    # https://github.com/npat-efault/picocom/pull/129
+> +    (fetchpatch {
+> +      url = "https://github.com/npat-efault/picocom/commit/f806bf28266cccdb75ba89d754de8d8fa64c6127.patch";
+> +      hash = "sha256-shAJHr0sgzGu7LInP1d9NXPA1A8uXr0RUQOgsH6JYQw=";
+> +    })
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+It’s in the force‐push event (e.g. https://github.com/NixOS/nixpkgs/commit/f525eb302922e09ee40d99239c94bcc5ab568624). As long as it remains the head of a public branch it won’t get GC’d for now, but code review for active PRs will often naturally result in force‐pushing. Not sure how it interacts with deleted users/repositories.

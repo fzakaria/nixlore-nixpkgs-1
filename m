@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bokeh: 3.5.0 -> 3.5.2
-Date: Thu, 12 Sep 2024 21:44:40 +0000
-Message-ID: <332613.merged.1726177480@nixpkgs.nixlore.dev>
-In-Reply-To: <332613@nixpkgs.nixlore.dev>
-References: <332613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: move build-support/flutter to flutter directory
+Date: Thu, 12 Sep 2024 22:04:54 +0000
+Message-ID: <332623.c2347325099@nixpkgs.nixlore.dev>
+In-Reply-To: <332623@nixpkgs.nixlore.dev>
+References: <332623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332613
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332623#issuecomment-2347325099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d7fd1390ac6d3e7add2fb3ca7bb1891b9ffaeeb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1950

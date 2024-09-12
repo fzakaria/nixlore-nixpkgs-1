@@ -1,17 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.44 -> 0.45
-Date: Thu, 12 Sep 2024 21:19:38 +0000
-Message-ID: <341213.r2301441801@nixpkgs.nixlore.dev>
-In-Reply-To: <341213@nixpkgs.nixlore.dev>
-References: <341213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.18.2 -> 0.18.3
+Date: Thu, 12 Sep 2024 21:19:44 +0000
+Message-ID: <341443.r2301441919@nixpkgs.nixlore.dev>
+In-Reply-To: <341443@nixpkgs.nixlore.dev>
+References: <341443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341213#pullrequestreview-2301441801
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341443#pullrequestreview-2301441919
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+please put formatting changes in a separate commit

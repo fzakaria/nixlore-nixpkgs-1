@@ -1,15 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.15.5 -> 3.15.9
-Date: Thu, 12 Sep 2024 04:22:23 +0000
-Message-ID: <341148.merged.1726114943@nixpkgs.nixlore.dev>
-In-Reply-To: <341148@nixpkgs.nixlore.dev>
-References: <341148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocom: support aarch64 darwin high baud rate
+Date: Thu, 12 Sep 2024 04:23:26 +0000
+Message-ID: <341287.c2345241856@nixpkgs.nixlore.dev>
+In-Reply-To: <341287@nixpkgs.nixlore.dev>
+References: <341287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341148
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341287#issuecomment-2345241856
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04982df7d6448c6be709a98d0a4707d2361db92.
+Result of `nixpkgs-review pr 341287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nemu
+
+  1 package built:
+
+- picocom
+
+nemu failure is failing on master: https://hydra.nixos.org/build/271919298

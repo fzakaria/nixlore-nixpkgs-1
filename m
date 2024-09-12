@@ -1,19 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
-Date: Thu, 12 Sep 2024 13:41:49 +0000
-Message-ID: <334854.r2300363724@nixpkgs.nixlore.dev>
-In-Reply-To: <334854@nixpkgs.nixlore.dev>
-References: <334854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkdocs-include-markdown-plugin: init at 6.2.2
+Date: Thu, 12 Sep 2024 15:14:51 +0000
+Message-ID: <334861.closed.1726154091@nixpkgs.nixlore.dev>
+In-Reply-To: <334861@nixpkgs.nixlore.dev>
+References: <334861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#pullrequestreview-2300363724
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334861
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'll leave the final check to @SomeoneSerge.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Closed without merging.

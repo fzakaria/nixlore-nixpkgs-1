@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.quil: 0.11.2 -> 0.11.4
-Date: Thu, 12 Sep 2024 01:10:29 +0000
-Message-ID: <340440.merged.1726103429@nixpkgs.nixlore.dev>
-In-Reply-To: <340440@nixpkgs.nixlore.dev>
-References: <340440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxsuite-nlp: init at 0.7.1
+Date: Thu, 12 Sep 2024 01:10:44 +0000
+Message-ID: <340476.rc1755939795@nixpkgs.nixlore.dev>
+In-Reply-To: <340476.patch.9b16fe5f70ba@nixpkgs.nixlore.dev>
+References: <340476@nixpkgs.nixlore.dev> <340476.patch.9b16fe5f70ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340476#discussion_r1755939795
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f438260b5efa3b2c7c8e03b54883b81bd2eeace1.
+> diff --git a/pkgs/by-name/pr/proxsuite-nlp/package.nix b/pkgs/by-name/pr/proxsuite-nlp/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +
+> +  # Fontconfig error: No writable cache directories
+> +  preBuild = "export XDG_CACHE_HOME=$(mktemp -d)";
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    description = "A primal-dual augmented Lagrangian solver for nonlinear programming on manifolds";
+
+```suggestion
+    description = "Primal-dual augmented Lagrangian solver for nonlinear programming on manifolds";
+```

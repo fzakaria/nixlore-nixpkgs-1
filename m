@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf: defaults to google search engine
-Date: Wed, 11 Sep 2024 21:42:45 +0000
-Message-ID: <338439.closed.1726090965@nixpkgs.nixlore.dev>
-In-Reply-To: <338439@nixpkgs.nixlore.dev>
-References: <338439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: implement The Libgbm Thing(tm)
+Date: Thu, 12 Sep 2024 04:33:34 +0000
+Message-ID: <338109.c2345251776@nixpkgs.nixlore.dev>
+In-Reply-To: <338109@nixpkgs.nixlore.dev>
+References: <338109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338439
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338109#issuecomment-2345251776
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Looks like we're going upstream with this!

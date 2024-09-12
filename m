@@ -1,34 +1,23 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tomcat10: 10.1.28 -> 10.1.29
-Date: Thu, 12 Sep 2024 20:21:17 +0000
-Message-ID: <341440.patch.e7354e83da07@nixpkgs.nixlore.dev>
-In-Reply-To: <341440@nixpkgs.nixlore.dev>
-References: <341440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expand-response-params: Fix windows build
+Date: Thu, 12 Sep 2024 20:21:53 +0000
+Message-ID: <341299.rc1757533528@nixpkgs.nixlore.dev>
+In-Reply-To: <341299.patch.be13e1b4043e@nixpkgs.nixlore.dev>
+References: <341299@nixpkgs.nixlore.dev> <341299.patch.be13e1b4043e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341440/commits/e7354e83da0752096a84fe8c54497f24071b8209
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341299#discussion_r1757533528
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apache/tomcat/compare/10.1.28...10.1.29
-https://tomcat.apache.org/tomcat-10.1-doc/changelog.html#Tomcat_10.1.29_(schultz)
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/expand-response-params/default.nix b/pkgs/build-support/expand-response-params/default.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation {
+>    '';
+>    installPhase = ''
+>      mkdir -p $prefix/bin
+> -    mv expand-response-params $prefix/bin/
+> +    mv expand-response-params${stdenv.hostPlatform.extensions.executable} $prefix/bin/
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 94b742e115d7..fee5d15e112e 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -64,7 +64,7 @@ in
-   };
- 
-   tomcat10 = common {
--    version = "10.1.28";
--    hash = "sha256-89N3d9Pqv4TwQ9ljTQj6Qzfw2B75ADzo/H4c8Uc7hdo=";
-+    version = "10.1.29";
-+    hash = "sha256-k9klJ9Rn//CU1F2xyrvhos77kpeXeaRPKlDQU7QVXOM=";
-   };
- }
+Doesn't build phase need to use this with the `-o` to `$CC` too?

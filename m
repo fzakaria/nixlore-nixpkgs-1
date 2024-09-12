@@ -1,27 +1,59 @@
-From: "casaca24" <casaca24@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klong: init at 20221212
-Date: Thu, 12 Sep 2024 01:28:50 +0000
-Message-ID: <341279.rc1755954191@nixpkgs.nixlore.dev>
-In-Reply-To: <341279.rc1755928612@nixpkgs.nixlore.dev>
-References: <341279@nixpkgs.nixlore.dev> <341279.rc1755928612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: fix darwin
+Date: Thu, 12 Sep 2024 01:31:14 +0000
+Message-ID: <341232.c2345077171@nixpkgs.nixlore.dev>
+In-Reply-To: <341232@nixpkgs.nixlore.dev>
+References: <341232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279#discussion_r1755954191
-X-GitHub-Login: casaca24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341232#issuecomment-2345077171
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/klong/default.nix b/pkgs/development/interpreters/klong/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  fixupPhase = ''
-> +    mkdir -p $out/lib
-> +    cp lib/*.kg $out/lib
-> +    wrapProgram $out/bin/kg --prefix KLONGPATH $out/lib
-> +  '';
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 341232` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-i'm having trouble with this one, where do add `lib` again?
+  2 packages marked as broken and skipped:
+
+- python311Packages.pysvn
+- python312Packages.pysvn
+
+  36 packages built:
+
+- apacheHttpdPackages.subversion
+- apacheHttpdPackages.subversion.dev
+- apacheHttpdPackages.subversion.man
+- cabal2nix
+- git-doc (git-doc.doc ,gitFull.doc)
+- gitFull
+- gitSVN
+- gitSVN.doc
+- luarocks-packages-updater
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- patroni
+- patroni.dist
+- perl536Packages.SVNSimple
+- perl536Packages.SVNSimple.devdoc
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- python311Packages.ydiff
+- python311Packages.ydiff.dist
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- vcstool
+- vcstool.dist
+- wp4nix

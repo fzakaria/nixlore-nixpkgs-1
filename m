@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: 5.4.2 -> 5.4.3
-Date: Thu, 12 Sep 2024 11:58:09 +0000
-Message-ID: <338519.merged.1726142289@nixpkgs.nixlore.dev>
-In-Reply-To: <338519@nixpkgs.nixlore.dev>
-References: <338519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: only autoconnect after backend is up
+Date: Thu, 12 Sep 2024 13:07:01 +0000
+Message-ID: <338210.rc1756826523@nixpkgs.nixlore.dev>
+In-Reply-To: <338210.rc1756380310@nixpkgs.nixlore.dev>
+References: <338210@nixpkgs.nixlore.dev> <338210.rc1756380310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338519
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338210#discussion_r1756826523
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 280db3decab4cbeb22a4599bd472229ab74d25e1.
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -121,10 +121,16 @@ in {
+> [...]
+>        };
+> -      script = ''
+> -        status=$(${config.systemd.package}/bin/systemctl show -P StatusText tailscaled.service)
+> -        if [[ $status != Connected* ]]; then
+> -          ${cfg.package}/bin/tailscale up --auth-key 'file:${cfg.authKeyFile}' ${escapeShellArgs cfg.extraUpFlags}
+> +      # https://github.com/tailscale/tailscale/blob/v1.72.1/ipn/backend.go#L24-L32
+> +      script = let
+> +        statusCommand = "${lib.getExe cfg.package} status --json | ${lib.getExe pkgs.jq} -r '.BackendState'";
+
+Added 👍

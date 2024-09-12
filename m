@@ -1,50 +1,47 @@
-From: "Hentioe" <Hentioe@users.noreply.github.com>
+From: "Hentioe" <meow.i5.br@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mise: 2024.9.0 -> 2024.9.2
-Date: Thu, 12 Sep 2024 04:30:33 +0000
-Message-ID: <341291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mise: 2024.9.0 -> 2024.9.2
+Date: Thu, 12 Sep 2024 04:30:34 +0000
+Message-ID: <341291.patch.893bb6a6fe01@nixpkgs.nixlore.dev>
+In-Reply-To: <341291@nixpkgs.nixlore.dev>
+References: <341291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341291/commits/893bb6a6fe015669e658df6864744c1f6795212d
 X-GitHub-Login: Hentioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- https://github.com/jdx/mise/releases/tag/v2024.9.2
-- https://github.com/jdx/mise/releases/tag/v2024.9.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/mise/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341291
-base-commit: c04982df7d6448c6be709a98d0a4707d2361db92
+diff --git a/pkgs/tools/misc/mise/default.nix b/pkgs/tools/misc/mise/default.nix
+index 473d7a308f23..7c32bb4884e8 100644
+--- a/pkgs/tools/misc/mise/default.nix
++++ b/pkgs/tools/misc/mise/default.nix
+@@ -17,13 +17,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mise";
+-  version = "2024.9.0";
++  version = "2024.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jdx";
+     repo = "mise";
+     rev = "v${version}";
+-    hash = "sha256-q515JEpws1UnZm1b8zgGxPvudH846XV+Ct4qKN2mNMQ=";
++    hash = "sha256-RAVQBVJTdKyRxTMiD0tWRG2IAGMQYCz26/yQKomrmI8=";
+ 
+     # registry is not needed for compilation nor for tests.
+     # contains files with the same name but different case, which cause problems with hash on darwin
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+     '';
+   };
+ 
+-  cargoHash = "sha256-jGqaGbue+AEK0YjhHMlm84XBgA20p8Um03TjctjXVz0=";
++  cargoHash = "sha256-1N7rw+uoNoas2hfBKeYjS1qwAG9kPb8OVDHWiwe405M=";
+ 
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];

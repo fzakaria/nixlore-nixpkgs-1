@@ -1,133 +1,31 @@
-From: "iosmanthus" <myosmanthustree@gmail.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] follow: init at 0.0.1-alpha.17
-Date: Thu, 12 Sep 2024 09:48:02 +0000
-Message-ID: <341356.patch.46acebfcb715@nixpkgs.nixlore.dev>
-In-Reply-To: <341356@nixpkgs.nixlore.dev>
-References: <341356@nixpkgs.nixlore.dev>
+Subject: UKI direct boot
+Date: Thu, 12 Sep 2024 09:54:15 +0000
+Message-ID: <341357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341356/commits/46acebfcb71510a6661f03a5e4d0ee14777e583b
-X-GitHub-Login: iosmanthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: iosmanthus <myosmanthustree@gmail.com>
----
- pkgs/by-name/fo/follow/package.nix | 107 +++++++++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/fo/follow/package.nix
+## Issue description
 
-diff --git a/pkgs/by-name/fo/follow/package.nix b/pkgs/by-name/fo/follow/package.nix
-new file mode 100644
-index 000000000000..dba8ba8eb2cc
---- /dev/null
-+++ b/pkgs/by-name/fo/follow/package.nix
-@@ -0,0 +1,107 @@
-+{
-+  electron,
-+  fetchFromGitHub,
-+  imagemagick,
-+  lib,
-+  makeDesktopItem,
-+  makeWrapper,
-+  nodejs,
-+  pnpm,
-+  stdenv,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "follow";
-+
-+  version = "0.0.1-alpha.17";
-+
-+  src = fetchFromGitHub {
-+    owner = "RSSNext";
-+    repo = "Follow";
-+    rev = "v${version}";
-+    hash = "sha256-amW+jpJ2E7muKwiWbblONRFzH849js2SaT+poUWQWZI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm.configHook
-+    makeWrapper
-+    imagemagick
-+  ];
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit pname version src;
-+    hash = "sha256-JFAONU1C8pB2Hu4PJqqdqcXk9Ec+iPiAL8J+dk4oPj0=";
-+  };
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+
-+    # This environment variables inject the production Vite config at build time.
-+    # Copy from:
-+    # 1. https://github.com/RSSNext/Follow/blob/0745ac07dd2a4a34e4251c034678ace15c302697/.github/workflows/build.yml#L18
-+    # 2. And logs in the corresponding GitHub Actions: https://github.com/RSSNext/Follow/actions/workflows/build.yml
-+    VITE_WEB_URL = "https://app.follow.is";
-+    VITE_API_URL = "https://api.follow.is";
-+    VITE_IMGPROXY_URL = "https://thumbor.follow.is";
-+    VITE_SENTRY_DSN = "https://e5bccf7428aa4e881ed5cb713fdff181@o4507542488023040.ingest.us.sentry.io/4507570439979008";
-+    VITE_BUILD_TYPE = "production";
-+    VITE_POSTHOG_KEY = "phc_EZGEvBt830JgBHTiwpHqJAEbWnbv63m5UpreojwEWNL";
-+  };
-+
-+  desktopItem = makeDesktopItem {
-+    name = "follow";
-+    desktopName = "Follow";
-+    comment = "Next generation information browser";
-+    icon = "follow";
-+    exec = "follow";
-+    categories = [ "Utility" ];
-+    mimeTypes = [ "x-scheme-handler/follow" ];
-+  };
-+
-+  icon = src + "/resources/icon.png";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm --offline electron-vite build
-+    # Remove dev dependencies.
-+    pnpm --ignore-scripts prune --prod
-+    # Clean up broken symlinks left behind by `pnpm prune`
-+    find node_modules/.bin -xtype l -delete
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/{applications,follow}
-+    cp -r . $out/share/follow
-+    rm -rf $out/share/follow/{.vscode,.github}
-+
-+    makeWrapper "${electron}/bin/electron" "$out/bin/follow" \
-+      --inherit-argv0 \
-+      --add-flags --disable-gpu-compositing \
-+      --add-flags $out/share/follow \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime}}"
-+
-+    install -m 444 -D "${desktopItem}/share/applications/"* \
-+        -t $out/share/applications/
-+
-+    for size in 16 24 32 48 64 128 256 512; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      convert -background none -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/follow.png
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Next generation information browser";
-+    homepage = "https://github.com/RSSNext/Follow";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ iosmanthus ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "follow";
-+  };
-+}
+Currently NixOS lets to load UKI only with systemd-boot, there's no alternative to the [virt-firmware's kernel-install hook](https://gitlab.com/kraxel/virt-firmware/-/blob/master/systemd/99-uki-uefi-setup.install?ref_type=heads) that users of e.g. Fedora can use to have boot entries directly in the UEFI boot menu.
+
+### Steps to reproduce
+
+1. Try to build a UKI
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.7-cachyos, NixOS, 24.11 (Vicuna), 24.11.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/etc/static/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341357

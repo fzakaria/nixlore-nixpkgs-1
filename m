@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.20.4 -> 0.21.1
-Date: Wed, 11 Sep 2024 17:10:27 +0000
-Message-ID: <321496.closed.1726074627@nixpkgs.nixlore.dev>
-In-Reply-To: <321496@nixpkgs.nixlore.dev>
-References: <321496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gen-license: 0.1.2 -> 0.1.4
+Date: Thu, 12 Sep 2024 12:35:34 +0000
+Message-ID: <321190.c2346165582@nixpkgs.nixlore.dev>
+In-Reply-To: <321190@nixpkgs.nixlore.dev>
+References: <321190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321496
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321190#issuecomment-2346165582
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 321190` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gen-license

@@ -1,15 +1,28 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.22.0 -> 7.22.2, -aarch64: 7.19.0 -> 7.20.0
-Date: Thu, 12 Sep 2024 21:48:29 +0000
-Message-ID: <338944.c2347306192@nixpkgs.nixlore.dev>
-In-Reply-To: <338944@nixpkgs.nixlore.dev>
-References: <338944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bmake: 20240722 -> 20240808; bozohttpd: refactor
+Date: Thu, 12 Sep 2024 22:49:56 +0000
+Message-ID: <338834.c2347373147@nixpkgs.nixlore.dev>
+In-Reply-To: <338834@nixpkgs.nixlore.dev>
+References: <338834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338944#issuecomment-2347306192
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338834#issuecomment-2347373147
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@equirosa Any update on this? (Looks like there’s been a new release again.)
+Result of `nixpkgs-review pr 338834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- bmake
+- bmake.man
+- bozohttpd
+- bozohttpd-minimal
+- kgt
+- kgt.bin
+- kgt.doc
+- libfsm
+- libfsm.dev
+- libfsm.lib

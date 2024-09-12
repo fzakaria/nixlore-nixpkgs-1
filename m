@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: set vm.overcommit_memory using mkDefault
-Date: Thu, 12 Sep 2024 08:58:21 +0000
-Message-ID: <340238.c2345680025@nixpkgs.nixlore.dev>
-In-Reply-To: <340238@nixpkgs.nixlore.dev>
-References: <340238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxsuite-nlp: init at 0.7.1
+Date: Thu, 12 Sep 2024 09:03:03 +0000
+Message-ID: <340476.rc1756450567@nixpkgs.nixlore.dev>
+In-Reply-To: <340476.rc1755941034@nixpkgs.nixlore.dev>
+References: <340476@nixpkgs.nixlore.dev> <340476.rc1755941034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340238#issuecomment-2345680025
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340476#discussion_r1756450567
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this need to be a custom type instead of oneOf [ bool str int (enum [ null ]) ]?
->
-> Ideally just use that type, but otherwise try with mergeEqualOption.
+> diff --git a/pkgs/by-name/pr/proxsuite-nlp/package.nix b/pkgs/by-name/pr/proxsuite-nlp/package.nix
 
-I don't think so. In https://github.com/NixOS/nixpkgs/commit/d8b21c22245af2d6a6582df3290921ac5ca26235 it was tried to hack around attrsOf not properly merging. Like with other modules (eg knot) we should replace it with submodule.
+wow, I didn't knew we could use `pythonImportsCheck` in `stdenv.mkDerivation`, so I was doing dubious things like https://github.com/NixOS/nixpkgs/commit/d791bfec05086daae182b284fd61d0d0cd9a2185 …
+But  yes, with `pythonImportsCheckHook` it works, thanks a lot !

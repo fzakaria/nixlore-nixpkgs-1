@@ -1,49 +1,58 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.systemd-initrd-bridge: fix failing test
-Date: Thu, 12 Sep 2024 04:53:00 +0000
-Message-ID: <341298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.systemd-initrd.bridge: fix failing test
+Date: Thu, 12 Sep 2024 04:53:01 +0000
+Message-ID: <341298.patch.b3e86dc1e942@nixpkgs.nixlore.dev>
+In-Reply-To: <341298@nixpkgs.nixlore.dev>
+References: <341298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341298/commits/b3e86dc1e942c0173c816cf1690509305ed1f55f
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since slave interfaces of a bridge cannot be assigned IP addresses, we must prevent IPs from being assigned to them via the test framework modules.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since slave interfaces of a bridge cannot be assigned IP addresses, we
+must prevent IPs from being assigned to them via the test framework
+modules. Since c6f6c282181d5c6fb8f63d95738b97b09f25c945, all nodes get
+ipv6 addresses by default, so we must ensure IP addresses of any type
+don't get assigned to the bridge slave interfaces.
 ---
+ nixos/tests/systemd-initrd-bridge.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341298
-base-commit: b146e009e2087f79651a01d980467cca738c5906
+diff --git a/nixos/tests/systemd-initrd-bridge.nix b/nixos/tests/systemd-initrd-bridge.nix
+index f0c7d5f98f7a..7548787bc18c 100644
+--- a/nixos/tests/systemd-initrd-bridge.nix
++++ b/nixos/tests/systemd-initrd-bridge.nix
+@@ -24,20 +24,23 @@
+           serviceConfig.Type = "oneshot";
+         };
+ 
+-        networking.primaryIPAddress = "192.168.1.${toString config.virtualisation.test.nodeNumber}";
++        networking.primaryIPAddress = lib.mkForce "192.168.1.${toString config.virtualisation.test.nodeNumber}";
++
++        virtualisation.interfaces.eth1 = {
++          vlan = 1;
++          assignIP = false;
++        };
++        virtualisation.interfaces.eth2 = {
++          vlan = 2;
++          assignIP = false;
++        };
+ 
+-        virtualisation.vlans = [
+-          1
+-          2
+-        ];
+         networking.bridges.br0.interfaces = [
+           "eth1"
+           "eth2"
+         ];
+ 
+         networking.interfaces = {
+-          eth1.ipv4.addresses = lib.mkForce [ ];
+-          eth2.ipv4.addresses = lib.mkForce [ ];
+           br0.ipv4.addresses = [
+             {
+               address = config.networking.primaryIPAddress;

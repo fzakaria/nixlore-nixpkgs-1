@@ -1,15 +1,20 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UKI direct boot
-Date: Thu, 12 Sep 2024 12:09:05 +0000
-Message-ID: <341357.c2346112381@nixpkgs.nixlore.dev>
-In-Reply-To: <341357@nixpkgs.nixlore.dev>
-References: <341357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Chicken: fix env vars
+Date: Thu, 12 Sep 2024 12:11:41 +0000
+Message-ID: <341237.r2300091184@nixpkgs.nixlore.dev>
+In-Reply-To: <341237@nixpkgs.nixlore.dev>
+References: <341237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2346112381
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237#pullrequestreview-2300091184
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a specification for variables that will be considered by such firmware-built-in boot menus for their versions? I'm open to have such a thing per se, but it shouldn't be scoped to a single firmware vendor
+A couple of general things:
+
+- merge commit should be removed
+- commit message should contain a bit more detail about what's changing
+
+In theory this is a breaking change because it will stop someone from fully overriding `CHICKEN_REPOSITORY_PATH`.  However, as long as you can prefix to it, that's probably not a serious concern.

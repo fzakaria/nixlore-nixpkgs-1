@@ -1,60 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.noise: refactor
-Date: Thu, 12 Sep 2024 14:44:42 +0000
-Message-ID: <341394.patch.6ed3573417ae@nixpkgs.nixlore.dev>
-In-Reply-To: <341394@nixpkgs.nixlore.dev>
-References: <341394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.82.0 -> 1.82.5
+Date: Thu, 12 Sep 2024 14:47:18 +0000
+Message-ID: <341395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341394/commits/6ed3573417ae66774e614bd4f414d8da04f4cea4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341395
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/noise/default.nix          | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/noise/default.nix b/pkgs/development/python-modules/noise/default.nix
-index 940447c711a8..fc00d09f8033 100644
---- a/pkgs/development/python-modules/noise/default.nix
-+++ b/pkgs/development/python-modules/noise/default.nix
-@@ -2,22 +2,33 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-+  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "noise";
-   version = "1.2.2";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rcv40dcshqpchwkdlhsv3n68h9swm9fh4d1cgzr2hsp6rs7k8jp";
-+    hash = "sha256-V6J5dDZXQ5H/Y6ER6FLlOkFk7Nga0jY5ZBdDzRogm2U=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-+  # PyPI release don't contain tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "noise" ];
-+
-   meta = with lib; {
--    homepage = "https://github.com/caseman/noise";
-     description = "Native-code and shader implementations of Perlin noise";
-+    homepage = "https://github.com/caseman/noise";
-     license = licenses.mit;
--    platforms = platforms.all;
-+    maintainers = [ ];
-   };
- }
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341395
+base-commit: 07535c6e6a12817d78b0ef243570c6206ce8ee3f

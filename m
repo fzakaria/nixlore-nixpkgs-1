@@ -1,17 +1,28 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "casaca24" <casaca24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "vimPlugins.nvim-treesitter: collate grammars"
-Date: Thu, 12 Sep 2024 00:42:52 +0000
-Message-ID: <341079.c2345035119@nixpkgs.nixlore.dev>
-In-Reply-To: <341079@nixpkgs.nixlore.dev>
-References: <341079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] klong: init at 20221212
+Date: Thu, 12 Sep 2024 00:43:39 +0000
+Message-ID: <341279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341079#issuecomment-2345035119
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341279
+X-GitHub-Login: casaca24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies again and thanks for handling this @PerchunPak!
+## Description of changes
+Klong is a programming language that uses the Array programming paradigm.
 
-For posterity, what do https://github.com/NixOS/nixpkgs/issues/332580 and https://github.com/NixOS/nixpkgs/pull/321550 have to do with https://github.com/NixOS/nixpkgs/pull/319233?
+ex: generate a list of numbers (0..4) and then add(+) 1 to each element
+    1+!5 = [1 2 3 4 5]
+
+no build deps besides gcc and make
+
+https://t3x.org/klong
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341279
+base-commit: 1845cf7fc68347a3501a60c0f89be60fd628d29f

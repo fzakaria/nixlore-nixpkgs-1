@@ -1,27 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
+Subject: [PATCH 3/8] python311Packages.tempest: add meta.mainProgram
 Date: Thu, 12 Sep 2024 18:32:22 +0000
-Message-ID: <341414.rc1757378849@nixpkgs.nixlore.dev>
-In-Reply-To: <341414.rc1757351960@nixpkgs.nixlore.dev>
-References: <341414@nixpkgs.nixlore.dev> <341414.rc1757351960@nixpkgs.nixlore.dev>
+Message-ID: <341431.patch.846b1292a485@nixpkgs.nixlore.dev>
+In-Reply-To: <341431@nixpkgs.nixlore.dev>
+References: <341431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#discussion_r1757378849
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341431/commits/846b1292a4854e718bbffb6f1c2174837e5ae7f5
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -128,18 +128,22 @@ let
-> [...]
-> +  mimeTypesConfig = toString (flip mapAttrsToList cfg.mimeTypes (mimeTypes: extension: ''
-> +    ${mimeTypes} ${concatStringsSep " " extension};
-> +  ''));
-> +
->    commonHttpConfig = ''
->        # Load mime types.
-> -      include ${cfg.defaultMimeTypes};
-> +      default_type application/octet-stream;
+---
+ pkgs/development/python-modules/tempest/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-The current move should have no effect on changing the operation of Nginx.
+diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
+index 4f9e0190256f..deca557f448e 100644
+--- a/pkgs/development/python-modules/tempest/default.nix
++++ b/pkgs/development/python-modules/tempest/default.nix
+@@ -96,6 +96,7 @@ buildPythonPackage rec {
+     description = "OpenStack integration test suite that runs against live OpenStack cluster and validates an OpenStack deployment";
+     homepage = "https://github.com/openstack/tempest";
+     license = licenses.asl20;
++    mainProgram = "tempest";
+     maintainers = teams.openstack.members;
+   };
+ }

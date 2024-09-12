@@ -1,15 +1,30 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steam: decimate
-Date: Thu, 12 Sep 2024 09:12:07 +0000
-Message-ID: <341219.c2345710371@nixpkgs.nixlore.dev>
-In-Reply-To: <341219@nixpkgs.nixlore.dev>
-References: <341219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-bigquery-storage: 2.25.0 -> 2.26.0
+Date: Thu, 12 Sep 2024 09:12:08 +0000
+Message-ID: <341345.c2345710409@nixpkgs.nixlore.dev>
+In-Reply-To: <341345@nixpkgs.nixlore.dev>
+References: <341345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341219#issuecomment-2345710371
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341345#issuecomment-2345710409
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting for now because of the IFD, I'll try to get the buildEnv changes going for the next staging cycle if people agree with this overall approach.
+Result of `nixpkgs-review pr 341345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery-storage
+- python311Packages.google-cloud-bigquery-storage.dist
+- python311Packages.google-cloud-bigquery.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery-storage
+- python312Packages.google-cloud-bigquery-storage.dist
+- python312Packages.google-cloud-bigquery.dist

@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Hobr" <Hobr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: remove deprecated option "extraConfig"
-Date: Tue, 10 Sep 2024 07:30:24 +0000
-Message-ID: <335957.r2291594607@nixpkgs.nixlore.dev>
-In-Reply-To: <335957@nixpkgs.nixlore.dev>
-References: <335957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 1.7.5 -> 1.7.7; clash-verge-rev: build from source; clash-verge-rev: add bot-wxt1221 as maintainers;
+Date: Thu, 12 Sep 2024 03:32:08 +0000
+Message-ID: <335998.c2345197545@nixpkgs.nixlore.dev>
+In-Reply-To: <335998@nixpkgs.nixlore.dev>
+References: <335998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335957#pullrequestreview-2291594607
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335998#issuecomment-2345197545
+X-GitHub-Login: Hobr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`programs.clash-verge.autoStart = true;`
 
-Apart from the wording, LGTM
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+`cp: cannot stat '/nix/store/an7azv5n3cldavi61i96ffpiysa56463-clash-verge-rev-1.7.7/share/applications/clash-verge.desktop': No such file or directory`

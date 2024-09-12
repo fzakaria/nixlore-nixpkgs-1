@@ -1,136 +1,92 @@
 From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gnucobol: nixfmt
-Date: Thu, 12 Sep 2024 05:21:12 +0000
-Message-ID: <341303.patch.16686f2b3f11@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gnucobol: add NIST test suite
+Date: Thu, 12 Sep 2024 05:21:13 +0000
+Message-ID: <341303.patch.e1b2d8cfdffc@nixpkgs.nixlore.dev>
 In-Reply-To: <341303@nixpkgs.nixlore.dev>
 References: <341303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341303/commits/16686f2b3f11bb6a93310aeea723f167dc05f736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341303/commits/e1b2d8cfdffc4a4246d637893aab0e6eb246612d
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnucobol/package.nix | 81 +++++++++++++++++-----------
- 1 file changed, 50 insertions(+), 31 deletions(-)
+ pkgs/by-name/gn/gnucobol/package.nix | 32 +++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
-index e42840bcb163..f68390c2879a 100644
+index f68390c2879a..62c44ad4a9a1 100644
 --- a/pkgs/by-name/gn/gnucobol/package.nix
 +++ b/pkgs/by-name/gn/gnucobol/package.nix
-@@ -1,20 +1,21 @@
--{ lib
--, stdenv
--, fetchurl
--, autoconf269
--, automake
--, libtool
--, pkg-config
--# libs
--, cjson
--, db
--, gmp
--, libxml2
--, ncurses
--# docs
--, help2man
--, texinfo
--, texliveBasic
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoconf269,
-+  automake,
-+  libtool,
-+  pkg-config,
-+  # libs
-+  cjson,
-+  db,
-+  gmp,
-+  libxml2,
-+  ncurses,
-+  # docs
-+  help2man,
-+  texinfo,
-+  texliveBasic,
- # test
+@@ -16,15 +16,22 @@
+   help2man,
+   texinfo,
+   texliveBasic,
+-# test
++  # test
++  perl,
  }:
+-
+-stdenv.mkDerivation rec {
++let
++  nistTestSuite = fetchurl {
++    # Used to check GnuCOBOL with the NIST test suite
++    url = "mirror://sourceforge/gnucobol/newcob.val.tar.gz";
++    hash = "sha256-5FE/JqmziRH3v4gv49MzmoC0XKvCyvheswVbD1zofuA=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnucobol";
+   version = "3.2";
  
-@@ -45,9 +46,14 @@ stdenv.mkDerivation rec {
-     ncurses
+   src = fetchurl {
+-    url = "mirror://sourceforge/gnucobol/${lib.versions.majorMinor version}/gnucobol-${version}.tar.xz";
++    url = "mirror://gnu/gnucobol/gnucobol-${finalAttrs.version}.tar.xz";
+     hash = "sha256-O7SK9GztR3n6z0H9wu5g5My4bqqZ0BCzZoUxXfOcLuI=";
+   };
+ 
+@@ -32,8 +39,9 @@ stdenv.mkDerivation rec {
+     pkg-config
+     autoconf269
+     automake
+-    libtool
+     help2man
++    libtool
++    perl
+     texinfo
+     texliveBasic
    ];
- 
--  outputs = [ "bin" "dev" "lib" "out" ];
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "lib"
-+    "out"
-+  ];
-   # XXX: Without this, we get a cycle between bin and dev
--  propagatedBuildOutputs = [];
-+  propagatedBuildOutputs = [ ];
- 
-   # Skips a broken test
+@@ -59,10 +67,10 @@ stdenv.mkDerivation rec {
    postPatch = ''
-@@ -59,15 +65,17 @@ stdenv.mkDerivation rec {
-     sed -i '2894s/^/AT_SKIP_IF([true])/' tests/testsuite.src/run_file.at
+     sed -i '/^AT_CHECK.*crud\.cob/i AT_SKIP_IF([true])' tests/testsuite.src/listings.at
+     # upstream reports the following tests as known failures
+-    # test 843:
+-    sed -i '14180i\AT_SKIP_IF([true])' tests/testsuite.src/run_misc.at
+-    # test 875:
+-    sed -i '2894s/^/AT_SKIP_IF([true])/' tests/testsuite.src/run_file.at
++    # test 843 (runtime check: write to internal storage (1))
++    sed -i "/^843;/d" tests/testsuite
++    # test 875 (INDEXED sample)
++    sed -i "/^875;/d" tests/testsuite
    '';
  
--  preConfigure = ''
--    autoconf
--    aclocal
--    automake
--  '' + lib.optionalString stdenv.isDarwin ''
--    # when building with nix on darwin, configure will use GNU strip,
--    # which fails due to using --strip-unneeded, which is not supported
--    substituteInPlace configure --replace-fail '"GNU strip"' 'FAKE GNU strip'
--  '';
-+  preConfigure =
-+    ''
-+      autoconf
-+      aclocal
-+      automake
-+    ''
-+    + lib.optionalString stdenv.isDarwin ''
-+      # when building with nix on darwin, configure will use GNU strip,
-+      # which fails due to using --strip-unneeded, which is not supported
-+      substituteInPlace configure --replace-fail '"GNU strip"' 'FAKE GNU strip'
-+    '';
+   preConfigure =
+@@ -99,6 +107,10 @@ stdenv.mkDerivation rec {
+     # Run tests
+     TESTSUITEFLAGS="--jobs=$NIX_BUILD_CORES" make check
  
-   # error: call to undeclared function 'xmlCleanupParser'
-   # ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-@@ -75,7 +83,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  installFlags = [ "install-pdf" "install-html" "localedir=$out/share/locale" ];
-+  installFlags = [
-+    "install-pdf"
-+    "install-html"
-+    "localedir=$out/share/locale"
-+  ];
- 
-   # Tests must run after install.
-   doCheck = false;
-@@ -109,8 +121,15 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Free/libre COBOL compiler";
-     homepage = "https://gnu.org/software/gnucobol/";
--    license = with licenses; [ gpl3Only lgpl3Only ];
--    maintainers = with maintainers; [ ericsagnes lovesegfault techknowlogick ];
-+    license = with licenses; [
-+      gpl3Only
-+      lgpl3Only
-+    ];
-+    maintainers = with maintainers; [
-+      ericsagnes
-+      lovesegfault
-+      techknowlogick
-+    ];
++    # Run NIST tests
++    cp -v ${nistTestSuite} ./tests/cobol85/newcob.val.tar.gz
++    TESTSUITEFLAGS="--jobs=$NIX_BUILD_CORES" make test
++
+     # Sanity check
+     message="Hello, COBOL!"
+     # XXX: Don't for a second think you can just get rid of these spaces, they
+@@ -132,4 +144,4 @@ stdenv.mkDerivation rec {
+     ];
      platforms = platforms.all;
    };
- }
+-}
++})

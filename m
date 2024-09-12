@@ -1,15 +1,29 @@
-From: "gares" <gares@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] do not pass VFILES if version >= 1.1.0
-Date: Thu, 12 Sep 2024 19:13:25 +0000
-Message-ID: <341171.c2347052180@nixpkgs.nixlore.dev>
-In-Reply-To: <341171@nixpkgs.nixlore.dev>
-References: <341171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: fix editorconfig
+Date: Thu, 12 Sep 2024 19:16:24 +0000
+Message-ID: <341423.rc1757453852@nixpkgs.nixlore.dev>
+In-Reply-To: <341423.rc1757318096@nixpkgs.nixlore.dev>
+References: <341423@nixpkgs.nixlore.dev> <341423.rc1757318096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341171#issuecomment-2347052180
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341423#discussion_r1757453852
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great thanks
+> diff --git a/pkgs/build-support/dotnet/dotnetenv/build-solution.nix b/pkgs/build-support/dotnet/dotnetenv/build-solution.nix
+> @@ -31,41 +31,37 @@ stdenv.mkDerivation {
+> [...]
+> -	    do
+> -		windowsPath=$(cygpath --windows $i)
+> -		assemblySearchPaths="$assemblySearchPaths;$windowsPath"
+> -
+> -		addDeps $i
+> -	    done
+> -	fi
+> +    runHook preInstall
+
+> so I simply added it to the commit msg.
+
+The commit message's subject is oddly split across two lines for me with the `&`.

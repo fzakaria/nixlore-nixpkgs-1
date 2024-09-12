@@ -1,15 +1,20 @@
 From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] httptoolkit{,-server}: init at 1.19.0
-Date: Wed, 11 Sep 2024 21:43:36 +0000
-Message-ID: <322432.r2298690871@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 11:22:38 +0000
+Message-ID: <322432.c2346024131@nixpkgs.nixlore.dev>
 In-Reply-To: <322432@nixpkgs.nixlore.dev>
 References: <322432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322432#pullrequestreview-2298690871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322432#issuecomment-2346024131
 X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 322432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- httptoolkit
+- httptoolkit-server

@@ -1,28 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin: 10.9.10 -> 10.9.11; jellyfin-web: 10.9.10 -> 10.9.11
-Date: Thu, 12 Sep 2024 16:30:03 +0000
-Message-ID: <341352.r2300857073@nixpkgs.nixlore.dev>
-In-Reply-To: <341352@nixpkgs.nixlore.dev>
-References: <341352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport 340850 to release 24.05] jwasm: fix install path
+Date: Thu, 12 Sep 2024 16:30:23 +0000
+Message-ID: <341411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341352#pullrequestreview-2300857073
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341411
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, test pass, and nixpkgs-review pass. Thanks!
+See #340850
 
 ---
-
-Result of `nixpkgs-review pr 341352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- jellyfin
-- jellyfin-web
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/341411
+base-commit: 2dd837befb9f64d44fe54c067aa90091c1b12508

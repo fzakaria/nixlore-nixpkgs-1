@@ -1,19 +1,17 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.4.0 -> 0.5.2
-Date: Thu, 12 Sep 2024 00:39:23 +0000
-Message-ID: <341276.c2345032114@nixpkgs.nixlore.dev>
-In-Reply-To: <341276@nixpkgs.nixlore.dev>
-References: <341276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "vimPlugins.nvim-treesitter: collate grammars"
+Date: Thu, 12 Sep 2024 00:42:52 +0000
+Message-ID: <341079.c2345035119@nixpkgs.nixlore.dev>
+In-Reply-To: <341079@nixpkgs.nixlore.dev>
+References: <341079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341276#issuecomment-2345032114
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341079#issuecomment-2345035119
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Apologies again and thanks for handling this @PerchunPak!
 
-  1 package built:
-
-- git-spice
+For posterity, what do https://github.com/NixOS/nixpkgs/issues/332580 and https://github.com/NixOS/nixpkgs/pull/321550 have to do with https://github.com/NixOS/nixpkgs/pull/319233?

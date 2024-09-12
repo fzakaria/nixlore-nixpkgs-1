@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydiscovergy: 3.0.1 -> 3.0.2
-Date: Thu, 12 Sep 2024 21:24:29 +0000
-Message-ID: <341449.c2347274525@nixpkgs.nixlore.dev>
-In-Reply-To: <341449@nixpkgs.nixlore.dev>
-References: <341449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] fastly: 10.13.3 -> 10.14.0
+Date: Thu, 12 Sep 2024 21:26:52 +0000
+Message-ID: <341189.merged.1726176412@nixpkgs.nixlore.dev>
+In-Reply-To: <341189@nixpkgs.nixlore.dev>
+References: <341189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341449#issuecomment-2347274525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341189
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341449` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.discovergy
-- python311Packages.pydiscovergy
-- python311Packages.pydiscovergy.dist
-- python312Packages.pydiscovergy
-- python312Packages.pydiscovergy.dist
+Merged into release-24.05 as 94e74c4a6331b692f0afe7dcaeaccc03d55ff7a5.

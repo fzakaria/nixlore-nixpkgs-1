@@ -1,40 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20240911 -> 1.0.2.20240912
-Date: Thu, 12 Sep 2024 07:54:33 +0000
-Message-ID: <341315.c2345524951@nixpkgs.nixlore.dev>
-In-Reply-To: <341315@nixpkgs.nixlore.dev>
-References: <341315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.81.10 -> 3.82.1
+Date: Thu, 12 Sep 2024 07:58:51 +0000
+Message-ID: <341331.c2345534238@nixpkgs.nixlore.dev>
+In-Reply-To: <341331@nixpkgs.nixlore.dev>
+References: <341331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341315#issuecomment-2345524951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341331#issuecomment-2345534238
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341315` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  1 package built:
 
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+- trufflehog

@@ -1,15 +1,27 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "jatcwang" <jatcwang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_yandex-browser_24.4.1.915-1_=E2=86=92_24.7.?= =?utf-8?q?1.1120-1?=
-Date: Thu, 12 Sep 2024 18:29:14 +0000
-Message-ID: <337166.c2346972981@nixpkgs.nixlore.dev>
-In-Reply-To: <337166@nixpkgs.nixlore.dev>
-References: <337166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] instant-scala: init at 0.1.0
+Date: Thu, 12 Sep 2024 18:59:45 +0000
+Message-ID: <337451.rc1757414143@nixpkgs.nixlore.dev>
+In-Reply-To: <337451.rc1743696471@nixpkgs.nixlore.dev>
+References: <337451@nixpkgs.nixlore.dev> <337451.rc1743696471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337166#issuecomment-2346972981
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1757414143
+X-GitHub-Login: jatcwang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be resolved by https://github.com/NixOS/nixpkgs/pull/341186.
+> diff --git a/pkgs/development/tools/misc/instant-scala/default.nix b/pkgs/development/tools/misc/instant-scala/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "instant-scala";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jatcwang";
+> +    repo = pname;
+> +    rev = "v${version}";
+
+done

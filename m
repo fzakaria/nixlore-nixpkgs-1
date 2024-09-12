@@ -1,17 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: servo at 0-unstable-2024-09-09
-Date: Wed, 11 Sep 2024 18:40:31 +0000
-Message-ID: <337781.r2298234952@nixpkgs.nixlore.dev>
-In-Reply-To: <337781@nixpkgs.nixlore.dev>
-References: <337781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] codelldb: init at 1.10.0
+Date: Thu, 12 Sep 2024 04:32:20 +0000
+Message-ID: <337849.c2345250492@nixpkgs.nixlore.dev>
+In-Reply-To: <337849@nixpkgs.nixlore.dev>
+References: <337849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337781#pullrequestreview-2298234952
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337849#issuecomment-2345250492
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4567

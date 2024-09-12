@@ -1,25 +1,16 @@
-From: "jakuzure" <jakuzure@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glasskube: 0.20.1 -> 0.21.0 (and add versionCheckHook)
-Date: Thu, 12 Sep 2024 09:45:29 +0000
-Message-ID: <341285.r2299776914@nixpkgs.nixlore.dev>
-In-Reply-To: <341285@nixpkgs.nixlore.dev>
-References: <341285@nixpkgs.nixlore.dev>
+Subject: Re: doc: NixOS manual does not mention that secure boot must be disabled for ISOs to boot
+Date: Thu, 12 Sep 2024 09:47:50 +0000
+Message-ID: <341310.c2345787153@nixpkgs.nixlore.dev>
+In-Reply-To: <341310@nixpkgs.nixlore.dev>
+References: <341310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341285#pullrequestreview-2299776914
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341310#issuecomment-2345787153
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 341285` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- glasskube
-
-Tested bootstrapping and installing/uninstall packages, all looking good. Thanks!
-
-Reviewed-by: jakuzure <jakuzure@users.noreply.github.com>
+Secure Boot is enabled by default on Framework Laptops, did you disable Secure Boot?
+Ubuntu is signed and can be booted with active secure boot, NixOS is not.

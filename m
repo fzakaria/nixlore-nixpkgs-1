@@ -1,17 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UKI direct boot
-Date: Thu, 12 Sep 2024 10:45:22 +0000
-Message-ID: <341357.c2345935466@nixpkgs.nixlore.dev>
-In-Reply-To: <341357@nixpkgs.nixlore.dev>
-References: <341357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binsider: init at 0.1.0
+Date: Thu, 12 Sep 2024 10:46:20 +0000
+Message-ID: <341193.r2299921635@nixpkgs.nixlore.dev>
+In-Reply-To: <341193@nixpkgs.nixlore.dev>
+References: <341193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2345935466
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341193#pullrequestreview-2299921635
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->boot entries directly in the UEFI boot menu
+Approved.
 
-in case of `boot.loader.efi.canTouchEfiVariables = false;` current generation could be instead put as `/EFI/BOOT/BOOTX64.efi` and older ones could be accessible using boot from file functionality in firmware
+Diff looks good to me. Ping me once ofborg is happy
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

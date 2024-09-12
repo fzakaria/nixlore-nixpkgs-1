@@ -1,43 +1,77 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] unicodeit: init at 0.7.5
-Date: Thu, 12 Sep 2024 12:23:19 +0000
-Message-ID: <341370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3.pkgs.unicodeit: init at 0.7.5
+Date: Thu, 12 Sep 2024 12:23:20 +0000
+Message-ID: <341370.patch.06e6134e0bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <341370@nixpkgs.nixlore.dev>
+References: <341370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341370/commits/06e6134e0bb27327e8473d218244ee3bae1d6cca
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [x] Packaged `python3.pkgs.unicodeit`
-- [x] Patched it (and sent a [PR upstream]) to expose the CLI entrypoint as a regular executable
-- [x] Added a `pkgs/by-name` entry for users who just want the CLI
-
-[PR upstream]: https://github.com/svenkreiss/unicodeit/pull/79
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Wrote and built [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/unicodeit/default.nix      | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unicodeit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341370
-base-commit: 280db3decab4cbeb22a4599bd472229ab74d25e1
+diff --git a/pkgs/development/python-modules/unicodeit/default.nix b/pkgs/development/python-modules/unicodeit/default.nix
+new file mode 100644
+index 000000000000..9e543ac8a675
+--- /dev/null
++++ b/pkgs/development/python-modules/unicodeit/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++
++  setuptools,
++}:
++buildPythonPackage rec {
++  pname = "unicodeit";
++  version = "0.7.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "svenkreiss";
++    repo = "unicodeit";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NeR3fGDbOzwyq85Sep9KuUiARCvefN6l5xcb8D/ntHE=";
++  };
++
++  build-system = [ setuptools ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [
++    "unicodeit"
++    "unicodeit.cli"
++  ];
++
++  meta = {
++    description = "Converts LaTeX tags to unicode";
++    homepage = "https://github.com/svenkreiss/unicodeit";
++    licenses = with lib.licenses; [
++      lppl13c
++      mit
++    ];
++    maintainers = with lib.maintainers; [ nicoo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 097cdd400a68..9a6663ca991b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16795,6 +16795,8 @@ self: super: with self; {
+ 
+   unicodedata2 = callPackage ../development/python-modules/unicodedata2 { };
+ 
++  unicodeit = callPackage ../development/python-modules/unicodeit { };
++
+   unicode-rbnf = callPackage ../development/python-modules/unicode-rbnf { };
+ 
+   unicode-slugify = callPackage ../development/python-modules/unicode-slugify { };

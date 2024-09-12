@@ -1,19 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Thu, 12 Sep 2024 12:17:06 +0000
-Message-ID: <308097.c2346128834@nixpkgs.nixlore.dev>
+Date: Thu, 12 Sep 2024 15:32:42 +0000
+Message-ID: <308097.c2346621251@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2346128834
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2346621251
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [ALVR 20.11.0](https://github.com/alvr-org/ALVR/releases/tag/v20.11.0) released
-> 
-> The changelog mentions it fixes NVENC errors when using HEVC. Perhaps this fixes our hardware encoding problems on NVidia (when not using nvenc) too, might be worth checking out
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I don't think this will fix hardware acceleration for our built-from-source version. It seems that this fix is for a *benign* error that would not actually fail the encoding. https://github.com/alvr-org/ALVR/issues/2258
+https://discourse.nixos.org/t/trying-to-build-alvr-again-stdbool-h-not-found/52035/2

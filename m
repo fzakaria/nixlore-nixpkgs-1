@@ -1,58 +1,50 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Hentioe" <Hentioe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] louvre: add update script
-Date: Thu, 12 Sep 2024 04:35:48 +0000
-Message-ID: <341292.patch.dce85e24f877@nixpkgs.nixlore.dev>
-In-Reply-To: <341292@nixpkgs.nixlore.dev>
-References: <341292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.134.0 -> 0.134.2
+Date: Thu, 12 Sep 2024 04:36:29 +0000
+Message-ID: <341293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341292/commits/dce85e24f87730c6400486bd5c78f435634e04e9
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341293
+X-GitHub-Login: Hentioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cleanup
----
- pkgs/by-name/lo/louvre/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/lo/louvre/package.nix b/pkgs/by-name/lo/louvre/package.nix
-index 28e0c17d2d23..1852a7dc3990 100644
---- a/pkgs/by-name/lo/louvre/package.nix
-+++ b/pkgs/by-name/lo/louvre/package.nix
-@@ -19,19 +19,20 @@
- , udev
- , wayland
- , xorgproto
-+, nix-update-script
- }:
--stdenv.mkDerivation (self: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "louvre";
-   version = "2.9.0-1";
- 
-   src = fetchFromGitHub {
-     owner = "CuarzoSoftware";
-     repo = "Louvre";
--    rev = "v${self.version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-0M1Hl5kF8r4iFflkGBb9CWqwzauSZPVKSRNWZKFZC4U=";
-   };
- 
--  sourceRoot = "${self.src.name}/src";
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
-   postPatch = ''
-     substituteInPlace examples/meson.build \
-@@ -64,6 +65,10 @@ stdenv.mkDerivation (self: {
- 
-   outputs = [ "out" "dev" ];
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "C++ library for building Wayland compositors";
-     homepage = "https://github.com/CuarzoSoftware/Louvre";
+- https://github.com/gohugoio/hugo/releases/tag/v0.134.2
+- https://github.com/gohugoio/hugo/releases/tag/v0.134.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341293
+base-commit: c04982df7d6448c6be709a98d0a4707d2361db92

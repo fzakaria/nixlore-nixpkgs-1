@@ -1,19 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: allow running shellcheck on generated systemd scripts
-Date: Tue, 10 Sep 2024 19:57:18 +0000
-Message-ID: <311394.r2293654482@nixpkgs.nixlore.dev>
-In-Reply-To: <311394@nixpkgs.nixlore.dev>
-References: <311394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
+Date: Thu, 12 Sep 2024 13:10:36 +0000
+Message-ID: <311494.c2346244755@nixpkgs.nixlore.dev>
+In-Reply-To: <311494@nixpkgs.nixlore.dev>
+References: <311494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311394#pullrequestreview-2293654482
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#issuecomment-2346244755
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 311494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think splitting this up was the right call and on surface this looks good to me and I ACK the idea too.
+  1 package built:
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+- eduke32

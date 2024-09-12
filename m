@@ -1,25 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: refactor and use pnpm hooks
-Date: Thu, 12 Sep 2024 05:30:19 +0000
-Message-ID: <341085.r2299251608@nixpkgs.nixlore.dev>
-In-Reply-To: <341085@nixpkgs.nixlore.dev>
-References: <341085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd-initrd-bridge: fix failing test
+Date: Thu, 12 Sep 2024 05:30:39 +0000
+Message-ID: <341298.c2345307304@nixpkgs.nixlore.dev>
+In-Reply-To: <341298@nixpkgs.nixlore.dev>
+References: <341298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341085#pullrequestreview-2299251608
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341298#issuecomment-2345307304
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Actually wait, shouldn't these lines be accomplishing this?
 
-The new pnpm hooks have already been adopted in https://github.com/NixOS/nixpkgs/pull/336494 along with some other fixes/improvements. Regarding the other refactors here
-
-- I'm not sure why we would switch to `mkDerivation`
-  - The only real benefit is with improved overriding, but I don't think that's worth the cost of us reconstructing parts of `buildRustPackage`
-  - It will be mostly moot after #335751, which is meant to work alongside `rustPlatform` to easily control build profiles, flags, cross compilation, etc.
-
-- The way bundles are generated is a lot more naive in regards to platform support
-  - Currently it's much easier to add more platforms in an attrset rather than constantly adding on to an `if .. else if` chain
-  - Will also be moot after #335751
+https://github.com/NixOS/nixpkgs/blob/d82d47d6027e5588ebde62d4553607479bc5dd56/nixos/tests/systemd-initrd-bridge.nix#L37-L38

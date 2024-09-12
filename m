@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Faster SquashFS decompression of Nix Store
-Date: Thu, 12 Sep 2024 16:10:28 +0000
-Message-ID: <341149.c2346710629@nixpkgs.nixlore.dev>
-In-Reply-To: <341149@nixpkgs.nixlore.dev>
-References: <341149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages: Gear 24.08.0 -> 24.08.1
+Date: Thu, 12 Sep 2024 16:10:44 +0000
+Message-ID: <341409.merged.1726157444@nixpkgs.nixlore.dev>
+In-Reply-To: <341409@nixpkgs.nixlore.dev>
+References: <341409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341149#issuecomment-2346710629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341409
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4570
+Merged into master as ba9bcdb4f1638a030670c94342473730f39cb45a.

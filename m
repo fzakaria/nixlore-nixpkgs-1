@@ -1,27 +1,25 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Chicken: fix env vars
-Date: Thu, 12 Sep 2024 18:02:51 +0000
-Message-ID: <341237.c2346925288@nixpkgs.nixlore.dev>
-In-Reply-To: <341237@nixpkgs.nixlore.dev>
-References: <341237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] picocom: switch to maintained fork; linenoise: use `fixDarwinDylibNames`
+Date: Thu, 12 Sep 2024 18:04:13 +0000
+Message-ID: <341391.c2346928159@nixpkgs.nixlore.dev>
+In-Reply-To: <341391@nixpkgs.nixlore.dev>
+References: <341391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237#issuecomment-2346925288
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341391#issuecomment-2346928159
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a legit problem here, and I only had minor questions about this change:
+Result of `nixpkgs-review pr 341391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- prefix vs. suffix?
-- do we definitely need to set the install prefix?
+  1 package failed to build:
 
-```
-export CHICKEN_INSTALL_REPOSITORY=$HOME/.local/chicken/eggs
-export CHICKEN_REPOSITORY_PATH=$HOME/.local/chicken/eggs
-```
+- nemu
 
-Should we make these defaults and attempt to make `chicken-install` work out of the box?  The default paths will never be writeable in nix.
+  1 package built:
 
-In any case it looks like this PR is abandoned, so I'll just leave this here for reference.
+- picocom
+
+nemu failure also on master: https://hydra.nixos.org/build/271919298

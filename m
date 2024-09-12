@@ -1,101 +1,58 @@
-From: "Philip Hayes" <philiphayes9@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flutter: prevent built iOS/macOS apps from containing links to nix store
-Date: Thu, 12 Sep 2024 23:33:54 +0000
-Message-ID: <341470.patch.8ab57cea8a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <341470@nixpkgs.nixlore.dev>
-References: <341470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testers.testLibs: init
+Date: Thu, 12 Sep 2024 23:34:07 +0000
+Message-ID: <341471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341470/commits/8ab57cea8a2ce8b8f0ba12932980cba8b5be21a0
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341471
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/compilers/flutter/default.nix |  4 ++--
- .../compilers/flutter/sdk-symlink.nix         | 22 +++++++++++++++++++
- .../development/compilers/flutter/wrapper.nix |  4 +---
- 3 files changed, 25 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-index c3ef3ab9db4a..6cb28e33d6b8 100644
---- a/pkgs/development/compilers/flutter/default.nix
-+++ b/pkgs/development/compilers/flutter/default.nix
-@@ -1,4 +1,4 @@
--{ useNixpkgsEngine ? false, callPackage, fetchzip, fetchFromGitHub, dart, lib, stdenv }@args:
-+{ useNixpkgsEngine ? false, callPackage, fetchzip, fetchFromGitHub, dart, lib, stdenv }:
- let
-   mkCustomFlutter = args: callPackage ./flutter.nix args;
-   wrapFlutter = flutter: callPackage ./wrapper.nix { inherit flutter; };
-@@ -19,7 +19,7 @@ let
-     , pubspecLock
-     , artifactHashes
-     , channel
--    }@fargs:
-+    }:
-     let
-       args = {
-         inherit version engineVersion engineSwiftShaderRev engineSwiftShaderHash engineHashes enginePatches patches pubspecLock artifactHashes useNixpkgsEngine channel;
-diff --git a/pkgs/development/compilers/flutter/sdk-symlink.nix b/pkgs/development/compilers/flutter/sdk-symlink.nix
-index 044a508805f5..98051efa5613 100644
---- a/pkgs/development/compilers/flutter/sdk-symlink.nix
-+++ b/pkgs/development/compilers/flutter/sdk-symlink.nix
-@@ -17,6 +17,28 @@ let
-         if [ -d '${flutter.sdk}/.git' ]; then
-           ln -s '${flutter.sdk}/.git' "$out"
-         fi
-+
-+        # For iOS/macOS builds, *.xcframework/'s from the pre-built
-+        # artifacts are copied into each built app. However, the symlinkJoin
-+        # means that the *.xcframework's contain symlinks into the nix store,
-+        # which causes issues when actually running the apps.
-+        #
-+        # We'll fix this by only linking to an outer *.xcframework dir instead
-+        # of trying to symlinkJoin the files inside the *.xcframework.
-+        artifactsDir="$out/bin/cache/artifacts/engine"
-+        shopt -s globstar
-+        for file in "$artifactsDir"/**/*.xcframework/Info.plist; do
-+          # Get the unwrapped path from the Info.plist inside each .xcframework
-+          origFile="$(readlink -f "$file")"
-+          origFrameworkDir="$(dirname "$origFile")"
-+
-+          # Remove the symlinkJoin .xcframework dir and replace it with a symlink
-+          # to the unwrapped .xcframework dir.
-+          frameworkDir="$(dirname "$file")"
-+          rm -r "$frameworkDir"
-+          ln -s "$origFrameworkDir" "$frameworkDir"
-+        done
-+        shopt -u globstar
-       '';
- 
-       passthru = flutter.passthru // {
-diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-index c988eba2e5ae..2c1b1ea125c8 100644
---- a/pkgs/development/compilers/flutter/wrapper.nix
-+++ b/pkgs/development/compilers/flutter/wrapper.nix
-@@ -18,7 +18,6 @@
- , extraCFlags ? [ ]
- , extraLinkerFlags ? [ ]
- , makeWrapper
--, runCommandLocal
- , writeShellScript
- , wrapGAppsHook3
- , git
-@@ -39,7 +38,6 @@
- , cmake
- , ninja
- , clang
--, lndir
- , symlinkJoin
- }:
- 
-@@ -56,7 +54,7 @@ let
-       };
-     }));
- 
--  cacheDir = symlinkJoin rec {
-+  cacheDir = symlinkJoin {
-     name = "flutter-cache-dir";
-     paths = builtins.attrValues flutterPlatformArtifacts;
-     postBuild = ''
+> [!IMPORTANT]
+>
+> This is a work in progress PR.
+
+The inspiration for this tester comes from @SomeoneSerge.
+
+The goal of this PR is to provide a tester in `pkgs.testers` which allows running a command with the `LD_DEBUG` environment variable set to `libs`, and checking assertions against the output. Assertions are of the variety
+
+- ensure a path was or was not searched for a library
+- ensure a library was or was not loaded (optionally from a path matching a pattern)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341471
+base-commit: ac9b76a7a2b406b0392639113b68dc60c7892ed8

@@ -1,21 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-09-11
-Date: Thu, 12 Sep 2024 06:55:33 +0000
-Message-ID: <341146.c2345417747@nixpkgs.nixlore.dev>
-In-Reply-To: <341146@nixpkgs.nixlore.dev>
-References: <341146@nixpkgs.nixlore.dev>
+Subject: Re: haskell: Setup register refuses to install a library that includes a plugin in its cabal files' ghc-options
+Date: Thu, 12 Sep 2024 06:57:03 +0000
+Message-ID: <341196.c2345420064@nixpkgs.nixlore.dev>
+In-Reply-To: <341196@nixpkgs.nixlore.dev>
+References: <341196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341146#issuecomment-2345417747
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341196#issuecomment-2345420064
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `sqlite` fails are expected. It crashes as soon as you try to build more than one simultaneously.
+https://gitlab.haskell.org/ghc/ghc/-/issues/24518
 
-You mean, build multiple versions in parallel? Shouldn't nix sandbox fix this? It doesn't fail on master
-
-https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-jobs
-![Screenshot_2024-09-12-08-52-56-610_com kiwibrowser browser-edit](https://github.com/user-attachments/assets/f6fcd850-8dcc-402d-a9a8-88aa6ad064ae)
- @GaetanLepage
+I think it’ll be blocked by this ticket and until 9.8.3

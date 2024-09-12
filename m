@@ -1,23 +1,34 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
-Date: Thu, 12 Sep 2024 18:35:08 +0000
-Message-ID: <341429.c2346982945@nixpkgs.nixlore.dev>
-In-Reply-To: <341429@nixpkgs.nixlore.dev>
-References: <341429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
+Date: Thu, 12 Sep 2024 18:35:37 +0000
+Message-ID: <341072.rc1757382924@nixpkgs.nixlore.dev>
+In-Reply-To: <341072.patch.d856c0374dde@nixpkgs.nixlore.dev>
+References: <341072@nixpkgs.nixlore.dev> <341072.patch.d856c0374dde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#issuecomment-2346982945
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#discussion_r1757382924
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### TODO:
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -896,6 +893,22 @@ in
+> [...]
+> +          Sets the maximum size of the types hash tables.
+> +
+> +          When recommendedOptimisation is disabled nginx fails to start because the
+> +          mailmap mime.types database contains 1026 entries and the default is only
+> +          1024. Setting to a higher number to remove the need to overwrite it because
+> +          nginx does not allow duplicated settings.
+> +
+> +          It is recommended that the minimum size be used.
 
-- [x] Make sure the patches are all the changes that must be made to the package. (and nothing is hiding on the RPM build spec)
-- [x] Figure out `nixpkgs-vet`:
-  > If the path being referenced is internal and has multiple uses, consider passing the file as an explicit `callPackage` argument in `pkgs/top-level/all-packages.nix`.
-  - <del>I wonder how stupid would it be to do something like `makeXenPackage`.</del> Some other time, perhaps. Let's just not put it in `by-name` for now.
-- [x] Test the custom hypervisor with #341215 and see if anything is fixed/broken when compared to vanilla Xen.
-  - SeaBIOS needed patching.
-- [x] Make sure `meta` is functional.
+```suggestion
+          Sets the maximum size of the types hash tables (`types_hash_max_size`).
+          It is recommended that the minimum size possible size is used.
+
+          If {option}`recommendedOptimisation` is disabled, nginx would otherwise
+          fail to start since the mailmap `mime.types` database has more entries
+          than the nginx default value 1024.
+```

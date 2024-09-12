@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pdoc: 14.6.1 -> 14.7.0
-Date: Thu, 12 Sep 2024 21:45:48 +0000
-Message-ID: <341376.r2301478088@nixpkgs.nixlore.dev>
-In-Reply-To: <341376@nixpkgs.nixlore.dev>
-References: <341376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] cntb: 1.4.8 -> 1.4.12
+Date: Thu, 12 Sep 2024 21:46:01 +0000
+Message-ID: <341455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341376#pullrequestreview-2301478088
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341455
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #341386.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341455
+base-commit: 94e74c4a6331b692f0afe7dcaeaccc03d55ff7a5

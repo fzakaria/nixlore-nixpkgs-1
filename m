@@ -1,191 +1,61 @@
 From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] idris2: add buildIdris tests
-Date: Thu, 12 Sep 2024 14:13:19 +0000
-Message-ID: <341387.patch.43f5fc8e7248@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] idris2Packages.buildIdris: QoL improvements
+Date: Thu, 12 Sep 2024 14:13:20 +0000
+Message-ID: <341387.patch.90d67c3e4fcb@nixpkgs.nixlore.dev>
 In-Reply-To: <341387@nixpkgs.nixlore.dev>
 References: <341387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341387/commits/43f5fc8e72489bfd229b318285caf6f05b4a70f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341387/commits/90d67c3e4fcb98df1f50ee378a5a5ed913e55f44
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- use binary wrapper
+- put environment variable into env attribute
+- support adding attributes to passthru
 ---
- pkgs/development/compilers/idris2/tests.nix | 129 ++++++++++++++++++--
- 1 file changed, 116 insertions(+), 13 deletions(-)
+ pkgs/development/compilers/idris2/build-idris.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/idris2/tests.nix b/pkgs/development/compilers/idris2/tests.nix
-index 9c367212021a..bb5cd140c90c 100644
---- a/pkgs/development/compilers/idris2/tests.nix
-+++ b/pkgs/development/compilers/idris2/tests.nix
-@@ -1,9 +1,12 @@
- {
+diff --git a/pkgs/development/compilers/idris2/build-idris.nix b/pkgs/development/compilers/idris2/build-idris.nix
+index 1efe6088f6d1..bc3e0f551705 100644
+--- a/pkgs/development/compilers/idris2/build-idris.nix
++++ b/pkgs/development/compilers/idris2/build-idris.nix
+@@ -2,7 +2,7 @@
    stdenv,
-+  runCommand,
    lib,
-   pname,
    idris2,
-+  idris2Packages,
-   zsh,
-+  tree,
+-  makeWrapper,
++  makeBinaryWrapper,
  }:
+ # Usage: let
+ #          pkg = idris2Packages.buildIdris {
+@@ -61,11 +61,11 @@ let
+       src = src;
+       nativeBuildInputs = [
+         idris2
+-        makeWrapper
++        makeBinaryWrapper
+       ] ++ attrs.nativeBuildInputs or [ ];
+       buildInputs = propagatedIdrisLibraries ++ attrs.buildInputs or [ ];
  
- let
-@@ -17,17 +20,17 @@ let
-     let
-       packageString = builtins.concatStringsSep " " (map (p: "--package " + p) packages);
-     in
--    stdenv.mkDerivation {
--      name = "${pname}-${testName}";
--      meta.timeout = 60;
-+    runCommand "${pname}-${testName}"
-+      {
-+        meta.timeout = 60;
+-      IDRIS2_PACKAGE_PATH = libDirs;
++      env.IDRIS2_PACKAGE_PATH = libDirs;
  
--      # with idris2 compiled binaries assume zsh is available on darwin, but that
--      # is not the case with pure nix environments. Thus, we need to include zsh
--      # when we build for darwin in tests. While this is impure, this is also what
--      # we find in real darwin hosts.
--      nativeBuildInputs = lib.optionals stdenv.isDarwin [ zsh ];
--
--      buildCommand = ''
-+        # with idris2 compiled binaries assume zsh is available on darwin, but that
-+        # is not the case with pure nix environments. Thus, we need to include zsh
-+        # when we build for darwin in tests. While this is impure, this is also what
-+        # we find in real darwin hosts.
-+        nativeBuildInputs = lib.optionals stdenv.isDarwin [ zsh ];
-+      }
-+      ''
-         set -eo pipefail
+       buildPhase = ''
+         runHook preBuild
+@@ -75,10 +75,10 @@ let
  
-         cat > packageTest.idr <<HERE
-@@ -47,11 +50,43 @@ let
+       passthru = {
+         inherit propagatedIdrisLibraries;
+-      };
++      } // (attrs.passthru or { });
  
-         touch $out
+       shellHook = ''
+-        export IDRIS2_PACKAGE_PATH="${finalAttrs.IDRIS2_PACKAGE_PATH}"
++        export IDRIS2_PACKAGE_PATH="${finalAttrs.env.IDRIS2_PACKAGE_PATH}"
        '';
--    };
-+
-+  testBuildIdris =
-+    {
-+      testName,
-+      buildIdrisArgs,
-+      makeExecutable,
-+      expectedTree,
-+    }:
-+    let
-+      final = pkg: if makeExecutable then pkg.executable else pkg.library { };
-+      idrisPkg = final (idris2Packages.buildIdris buildIdrisArgs);
-+    in
-+    runCommand "${pname}-${testName}"
-+      {
-+        meta.timeout = 60;
-+
-+        nativeBuildInputs = [ tree ];
-+      }
-+      ''
-+        GOT="$(tree ${idrisPkg} | tail -n +2)"
-+
-+        if [ "$GOT" = '${expectedTree}' ]; then
-+          echo "${testName} SUCCESS"
-+        else
-+          >&2 echo "Got:
-+          $GOT"
-+          >&2 echo 'want:
-+          ${expectedTree}'
-+          exit 1
-+        fi
-+
-+        touch $out
-+      '';
- in
- {
-   # Simple hello world compiles, runs and outputs as expected
--  hello-world = testCompileAndRun {
-+  helloWorld = testCompileAndRun {
-     testName = "hello-world";
-     code = ''
-       module Main
-@@ -63,7 +98,7 @@ in
-   };
- 
-   # Data.Vect.Sort is available via --package contrib
--  use-contrib = testCompileAndRun {
-+  useContrib = testCompileAndRun {
-     testName = "use-contrib";
-     packages = [ "contrib" ];
-     code = ''
-@@ -80,4 +115,72 @@ in
-     '';
-     want = "[1, 3, 5]";
-   };
-+
-+  buildLibrary = testBuildIdris {
-+    testName = "library-package";
-+    buildIdrisArgs = {
-+      ipkgName = "pkg";
-+      idrisLibraries = [ idris2Packages.idris2Api ];
-+      src = runCommand "library-package-src" { } ''
-+        mkdir $out
-+
-+        cat > $out/Main.idr <<EOF
-+        module Main
-+
-+        import Compiler.ANF -- from Idris2Api
-+
-+        hello : String
-+        hello = "world"
-+        EOF
-+
-+        cat > $out/pkg.ipkg <<EOF
-+        package pkg
-+        modules = Main
-+        depends = idris2
-+        EOF
-+      '';
-+    };
-+    makeExecutable = false;
-+    expectedTree = ''
-+      `-- lib
-+          `-- idris2-0.7.0
-+              `-- pkg-0
-+                  |-- 2023090800
-+                  |   |-- Main.ttc
-+                  |   `-- Main.ttm
-+                  `-- pkg.ipkg
-+
-+      5 directories, 3 files'';
-+  };
-+
-+  buildExecutable = testBuildIdris {
-+    testName = "executable-package";
-+    buildIdrisArgs = {
-+      ipkgName = "pkg";
-+      idrisLibraries = [ ];
-+      src = runCommand "executable-package-src" { } ''
-+        mkdir $out
-+
-+        cat > $out/Main.idr <<EOF
-+        module Main
-+
-+        main : IO ()
-+        main = putStrLn "hi"
-+        EOF
-+
-+        cat > $out/pkg.ipkg <<EOF
-+        package pkg
-+        modules = Main
-+        main = Main
-+        executable = mypkg
-+        EOF
-+      '';
-+    };
-+    makeExecutable = true;
-+    expectedTree = ''
-+      `-- bin
-+          `-- mypkg
-+
-+      2 directories, 1 file'';
-+  };
- }
+     }
+   );

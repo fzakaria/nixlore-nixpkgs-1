@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zilti" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-motionmount: 2.0.0 -> 2.1.0
-Date: Thu, 12 Sep 2024 07:35:05 +0000
-Message-ID: <341332.c2345487195@nixpkgs.nixlore.dev>
-In-Reply-To: <341332@nixpkgs.nixlore.dev>
-References: <341332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Chicken: fix env vars
+Date: Thu, 12 Sep 2024 07:36:03 +0000
+Message-ID: <341237.c2345488918@nixpkgs.nixlore.dev>
+In-Reply-To: <341237@nixpkgs.nixlore.dev>
+References: <341237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341332#issuecomment-2345487195
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341237#issuecomment-2345488918
+X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.motionmount
-- python311Packages.python-motionmount
-- python311Packages.python-motionmount.dist
-- python312Packages.python-motionmount
-- python312Packages.python-motionmount.dist
+More than one thing is broken really, but the main thing is: when you want to use `chicken-install`, you have to set `CHICKEN_REPOSITORY_PATH` and `CHICKEN_INSTALL_REPOSITORY`. Doing the former currently overrides the repository path completely, which means Chicken won't find its internal libraries anymore. So manually installing an egg and trying to use it will currently break Chicken. This patch ensures that Chicken will always also have its original `CHICKEN_REPOSITORY_PATH`, making it work again.

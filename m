@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_{14,15,16,17}.lldb: use SWIG 4; swig3: drop
-Date: Thu, 12 Sep 2024 21:34:47 +0000
-Message-ID: <341384.merged.1726176887@nixpkgs.nixlore.dev>
-In-Reply-To: <341384@nixpkgs.nixlore.dev>
-References: <341384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armcord: 3.3.0 -> 3.3.1
+Date: Thu, 12 Sep 2024 21:35:36 +0000
+Message-ID: <341271.r2301464713@nixpkgs.nixlore.dev>
+In-Reply-To: <341271@nixpkgs.nixlore.dev>
+References: <341271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341384
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341271#pullrequestreview-2301464713
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccd4aee4ab482f77d79dead50bf728961a8525ed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,49 +1,43 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Jonas Nick" <jonasd.nick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lnd: 0.17.5 -> 0.18.3
-Date: Thu, 12 Sep 2024 22:27:32 +0000
-Message-ID: <341462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lnd: 0.17.5-beta -> 0.18.0-beta
+Date: Thu, 12 Sep 2024 22:27:33 +0000
+Message-ID: <341462.patch.15f8665ad5af@nixpkgs.nixlore.dev>
+In-Reply-To: <341462@nixpkgs.nixlore.dev>
+References: <341462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341462/commits/15f8665ad5af3da4714f1bf492d46b441179186b
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- backport of https://github.com/NixOS/nixpkgs/pull/341443 and co.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b8f7f4431e01bcae8a945d54ce5b0b0b1cd8280e)
 ---
+ pkgs/applications/blockchains/lnd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341462
-base-commit: 94e74c4a6331b692f0afe7dcaeaccc03d55ff7a5
+diff --git a/pkgs/applications/blockchains/lnd/default.nix b/pkgs/applications/blockchains/lnd/default.nix
+index d4eef345eb77..a4271b936795 100644
+--- a/pkgs/applications/blockchains/lnd/default.nix
++++ b/pkgs/applications/blockchains/lnd/default.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "lnd";
+-  version = "0.17.5-beta";
++  version = "0.18.0-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightningnetwork";
+     repo = "lnd";
+     rev = "v${version}";
+-    hash = "sha256-q/mzF6LPW/ThgqfGgjtax8GvoC3JEpg0IetfSTo1XYk=";
++    hash = "sha256-LkVlsmL/NjWtKUnerqTiT/jNfxazYw0B0GhBDCTGmao=";
+   };
+ 
+-  vendorHash = "sha256-unT0zJrOEmKHpoUsrBHKfn5IziGlaqEtMfkeo/74Rfc=";
++  vendorHash = "sha256-T7jPuhAEeQ0U43J9gTQ+0/BdLAn4BOupAkmmmofhHtY=";
+ 
+   subPackages = [ "cmd/lncli" "cmd/lnd" ];
+ 

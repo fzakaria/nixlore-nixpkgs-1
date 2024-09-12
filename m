@@ -1,19 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
-Date: Thu, 12 Sep 2024 18:38:59 +0000
-Message-ID: <341414.c2346989179@nixpkgs.nixlore.dev>
-In-Reply-To: <341414@nixpkgs.nixlore.dev>
-References: <341414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: 24.4.1.915-1 -> 24.7.1.1120-1
+Date: Thu, 12 Sep 2024 18:40:28 +0000
+Message-ID: <341186.c2346991578@nixpkgs.nixlore.dev>
+In-Reply-To: <341186@nixpkgs.nixlore.dev>
+References: <341186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#issuecomment-2346989179
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341186#issuecomment-2346991578
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of conditioning the use of `defaultMimeTypes` on the custom mime-types being empty, would it make sense to make `defaultMimeTypes` nullable?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If `defaultMimeTypes` is not disabled then new types will be added to existing types and cannot be changed.
-
-The `defaultMimeTypes` parameter was added in an attempt to reassign to a new list of mime-types in the future, but failed to add the media-types package.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4571

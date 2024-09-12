@@ -1,74 +1,147 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.bodymiscale: init at 2024.6.0
-Date: Thu, 12 Sep 2024 11:56:29 +0000
-Message-ID: <341368.patch.cde4148e078f@nixpkgs.nixlore.dev>
-In-Reply-To: <341368@nixpkgs.nixlore.dev>
-References: <341368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gina-vim: rename plugin to fix alias
+Date: Thu, 12 Sep 2024 11:58:49 +0000
+Message-ID: <341309.c2346092356@nixpkgs.nixlore.dev>
+In-Reply-To: <341309@nixpkgs.nixlore.dev>
+References: <341309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341368/commits/cde4148e078fe51b6f84bbbf76609b815b54af7d
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341309#issuecomment-2346092356
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/bodymiscale/default.nix | 35 +++++++++++++++++++
- .../custom-components/default.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/bodymiscale/default.nix
+Result of `nixpkgs-review pr 341309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/default.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/default.nix
-new file mode 100644
-index 000000000000..e2b23891db94
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+
-+  cachetools,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "dckiller51";
-+  domain = "bodymiscale";
-+  version = "2024.6.0";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = domain;
-+    rev = version;
-+    hash = "sha256-6bYKqU9yucISjTrmCUx1bNn9kqvT9jW1OBrqAa4ayEQ=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace custom_components/bodymiscale/manifest.json --replace-fail 'cachetools==5.3.0' 'cachetools>=5.3.0'
-+  '';
-+
-+  propagatedBuildInputs = [
-+    cachetools
-+  ];
-+
-+  meta = {
-+    description = "Home Assistant custom component providing body metrics for Xiaomi Mi Scale 1 and 2";
-+    homepage = "https://github.com/dckiller51/bodymiscale";
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ justinas ];
-+  };
-+}
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index bd819ad0c36b..1f82c9d3db1f 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -12,6 +12,8 @@
- 
-   better_thermostat = callPackage ./better_thermostat {};
- 
-+  bodymiscale = callPackage ./bodymiscale { };
-+
-   dwd = callPackage ./dwd { };
- 
-   elevenlabs_tts = callPackage ./elevenlabs_tts {};
+  6 packages marked as broken and skipped:
+
+- lua52Packages.neotest
+- lua53Packages.neotest
+- lua54Packages.neotest
+- lua54Packages.sqlite
+- luajitPackages.neotest
+- vimPlugins.sg-nvim
+
+  120 packages built:
+
+- lua51Packages.neotest
+- lua51Packages.sqlite
+- lua52Packages.sqlite
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.advanced-git-search-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.auto-session
+- vimPlugins.autosave-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-ai
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-tabnine
+- vimPlugins.codeium-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.compiler-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-lua
+- vimPlugins.crates-nvim
+- vimPlugins.csharpls-extended-lsp-nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.ddc-source-lsp
+- vimPlugins.diagram-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.hardhat-nvim
+- vimPlugins.harpoon
+- vimPlugins.harpoon2
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.himalaya-vim
+- vimPlugins.idris2-nvim
+- vimPlugins.image-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.limelight-vim
+- vimPlugins.lir-nvim
+- vimPlugins.lspkind-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-gradle
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-playwright
+- vimPlugins.night-owl-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.gomod
+- vimPlugins.nvim-treesitter-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.persisted-nvim
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.render-markdown
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.smart-open-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.ssr
+- vimPlugins.startup-nvim
+- vimPlugins.supermaven-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.todo-comments-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vifm-vim
+- vimPlugins.vim-gina
+- vimPlugins.vim-tpipeline
+- vimPlugins.vimtex
+- vimPlugins.yazi-nvim
+- vimPlugins.zarchive-vim-fsharp
+- vimPluginsUpdater

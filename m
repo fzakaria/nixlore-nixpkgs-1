@@ -1,18 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add option typesHashMaxSize
-Date: Thu, 12 Sep 2024 18:55:52 +0000
-Message-ID: <341072.c2347020839@nixpkgs.nixlore.dev>
-In-Reply-To: <341072@nixpkgs.nixlore.dev>
-References: <341072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode-cpptools: 1.21.4 -> 1.22.2
+Date: Thu, 12 Sep 2024 18:56:09 +0000
+Message-ID: <341381.merged.1726167369@nixpkgs.nixlore.dev>
+In-Reply-To: <341381@nixpkgs.nixlore.dev>
+References: <341381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341072#issuecomment-2347020839
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341381
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How did you arrive at `2688`? Is there any way to test for the max_size being too big? (assuming there is a performance penalty for that)
-
-I adjusted the parameter manually, in increments of 64 and the current `mime.types` file in the `mailcap` package.
-If use a smaller mime.types file, the types_hash_max_size can be reduced.
+Merged into master as c7b929cfd422f37173be14f0787decb6b06aa34c.

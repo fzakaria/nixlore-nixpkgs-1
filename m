@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Fri, 13 Sep 2024 20:38:59 +0000
-Message-ID: <341468.rc1759475681@nixpkgs.nixlore.dev>
-In-Reply-To: <341468@nixpkgs.nixlore.dev>
-References: <341468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi8: 8.4.59 -> 8.4.62
+Date: Fri, 13 Sep 2024 21:22:05 +0000
+Message-ID: <341450.merged.1726262525@nixpkgs.nixlore.dev>
+In-Reply-To: <341450@nixpkgs.nixlore.dev>
+References: <341450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#discussion_r1759475681
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341450
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/im/package.nix b/pkgs/by-name/im/im/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  libGLU,
-> +  fftw,
-> +  fftwFloat,
-> +  lua,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "im";
-
-The same here, what about "imtoolkit"? See http://imtoolkit.sourceforge.net/
+Merged into master as 38e6bbd68daced9112d1f08632162463f18b0e08.

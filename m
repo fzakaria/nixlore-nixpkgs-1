@@ -1,78 +1,52 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openpnp: init at 2.0
-Date: Fri, 13 Sep 2024 11:30:15 +0000
-Message-ID: <341563.patch.a17935680bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <341563@nixpkgs.nixlore.dev>
-References: <341563@nixpkgs.nixlore.dev>
+Subject: `sudo systemctl soft-reboot` doesnt work
+Date: Fri, 13 Sep 2024 11:32:56 +0000
+Message-ID: <341564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341563/commits/a17935680bcb35ff02207b0764e26823513594bf
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341564
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This packages OpenPnP, "an Open Source SMT pick and place system that
-includes ready to run software, and hardware designs that you can build
-and modify. You can also use OpenPnP software to run a pick and place
-machine of your own design, or with existing commercial machines, giving
-them abilities they never had with their OEM software".
+### Describe the bug
+`sudo systemctl soft-reboot` doesnt work, it gives
+``` Call to Reboot failed: Access denied ```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `sudo systemctl soft-reboot`
 
-We pick the .jar files from their release tarball.
-Due to an upstream issue, it's not possible to run this with the default
-JRE (17).
+### Expected behavior
+it should perform a soft reboot
 
-The application welcome dialog complains about not being able to find
-OPENPNP_2_0.md, which it seems to try to pick up from the current
-working directory, or `Main.getSourceUri()` - so it's unclear how this
-could have worked in first place in anything else than a source checkout.
+### Additional context
+#268521
 
-After pressing OK, the GUI seems to start up.
+### Notify maintainers
+@NixOS/systemd
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.50, NixOS, 24.11 (Vicuna), 24.11.20240910.1355a0c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"home-manager, nixos"`
+ - channels(alper): `""`
+ - nixpkgs: `/nix/store/qpg5mwsind2hy35b9vpk6mx4jimnypw0-source`
+
+
+```
 ---
- pkgs/by-name/op/openpnp/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/op/openpnp/package.nix
 
-diff --git a/pkgs/by-name/op/openpnp/package.nix b/pkgs/by-name/op/openpnp/package.nix
-new file mode 100644
-index 000000000000..6f3c7c68944b
---- /dev/null
-+++ b/pkgs/by-name/op/openpnp/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  # needs to be jre8 due to https://github.com/openpnp/openpnp/issues/1361
-+  jre8,
-+  makeWrapper,
-+}:
-+stdenv.mkDerivation {
-+  pname = "openpnp";
-+  version = "2.0";
-+
-+  src = fetchurl {
-+    url = "https://s3-us-west-2.amazonaws.com/openpnp/OpenPnP-unix-develop.tar.gz";
-+    hash = "sha256-PwBumcz2T+pMBQRmP22GBEwDbwsvxyMYGASSD2qz510=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out/libexec/openpnp
-+    cp openpnp-gui-0.0.1-alpha-SNAPSHOT.jar $out/libexec/openpnp/
-+    cp lib/*.jar $out/libexec/openpnp/
-+
-+    mkdir -p $out/bin
-+    makeWrapper ${jre8}/bin/java $out/bin/openpnp \
-+      --add-flags "-cp $out/libexec/openpnp/\* org.openpnp.Main"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Open Source SMT pick and place system";
-+    homepage = "https://openpnp.org/";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.flokli ];
-+    platforms = platforms.linux;
-+  };
-+}
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341564

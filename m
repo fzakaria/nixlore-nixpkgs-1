@@ -1,32 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Fri, 13 Sep 2024 12:17:31 +0000
-Message-ID: <335342.c2348819038@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 12:21:35 +0000
+Message-ID: <335342.r2302978504@nixpkgs.nixlore.dev>
 In-Reply-To: <335342@nixpkgs.nixlore.dev>
 References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2348819038
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#pullrequestreview-2302978504
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy I've fixed the link.
-The change has been backported and released, but it doesn't show on the GitHub commit page.
+Approved.
 
-```console
-$ git show --oneline ae486b2
-ae486b291 Merge pull request #11446 from NixOS/mergify/bp/2.24-maintenance/pr-11285
+I share people’s concerns about the Nix release process of late, but it doesn’t seem like just shipping Nix 2.18 forever is a viable path forward. This bump has a lot more care put into it than the previous few times. Putting my 2¢ in that It seems worth trying, as long as we’re prepared to revert before 24.11 if necessary.
 
-$ git where ae486b2 
-refs/remotes/upstream/2.24-maintenance
-refs/remotes/upstream/latest-release
-refs/tags/2.24.6
-[ omitted a few lines ]
-```
-
-```nix
-# Home Manager
-programs.git.aliases.where = "for-each-ref '--format=%(refname)' --contains";
-```
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

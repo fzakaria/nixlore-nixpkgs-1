@@ -1,25 +1,27 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expand-response-params: Fix windows build
-Date: Fri, 13 Sep 2024 15:15:30 +0000
-Message-ID: <341299.c2349196787@nixpkgs.nixlore.dev>
-In-Reply-To: <341299@nixpkgs.nixlore.dev>
-References: <341299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: fix editorconfig
+Date: Fri, 13 Sep 2024 15:18:00 +0000
+Message-ID: <341423.rc1759057383@nixpkgs.nixlore.dev>
+In-Reply-To: <341423.rc1757318096@nixpkgs.nixlore.dev>
+References: <341423@nixpkgs.nixlore.dev> <341423.rc1757318096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341299#issuecomment-2349196787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341423#discussion_r1759057383
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass-rebuild because 
-![image](https://github.com/user-attachments/assets/d1e12430-e06d-4849-a917-6f6465ef60cd)
+> diff --git a/pkgs/build-support/dotnet/dotnetenv/build-solution.nix b/pkgs/build-support/dotnet/dotnetenv/build-solution.nix
+> @@ -31,41 +31,37 @@ stdenv.mkDerivation {
+> [...]
+> -	    do
+> -		windowsPath=$(cygpath --windows $i)
+> -		assemblySearchPaths="$assemblySearchPaths;$windowsPath"
+> -
+> -		addDeps $i
+> -	    done
+> -	fi
+> +    runHook preInstall
 
-
-Which is okay because `-x` in  https://github.com/NixOS/nixpkgs/blob/01f064c99c792715054dc7a70e4c1626dbbec0c3/pkgs/build-support/wrapper-common/utils.bash#L128 
-fails if `""`
-```
-$ test -x ""
-$ echo $?
-1
-```
+Made it one line

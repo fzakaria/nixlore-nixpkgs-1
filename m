@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sink-rotate: 1.0.4 -> 2.2.0
-Date: Fri, 13 Sep 2024 09:47:46 +0000
-Message-ID: <326469.merged.1726220866@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 10:26:47 +0000
+Message-ID: <326469.c2348601880@nixpkgs.nixlore.dev>
 In-Reply-To: <326469@nixpkgs.nixlore.dev>
 References: <326469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326469
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326469#issuecomment-2348601880
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cc7f0132b3ae634836edc4bfadfc227512000ac.
+Thank you, @wegank . Somewhat embarrassed I didn't do this myself.

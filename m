@@ -1,17 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.radian: 0.6.12 -> 0.6.13
-Date: Fri, 13 Sep 2024 13:51:25 +0000
-Message-ID: <341405.c2349016286@nixpkgs.nixlore.dev>
-In-Reply-To: <341405@nixpkgs.nixlore.dev>
-References: <341405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd-initrd-bridge: fix failing test
+Date: Fri, 13 Sep 2024 13:54:04 +0000
+Message-ID: <341298.c2349022083@nixpkgs.nixlore.dev>
+In-Reply-To: <341298@nixpkgs.nixlore.dev>
+References: <341298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341405#issuecomment-2349016286
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341298#issuecomment-2349022083
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @b-rodrigues Could you also squash all your commits into 2? One for radian and another for rchitect? Apart from that the changes look good to me
-
-done!
+The setting of ipv4 addresses to empty was working (but obviously only for ipv4). I decided to remove those lines and use `assignIP = false` instead, as it's more terse and works for both ipv4 and ipv6.

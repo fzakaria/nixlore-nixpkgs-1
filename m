@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.molecule: 24.8.0 -> 24.9.0
-Date: Fri, 13 Sep 2024 12:54:34 +0000
-Message-ID: <341585.patch.35eef7336d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <341585@nixpkgs.nixlore.dev>
-References: <341585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.poetry-core: backport test fix for Python 3.12.6
+Date: Fri, 13 Sep 2024 13:18:13 +0000
+Message-ID: <341584.merged.1726233493@nixpkgs.nixlore.dev>
+In-Reply-To: <341584@nixpkgs.nixlore.dev>
+References: <341584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341585/commits/35eef7336d8e12b04d9a3dbec3fc978da6bddb99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341584
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/molecule/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-index 834b336f48bc..5d935550d3c8 100644
---- a/pkgs/development/python-modules/molecule/default.nix
-+++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "molecule";
--  version = "24.8.0";
-+  version = "24.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FAc4kE6fF4FXgFaKxAjJ9zu54qxyHjRoWjWebTUH5nc=";
-+    hash = "sha256-hUjtoTwxoepBugeGsp3eRmz7gSYXwleSFRM1sXpBD2M=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging as 7ea47b7b8a42c44ce22f0891fded50167d99bc00.

@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 3.5.1 -> 3.5.2
-Date: Fri, 13 Sep 2024 05:01:08 +0000
-Message-ID: <338250.merged.1726203668@nixpkgs.nixlore.dev>
-In-Reply-To: <338250@nixpkgs.nixlore.dev>
-References: <338250@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement: syncthing w/ CAP_CHOWN and CAP_FOWNER
+Date: Fri, 13 Sep 2024 06:20:16 +0000
+Message-ID: <338485.c2348123681@nixpkgs.nixlore.dev>
+In-Reply-To: <338485@nixpkgs.nixlore.dev>
+References: <338485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338250
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338485#issuecomment-2348123681
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c19a30c264bab269338064631fc029fd395c30c.
+> I did a bit of digging and it may be possible with a systemd option ambientCapabilities and might be more suited to the service module.
+
+This is the proper way to go, especially considering syncthing has a NixOS module and virtually everyone runs it as a systemd service.

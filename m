@@ -1,55 +1,78 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.lua-resty-openidc: 1.7.6 -> 1.8.0
-Date: Fri, 13 Sep 2024 16:14:08 +0000
-Message-ID: <341614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.lua-resty-openidc: 1.7.6 -> 1.8.0
+Date: Fri, 13 Sep 2024 16:14:09 +0000
+Message-ID: <341614.patch.470e7d5be2c2@nixpkgs.nixlore.dev>
+In-Reply-To: <341614@nixpkgs.nixlore.dev>
+References: <341614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341614/commits/470e7d5be2c29886470ad59bf48f72fb299d3f0d
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR bumps `lua-resty-openidc` and unbreaks its dependency, `lua-resty-jwt`.
-A longterm solution might be to add support for submodules in `luarocks-packages.csv`
-(I'd say YAGNI for now, as `lua-resty-jwt` hasnt been updated in 3 years).
-
-Note: The override that had been applied to `lua-resty-openidc` fixed the build, but not the functionality
-of the package, as it led to it trying to use an incompatible API.
-See also: https://github.com/NixOS/nixpkgs/pull/272647#issuecomment-1845344016.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lua-modules/generated-packages.nix            | 10 +++++-----
+ pkgs/development/lua-modules/overrides.nix        | 15 +++++++--------
+ 2 files changed, 12 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341614
-base-commit: 345c263f2f53a3710abe117f28a5cb86d0ba4059
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index aec5d2b0b896..d92aa05f4b7c 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1348,16 +1348,16 @@ buildLuarocksPackage {
+ lua-resty-openidc = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl, lua-resty-http, lua-resty-jwt, lua-resty-session, luaOlder }:
+ buildLuarocksPackage {
+   pname = "lua-resty-openidc";
+-  version = "1.7.6-3";
++  version = "1.8.0-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/lua-resty-openidc-1.7.6-3.rockspec";
+-    sha256 = "08nq24kxw51xiyyp5jailyqjfsgz4m4fzy4hb7g3fv76vcsf8msp";
++    url    = "mirror://luarocks/lua-resty-openidc-1.8.0-1.rockspec";
++    sha256 = "0jgajhn45nybhi7z15bg957kznzqcjzxc8nrzmgyignkwp4yi1qk";
+   }).outPath;
+   src = fetchFromGitHub {
+     owner = "zmartzone";
+     repo = "lua-resty-openidc";
+-    rev = "v1.7.6";
+-    hash = "sha256-1yBmYuFlF/RdOz9csteaqsEEUxVWdwE6IMgS5M9PsJU=";
++    rev = "v1.8.0";
++    hash = "sha256-LSkNWebMF1L1a66QszugAxcHsW5o9uxQZHWituFFgJs=";
+   };
+ 
+   disabled = luaOlder "5.1";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 91859ea2aab8..fb8a483495ed 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -323,7 +323,13 @@ in
+   });
+ 
+   lua-resty-jwt = prev.lua-resty-jwt.overrideAttrs(oa: {
+-    meta = oa.meta // { broken = true; };
++    src = fetchFromGitHub {
++      owner = "cdbattags";
++      repo = "lua-resty-jwt";
++      rev = "v0.2.3";
++      hash = "sha256-5lnr0ka6ijfujiRjqwCPb6jzItXx45FIN8CvhR/KiB8=";
++      fetchSubmodules = true;
++    };
+   });
+ 
+   lua-zlib = prev.lua-zlib.overrideAttrs (oa: {
+@@ -470,13 +476,6 @@ in
+   #   meta.broken = true;
+   # });
+ 
+-  lua-resty-openidc =  prev.lua-resty-openidc.overrideAttrs (_: {
+-    postConfigure = ''
+-      substituteInPlace ''${rockspecFilename} \
+-        --replace '"lua-resty-session >= 2.8, <= 3.10",' '"lua-resty-session >= 2.8",'
+-    '';
+-  });
+-
+   lua-yajl =  prev.lua-yajl.overrideAttrs (oa: {
+     buildInputs = oa.buildInputs ++ [
+       yajl

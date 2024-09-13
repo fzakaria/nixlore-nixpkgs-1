@@ -1,27 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-applet-commandoutput: init at 13
-Date: Fri, 13 Sep 2024 06:29:45 +0000
-Message-ID: <341426.rc1758256528@nixpkgs.nixlore.dev>
-In-Reply-To: <341426.rc1757297430@nixpkgs.nixlore.dev>
-References: <341426@nixpkgs.nixlore.dev> <341426.rc1757297430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 17.2.4 -> 17.2.5
+Date: Fri, 13 Sep 2024 06:30:52 +0000
+Message-ID: <341398.r2302222157@nixpkgs.nixlore.dev>
+In-Reply-To: <341398@nixpkgs.nixlore.dev>
+References: <341398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341426#discussion_r1758256528
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341398#pullrequestreview-2302222157
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plasma-applet-commandoutput/package.nix b/pkgs/by-name/pl/plasma-applet-commandoutput/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    changelog = "https://github.com/Zren/plasma-applet-commandoutput/blob/${finalAttrs.src.rev}/Changelog.md";
-> +    description = "Run a command periodically and render its output";
-> +    homepage = "https://github.com/Zren/plasma-applet-commandoutput";
-> +    license = lib.licenses.gpl2Plus;
-> +    maintainers = with lib.maintainers; [ ];
+Approved.
 
-Feel free to add me as well.
+lgtm, vm-tests also run fine on x86_64-linux
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

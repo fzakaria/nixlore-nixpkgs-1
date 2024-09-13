@@ -1,13 +1,13 @@
-From: "jatcwang" <jatcwang@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] instant-scala: init at 0.1.0
-Date: Fri, 13 Sep 2024 08:37:54 +0000
-Message-ID: <337451.rc1758440362@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 08:42:44 +0000
+Message-ID: <337451.rc1758448409@nixpkgs.nixlore.dev>
 In-Reply-To: <337451.rc1757691780@nixpkgs.nixlore.dev>
 References: <337451@nixpkgs.nixlore.dev> <337451.rc1757691780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1758440362
-X-GitHub-Login: jatcwang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337451#discussion_r1758448409
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp ${finalAttrs.pname} $out/bin/${finalAttrs.pname}
 > +    chmod +x $out/bin/${finalAttrs.pname}
 
-That makes sense. What should I use instead? Sorry I'm not familiar with latest best practices.
-I found https://github.com/NixOS/nixpkgs/issues/310373 but it doesn't seem obvious to me what I should use.
-The official doc https://nixos.org/manual/nixpkgs/stable/ is using `rec` 🫨
+Just use `instant-scala`. Don't use pname as the name of binary.

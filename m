@@ -1,15 +1,19 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs root snapshot not found after updating to zfs 2.2.6
-Date: Fri, 13 Sep 2024 10:00:00 +0000
-Message-ID: <341542.c2348549217@nixpkgs.nixlore.dev>
-In-Reply-To: <341542@nixpkgs.nixlore.dev>
-References: <341542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nosql-workbench: 3.11.0 -> 3.13.0
+Date: Fri, 13 Sep 2024 10:03:19 +0000
+Message-ID: <341548.c2348556800@nixpkgs.nixlore.dev>
+In-Reply-To: <341548@nixpkgs.nixlore.dev>
+References: <341548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341542#issuecomment-2348549217
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341548#issuecomment-2348556800
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the file descriptor error is "file descriptor <n> leaked on lvm invocation" and it does that for a couple of different numbers...
+Result of `nixpkgs-review pr 341548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nosql-workbench

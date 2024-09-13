@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: fix buildInputs attribute typos
-Date: Thu, 12 Sep 2024 21:52:55 +0000
-Message-ID: <315204.r2301486250@nixpkgs.nixlore.dev>
-In-Reply-To: <315204@nixpkgs.nixlore.dev>
-References: <315204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add postgresql wal2json test
+Date: Fri, 13 Sep 2024 04:50:03 +0000
+Message-ID: <315095.c2348025286@nixpkgs.nixlore.dev>
+In-Reply-To: <315095@nixpkgs.nixlore.dev>
+References: <315095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315204#pullrequestreview-2301486250
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095#issuecomment-2348025286
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Appreciate the comment about license stuff! Sorry for the slow reply!
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+I think the amount of code here might be both small enough and un-creative (i.e. rote test-data) enough that it's not _really_ copyrightable, but just in case, I've copied in the upstream LICENSE file as attribution, so we should be safe regardless!
+
+I've rebased as well.

@@ -1,29 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "500InternalError" <500InternalError@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mamba-ssm: init at 2.2.2
-Date: Fri, 13 Sep 2024 00:57:43 +0000
-Message-ID: <341195.rc1757878465@nixpkgs.nixlore.dev>
-In-Reply-To: <341195.patch.4337d63f1fae@nixpkgs.nixlore.dev>
-References: <341195@nixpkgs.nixlore.dev> <341195.patch.4337d63f1fae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-g14: init at 6.10.9
+Date: Fri, 13 Sep 2024 01:04:42 +0000
+Message-ID: <341338.c2347787675@nixpkgs.nixlore.dev>
+In-Reply-To: <341338@nixpkgs.nixlore.dev>
+References: <341338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341195#discussion_r1757878465
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341338#issuecomment-2347787675
+X-GitHub-Login: 500InternalError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mamba-ssm/default.nix b/pkgs/development/python-modules/mamba-ssm/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "mamba";
-> +  version = "2.2.2";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "state-spaces";
-> +    repo = pname;
+> > Sorry, but how can we have binary cache if it's not in nixpkgs
+> 
+> Setup github actions with cachix is the easiest, or use garnix or any other ci system you like.
 
-```suggestion
-    repo = "mamba";
-```
+thank you

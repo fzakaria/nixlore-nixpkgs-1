@@ -1,15 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] excalidraw_export: init at v1.1.0
-Date: Fri, 13 Sep 2024 22:05:13 +0000
-Message-ID: <341078.r2304217823@nixpkgs.nixlore.dev>
-In-Reply-To: <341078@nixpkgs.nixlore.dev>
-References: <341078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mamba-ssm: init at 2.2.2
+Date: Fri, 13 Sep 2024 22:12:02 +0000
+Message-ID: <341195.rc1759566862@nixpkgs.nixlore.dev>
+In-Reply-To: <341195.rc1757999086@nixpkgs.nixlore.dev>
+References: <341195@nixpkgs.nixlore.dev> <341195.rc1757999086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341078#pullrequestreview-2304217823
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341195#discussion_r1759566862
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/causal-conv1d/default.nix b/pkgs/development/python-modules/causal-conv1d/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  );
+> +
+> +  dependencies = [
+> +    torch
+> +  ];
+> +
+> +  pythonImportsCheck = [ "causal_conv1d" ];
+> +
+
+That seems fair enough; shall we leave a comment explaining the situation?

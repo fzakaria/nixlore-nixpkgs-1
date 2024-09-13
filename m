@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] qgroundcontrol: some small improvements
-Date: Fri, 13 Sep 2024 10:19:13 +0000
-Message-ID: <339867.c2348586660@nixpkgs.nixlore.dev>
-In-Reply-To: <339867@nixpkgs.nixlore.dev>
-References: <339867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] Backport 339264 to release 24.05
+Date: Fri, 13 Sep 2024 19:03:50 +0000
+Message-ID: <340037.c2349944708@nixpkgs.nixlore.dev>
+In-Reply-To: <340037@nixpkgs.nixlore.dev>
+References: <340037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339867#issuecomment-2348586660
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340037#issuecomment-2349944708
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "qmake" at /ofborg/checkout/2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-4/pkgs/by-name/qg/qgroundcontrol/package.nix:15, did you mean "bmake", "cmake" or "imake"?'
+> Cherry-pick check is failing: https://github.com/NixOS/nixpkgs/actions/runs/10736215337/job/29775134085?pr=340037
+
+Thank you for the call-out, in this case it would be expected to fail as the PRs commits will not match exactly. We are not going to be migrating the `k3s` alias on stable to a newer revision as was done on unstable, but we still want the latest revision(s) to be available on stable (e.g. k3s_1_28, k3s_1_29, k3s_1_30, and k3s_1_31 packages)

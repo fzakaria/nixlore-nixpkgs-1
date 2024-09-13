@@ -1,67 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.marshmallow-dataclass: refactor
-Date: Fri, 13 Sep 2024 11:17:55 +0000
-Message-ID: <341560.patch.00653cc271b6@nixpkgs.nixlore.dev>
-In-Reply-To: <341560@nixpkgs.nixlore.dev>
-References: <341560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.asteval: 1.0.2 -> 1.0.3
+Date: Fri, 13 Sep 2024 11:21:45 +0000
+Message-ID: <341558.c2348698700@nixpkgs.nixlore.dev>
+In-Reply-To: <341558@nixpkgs.nixlore.dev>
+References: <341558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341560/commits/00653cc271b6b31adafef580f08d24e45e6421ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341558#issuecomment-2348698700
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../marshmallow-dataclass/default.nix              | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 341558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/marshmallow-dataclass/default.nix b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-index 3f270d21bce4..a06997a09e40 100644
---- a/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-+++ b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-@@ -6,16 +6,18 @@
-   pytestCheckHook,
-   pythonAtLeast,
-   pythonOlder,
-+  setuptools,
-   typeguard,
-+  typing-extensions,
-   typing-inspect,
- }:
- 
- buildPythonPackage rec {
-   pname = "marshmallow-dataclass";
-   version = "8.7.1";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "lovasoa";
-@@ -24,10 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-0OXP78oyNe/UcI05NHskPyXAuX3dwAW4Uz4dI4b8KV0=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     marshmallow
-     typing-inspect
--  ];
-+  ] ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -51,7 +55,7 @@ buildPythonPackage rec {
-     description = "Automatic generation of marshmallow schemas from dataclasses";
-     homepage = "https://github.com/lovasoa/marshmallow_dataclass";
-     changelog = "https://github.com/lovasoa/marshmallow_dataclass/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+  4 packages failed to build:
+
+- python311Packages.lmfit
+- python311Packages.lmfit.dist
+- python312Packages.lmfit
+- python312Packages.lmfit.dist
+
+  10 packages built:
+
+- hledger-utils (python312Packages.hledger-utils)
+- hledger-utils.dist (python312Packages.hledger-utils.dist)
+- jrnl
+- jrnl.dist
+- python311Packages.asteval
+- python311Packages.asteval.dist
+- python311Packages.hledger-utils
+- python311Packages.hledger-utils.dist
+- python312Packages.asteval
+- python312Packages.asteval.dist

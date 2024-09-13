@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats.libraries.bats-detik: fix 1.3.2 hash
-Date: Fri, 13 Sep 2024 05:52:00 +0000
-Message-ID: <340095.merged.1726206720@nixpkgs.nixlore.dev>
-In-Reply-To: <340095@nixpkgs.nixlore.dev>
-References: <340095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libagent: 0.14.8 -> 0.15.0
+Date: Fri, 13 Sep 2024 06:07:28 +0000
+Message-ID: <340133.r2302191378@nixpkgs.nixlore.dev>
+In-Reply-To: <340133@nixpkgs.nixlore.dev>
+References: <340133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340095
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340133#pullrequestreview-2302191378
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 673d99f1406cb09b8eb6feab4743ebdf70046557.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

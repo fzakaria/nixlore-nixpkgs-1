@@ -1,19 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maintainers/scripts/sha-to-sri: accept directories as arguments, document, minor fixes
-Date: Fri, 13 Sep 2024 10:23:01 +0000
-Message-ID: <341551.c2348594067@nixpkgs.nixlore.dev>
-In-Reply-To: <341551@nixpkgs.nixlore.dev>
-References: <341551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix expandOnBoot=false and rigid path to nix-path-registration
+Date: Fri, 13 Sep 2024 10:33:24 +0000
+Message-ID: <341071.c2348613880@nixpkgs.nixlore.dev>
+In-Reply-To: <341071@nixpkgs.nixlore.dev>
+References: <341071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341551#issuecomment-2348594067
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341071#issuecomment-2348613880
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I realised after suggesting using it [in #340974], that `sha-to-sri.py` wasn't documented and required wrapping in `find` or `xargs` to do (sub)treewide rewrites.
-
-That's now fixed, and should hopefully enable us to move to the “modern” hash convention faster.
-
-[in #340974]: https://github.com/NixOS/nixpkgs/pull/340974#issuecomment-2348225720
+Impermanence still has to persist certain paths, right?  So why not just make /nix-path-registration one of those paths?

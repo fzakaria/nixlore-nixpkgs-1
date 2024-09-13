@@ -1,19 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.checkdmarc: 4.8.4 -> 5.5.0
-Date: Fri, 13 Sep 2024 07:41:05 +0000
-Message-ID: <341511.r2302356877@nixpkgs.nixlore.dev>
-In-Reply-To: <341511@nixpkgs.nixlore.dev>
-References: <341511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiogram: 3.12.0 -> 3.13.0
+Date: Fri, 13 Sep 2024 07:42:50 +0000
+Message-ID: <341517.c2348256249@nixpkgs.nixlore.dev>
+In-Reply-To: <341517@nixpkgs.nixlore.dev>
+References: <341517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341511#pullrequestreview-2302356877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341517#issuecomment-2348256249
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 341517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  4 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python311Packages.aiogram
+- python311Packages.aiogram.dist
+- python312Packages.aiogram
+- python312Packages.aiogram.dist

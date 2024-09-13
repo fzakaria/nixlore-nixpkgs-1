@@ -1,30 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.govee-local-api: 1.5.1 -> 1.5.2
-Date: Fri, 13 Sep 2024 05:21:55 +0000
-Message-ID: <341461.c2348053857@nixpkgs.nixlore.dev>
-In-Reply-To: <341461@nixpkgs.nixlore.dev>
-References: <341461@nixpkgs.nixlore.dev>
+Subject: Re: Can't override Python when used with `withPackages` or `buildEnv`
+Date: Fri, 13 Sep 2024 05:22:21 +0000
+Message-ID: <341482.c2348054396@nixpkgs.nixlore.dev>
+In-Reply-To: <341482@nixpkgs.nixlore.dev>
+References: <341482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341461#issuecomment-2348053857
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341482#issuecomment-2348054396
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341461` at 1e32d722 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I think it has to do with these lines:
+https://github.com/NixOS/nixpkgs/blob/da4d8527adf8a9924de870429300a48078b3b7ed/pkgs/development/interpreters/python/default.nix#L59
 
-  2 packages built successfully:
-
-- python311Packages.govee-local-api
-- python312Packages.govee-local-api
-
---------
-
-Result of `nixpkgs-review pr 341461` at 1e32d722 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- home-assistant-component-tests.govee_light_local
-- python311Packages.govee-local-api
-- python312Packages.govee-local-api
+I had to overlay specifically `python311` and not `python3`;
+It seems these hardcode the self rather than passing the current self.

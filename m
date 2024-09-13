@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.18.3 -> 2.18.4
-Date: Fri, 13 Sep 2024 23:51:47 +0000
-Message-ID: <341692.patch.171a3b098043@nixpkgs.nixlore.dev>
-In-Reply-To: <341692@nixpkgs.nixlore.dev>
-References: <341692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jupyter updates 2024-09-13
+Date: Fri, 13 Sep 2024 23:58:55 +0000
+Message-ID: <341588.merged.1726271935@nixpkgs.nixlore.dev>
+In-Reply-To: <341588@nixpkgs.nixlore.dev>
+References: <341588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341692/commits/171a3b0980434f41a9a5abe0a4ec2e25c04996d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341588
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index d241890f406c..7ead573d36df 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.18.3";
-+  version = "2.18.4";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    hash = "sha256-GLk8ayrOZJGu4NzU6qW4HvCbW5lil31sZ70kWHuJVwA=";
-+    hash = "sha256-nVeIdwTg1BdRrnvwVlmo0bZh1OopMn3WCBaHxpoJas8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 04550829fe94007786f02fa5eded1b2d916f5018.

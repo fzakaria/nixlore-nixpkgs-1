@@ -1,95 +1,30 @@
-From: "Brian McGee" <brian@bmcgee.ie>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-facter: init at 0.1.0
-Date: Fri, 13 Sep 2024 15:22:47 +0000
-Message-ID: <341603.patch.36e9dc5e568c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pkgs/by-name/ni/nixos-facter: limit to linux
+Date: Fri, 13 Sep 2024 15:22:48 +0000
+Message-ID: <341603.patch.5a6db3bc9310@nixpkgs.nixlore.dev>
 In-Reply-To: <341603@nixpkgs.nixlore.dev>
 References: <341603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341603/commits/36e9dc5e568cbcc09ea3a77803500f3c237e99ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341603/commits/5a6db3bc9310229d103368abed3bc52a2749e71e
 X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- pkgs/by-name/ni/nixos-facter/package.nix | 70 ++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-facter/package.nix
+ pkgs/by-name/ni/nixos-facter/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ni/nixos-facter/package.nix b/pkgs/by-name/ni/nixos-facter/package.nix
-new file mode 100644
-index 000000000000..50791c62c205
---- /dev/null
+index 50791c62c205..b93412378cc7 100644
+--- a/pkgs/by-name/ni/nixos-facter/package.nix
 +++ b/pkgs/by-name/ni/nixos-facter/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  hwinfo,
-+  libusb1,
-+  gcc,
-+  pkg-config,
-+  util-linux,
-+  pciutils,
-+  stdenv,
-+}:
-+let
-+  # We are waiting on some changes to be merged upstream: https://github.com/openSUSE/hwinfo/pulls
-+  hwinfoOverride = hwinfo.overrideAttrs {
-+    src = fetchFromGitHub {
-+      owner = "numtide";
-+      repo = "hwinfo";
-+      rev = "42b014495b2de8735eeec950bc2d3afbefc65ec4";
-+      hash = "sha256-OXbGF8M1r8GSgqeY4TqfjF+IO0SXXB/dX2jE2JtkPUk=";
-+    };
-+  };
-+in
-+buildGoModule rec {
-+  pname = "nixos-facter";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "numtide";
-+    repo = "nixos-facter";
-+    rev = "v${version}";
-+    hash = "sha256-TBSzIaOuD/IEObgwSx0UwFFAkqF1pAAWhDrNDtQShdY=";
-+  };
-+
-+  vendorHash = "sha256-8yQO7topYvXL6bP0oSVN1rApiPjse4Q2bjFNM5jVl8c=";
-+
-+  CGO_ENABLED = 1;
-+
-+  buildInputs = [
-+    libusb1
-+    hwinfoOverride
-+  ];
-+
-+  nativeBuildInputs = [
-+    gcc
-+    pkg-config
-+  ];
-+
-+  runtimeInputs = [
-+    libusb1
-+    util-linux
-+    pciutils
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X git.numtide.com/numtide/nixos-facter/build.Name=nixos-facter"
-+    "-X git.numtide.com/numtide/nixos-facter/build.Version=v${version}"
-+    "-X github.com/numtide/nixos-facter/pkg/build.System=${stdenv.hostPlatform.system}"
-+  ];
-+
-+  meta = {
-+    description = "Declarative hardware configuration for NixOS";
-+    homepage = "https://github.com/numtide/nixos-facter";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.brianmcgee ];
-+    mainProgram = "nixos-facter";
-+  };
-+}
+@@ -66,5 +66,6 @@ buildGoModule rec {
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ lib.maintainers.brianmcgee ];
+     mainProgram = "nixos-facter";
++    platforms = lib.platforms.linux;
+   };
+ }

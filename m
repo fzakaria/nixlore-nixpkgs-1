@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiostreammagic: 2.2.5 -> 2.3.0
-Date: Fri, 13 Sep 2024 17:37:22 +0000
-Message-ID: <341627.patch.79aabc47c9d5@nixpkgs.nixlore.dev>
-In-Reply-To: <341627@nixpkgs.nixlore.dev>
-References: <341627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
+Date: Fri, 13 Sep 2024 17:38:44 +0000
+Message-ID: <341606.c2349612357@nixpkgs.nixlore.dev>
+In-Reply-To: <341606@nixpkgs.nixlore.dev>
+References: <341606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341627/commits/79aabc47c9d5bf181ce9f86014d7fba1038be5ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606#issuecomment-2349612357
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiostreammagic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341606` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiostreammagic/default.nix b/pkgs/development/python-modules/aiostreammagic/default.nix
-index 1fec6b0ea116..93b699d6f358 100644
---- a/pkgs/development/python-modules/aiostreammagic/default.nix
-+++ b/pkgs/development/python-modules/aiostreammagic/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiostreammagic";
--  version = "2.2.5";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "noahhusby";
-     repo = "aiostreammagic";
-     rev = "refs/tags/${version}";
--    hash = "sha256-fJiP16LvHuYlSkeq/SijWI8YEX8T4lGDJLAVvKplgHI=";
-+    hash = "sha256-qfiLYl2FYT4SNv02aGQoRJPvMzBiPKj/yozdkTFOykU=";
-   };
- 
-   pythonRelaxDeps = [ "websockets" ];
+  18 packages failed to build:
+
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.lancedb
+- python311Packages.lancedb.dist
+- python311Packages.polars
+- python311Packages.polars.dist
+- python311Packages.pylance
+- python311Packages.pylance.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.polars
+- python312Packages.polars.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist

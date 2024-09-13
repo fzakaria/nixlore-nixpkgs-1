@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HelgeGehring" <HelgeGehring@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.27
-Date: Fri, 13 Sep 2024 16:31:15 +0000
-Message-ID: <332639.merged.1726245075@nixpkgs.nixlore.dev>
-In-Reply-To: <332639@nixpkgs.nixlore.dev>
-References: <332639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klayout: 0.28.12 -> 0.29.6
+Date: Fri, 13 Sep 2024 21:03:45 +0000
+Message-ID: <332860.c2350193642@nixpkgs.nixlore.dev>
+In-Reply-To: <332860@nixpkgs.nixlore.dev>
+References: <332860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332639
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332860#issuecomment-2350193642
+X-GitHub-Login: HelgeGehring
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31bf02434acbba190b8d4d2a77c4d83f8eeb71e6.
+@knedlsepp @wegank @c0bw3b
+Is there something we need to do before this can be reviewed?
+Thanks :)

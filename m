@@ -1,24 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.0.0 -> 2.1.0
-Date: Fri, 13 Sep 2024 03:04:38 +0000
-Message-ID: <332817.c2347947560@nixpkgs.nixlore.dev>
-In-Reply-To: <332817@nixpkgs.nixlore.dev>
-References: <332817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.kulala-nvim: init at 2024-09-30
+Date: Fri, 13 Sep 2024 04:44:00 +0000
+Message-ID: <332758.r2302112809@nixpkgs.nixlore.dev>
+In-Reply-To: <332758@nixpkgs.nixlore.dev>
+References: <332758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332817#issuecomment-2347947560
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332758#pullrequestreview-2302112809
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332817` at cee9df9b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages failed to build:
+> We're planning on having treesitter-http-grammar as a dependecy soon
 
-- jetbrains.idea-community (jetbrains.idea-community-src)
-- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
-
-  1 package built successfully:
-
-- kotlin
+I still feel this plugin moves too fast for nixpkgs :)

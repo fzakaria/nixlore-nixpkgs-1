@@ -1,49 +1,95 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "Brian McGee" <brian@bmcgee.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-facter: init at 0.1.0
-Date: Fri, 13 Sep 2024 15:22:46 +0000
-Message-ID: <341603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-facter: init at 0.1.0
+Date: Fri, 13 Sep 2024 15:22:47 +0000
+Message-ID: <341603.patch.36e9dc5e568c@nixpkgs.nixlore.dev>
+In-Reply-To: <341603@nixpkgs.nixlore.dev>
+References: <341603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341603/commits/36e9dc5e568cbcc09ea3a77803500f3c237e99ee
 X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Initialises [nixos-facter](https://github.com/numtide/nixos-facter) at version `0.1.0`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nixos-facter/package.nix | 70 ++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixos-facter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341603
-base-commit: e51be3805764d4ff05f4a113ece271b86a6ccc4f
+diff --git a/pkgs/by-name/ni/nixos-facter/package.nix b/pkgs/by-name/ni/nixos-facter/package.nix
+new file mode 100644
+index 000000000000..50791c62c205
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-facter/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  hwinfo,
++  libusb1,
++  gcc,
++  pkg-config,
++  util-linux,
++  pciutils,
++  stdenv,
++}:
++let
++  # We are waiting on some changes to be merged upstream: https://github.com/openSUSE/hwinfo/pulls
++  hwinfoOverride = hwinfo.overrideAttrs {
++    src = fetchFromGitHub {
++      owner = "numtide";
++      repo = "hwinfo";
++      rev = "42b014495b2de8735eeec950bc2d3afbefc65ec4";
++      hash = "sha256-OXbGF8M1r8GSgqeY4TqfjF+IO0SXXB/dX2jE2JtkPUk=";
++    };
++  };
++in
++buildGoModule rec {
++  pname = "nixos-facter";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "numtide";
++    repo = "nixos-facter";
++    rev = "v${version}";
++    hash = "sha256-TBSzIaOuD/IEObgwSx0UwFFAkqF1pAAWhDrNDtQShdY=";
++  };
++
++  vendorHash = "sha256-8yQO7topYvXL6bP0oSVN1rApiPjse4Q2bjFNM5jVl8c=";
++
++  CGO_ENABLED = 1;
++
++  buildInputs = [
++    libusb1
++    hwinfoOverride
++  ];
++
++  nativeBuildInputs = [
++    gcc
++    pkg-config
++  ];
++
++  runtimeInputs = [
++    libusb1
++    util-linux
++    pciutils
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X git.numtide.com/numtide/nixos-facter/build.Name=nixos-facter"
++    "-X git.numtide.com/numtide/nixos-facter/build.Version=v${version}"
++    "-X github.com/numtide/nixos-facter/pkg/build.System=${stdenv.hostPlatform.system}"
++  ];
++
++  meta = {
++    description = "Declarative hardware configuration for NixOS";
++    homepage = "https://github.com/numtide/nixos-facter";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.brianmcgee ];
++    mainProgram = "nixos-facter";
++  };
++}

@@ -1,21 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
-Date: Fri, 13 Sep 2024 00:13:18 +0000
-Message-ID: <341472.c2347442609@nixpkgs.nixlore.dev>
-In-Reply-To: <341472@nixpkgs.nixlore.dev>
-References: <341472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.9.1 -> 8.10.1
+Date: Fri, 13 Sep 2024 00:15:10 +0000
+Message-ID: <341259.r2301612796@nixpkgs.nixlore.dev>
+In-Reply-To: <341259@nixpkgs.nixlore.dev>
+References: <341259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347442609
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341259#pullrequestreview-2301612796
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Two requests:
-> 
->     1. Consider bumping to 1.47.1 (just released)
-> 
->     2. Please squash your commits per [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+Changes requested.
 
-I would like to keep the logical units of operations separate, as I do it most PRs so that no-ops don't need to be reverted if a breaking change happens in the main commit with logical changes.
+> error: build of '/nix/store/8jrwjg17bvj2l5c2a9gcbqhj9pb9zck3-python3.12-pycurl-7.45.3.drv', '/nix/store/xsbzlq11jp522yq73n6mfyjb24bbxp8q-curlpp-0.8.1.drv' failed
+
+Seems like pycurl / curlpp break after this upgrade as reported on 
+
+https://github.com/NixOS/nixpkgs/pull/341259/checks?check_run_id=30041473910

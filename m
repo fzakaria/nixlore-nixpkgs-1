@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "kinzokudev" <kinzokudev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoekt: unstable-2022-11-09 -> 0-unstable-2024-09-05
-Date: Fri, 13 Sep 2024 16:03:25 +0000
-Message-ID: <340626.merged.1726243405@nixpkgs.nixlore.dev>
-In-Reply-To: <340626@nixpkgs.nixlore.dev>
-References: <340626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tomlq: init at 0.1.6
+Date: Fri, 13 Sep 2024 16:34:38 +0000
+Message-ID: <340634.rc1759165383@nixpkgs.nixlore.dev>
+In-Reply-To: <340634.rc1749934292@nixpkgs.nixlore.dev>
+References: <340634@nixpkgs.nixlore.dev> <340634.rc1749934292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340626
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340634#discussion_r1759165383
+X-GitHub-Login: kinzokudev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 345c263f2f53a3710abe117f28a5cb86d0ba4059.
+> diff --git a/pkgs/by-name/to/tomlq/package.nix b/pkgs/by-name/to/tomlq/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    hash = "sha256-g8xjz8qCTiulTwcEbLTHYldw4PI+4ZfCOMJs+J6L1C4=";
+> +  };
+> +
+> +  cargoHash = "sha256-/cepTVJoBM1LYZkFpH9UCvE74cSszHDaeThsZksQ1P8=";
+> +
+> +  meta = with lib; {
+> +    description = "A tool for getting data from TOML files on the command line";
+> +    homepage = "https://github.com/cryptaliagy/tomlq";
+
+What do you mean by this?

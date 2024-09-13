@@ -1,64 +1,48 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgda, libgda6: fix the eval
+Subject: Package request: linkding
 Date: Fri, 13 Sep 2024 20:35:55 +0000
-Message-ID: <341664.patch.29589c387651@nixpkgs.nixlore.dev>
-In-Reply-To: <341664@nixpkgs.nixlore.dev>
-References: <341664@nixpkgs.nixlore.dev>
+Message-ID: <341665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341664/commits/29589c387651a9b19a578234060e8b4ece3db9d8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341665
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
+**Project description**
 
-    $ nix build --no-link -f. libgda
-    error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:34:12:
-           33|
-           34|   strict = derivationStrict drvAttrs;
-             |            ^
-           35|
+From the [project](https://github.com/sissbruecker/linkding):
 
-       … while evaluating derivation 'libgda-5.2.10'
-         whose name attribute is located at kgs/stdenv/generic/make-derivation.nix:336:7
+>  Self-hosted bookmark manager that is designed be to be minimal, fast, and easy to set up using Docker.
 
-       … while evaluating attribute 'NIX_CFLAGS_COMPILE' of derivation 'libgda-5.2.10'
+**Metadata**
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+* source URL: https://github.com/sissbruecker/linkding
+* demo URL: https://demo.linkding.link/
+* license: MIT
+* platforms: all
 
-       error: The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `NIX_CFLAGS_COMPILE` attribute is of type list.
+Ideally this should come with all the standard service option and defaults:
+
+```
+{
+  service.linkding = {
+    enable = false;
+    group = "linkding"; // With `user` to isolate it from the rest of the system
+    package = pkgs.linkding; // To enable overriding build parameters
+    port = 9090; // To be be able to reference in e.g. reverse proxy, and to be able to change to avoid clashing with other services
+    user = "linkding";
+  };
+}
+```
+
 ---
- pkgs/development/libraries/libgda/6.x.nix     | 2 +-
- pkgs/development/libraries/libgda/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgda/6.x.nix b/pkgs/development/libraries/libgda/6.x.nix
-index af05b23080eb..72f4741fd2e7 100644
---- a/pkgs/development/libraries/libgda/6.x.nix
-+++ b/pkgs/development/libraries/libgda/6.x.nix
-@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
-     postgresql
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
- 
-   postPatch = ''
-     patchShebangs \
-diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
-index aa136ed0adbd..a8af4d9b4874 100644
---- a/pkgs/development/libraries/libgda/default.nix
-+++ b/pkgs/development/libraries/libgda/default.nix
-@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
-     "--enable-system-sqlite=${if stdenv.isDarwin then "no" else "yes"}"
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
- 
-   enableParallelBuilding = true;
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/341665

@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aldente: 1.27.3 -> 1.28.2
-Date: Fri, 13 Sep 2024 19:24:04 +0000
-Message-ID: <339881.merged.1726255444@nixpkgs.nixlore.dev>
-In-Reply-To: <339881@nixpkgs.nixlore.dev>
-References: <339881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] Backport 339264 to release 24.05
+Date: Fri, 13 Sep 2024 20:29:07 +0000
+Message-ID: <340037.merged.1726259347@nixpkgs.nixlore.dev>
+In-Reply-To: <340037@nixpkgs.nixlore.dev>
+References: <340037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339881
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340037
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0e36707d2003be98766cf482d1810fae088c1c8.
+Merged into release-24.05 as e57ee19f743adde0efd8ff3a3c8b837f44762da2.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {selenium-manager,python3Packages.selenium}: 4.22.0 -> 4.24.0
-Date: Thu, 12 Sep 2024 23:46:27 +0000
-Message-ID: <332066.merged.1726184787@nixpkgs.nixlore.dev>
-In-Reply-To: <332066@nixpkgs.nixlore.dev>
-References: <332066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rain: 1.12.0 -> 1.15.0
+Date: Fri, 13 Sep 2024 02:58:08 +0000
+Message-ID: <332081.merged.1726196288@nixpkgs.nixlore.dev>
+In-Reply-To: <332081@nixpkgs.nixlore.dev>
+References: <332081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332066
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332081
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c65cdc288d1fe1295df150da0116190e1239f3ff.
+Merged into master as 6cbbd9c224eee534a65196cd03f19dc7bedbac04.

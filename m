@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expand-response-params: Fix windows build
-Date: Fri, 13 Sep 2024 15:42:47 +0000
-Message-ID: <341299.c2349252634@nixpkgs.nixlore.dev>
-In-Reply-To: <341299@nixpkgs.nixlore.dev>
-References: <341299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: update description to match the project
+Date: Fri, 13 Sep 2024 15:46:18 +0000
+Message-ID: <341390.r2303475935@nixpkgs.nixlore.dev>
+In-Reply-To: <341390@nixpkgs.nixlore.dev>
+References: <341390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341299#issuecomment-2349252634
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341390#pullrequestreview-2303475935
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided to split the `cc-wrapper` change out to https://github.com/NixOS/nixpkgs/pull/341607 in case I want to do something with mingw cross on master
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

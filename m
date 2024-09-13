@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter app build error, Cmake PkgConfig::GTK and graphite2 include missing.
-Date: Fri, 13 Sep 2024 16:23:30 +0000
-Message-ID: <341147.c2349329905@nixpkgs.nixlore.dev>
-In-Reply-To: <341147@nixpkgs.nixlore.dev>
-References: <341147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mods: 1.5.0 -> 1.6.0
+Date: Fri, 13 Sep 2024 16:25:57 +0000
+Message-ID: <341445.r2303546274@nixpkgs.nixlore.dev>
+In-Reply-To: <341445@nixpkgs.nixlore.dev>
+References: <341445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341147#issuecomment-2349329905
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341445#pullrequestreview-2303546274
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to add one more point, i have hyprland.
+Approved.
 
-Very unrelated, Hyprland would have absolutely no effect here. Have you tried adding GTK 3 to the dev shell inputs?
+Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>

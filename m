@@ -1,21 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pico-sdk: 1.5.1 -> 2.0.0
-Date: Fri, 13 Sep 2024 16:55:13 +0000
-Message-ID: <333345.r2303619148@nixpkgs.nixlore.dev>
-In-Reply-To: <333345@nixpkgs.nixlore.dev>
-References: <333345@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimPlugins.nvim-treesitter.tests.check-queries
+Date: Fri, 13 Sep 2024 17:58:28 +0000
+Message-ID: <333372.c2349689232@nixpkgs.nixlore.dev>
+In-Reply-To: <333372@nixpkgs.nixlore.dev>
+References: <333372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333345#pullrequestreview-2303619148
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333372#issuecomment-2349689232
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Collisions in treesitter grammars are impossible, as treesitter chooses the first grammar it finds, and ignores others (to allow plugins overwrite built-in grammars).
 
-Looks good and works well on `x86_64-linux` and `aarch64-darwin`. I was able to update my derivations to build Pico binaries by adding (the upgraded) `picotool` to `nativeBuildInputs`.
-
-I will file a PR to upgrade picotool once this is merged.
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+Though bisected this to 51e69413cfc928d02e19c27c9342af2931166d4d, maybe that's also an upstream bug?

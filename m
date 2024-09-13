@@ -1,20 +1,32 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiotankerkoenig: 0.4.1 -> 0.4.2
-Date: Fri, 13 Sep 2024 05:29:46 +0000
-Message-ID: <341448.c2348063310@nixpkgs.nixlore.dev>
-In-Reply-To: <341448@nixpkgs.nixlore.dev>
-References: <341448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.can-isotp: init at 2.0.6
+Date: Fri, 13 Sep 2024 05:30:11 +0000
+Message-ID: <341270.rc1758203152@nixpkgs.nixlore.dev>
+In-Reply-To: <341270.r2302148684@nixpkgs.nixlore.dev>
+References: <341270@nixpkgs.nixlore.dev> <341270.r2302148684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341448#issuecomment-2348063310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341270#discussion_r1758203152
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341448` at 7d3e4af3 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/python-can-isotp/default.nix b/pkgs/development/python-modules/python-can-isotp/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  mypy,
+> +  pytestCheckHook,
+> +  python-can,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "python-can-isotp";
 
-  2 packages built successfully:
+```suggestion
+  pname = "can-isotp";
+```
+> Attribute names in python-packages.nix as well as pnames should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This means that characters should be converted to lowercase and . and _ should be replaced by a single - (foo-bar-baz instead of Foo__Bar.baz).
 
-- python311Packages.aiotankerkoenig
-- python312Packages.aiotankerkoenig
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines

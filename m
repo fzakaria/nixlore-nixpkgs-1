@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yewtube: 2.10.5 -> 2.12.0
-Date: Fri, 13 Sep 2024 18:34:20 +0000
-Message-ID: <341399.merged.1726252460@nixpkgs.nixlore.dev>
-In-Reply-To: <341399@nixpkgs.nixlore.dev>
-References: <341399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.optree: 0.11.0 -> 0.12.1
+Date: Fri, 13 Sep 2024 18:35:55 +0000
+Message-ID: <341267.c2349834320@nixpkgs.nixlore.dev>
+In-Reply-To: <341267@nixpkgs.nixlore.dev>
+References: <341267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341399
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341267#issuecomment-2349834320
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 678b3b749c8b2df45c6e71cfa48d93f7714d7a8f.
+I didn't see any breaking changes, but I'll close this just in case.

@@ -1,17 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.radian: 0.6.12 -> 0.6.13
-Date: Fri, 13 Sep 2024 13:24:09 +0000
-Message-ID: <341405.c2348957084@nixpkgs.nixlore.dev>
-In-Reply-To: <341405@nixpkgs.nixlore.dev>
-References: <341405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.10.4 -> 0.11.0
+Date: Fri, 13 Sep 2024 13:36:48 +0000
+Message-ID: <341520.c2348982980@nixpkgs.nixlore.dev>
+In-Reply-To: <341520@nixpkgs.nixlore.dev>
+References: <341520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341405#issuecomment-2348957084
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341520#issuecomment-2348982980
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @b-rodrigues Could you also squash all your commits into 2? One for radian and another for rchitect? Apart from that the changes look good to me
+Result of `nixpkgs-review pr 341520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oh shoot yes, I don't know what happened there !
+  1 package built:
+
+- waybar

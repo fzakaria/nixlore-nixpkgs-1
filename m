@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ml-dtypes: 0.4.0 -> 0.5.0
-Date: Fri, 13 Sep 2024 21:22:14 +0000
-Message-ID: <341642.rc1759534283@nixpkgs.nixlore.dev>
-In-Reply-To: <341642.rc1759533221@nixpkgs.nixlore.dev>
-References: <341642@nixpkgs.nixlore.dev> <341642.rc1759533221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] unifi8: 8.4.59 -> 8.4.62
+Date: Fri, 13 Sep 2024 21:22:33 +0000
+Message-ID: <341671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341642#discussion_r1759534283
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341671
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
-> @@ -29,20 +32,21 @@ buildPythonPackage rec {
-> [...]
-> -      --replace "numpy==2.0.0rc1" "numpy" \
-> -      --replace "setuptools~=68.1.0" "setuptools"
-> +      --replace "numpy>=1.21.2" "numpy" \
-> +      --replace "numpy>=1.23.3" "numpy" \
-> +      --replace "numpy>=1.26.0" "numpy" \
-> +      --replace "numpy>=2.1.0" "numpy" \
-> +      --replace "numpy~=2.0" "numpy" \
-> +      --replace "setuptools~=73.0.1" "setuptools"
+Bot-based backport to `release-24.05`, triggered by a label in #341450.
 
-Sure, done !
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341671
+base-commit: e57ee19f743adde0efd8ff3a3c8b837f44762da2

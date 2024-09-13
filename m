@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.aiogram: 3.12.0 -> 3.13.0
-Date: Fri, 13 Sep 2024 07:42:50 +0000
-Message-ID: <341517.c2348256249@nixpkgs.nixlore.dev>
-In-Reply-To: <341517@nixpkgs.nixlore.dev>
-References: <341517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unicodeit: init at 0.7.5
+Date: Fri, 13 Sep 2024 07:44:38 +0000
+Message-ID: <341370.rc1758354139@nixpkgs.nixlore.dev>
+In-Reply-To: <341370.rc1758029046@nixpkgs.nixlore.dev>
+References: <341370@nixpkgs.nixlore.dev> <341370.rc1758029046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341517#issuecomment-2348256249
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341370#discussion_r1758354139
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/unicodeit/default.nix b/pkgs/development/python-modules/unicodeit/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  build-system = [ setuptools ];
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pythonImportsCheck = [
+> +    "unicodeit"
+> +    "unicodeit.cli"
+> +  ];
+> +
 
-  4 packages built:
-
-- python311Packages.aiogram
-- python311Packages.aiogram.dist
-- python312Packages.aiogram
-- python312Packages.aiogram.dist
+Ah sorry, my bad. Thank you. :)

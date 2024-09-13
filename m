@@ -1,17 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] ibus-engines.mozc-ut: init at 2.30.5544.102
-Date: Fri, 13 Sep 2024 02:26:05 +0000
-Message-ID: <314248.rc1758081746@nixpkgs.nixlore.dev>
-In-Reply-To: <314248.rc1754973305@nixpkgs.nixlore.dev>
-References: <314248@nixpkgs.nixlore.dev> <314248.rc1754973305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [pythonPackages.brotli] Fix src hash
+Date: Fri, 13 Sep 2024 04:37:19 +0000
+Message-ID: <314123.c2348016773@nixpkgs.nixlore.dev>
+In-Reply-To: <314123@nixpkgs.nixlore.dev>
+References: <314123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248#discussion_r1758081746
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314123#issuecomment-2348016773
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-
-See https://github.com/NixOS/nixpkgs/pull/251706 which might try to coordinate with this PR.
+fixed in b68dd007fa2708e505e142751e2c8c1c8c50018d

@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.evaluate: 0.4.2 -> 0.4.3
-Date: Fri, 13 Sep 2024 22:26:24 +0000
-Message-ID: <341508.c2350519553@nixpkgs.nixlore.dev>
-In-Reply-To: <341508@nixpkgs.nixlore.dev>
-References: <341508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musicpod: init at 1.11.0
+Date: Fri, 13 Sep 2024 22:32:22 +0000
+Message-ID: <341359.merged.1726266742@nixpkgs.nixlore.dev>
+In-Reply-To: <341359@nixpkgs.nixlore.dev>
+References: <341359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341508#issuecomment-2350519553
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341359
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as e50aafe633e7c497407f0af1dda2486e4407d4aa.

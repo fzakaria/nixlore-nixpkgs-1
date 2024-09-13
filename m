@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mplhep: 0.3.51 -> 0.3.52
-Date: Fri, 13 Sep 2024 20:21:17 +0000
-Message-ID: <341660.patch.7962944072a9@nixpkgs.nixlore.dev>
-In-Reply-To: <341660@nixpkgs.nixlore.dev>
-References: <341660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-facter: init at 0.1.0
+Date: Fri, 13 Sep 2024 20:22:52 +0000
+Message-ID: <341603.rc1759454628@nixpkgs.nixlore.dev>
+In-Reply-To: <341603.patch.5a6db3bc9310@nixpkgs.nixlore.dev>
+References: <341603@nixpkgs.nixlore.dev> <341603.patch.5a6db3bc9310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341660/commits/7962944072a9882d34765944a3cf21f75f32ae7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341603#discussion_r1759454628
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mplhep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-facter/package.nix b/pkgs/by-name/ni/nixos-facter/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    "-X git.numtide.com/numtide/nixos-facter/build.Version=v${version}"
+> +    "-X github.com/numtide/nixos-facter/pkg/build.System=${stdenv.hostPlatform.system}"
+> +  ];
+> +
+> +  meta = {
+> +    description = "declarative hardware configuration for NixOS";
+> +    homepage = "https://github.com/numtide/nixos-facter";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
-index 49a7ccd5db2a..36480a05393e 100644
---- a/pkgs/development/python-modules/mplhep/default.nix
-+++ b/pkgs/development/python-modules/mplhep/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "mplhep";
--  version = "0.3.51";
-+  version = "0.3.52";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "mplhep";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5uXqBifJNWznXX4l5G79DLvD6VdD8xRBwZJbzp1+HP8=";
-+    hash = "sha256-fcc/DG4irTvAOjCGAW7hW96z0yJNSvcpanfDGN9H9XI=";
-   };
- 
-   build-system = [
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```

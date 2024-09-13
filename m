@@ -1,48 +1,15 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuninameslist: 20240524 -> 20240910
-Date: Fri, 13 Sep 2024 09:59:57 +0000
-Message-ID: <341549.patch.29ebb9171d38@nixpkgs.nixlore.dev>
-In-Reply-To: <341549@nixpkgs.nixlore.dev>
-References: <341549@nixpkgs.nixlore.dev>
+Subject: Re: zfs root snapshot not found after updating to zfs 2.2.6
+Date: Fri, 13 Sep 2024 10:00:00 +0000
+Message-ID: <341542.c2348549217@nixpkgs.nixlore.dev>
+In-Reply-To: <341542@nixpkgs.nixlore.dev>
+References: <341542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341549/commits/29ebb9171d3837946263cd164a3caa5763bfb0e4
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341542#issuecomment-2348549217
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fontforge/libuninameslist/releases/tag/20240910
----
- pkgs/development/libraries/libuninameslist/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
-index f0d153c70080..ff438f749fd8 100644
---- a/pkgs/development/libraries/libuninameslist/default.nix
-+++ b/pkgs/development/libraries/libuninameslist/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libuninameslist";
--  version = "20240524";
-+  version = "20240910";
- 
-   src = fetchFromGitHub {
-     owner = "fontforge";
--    repo = pname;
-+    repo = "libuninameslist";
-     rev = version;
--    sha256 = "sha256-LANwM0fhCsscXAdI/qGOmUWDzAhe3g9w3J68g4szDZQ=";
-+    hash = "sha256-Pi30c3To57AzY59i39JVG2IUkGnq7CEAQkqJ1f5AZhw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/fontforge/libuninameslist/";
-+    changelog = "https://github.com/fontforge/libuninameslist/blob/${version}/ChangeLog";
-     description = "Library of Unicode names and annotation data";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ erictapen ];
+the file descriptor error is "file descriptor <n> leaked on lvm invocation" and it does that for a couple of different numbers...

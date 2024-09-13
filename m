@@ -1,15 +1,15 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clever-tools: 3.8.2 -> 3.8.3
-Date: Fri, 13 Sep 2024 23:33:08 +0000
-Message-ID: <341624.c2350702620@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 23:33:18 +0000
+Message-ID: <341624.merged.1726270398@nixpkgs.nixlore.dev>
 In-Reply-To: <341624@nixpkgs.nixlore.dev>
 References: <341624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341624#issuecomment-2350702620
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341624
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e3e53b69ed45a126b968645b7303288c0b5d9a6b.

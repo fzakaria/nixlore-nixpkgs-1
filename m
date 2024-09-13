@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] metal-cli: 0.23.1 -> 0.24.0
-Date: Thu, 12 Sep 2024 23:57:54 +0000
-Message-ID: <334444.merged.1726185474@nixpkgs.nixlore.dev>
-In-Reply-To: <334444@nixpkgs.nixlore.dev>
-References: <334444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] you-have-mail-cli: init at 0.3.0
+Date: Fri, 13 Sep 2024 10:09:25 +0000
+Message-ID: <334403.c2348569146@nixpkgs.nixlore.dev>
+In-Reply-To: <334403@nixpkgs.nixlore.dev>
+References: <334403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334444
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334403#issuecomment-2348569146
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4befd55575f1adf203aaf99736828dcc26d0bbe5.
+Result of nixpkgs-review run on x86_64-linux
+
+1 package built:
+you-have-mail-cli

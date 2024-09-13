@@ -1,67 +1,95 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bs2b-lv2: init at 1.1.1
-Date: Fri, 13 Sep 2024 12:15:32 +0000
-Message-ID: <341575.patch.86b74d682a12@nixpkgs.nixlore.dev>
-In-Reply-To: <341575@nixpkgs.nixlore.dev>
-References: <341575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.mypy-boto3-*: updates
+Date: Fri, 13 Sep 2024 12:19:20 +0000
+Message-ID: <341574.c2348822369@nixpkgs.nixlore.dev>
+In-Reply-To: <341574@nixpkgs.nixlore.dev>
+References: <341574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341575/commits/86b74d682a12d18ef9ba85df32a31c6c2e5147e4
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341574#issuecomment-2348822369
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bs/bs2b-lv2/package.nix | 42 ++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/bs/bs2b-lv2/package.nix
+Result of `nixpkgs-review pr 341574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/bs/bs2b-lv2/package.nix b/pkgs/by-name/bs/bs2b-lv2/package.nix
-new file mode 100644
-index 000000000000..161522ef32f1
---- /dev/null
-+++ b/pkgs/by-name/bs/bs2b-lv2/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  python3,
-+  wafHook,
-+  libbs2b,
-+  lv2,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bs2b-lv2";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "nilninull";
-+    repo = "bs2b-lv2";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-dOcDPtiKN9Kfs2cdaeDO/GkWrh5tfJSHfiHPBtxJXvc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    python3
-+    wafHook
-+  ];
-+
-+  buildInputs = [
-+    libbs2b
-+    lv2
-+  ];
-+
-+  meta = with lib; {
-+    description = "LV2 plugin for using Bauer stereophonic-to-binaural DSP library";
-+    homepage = "https://github.com/nilninull/bs2b-lv2";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ orivej ];
-+    platforms = platforms.linux;
-+  };
-+}
+  4 packages marked as broken and skipped:
+
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python312Packages.dependency-injector
+- python312Packages.dependency-injector.dist
+
+  70 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-chime-sdk-voice
+- python311Packages.mypy-boto3-chime-sdk-voice.dist
+- python311Packages.mypy-boto3-cognito-identity
+- python311Packages.mypy-boto3-cognito-identity.dist
+- python311Packages.mypy-boto3-cognito-idp
+- python311Packages.mypy-boto3-cognito-idp.dist
+- python311Packages.mypy-boto3-ecr
+- python311Packages.mypy-boto3-ecr.dist
+- python311Packages.mypy-boto3-elbv2
+- python311Packages.mypy-boto3-elbv2.dist
+- python311Packages.mypy-boto3-emr
+- python311Packages.mypy-boto3-emr.dist
+- python311Packages.mypy-boto3-glue
+- python311Packages.mypy-boto3-glue.dist
+- python311Packages.mypy-boto3-guardduty
+- python311Packages.mypy-boto3-guardduty.dist
+- python311Packages.mypy-boto3-lexv2-models
+- python311Packages.mypy-boto3-lexv2-models.dist
+- python311Packages.mypy-boto3-mediaconvert
+- python311Packages.mypy-boto3-mediaconvert.dist
+- python311Packages.mypy-boto3-medialive
+- python311Packages.mypy-boto3-medialive.dist
+- python311Packages.mypy-boto3-pipes
+- python311Packages.mypy-boto3-pipes.dist
+- python311Packages.mypy-boto3-rds
+- python311Packages.mypy-boto3-rds.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- python311Packages.mypy-boto3-securityhub
+- python311Packages.mypy-boto3-securityhub.dist
+- python311Packages.mypy-boto3-storagegateway
+- python311Packages.mypy-boto3-storagegateway.dist
+- python311Packages.mypy-boto3-synthetics
+- python311Packages.mypy-boto3-synthetics.dist
+- python312Packages.mypy-boto3-chime-sdk-voice
+- python312Packages.mypy-boto3-chime-sdk-voice.dist
+- python312Packages.mypy-boto3-cognito-identity
+- python312Packages.mypy-boto3-cognito-identity.dist
+- python312Packages.mypy-boto3-cognito-idp
+- python312Packages.mypy-boto3-cognito-idp.dist
+- python312Packages.mypy-boto3-ecr
+- python312Packages.mypy-boto3-ecr.dist
+- python312Packages.mypy-boto3-elbv2
+- python312Packages.mypy-boto3-elbv2.dist
+- python312Packages.mypy-boto3-emr
+- python312Packages.mypy-boto3-emr.dist
+- python312Packages.mypy-boto3-glue
+- python312Packages.mypy-boto3-glue.dist
+- python312Packages.mypy-boto3-guardduty
+- python312Packages.mypy-boto3-guardduty.dist
+- python312Packages.mypy-boto3-lexv2-models
+- python312Packages.mypy-boto3-lexv2-models.dist
+- python312Packages.mypy-boto3-mediaconvert
+- python312Packages.mypy-boto3-mediaconvert.dist
+- python312Packages.mypy-boto3-medialive
+- python312Packages.mypy-boto3-medialive.dist
+- python312Packages.mypy-boto3-pipes
+- python312Packages.mypy-boto3-pipes.dist
+- python312Packages.mypy-boto3-rds
+- python312Packages.mypy-boto3-rds.dist
+- python312Packages.mypy-boto3-s3
+- python312Packages.mypy-boto3-s3.dist
+- python312Packages.mypy-boto3-securityhub
+- python312Packages.mypy-boto3-securityhub.dist
+- python312Packages.mypy-boto3-storagegateway
+- python312Packages.mypy-boto3-storagegateway.dist
+- python312Packages.mypy-boto3-synthetics
+- python312Packages.mypy-boto3-synthetics.dist

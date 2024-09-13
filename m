@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_louvre_2.2.0-1_=E2=86=92_2.9.0-1?=
-Date: Fri, 13 Sep 2024 01:42:19 +0000
-Message-ID: <341217.closed.1726191739@nixpkgs.nixlore.dev>
-In-Reply-To: <341217@nixpkgs.nixlore.dev>
-References: <341217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
+Date: Fri, 13 Sep 2024 01:43:00 +0000
+Message-ID: <341472.c2347869280@nixpkgs.nixlore.dev>
+In-Reply-To: <341472@nixpkgs.nixlore.dev>
+References: <341472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341217
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347869280
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 341472` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- netdata
+- netdataCloud

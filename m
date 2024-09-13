@@ -1,15 +1,15 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
-Date: Fri, 13 Sep 2024 02:39:19 +0000
-Message-ID: <341472.c2347928507@nixpkgs.nixlore.dev>
-In-Reply-To: <341472@nixpkgs.nixlore.dev>
-References: <341472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.8.0->1.9.0
+Date: Fri, 13 Sep 2024 02:43:03 +0000
+Message-ID: <341418.c2347931333@nixpkgs.nixlore.dev>
+In-Reply-To: <341418@nixpkgs.nixlore.dev>
+References: <341418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347928507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341418#issuecomment-2347931333
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review is good on x86_64-Linux, x86_64-Darwin, and aarch64-Darwin
+Awaiting the outcome of https://github.com/facebookresearch/faiss/issues/3846 before opening for review.

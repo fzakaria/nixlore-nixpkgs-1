@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2024.08 -> 2024.11
-Date: Fri, 13 Sep 2024 07:54:10 +0000
-Message-ID: <341510.c2348278535@nixpkgs.nixlore.dev>
-In-Reply-To: <341510@nixpkgs.nixlore.dev>
-References: <341510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet/build-dotnet-module: fix eval of `fetch-deps`
+Date: Fri, 13 Sep 2024 07:55:26 +0000
+Message-ID: <341497.merged.1726214126@nixpkgs.nixlore.dev>
+In-Reply-To: <341497@nixpkgs.nixlore.dev>
+References: <341497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341510#issuecomment-2348278535
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341497
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341510` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- halloy
+Merged into master as dfa0b59773d433fcb987d8b2f2f9216919f024a7.

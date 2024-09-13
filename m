@@ -1,20 +1,29 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.20 -> 1.1.27
-Date: Fri, 13 Sep 2024 11:18:50 +0000
-Message-ID: <332639.c2348692912@nixpkgs.nixlore.dev>
-In-Reply-To: <332639@nixpkgs.nixlore.dev>
-References: <332639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/taler: init module
+Date: Fri, 13 Sep 2024 11:53:54 +0000
+Message-ID: <332699.rc1758726940@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1757110261@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1757110261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332639#issuecomment-2348692912
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1758726940
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332639` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/libeufin/nexus.nix b/nixos/modules/services/libeufin/nexus.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +      {
+> +        ${serviceName} = {
+> +          serviceConfig = {
+> +            DynamicUser = true;
+> +            User = serviceName;
+> +            ExecStart = "${nexusExe} serve -c ${configFile}" + lib.optionalString this.debug " -L debug";
+> +            StateDirectory = serviceName;
+> +            ReadWritePaths = [ "/var/lib/${serviceName}" ];
 
-  2 packages built:
+> You'd have to ensure it's created though.
 
-- bun
-- helix-gpt
+I think this is already handled by systemd.

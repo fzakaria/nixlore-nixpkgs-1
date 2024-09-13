@@ -1,20 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
-Date: Fri, 13 Sep 2024 00:47:02 +0000
-Message-ID: <341472.c2347699173@nixpkgs.nixlore.dev>
-In-Reply-To: <341472@nixpkgs.nixlore.dev>
-References: <341472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: 1.9.4 -> 1.10.0
+Date: Fri, 13 Sep 2024 00:48:15 +0000
+Message-ID: <341282.r2301688747@nixpkgs.nixlore.dev>
+In-Reply-To: <341282@nixpkgs.nixlore.dev>
+References: <341282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347699173
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341282#pullrequestreview-2301688747
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341472` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- netdata
-- netdataCloud
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

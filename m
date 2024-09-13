@@ -1,55 +1,39 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armbian-firmware: unstable-2023-09-16 -> unstable-2024-08-15
-Date: Fri, 13 Sep 2024 19:59:56 +0000
-Message-ID: <341655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armbian-firmware: unstable-2023-09-16 -> unstable-2024-08-15
+Date: Fri, 13 Sep 2024 19:59:57 +0000
+Message-ID: <341655.patch.fd512b6f1b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <341655@nixpkgs.nixlore.dev>
+References: <341655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341655/commits/fd512b6f1b0b1f46c241c1908eac7ef3da744e56
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bump `armbian-firmware` to latest unstable.
-
-**Leaving as draft pending this PR:**
-
-https://github.com/armbian/firmware/pull/88
-
-We should probably have a test, too. This wasn't noticed as problematic until I tried to build an initrd using the firmware package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/armbian-firmware/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341655
-base-commit: c34b4d9140acf1dbb70cd9bfadc50242b076a73d
+diff --git a/pkgs/by-name/ar/armbian-firmware/package.nix b/pkgs/by-name/ar/armbian-firmware/package.nix
+index 6e97c5908871..e9ba25692c5c 100644
+--- a/pkgs/by-name/ar/armbian-firmware/package.nix
++++ b/pkgs/by-name/ar/armbian-firmware/package.nix
+@@ -1,13 +1,13 @@
+ { stdenvNoCC, lib, fetchFromGitHub }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "armbian-firmware";
+-  version = "unstable-2023-09-16";
++  version = "unstable-2024-08-15";
+ 
+   src = fetchFromGitHub {
+     owner = "armbian";
+     repo = "firmware";
+-    rev = "01f9809bb0c4bd60c0c84b9438486b02d58b03f7";
+-    hash = "sha256-ozKADff7lFjIT/Zf5dkNlCe8lOK+kwYb/60NaCJ8i2k=";
++    rev = "511deee7289cb9a5dee6ba142d18a09933d5ba00";
++    hash = "sha256-l5/SEwrkM3nt7/xj1ejAaRwXIvYdlD5Yn8377paBq/k=";
+   };
+ 
+   installPhase = ''

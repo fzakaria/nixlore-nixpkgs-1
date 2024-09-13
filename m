@@ -1,21 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "e2fsprogs: build fuse2fs on darwin"
-Date: Fri, 13 Sep 2024 21:08:36 +0000
-Message-ID: <339412.c2350213625@nixpkgs.nixlore.dev>
-In-Reply-To: <339412@nixpkgs.nixlore.dev>
-References: <339412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lze: init at 0.1.1
+Date: Fri, 13 Sep 2024 21:27:21 +0000
+Message-ID: <339387.rc1759537791@nixpkgs.nixlore.dev>
+In-Reply-To: <339387.patch.6b1aa6159ff2@nixpkgs.nixlore.dev>
+References: <339387@nixpkgs.nixlore.dev> <339387.patch.6b1aa6159ff2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339412#issuecomment-2350213625
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339387#discussion_r1759537791
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the problem is that because of the `xar` change, `e2fsprogs` is now an indirect dependency of `ld64`. Any change to `e2fsprogs` would rebuild the entire world on Darwin, and therefore needs to go to `staging`. @reckenrode plans to make `ld64` use a stripped‐down `xar` in his upcoming SDK rework. That will happen for the next `staging` cycle in a couple of weeks, so unfortunately there’s nothing we can really do to speed that up.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -544,6 +544,17 @@ in
+> [...]
+> +    doCheck = lua.luaversion == "5.1";
+> +    nativeCheckInputs = [ final.nlua final.busted ];
+> +    checkPhase = ''
+> +      runHook preCheck
+> +      export HOME=$(mktemp -d)
+> +      busted --lua=nlua
+> +      runHook postCheck
+> +      '';
 
-The only thing I can think that we could do in the interim is to add a default‐on flag to `e2fsprogs` conditionalizing the FUSE stuff, and make sure it’s turned off by the `xar` in the `stdenv` bootstrap. If done carefully this will ensure that there are no mass rebuilds, but it will be somewhat ugly and get blown away by the next `staging` cycle.
-
-Work that would be good for the future but wouldn’t immediately solve this would be to build the macFUSE stubs from source, perhaps even reusing the same derivation that is used for `libfuse` on Linux, to remove the `xar` dependency.
-
-Sorry about this unfortunate collision of changes…
+```suggestion
+    '';
+```
+Here you go, this is my contribution to this work X)

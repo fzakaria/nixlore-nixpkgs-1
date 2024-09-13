@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] Backport 339264 to release 24.05
-Date: Fri, 13 Sep 2024 20:29:07 +0000
-Message-ID: <340037.merged.1726259347@nixpkgs.nixlore.dev>
-In-Reply-To: <340037@nixpkgs.nixlore.dev>
-References: <340037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] qgroundcontrol: some small improvements
+Date: Fri, 13 Sep 2024 23:00:07 +0000
+Message-ID: <339867.c2350651337@nixpkgs.nixlore.dev>
+In-Reply-To: <339867@nixpkgs.nixlore.dev>
+References: <339867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340037
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339867#issuecomment-2350651337
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e57ee19f743adde0efd8ff3a3c8b837f44762da2.
+Whoops, I pushed an outdated copy at some point. Fixing...
+
+EDIT: Whoops, never mind, I forgot to `git add` my changes to QGC in the latest commit. It should be fixed now.

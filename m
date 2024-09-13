@@ -1,53 +1,127 @@
-From: "tmarkov" <tmarkov@users.noreply.github.com>
+From: "tmarkov" <noreply@tmarkov.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/windmill: add database.url option and defaults
-Date: Fri, 13 Sep 2024 21:53:06 +0000
-Message-ID: <341675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/windmill: add database.url option and defaults
+Date: Fri, 13 Sep 2024 21:53:07 +0000
+Message-ID: <341675.patch.b44fdbfc11b9@nixpkgs.nixlore.dev>
+In-Reply-To: <341675@nixpkgs.nixlore.dev>
+References: <341675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341675/commits/b44fdbfc11b98987d816fb5970e424cafbf739b8
 X-GitHub-Login: tmarkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The goal is to make the windmill module work with `services.windmill.enable = true`, without a need for additional configuration if it's not necessary:
-
-1. Set default baseUrl to localhost:port.
-2. Add a database.url option that can be used if there's no need for secrets, and set default to the `/var/run/postgresql` unix socket the postgres module opens by default (by default, it doesn't need credentials).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Tag maintainers
-
-@happysalada (dit7ya marked as busy, so not tagging; should I?)
-
 ---
+ nixos/modules/services/web-apps/windmill.nix | 33 +++++++++++++++-----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341675
-base-commit: 252c937b7fcf9d21f65f398b9beca18636ec5ed4
+diff --git a/nixos/modules/services/web-apps/windmill.nix b/nixos/modules/services/web-apps/windmill.nix
+index f5ec7f70e877..2571740ebbf1 100644
+--- a/nixos/modules/services/web-apps/windmill.nix
++++ b/nixos/modules/services/web-apps/windmill.nix
+@@ -34,13 +34,24 @@ in
+         description = "Database user.";
+       };
+ 
++      url = lib.mkOption {
++        type = lib.types.str;
++        default = "postgres://${config.services.windmill.database.name}?host=/var/run/postgresql";
++        defaultText = lib.literalExpression ''
++          "postgres://\$\{config.services.windmill.database.name}?host=/var/run/postgresql";
++        '';
++        description = "Database url. Note that any secret here would be world-readable. Use `services.windmill.database.urlPath` unstead to include secrets in the url.";
++      };
++
+       urlPath = lib.mkOption {
+-        type = lib.types.path;
++        type = lib.types.nullOr lib.types.path;
+         description = ''
+           Path to the file containing the database url windmill should connect to. This is not deducted from database user and name as it might contain a secret
+         '';
++        default = null;
+         example = "config.age.secrets.DATABASE_URL_FILE.path";
+       };
++
+       createLocally = lib.mkOption {
+         type = lib.types.bool;
+         default = true;
+@@ -50,6 +61,10 @@ in
+ 
+     baseUrl = lib.mkOption {
+       type = lib.types.str;
++      default = "https://localhost:${toString config.services.windmill.serverPort}";
++      defaultText = lib.literalExpression ''
++        "https://localhost:\$\{toString config.services.windmill.serverPort}";
++      '';
+       description = ''
+         The base url that windmill will be served on.
+       '';
+@@ -79,6 +94,7 @@ in
+ 
+    systemd.services =
+     let
++      useUrlPath = (cfg.database.urlPath != null);
+       serviceConfig = {
+         DynamicUser = true;
+         # using the same user to simplify db connection
+@@ -86,10 +102,16 @@ in
+         ExecStart = "${pkgs.windmill}/bin/windmill";
+ 
+         Restart = "always";
++      } // lib.optionalAttrs useUrlPath {
+         LoadCredential = [
+           "DATABASE_URL_FILE:${cfg.database.urlPath}"
+         ];
+       };
++      db_url_envs = lib.optionalAttrs useUrlPath {
++        DATABASE_URL_FILE = "%d/DATABASE_URL_FILE";
++      } // lib.optionalAttrs (!useUrlPath) {
++        DATABASE_URL = cfg.database.url;
++      };
+     in
+     {
+ 
+@@ -132,12 +154,11 @@ EOF
+         serviceConfig = serviceConfig // { StateDirectory = "windmill";};
+ 
+         environment = {
+-          DATABASE_URL_FILE = "%d/DATABASE_URL_FILE";
+           PORT = builtins.toString cfg.serverPort;
+           WM_BASE_URL = cfg.baseUrl;
+           RUST_LOG = cfg.logLevel;
+           MODE = "server";
+-        };
++        } // db_url_envs;
+       };
+ 
+      windmill-worker = {
+@@ -148,13 +169,12 @@ EOF
+         serviceConfig = serviceConfig // { StateDirectory = "windmill-worker";};
+ 
+         environment = {
+-          DATABASE_URL_FILE = "%d/DATABASE_URL_FILE";
+           WM_BASE_URL = cfg.baseUrl;
+           RUST_LOG = cfg.logLevel;
+           MODE = "worker";
+           WORKER_GROUP = "default";
+           KEEP_JOB_DIR = "false";
+-        };
++        } // db_url_envs;
+       };
+ 
+      windmill-worker-native = {
+@@ -165,12 +185,11 @@ EOF
+         serviceConfig = serviceConfig // { StateDirectory = "windmill-worker-native";};
+ 
+         environment = {
+-          DATABASE_URL_FILE = "%d/DATABASE_URL_FILE";
+           WM_BASE_URL = cfg.baseUrl;
+           RUST_LOG = cfg.logLevel;
+           MODE = "worker";
+           WORKER_GROUP = "native";
+-        };
++        } // db_url_envs;
+       };
+     };
+   };

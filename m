@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pynetbox: 7.3.4 -> 7.4.0
-Date: Fri, 13 Sep 2024 12:14:34 +0000
-Message-ID: <333250.merged.1726229674@nixpkgs.nixlore.dev>
-In-Reply-To: <333250@nixpkgs.nixlore.dev>
-References: <333250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] [staging] perl: 5.38.2 -> 5.40.0
+Date: Fri, 13 Sep 2024 13:06:21 +0000
+Message-ID: <333286.c2348920157@nixpkgs.nixlore.dev>
+In-Reply-To: <333286@nixpkgs.nixlore.dev>
+References: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333250
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286#issuecomment-2348920157
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ba494f7707cdd18a4daa4ef48b6db388717d0d8.
+What was the hurry with merging this while there was discussion ongoing? We're still in the middle of staging-next-24.05, so this could absolutely have waited a couple of days to let the discussion play out. "Barring any objections" didn't seem to mean very much…

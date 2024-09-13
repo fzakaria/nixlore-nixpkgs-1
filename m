@@ -1,27 +1,22 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turn-rs: init at 3.1.0
-Date: Fri, 13 Sep 2024 02:59:52 +0000
-Message-ID: <338928.rc1758104222@nixpkgs.nixlore.dev>
-In-Reply-To: <338928.rc1758047620@nixpkgs.nixlore.dev>
-References: <338928@nixpkgs.nixlore.dev> <338928.rc1758047620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-edit: init at 0-unstable-2024-09-01
+Date: Fri, 13 Sep 2024 11:50:28 +0000
+Message-ID: <338767.c2348770071@nixpkgs.nixlore.dev>
+In-Reply-To: <338767@nixpkgs.nixlore.dev>
+References: <338767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338928#discussion_r1758104222
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338767#issuecomment-2348770071
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/turn-rs.nix b/nixos/modules/services/misc/turn-rs.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  options.services.turn-rs = {
-> +    enable = lib.mkEnableOption "turn-rs server";
-> +    package = lib.mkPackageOption pkgs "turn-rs" { };
-> +
-> +    settings = lib.mkOption {
-> +      type = lib.types.str;
-> +      description = "Turn-rs server config file";
-> +      default = ''
+diff & build lgtm.
 
-Do you mean https://github.com/NixOS/rfcs/pull/42?
+There is an instersting line in README:
+> WARNING: DO NOT EDIT YOUR PRECIOUS FILES WITH THIS EDITOR!!
+
+Running in nixos x86_64-linux seems fine, but from ubuntu I get SIGSEGV on `nix run github:Aleksanaa/nixpkgs/c-edit#c-edit -- CONTRIBUTING.md` and SIGABRT when starting TUI then file -> open.
+
+This is not blocker for me.

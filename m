@@ -1,26 +1,648 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: ERROR: Not a Btrfs subvolume. Does not create LUKS configuration
-Date: Fri, 13 Sep 2024 05:17:46 +0000
-Message-ID: <341481.c2348048997@nixpkgs.nixlore.dev>
-In-Reply-To: <341481@nixpkgs.nixlore.dev>
-References: <341481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.readme-renderer: 43.0 -> 44.0
+Date: Fri, 13 Sep 2024 05:20:46 +0000
+Message-ID: <341463.c2348052484@nixpkgs.nixlore.dev>
+In-Reply-To: <341463@nixpkgs.nixlore.dev>
+References: <341463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341481#issuecomment-2348048997
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341463#issuecomment-2348052484
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mounts of the properly configured system
-```
-[root@nixos:~]# mount | grep /dev/
-devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=3,mode=620,ptmxmode=666)
-tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev)
-/dev/mapper/vg1-lv1 on /nix type btrfs (rw,relatime,space_cache=v2,subvolid=256,subvol=/nix)
-/dev/mapper/vg1-lv1 on /nix/store type btrfs (ro,relatime,space_cache=v2,subvolid=256,subvol=/nix)
-mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
-hugetlbfs on /dev/hugepages type hugetlbfs (rw,nosuid,nodev,relatime,pagesize=2M)
-/dev/mapper/vg1-lv1 on /etc/nixos type btrfs (rw,relatime,space_cache=v2,subvolid=256,subvol=/nix)
-/dev/sda2 on /boot type btrfs (rw,relatime,discard=async,space_cache=v2,subvolid=5,subvol=/)
-```
+Result of `nixpkgs-review pr 341463` at 00c3e6b8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  86 packages marked as broken and skipped:
+
+- labplot
+- mailman-web
+- manim
+- manim-slides
+- mnemosyne
+- nbqa
+- opsdroid
+- pypiserver
+- python311Packages.bambi
+- python311Packages.batchspawner
+- python311Packages.dalle-mini
+- python311Packages.distrax
+- python311Packages.dm-haiku
+- python311Packages.dockerspawner
+- python311Packages.elegy
+- python311Packages.evosax
+- python311Packages.fastai
+- python311Packages.flax
+- python311Packages.flowmc
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.k-diffusion
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-core
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-parse
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.oauthenticator
+- python311Packages.private-gpt
+- python311Packages.pyannote-audio
+- python311Packages.pymc
+- python311Packages.rlax
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.treex
+- python311Packages.vqgan-jax
+- python312Packages.batchspawner
+- python312Packages.dockerspawner
+- python312Packages.jupyter-contrib-nbextensions
+- python312Packages.jupyterhub
+- python312Packages.jupyterhub-ldapauthenticator
+- python312Packages.jupyterhub-systemdspawner
+- python312Packages.jupyterhub-tmpauthenticator
+- python312Packages.manim
+- python312Packages.manim-slides
+- python312Packages.oauthenticator
+- python312Packages.pyannote-audio
+- python312Packages.pypiserver
+- whisper-ctranslate2
+
+  31 packages failed to build:
+
+- aider-chat <https://gist.github.com/natsukium/4f4c2dd6809a2cc9ec7d4a5259ed11c9>
+- python311Packages.arviz <https://gist.github.com/natsukium/055bca68dbd8a02ea71e9e3cfaf881c0>
+- python311Packages.bayesian-optimization <https://gist.github.com/natsukium/938ef3af969875a7ea2d502363893d5b>
+- python311Packages.corner
+- python311Packages.epitran <https://gist.github.com/natsukium/637173cd625d224f17676a84567f8097>
+- python311Packages.jupysql
+- python311Packages.jupyter-book <https://gist.github.com/natsukium/fbe79eb770c9b9d245df28f1dc44b2d6>
+- python311Packages.labelbox <https://gist.github.com/natsukium/27e0166e01aeaca541ad6e30cc8b0a90>
+- python311Packages.mkdocs-rss-plugin
+- python311Packages.nikola <https://gist.github.com/natsukium/3798ba980763ae477041c0dd0b391a52>
+- python311Packages.osmnx
+- python311Packages.ploomber-extension <https://gist.github.com/natsukium/0a42e6dfd54b5b10702e7648796d33fc>
+- python311Packages.restview <https://gist.github.com/natsukium/1a902e92005ae070c9becf9700f7bd23>
+- python311Packages.toggl-cli <https://gist.github.com/natsukium/e1ca664890bedaaa9a70b08670603ec9>
+- python311Packages.tsfresh <https://gist.github.com/natsukium/b7d1ef2939fd8501c86be01151e1c106>
+- python311Packages.validator-collection
+- python312Packages.arviz <https://gist.github.com/natsukium/331c215603113d3c2a6f371f1982cf0d>
+- python312Packages.bayesian-optimization <https://gist.github.com/natsukium/296c247c62878fc6dba1c7b051f19c6a>
+- python312Packages.corner
+- python312Packages.epitran <https://gist.github.com/natsukium/e84130b01c2ab51ff0ac16b96613a74e>
+- python312Packages.jupyter-book <https://gist.github.com/natsukium/f95e478d97d447bc1aefcd851c9a4256>
+- python312Packages.labelbox <https://gist.github.com/natsukium/32c751c3dff61769d5d761a689873d96>
+- python312Packages.mkdocs-rss-plugin
+- python312Packages.nikola <https://gist.github.com/natsukium/c6f0fe0b456d4920f69b9714c6d0f431>
+- python312Packages.osmnx
+- python312Packages.ploomber-extension <https://gist.github.com/natsukium/4a3d4e933c651e60a497b84612fb7f9a>
+- python312Packages.restview <https://gist.github.com/natsukium/717852bb176d36d9249af4d3e27a87ad>
+- python312Packages.toggl-cli <https://gist.github.com/natsukium/e86113f74d4e8197b1df69cab5523282>
+- python312Packages.validator-collection
+- sage
+- sageWithDoc
+
+  183 packages built successfully:
+
+- ark-pixel-font
+- bepasty
+- jupyter
+- jupyter-all
+- nitrokey-app2
+- nitrokey-fido2-firmware
+- pynitrokey (python312Packages.pynitrokey)
+- python311Packages.altair
+- python311Packages.ansible-kernel
+- python311Packages.anywidget
+- python311Packages.augmax
+- python311Packages.bqplot
+- python311Packages.bqscales
+- python311Packages.coffea
+- python311Packages.courlan
+- python311Packages.datashader
+- python311Packages.django-markup
+- python311Packages.einops
+- python311Packages.encodec
+- python311Packages.experiment-utilities
+- python311Packages.folium
+- python311Packages.gradio
+- python311Packages.gtts
+- python311Packages.hatch-jupyter-builder
+- python311Packages.invocations
+- python311Packages.ipyniivue
+- python311Packages.ipytablewidgets
+- python311Packages.jupysql-plugin
+- python311Packages.jupyter
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyter-sphinx
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-execute-time
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-pygments
+- python311Packages.jupyterlab-server
+- python311Packages.jupytext
+- python311Packages.langcodes
+- python311Packages.language-data
+- python311Packages.layoutparser
+- python311Packages.livelossplot
+- python311Packages.marisa-trie
+- python311Packages.memestra
+- python311Packages.mkdocs-jupyter
+- python311Packages.nagiosplugin
+- python311Packages.nbclassic
+- python311Packages.nbconflux
+- python311Packages.nbconvert
+- python311Packages.nbdime
+- python311Packages.nbexec
+- python311Packages.nbsmoke
+- python311Packages.nbsphinx
+- python311Packages.nix-kernel
+- python311Packages.notebook
+- python311Packages.notebook-shim
+- python311Packages.notedown
+- python311Packages.omrdatasettools
+- python311Packages.pdfplumber
+- python311Packages.pweave
+- python311Packages.pydeck
+- python311Packages.pyls-memestra
+- python311Packages.pymoo
+- python311Packages.pynitrokey
+- python311Packages.pypiserver
+- python311Packages.pytest-notebook
+- python311Packages.pytest-relaxed
+- python311Packages.python-creole
+- python311Packages.qgrid
+- python311Packages.readme
+- python311Packages.readme-renderer
+- python311Packages.reflex
+- python311Packages.rotary-embedding-torch
+- python311Packages.skops
+- python311Packages.spsdk
+- python311Packages.streamlit
+- python311Packages.thinc
+- python311Packages.trafilatura
+- python311Packages.twine
+- python311Packages.unidata-blocks
+- python311Packages.unidic
+- python311Packages.unstructured-api-tools
+- python311Packages.vector
+- python311Packages.vega
+- python311Packages.wasabi
+- python311Packages.weasel
+- python311Packages.wheel-inspect
+- python311Packages.wikipedia2vec
+- python311Packages.wordfreq
+- python311Packages.xarray-einstats
+- python312Packages.altair
+- python312Packages.ansible-kernel
+- python312Packages.anywidget
+- python312Packages.augmax
+- python312Packages.bqplot
+- python312Packages.bqscales
+- python312Packages.coffea
+- python312Packages.courlan
+- python312Packages.django-markup
+- python312Packages.einops
+- python312Packages.encodec
+- python312Packages.experiment-utilities
+- python312Packages.folium
+- python312Packages.gradio
+- python312Packages.gtts
+- python312Packages.hatch-jupyter-builder
+- python312Packages.invocations
+- python312Packages.ipyniivue
+- python312Packages.ipytablewidgets
+- python312Packages.jupysql-plugin
+- python312Packages.jupyter
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-contrib-core
+- python312Packages.jupyter-lsp
+- python312Packages.jupyter-nbextensions-configurator
+- python312Packages.jupyter-server
+- python312Packages.jupyter-server-fileid
+- python312Packages.jupyter-server-mathjax
+- python312Packages.jupyter-sphinx
+- python312Packages.jupyterlab
+- python312Packages.jupyterlab-execute-time
+- python312Packages.jupyterlab-git
+- python312Packages.jupyterlab-lsp
+- python312Packages.jupyterlab-pygments
+- python312Packages.jupyterlab-server
+- python312Packages.jupytext
+- python312Packages.langcodes
+- python312Packages.language-data
+- python312Packages.layoutparser
+- python312Packages.livelossplot
+- python312Packages.marisa-trie
+- python312Packages.memestra
+- python312Packages.mkdocs-jupyter
+- python312Packages.nagiosplugin
+- python312Packages.nbclassic
+- python312Packages.nbconflux
+- python312Packages.nbconvert
+- python312Packages.nbdime
+- python312Packages.nbexec
+- python312Packages.nbsphinx
+- python312Packages.nix-kernel
+- python312Packages.notebook
+- python312Packages.notebook-shim
+- python312Packages.notedown
+- python312Packages.omrdatasettools
+- python312Packages.pdfplumber
+- python312Packages.pweave
+- python312Packages.pydeck
+- python312Packages.pyls-memestra
+- python312Packages.pymoo
+- python312Packages.pytest-notebook
+- python312Packages.pytest-relaxed
+- python312Packages.python-creole
+- python312Packages.qgrid
+- python312Packages.readme
+- python312Packages.readme-renderer
+- python312Packages.reflex
+- python312Packages.rotary-embedding-torch
+- python312Packages.skops
+- python312Packages.spsdk
+- streamlit (python312Packages.streamlit)
+- python312Packages.thinc
+- python312Packages.trafilatura
+- twine (python312Packages.twine)
+- python312Packages.unidata-blocks
+- python312Packages.unidic
+- python312Packages.unstructured-api-tools
+- python312Packages.vector
+- python312Packages.vega
+- python312Packages.wasabi
+- python312Packages.weasel
+- python312Packages.wheel-inspect
+- python312Packages.wikipedia2vec
+- python312Packages.wordfreq
+- python312Packages.xarray-einstats
+- quarto
+- wlc
+
+--------
+
+Result of `nixpkgs-review pr 341463` at 00c3e6b8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages marked as broken and skipped:
+
+- opsdroid
+- python311Packages.bambi
+- python311Packages.distrax
+- python311Packages.elegy
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.rlax
+- python311Packages.treex
+- python312Packages.jupyter-contrib-nbextensions
+
+  6 packages failed to build:
+
+- python311Packages.jupysql <https://gist.github.com/natsukium/7ff96016ee9aee14d9cbe8a6a7eb2c32>
+- python311Packages.llama-index
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-s3
+- python311Packages.private-gpt
+- wolfram-notebook
+
+  297 packages built successfully:
+
+- aider-chat
+- ark-pixel-font
+- bepasty
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- check_systemd
+- dialect
+- gnome-frog
+- home-assistant-component-tests.google_translate
+- ihaskell
+- jupyter
+- jupyter-all
+- labplot
+- mailman-web
+- manim (python312Packages.manim)
+- manim-slides
+- mnemosyne
+- nbqa
+- nitrokey-app2
+- nitrokey-fido2-firmware
+- pretix
+- pynitrokey (python312Packages.pynitrokey)
+- pypiserver (python312Packages.pypiserver)
+- python311Packages.altair
+- python311Packages.ansible-kernel
+- python311Packages.anywidget
+- python311Packages.arviz
+- python311Packages.augmax
+- python311Packages.batchspawner
+- python311Packages.bayesian-optimization
+- python311Packages.bqplot
+- python311Packages.bqscales
+- python311Packages.coffea
+- python311Packages.corner
+- python311Packages.courlan
+- python311Packages.dalle-mini
+- python311Packages.datashader
+- python311Packages.django-markup
+- python311Packages.dm-haiku
+- python311Packages.dockerspawner
+- python311Packages.einops
+- python311Packages.encodec
+- python311Packages.epitran
+- python311Packages.evosax
+- python311Packages.experiment-utilities
+- python311Packages.fastai
+- python311Packages.flax
+- python311Packages.flowmc
+- python311Packages.folium
+- python311Packages.gradio
+- python311Packages.gtts
+- python311Packages.hatch-jupyter-builder
+- python311Packages.invocations
+- python311Packages.ipyniivue
+- python311Packages.ipytablewidgets
+- python311Packages.jupysql-plugin
+- python311Packages.jupyter
+- python311Packages.jupyter-book
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyter-sphinx
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-execute-time
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-pygments
+- python311Packages.jupyterlab-server
+- python311Packages.jupytext
+- python311Packages.k-diffusion
+- python311Packages.labelbox
+- python311Packages.langcodes
+- python311Packages.language-data
+- python311Packages.layoutparser
+- python311Packages.livelossplot
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-core
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-parse
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.marisa-trie
+- python311Packages.memestra
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-rss-plugin
+- python311Packages.nagiosplugin
+- python311Packages.nbclassic
+- python311Packages.nbconflux
+- python311Packages.nbconvert
+- python311Packages.nbdime
+- python311Packages.nbexec
+- python311Packages.nbsmoke
+- python311Packages.nbsphinx
+- python311Packages.nikola
+- python311Packages.nix-kernel
+- python311Packages.notebook
+- python311Packages.notebook-shim
+- python311Packages.notedown
+- python311Packages.oauthenticator
+- python311Packages.omrdatasettools
+- python311Packages.osmnx
+- python311Packages.pdfplumber
+- python311Packages.ploomber-extension
+- python311Packages.pweave
+- python311Packages.pyannote-audio
+- python311Packages.pydeck
+- python311Packages.pyls-memestra
+- python311Packages.pymc
+- python311Packages.pymoo
+- python311Packages.pynitrokey
+- python311Packages.pypiserver
+- python311Packages.pytest-notebook
+- python311Packages.pytest-relaxed
+- python311Packages.python-creole
+- python311Packages.qgrid
+- python311Packages.readme
+- python311Packages.readme-renderer
+- python311Packages.reflex
+- python311Packages.restview
+- python311Packages.rotary-embedding-torch
+- python311Packages.skops
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- python311Packages.spsdk
+- python311Packages.spyder
+- python311Packages.streamlit
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.thinc
+- python311Packages.toggl-cli
+- python311Packages.trafilatura
+- python311Packages.tsfresh
+- python311Packages.twine
+- python311Packages.unidata-blocks
+- python311Packages.unidic
+- python311Packages.unstructured-api-tools
+- python311Packages.validator-collection
+- python311Packages.vector
+- python311Packages.vega
+- python311Packages.vqgan-jax
+- python311Packages.wasabi
+- python311Packages.weasel
+- python311Packages.wheel-inspect
+- python311Packages.wikipedia2vec
+- python311Packages.wordfreq
+- python311Packages.xarray-einstats
+- python312Packages.altair
+- python312Packages.ansible-kernel
+- python312Packages.anywidget
+- python312Packages.arviz
+- python312Packages.augmax
+- python312Packages.batchspawner
+- python312Packages.bayesian-optimization
+- python312Packages.bqplot
+- python312Packages.bqscales
+- python312Packages.coffea
+- python312Packages.corner
+- python312Packages.courlan
+- python312Packages.django-markup
+- python312Packages.dockerspawner
+- python312Packages.einops
+- python312Packages.epitran
+- python312Packages.experiment-utilities
+- python312Packages.folium
+- python312Packages.gradio
+- python312Packages.gtts
+- python312Packages.hatch-jupyter-builder
+- python312Packages.invocations
+- python312Packages.ipyniivue
+- python312Packages.ipytablewidgets
+- python312Packages.jupysql-plugin
+- python312Packages.jupyter
+- python312Packages.jupyter-book
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-contrib-core
+- python312Packages.jupyter-lsp
+- python312Packages.jupyter-nbextensions-configurator
+- python312Packages.jupyter-server
+- python312Packages.jupyter-server-fileid
+- python312Packages.jupyter-server-mathjax
+- python312Packages.jupyter-sphinx
+- python312Packages.jupyterhub
+- python312Packages.jupyterhub-ldapauthenticator
+- python312Packages.jupyterhub-systemdspawner
+- python312Packages.jupyterhub-tmpauthenticator
+- python312Packages.jupyterlab
+- python312Packages.jupyterlab-execute-time
+- python312Packages.jupyterlab-git
+- python312Packages.jupyterlab-lsp
+- python312Packages.jupyterlab-pygments
+- python312Packages.jupyterlab-server
+- python312Packages.jupytext
+- python312Packages.labelbox
+- python312Packages.langcodes
+- python312Packages.language-data
+- python312Packages.layoutparser
+- python312Packages.livelossplot
+- python312Packages.manim-slides
+- python312Packages.marisa-trie
+- python312Packages.memestra
+- python312Packages.mkdocs-jupyter
+- python312Packages.mkdocs-rss-plugin
+- python312Packages.nagiosplugin
+- python312Packages.nbclassic
+- python312Packages.nbconflux
+- python312Packages.nbconvert
+- python312Packages.nbdime
+- python312Packages.nbexec
+- python312Packages.nbsphinx
+- python312Packages.nikola
+- python312Packages.nix-kernel
+- python312Packages.notebook
+- python312Packages.notebook-shim
+- python312Packages.notedown
+- python312Packages.oauthenticator
+- python312Packages.omrdatasettools
+- python312Packages.osmnx
+- python312Packages.pdfplumber
+- python312Packages.ploomber-extension
+- python312Packages.pweave
+- python312Packages.pyannote-audio
+- python312Packages.pydeck
+- python312Packages.pyls-memestra
+- python312Packages.pymoo
+- python312Packages.pytest-notebook
+- python312Packages.pytest-relaxed
+- python312Packages.python-creole
+- python312Packages.qgrid
+- python312Packages.readme
+- python312Packages.readme-renderer
+- python312Packages.reflex
+- python312Packages.restview
+- python312Packages.rotary-embedding-torch
+- python312Packages.skops
+- python312Packages.spsdk
+- spyder (python312Packages.spyder)
+- streamlit (python312Packages.streamlit)
+- python312Packages.thinc
+- python312Packages.toggl-cli
+- python312Packages.trafilatura
+- twine (python312Packages.twine)
+- python312Packages.unidata-blocks
+- python312Packages.unidic
+- python312Packages.unstructured-api-tools
+- python312Packages.validator-collection
+- python312Packages.vector
+- python312Packages.vega
+- python312Packages.wasabi
+- python312Packages.weasel
+- python312Packages.wheel-inspect
+- python312Packages.wikipedia2vec
+- python312Packages.wordfreq
+- python312Packages.xarray-einstats
+- quarto
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sage
+- sageWithDoc
+- whisper-ctranslate2
+- wlc

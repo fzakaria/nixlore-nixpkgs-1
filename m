@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.knocki: 0.3.1 -> 0.3.2
-Date: Fri, 13 Sep 2024 17:43:00 +0000
-Message-ID: <341630.patch.691ca9beac4b@nixpkgs.nixlore.dev>
-In-Reply-To: <341630@nixpkgs.nixlore.dev>
-References: <341630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
+Date: Fri, 13 Sep 2024 17:53:45 +0000
+Message-ID: <341606.c2349670435@nixpkgs.nixlore.dev>
+In-Reply-To: <341606@nixpkgs.nixlore.dev>
+References: <341606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341630/commits/691ca9beac4be9e8b3f8ce7eb20a17901e787bcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606#issuecomment-2349670435
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/knocki/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 341606` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/knocki/default.nix b/pkgs/development/python-modules/knocki/default.nix
-index b37f50cd5ac8..953eaf9b10f5 100644
---- a/pkgs/development/python-modules/knocki/default.nix
-+++ b/pkgs/development/python-modules/knocki/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "knocki";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "swan-solutions";
-     repo = "knocki-homeassistant";
--    rev = "v${version}";
--    hash = "sha256-tWtANsujAcdIddoUBrKWIPfiPzDqWhW94Goz0QQ2BfE=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WdX/RvLjxkElgDXVMXcslYWlupQ7RDns5F+Y5XGQk5w=";
-   };
- 
-   postPatch = ''
+  18 packages failed to build:
+
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.lancedb
+- python311Packages.lancedb.dist
+- python311Packages.polars
+- python311Packages.polars.dist
+- python311Packages.pylance
+- python311Packages.pylance.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.polars
+- python312Packages.polars.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist

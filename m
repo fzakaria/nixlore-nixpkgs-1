@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: blender (aarch64-linux)
-Date: Fri, 13 Sep 2024 19:51:57 +0000
-Message-ID: <341446.closed.1726257117@nixpkgs.nixlore.dev>
-In-Reply-To: <341446@nixpkgs.nixlore.dev>
-References: <341446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ios: 1.0.121 -> 1.0.143
+Date: Fri, 13 Sep 2024 19:56:31 +0000
+Message-ID: <341383.merged.1726257391@nixpkgs.nixlore.dev>
+In-Reply-To: <341383@nixpkgs.nixlore.dev>
+References: <341383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341446
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341383
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 04f6da13349d2b1a12c28c123430d9d3cc372462.

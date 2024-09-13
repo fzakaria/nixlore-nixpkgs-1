@@ -1,19 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.optree: 0.11.0 -> 0.12.1
-Date: Fri, 13 Sep 2024 00:07:02 +0000
-Message-ID: <341267.c2347437020@nixpkgs.nixlore.dev>
-In-Reply-To: <341267@nixpkgs.nixlore.dev>
-References: <341267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
+Date: Fri, 13 Sep 2024 00:07:09 +0000
+Message-ID: <341472.c2347437143@nixpkgs.nixlore.dev>
+In-Reply-To: <341472@nixpkgs.nixlore.dev>
+References: <341472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341267#issuecomment-2347437020
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347437143
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Pandapip1, could you confirm this conforms to the criteria for backporting into stable releases?
+> oh but, that's on linux. Which shouldn't have changed from this. Is that failing on master atm?
 
-> ✔️ Minor versions with new functionality, but no breaking changes
+It's the typo in the version number. Couldn't pull version 1.4.7}
 
-Seems like there are many dependencies and this doesn't have the security label.
+Same on Darwin x86. Puzzled it's not happening on Darwin-aarch64.

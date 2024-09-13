@@ -1,35 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.gradio: 4.41.0 -> 4.44.0
-Date: Fri, 13 Sep 2024 23:24:43 +0000
-Message-ID: <341640.c2350696673@nixpkgs.nixlore.dev>
-In-Reply-To: <341640@nixpkgs.nixlore.dev>
-References: <341640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 3.8.2 -> 3.8.3
+Date: Fri, 13 Sep 2024 23:33:08 +0000
+Message-ID: <341624.c2350702620@nixpkgs.nixlore.dev>
+In-Reply-To: <341624@nixpkgs.nixlore.dev>
+References: <341624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341640#issuecomment-2350696673
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341624#issuecomment-2350702620
+X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341640` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-
-  12 packages built:
-
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
+@NixOS/nixpkgs-merge-bot merge

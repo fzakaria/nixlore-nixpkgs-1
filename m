@@ -1,29 +1,30 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.readme-renderer: 43.0 -> 44.0
-Date: Fri, 13 Sep 2024 03:10:16 +0000
-Message-ID: <341463.rc1758111171@nixpkgs.nixlore.dev>
-In-Reply-To: <341463.patch.af9b62bc3d51@nixpkgs.nixlore.dev>
-References: <341463@nixpkgs.nixlore.dev> <341463.patch.af9b62bc3d51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pypck: 0.7.22 -> 0.7.23
+Date: Fri, 13 Sep 2024 03:12:22 +0000
+Message-ID: <341467.c2347953433@nixpkgs.nixlore.dev>
+In-Reply-To: <341467@nixpkgs.nixlore.dev>
+References: <341467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341463#discussion_r1758111171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341467#issuecomment-2347953433
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/readme-renderer/default.nix b/pkgs/development/python-modules/readme-renderer/default.nix
-> @@ -13,15 +13,15 @@
->  
->  buildPythonPackage rec {
->    pname = "readme-renderer";
-> -  version = "43.0";
-> +  version = "44.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+Result of `nixpkgs-review pr 341467` at 603b5150 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
-https://github.com/pypa/readme_renderer/blob/1d0497c37a6033d791c74e800590dcd0d34f6e08/pyproject.toml#L35
+  2 packages failed to build:
+
+- python311Packages.pypck <https://gist.github.com/natsukium/2361cd4a7071af6f6e33948d624b4476>
+- python312Packages.pypck <https://gist.github.com/natsukium/cfbb3e43d0d18a0278c7107e6fc5d31e>
+
+--------
+
+Result of `nixpkgs-review pr 341467` at 603b5150 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- home-assistant-component-tests.lcn
+- python311Packages.pypck
+- python312Packages.pypck

@@ -1,27 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.1 -> 1.4.2
-Date: Fri, 13 Sep 2024 21:33:10 +0000
-Message-ID: <341657.c2350309486@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 21:34:14 +0000
+Message-ID: <341657.c2350313430@nixpkgs.nixlore.dev>
 In-Reply-To: <341657@nixpkgs.nixlore.dev>
 References: <341657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341657#issuecomment-2350309486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341657#issuecomment-2350313430
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341657` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
 - piper-train
 - piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
 
   18 packages built:
 

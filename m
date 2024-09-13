@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: discourage nitpicking
-Date: Fri, 13 Sep 2024 08:38:28 +0000
-Message-ID: <336200.rc1758441379@nixpkgs.nixlore.dev>
-In-Reply-To: <336200.patch.9e6fc4503d53@nixpkgs.nixlore.dev>
-References: <336200@nixpkgs.nixlore.dev> <336200.patch.9e6fc4503d53@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 08:53:56 +0000
+Message-ID: <336200.rc1758466373@nixpkgs.nixlore.dev>
+In-Reply-To: <336200.rc1758441379@nixpkgs.nixlore.dev>
+References: <336200@nixpkgs.nixlore.dev> <336200.rc1758441379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1758441379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336200#discussion_r1758466373
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,17 +19,12 @@ Content-Transfer-Encoding: 8bit
 >  
 > +Please be considerate about posting reviews that _only_ ask for changes that are stylistic in nature or easily fixed in treewides, so as to avoid stalling the PR.
 
-```suggestion
-Please be considerate about posting review comments that _only_ ask for changes that are stylistic in nature or easily fixed in treewides, so as to avoid stalling the PR.
-```
+Perhaps it should also be specifically talking about comments/feedback that request changes?
 
+I can't speak for others, but personally I'm happy to give or receive feedback that takes the form _"you don't need to change this, but"_.
 
-```suggestion
-Please be considerate about posting feedback that _only_ ask for changes that are stylistic in nature or easily fixed in treewides, so as to avoid stalling the PR.
-```
+E.g. _"This isn't important here, but as an FYI the best practice is usually ..."_
 
-I think this should relate to review comments or feedback more generally.
+Or _"This is purely stylistic, so you're welcome to ignore: if you do ... then nixfmt will handle this better."_
 
-Talking about reviews as a whole could imply we're ok with nit-picking when included as part of a larger review.
-
-Taking this further, it could even incentivise artificially inflating the scope of the review, as a means to justify posting less important feedback.
+I see these as friendly advice or tips, and I don't think we should demonise this. At least so long as it's made clear that such feedback doesn't need to be addressed in order to merge a PR.

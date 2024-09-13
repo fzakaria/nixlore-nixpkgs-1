@@ -1,49 +1,48 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuninameslist: 20240524 -> 20240910
-Date: Fri, 13 Sep 2024 09:59:56 +0000
-Message-ID: <341549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuninameslist: 20240524 -> 20240910
+Date: Fri, 13 Sep 2024 09:59:57 +0000
+Message-ID: <341549.patch.29ebb9171d38@nixpkgs.nixlore.dev>
+In-Reply-To: <341549@nixpkgs.nixlore.dev>
+References: <341549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341549/commits/29ebb9171d3837946263cd164a3caa5763bfb0e4
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/fontforge/libuninameslist/releases/tag/20240910
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuninameslist/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341549
-base-commit: 2982749864ebe81f0f15237f89ac2bc22a2a7c1e
+diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
+index f0d153c70080..ff438f749fd8 100644
+--- a/pkgs/development/libraries/libuninameslist/default.nix
++++ b/pkgs/development/libraries/libuninameslist/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libuninameslist";
+-  version = "20240524";
++  version = "20240910";
+ 
+   src = fetchFromGitHub {
+     owner = "fontforge";
+-    repo = pname;
++    repo = "libuninameslist";
+     rev = version;
+-    sha256 = "sha256-LANwM0fhCsscXAdI/qGOmUWDzAhe3g9w3J68g4szDZQ=";
++    hash = "sha256-Pi30c3To57AzY59i39JVG2IUkGnq7CEAQkqJ1f5AZhw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/fontforge/libuninameslist/";
++    changelog = "https://github.com/fontforge/libuninameslist/blob/${version}/ChangeLog";
+     description = "Library of Unicode names and annotation data";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ erictapen ];

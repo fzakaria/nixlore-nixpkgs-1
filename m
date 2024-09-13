@@ -1,15 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dae: fix file location resolve
-Date: Tue, 20 Aug 2024 06:30:55 +0000
-Message-ID: <265270.c2298069080@nixpkgs.nixlore.dev>
-In-Reply-To: <265270@nixpkgs.nixlore.dev>
-References: <265270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.flufl-lock: 7.1.1 -> 8.0.2; python311Packages.flufl-i18n: 4.1.1 -> 5.0.2; rename
+Date: Fri, 13 Sep 2024 05:00:58 +0000
+Message-ID: <265198.c2348031985@nixpkgs.nixlore.dev>
+In-Reply-To: <265198@nixpkgs.nixlore.dev>
+References: <265198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265270#issuecomment-2298069080
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265198#issuecomment-2348031985
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone who encounters issue with this module, try [flake](https://github.com/daeuniverse/flake.nix) first.
+This PR is too old.

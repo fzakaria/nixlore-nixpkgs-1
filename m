@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tandoor-recipes: Import error when running manage.py
-Date: Thu, 12 Sep 2024 09:07:56 +0000
-Message-ID: <287956.closed.1726132076@nixpkgs.nixlore.dev>
-In-Reply-To: <287956@nixpkgs.nixlore.dev>
-References: <287956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: use `EFI/BOOT` and `EFI/BOOT/BOOT$ARCH.EFI` for paths
+Date: Fri, 13 Sep 2024 09:10:51 +0000
+Message-ID: <287798.r2302575255@nixpkgs.nixlore.dev>
+In-Reply-To: <287798@nixpkgs.nixlore.dev>
+References: <287798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287956
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287798#pullrequestreview-2302575255
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

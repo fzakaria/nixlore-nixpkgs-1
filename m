@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verifast: 21.04 -> 24.08.30
-Date: Fri, 13 Sep 2024 10:14:24 +0000
-Message-ID: <337846.merged.1726222464@nixpkgs.nixlore.dev>
-In-Reply-To: <337846@nixpkgs.nixlore.dev>
-References: <337846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-studio: init at 0.1.27
+Date: Fri, 13 Sep 2024 23:34:35 +0000
+Message-ID: <338029.c2350703661@nixpkgs.nixlore.dev>
+In-Reply-To: <338029@nixpkgs.nixlore.dev>
+References: <338029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337846
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338029#issuecomment-2350703661
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5de9753855ddc3e4485aa79fdac6ef803ea6b5f0.
+Result of `nixpkgs-review pr 338029` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sql-studio
+
+---
+
+Basic functionality appears to work on linux.

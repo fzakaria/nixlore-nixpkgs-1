@@ -1,35 +1,55 @@
 From: "NiklasVousten" <24965952+NiklasVousten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add NiklasVousten
-Date: Fri, 13 Sep 2024 14:42:06 +0000
-Message-ID: <341598.patch.0850df266a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] crab-hole: init at 0.1.10
+Date: Fri, 13 Sep 2024 14:42:07 +0000
+Message-ID: <341598.patch.a50c9800bc77@nixpkgs.nixlore.dev>
 In-Reply-To: <341598@nixpkgs.nixlore.dev>
 References: <341598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598/commits/0850df266a45fd8fec349d311df55d07180b06f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598/commits/a50c9800bc7759ef363f8516263895e323048fb5
 X-GitHub-Login: NiklasVousten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cr/crab-hole/package.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crab-hole/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ef7bad7e6075..e0cf67ab44f2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15886,6 +15886,12 @@
-     github = "niklaskorz";
-     githubId = 590517;
-   };
-+  NiklasVousten = {
-+    name = "Niklas Vousten";
-+    email = "nixpkgs@vousten.dev";
-+    github = "NiklasVousten";
-+    githubId = 24965952;
+diff --git a/pkgs/by-name/cr/crab-hole/package.nix b/pkgs/by-name/cr/crab-hole/package.nix
+new file mode 100644
+index 000000000000..0ad403277bb4
+--- /dev/null
++++ b/pkgs/by-name/cr/crab-hole/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "crab-hole";
++  version = "0.1.10";
++
++  src = fetchFromGitHub {
++    owner = "LuckyTurtleDev";
++    repo = "crab-hole";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-OyZ+GkWU+OMnS6X7yk7H1e1MzfQQQkhOkoxUmWn6k7I=";
 +  };
-   nikstur = {
-     email = "nikstur@outlook.com";
-     name = "nikstur";
++
++  cargoHash = "sha256-NeVCGN2ZIyrufa3geO8bbwV7ncenguftnr5SClRZLi8=";
++
++  meta = {
++    description = "Pi-Hole clone written in Rust using Hickory DNS";
++    homepage = "https://github.com/LuckyTurtleDev/crab-hole";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "crab-hole";
++    maintainers = [
++      lib.maintainers.NiklasVousten
++    ];
++    platforms = lib.platforms.linux;
++  };
++}

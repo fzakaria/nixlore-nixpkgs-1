@@ -1,19 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/samba: migrate to structural settings (RFC42)
-Date: Wed, 11 Sep 2024 21:33:04 +0000
-Message-ID: <302681.c2344740407@nixpkgs.nixlore.dev>
-In-Reply-To: <302681@nixpkgs.nixlore.dev>
-References: <302681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyunifiprotect: 5.1.2 -> 6.0.1
+Date: Fri, 13 Sep 2024 02:09:10 +0000
+Message-ID: <302677.c2347903836@nixpkgs.nixlore.dev>
+In-Reply-To: <302677@nixpkgs.nixlore.dev>
+References: <302677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#issuecomment-2344740407
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302677#issuecomment-2347903836
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu @anthonyroussel 
+Result of `nixpkgs-review pr 302677` at 8f6b4a04 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think I found a solution in https://github.com/NixOS/nixpkgs/pull/341257
+  2 packages failed to build:
 
-I just ran the samba module test ~but did not try yet with the above reproducer if it really fixes the issue.~ and tired with the above config and with the changes the order is restored.
+- python311Packages.pyunifiprotect
+- python312Packages.pyunifiprotect
+
+  2 packages built successfully:
+
+- home-assistant-component-tests.unifiprotect
+- unifi-protect-backup

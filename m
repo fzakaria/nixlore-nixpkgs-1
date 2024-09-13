@@ -1,47 +1,96 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.mtac2: init at 1.4-coq8.19
-Date: Fri, 13 Sep 2024 14:34:13 +0000
-Message-ID: <341597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.mtac2: init at 1.4-coq8.19
+Date: Fri, 13 Sep 2024 14:34:14 +0000
+Message-ID: <341597.patch.70bfc40ee5b6@nixpkgs.nixlore.dev>
+In-Reply-To: <341597@nixpkgs.nixlore.dev>
+References: <341597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341597/commits/70bfc40ee5b63bbc27876ae7abb7ab5b19fe067e
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/coq-modules/mtac2/default.nix | 22 +++++++++++++++++++
+ .../coq-modules/unicoq/default.nix            | 20 +++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  2 ++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/mtac2/default.nix
+ create mode 100644 pkgs/development/coq-modules/unicoq/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341597
-base-commit: c960ba48d1b84714b29e8fa1157e4ef77d7e848f
+diff --git a/pkgs/development/coq-modules/mtac2/default.nix b/pkgs/development/coq-modules/mtac2/default.nix
+new file mode 100644
+index 000000000000..8c2a96b4d781
+--- /dev/null
++++ b/pkgs/development/coq-modules/mtac2/default.nix
+@@ -0,0 +1,22 @@
++{ lib, mkCoqDerivation, coq, unicoq, version ? null }:
++
++mkCoqDerivation {
++  pname = "Mtac2";
++  owner = "Mtac2";
++  inherit version;
++  defaultVersion = with lib.versions; lib.switch coq.version [
++    { case = range "8.19" "8.19"; out = "1.4-coq${coq.coq-version}"; }
++  ] null;
++  release."1.4-coq8.19".sha256 = "sha256-G9eK0eLyECdT20/yf8yyz7M8Xq2WnHHaHpxVGP0yTtU=";
++  releaseRev = v: "v${v}";
++  mlPlugin = true;
++  propagatedBuildInputs = [ unicoq ];
++  meta = with lib; {
++    description = "Typed tactic language for Coq";
++    license = licenses.mit;
++  };
++  preBuild = ''
++    coq_makefile -f _CoqProject -o Makefile
++    patchShebangs tests/sf-5/configure.sh
++  '';
++}
+diff --git a/pkgs/development/coq-modules/unicoq/default.nix b/pkgs/development/coq-modules/unicoq/default.nix
+new file mode 100644
+index 000000000000..c3167e4a9d7d
+--- /dev/null
++++ b/pkgs/development/coq-modules/unicoq/default.nix
+@@ -0,0 +1,20 @@
++{ lib, mkCoqDerivation, coq, version ? null }:
++
++mkCoqDerivation {
++  pname = "unicoq";
++  owner = "unicoq";
++  inherit version;
++  defaultVersion = with lib.versions; lib.switch coq.version [
++    { case = range "8.19" "8.19"; out = "1.6-${coq.coq-version}"; }
++  ] null;
++  release."1.6-8.19".sha256 = "sha256-fDk60B8AzJwiemxHGgWjNu6PTu6NcJoI9uK7Ww2AT14=";
++  releaseRev = v: "v${v}";
++  mlPlugin = true;
++  meta = with lib; {
++    description = "An enhanced unification algorithm for Coq";
++    license = licenses.mit;
++  };
++  preBuild = ''
++    coq_makefile -f _CoqProject -o Makefile
++  '';
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 8ab66479fd1f..8e78e3fe75e7 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -115,6 +115,7 @@ let
+       metacoq-safechecker  = self.metacoq.safechecker;
+       metacoq-erasure      = self.metacoq.erasure;
+       metalib = callPackage ../development/coq-modules/metalib { };
++      mtac2 = callPackage ../development/coq-modules/mtac2 {};
+       multinomials = callPackage ../development/coq-modules/multinomials {};
+       odd-order = callPackage ../development/coq-modules/odd-order { };
+       paco = callPackage ../development/coq-modules/paco {};
+@@ -138,6 +139,7 @@ let
+       tlc = callPackage ../development/coq-modules/tlc {};
+       topology = callPackage ../development/coq-modules/topology {};
+       trakt = callPackage ../development/coq-modules/trakt {};
++      unicoq = callPackage ../development/coq-modules/unicoq {};
+       vcfloat = callPackage ../development/coq-modules/vcfloat (lib.optionalAttrs
+         (lib.versions.range "8.16" "8.18" self.coq.version) {
+           interval = self.interval.override { version = "4.9.0"; };

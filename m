@@ -1,17 +1,15 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcftools: 1.20 -> 1.21
-Date: Fri, 13 Sep 2024 12:09:18 +0000
-Message-ID: <341501.r2302953800@nixpkgs.nixlore.dev>
-In-Reply-To: <341501@nixpkgs.nixlore.dev>
-References: <341501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 340850 to release 24.05] jwasm: fix install path
+Date: Fri, 13 Sep 2024 12:11:56 +0000
+Message-ID: <341411.merged.1726229516@nixpkgs.nixlore.dev>
+In-Reply-To: <341411@nixpkgs.nixlore.dev>
+References: <341411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341501#pullrequestreview-2302953800
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341411
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mimame <mimame@users.noreply.github.com>
+Merged into release-24.05 as 419cfdd0c58c2fca6bbf6f6147037d26e24ea7ae.

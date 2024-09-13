@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] [staging] perl: 5.38.2 -> 5.40.0
-Date: Fri, 13 Sep 2024 13:27:14 +0000
-Message-ID: <333286.c2348963255@nixpkgs.nixlore.dev>
-In-Reply-To: <333286@nixpkgs.nixlore.dev>
-References: <333286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: 1.5.1 -> 2.0.0
+Date: Fri, 13 Sep 2024 16:09:00 +0000
+Message-ID: <333345.c2349303055@nixpkgs.nixlore.dev>
+In-Reply-To: <333345@nixpkgs.nixlore.dev>
+References: <333345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286#issuecomment-2348963255
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333345#issuecomment-2349303055
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that it's not a big deal.  Just seemed odd to me to merge it while discussion was still happening when the next staging cycle won't start for days anyway.
+This does build and work but it breaks picotool because things changed pretty significantly for 2.0.0. And somehow the SDK needs picotool, and can't build RP2040/RP2350 binaries without it, so this as it stands breaks users of that (which I am).
+
+I will try to disentangle and submit a combined PR.
+
+I've also noticed that we have pioasm as its own binary, but really it could just be an alias of this I think.

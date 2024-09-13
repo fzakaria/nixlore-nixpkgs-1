@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: 1.9.4 -> 1.10.0
-Date: Fri, 13 Sep 2024 00:48:51 +0000
-Message-ID: <341282.merged.1726188531@nixpkgs.nixlore.dev>
-In-Reply-To: <341282@nixpkgs.nixlore.dev>
-References: <341282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
+Date: Fri, 13 Sep 2024 00:52:31 +0000
+Message-ID: <341472.c2347731831@nixpkgs.nixlore.dev>
+In-Reply-To: <341472@nixpkgs.nixlore.dev>
+References: <341472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341282
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347731831
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dbaedb9484f739984d0ebc8325c3130b1ae7b0e2.
+Unfortunately, my x86 Darwin nix install has suddenly stopped working. It may be a bit while I'm troubleshooting.

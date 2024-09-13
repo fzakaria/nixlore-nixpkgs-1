@@ -1,16 +1,15 @@
-From: "MROvaiz" <MROvaiz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter app build error, Cmake PkgConfig::GTK and graphite2 include missing.
-Date: Fri, 13 Sep 2024 03:56:50 +0000
-Message-ID: <341147.c2347985322@nixpkgs.nixlore.dev>
-In-Reply-To: <341147@nixpkgs.nixlore.dev>
-References: <341147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildEnv: add includeClosures option
+Date: Fri, 13 Sep 2024 04:17:18 +0000
+Message-ID: <341371.merged.1726201038@nixpkgs.nixlore.dev>
+In-Reply-To: <341371@nixpkgs.nixlore.dev>
+References: <341371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341147#issuecomment-2347985322
-X-GitHub-Login: MROvaiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341371
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to add one more point, i have hyprland.
-is it also related to desktop manager? error for gtk?
+Merged into staging as 6afe0e76eb82f946dd179f6269f92c144de61ccc.

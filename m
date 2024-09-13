@@ -1,22 +1,24 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deterministic-uname: overridable platform
-Date: Wed, 11 Sep 2024 21:22:24 +0000
-Message-ID: <310385.rc1755644393@nixpkgs.nixlore.dev>
-In-Reply-To: <310385.rc1755589455@nixpkgs.nixlore.dev>
-References: <310385@nixpkgs.nixlore.dev> <310385.rc1755589455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.todoist-api-python: 2.1.3 -> 2.1.4
+Date: Fri, 13 Sep 2024 04:43:23 +0000
+Message-ID: <310358.c2348021064@nixpkgs.nixlore.dev>
+In-Reply-To: <310358@nixpkgs.nixlore.dev>
+References: <310358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310385#discussion_r1755644393
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310358#issuecomment-2348021064
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3692,6 +3692,8 @@ with pkgs;
->  
->    deterministic-uname = callPackage ../build-support/deterministic-uname { };
->  
-> +  deterministic-host-uname = deterministic-uname.override { forPlatform = stdenv.hostPlatform; };
+Result of `nixpkgs-review pr 310358` at 228dc465 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed in #341256 341256
+  1 package failed to build:
+
+- home-assistant-component-tests.todoist <https://gist.github.com/natsukium/2938762c73aeaf2ea4a89b10ae081028>
+
+  2 packages built successfully:
+
+- python311Packages.todoist-api-python
+- python312Packages.todoist-api-python

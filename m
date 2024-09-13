@@ -1,49 +1,68 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghstack: init at 0.9.3
-Date: Fri, 13 Sep 2024 12:09:38 +0000
-Message-ID: <341572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghstack: init at 0.9.3
+Date: Fri, 13 Sep 2024 12:09:39 +0000
+Message-ID: <341572.patch.879738c42d49@nixpkgs.nixlore.dev>
+In-Reply-To: <341572@nixpkgs.nixlore.dev>
+References: <341572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341572/commits/879738c42d4961b160848b7069c72243be3d53f8
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+[ghstack](https://github.com/ezyang/ghstack) is a tool for managing [stacked
+diffs](https://www.stacking.dev/) on GitHub.
 
-[ghstack](https://github.com/ezyang/ghstack) is a tool for managing [stacked diffs](https://www.stacking.dev/) on GitHub.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With suggestions by @sikmir
 ---
+ pkgs/by-name/gh/ghstack/package.nix | 39 +++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/gh/ghstack/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341572
-base-commit: d413e712d5340e38102108c49f5989fb86bdb117
+diff --git a/pkgs/by-name/gh/ghstack/package.nix b/pkgs/by-name/gh/ghstack/package.nix
+new file mode 100644
+index 000000000000..db5fb051a26d
+--- /dev/null
++++ b/pkgs/by-name/gh/ghstack/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "ghstack";
++  version = "0.9.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ezyang";
++    repo = "ghstack";
++    rev = "0c412bf0d9515e11b58cddaeb1b1d9f0b17a5295";
++    hash = "sha256-VDsYIeFL8U5anUJ9KtWhEUeuoaO2qu5K7lSnGTjxNGs=";
++  };
++
++  build-system = [ python3.pkgs.poetry-core ];
++
++  dependencies = with python3.pkgs; [
++    aiohttp
++    click
++    flake8
++    importlib-metadata
++    requests
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "ghstack" ];
++
++  meta = {
++    description = "Submit stacked diffs to GitHub on the command line";
++    homepage = "https://github.com/ezyang/ghstack";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ munksgaard ];
++    mainProgram = "ghstack";
++  };
++}

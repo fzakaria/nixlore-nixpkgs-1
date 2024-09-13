@@ -1,49 +1,185 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] biome: 1.8.3 -> 1.9.0; modernize
-Date: Fri, 13 Sep 2024 12:46:48 +0000
-Message-ID: <341580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] biome: move to pkgs/by-name
+Date: Fri, 13 Sep 2024 12:46:49 +0000
+Message-ID: <341580.patch.d15cdb8d5108@nixpkgs.nixlore.dev>
+In-Reply-To: <341580@nixpkgs.nixlore.dev>
+References: <341580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341580/commits/d15cdb8d5108a531c8bc99b12a711f4346257397
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/biomejs/biome/releases/tag/cli%2Fv1.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/biome/package.nix        | 69 ++++++++++++++++++++++++
+ pkgs/development/tools/biome/default.nix | 69 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 69 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/bi/biome/package.nix
+ delete mode 100644 pkgs/development/tools/biome/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341580
-base-commit: d0a26e6356988fff470e7d8765b82dfa19eda45e
+diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
+new file mode 100644
+index 000000000000..aa8a2855882f
+--- /dev/null
++++ b/pkgs/by-name/bi/biome/package.nix
+@@ -0,0 +1,69 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, libgit2
++, rust-jemalloc-sys
++, zlib
++, stdenv
++, darwin
++, git
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "biome";
++  version = "1.8.3";
++
++  src = fetchFromGitHub {
++    owner = "biomejs";
++    repo = "biome";
++    rev = "cli/v${version}";
++    hash = "sha256-6/RYuaR4HBXLI7eKysyRcSOxONFlChpQuhzWHAlx2CM=";
++  };
++
++  cargoHash = "sha256-ytGbiDamxkTCPjNTBMsW1YjK+qMZfktGG5mVUVdKV5I=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libgit2
++    rust-jemalloc-sys
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  nativeCheckInputs = [
++    git
++  ];
++
++  cargoBuildFlags = [ "-p=biome_cli" ];
++  cargoTestFlags = cargoBuildFlags ++
++    # skip a broken test from v1.7.3 release
++    # this will be removed on the next version
++    [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
++
++  env = {
++    BIOME_VERSION = version;
++    LIBGIT2_NO_VENDOR = 1;
++  };
++
++  preCheck = ''
++    # tests assume git repository
++    git init
++
++    # tests assume $BIOME_VERSION is unset
++    unset BIOME_VERSION
++  '';
++
++  meta = with lib; {
++    description = "Toolchain of the web";
++    homepage = "https://biomejs.dev/";
++    changelog = "https://github.com/biomejs/biome/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "biome";
++  };
++}
+diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
+deleted file mode 100644
+index aa8a2855882f..000000000000
+--- a/pkgs/development/tools/biome/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, libgit2
+-, rust-jemalloc-sys
+-, zlib
+-, stdenv
+-, darwin
+-, git
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "biome";
+-  version = "1.8.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "biomejs";
+-    repo = "biome";
+-    rev = "cli/v${version}";
+-    hash = "sha256-6/RYuaR4HBXLI7eKysyRcSOxONFlChpQuhzWHAlx2CM=";
+-  };
+-
+-  cargoHash = "sha256-ytGbiDamxkTCPjNTBMsW1YjK+qMZfktGG5mVUVdKV5I=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    libgit2
+-    rust-jemalloc-sys
+-    zlib
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
+-  ];
+-
+-  nativeCheckInputs = [
+-    git
+-  ];
+-
+-  cargoBuildFlags = [ "-p=biome_cli" ];
+-  cargoTestFlags = cargoBuildFlags ++
+-    # skip a broken test from v1.7.3 release
+-    # this will be removed on the next version
+-    [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
+-
+-  env = {
+-    BIOME_VERSION = version;
+-    LIBGIT2_NO_VENDOR = 1;
+-  };
+-
+-  preCheck = ''
+-    # tests assume git repository
+-    git init
+-
+-    # tests assume $BIOME_VERSION is unset
+-    unset BIOME_VERSION
+-  '';
+-
+-  meta = with lib; {
+-    description = "Toolchain of the web";
+-    homepage = "https://biomejs.dev/";
+-    changelog = "https://github.com/biomejs/biome/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ figsoda ];
+-    mainProgram = "biome";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85fb98cb0f44..1e1d9dab165e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6692,8 +6692,6 @@ with pkgs;
+ 
+   biodiff = callPackage ../development/tools/biodiff { };
+ 
+-  biome = callPackage ../development/tools/biome { };
+-
+   biosdevname = callPackage ../tools/networking/biosdevname { };
+ 
+   bluetooth_battery = python3Packages.callPackage ../applications/misc/bluetooth_battery { };

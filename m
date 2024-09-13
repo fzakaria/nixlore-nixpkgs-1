@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
-Date: Fri, 13 Sep 2024 00:03:09 +0000
-Message-ID: <341472.rc1757734218@nixpkgs.nixlore.dev>
-In-Reply-To: <341472.patch.f8726f98ae2d@nixpkgs.nixlore.dev>
-References: <341472@nixpkgs.nixlore.dev> <341472.patch.f8726f98ae2d@nixpkgs.nixlore.dev>
+Date: Fri, 13 Sep 2024 00:04:04 +0000
+Message-ID: <341472.rc1757734839@nixpkgs.nixlore.dev>
+In-Reply-To: <341472.rc1757734218@nixpkgs.nixlore.dev>
+References: <341472@nixpkgs.nixlore.dev> <341472.rc1757734218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#discussion_r1757734218
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#discussion_r1757734839
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      then "sha256-eMapy4HQaEblDfZt2uVSfBWRlkstX7TxZDBgSv5bW/I="
 > +    rev = "v${finalAttrs.version}}";
 
-```suggestion
-    rev = "v${finalAttrs.version}";
-```
+lol ty... i hate when my cmp does that...

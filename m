@@ -1,47 +1,20 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-weather: 0.0.3 -> 0.0.4
-Date: Fri, 13 Sep 2024 05:28:35 +0000
-Message-ID: <341488.patch.9a64284ea4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <341488@nixpkgs.nixlore.dev>
-References: <341488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pydiscovergy: 3.0.1 -> 3.0.2
+Date: Fri, 13 Sep 2024 05:28:42 +0000
+Message-ID: <341449.c2348062025@nixpkgs.nixlore.dev>
+In-Reply-To: <341449@nixpkgs.nixlore.dev>
+References: <341449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341488/commits/9a64284ea4a3aafd9231f435493f60a2aeb14ab4
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341449#issuecomment-2348062025
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://git.fem.gg/cafkafk/nix-weather/releases/tag/v0.0.4
+Result of `nixpkgs-review pr 341449` at ff7e5bba run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/by-name/ni/nix-weather/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  2 packages built successfully:
 
-diff --git a/pkgs/by-name/ni/nix-weather/package.nix b/pkgs/by-name/ni/nix-weather/package.nix
-index bd11ba3d624b..ea552ca9e4f4 100644
---- a/pkgs/by-name/ni/nix-weather/package.nix
-+++ b/pkgs/by-name/ni/nix-weather/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nix-weather";
--  version = "0.0.3";
-+  version = "0.0.4";
- 
-   # fetch from GitHub and not upstream forgejo because cafkafk doesn't want to
-   # pay for bandwidth
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "cafkafk";
-     repo = "nix-weather";
-     rev = "v${version}";
--    hash = "sha256-deVgDYYIv5SyKrkPAfPgbmQ/n4hYSrK2dohaiR5O0QE=";
-+    hash = "sha256-15FUA4fszbAVXop3IyOHfxroyTt9/SkWZsSTUh9RtwY=";
-   };
- 
--  cargoHash = "sha256-QJybGxqOJid1D6FTy7lvrakkB/Ss3P3JnXtU1UlGlW0=";
-+  cargoHash = "sha256-vMeljXNWfFRyeQ4ZQ/Qe1vcW5bg5Y14aEH5HgEwOX3Q=";
-   cargoExtraArgs = "-p nix-weather";
- 
-   nativeBuildInputs = [ pkg-config ];
+- python311Packages.pydiscovergy
+- python312Packages.pydiscovergy

@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govc: 0.42.0 -> 0.43.0
-Date: Fri, 13 Sep 2024 21:35:12 +0000
-Message-ID: <341673.patch.7f73905082ff@nixpkgs.nixlore.dev>
-In-Reply-To: <341673@nixpkgs.nixlore.dev>
-References: <341673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.1 -> 1.4.2
+Date: Fri, 13 Sep 2024 21:42:36 +0000
+Message-ID: <341657.c2350344480@nixpkgs.nixlore.dev>
+In-Reply-To: <341657@nixpkgs.nixlore.dev>
+References: <341657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341673/commits/7f73905082ff7dd7e32ae6dad1a2fe368a3782f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341657#issuecomment-2350344480
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/govc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 341657` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-index c7144003c429..ce06c33e8ba8 100644
---- a/pkgs/tools/virtualization/govc/default.nix
-+++ b/pkgs/tools/virtualization/govc/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "govc";
--  version = "0.42.0";
-+  version = "0.43.0";
- 
-   subPackages = [ "govc" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "vmware";
-     repo = "govmomi";
--    sha256 = "sha256-Sr3cJHnNeEPpYcAl+DmVL6lG0FKFhNHOVejRWBE3yUM=";
-+    sha256 = "sha256-TLkSDi8s8zqUED76Bfznm3VLwUi0+tmUjbddqHlwiUQ=";
-   };
- 
--  vendorHash = "sha256-W4Q4jCbW5lruXEhgKg7ZiPCHGxuYwYqi8Qm2JMyJaFE=";
-+  vendorHash = "sha256-C8NeTGPqzFe3UYB90sEui67e5wUsH/15rwkwahNTLHM=";
- 
-   ldflags = [
-     "-s"
+  14 packages marked as broken and skipped:
+
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  8 packages built:
+
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist

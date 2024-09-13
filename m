@@ -1,51 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-loader: make it work on 32-bit applications on 64-bit inode filesystems
-Date: Fri, 13 Sep 2024 11:04:01 +0000
-Message-ID: <341557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-loader: backport fix for 32-bit applications on 64-bit inode filesystems
+Date: Fri, 13 Sep 2024 11:04:02 +0000
+Message-ID: <341557.patch.a797b80b6dec@nixpkgs.nixlore.dev>
+In-Reply-To: <341557@nixpkgs.nixlore.dev>
+References: <341557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341557/commits/a797b80b6decb91fa8aa6ec1273b0b3e00b587ee
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with a proper upstream patch.
-
-Upstream report: https://github.com/KhronosGroup/Vulkan-Loader/issues/1551
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/vulkan-loader/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341557
-base-commit: a54d06dd4f3f9ecba54c2d0d4651d685c71ca0db
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index 352060ef8dcb..a43dda1b5f83 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libX11, libxcb
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, libX11, libxcb
+ , libXrandr, wayland, moltenvk, vulkan-headers, addDriverRunpath
+ , testers }:
+ 
+@@ -13,7 +13,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-z26xvp7bKaOQAXF+/Sk24Syuw3N9QXc6sk2vlQwceJ8=";
+   };
+ 
+-  patches = [ ./fix-pkgconfig.patch ];
++  patches = [ ./fix-pkgconfig.patch ]
++    ++ lib.optionals stdenv.is32bit [
++      # Backport patch to support 64-bit inodes on 32-bit systems
++      # FIXME: remove in next update
++      (fetchpatch {
++        url = "https://github.com/KhronosGroup/Vulkan-Loader/commit/ecd88b5c6b1e4c072c55c8652d76513d74c5ad4e.patch";
++        hash = "sha256-Ea+v+RfmVl8fRbkr2ETM3/7R4vp+jw7hvTq2hnw4V/0=";
++      })
++    ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ vulkan-headers ]

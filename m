@@ -1,53 +1,61 @@
-From: "covert8" <covert8@users.noreply.github.com>
+From: "Louis Roebben" <louis.roebben@kuleuven.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bind: v9.18.28 -> v9.20.1
-Date: Fri, 13 Sep 2024 14:12:50 +0000
-Message-ID: <341592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: v9.18.28 -> v9.20.1
+Date: Fri, 13 Sep 2024 14:12:51 +0000
+Message-ID: <341592.patch.872b3acd9c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <341592@nixpkgs.nixlore.dev>
+References: <341592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341592/commits/872b3acd9c3a05717dfef87e6c096d212218f0e4
 X-GitHub-Login: covert8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates Bind to latest stable version.
-
-I had to remote the output $dev because it created a cycle between $out and $dev. Have yet to figure that one out.
-
-https://bind9.readthedocs.io/en/v9.20.1/changelog.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/dns/bind/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341592
-base-commit: c960ba48d1b84714b29e8fa1157e4ef77d7e848f
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index fde2c94306f2..e2377cf79b81 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -9,6 +9,7 @@
+ , libtool
+ , libxml2
+ , openssl
++, liburcu
+ , libuv
+ , nghttp2
+ , jemalloc
+@@ -25,11 +26,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bind";
+-  version = "9.18.28";
++  version = "9.20.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-58zpoWX3thnu/Egy8KjcFrAF0p44kK7WAIxQbqKGpec=";
++    hash = "sha256-/m3f90khQQ0ztitXI6wjkS6NUBOO9m16MNwsQhEprrA=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [ perl pkg-config ];
+-  buildInputs = [ libidn2 libtool libxml2 openssl libuv nghttp2 jemalloc ]
++  buildInputs = [ libidn2 libtool libxml2 openssl libuv liburcu nghttp2 jemalloc ]
+     ++ lib.optional stdenv.isLinux libcap
+     ++ lib.optional enableGSSAPI libkrb5
+     ++ lib.optional enablePython (python3.withPackages (ps: with ps; [ ply ]))
+@@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+       sed -i "$f" -e 's|-L${openssl.dev}|-L${lib.getLib openssl}|g'
+     done
+ 
++    mkdir $out/etc
+     cat <<EOF >$out/etc/rndc.conf
+     include "/etc/bind/rndc.key";
+     options {

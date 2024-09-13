@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localproxy: 3.1.1 -> 3.1.2
-Date: Fri, 13 Sep 2024 09:51:33 +0000
-Message-ID: <339779.merged.1726221093@nixpkgs.nixlore.dev>
-In-Reply-To: <339779@nixpkgs.nixlore.dev>
-References: <339779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] qgroundcontrol: some small improvements
+Date: Fri, 13 Sep 2024 10:19:13 +0000
+Message-ID: <339867.c2348586660@nixpkgs.nixlore.dev>
+In-Reply-To: <339867@nixpkgs.nixlore.dev>
+References: <339867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339779
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339867#issuecomment-2348586660
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc0673da3c2f2df9665da82c6fd6af54a4063408.
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "qmake" at /ofborg/checkout/2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-4/pkgs/by-name/qg/qgroundcontrol/package.nix:15, did you mean "bmake", "cmake" or "imake"?'

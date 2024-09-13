@@ -1,47 +1,145 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] telegraf: 1.31.3 -> 1.32.0
-Date: Fri, 13 Sep 2024 07:23:41 +0000
-Message-ID: <341515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegraf: move to pkgs/by-name
+Date: Fri, 13 Sep 2024 07:23:42 +0000
+Message-ID: <341515.patch.45bbdb9f5146@nixpkgs.nixlore.dev>
+In-Reply-To: <341515@nixpkgs.nixlore.dev>
+References: <341515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341515/commits/45bbdb9f51461c5998fa4a418a211f0816075c5a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/telegraf/package.nix         | 49 ++++++++++++++++++++
+ pkgs/servers/monitoring/telegraf/default.nix | 49 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/te/telegraf/package.nix
+ delete mode 100644 pkgs/servers/monitoring/telegraf/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/341515
-base-commit: ef9abaca0528d986d40c278fc664bda49a4642a5
+diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
+new file mode 100644
+index 000000000000..d2291890d8b6
+--- /dev/null
++++ b/pkgs/by-name/te/telegraf/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nixosTests
++, stdenv
++, testers
++, telegraf
++}:
++
++buildGoModule rec {
++  pname = "telegraf";
++  version = "1.31.3";
++
++  subPackages = [ "cmd/telegraf" ];
++
++  src = fetchFromGitHub {
++    owner = "influxdata";
++    repo = "telegraf";
++    rev = "v${version}";
++    hash = "sha256-J5jIyrxG2cLEu909/fcPQCo+xUlW6VAoge5atCrW4HY=";
++  };
++
++  vendorHash = "sha256-lxLFUKOFg7HAjgZIVACW6VlWLgCeZX38SNRsjxc9D7g=";
++  proxyVendor = true;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/influxdata/telegraf/internal.Commit=${src.rev}"
++    "-X=github.com/influxdata/telegraf/internal.Version=${version}"
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = telegraf;
++    };
++  } // lib.optionalAttrs stdenv.isLinux {
++    inherit (nixosTests) telegraf;
++  };
++
++  meta = with lib; {
++    description = "Plugin-driven server agent for collecting & reporting metrics";
++    mainProgram = "telegraf";
++    homepage = "https://www.influxdata.com/time-series-platform/telegraf/";
++    changelog = "https://github.com/influxdata/telegraf/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mic92 roblabla timstott zowoq ];
++  };
++}
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+deleted file mode 100644
+index d2291890d8b6..000000000000
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, nixosTests
+-, stdenv
+-, testers
+-, telegraf
+-}:
+-
+-buildGoModule rec {
+-  pname = "telegraf";
+-  version = "1.31.3";
+-
+-  subPackages = [ "cmd/telegraf" ];
+-
+-  src = fetchFromGitHub {
+-    owner = "influxdata";
+-    repo = "telegraf";
+-    rev = "v${version}";
+-    hash = "sha256-J5jIyrxG2cLEu909/fcPQCo+xUlW6VAoge5atCrW4HY=";
+-  };
+-
+-  vendorHash = "sha256-lxLFUKOFg7HAjgZIVACW6VlWLgCeZX38SNRsjxc9D7g=";
+-  proxyVendor = true;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=github.com/influxdata/telegraf/internal.Commit=${src.rev}"
+-    "-X=github.com/influxdata/telegraf/internal.Version=${version}"
+-  ];
+-
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = telegraf;
+-    };
+-  } // lib.optionalAttrs stdenv.isLinux {
+-    inherit (nixosTests) telegraf;
+-  };
+-
+-  meta = with lib; {
+-    description = "Plugin-driven server agent for collecting & reporting metrics";
+-    mainProgram = "telegraf";
+-    homepage = "https://www.influxdata.com/time-series-platform/telegraf/";
+-    changelog = "https://github.com/influxdata/telegraf/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mic92 roblabla timstott zowoq ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9736d1ec8d3..da604fd83ae5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13031,8 +13031,6 @@ with pkgs;
+ 
+   teip = callPackage ../tools/text/teip { };
+ 
+-  telegraf = callPackage ../servers/monitoring/telegraf { };
+-
+   inherit (callPackages ../servers/teleport {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security AppKit;
+   }) teleport_14 teleport_15 teleport_16 teleport;

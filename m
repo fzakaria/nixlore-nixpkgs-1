@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.scikit-hep-testdata: 0.4.47 -> 0.4.48
-Date: Fri, 13 Sep 2024 17:23:48 +0000
-Message-ID: <341626.patch.80f6163ae5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <341626@nixpkgs.nixlore.dev>
-References: <341626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.{polars,lancedb,pylance}: update and fix
+Date: Fri, 13 Sep 2024 17:29:39 +0000
+Message-ID: <341606.c2349573839@nixpkgs.nixlore.dev>
+In-Reply-To: <341606@nixpkgs.nixlore.dev>
+References: <341606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341626/commits/80f6163ae5cc9638fd129aa76bfdfad2228a7904
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341606#issuecomment-2349573839
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 341606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index 9b71e49368e1..611474d85df6 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.47";
-+  version = "0.4.48";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = "scikit-hep-testdata";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YCzqAe+TVNbPrHPxD/OjxkjmYCb5pZO0+l68xUJp72w=";
-+    hash = "sha256-B0YmO48aGDRsQ56+q7/Z6xquCNjbAQ55fkY6auvwB90=";
-   };
- 
-   build-system = [ setuptools-scm ];
+  2 packages failed to build:
+
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+
+  16 packages built:
+
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.lancedb
+- python311Packages.lancedb.dist
+- python311Packages.polars
+- python311Packages.polars.dist
+- python311Packages.pylance
+- python311Packages.pylance.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.polars
+- python312Packages.polars.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist

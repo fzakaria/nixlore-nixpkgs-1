@@ -1,88 +1,49 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jimtcl: 0.82 -> 0.83
-Date: Fri, 13 Sep 2024 12:27:44 +0000
-Message-ID: <341577.patch.1ea7a1d16944@nixpkgs.nixlore.dev>
-In-Reply-To: <341577@nixpkgs.nixlore.dev>
-References: <341577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.131.0 -> 3.132.0
+Date: Fri, 13 Sep 2024 12:37:34 +0000
+Message-ID: <341578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341577/commits/1ea7a1d169445ffb5d2b88342e84708978027802
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341578
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/msteveb/jimtcl/compare/0.82...0.83
----
- pkgs/by-name/ji/jimtcl/package.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ji/jimtcl/package.nix b/pkgs/by-name/ji/jimtcl/package.nix
-index 13181a2c0e5c..ea488d1f3142 100644
---- a/pkgs/by-name/ji/jimtcl/package.nix
-+++ b/pkgs/by-name/ji/jimtcl/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   asciidoc,
-   pkg-config,
-@@ -10,8 +11,8 @@
- 
-   sqlite,
-   readline,
--  SDL,
--  SDL_gfx,
-+  SDL2,
-+  SDL2_gfx,
-   openssl,
- 
-   SDLSupport ? true,
-@@ -19,15 +20,24 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jimtcl";
--  version = "0.82";
-+  version = "0.83";
- 
-   src = fetchFromGitHub {
-     owner = "msteveb";
-     repo = "jimtcl";
-     rev = finalAttrs.version;
--    sha256 = "sha256-CDjjrxpoTbLESAbCiCjQ8+E/oJP87gDv9SedQOzH3QY=";
-+    sha256 = "sha256-O7hYQgI5P9jpX1Emb4NeDTtIlALXBeJI+RMca7638Ug=";
-   };
- 
-+  # https://github.com/msteveb/jimtcl/issues/308
-+  patches = [
-+    (fetchpatch {
-+      name = "jimtcl-readline-stdio.patch";
-+      url = "https://github.com/msteveb/jimtcl/commit/35e0e1f9b1f018666e5170a35366c5fc3b97309c.patch";
-+      hash = "sha256-EvhDoovEGcGjBsS/4g5bv/x7smdUZEL6L+KeHTfzY14=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     asciidoc
-@@ -41,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
-       openssl
-     ]
-     ++ (lib.optionals SDLSupport [
--      SDL
--      SDL_gfx
-+      SDL2
-+      SDL2_gfx
-     ]);
- 
-   configureFlags = [
-@@ -53,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-ext=sqlite3"
-     "--with-ext=readline"
-     "--with-ext=json"
--    "--enable-utf8"
-     "--ipv6"
-   ] ++ (lib.optional SDLSupport "--with-ext=sdl");
- 
+https://github.com/pulumi/pulumi/compare/v3.131.0...v3.132.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/341578
+base-commit: d0a26e6356988fff470e7d8765b82dfa19eda45e

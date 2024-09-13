@@ -1,17 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: 1.9.4 -> 1.10.0
-Date: Fri, 13 Sep 2024 00:42:45 +0000
-Message-ID: <341282.c2347677131@nixpkgs.nixlore.dev>
-In-Reply-To: <341282@nixpkgs.nixlore.dev>
-References: <341282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: fix darwin; cleanup; 1.47.0 -> 1.47.1
+Date: Fri, 13 Sep 2024 00:47:02 +0000
+Message-ID: <341472.c2347699173@nixpkgs.nixlore.dev>
+In-Reply-To: <341472@nixpkgs.nixlore.dev>
+References: <341472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341282#issuecomment-2347677131
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341472#issuecomment-2347699173
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, apologies then. Was merging some other merge requests targetting staging which had green macOS/darwin passthroughs and thought there was an issue going on. :s
+Result of `nixpkgs-review pr 341472` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-will take a closer look from now on before pinging the darwin team.
+  2 packages built:
+
+- netdata
+- netdataCloud

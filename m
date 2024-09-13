@@ -1,17 +1,25 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UKI direct boot
-Date: Fri, 13 Sep 2024 15:10:36 +0000
-Message-ID: <341357.c2349185930@nixpkgs.nixlore.dev>
-In-Reply-To: <341357@nixpkgs.nixlore.dev>
-References: <341357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expand-response-params: Fix windows build
+Date: Fri, 13 Sep 2024 15:15:30 +0000
+Message-ID: <341299.c2349196787@nixpkgs.nixlore.dev>
+In-Reply-To: <341299@nixpkgs.nixlore.dev>
+References: <341299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2349185930
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341299#issuecomment-2349196787
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A small question: are you proposing that the UKIs pack both the kernel and initrd used by each generation?
+Mass-rebuild because 
+![image](https://github.com/user-attachments/assets/d1e12430-e06d-4849-a917-6f6465ef60cd)
 
-What I propose should be orthogonal to how UKIs are created? All I propose is NixOS scripts adding/removing each boot entry to UEFI instead of boot loader.
+
+Which is okay because `-x` in  https://github.com/NixOS/nixpkgs/blob/01f064c99c792715054dc7a70e4c1626dbbec0c3/pkgs/build-support/wrapper-common/utils.bash#L128 
+fails if `""`
+```
+$ test -x ""
+$ echo $?
+1
+```
